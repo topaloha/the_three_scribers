@@ -1,0 +1,126 @@
+[GR.10]
+a₂ = 14/81 (неверно), правильно 196/2187. И α = 2/7 (неверно), правильно 4/27 = D/d³.
+(2/7 = 2/dim(Im O), якобы «октонионное подавление»). Эта интерпретация красивая, но основана на неверном числе. Реальное α = 4/27 = D/d³ несёт совсем другой смысл: скорость нелинейной конвергенции = (Планковский квант площади) / (d³). Это сильнее.
+Файл содержит две ошибки которые нужно исправить, и несколько вещей которые чище чем написано. Вот полный разбор.
+Ошибка 1: a₂ ≠ 14/81.
+Точное значение a₂ = 196/2187 = 2²·7²/3⁷. В файле написано 14/81 = 2·7/3⁴. Это неверно — разница в четыре раза.
+Ошибка 2: a₂/a₁² ≠ 2/7.
+a₂/a₁² = (196/2187)/(49/81) = 196·81/(2187·49) = 4/27. Не 2/7. В файле неправильно вычислен нелинейный коэффициент. 4/27 = 4/d³, а не 2/dim(Im𝕆).
+Что верно и красиво — паттерн числителей и знаменателей.
+Числители: aₙ = 2ⁿ·7ⁿ·cₙ, где cₙ — остаток. c₁=1, c₂=1, c₃=5, c₄=11, c₅=85, c₆=361, c₇=1525. Это новая целочисленная последовательность, структуру которой стоит исследовать.
+Знаменатели: denom(aₙ) = 3^{5n-3} для n≥1. Экспоненты: 2, 7, 12, 17, 22, 27... Это арифметическая прогрессия с шагом 5 = Cat(d). Чистый паттерн.
+Правильный нелинейный коэффициент a₂/a₁² = 4/27 = (2/3)²/d = (2r₊·r₊)/(r₊·d³). Геометрически: (2/3)² = квадрат линейного коэффициента a₁/a₀ = 14/27... нет, a₁/a₀ = (7/9)/(3/2) = 14/27. Тогда (a₁/a₀)² = 196/729. И a₂/a₀ = (196/2187)/(3/2) = 392/6561 = 392/6561. Не тот путь.
+Проще: 4/27 = 4/d³. Нелинейность RG расслабления = 4/d³ — чисто через размерность.
+——————————————————————
+ 
+ 
+Перепишу текст с исправлёнными значениями прямо в чат.
+ 
+---
+ 
+## RG attractor r(w) and the expansion around r+
+ 
+The RG flow on the downstairs variable w is linear:
+ 
+dw/dt = -(w - w*),   w* = 15/14
+ 
+The upstairs variable r satisfies the cover map equation:
+ 
+r^2 - w*·r + z0^2 = 0,   z0^2 = -9/14
+ 
+Its two roots are the two RG attractors:
+ 
+r+ = (w* + sqrt(w*^2 - 4·z0^2)) / 2
+r- = (w* - sqrt(w*^2 - 4·z0^2)) / 2
+ 
+disc = w*^2 - 4·z0^2 = (15/14)^2 + 4·(9/14) = 225/196 + 504/196 = 729/196
+ 
+sqrt(disc) = 27/14
+ 
+r+ = (15/14 + 27/14)/2 = 42/28 = 3/2
+r- = (15/14 - 27/14)/2 = -12/28 = -3/7
+ 
+u* = 2·r+ - w* = 3 - 15/14 = 27/14 = d^3/dim(G2)   [dim(G2) = 14]
+ 
+---
+ 
+## Taylor expansion of r(w) around w*
+ 
+Let eps = w - w*. Then:
+ 
+r(eps) = r+ + a_1·eps + a_2·eps^2 + a_3·eps^3 + ...
+ 
+Differentiating r^2 - w·r + z0^2 = 0 w.r.t. w:
+ 
+dr/dw = r / (2r - w)
+ 
+At eps = 0:
+ 
+a_1 = r+ / u* = (3/2) / (27/14) = 7/9
+ 
+2r - w = u* + (2·a_1 - 1)·eps + ... = u* + (5/9)·eps + ...
+ 
+Note: 5/9 = w*/u*. The ODE is self-similar.
+ 
+---
+ 
+## Coefficients a_n
+ 
+a_0 = 3/2
+a_1 = 7/9
+a_2 = 196/2187 = 2^2·7^2 / 3^7
+a_3 = -13720/531441   (531441 = 3^12,  13720 = 2^3·5·7^3)
+a_4 = 422576/129140163   (129140163 = 3^17,  422576 = 2^4·11·7^4)
+ 
+Denominator exponents of 3: 2, 7, 12, 17, ...
+Arithmetic progression with step 5 starting from n=1: exponent = 5n - 3.
+ 
+Numerator structure: numerator of a_n contains 7^n as a factor.
+ 
+n=1: 7^1
+n=2: 2^2 · 7^2 = 196
+n=3: 2^3 · 5 · 7^3 = 13720
+n=4: 2^4 · 11 · 7^4 = 422576
+ 
+The remaining cofactor sequence c_n (after extracting (2·7)^n):
+c_1 = 1, c_2 = 1, c_3 = 5, c_4 = 11, c_5 = 85, c_6 = 361, c_7 = 1525.
+New integer sequence — structure to be investigated.
+ 
+---
+ 
+## The nonlinearity ratio
+ 
+a_2 / a_1^2 = (196/2187) / (7/9)^2 = (196/2187) / (49/81) = 196·81 / (2187·49) = 4/27
+ 
+4/27 = 4/d^3.
+ 
+The nonlinearity of the RG relaxation on the gravity sheet equals 4/d^3 — determined by dimension alone.
+ 
+For a pure geometric series r(eps) = r+/(1 - eps/r+): ratio = 1/r+ = 2/3.
+The actual ratio 4/27 < 2/3. The series converges faster than geometric.
+ 
+Comparison with GR: the naive GR nonlinearity ratio (Schwarzschild expansion) is 1/3 = 1/(2·r+). The actual ratio:
+ 
+(4/27) / (1/3) = 4/9 = (2/3)^2 = (1/r+)^2·r+^2... simplest form: 4/9.
+ 
+---
+ 
+## The ODE as generating function
+ 
+r(w) satisfies r^2 - w·r + z0^2 = 0. Rescaling r = r+·(1+x), w = w*·(1+s):
+ 
+Linear level: x = (w*/u*)·s = (5/9)·s
+ 
+At quadratic level the cover map is not Mobius — this is where 4/27 appears. The full series r(eps) encodes all nonlinearities of the map from the physical (gravity) RG coordinate to the linear (downstairs) coordinate.
+ 
+---
+ 
+## Physical conclusion
+ 
+The entire Taylor series r(eps) is determined by three numbers:
+ 
+r+ = 3/2,   u* = 27/14,   w* = 15/14
+ 
+All three follow from d=3 with zero free parameters. The nonlinear coefficient 4/d^3 is likewise parameter-free.
+ 
+The series r(eps) describes not the n-graviton vertices (those are exact GR by Theorem 1) but the nonlinearity of the RG trajectory itself: how a state starting away from the attractor r+ approaches it nonlinearly even though the downstairs flow w(t) is perfectly linear.

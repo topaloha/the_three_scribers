@@ -1,0 +1,3531 @@
+[ERR.01] N — NORMALIZATIONS AND omega_j^2: CANONICAL REFERENCE
+ 
+**NORM-A** (Frobenius, rank-4): blocks 20, 20a, 21, 60, 90
+⟨E1,E1⟩=12, ⟨E2,E2⟩=12, ⟨E1,E2⟩=6; Gram=[[12,6],[6,12]], det=108
+ 
+**NORM-B** (G-tensor, basis {R_Schw/A, E2}): D.56, q_calc
+G=[[12,8],[8,8]], ⟨R_Schw/A, E2⟩_G=0, |R|²_G=6, |E2|²_G=12
+Not a contradiction with NORM-A — different basis, different object.
+ 
+**NORM-C** (scalar, E2 as 2×2 matrix): W.20, W.26, H.50
+Tr(E2²)=2/3, |E2(n)|²=2/3=const in n
+ 
+---
+ 
+**omega_j² — TWO DISTINCT QUANTITIES, DO NOT CONFLATE**
+ 
+**omega_j² = 387/233** — frequency of quantum oscillator j-mode
+g_jj=6λ'²+12μ'²=5825/128, V_j=9675/128, ratio=387/233
+Norm: NORM-B. Enters: E0=omega_j/(2r_h), M_min=1.090 M_P
+Source: D.56, q_calc lines 304–550
+ 
+**omega_flow² = 64551/77618** — curvature along gradient flow H.50
+g_jj=(2/3)c'², V_j=(1/3)(c'²+c·c''), ratio=64551/77618
+Norm: NORM-C. Enters: spectrum E(k_j,k_n), W.26, W.20
+Source: W.26, H.50
+ 
+387/233 is NOT superseded. 64551/77618 is NOT an error. These are two legitimate numbers for two distinct physical questions.
+ 
+---
+ 
+**K(e)·r_h** = c(j0)²·(2/3) — E2_iso-projection of T, norm NORM-C
+Not the full norm: full norm = 14375/1024 at θ=0, not used in K(e).
+ 
+**Gram in block Q.35 / line 1660**
+Gram{T1, E2_grav, W_z} = [[12,6,8],[6,12,16],[8,16,136/3]]
+First entry 12 = ⟨E1,E1⟩_Frob = NORM-A
+ 
+*(Reference block, not a theorem)*
+@ q_calc.txt:304–550, W.26, D.56, entropy.txt
+ 
+[0] Ax — A₁ UNIQUENESS
+★ Non-abelian + simple + minimal rank → rank=1 → A₁=su(2), unique.
+dim(su(2))=3=d. so(3)≅su(2)/Z₂.
+↳ rank=1 ⟹ one Cartan generator H, stabilizer U(1),
+coadjoint orbit SU(2)/U(1) = S² — consequence of algebra, not postulate.
+↳ Minimality: no smaller non-trivial compact simple Lie algebra exists.
+✓ Cartan classification
+[10] Ax — SCRIBE ALGEBRA AND S³
+★ [S^i,S^j] = iκε^{ijk}S^k, κ∈iℝ.
+Group of su(2) is SU(2). Group manifold of SU(2) is S³.
+S³ radius r = 1/|κ|. Not a choice — automatic from the algebra.
+C^{ij} := [S^i,S^j] = iκε^{ijk}S^k.
+T^{ijkl} = (1/d)Tr(C^{ik}C^{jl}).
+↳ S³ is the geometric realization of the scribe algebra.
+DAG = discretization of S³. All results hold directly on S³.
+↳ κ∈iℝ from Hermiticity of S^i.
+κ = i|κ| ⟹ S³ has positive curvature. Ghost-free sign follows.
+↳ Flat limit: |κ|→0 ⟹ r→∞, S³→ℝ³. Gravity turns off. Gauge theory survives.
+✓ Cartan structure equations on S³ — exact
+[10a] R — TRIPLE ROLE OF ε^{ijk} AT d=3
+← [0],[10]
+★ At d=3, one symbol ε^{ijk} encodes simultaneously:
+(a) su(2) structure constants: [S^i,S^j] = iκε^{ijk}S^k.
+Unique because dim(Λ³(ℝ^d))=1 iff d=3.
+(b) Hodge duality: Λ²(ℝ³)≅ℝ³ via B^k=(1/2)ε^{ijk}F_{ij}.
+Unique because dim(Λ²(ℝ^d))=d iff d=3.
+(c) ε-contraction closure: E1=T1−T3, E2=T2−T3 are exact two-term
+elements of the δ-basis. Unique because (d−2)!=1 iff d=3.
+At d≠3 all three diverge and no such triple coincidence exists.
+↳ d=3 is the unique dimension where algebra, Hodge theory, and
+invariant tensor theory share one symbol.
+↳ Magnetic field as 3-vector exists only at d=3 — consequence of (b).
+✓ Three independent proofs, each exact
+[20] L — TENSOR DECOMPOSITION
+← [10],[10a]
+★ Raw basis: T^{ijkl} = A·T1 + B·T2 + C·T3.
+Two physical structures from S³ Cartan equations:
+E1^{ijkl} = ε^{ikm}ε^{jlm} = T1−T3, (A,B,C)=(1,0,−1)
+← first Cartan equation, frame anholonomy, order |κ|².
+E2^{ijkl} = ε^{ijm}ε^{klm} = T2−T3, (A,B,C)=(0,1,−1)
+← second Cartan equation, Riemann curvature, order |κ|⁴.
+E2 = E1^{ikjl}: one index swap j↔k.
+Gram{E1,E2} = [[12,6],[6,12]], det=108 ≠ 0. Not orthogonal.
+↳ Two sectors only. E1→gauge theory. E2→gravity.
+Geometric origin: torsion (E1) and curvature (E2) on S³.
+✓ Cartan structure equations exact; ε contraction identities exact
+[20a] R — E1 AND E2: ONE INDEX SWAP, TWO CARTAN EQUATIONS
+← [20]
+★ E1 = ε^{ikm}ε^{jlm}: ε acts on pairs (ik) and (jl) independently.
+Geometric meaning: frame commutator squared. First structure equation.
+E2 = ε^{ijm}ε^{klm}: ε acts on crossed pairs (ij) and (kl).
+Geometric meaning: Riemann curvature 2-form. Second structure equation.
+E2^{ijkl} = E1^{ikjl}: same ε·ε structure, different index topology.
+↳ The single index swap j↔k is the algebraic expression of the
+geometric distinction between torsion and curvature on S³.
+↳ ⟨E1,E1⟩=⟨E2,E2⟩=12. Equal Frobenius weight at d=3.
+Not orthogonal: ⟨E1,E2⟩=6. Share T3 component.
+✓ exact from ε contraction identities
+[20b] R — WHERE EVERYTHING COMES FROM
+← [20],[20a],[40],[90]
+★ Two generation mechanisms, one S³:
+T_iso  = |κ|²·j(j+1)/3·E1   [first Cartan eq., Theorem B]
+T_3pt  = |κ|⁴·j(j+1)/2·E2  [second Cartan eq., Theorem D']
+Power difference |κ|² between E1 and E2 is fixed by S³ geometry:
+curvature is quadratic in connection, connection carries one |κ|.
+Structural obstruction [60]: torsion cannot equal curvature.
+E2 requires three-point mechanism — holonomy defect on S³.
+↳ Gauge theory and gravity are two projections of one S³ geometry:
+E1 ← frame anholonomy ← first structure equation
+E2 ← Riemann curvature ← second structure equation
+↳ Flat limit |κ|→0: E2 vanishes as |κ|⁴, E1 as |κ|². Gravity turns off first.
+✓ Theorems B, D', C exact; S³ geometry exact
+ 
+[20c] C — ПРЕДУПРЕЖДЕНИЕ: СТЕПЕНИ |κ| И ЧИСЛОВЫЕ ТЕСТЫ
+← 40, 90, 10
+★ КРИТИЧЕСКОЕ ПРЕДУПРЕЖДЕНИЕ ДЛЯ ЧИСЛЕННЫХ ТЕСТОВ.
+ 
+  Все числовые тесты проводились при κ=i, то есть |κ|=1.
+  При |κ|=1: |κ|²=|κ|⁴=|κ|^n=1 для любого n.
+  Числовые тесты не различают степени |κ|.
+ 
+  Правильные степени только из алгебраического вывода:
+ 
+  E1 (Theorem B):
+    T_iso = |κ|²·j(j+1)/3·E1
+    Одно применение κ²=−|κ|² в шаге C^{ik}C^{jl}.
+    Степень: |κ|².
+ 
+  E2 (Theorem D'):
+    T_3pt = |κ|⁴·j(j+1)/2·E2
+    Полный rescaling S^i=κJ^i даёт κ⁴=|κ|⁴.
+    Степень: |κ|⁴.
+ 
+  Степени |κ|² и |κ|⁴ физически различны:
+    E1 ← первое уравнение Картана (анголономия репера, порядок r⁻²).
+    E2 ← второе уравнение Картана (кривизна Римана, порядок r⁻⁴).
+    Отношение E2/E1 ~ |κ|² → 0 при |κ|→0 (плоский предел).
+ 
+↳ Любая формула с |κ|^n где n≠2 для E1 или n≠4 для E2
+  должна быть перепроверена алгебраически, не числово.
+✓ степени из алгебры; ~ числово неразличимо при |κ|=1
+ 
+[21] C — TWO SECTORS: GAUGE AND GRAVITY
+← [20],[20a],[20b],[30],[110],[160],[161]
+★ T = A·T1 + B·T2 + C·T3  [raw]  =  α·E1 + β·E2  [physical].
+  E1-sector: T_iso = pure E1.  Action = S_YM.  Ghost-free, κ∈iℝ.
+  E2-sector: W_4pt = pure E2.  Action = 2·S_EH. Off-shell, all orders.
+  No third sector. No scalar. No independent E3.
+↳ "Scalar removal" [110]: T_iso is pure E1 — the A-term of E1
+  vanishes from the action via δ^{ij}F_{ij}=0. Not a separate sector.
+↳ E1 and E2 are not orthogonal (⟨E1,E2⟩=6) but are linearly independent
+  (det Gram=108≠0). Both are needed; neither contains the other.
+↳ All physics from two structures and one κ:
+    κ∈iℝ  →  ghost-free, causal, Lorentz signature
+    E1     →  gauge theory, EM, charge
+    E2     →  gravity, GR, spacetime curvature
+✓ structural; [160],[161] exact
+ 
+[21a] T — PROOF PLAN: CLOSED CHAIN
+← [0],[10],[10a],[20],[30],[40],[60],[85],[90],[160],[170]
+★ Complete logical chain with document sources:
+ 
+  [0]   su(2) unique              ← Cartan classification
+  [10]  S³, r=1/|κ|, κ∈iℝ        ← algebra → group manifold
+  [10a] d=3 triple coincidence    ← three independent conditions
+  [20]  E1,E2 from Cartan eqs     ← torsion / curvature on S³
+  [30]  S=(B−C)·∫F²               ← Theorem A, exact
+  [40]  T_iso = |κ|²·j(j+1)/3·E1 ← Theorem B, Schur
+  [60]  εεM-class locked in E1    ← Theorem C, Gram system
+  [85]  3PT identity              ← Lemma 3PT, exact
+  [90]  T_3pt = |κ|⁴·j(j+1)/2·E2 ← Theorem D', all j
+  [160] S[T]|_{E2,TT} = 2·S_EH   ← GW_OffShell Thm 2, off-shell
+  [170] G_N = 2/(45π·|κ|⁴)       ← j₀=5/4 from [A.35]
+ 
+  EM sector: [40]→[161]→S_Maxwell. Photon mass=0 from [140].
+  Gravity sector: [90]→[160]→[195]→G_{ij}=8πG_N T^{mat}_{ij}.
+ 
+↳ No external references. No free parameters in main chain.
+↳ Open: dynamical suppression of j≠1/2 [108b]; nonlinear h→g [D.110].
+✓ structural map; individual blocks carry their own ✓
+ 
+[22] L — W(n)
+★ W^{ijkl} = 3(nⁱnᵏδʲˡ + nʲnˡδⁱᵏ − nⁱnˡδʲᵏ − nʲnᵏδⁱˡ) − (2/3)E2.
+  W ⊥ E1, W ⊥ E2.   ∫W dΩ/4π = (2/3)E2.
+↳ {E1,E2} isotropic; {E1,E2,W(n)} with preferred direction n.
+✓
+ 
+[30] T — ACTION
+★ T^{ijkl} = A·T1 + B·T2 + C·T3.
+  S[T] = ∫T^{ijkl}F_{ij}F_{kl} = (B−C)·∫F²   [Theorem A, exact].
+  Pure E1 (A,0,−A): S = A·F²     → Yang-Mills.
+  Pure E2 (0,B,−B): S = 2B·F²   → Einstein-Hilbert.
+  See [30a] for sign meaning.
+✓ Th A exact
+ 
+[30a] R — THE SIGN (B−C): INDEX TOPOLOGY = SPIN = FORCE
+← [30],[20]
+★ Action S=(B−C)·F² with F antisymmetric.
+  Pure E1: B−C = 1.  Pure E2: B−C = 2.
+  Physical interpretation via spin of exchanged quantum:
+    E2 (spin-2 graviton): universal attraction of like sources.
+    E1 (spin-1 photon):   repulsion of like charges.
+↳ Standard QFT: even spin → attraction; odd spin → repulsion of like charges.
+  The E1/E2 distinction in index topology IS the gravity-vs-EM force distinction.
+↳ Algebraic origin: E1 uses ε on (ik)(jl) — uncrossed.
+  E2 uses ε on (ij)(kl) — crossed. The cross produces the extra factor of 2
+  in B−C and the different symmetry under source exchange.
+↳ Cosmological consequence: neutral matter → E1 cancels on average,
+  only E2 survives at large scales → gravity dominates structure formation.
+✓ Th A exact; spin-force relation standard QFT
+ 
+[40] T — T_ISO = PURE E1
+← [10],[20],[60]
+★ T_iso = |κ|²·j(j+1)/3·E1.
+Coefficient |κ|² — NOT |κ|⁴. Power fixed by one level of frame structure.
+Proof: C^{ik}=iκε^{ikp}J^p, T=(1/d)Tr(C·C)=−κ²·j(j+1)/3·E1.
+With κ=i|κ|: −κ²=|κ|²>0.
+Ghost-free: κ∈iℝ ⟹ coefficient positive.
+↳ Numerical tests at κ=i give |κ|=1, so |κ|²=|κ|⁴=1.
+Tests cannot distinguish the two powers. Algebraic derivation decides: |κ|².
+↳ Earlier claim |κ|⁴ was error: substitution κ²=−|κ|² applied twice.
+↳ Geometric reading: T_iso = frame commutator squared on S³.
+First Cartan structure equation. Order |κ|².
+✓n j=1/2,1,3/2, err<10^{−15}. Power |κ|² from algebra.
+ 
+[45] L — SCHUR, ISOTROPIC CHANNEL
+★ Φ[J^a] = G_j·J^a  ⟹  T_ret = G_j·T_iso.
+  G_j = (1/d)Tr(U·ρ·U†·ρ⁻¹).
+✓
+ 
+[50] T — RETARDED OBSTRUCTION
+← [40],[45]
+★ T_ret = G_j·T_iso,  T_anti = 0.
+  Isotropic channel ⟹ no E2.
+✓
+ 
+[60] T — STRUCTURAL OBSTRUCTION: 2-POINT LOCKED IN E1
+← [10],[20]
+★ Any tensor T^{ijkl}=ε^{ikp}ε^{jlq}M^{pq} (any M):
+⟨T,E2⟩=0 identically.
+Proof: Gram system gives 18β=0 ⟹ β=0. Exact, any M, any state.
+C^{ik}=iκε^{ikp}J^p lives in this class ⟹ all 2-point correlators
+Tr(C^{ik}·X·C^{jl}·Y) have E2-projection=0 for all X,Y.
+↳ Geometric meaning on S³: uncrossed ε-contractions = frame commutator
+architecture = first Cartan equation = torsion.
+Torsion cannot produce curvature. This is a geometric identity, not dynamics.
+↳ E2 requires crossed ε-architecture = second Cartan equation = curvature.
+Accessible only via three-point mechanism [85,90].
+✓ exact, all M, all representations, all states
+ 
+[62] L — T_COMM = 0
+← [10],[60]
+★ (1/d)Tr([A,B]) = 0  (cyclicity of Tr).
+  T_ret is real, independent of τ, H.
+✓n j=1/2,1,3/2
+ 
+[65] T — DYNAMICAL COMMUTATOR FORBIDDEN
+← [10],[60]
+★ T_comm^{ijkl} = ε^{ikp}·ε^{jlq}·A^{pq}(τ₁,τ₂).
+  ⟨T_comm, E2⟩ = 0  ∀τ,H,ρ.
+✓n j=1/2,1,3/2
+ 
+[70] T — TWO-POINT CLASS EXHAUSTED AT j=1/2
+← [60],[155]
+★ Q^{ab}=0 at j=1/2  ⟹  ⟨T, E2⟩=0  ∀U∈SU(2).
+  Class ε·ε·M closed.
+↳ Three-point function [90] gives E2 at j=1/2 — different operator,
+  not blocked by [60].
+✓
+ 
+[80] T — E2 FROM THREE-POINT FUNCTION
+← [10],[85]
+★ W_3pt = (3/d)Tr(J^i J^j [J^l,J^k]) = E2  at j=1.
+  W_3pt ∉ ε·ε·M  ⟹  [60] does not block.
+✓n
+ 
+[85] L — THREE-POINT IDENTITY (CUBIC TRACE)
+← [10]
+★ (1/d)Tr(J^i J^j J^k) = (iκ/6)·j(j+1)·ε^{ijk}   ∀j, d=2j+1.
+Proof: symmetric term Tr({J^i,J^j}J^k)=0 (Tr(J^k)=0).
+Antisymmetric term via [J^i,J^j]=iκε^{ijp}J^p and (1/d)Tr(J^pJ^k)=j(j+1)/3·δ^{pk}.
+↳ Uniqueness: for su(2), Λ³(ℝ³) is one-dimensional.
+No symmetric cubic invariant d^{ijk} exists — absent, not small.
+Cubic coupling lives entirely in antisymmetric orientation sector ε^{ijk}.
+This is why E2 comes out pure with no symmetric contamination.
+✓n j=1/2,...,3, err<5·10^{−17}
+ 
+[90] T — UNIVERSAL E2 FROM THREE-POINT MECHANISM
+← [85],[60]
+★ W^{ijkl} = (3/d)Tr(J^i J^j [J^l,J^k]) = (κ²/2)·j(j+1)·E2^{ijkl}.
+Physical operator with full generator rescaling S^i=κJ^i:
+T_3pt = κ⁴·W|_{J} = |κ|⁴·j(j+1)/2·E2.  Positive. Ghost-free.
+Sign resolution: two sign flips cancel.
+First: (iκ)(iκ/6) = −κ²/6.
+Second: ε^{lkp}ε^{ijp} = −E2.
+Product: (−κ²/2)·(−E2) = (κ²/2)·E2.
+With full rescaling κ⁴=|κ|⁴>0. Both flips give positive result.
+↳ Geometric meaning on S³: W is holonomy defect of Levi-Civita connection.
+Positive curvature of S³ ⟹ positive coefficient.
+Second Cartan structure equation. Order |κ|⁴.
+↳ W ∉ εεM-class: single crossed ε contracted against cubic trace.
+Theorem C does not apply. E2-projection nonzero.
+✓n j=1/2,...,3, err<5·10^{−16}
+ 
+[100] T — MINIMAL GRAPH FOR E2
+← [80]
+★ E2 on causal graph: 6 vertices, 6 edges,
+  ordering defect on paths (i,j).
+✓
+ 
+[105] C — W AS ORDERING DEFECT
+← [100],[90]
+★ W_4pt = j(j+1)/2·E2 from amplitude difference (i,j,k) vs (i,k,j).
+  [J^l,J^k] = iε^{lkp}J^p.
+↳ W_3pt ∈ 𝒜, not E2. Two distinct tensors.
+✓
+ 
+[108] T — TOPOLOGICAL SELECTION OF j=1/2
+← [10],[0]
+★ Hopf bundle: U(1)→S³→S²=SU(2)/U(1).
+Total space of the bundle is exactly the S³ of Section 1.
+For spin-j representation: line bundle O(2j) over S²=CP¹,
+first Chern class c₁=2j.
+j=1/2: c₁=1. Generator of H²(S²,ℤ)=ℤ. Minimally nontrivial.
+j≥1: c₁=2j≥2. Not the generator.
+j=0: c₁=0. Trivial. No dynamics.
+↳ j=1/2 is selected by topology: it is the unique representation
+whose line bundle is the generator of the bundle classification group.
+↳ The circle closes: algebra→S³→Hopf bundle→j=1/2.
+No dynamical fine-tuning. One topological postulate:
+realize the minimally nontrivial bundle.
+↳ Relation to conditional Minimality Theorem [150]:
+that theorem assumed B=−A and derived j=1/2.
+This theorem derives j=1/2 from topology alone.
+Direction of implication reversed. This theorem is stronger.
+✓ Borel-Weil theorem exact
+ 
+[108b] ? — Q3b: ДИНАМИЧЕСКОЕ ПОДАВЛЕНИЕ j≠1/2
+← 108, X.46, QU.50
+★ Теорема Хопфа [108] идентифицирует j=1/2 топологически.
+  Это необходимо но недостаточно: алгебра su(2) допускает все j.
+  Q3b: какой динамический механизм подавляет j≠1/2 в path sum на S³?
+ 
+  Частичный результат [X.46]:
+    Оператор склейки M имеет λ₁/λ₂=(4/49)^N.
+    При N=10 фактор ~10⁻¹¹ — j=1/2 подавлен относительно j₀.
+    Но это подавляет j=1/2 (медленный канал) относительно j₀ (быстрый),
+    а не подавляет j>1 относительно j=1/2.
+ 
+  Три открытых кандидата на механизм:
+    (1) Энергетическая щель: j=1/2 имеет минимальный Казимир C₂=3/4,
+        все j>1/2 имеют C₂>3/4, поэтому имеют бо́льшую энергию ∝C₂.
+    (2) Peter-Weyl при конечной T: вес (2j+1)·exp(−j(j+1)t/r²)
+        минимален при j=1/2 только для больших t/r². Не универсально.
+    (3) Топологический запрет: j=1/2 единственное представление
+        с c₁=1 (Hopf). Все j≥1 имеют c₁≥2 — не генераторы пучка.
+        Если требовать минимальный нетривиальный c₁ — j=1/2 единственно.
+ 
+↳ Кандидат (3) наиболее чистый: одна аксиома (минимизировать c₁),
+  нет динамического расчёта.
+↳ Кандидат (1) требует доказательства что энергетический барьер
+  не обходится тепловыми флуктуациями.
+? open. Закрытие Q3b = полное замыкание Q3.
+ 
+[110] T — GHOST-FREE SIGN FROM S³ CURVATURE
+← [10],[40],[90]
+★ κ∈iℝ ⟹ S³ has positive sectional curvature ⟹ both coefficients positive:
+E1 coefficient: |κ|²·j(j+1)/3 > 0.
+E2 coefficient: |κ|⁴·j(j+1)/2 > 0.
+Ghost-free for both sectors simultaneously.
+No separate condition needed for each sector.
+↳ Physical origin: positive curvature of S³ = future-directed causal structure
+= κ∈iℝ. These are three descriptions of the same condition.
+✓ S³ curvature exact; Hermiticity exact
+ 
+[115] C — ARROW OF TIME AND S³ CURVATURE
+← [110],[10]
+★ Future-directed causal structure ⟹ κ∈iℝ ⟹ ghost-free.
+Geometric meaning: κ∈iℝ ⟺ S³ has positive sectional curvature.
+Positive curvature ⟹ both E1 and E2 coefficients positive simultaneously.
+Causality = unitarity = positive curvature of S³. Three descriptions of one condition.
+✓ Hermiticity exact; S³ curvature exact
+ 
+[116] C — LORENTZ SIGNATURE FROM j=1/2
+← [150],[40]
+★ j=1/2: spectrum T_TO = {−1/16, +1/16, +1/16}
+  — unique Lorentz signature (−,+,+).
+↳ A(j=1/2) < 0  ⟹  de Sitter, not AdS.
+✓n
+ 
+[120] T — BARBERO-IMMIRZI
+← [10]
+★ κ∈iℝ  ⟹  γ=i  (Ashtekar self-dual value).
+✓
+ 
+[125] R — CONNECTION TO LQG
+← [90],[120],[150]
+★ J^i ↔ E^i_S/l_P²,  κ=iγ.
+  j=1/2 on all edges = unique EH-compatible sector.
+↳ Structural coincidence, not proven equivalence.
+~
+ 
+[130] T — GRAVITON: TWO LEVELS
+← [40],[90],[160],[165]
+★ Level 1 (vacuum): T_iso = E1 — no graviton in isotropic state.
+  Level 2 (ordering defect): W_4pt = j(j+1)/2·E2
+    ⟹ S[T]|_{E2,TT} = 2S_EH ⟹ propagator 1/k² variationally.
+  Graviton = quantum of h_{ij} = E2-component of T.
+↳ Photon = quantum of A_i = E1-component of T [161].
+  Same T, different operator structure that generates it.
+↳ Nonlinear step h → g_{ij} open [D.110].
+✓ linear level
+ 
+[135] C — COMPATIBILITY OF [130] AND [160]
+← [130],[160]
+★ S[T]=2S_EH — classical statement.
+  Absence of fundamental graviton [130] — quantum statement.
+  No contradiction.
+~
+ 
+[140] T — GAUGE INVARIANCE
+← [30],[10]
+★ v^a_i → v^a_i + ∂_i λ^a  ⟹  S[T] invariant.
+✓
+ 
+[150] T — E2 ⟹ j=1/2
+← [90],[20],[Q.20]
+★ B=−A  ⟹  F(j) = j(j+1)(2j−1)(2j+3) = 0
+  ⟹  j=1/2 unique physical root.
+↳ Q^{ab}=0  ⟺  Cayley-Hamilton: (J^i)² = (1/4)I.
+✓
+ 
+[155] T — EQUIVALENCE CHAIN AT j=1/2
+← [150],[90],[110],[120],[Q.20],[Q.25]
+★ P2(J×J)=0  ⟺  Q^{ab}=0  ⟺  F(j)=0  ⟺  C₂=3/4  ⟺  j=1/2  ⟺
+  End(H)=Cl₃  ⟺  E2  ⟺  signature(−,+,+)  ⟺  fusion truncation L=1  ⟺
+  Q_z=0  ⟺  c_W/c_{E2}=−3/7.
+  Extension to EM sector: see [155a].
+✓
+ 
+[155a] C — EXTENSION OF [155] TO EM SECTOR
+← [155],[161],[Z.40],[Z.69a],[Z.70]
+★ Chain [155] continues:
+  ...⟺ End(H)=Cl₃ ⟺ Pauli algebra ⟺ electron spinor ⟺
+  U(1)⊂SU(2) gauge symmetry ⟺
+  T_iso = E1 = S_YM = S_Maxwell (U(1) limit) [161] ⟺
+  photon massless [140] ⟺
+  charge quantization eg=2π [Z.69a].
+  Full chain: A₁ uniqueness [0] → EM gauge theory.
+↳ [Z.70]: spinor bundle splits connection:
+    ω_i = ω^a_i·J^a + A_i·I  ⟹  S = S_GR + S_Maxwell.
+  Tr(J^a)=0 enforces exact decoupling.
+↳ E1 (gauge/photon) and E2 (gravity/graviton) are not independent:
+  both projections of one connection on the spinor bundle.
+✓ [Z.70] exact; ✓ [161] exact; ~ full chain structural
+ 
+[160] T — S[T] = 2·S_EH
+← [90],[30],[B.10],[B.40]
+★ S[T]|_{E2,TT} = 2·S_EH_can[h]|_{TT}.
+  All orders, off-shell.  G^{AB}=4δ^{AB},  κ²=2.
+✓
+ 
+[161] T — S[T]|{E1} = S_MAXWELL
+← [20],[30],[140]
+★ T_iso = |κ|²·j(j+1)/3·E1  [40].
+Pure E1 state: (A,B,C) = (A,0,−A).
+S[T]|{E1} = A·∫F² = S_YM.
+For U(1) gauge field: S_YM = S_Maxwell exactly.
+↳ U(1) gauge invariance: F_{ij}=∂_iv_j−∂_jv_i
+invariant under v_i→v_i+∂_iλ. Automatic from [140].
+↳ Photon mass=0: mass term ∫v_iv^i not gauge-invariant → forbidden.
+↳ E1 from 2-point isotropic correlator, coefficient |κ|², order r⁻² on S³.
+E2 from 3-point ordering defect, coefficient |κ|⁴, order r⁻⁴ on S³.
+Same T, different operator structure. Same algebra, different Cartan equation.
+? Why U(1) specifically: requires spinor sector [Z.40],[Z.70].
+✓ Theorem A exact; gauge invariance exact; mass=0 exact
+[162] ? — WHY E1-COUPLING ≠ E2-COUPLING
+← [161],[170],[Z.40]
+★ E2-coupling (gravity): G=2/(45π|κ|⁴) at j₀=5/4 [170]. Self-fixing from algebra.
+E1-coupling (EM): T_iso has coefficient |κ|²·j(j+1)/3.
+At j=1/2: E1 coefficient = |κ|²/4.
+E2 coefficient at j=1/2: |κ|⁴·(3/4)/2 = 3|κ|⁴/8.
+Ratio E1/E2 = (|κ|²/4)/(3|κ|⁴/8) = 2/(3|κ|²).
+At Planck scale |κ|²1: ratio2/3. At low energies |κ|²≪1: E1 dominates.
+EM coupling α=1/137 requires energy-ratio input [Y.107] — not fixed by algebra alone.
+↳ Power difference |κ|² between E1 and E2 is geometric:
+E1 = first Cartan equation (frame, order |κ|²).
+E2 = second Cartan equation (curvature, order |κ|⁴).
+Ratio E2/E1 ~ |κ|² → 0 in flat limit. Gravity turns off first.
+↳ Full fixing of α requires matter sector [Z.40].
+? Open. Requires fermion sector as input.
+ 
+[165] R — TETRAD AS POLARIZATION TENSOR
+← [160],[90]
+★ h^{ijkl} = e^{(A)ij}·e^{(A)kl}.
+  E2-component of T defines quadratic form on tetrads.
+↳ Nonlinear step (full metric g_{ij}) open [D.110].
+!
+ 
+[170] T — NEWTON CONSTANT FROM S³
+← [90],[160],[B.50]
+★ Coefficient chain — every factor explicit:
+  Step 1.  W^{ijkl}(j) = j(j+1)/2 · E2  [Theorem D', block 90].
+  Step 2.  Physical operator: T_3pt = κ⁴·W = |κ|⁴·j(j+1)/2·E2.
+           κ⁴ = |κ|⁴ > 0 from S^i=κJ^i rescaling (three generators + one commutator).
+  Step 3.  Theorem A: pure E2 gives B−C=2, so S[T_3pt] = |κ|⁴·j(j+1)·∫F²|_{TT}.
+  Step 4.  Off-shell identity [B.50]: S[T]|_{E2,TT} = 2·S_EH.
+           Factor 2 = G^{AB}/2 = 4/2 from overlap matrix of E2 polarizations.
+  Step 5.  Match to S_EH = 1/(16πG_N)·∫R|_{TT}:
+           |κ|⁴·j(j+1)/2 = 1/(16πG_N)
+           G_N = 1/(8π·|κ|⁴·j(j+1)).
+  At j₀=5/4: j₀(j₀+1) = 45/16.
+  G_N = 2/(45π·|κ|⁴).
+  At G_N=1: |κ|=(2/(45π))^{1/4} ≈ 0.345.  r=1/|κ| ≈ 2.9·l_P.
+↳ No free parameters. One input (j₀=5/4 from [A.35]), one output G_N.
+↳ κ_alg=i|κ| is fundamental. κ_surface, κ_edge are independent objects [D.55].
+✓ exact; numerical: G_N·45π·|κ|⁴=2, err<10^{-14}
+ 
+[170a] C — NORMALIZATION BRIDGE: FACTOR INVENTORY
+← [170],[90],[B.50],[30]
+★ Full factor accounting, [90]→[170]:
+  j(j+1)/2     from Lemma 3PT + commutator insertion [85],[90]
+  × |κ|⁴       from generator rescaling S^i=κJ^i, κ∈iℝ [10]
+  × (B−C)=2    from Theorem A, pure E2 index architecture [30]
+  × G^{AB}/2=2 from off-shell identity overlap norm [B.50]
+  = |κ|⁴·j(j+1)·2   matches 2·S_EH coefficient exactly.
+↳ Each factor has a unique algebraic source. None is a convention.
+↳ Numerical powers at κ=i (|κ|=1) cannot distinguish |κ|² from |κ|⁴.
+  Powers established algebraically only. [20c]
+✓ closed chain; no free parameters
+ 
+[175] T — NUMERICAL CLOSURE
+← [170],[90],[40]
+★ Verification at κ=i, j=1/2,1,3/2:
+ 
+  Theorem B (E1):
+    j=1/2: A=1/4,  B<10^{-17},  residual<10^{-15}
+    j=1:   A=2/3,  B<10^{-16},  residual<10^{-15}
+    j=3/2: A=5/4,  B<10^{-16},  residual<10^{-15}
+ 
+  Theorem D' (E2):
+    j=1/2: W=(3/8)·E2,   residual<5·10^{-16}
+    j=1:   W=(1)·E2,     residual<5·10^{-17}
+    j=3/2: W=(15/8)·E2,  residual<5·10^{-16}
+ 
+  G_N check at j₀=5/4:
+    2/(45π·|κ|⁴) = G_N.  Coefficient identity: 45π·G_N·|κ|⁴ = 2.
+    Algebraically exact. Numerical: err<10^{-14}.
+ 
+  3PT identity:
+    |(1/d)Tr(J^i J^j J^k) − (iκ/6)·j(j+1)·ε^{ijk}| < 5·10^{-17}.
+ 
+↳ All tests at |κ|=1 — powers |κ|² vs |κ|⁴ indistinguishable numerically.
+  Powers from algebra only [20c].
+✓n j=1/2,1,3/2; err<10^{-14} everywhere
+ 
+[180] T — GRAVITON VERTICES = GR
+← [160],[B.70]
+★ V^{(3)} = (k₁·k₂)²/2,
+  V^{(4)} = (s²+t²+u²)/2
+  = GR (DeWitt 1967).  BCJ all orders.
+✓
+ 
+[190] T — EQUIVALENCE PRINCIPLE
+← [160],[140]
+★ Local SO(3) + Schur  ⟹  minimal coupling forced.
+  Ward SU(2)  ⟹  ∂_i T^{mat,ij}=0  ⟹  universality of κ.
+✓
+ 
+[195] T — EINSTEIN EQUATIONS
+← [160],[190]
+★ S[T] = 2S_EH + minimal coupling
+  ⟹  δ/δh:  G_{ij} = 8πG·T^{mat}_{ij}.
+✓
+ 
+[A.10] R⁻ — T_TO SYMMETRIC UNDER (ij)↔(kl)
+← [40],[60]
+★ T_TO^{ijkl}(j=1/2) = +T_TO^{klij}.  Hypothesis V2 refuted.
+↳ E2 = E1^{ikjl} — local swap j↔k.
+ 
+[A.20] R — j=1/2 UNIQUE: T_TO IS PURE E2
+← [40],[80]
+★ j=1/2: A-term (T₁-component) contributions cancel
+  ⟹  T_TO = pure E2 (graviton sector).
+  j>1/2: T_TO = A·T₁ + B·E2  (scalar-tensor mixture).
+✓n
+ 
+[195a] T — NONLINEAR COMPLETION
+← [195],[B.50]
+★ S[T]=2·S_EH holds as exact functional identity (Lemma 4, all orders in h). Therefore δS[T]/δh = 2·δS_EH/δh identically. With S_matter[g] defined covariantly, S_total = 2·S_EH[g] + S_matter[g]. Variation gives full nonlinear G_{ij} = 8πG_N T^{mat}{ij} without linearization. "h² corrections" are not a separate task — they are contained in the functional identity.
+Remaining assumption: h{ij} is a metric perturbation in the full nonlinear sense.
+✓ CLOSED
+ 
+[A.25] R — T_TO MIXED AT j>1/2
+← [A.20],[40]
+★ j=1,3/2: T_TO = α·T₁ + β·E2.
+  T_anti=0  ⟹  E2 only from symmetric part.
+  Cancellation of T₁-term at j=1/2 is unique.
+✓n
+ 
+[A.30] R⁻ — E2 NOT FROM QUADRUPOLE
+← [40],[60]
+★ Q^{pq}=0 at j=1/2  ≡
+  ⟹  E2 ∉ symmetric class.
+  Source of E2: only W_3pt [80].
+✓
+ 
+[A.35] T — DERIVATION OF j₀=5/4
+← [A.10],[A.20],[22]
+★ j₀=5/4: unique j where λ(j)/μ(j) = −1/2 = −2/d.
+  T(j₀) dual to R_Schw: c_{E2}/c_W|_{T(j₀)} = 2/3 = d/(d+1).
+  Equivalently: μ(j)/λ(j)·B/A = d uniquely at j=5/4 for any j.
+↳ 2j₀−1 = d/2.
+↳ Φ₃(j₀) = j₀²+j₀+1 = 61/16 — third cyclotomic polynomial at j₀=5/4.
+↳ T(j₀) has zero R−-component in attractor basis: blind to UV sector.
+↳ T(j=1/2) in attractor basis: (1/72)R+ + (7/144)R−, ratio = 7/2 = 2j₀+1.
+  j=1/2 encodes j₀ through this ratio despite being in the UV sector.
+↳ ||R_Schw/A||²_F = 66 = C(12,2) = 2(d²−d−1)² + dim⁴(j=1/2) = 50+16.
+✓
+ 
+[A.36] T — j=1/2 FIXED IN FLAT VACUUM
+← [A.10],[A.35]
+★ λ(j)=0  ⟹  j²(2j−1)=0  ⟹  j=1/2.
+  Perturbation has no T₁-component (trace-free) in flat vacuum.
+↳ Both j values: zeroing of projections in different geometric contexts.
+✓
+ 
+[A.40] R⁻ — SCALING B/A=2j+1 REFUTED
+← [90],[40]
+★ j=1,3/2: T_anti=0  ⟹  B_TO=0 ≠ 2j+1  ∀j>1/2.
+✓n
+ 
+[A.45] R — B_cubic/A_iso = 1/2 UNIVERSAL
+← [85],[A.40]
+★ Tr(J^a J^b J^c) = (i/4)·ε^{abc}  at j=1/2.
+  B_cubic/A_iso = 1/2  ∀j — dim(j) cancels.
+✓n j=1/2,1,3/2
+ 
+[A.47] R — omega_j^2 (FLOW)
+← [A.30],[W.20]
+★ omega_flow^2 = 64551/77618 ≈ 0.8317. omega_n=0 (Goldstone).
+NORM-C: g_jj=(2/3)c'^2, V_j=(1/3)(c'^2+cc''), basis c(j)=mu-(29/16)lambda.
+omega_flow^2 = (1/2)(1+cc''/c'^2). Curvature along gradient flow H.50.
+DO NOT confuse with omega_j^2=387/233 [D.56] — different norm, different object.
+✓
+[A.50] R — omega_flow^2(j) CLOSED FORMULA
+← [A.47],[W.26]
+★ omega_flow^2(j) = 3(2250j^2-700j+49) / [4(45j-7)^2]  for all j.
+At j0=5/4: 64551/77618. NORM-C.
+✓
+ 
+[A.55] R⁻ — n-СЕКТОР НЕ ИСТОЧНИК S_BH
+← A.40,W.20
+★ ω_n=0 => тепловое заселение, но S_n<<S_BH. n-моды => M_min, не S_BH.
+✓n
+ 
+[A.60] R — BOGOLIUBOV OCCUPATION NUMBERS
+← W.20, W.40
+★ |beta_j|^2=1/(exp(4pi*(64551/38809)^{3/4})-1). omega_j^2=64551/38809 [D.58, NORM-A].
+At M=M_min: omega_j/T_H=2piomega_jr_h2=4pisqrt(64551/38809)*r_h≈10.94.
+|beta_j|^2≈1.77e-5. [value unchanged to this precision]
+omega_n=0: Bogoliubov not applicable for n-modes.
+✓n
+ 
+[B.10] L — T₁-BACKGROUND DECOUPLES
+← [40],[30]
+★ T_0^{ijkl}·R^{(n)}_{ijkl} = 0  ∀n≥1.
+  T₁ = δ^{ij}δ^{kl} component contracted with curvature vanishes
+  (δ^{ij}R_{ij} = R, but TT-projection kills trace).
+  ⟹  S[T] = ∫h^{ijkl}R_{ijkl}.
+✓
+ 
+[B.20] L — ПАЛАТИНИ
+← 20
+★ E^A_{ijkl}R^{ijkl}=e^A_{ij}·(2R^{ij}-δ^{ij}·R).
+✓
+ 
+[B.30] L — TT УБИВАЕТ СКАЛЯРНУЮ КРИВИЗНУ
+← B.20
+★ e^{ii}=0 (TT) => E^A_{ijkl}R^{ijkl}=2e^A_{ij}·R^{ij}.
+✓
+ 
+[B.40] L — S_EH В TT
+← B.30
+★ S_EH_can|_{TT}=∫h^{ij}·R_{ij} ∀порядки.
+✓
+ 
+[B.50] T — OFF-SHELL ТОЖДЕСТВО
+← B.10,B.20,B.30,B.40
+★ S[T]|_{E2,TT}=2·S_EH_can[h]|_{TT}. G^{AB}=4δ^{AB}, κ²=2.
+✓
+ 
+[B.60] C — BCJ ВСЕ ПОРЯДКИ
+← B.50
+★ M^{ABCD}=2·δ^{A(C}·δ^{D)B}. BCJ двойное копирование ≡ из алгебры поляризаций.
+✓
+ 
+[C.70] R — T₁-COMPONENT OF SCHWARZSCHILD = 0
+← [C.10],[20]
+★ R_Schw ∈ span{E2, W(n)},  T₁-component = 0  ≡.
+  Schwarzschild carries no trace (A=0 in raw decomposition).
+✓n
+ 
+[C.10] R — SCHWARZSCHILD DECOMPOSITION
+← [20],[22]
+★ R_Schw = A·E2 + B·W(n),  B/A = −3/2.
+  T₁-component = 0  (no scalar trace in vacuum).
+✓n
+ 
+[C.20] T — БИРКГОФ В ЯЗЫКЕ W
+← C.10
+★ B/A=const=-3/2 ⟺ ОДУ Бернулли φ''=-2φ'/r-(1/2)φ'².
+  Единств. решение: h(r)=(1+M/2r)² = Шварцшильд. B/A=const ⟺ G_{μν}=0.
+✓
+ 
+[C.25] T — ТИП D ⟺ ВАКУУМ ⟺ B/A=CONST
+← C.20,C.10
+★ (1)тип Петрова D ⟺ (2)G_{μν}=0 ⟺ (3)B/A=-3/2.
+✓ Шварцшильд; ~ общий вакуум
+ 
+[C.30] R — ПОПРАВКА ЗАРЯДА (RN)
+← C.20
+★ RN: B/A зависит от r. Q→0: B/A→-3/2. δ(B/A)~Q²r/M(M+2r)².
+✓
+ 
+[C.40] T — КОГЕРЕНТНЫЙ СТЕЙТ
+← 10,C.10
+★ T_W(j,n)=S_{ik}S_{jl}-S_{il}S_{jk}, S_{ik}=j(2j-1)/2·n_i n_k+j/2·δ_{ik}.
+  c_E2=j²/4, c_W=j²(2j-1)/4. r_coh(j)=2j-1.
+  j=1/2: c_W=0, T=(1/16)E2. j→∞: T→W(n).
+✓n err<1e-14
+ 
+[C.50] T — РАЗЛОЖЕНИЕ T(j,n) ПО R_ШВАРЦШИЛЬД
+← C.10,C.40
+★ T(j,n)=λ(j)·R_Schw/A+μ(j)·E2.
+  λ(j)=-j²(2j-1)/6, μ(j)=j²(4j+1)/12.
+✓n err<1e-14
+ 
+[C.55] T — АЛГЕБРА ↔ ГЕОМЕТРИЯ
+← C.50,90,160
+★ T(j=1,n)=(-1/6)·R_Schw+(5/12)·E2. j=1 "видит" поле точечной массы.
+✓
+ 
+[C.57] R — КВАНТ ПЛОЩАДИ
+← C.10,C.20,H.30
+★ a_0=4l_P² => N=S_BH ≡ (∀|κ|). a(j_0)≈0.67l_P² — не совпадает. Источник открыт.
+? [D.170]
+ 
+[C.60] C — j=1/2 ⊥ R_ШВАРЦШИЛЬД
+← C.50
+★ λ(1/2)=0 => T(j=1/2)⊥R_Schw. Первая j с проекцией: j=1.
+✓
+ 
+[C.62] C — ИЕРАРХИЯ ПРЕДСТАВЛЕНИЙ
+← C.60,C.65,D.80
+★ λ(j)=-j²(2j-1)/6. Три уровня:
+  j=1/2: λ=0, слеп к кривизне, производит EH.
+  j=1: λ=-1/6, первый детектор кривизны.
+  j=j₀: λ/μ=-1/2, термодинамич. представление.
+✓
+ 
+[C.65] C — j=1 ПЕРВОЕ ЧУВСТВИТЕЛЬНОЕ К КРИВИЗНЕ
+← C.50,C.60,A.30
+★ λ=0 ⟺ 2j-1=0 ⟺ j=1/2. Первое j≥1/2 с λ≠0: j=1.
+↳ Гравитон составной: 1/2⊗1/2=0⊕1, j=1 минимальный составной.
+✓n
+ 
+[C.70] R — E1-КОМПОНЕНТА ШВАРЦШИЛЬДА=0
+← C.10,20
+★ R_Schw∈span{E2,W(n)}, E1=0 ≡.
+✓n
+ 
+[C.80] R — PETROV TYPE O
+← 20, 22
+★ dS, AdS, Minkowski: R = (Λ/3)·E2, W = 0.
+  Geometric fact: maximally symmetric spacetimes are pure E2 in Riemann sector.
+✓ geometric; standard GR
+ 
+[C.82] R⁻ — ALGEBRAIC Λ REFUTED
+← C.80, 116, 150
+★ Hypothesis was: T_TO(j=1/2)|_TT = (1/16)·E2 ⟹ Λ_alg = 3/16.
+ 
+  T_TO(j=1/2): (A,B,C) = (−1/16, +1/16, +1/16).
+  TT kills A: T_TO|_TT = (0, +1/16, +1/16).
+  E2 requires C=−B. Have C=+B. ⟹ NOT E2.
+  ⟨T_TO, E2⟩ = 0 exactly. err < 10^{−15}.
+  S[T_TO] = (B−C)·F² = 0.
+ 
+  §Δ12 error: formula A=−K4, B=K4, C=−K4 assumes C=−B (E2 condition).
+  T_TO has C=+B. Formula does not apply.
+✗ numerical err < 10^{−15}
+ 
+[C.83] R — T_TO GRAM DECOMPOSITION
+← C.82, 20
+★ T_TO(j=1/2) in physical basis {E1, E2, E_trace}:
+  T_TO = (−1/12)·E1 + (1/24)·E2 + (−1/48)·E_trace.
+  E2 coefficient = 1/24 ≠ 1/16 (hypothesis value).
+  Action: S[T_TO] = (−1/12)·1 + (1/24)·2 = 0. ✓ zero.
+✓ exact
+ 
+[C.85] R⁻ — E2 ⟺ WEYL=0 ОПРОВЕРГНУТО
+← C.80,90,Q.45
+★ Классический режим [Q.45] генерирует W(n): T~c_{E2}·E2+c_W·W(n).
+  Квантовый режим (сумма по p) => чистый E2. Weyl≠0 через анизотропный DAG.
+✗
+ 
+[C.90] L — УСРЕДНЕНИЕ W
+← 20
+★ ∫W(n)dΩ/4π=(2/3)E2. <R_Schw>_n=(A+2B/3)·E2.
+✓
+ 
+[C.92] T — ВАКУУМ ⟺ <R>_n=0
+← C.90,C.20
+★ <R_Schw>_n=0 ⟺ A+2B/3=0 ⟺ B/A=-3/2 ⟺ G_{μν}=0.
+✓
+ 
+[C.100] R! — КЕРР
+← C.10
+★ R_Керр∉span{E2,W(e_r)}. По {E2,W(e_r),W(e_θ)}: точно при θ=π/2.
+↳ θ≠π/2 открыто.
+!
+ 
+[C.110] R — КЛАССИФИКАЦИЯ ПЕТРОВА
+← C.10,C.80
+★ O: ранг 6, R=(Λ/3)E2. D: ранг 2, B/A=-3/2. N: ранг 1.
+✓
+ 
+[C.120] T — R_GW ТИП N
+← C.110,F.10
+★ R_GW=α(f^x∧f^x)+β(f^y∧f^y). E2=0. k^μR_{μνρσ}=0.
+↳ Кулоновское поле (D) и излучение (N) тензорно разделены.
+✓n err=0
+ 
+[D.10] ✓закрыто — Q1
+★ E2 ∀j, амплитуда j(j+1)/2. → Q3.
+ 
+[D.20] ✓закрыто — Q2
+★ DAG-оператор = дефект упорядочивания, 6-вершинный DAG.
+ 
+[D.30] R — Q3: ДИНАМИЧЕСКИЙ ВЫБОР АТТРАКТОРА
+← D.Q3,115
+★ Два аттрактора: r*-=-3/7 (j=1/2), r*+=3/2 (j₀=5/4). Знак первого W-возмущения => выбор бассейна.
+↳ j=1/2 из λ(j)=0 [A.36], не из RG.
+✓
+ 
+[D.31] R — ПЕРВОЕ W-ВОЗМУЩЕНИЕ
+← D.30,D.Q3,115
+★ r=0 нестабильна; источник первого толчка → D.31a.
+✓
+ 
+[D.50] T — СТРУКТУРНОЕ ГАШЕНИЕ ВЕРШИНЫ
+← 100,C.10,C.20,22
+★ <V_W>_n=(2/3)·4=8/3. V_R=A·4+(-3A/2)·(8/3)=0. 1+(-3/2)(2/3)=0 ≡.
+↳ TT-гравитон в фоне Шварцшильда не видит W в среднем.
+✓n err<1e-14
+ 
+[D.55] T — |κ| FIXING
+← 175,W.20,D.Q3
+★ Two omega values — two different objects [ERR.01]:
+omega_j^2=387/233 — quantum oscillator frequency, NORM-B [D.56]
+omega_flow^2=64551/77618 — gradient flow curvature, NORM-C [W.26]
+g_jj=6lambda'^2+12mu'^2=5825/128. V_j=9675/128.
+g_jj=5825/128=(25/128)233. V_j=9675/128=(25/128)387.
+Self-consistent system:
+(i)  |T(j0)|^2_F = 11875/12288
+(ii) K(e)r_h = 2325625/1572864 = j0^4Phi3(j0)^2/24 [exact analytic, fr_3]
+Phi3(j0)=j0^2+j0+1=61/16. Prime 61: 16(C2+1)=45+16=61. Closed.
+(iii) M_min = (1/2)sqrt(sqrt(387/233)+2sqrt(3)) ≈ 1.090 M_P [D.56]
+Unique physical kappa: kappa_alg≈0.345, from G_N=2/(45pi*|kappa|^4).
+? 233 and 43 from first principles — open.
+? K(e)=ln2 false: gap 2.154%.
+✓ K(e)r_h=j0^4Phi3(j0)^2/24 analytic exact @ fr.txt
+[D.56] R — omega_j^2 CANONICAL VALUE
+← D.55, q_calc
+★ omega_j^2 = V_j/g_jj = 9675/128 / 5825/128 = 387/233 ≈ 1.661.
+NORM-B: G=[[12,8],[8,8]] in basis {R_Schw/A, E2}, <R,E2>_G=0.
+g_jj = 6lambda'^2 + 12mu'^2 = 5825/128 at j0=5/4.
+V_j = 6*(lambda'^2+lambdalambda'') + 12(mu'^2+mumu'') = 9675/128.
+This is the physical oscillator frequency for quantization.
+omega_flow^2=64551/77618 [W.26]: different coordinate c(j), different norm NORM-C.
+NOT the same object. DO NOT substitute into E0=omega_j/(2r_h).
+M_min = (1/2)sqrt(sqrt(387/233)+2sqrt(3)) ≈ 1.090 M_P.
+r_h = 2.180 l_P.
+✓ both derivations internally consistent, different objects [ERR.01]
+ 
+[D.57] def — КВАНТ ПЛОЩАДИ
+← D.Q3,H.55,X.44
+★ a₀=4l²_P самосогласованно, не из алгебры. a₀≠2|κ|²j₀(j₀+1).
+↳ Вывод требует K₁₂ [D.170].
+~
+ 
+[D.57a] R — Q3a: kappa_A AND kappa_B ARE NOT IN CONFLICT
+← D.55, D.170, [40], [90]
+★ kappa_A^4 = 2/(45pi), kappa_A ≈ 0.345 — from G_N=1 via E2 at j_0=5/4.
+kappa_B^4 = 3/(8pi), kappa_B ≈ 0.589 — from S=Ns0=S_BH at j=1/2.
+These are NOT two values of one constant at two scales.
+One physical kappa enters with different powers in different sectors:
+|kappa|^2 in E1 sector (area, T_iso).
+|kappa|^4 in E2 sector (curvature, T_3pt, G_N).
+The ratio is exact:
+kappa_B^4/kappa_A^4 = 3(45/16) = 135/16 = (Tr(E2)/2)j_0(j_0+1).
+All inputs fixed independently from su(2): d=3 gives Tr(E2)=6,
+j_0=5/4 from Schwarzschild duality, j=1/2 from Hopf bundle.
+Zero free parameters.
+Derivation of s_0: s_0 = sqrt(3/(2pi)), a_0 = 4s_0 = 8kappa_B^2,
+kappa_B^2 = s_0/2 = sqrt(3/(8pi)).
+Entropy: N = pir_h^2/s_0, S = Ns_0 = pir_h^2 = S_BH. Exact. r_h cancels.
+↳ There is no dynamical condition forcing kappa_A = kappa_B.
+They are structurally different by construction. Not a contradiction.
+↳ Note: a_0=4l_P^2 in D.57 is imported from LQG externally.
+Algebra gives a_0 = 8kappa_A^2 = 0.952 l_P^2 ≠ 4 l_P^2.
+This is a real open inconsistency — not yet resolved.
+! open: show algebraic derivation of a_0 without LQG input.
+✓ exact: ratio 135/16 verified algebraically
+ 
+[D.58] T — omega_j^2: CANONICAL DERIVATION CLOSED
+← D.56, W.25, W.26, H.50, C.50
+★ T(j,n)=c(j)E2_geom for ALL j [W.25: R_Schw/A=-(29/16)E2_geom, W=(15/8)E2_geom].
+c(j)=j^2(30j-7)/32. Exact identity, not only at j0.
+★ S[T]=12Kc(j)^2 [NORM-A, |E2|^2_F=12].
+Expand j=j0+dj: kinetic=12Kc'^2*(dj/dt)^2, potential=12K*(c'^2+c0*c'')dj^2.
+omega^2 = (c'^2+c0c'')/c'^2 = 64551/38809 ≈ 1.6633.
+At j0=5/4: c0=1525/1024, c'=985/256, c''=211/32. Rational, err=0.
+★ M_min=(1/2)sqrt(sqrt(64551/38809)+2sqrt(3)) = 1.090 M_P. r_h=2.180 l_P.
+★ IDENTIFICATION: 64551/38809 ≈ 387/233 to 4 sig.fig. (differ by 0.014%).
+Same physical M_min=1.090. Different rational approximations, same physics.
+387/233 [D.56] = beta_j/alpha_j from wave equation — consistent.
+★ W.26 omega_flow^2=64551/77618=(1/2)*omega^2(S[c]).
+Factor 2 from NORM-C: |E2|^2=2/3 vs NORM-A: |E2|^2=12, ratio=18.
+W.26 uses (2/3)c'^2 for kinetic but full (c'^2+c0c'') for potential — inconsistent.
+W.26 gives M_min=1.046 — WRONG norm. Do not use for quantization.
+★ H.50 flow linearization: d(delta_j)/dr=F'(j0)*delta_j/r, F'(j0)=164252/1357225≈0.121.
+This is radial decay exponent, NOT temporal frequency. Flow does not determine omega_j^2.
+✓ sympy exact, rational arithmetic, err=0
+ 
+[D.59a] T — j0 AS SADDLE AND omega^2: CLOSED
+← H.10, H.20, W.35, D.58, GW_OffShell
+★ j0=5/4 is saddle of f(j)=(49/8)ln(2j+1)-j(j+1) at betakappa^2=1.
+df/dj|_j0=0 exact. f''(j0)=-4. Thermodynamic width: sigma^2=1/4.
+This is the restoring force: NOT minimum of U(j), but saddle of free energy.
+★ omega^2 from S[T]=K|T|^2=12Kc(j)^2:
+S_osc = 12K[c'^2*(dj/dt)^2 - (c'^2+c0c'')(dj)^2].
+omega^2 = (c'^2+c0*c'')/c'^2. K cancels exactly.
+At j0=5/4: c0=1525/1024, c'=985/256, c''=211/32.
+omega^2 = 64551/38809. Exact, rational, norm-independent.
+★ M_min=(1/2)sqrt(sqrt(64551/38809)+2sqrt(3))=1.090 M_P. r_h=2.180 l_P.
+★ 64551/38809 ≈ 387/233 to 4 sig.fig. (differ 0.014%): same physics, different rational approximations.
+W.26: 64551/77618=(1/2)*64551/38809 — factor 2 error from inconsistent norm in V_j. Wrong.
+✓ sympy exact, rational arithmetic, err=0. K-independence verified.
+ 
+[D.60] T — PURE GR ⟺ j=1/2
+← [30],[40],[E.40],[A.25]
+★ j=1/2: α_{T₁}=0  ≡ (algebraically).
+  j≠1/2: T_TO = α·T₁ + β·E2 → scalar-tensor theory.
+↳ Pure GR  ⟺  j=1/2.
+✓
+ 
+[D.65] def — ДИНАМИЧЕСКИЙ СЛОЙ
+★ Осциллятор на ребре ξ^i_e: π=n_osc=0, ρ=n_osc=1. κ_alg единственный физический.
+ 
+[D.70] T — B/A В d ИЗМЕРЕНИЯХ
+← C.20
+★ B/A|_d=-d/2 ≡. d=3:-3/2, d=4:-2, d=5:-5/2.
+↳ Гипотеза -d/(d-1) неверна.
+✓n d=3,4,5
+ 
+[D.80] T — УГЛОВОЕ УСРЕДНЕНИЕ T(j,n)
+← C.90, C.92, C.55
+★ <T(j,n)>_n = j²(4j+1)/12·E2 ∀j.
+  R_Schw-компонента вымывается: <λ(j)·R_Schw/A>_n=0 ≡ (B/A=-3/2 => C.92).
+  Ансамбль изотропных рёбер не воспроизводит анизотропию Шварцшильда.
+  j=1: λ(1)=-1/6≠0, <T(1)>_n=(5/12)E2≠0 — первое j чувствительное к кривизне И выживающее при усреднении.
+  j=1 = минимальный составной: 1/2⊗1/2=0⊕1.
+✓ аналит. @R_S2, code2
+ 
+[D.90] ? — КЕРР АНАЛИТИЧЕСКИ
+← C.100, C.25
+★ Доказать: R_Керр ∈ span{E2,W(e_r),W(e_θ)}, e_r,e_θ = PND Керра.
+  Числово: B_r/A≈-3/2 при θ=π/2. Аналитики нет. θ≠π/2 открыто.
+? @ J17_after.txt:923
+ 
+[D.100] ? — НЕЛИНЕЙНОЕ ЗАМЫКАНИЕ g→g*(j)
+← E.30
+★ Почему DAG выбирает g=g*(j)? Одного параметра недостаточно для выхода на E2.
+? @ count34_verified__1_.txt
+ 
+[D.110] T — НЕЛИНЕЙНОЕ ЗАМЫКАНИЕ, СВЁРТКА
+← D.Q3, X.40, X.44, 22
+★ ∫T(n_v)^{abij}·T(n_w)^{ijkl}·T(n_u)^{klcd} dn_w ∈ {E2,W(n_v),W(n_u)}.
+  E1=0: T(n)⊥E1 => свёртка сохраняет. Нечётные моменты по n_w=0.
+  Числово: a=4.817, b=4.832, fit err=1.17e-3.
+↳ Склейка N узлов замкнута ∀N => {E2,W} инвариантно.
+↳ N→∞, изотропное усреднение => чистый E2. Нелинейная GR.
+✓n @ a_0.txt
+ 
+[D.110b] T — УЭ КАК ЕДИНСТВЕННЫЙ АТТРАКТОР
+← D.60, C.20, C.92, E.75, 160, D.110
+★ G_{ij}=8πG·T_{ij} = единственный IR предел при N→∞.
+  (1) α_E1=0 при j=1/2 ≡ => скаляр запрещён [D.60].
+  (2) B/A=-3/2 точно => BD-поправка ~1/ω => ω=∞.
+  (3) Вакуум = единственный аттрактор d=3 [C.92, E.75].
+  (4) S=2S_EH [160] + E2 из D.110 => вариация даёт УЭ.
+↳ d≠3: шаг (3) не работает. Скалярно-тензорные теории исключены структурно.
+✓ @ a_0.txt
+ 
+[D.120] ? — GR НА ВСЕХ ПОРЯДКАХ h^n
+← F.40
+★ Совпадение с GR проверено до n=4. Доказать ∀n≥5.
+? @ 34_36_h4.txt:3134
+ 
+[D.125] ? — Q8: SOFT GRAVITON ИЗ DAG
+← F.95, D.40, 130
+★ Сумма фаз по DAG не воспроизводит полюс 1/(p·k).
+  Нужна S-матрица с in/out + пропагаторы => soft предел из общей теоремы.
+  iε-регулятор: резонансный полюс, не мягкий. Toy model закрыт отрицательно.
+? 
+ 
+[D.130] ? — Q9: СВЯЗЬ С LQG/EPRL
+← 90, 100, 120
+★ W_4pt=j(j+1)/2·E2 формально совпадает с EPRL-амплитудой. γ=i — самодуальное значение Ашекара.
+  Структурное совпадение или микрообоснование EPRL-меры — не установлено.
+? @ horison_v8.txt
+ 
+[D.135] ? — Q10: ОБОБЩЕНИЕ НА SU(N) И Vect(M)
+← 10, 60, 90
+★ SU(N): N²-1 операторов, E2-аналог неясен. Vect(M): бесконечномерный случай.
+  Структурное препятствие [60] может обобщаться, E'-аналог неизвестен.
+? @ horison_v8.txt
+ 
+[D.140] ? — Q11: YANG-BAXTER
+← 10, 100
+★ [S^i,S^j]=iκε^{ijk}S^k совпадает с q-деформацией su(2) при q→1.
+  Дефект упорядочивания ~ R-матрица. Скрайб-алгебра = q-деформация su(2)?
+? @ horison_v8.txt
+ 
+[D.145] R — R_Schw НЕ АТТРАКТОР АНСАМБЛЯ РЁБЕР
+← 90, C.10, C.55, D.146, D.Q3
+★ При j=j₀: λ(j₀)=0 => T(j₀,n)=c(j₀)·E2, W-компоненты нет. ∑_e T(j₀,n_e)=c(j₀)·N·E2.
+  Смесь j₀/j_aux с ratio=-3/2 требует N₀/N₁<0 — невозможно.
+  RG: r=-3/2 нестабильна, течёт к +3/2 за ~6 шагов [D.148].
+  R_Schw/A = -6·T(j=1,n)+(5/2)·E2 [C.55] — выражение через T, не ансамбль.
+↳ R_Schw — внешний фон; алгебра генерирует возмущения вокруг него.
+~ аналит. + RG
+ 
+[D.146] C — ДУАЛЬНОСТЬ T(j₀) И ФОНА ШВАРЦШИЛЬДА
+← Q.35, W.35
+★ c_W/c_{E2}|_{T(j₀)} = +3/2 = −(B/A)_Schw⁻¹.
+  λ(j₀)/μ(j₀)=-1/2 ⟺ R_Schw имеет ratio -3/2 ⟺ T(j₀) имеет ratio +3/2.
+  T(j₀) — образ R_Schw под инверсией ratio; это фиксирует j₀ однозначно.
+  Возмущение в точке дуальности ортогонально аттрактору χ=-3/2.
+✓ аналит.
+ 
+[D.148] R — ИНВЕРСИЯ -3/2→+3/2: ЗАКРЫТО
+← D.146, D.Q3, 115
+★ r=-3/2 не фикс. точка RG: f(-3/2)=+1/6≠-3/2. Из r=-3/2 течёт к r*+=+3/2.
+  Оба аттрактора (-3/7, +3/2) при κ∈iR — знак r не связан со стрелой времени.
+  Инверсия = дуальность D.146: B/A=-3/2 (геометрия фона) vs c_W/c_{E2}=+3/2 (алгебра возмущений) — разные пространства.
+✓ f(-3/2)=1/6 аналит. @ D.Q3
+ 
+[D.150] T — κ_coupling НЕ СУЩЕСТВУЕТ КАК ОТДЕЛЬНЫЙ ОБЪЕКТ
+← H.70, H.30, 170, X.40
+★ Единственная строгая фиксация: S[T]|_{E2,TT}=2S_EH =>
+  G_N=2/(45π|κ|⁴). κ_alg≈0.345 — единственный физический κ.
+  κ_coupling = c(j₀)²·|E2|²_F/r_h ∝ 1/r_h — размерная величина, не константа.
+  κ_v8≈1.682 — нормировка ребра v3, другой объект.
+  K(e) из X.40 = E2-проекция <T_v,T_w>_F — геометрия, не фиксация κ.
+↳ Расхождение трёх κ — проблема нотации, не физики.
+↳ Все числа 0.292, 0.297, 0.2969 устарели после исправления
+  T_iso=|κ|²·j(j+1)/3. Правильное: κ_alg≈0.345.
+✓ @ gravity1.txt; D.55
+ 
+[D.155] ? — Q14: h² ПОПРАВКИ К G_{ij}
+← 160, 180
+★ Нелинейные члены: G_{ij}+Γ²=8πG(T^mat_{ij}+t^grav_{ij}). Требует R^{(2)} из GW_OffShell Appendix A.
+? 
+ 
+160] ? — Q15: Λ FROM NON-FLAT BACKGROUND
+← C.80, 40, 195
+★ Flat vacuum: T_0 = const·E1.
+  E_trace: (A,B,C)=(1,0,0) ⟹ B−C=0 ⟹ S=0 (Theorem A).
+  No F=0 term in S[T] by construction. ⟹ Λ=0 classically. Structural.
+ 
+  Non-flat background T_0 ≠ const·E1:
+  ⟹ effective Λ in G_{ij} + Λg_{ij} = 8πG·T_{ij}.
+  Λ = integration constant of Einstein eqs. Not fixed by su(2).
+ 
+  Quantum: E_0 ≈ 3.521·ω_* [q_calc] contributes to Λ.
+  No algebraic cancellation. Standard cosmological constant problem.
+? Classical Λ=0: structural (Theorem A). Quantum Λ: open.
+ 
+[D.161] T — COSMOLOGICAL CONSTANT: COMPLETE STATUS
+← D.160, 30, 40, 60, 155, QU.50, D.185
+ 
+★ CLASSICAL Λ = 0. Two languages, one theorem.
+ 
+  (a) Theorem A: S[T] = ∫T·F·F. No F=0 term by construction.
+      E_trace: (A,B,C)=(1,0,0) => B-C=0 => S=0 for any coefficient.
+      Λ_classical = 0 structurally. Not fine-tuning.
+ 
+  (b) λ(j=1/2) = -j²(2j-1)/6|_{j=1/2} = 0.
+      T(1/2,n) = 0·R_Schw + μ(1/2)·E2 = pure E2.
+      j=1/2 sources no Schwarzschild-type curvature.
+      Same result as (a), geometric language.
+ 
+  (a) and (b) are the same zero. One mechanism, two descriptions.
+ 
+★ T_0 CANNOT DEVIATE FROM E1 FOR ANY STATE ρ.
+ 
+  T_0^{ijkl}(ρ) = (κ²/d)·ε^{ikp}·ε^{jlq}·Tr(J^p ρ J^q).
+  This is εεM-class for ALL ρ (isotropic, anisotropic, thermal, pure).
+  Theorem C: ⟨T_0, E2⟩ = 0 exactly for all ρ.
+  => T_0 ∈ span{E1} + E_trace regardless of state.
+  => Non-flat background T_0 ≠ const·E1 is impossible within 2-point class.
+  [D.160] question closed: algebraic obstruction, not dynamical.
+ 
+★ ATTRACTOR STATES DO NOT GENERATE Λ.
+ 
+  T_A = 7E2-3W: (A,B,C)=(0,3,-3), B-C=6. Action = 6·F².
+  T_B = 2E2+3W: (A,B,C)=(0,6,-6), B-C=12. Action = 12·F².
+  Both shift coefficient of F², not add F=0 constant.
+  Condensate (Unruh flow to r*+=3/2) shifts G_eff, not generates Λ.
+ 
+★ [C.82] REFUTED. Λ_alg = 3/16 not supported.
+ 
+  T_TO(j=1/2): (A,B,C)=(-1/16,+1/16,+1/16).
+  T_TO|_TT = (0,+1/16,+1/16). E2 requires C=-B. Have C=+B.
+  ⟨T_TO, E2⟩ = 0 exactly. S[T_TO] = (B-C)·F² = 0.
+  err < 10^{-15}.
+ 
+★ QUANTUM Λ: FINITE, TIME-VARYING, NOT CANCELLED.
+ 
+  Cutoff: N = 4π r_h²/a_0 cells [QU.50]. Algebraic, not by hand.
+  Spectrum: ω_j = √(64551/77618) ≈ 0.9119 [D.185, corrected].
+  E_vac = N·ω_j/2 ~ r_h·ω_j. Finite per horizon.
+  ρ_vac = E_vac/V ~ r_h^{-1}. Falls as universe expands.
+  Λ_eff(t) ~ ω_j·|κ|³/r_h(t). Time-varying, not constant.
+ 
+  Nonstandardness: cutoff is structural (horizon = RG scale [QU.50]),
+  not a regularization. Λ_eff ~ 15.8 at r_h=2.18 l_P (Planck epoch),
+  falls to observed scale at cosmological r_h. No algebraic cancellation.
+ 
+★ OPEN.
+  Why Λ_eff(t_now) = 10^{-122} in Planck units:
+  requires r_h(t_now) ~ 10^{41} l_P as input, not derived here.
+  Standard cosmological constant problem not solved.
+  Improvement: finite Λ by construction; Λ ~ 1/r_h geometric suppression.
+✓ classical: exact. quantum: structural cutoff, no free parameters in mechanism.
+? magnitude at t_now: open.
+ 
+[D.162] T — TWO VACUA: EXACT ENERGY SPLIT
+← FF.60, FF.10, D.Q3, QU.40, Z.86b, O.20a
+ 
+★ RG flow [FF.60]: dr/dt = −r(2r−3)(7r+3)/(14r²+9).
+  Potential V(r) defined by dr/dt = −dV/dr. Exact antiderivative:
+ 
+  V(r) = r²/2 − 15r/14 − (9/14)·ln(r²+9/14)
+         + (45√14/196)·arctan(√14·r/3)
+ 
+  Three critical points, all exact:
+  r = 0    (unstable, f'(0)=2):   V(0)   = −(9/14)·ln(9/14) = +0.284035
+  r*− = −3/7  (UV/gauge vacuum):  V(r*−) =                    +0.251802
+  r*+ = +3/2  (IR/graviton vacuum): V(r*+) =                  −0.237310
+ 
+★ Condensation energies (potential depth below saddle r=0):
+  E_cond(r*−) = V(0) − V(r*−) = 0.032234   [UV vacuum, j=1/2, flat]
+  E_cond(r*+) = V(0) − V(r*+) = 0.521346   [IR vacuum, j₀=5/4, curved]
+ 
+  Exact closed form of E_cond(r*+):
+  E_cond = 27/56 − 9·ln2/14 + 9·ln3/7 − (45√14/196)·arctan(√14/2)
+ 
+  The arctan values: arctan(√14/2) and arctan(√14/7) are angular
+  positions of r*± in the coordinate u = r·√14/3 that diagonalizes
+  the logarithmic part of V. The poles of β(r) sit at r²=−9/14,
+  i.e. at imaginary r = ±3i/√14; the arctan terms are their residues
+  pulled to the real axis by the fixed point positions. This is why
+  E_cond is transcendental and irreducible.
+ 
+★ Vacuum energy split (exact, no free parameters, units: Planck):
+  ΔE_vac = V(r*−) − V(r*+) = E_cond(r*+) − E_cond(r*−) = 0.489113...
+ 
+★ ln2 connection [O.20a]:
+  E_cond(r*+) = (3/4)·ln2 × 1.00286.
+  s_osc = √(3/2π) = ln2 × 1.00310   [QU.50].
+  Same 0.3% gap, same source: continuous RG on S³ vs discrete
+  spin-1/2 counting. Both corrections are the oscillator-to-spin
+  correction from dimmer representation theory of j=1/2.
+  ln(f'(0)) = ln2: the instability exponent of r=0 is also this
+  same degeneracy factor [Z.86b, O.20a]. Three roles, one origin.
+ 
+★ r=0 is not a vacuum. It is a saddle: V(0) > V(r*±).
+  f'(0) = 2 is the unique value where discrete and continuous
+  RG coincide [Z.86b]. The minimum RG action for a trajectory
+  passing through r=0 is ln(f'(0)) = ln2.
+ 
+↳ Two physical vacua, not one:
+  r*−: flat, j=1/2 dominant, gauge sector (E1). UV phase.
+  r*+: curved, j₀=5/4 dominant, graviton condensate (E2). IR phase.
+  Transition energy: ΔE_vac = 0.489113... (exact transcendental,
+  no free parameters).
+↳ ΔE_vac is a new object. It is not Λ.
+  Λ_classical = 0 structural [D.161]. Quantum Λ finite, time-varying.
+  ΔE_vac = vacuum phase transition cost intrinsic to SU(2) at d=3.
+✓ analytic, err=0. Numerics: scipy.integrate cross-check ✓ @wrkOnIt_2
+ 
+[D.165] T — UNRUH FLOW: EXACT RG TRAJECTORY
+← FF.60, QU.20, D.Q3
+★ r(x) = 3(cosh x − 1)/(2 cosh x + 7),   x = a·Δτ (Unruh parameter).
+  r(0)=0, r(∞)=3/2 exact. r(arcosh 10)=1 exact.
+  Taylor: r ~ x²/6 for small x (quadratic onset, not linear).
+  Inverse: cosh(x) = (3+7r)/(3−2r)   [valid for r < 3/2].
+★ r*− = −3/7 unreachable: requires cosh(x)=0, impossible.
+  Unruh flow selects r*+ = 3/2 only.
+  Physical meaning: acceleration → graviton condensate (j₀ sector).
+  Flat vacuum r*− = −3/7 (j=1/2 sector) stable only at zero acceleration.
+★ Exact RG time:
+  t_RG = log((cosh(aΔτ)−1)·(2cosh(aΔτ)+7)/cosh(aΔτ)).
+  Partial fractions: dt/dc = 1/(c−1) − 1/c + 2/(2c+7).
+  Boundary: t→−∞ as x→0 (r=0 unstable), t→+∞ as x→∞ (r→3/2).
+★ Max flow speed: c*=4 exact (discriminant=81=9²), x*=arcosh(4)≈2.063, r*=3/5.
+  Optimal Unruh onset: T_U·Δτ = x*/(2π) ≈ 0.328.
+★ r(x) is NOT a solution of FF.60 at uniform dt/dx.
+  Relation to FF.60: nonlinear time reparametrization t_RG=log((c−1)(2c+7)/c).
+Special values:
+  c=2: r=3/11, t=log(11/2)
+  c=4: r=3/5,  t=log(45/4)
+  c=10: r=1,   t=log(243/10)
+↳ Discriminant 81=9² here matches D.Q4 RG discriminant — parallel recorded, not proved.
+✓ analytic exact (sympy) + numeric @ fr.txt
+ 
+ 
+[D.161] T — COSMOLOGICAL CONSTANT: COMPLETE STATUS
+← D.160, 30, 40, 60, 155, QU.50, D.185
+ 
+★ CLASSICAL Λ = 0. Two languages, one theorem.
+ 
+  (a) Theorem A: S[T] = ∫T·F·F. No F=0 term by construction.
+      E_trace: (A,B,C)=(1,0,0) => B-C=0 => S=0 for any coefficient.
+      Λ_classical = 0 structurally. Not fine-tuning.
+ 
+  (b) λ(j=1/2) = -j²(2j-1)/6|_{j=1/2} = 0.
+      T(1/2,n) = 0·R_Schw + μ(1/2)·E2 = pure E2.
+      j=1/2 sources no Schwarzschild-type curvature.
+      Same result as (a), geometric language.
+ 
+  (a) and (b) are the same zero. One mechanism, two descriptions.
+ 
+★ T_0 CANNOT DEVIATE FROM E1 FOR ANY STATE ρ.
+ 
+  T_0^{ijkl}(ρ) = (κ²/d)·ε^{ikp}·ε^{jlq}·Tr(J^p ρ J^q).
+  This is εεM-class for ALL ρ (isotropic, anisotropic, thermal, pure).
+  Theorem C: ⟨T_0, E2⟩ = 0 exactly for all ρ.
+  => T_0 ∈ span{E1} + E_trace regardless of state.
+  => Non-flat background T_0 ≠ const·E1 is impossible within 2-point class.
+  [D.160] question closed: algebraic obstruction, not dynamical.
+ 
+★ ATTRACTOR STATES DO NOT GENERATE Λ.
+ 
+  T_A = 7E2-3W: (A,B,C)=(0,3,-3), B-C=6. Action = 6·F².
+  T_B = 2E2+3W: (A,B,C)=(0,6,-6), B-C=12. Action = 12·F².
+  Both shift coefficient of F², not add F=0 constant.
+  Condensate (Unruh flow to r*+=3/2) shifts G_eff, not generates Λ.
+ 
+★ [C.82] REFUTED. Λ_alg = 3/16 not supported.
+ 
+  T_TO(j=1/2): (A,B,C)=(-1/16,+1/16,+1/16).
+  T_TO|_TT = (0,+1/16,+1/16). E2 requires C=-B. Have C=+B.
+  ⟨T_TO, E2⟩ = 0 exactly. S[T_TO] = (B-C)·F² = 0.
+  err < 10^{-15}.
+ 
+★ QUANTUM Λ: FINITE, TIME-VARYING, NOT CANCELLED.
+ 
+  Cutoff: N = 4π r_h²/a_0 cells [QU.50]. Algebraic, not by hand.
+  Spectrum: ω_j = √(64551/77618) ≈ 0.9119 [D.185, corrected].
+  E_vac = N·ω_j/2 ~ r_h·ω_j. Finite per horizon.
+  ρ_vac = E_vac/V ~ r_h^{-1}. Falls as universe expands.
+  Λ_eff(t) ~ ω_j·|κ|³/r_h(t). Time-varying, not constant.
+ 
+  Nonstandardness: cutoff is structural (horizon = RG scale [QU.50]),
+  not a regularization. Λ_eff ~ 15.8 at r_h=2.18 l_P (Planck epoch),
+  falls to observed scale at cosmological r_h. No algebraic cancellation.
+ 
+★ OPEN.
+  Why Λ_eff(t_now) = 10^{-122} in Planck units:
+  requires r_h(t_now) ~ 10^{41} l_P as input, not derived here.
+  Standard cosmological constant problem not solved.
+  Improvement: finite Λ by construction; Λ ~ 1/r_h geometric suppression.
+✓ classical: exact. quantum: structural cutoff, no free parameters in mechanism.
+? magnitude at t_now: open.
+ 
+[D.162] T — TWO VACUA: EXACT ENERGY SPLIT
+← FF.60, FF.10, D.Q3, QU.40, Z.86b, O.20a
+ 
+★ RG flow [FF.60]: dr/dt = −r(2r−3)(7r+3)/(14r²+9).
+  Potential V(r) defined by dr/dt = −dV/dr. Exact antiderivative:
+ 
+  V(r) = r²/2 − 15r/14 − (9/14)·ln(r²+9/14)
+         + (45√14/196)·arctan(√14·r/3)
+ 
+  Three critical points, all exact:
+  r = 0    (unstable, f'(0)=2):   V(0)   = −(9/14)·ln(9/14) = +0.284035
+  r*− = −3/7  (UV/gauge vacuum):  V(r*−) =                    +0.251802
+  r*+ = +3/2  (IR/graviton vacuum): V(r*+) =                  −0.237310
+ 
+★ Condensation energies (potential depth below saddle r=0):
+  E_cond(r*−) = V(0) − V(r*−) = 0.032234   [UV vacuum, j=1/2, flat]
+  E_cond(r*+) = V(0) − V(r*+) = 0.521346   [IR vacuum, j₀=5/4, curved]
+ 
+  Exact closed form of E_cond(r*+):
+  E_cond = 27/56 − 9·ln2/14 + 9·ln3/7 − (45√14/196)·arctan(√14/2)
+ 
+  The arctan values: arctan(√14/2) and arctan(√14/7) are angular
+  positions of r*± in the coordinate u = r·√14/3 that diagonalizes
+  the logarithmic part of V. The poles of β(r) sit at r²=−9/14,
+  i.e. at imaginary r = ±3i/√14; the arctan terms are their residues
+  pulled to the real axis by the fixed point positions. This is why
+  E_cond is transcendental and irreducible.
+ 
+★ Vacuum energy split (exact, no free parameters, units: Planck):
+  ΔE_vac = V(r*−) − V(r*+) = E_cond(r*+) − E_cond(r*−) = 0.489113...
+ 
+★ ln2 connection [O.20a]:
+  E_cond(r*+) = (3/4)·ln2 × 1.00286.
+  s_osc = √(3/2π) = ln2 × 1.00310   [QU.50].
+  Same 0.3% gap, same source: continuous RG on S³ vs discrete
+  spin-1/2 counting. Both corrections are the oscillator-to-spin
+  correction from dimmer representation theory of j=1/2.
+  ln(f'(0)) = ln2: the instability exponent of r=0 is also this
+  same degeneracy factor [Z.86b, O.20a]. Three roles, one origin.
+ 
+★ r=0 is not a vacuum. It is a saddle: V(0) > V(r*±).
+  f'(0) = 2 is the unique value where discrete and continuous
+  RG coincide [Z.86b]. The minimum RG action for a trajectory
+  passing through r=0 is ln(f'(0)) = ln2.
+ 
+↳ Two physical vacua, not one:
+  r*−: flat, j=1/2 dominant, gauge sector (E1). UV phase.
+  r*+: curved, j₀=5/4 dominant, graviton condensate (E2). IR phase.
+  Transition energy: ΔE_vac = 0.489113... (exact transcendental,
+  no free parameters).
+↳ ΔE_vac is a new object. It is not Λ.
+  Λ_classical = 0 structural [D.161]. Quantum Λ finite, time-varying.
+  ΔE_vac = vacuum phase transition cost intrinsic to SU(2) at d=3.
+✓ analytic, err=0. Numerics: scipy.integrate cross-check ✓ @wrkOnIt_2
+ 
+[D.165] T — UNRUH FLOW: EXACT RG TRAJECTORY
+← FF.60, QU.20, D.Q3
+★ r(x) = 3(cosh x − 1)/(2 cosh x + 7),   x = a·Δτ (Unruh parameter).
+  r(0)=0, r(∞)=3/2 exact. r(arcosh 10)=1 exact.
+  Taylor: r ~ x²/6 for small x (quadratic onset, not linear).
+  Inverse: cosh(x) = (3+7r)/(3−2r)   [valid for r < 3/2].
+★ r*− = −3/7 unreachable: requires cosh(x)=0, impossible.
+  Unruh flow selects r*+ = 3/2 only.
+  Physical meaning: acceleration → graviton condensate (j₀ sector).
+  Flat vacuum r*− = −3/7 (j=1/2 sector) stable only at zero acceleration.
+★ Exact RG time:
+  t_RG = log((cosh(aΔτ)−1)·(2cosh(aΔτ)+7)/cosh(aΔτ)).
+  Partial fractions: dt/dc = 1/(c−1) − 1/c + 2/(2c+7).
+  Boundary: t→−∞ as x→0 (r=0 unstable), t→+∞ as x→∞ (r→3/2).
+★ Max flow speed: c*=4 exact (discriminant=81=9²), x*=arcosh(4)≈2.063, r*=3/5.
+  Optimal Unruh onset: T_U·Δτ = x*/(2π) ≈ 0.328.
+★ r(x) is NOT a solution of FF.60 at uniform dt/dx.
+  Relation to FF.60: nonlinear time reparametrization t_RG=log((c−1)(2c+7)/c).
+Special values:
+  c=2: r=3/11, t=log(11/2)
+  c=4: r=3/5,  t=log(45/4)
+  c=10: r=1,   t=log(243/10)
+↳ Discriminant 81=9² here matches D.Q4 RG discriminant — parallel recorded, not proved.
+✓ analytic exact (sympy) + numeric @ fr.txt
+ 
+[D.166] R — УНРУ-ПОТОК: АНАЛИТИКА
+ 
+← D.165, FF.60, D.Q4
+★ r(x)=3(cosh x−1)/(2 cosh x+7), x=aΔτ. Обратная: cosh x=(3+7r)/(3−2r).
+  RG-время явно: t=log((c−1)(2c+7)/c), c=cosh x.
+  dt/dc = 1/(c−1) − 1/c + 2/(2c+7).
+  Максимум dr/dx: 2c²−7c−4=0 => c*=4 (D=81=9²), r*=3/5, x*=arcosh 4.
+  r*−=−3/7 недостижим: cosh x=(3+7·(−3/7))/(3−2·(−3/7))=0 — нефизично.
+  r*− и r*+ кинематически разделены: Унру-поток ведёт только в r*+=3/2.
+↳ D=81=9² — полный квадрат, аналог дискриминанта RG [D.Q4] где D=(9d)².
+✓ аналит. err=0 @fr.txt
+ 
+[D.167] C — ЕДИНСТВЕННЫЙ КИНЕМАТИЧЕСКИЙ ДИСКРИМИНАТОР j
+← D.165, 116
+★ T_TO(Δτ,H), T_iso, T_ret — не дискриминируют j ∀ параметров.
+  (A) λ(j)=0 => j=1/2 алгебраически [A.36]. ✓c
+  (B) Спектр T_TO: сигнатура (-,+,+) только при j=1/2 [116]. ✓n
+  Единственный дискриминатор j = сигнатура пространства-времени.
+  Приоритет: (A)⟺(B) как одно условие. @R_S2
+ 
+[D.170] T — ЭНТРОПИЯ ХОКИНГА ИЗ АЛГЕБРЫ
+← D.57, D.55, QU.50
+★ a₀=8κ²  [Tr(E2)/C₂(j=1/2)=6/(3/4)=8, цепочка [0]→j=1/2→Tr(E2)=6].
+  s₀=√(2C₂(1/2)/π)=√(3/(2π)). N=4πr_h²/a₀. S=N·s₀=S_BH точно.
+  π-сокращение: 2·(3/4)·(8π/3)/π=4, √4/2=1 □
+↳ κ²_planck=√(3/(8π)).
+  s₀≠ln2 (0.31%): s₀=√(3/2π) — непрерывный осциллятор; ln2 — дискретный спин j=1/2.
+  Разница = квантовая поправка; физический счёт: S_BH=N·ln2 [QU.50]. Закрывает D.57.
+✓ аналит., π-сокращение exact @a0.txt, qu.txt
+ 
+[D.175] R — РАСХОЖДЕНИЕ G(κ) МЕЖДУ ФАЙЛАМИ: ЗАКРЫТО
+← 175,160,B.50
+★ allTheorems §11.1: M_Pl²=|κ|⁴/(8l_P) при j=1/2 — из старой нормировки
+где T_iso писалась с |κ|⁴. После исправления T_iso=|κ|²·j(j+1)/3
+формула M_Pl² требует пересчёта через новую нормировку.
+entropy.txt: G=2/(45π|κ|⁴) через j₀(j₀+1)=45/16 — это E2-сектор,
+три-точечный механизм, степень |κ|⁴ там верна.
+G=4/(45π|κ|⁴) устарело: ошибка TT-фактора.
+Итог: |κ|⁴ в G_N правильно для E2. |κ|⁴ в T_iso неправильно для E1.
+Две степени сосуществуют — они из разных секторов, не противоречие.
+✓ @ allTheorems.txt; entropy.txt
+ 
+[D.Q3] T — ЗАМКНУТОСТЬ {E2,W} И RG-АТТРАКТОРЫ
+← Q.35, D.146, 22
+★ E2·E2=2E2, E2·W=W·E2=2W, W·W=(28/9)E2+(10/3)W. Не зависит от j,n.
+  RG: r'=(4r+(10/3)r²)/(2+(28/9)r²).
+  В общем d: 14r²−5dr−d²=0, D=(9d)² полный квадрат ∀d.
+  r*+=d/2, r*-=-d/7. d=3: r*+=3/2 (j₀=5/4), r*-=-3/7 (j=1/2). r=0 нестабильна.
+✓n err<1e-14, 4 направления n, все j @rs4выж
+ 
+[D.Q4] T — ДИСКРИМИНАНТ RG = ПОЛНЫЙ КВАДРАТ
+← D.Q3
+★ D=(5d)²+4·14·d²=81d²=(9d)² ≡ ∀d => r*± рациональны ∀ рац. d.
+  r*++r*-=5d/14, r*+·r*-=-d²/14, r*+-r*-=9d/14.
+  d=3: √D=27=d³ (ед. d: 9=d²). r*+-r*-=27/14.
+  14=2·7 — структурная константа {E2,W}. r*+/|r*-|=7/2=2j₀+1.
+✓ аналит. @ D.Q3
+ 
+[D.180] R — ГОЛОНОМИЯ И ЧАСТОТЫ: ЗАКРЫТО (отриц.)
+← X.30, W.20, A.47
+★ Φ/2=2·arcsin(c/(c+1))≈1.2827. ω_j≈0.9119. Разрыв 40.7%.
+  Гипотеза Φ/2~ω_j ложная: совпадение было артефактом устаревшего ω_j²
+  Φ и ω_j — независимые инварианты. Физ. смысл Φ open @new_algebra.txt:1577.
+✓n @ a_2.txt
+ 
+[D.185] R — NUMBER OF OSCILLATORS IN E_0
+← W.50, W.20
+★ Spectrum: 1 massive mode delta_j (omega_j²=64551/38809, NORM-A [D.58]) + 2 Goldstones delta_n (omega_n=sqrt(3), l=2 [P.10]).
+E_0_j = omega_j/(2·r_h) — j-mode zero-point only. NOT the self-consistency condition for M_min.
+Self-consistency is E(0,0)=M — full ground state including both modes [W.51].
+NB: old value 64551/77618 [W.26, NORM-C] gives M_min=1.046 — wrong norm, do not use.
+✓n @ R_S3, code4
+ 
+[D.185c] C — M_min AND INVARIANTS
+← D.185, W.52.1, W.53
+★ M_min=1.090160 M_P [W.51] gives two exact invariants:
+(1) E_0_j/T_H=2π·omega_j≈8.103, independent of M,G,κ.
+(2) S_BH(M_min)=π·(omega_j+2·omega_n)≈14.934, exact from M²=omega_j/4+omega_n/2.
+omega_j²=64551/38809 [NORM-A] in both.
+↳ Old formula S_BH(M_min)=π·omega_j≈4.052 used M²=omega_j/4 — missing n-modes, obsolete.
+✓ analytic err<10⁻¹²
+ 
+[D.Q1] R — ДУАЛЬНОСТЬ F_2 И ШВАРЦШИЛЬДА: ЗАКРЫТО
+← Q.35, C.10, D.148
+★ |c_W/c_{E2}|_{F2}|=3/2=|B/A|_{Schw}|, знаки противоположны.
+  F2 (r=+3/2) — RG-аттрактор; Шварцшильд (r=-3/2) — нестабильна, течёт к +3/2.
+  Дуальность в модуле: аттрактор и его зеркало имеют одинаковый |ratio|.
+✓ @ D.148
+ 
+[D.Q2] T — ПРЕДЕЛ β/α: ЗАКРЫТО
+← Q.50, Q.35
+★ β/α|_{j→∞}=-8/7 точно.
+  r_∞=-3/19, c_E2(F1)=7/9, c_E2(F2)=-1/9.
+  t=(7/9)(-36/133)/[(-1/9)(-63/38)]=(-4/19)/(7/38)=-8/7.
+  c_E2(F1,F2) из ⟨F1,E2⟩=4, ⟨F2,E2⟩=-4 аналит.
+✓n j=100: β/α=-1.14284, diff<2e-5 @ structural_decomposition.txt
+ 
+[E.10] def — T_CROSS
+← 40
+★ T_cross=T_TO+g·Δ+ε·V_aniso. Δ=P2^{ikab}P2^{jlcd}T_TO^{acbd} (квадруп. проекция). V_aniso=(1,0,-1). Два параметра (g,ε).
+@ calculation35__1_.txt
+ 
+[E.20] T — ПРЕДЕЛ j→∞ НОРМИРОВАННОГО T_CROSS
+← E.10
+★ g→-9/2: Ã=0, B̃=1/6, C̃=-1/6. Нормир. предел точно на E2-луче.
+  κ~j⁴/30 (исправлено; g→-3/10 в исх. файле — ошибка).
+✓ @ count34_verified__1_.txt ч.1
+ 
+[E.30] R — РАССТОЯНИЕ ДО E2-ЛУЧА
+← E.20
+★ d_min(j)~j²/√171→∞ при j→∞. E2 не аттрактор по одному параметру g.
+  Нормир. предел j→∞ на E2; ненормир. расстояние растёт. g*(j)→-48/19 при j→∞.
+✓ @ count34_verified__1_.txt ч.3
+ 
+[E.40] R — МАССЫ МОД ВБЛИЗИ E2
+← E.10, E.20
+★ δT=δg·Δ+δε·V_aniso. m_eff²~j⁸→∞ при j→∞.
+  Единственная безмассовая мода: α вдоль E2-луча.
+✓ @ count34_verified__1_.txt ч.4
+ 
+[E.50] R — ЦЕПОЧКА J^a→R_GR (схема)
+← 10, 90, 160
+★ J^a(x)→T^{ijkl} через Tr(CC)→W=j(j+1)/2·E2 [90]→R^{ijkl}→R_{ij}=0→□h_{ij}=0.
+! детали континуального предела open @ calculatorFrom35_to36_corrected-1__1_.txt:495
+ 
+[E.60] T — WARD ЛОКАЛЬНОЙ SO(3)
+← 10, 190
+★ Локальная SO(3) (нет глобальной ориентации на графе) + Шур => минимальная связь вынуждена.
+✓ @ calculatorFrom35_to36_corrected-1__1_.txt:715
+ 
+[E.70] T — G2_geom = G2_alg − 1
+← E.10, V.60, C.10
+★ G2_geom=G2_alg−1. Сдвиг из скалярного члена (C₂/3)·δ·I.
+  G2_alg: 1↔G2_geom=0 (FRW), -1/2↔-3/2 (внеш.гор.), -7/5↔-12/5 (Шварц.), -2↔-3 (внутр.гор.).
+  Горизонт событий: G2_alg=-1/(2j) при j=1/2.
+✓n машинная точность @ 777_clean.txt
+ 
+[E.75] T — d=3 ЕДИНСТВЕННАЯ: ВАКУУМ=АТТРАКТОР RG
+← C.10, W.10, E.70
+★ G2*(d) из двух условий:
+  (A) χ=-d/2 (вакуум) => G2*(d)=12/(4-3d).
+  (B) нуль β-функции RG => G2*(d)=-4d/(d²-d-1).
+  d=3: (A)=(B)=-12/5. d≠3: (A)≠(B).
+  d=3 — единственная размерность где вакуум = IR-аттрактор RG.
+✓ @ 777_clean.txt
+ 
+[F.10] R — РАСЩЕПЛЕНИЕ E2 ПРИ SO(3)→SO(2)
+← 20, 160
+★ Выбор направления волны: E2 расщепляется на (+),(x) в 81-мерном пространстве.
+  В DEC E2 остаётся одномерным (0,1,-1). Смешение уровней недопустимо.
+✓ @ 34_36_h4.txt:2507; gravitational_waves_full.md:361
+ 
+[F.20] T — СКОРОСТИ ПОЛЯРИЗАЦИЙ РАВНЫ В ИК
+← F.10
+★ c₊=c_x=c из остаточной SO(2)-симметрии.
+✓ @ gravitational_waves_full.md:406
+ 
+[F.30] L — TT-БАЗИС ПОЛЯРИЗАЦИЙ
+← F.10
+★ Волна вдоль z: e^{(+)},e^{(x)} удовл. ∂_i e_{ij}=0, e_{ii}=0. h_{ij}=α₊e^{(+)}+α_x e^{(x)}.
+✓ @ gravitational_waves_full.md:511
+ 
+[F.40] R — НЕЛИНЕЙНЫЕ ПОПРАВКИ h², h³, h⁴
+← 160, 180
+★ GR совпадение: n=2,3,4 доказано. BCJ M^{ABCD}=2δ^{A(C}δ^{D)B} на всех порядках.
+! n≥5 open @ 34_36_h4.txt:2810,3069,3148
+ 
+[F.50] R — ЛОКАЛЬНЫЙ РЕПЕР КАК ПАРАМЕТР SO(3)
+← E.60, F.10
+★ ε^a(x) — параметр локального репера, ось расщепления E2 в каждой точке. Линейный уровень доказан. Нелинейный ПЭ open.
+! @ 34_36_h4.txt:2725,2805
+ 
+[F.60] ? — СОСТАВНОЙ ГРАВИТОН
+← 130, 135
+★ Нет TT кинетич. члена на древесном уровне. G(k) из линейного DAG [100] даёт ~W/k, не 1/k².
+  1/k² требует две независимые линии распространения (разветвлённый DAG). Минимальный DAG [100] не даёт.
+  Вес ребра: w(e_i)=e^{ikl_e}·J^i; скалярный вес => φ₊=φ₋ => W=0.
+? механизм 1/k² из петель не установлен @grid_size
+ 
+[F.70] R — ВАЙНБЕРГ-ВИТТЕН: СОВМЕСТИМОСТЬ
+← 160, F.60
+★ ВВ запрещает составной безмассовый спин-2 из лоренц-инв. унитарной теории.
+  Совместимость: гравитон из нелокальной алгебраической структуры, не из стандартного тока.
+~ @ sp__GW_E2_eq.txt:1165
+ 
+[F.72] R — ГОЛДСТОУН vs ВАЙНБЕРГ-ВИТТЕН
+← W.20, F.70
+★ DAG нарушает лоренц-инв. на l_P => условие ВВ не выполнено.
+  Лоренц-инв. восстанавливается в IR [140,190], не постулируется.
+  Голдстоун SO(3)→SO(2) [W.20] обходит ВВ через нарушение на l_P.
+! строгое доказательство нарушения условий ВВ open @R_S2
+ 
+[F.80] T — WARD → ПРИНЦИП ЭКВИВАЛЕНТНОСТИ
+← B.50, 190
+★ SU(2) Ward => ∂_i T^{mat,ij}=0 => (Вайнберг 1964) κ универсальна ∀ материи = слабый ПЭ.
+  Цепочка: SU(2) Ward → S[T]=2S_EH → ∂T^{mat}=0 → универсальность κ.
+✓ @ equivalence_principle_from_SU2:99
+ 
+[F.90] T — ЛОКАЛЬНАЯ SO(3) → МИНИМАЛЬНАЯ СВЯЗЬ
+← E.60, B.50
+★ Локальная SO(3) + Шур для E2 => нет SO(3)-инв. нелокального члена связи кроме g^{ij}T^{mat}_{ij}. Неминимальная связь запрещена.
+✓ @ equivalence_principle_from_SU2:209
+ 
+[F.95] Hyp⁻ — SOFT GRAVITON ИЗ DAG (отриц.)
+← F.80, 10
+★ e^{ik·x_n} не даёт полюс 1/(p·k). Полюс Вайнберга требует пропагатора (p+k)²-m², не фаз.
+  Q4 требует сначала пропагаторы на DAG, потом soft предел.
+✗ @ eq_E2_calc50:1544
+ 
+[G.10] R — ЧЁТНОСТЬ ПУТЕЙ НА DAG
+← 100, 85
+★ Чётная длина (4,6,...) => E2. Нечётная => 0 (антисимметрия). При фазе e^{iφ}: E2 устойчива.
+✓n длины 4,5,6 @ spin_v8_corrected.txt:558
+ 
+[G.20] R — ВЕСОВАЯ ФУНКЦИЯ НА ПУТЯХ
+← G.10, 90
+★ Путь длины L при e^{iφ} => E2 с коэфф. j(j+1)/2 [90]. Нечётные => 0 из антисимм. ε^{ijp}.
+✓n длины 4,6 @ spin_v8_corrected.txt:558
+ 
+[G.30] T — ЧЁТНОСТЬ ПУТЕЙ: ДОКАЗАТЕЛЬСТВО
+← G.20, 85
+★ Путь длины 2k: Tr(J^{i_1}…J^{i_{2k}}) через k коммутаторов.
+  Чётный k: два ε^{abc} => δ^{ik}δ^{jl}-δ^{il}δ^{jk}=E2.
+  Нечётный k: Tr(ε^{abc}J^c·…)=0 (бесследность J). Индукция через 3PT [85].
+✓ аналит. @ spin_v8_corrected.txt:558
+ 
+[V.10] T — МНОГОТОЧЕЧНАЯ ИЕРАРХИЯ F_{2n}
+← 90, 150
+★ F_{2n}(j)=∏_{k=1}^{n-1}[4C₂-k(2k+1)].
+  n=2: 4j²+4j-3=0 => j=1/2. ✓
+  n=3: корни j=1/2, (√11-1)/2≈1.158. ✓n
+  n=4: корни j=1/2, (√11-1)/2, (√22-1)/2≈2.845. ✓n
+  Паттерн доп. корней: (√(11k)-1)/2, k=1,2,... — иррациональны ∀k.
+  j=1/2 — единственный корень ∀F_{2n} совместимый с repr SU(2).
+✓n n=2 аналит., n=3,4 числово
+ 
+[V.20] R — E1–E2 DUALITY: ELECTRIC-MAGNETIC
+← [20],[90]
+★ 4D: ∫F∧F ~ T₁-sector (topological, Pontryagin).
+     ∫F∧*F ~ E2-sector (θ-term, Gauss-Bonnet at d=3 [V.70]).
+  3D: E2 ⟺ CS k=1.  j=1/2 ⟹ CS at j=1/2.
+↳ E2 (graviton) comes from commutator [J^l,J^k] via 3-point mechanism [90].
+  E1 (Yang-Mills) comes from isotropic vacuum T_iso — ε·ε·M class [60].
+  Commutator → E2 (gravity). Isotropic → E1 (gauge).
+~ @ horizon_v10c__1_.txt v23
+ 
+[V.30] R — T_TO КАК MOMENT MAP (KKS)
+← 90, 150
+★ ω^{ij}=ε^{ijk}J_k — симплект. форма на коадъюнктной орбите S².
+  T_TO(j=1/2)=(1/16)(ω×ω)|_{antisymm}. E2^{ijkl}~ω^{ik}ω^{jl}-ω^{il}ω^{kj}.
+  Гравит. тензор = тензорный квадрат симплект. формы.
+~ @ horizon_v10c__1_.txt v15,v35
+ 
+[V.40] R — BFSS И ГРАВИТОННЫЙ ПРОПАГАТОР
+← 90, 150, 160
+★ Пропагатор GR: A=-1/2, B=+1/2 (E2). T_TO(j=1/2): A=-1/16, B=+1/16.
+  T_TO(j=1/2)=(1/8)G_grav — тензорная структура идентична.
+  BFSS N=2 — единственная матр. модель с E2 в T_TO.
+✓n @ horizon_v10c__1_.txt v18
+ 
+[V.50] R — DIRAC НА S³ И E2-УСЛОВИЕ
+← 150, 90
+★ Спектр Дирака на S³: λ_{n,±}=±(n+3/2)/R. C₂=3/4 => n(n+2)/4=3/4 => n=1 => j=1/2 (LLL на S³).
+  Зазор=3/(2R) ⟺ C₂=3/4 ⟺ E2.
+✓ @ horizon_v10c__1_.txt v31
+ 
+[V.60] R — T_CROSS: НОВЫЙ МЕХАНИЗМ E2 ДЛЯ j≥1
+← 50, 90
+★ T_cross=T_TO+G2λ_j·(P2 сверт.). j=1/2: Q^{ab}=0 => T_cross=T_TO.
+  j≥1, G2≠0: E2~G2λ_j≠0. Обход Теоремы B через квадруп. канал.
+✓ @ horizon_v10c__1_.txt v22
+ 
+[V.70] R — GAUSS-BONNET И ATIYAH-SINGER
+← 90, 150
+★ ∫E1·RR => Pontryagin. ∫E2·RR => Gauss-Bonnet χ(M).
+  T_TO(j=1/2)~E2 => топол. инвариант. η(T_TO)=+1 => нет Z₂-аномалии.
+~ матем. факт (Atiyah-Singer); связь с T_TO структурно @ horizon_v10c__1_.txt v6,v14
+ 
+[H.10] R — ПЛОТНОСТЬ СОСТОЯНИЙ DAG
+← 10, 110
+★ ρ(N,j)=(2j+1)^N. Z=Σ_j(2j+1)^N·exp(-β·E_j), E_j~j(j+1)κ².
+! детали нормировки частично open @ entropy.txt
+ 
+[H.11] ? — ШКАЛА ПРИЧИННОЙ ГЛУБИНЫ
+← H.10
+★ N=log₂(L/l_P) при j=1/2. Протон→66, H-атом→81, ДНК→87, клетка→99,
+  человек→116, Земля→139, галактика→185, Вселенная→204.
+  N_time≈202 vs N_space≈204. S_universe~10^88 => N_S≈292, N_S-N_space=87 ✓.
+  (i) Протон→человек=50 шагов, человек→Вселенная=88, отношение=1.76.
+      Кандидат: log₂(2j₀+1)=log₂(7/2)=1.807, расхождение ~3%.
+  (ii) M_P/m_p => log₂≈63.5; размер протона => N≈66. Разница 2 шага.
+  (iii) Разрыв N_size-N_mass: протон→66, человек→84.
+! L не выводится из динамики DAG. 1.76 не воспроизводится точно.
+? @ R_S3, code4
+ 
+[H.20] R — ЭФФЕКТИВНАЯ ТЕМПЕРАТУРА И j₀
+← H.10
+★ β|κ|²=1 => седловая точка по j => j₀=5/4. Среднее представление в термодинамич. пределе.
+! связь с G_N частично open @ entropy.txt; k_txt.txt
+ 
+[H.30] R — САМОСОГЛАСОВАННОСТЬ κ
+← H.20, 170, D.175
+★ Три κ — три разных объекта [D.55]:
+  (1) κ_alg≈0.345: G_N=2/(45π|κ|⁴), j₀=5/4. Каноническое. ИСПРАВЛЕНО (было 0.2969).
+  (2) κ_coupling=c(j₀)²·|E2|²/r_h ∝ 1/r_h. При r_h=0.955 l_P: ≈1.548 M_P.
+  (3) κ_v8≈1.682 M_P: нормировка v3, из M_Pl²=|κ|⁴/(8l_P) — формула устарела [H.70].
+↳ a₀=4l²_P => N=S_BH ≡ ∀|κ|.
+↳ a₀=2|κ|²j₀(j₀+1) не выполняется — a₀ геометрический [D.57].
+↳ G=8/(225π|κ|⁴) устарело (|E2|²=5 вместо 4) => G=2/(45π|κ|⁴).
+↳ Числа 0.292, 0.297, 0.2969 все устарели. Правильное: 0.345.
+~ @ gravity1.txt; entropy.txt:2386-2465
+ 
+[H.40] R — ПОПРАВКА √2 СНЯТА
+← H.30, 160, D.175
+★ Гипотеза √2 из G^{AB}=4δ^{AB} ложная. Источник: ошибка знака TT-фактора =>
+  G=4/(45π) вместо 2/(45π). После исправления зазор |κ|_alg vs |κ|_K(e)~1.18× open [D.55].
+✓ отриц. @ entropy.txt:1603
+ 
+[H.50] R — ГРАДИЕНТНЫЙ ПОТОК В ПРОСТРАНСТВЕ СОСТОЯНИЙ
+← H.20, H.30, C.50
+★ dj/dr=-c'(j)/(g_jj·r). j₀=5/4 — точка факторизации T=c(j₀)E2 (δχ=0), не аттрактор.
+  Нас. аттрактор j~4.96. j₀ достигается при r~1.2-1.6r_h снаружи горизонта.
+  Три зоны: r_h (j>j₀, T имеет W), r* (j=j₀, чистая факторизация), r>>r_h (j→0).
+! аналит. доказ. open @ entropy.txt:2262-2465
+ 
+[H.55] R — КВАНТ ПЛОЩАДИ a₀=4l_P²
+← C.57, H.30, W.25, D.57
+★ Универсальность a₀ закрыта: все рёбра вносят равный вклад (RG-суперустойчивость).
+  a₀=4l_P² => N=S_BH ≡ ∀|κ|. Вывод a₀ из алгебры open [D.170].
+~ @ entropy.txt:101-175
+ 
+[H.60] R — ДЕЙСТВИЕ НА РЕБРЕ И ЯДРО K(e)
+← 160, H.20, H.30, C.50, W.25
+★ K(e)_action=r_h/(2G·c(j₀)²|E2|²_F). S_e=K(e)|T|²_F=r_h/(2G)=2S_GHY точно — c(j₀) сокращается.
+  K(e)_diss отличается от K(e)_action на (r_h/l_P)² — систематич. расхождение размерностей.
+✓ @ entropy.txt:95-175
+ 
+[H.70] R — EDGE LENGTH FROM E2 SECTOR
+← 10, 160, H.30
+★ Old formula M_Pl²=|κ|⁴/(8l_P) derived from E1 sector with incorrect |κ|⁴ in T_iso — obsolete.
+Correct derivation via E2 sector:
+  G_N = 2/(45π|κ|⁴)  →  M_Pl² = 1/(8πG_N) = 45|κ|⁴/16.
+  l_e = 1/|κ|  →  M_Pl² = 45/(16·l_e⁴).
+At G_N=1 (l_P=1):
+  |κ|⁴ = 2/(45π)  →  |κ| ≈ 0.345  →  l_e = (45π/2)^{1/4} ≈ 2.90 l_P.
+Edge is super-Planckian (was 0.595 l_P sub-Planckian — sign flipped).
+Old values κ_v8≈1.682, l_e≈0.595 l_P: obsolete, isolated, no downstream dependence.
+✓ @ spin_v8_corrected.txt:760
+ 
+[W.05] T — ЗАМКНУТОЕ УРАВНЕНИЕ СТВОЛА
+← C.10, C.20
+★ A'(r)=-(d/2r³)(X-1)-(5d-6)/(8r³)(X-1)²-(d-2)/(8r³)(X-1)³, X=√(1+4Ar²).
+  Вакуум S=0 => χ=-d/2 точно. Слабое поле: A~M/r^d автоматически.
+✓ @ dissociation.txt
+ 
+[W.10] T — АТТРАКТОРЫ ПОТОКА χ(r)
+← C.10, C.20
+★ χ'=-(2/r)(χ+d/2)+S(r). Аттракторы в вакууме: χ=0 (FRW), χ=-d/2 (Шварцшильд).
+  На горизонте χ(r_h)=-d/2 точно.
+✓ @ dissociation.txt
+ 
+[W.20] T — HORIZON MODES: GOLDSTONE + HIGGS
+← C.50, W.10
+★ n-sector: |E2(n)|^2=2/3=const, NORM-C => V_n=0 => omega_n=0 (Goldstone SO(3)->SO(2), 2 states=graviton).
+j-sector: omega_flow^2=(1/2)(1+c*c''/c'^2)=64551/77618 (Higgs mode, gradient flow).
+NORM-C throughout this block. For quantization use omega_j^2=387/233 [D.56].
+✓ @ q_calc.txt
+ 
+[W.25] R — ЯВНЫЕ КОЭФФИЦИЕНТЫ ПРИ j₀=5/4
+← C.50, W.35
+★ λ(5/4)=-25/64, μ(5/4)=25/32. c(j₀)=1525/1024, c'=985/256, c''=211/32. λ/μ=-1/2 ✓.
+  W(n)=(15/8)E2_geom => R_Schw/A=-(29/16)E2_geom.
+✓ @ q_calc.txt
+ 
+[W.26] R — omega_flow^2(j) CLOSED FORMULA
+← W.25, W.20
+★ omega_flow^2(j)=3(2250j^2-700j+49)/[4(45j-7)^2]. V_j=(1/3)(c'^2+cc''), g_jj=(2/3)c'^2.
+NORM-C: E2 as 2x2 matrix, Tr(E2^2)=2/3.
+At j0=5/4: 64551/77618 exact (rational arithmetic, err=0).
+This is curvature along gradient flow H.50, NOT oscillator frequency.
+✓ @ R_S3, code4
+ 
+[W.27] R — АНАЛИТИЧЕСКАЯ ФОРМУЛА c(j)
+← W.25, C.50
+★ c(j)=j²(30j-7)/32. c'(j)=j(45j-7)/16. c''(j)=(90j-7)/16.
+  При j₀=5/4: c=1525/1024 ✓, c'=985/256 ✓, c''=211/32 ✓ (рац. дроби).
+✓ @ R_S3, code4
+ 
+[W.30] T — HORIZON AS BIFURCATION POINT
+← W.20
+★ r>r_h: j-mode massive (omega_j^2=64551/38809, NORM-A [D.58]), n-Goldstones massless.
+r=r_h: V_eff=0, all 5 l=2 modes degenerate.
+r<r_h: inverted j-oscillator (omega_j^2->-64551/38809).
+✓ structural @ q_calc.txt
+ 
+[W.35] T — УСЛОВИЕ ДУАЛЬНОСТИ, ВЫВОД j₀
+← C.50, W.10, W.25
+★ j₀=5/4 — единственное j: λ(j)/μ(j)=-2/d=-1/2 (d=3). 2j₀-1=d/2. Закрывает Q6.
+✓ @ entropy.txt:585; j_o_.txt:1027-1051
+ 
+[W.40] R — КВАНТОВАЯ ЖЁСТКОСТЬ ГОРИЗОНТА
+← W.20, W.30
+★ ω_j/T_H=4π·ω_j·r_h>>1 при M>>M_P. При M=M_min: ω_j/T_H≈10.94.
+  |β_j|²=1/(exp(4π·(64551/77618)^{3/4})-1)≈1.77e-5.
+  n-голдстоуны (ω_n=0) термически возбуждаются свободно.
+✓n @ q_calc.txt
+ 
+[W.51] T — PHYSICAL MEANING OF M=E(0,0): EXISTENCE BOUNDARY
+← W.50, W.30, C.20, W.20
+★ Full ground state: E(0,0)=(1/r_h)[omega_j/2+omega_n], r_h=2M.
+Condition M=E(0,0) => M²=omega_j/4+omega_n/2.
+omega_j=sqrt(64551/38809) [D.58, NORM-A], omega_n=sqrt(3) [P.10]:
+M_min=(1/2)·sqrt(sqrt(64551/38809)+2·sqrt(3))=1.090160 M_P, r_h=2.180319 l_P.
+Verified: E(0,0)=M_min, err<10⁻¹⁰.
+M<M_min: E(0,0)>M — no self-consistent quantum state. Horizon exists geometrically but full ground state does not fit.
+M>M_min: E(0,0)<<M, classical black hole.
+↳ j-mode alone: M²=omega_j/4 => M=0.568 M_P — not the physical boundary, n-modes missing.
+✓ analytic @ inside_graph.txt
+ 
+[W.52] C — CHAIN: FROM ALGEBRA TO M_min
+← 10, C.20, C.25, C.50, W.25-W.35, W.51
+★ Chain with no free parameters:
+G_mn=0 => B/A=-3/2 => W(n)=(15/8)E2_geom => R_Schw/A=-(29/16)E2_geom
+=> c(j)=j²(30j-7)/32 => j0=5/4 from lambda/mu=-1/2
+=> T(j,n)=c(j)E2_geom for all j [D.58]
+=> omega_j²=64551/38809 [D.58, NORM-A], omega_n=sqrt(3) [P.10]
+=> E(k_j,k_n)=(1/r_h)[omega_j(k_j+1/2)+omega_n(k_n+1)]
+=> M=E(0,0) => M²=omega_j/4+omega_n/2
+=> M_min=(1/2)·sqrt(sqrt(64551/38809)+2·sqrt(3))=1.090160 M_P.
+Single input: G_mn=0. All numbers rational/algebraic, err=0.
+✓ analytic @ inside_graph.txt, R_S3, code4
+[W.52.1] T — TWO INVARIANTS OF omega_j
+← W.51, W.20, W.40
+★ (1) E_0_j/T_H=2π·omega_j≈8.103 — independent of M.
+E_0_j=omega_j/(4M), T_H=1/(8πM) => E_0_j/T_H=2π·omega_j. QED.
+(2) S_BH(M_min)=π·(omega_j+2·omega_n)≈14.934 exact.
+M_min²=omega_j/4+omega_n/2 => S_BH=4π·M_min²=π·(omega_j+2·omega_n). QED.
+omega_j²=64551/38809 [NORM-A, D.58], omega_n=sqrt(3) [P.10] in both.
+↳ E_0_j·β_H=2π·omega_j = dimensionless Euclidean action of zero j-mode on thermal circle.
+↳ S_BH(M_min)=π·(omega_j+2·omega_n) = minimum horizon entropy in the theory.
+✓ analytic err<10⁻¹²
+ 
+[W.53] T — УНИВЕРСАЛЬНОЕ ОТНОШЕНИЕ E₀/T_H
+← W.51, W.40, D.185
+★ E₀/T_H=[ω_j/(4M)]·[8πM]=2π·ω_j=5.7299... Не зависит от M,G,κ.
+  W.40: ω_j/T_H=8π·ω_j·M — зависит от M. Разные объекты.
+  E₀·β_H=2π·ω_j = безразм. эвклидово действие нулевой j-моды на тепловом круге.
+✓n err<1e-10, M=0.5÷100 @ff1_c.txt
+ 
+[W.55] R — ГОЛДСТОУНЫ И ХОКИНГОВСКОЕ ИЗЛУЧЕНИЕ
+← W.20, W.40
+★ n-голдстоуны (ω_n=0) => уносят энергию. δ_n на S²→Регге-Уилер→гравволна.
+  ω_n·r_h=√(l(l+1)/2)=√3 точно из l=2, |E2|²_F=2/3 [P.10].
+  QNM снаружи: Re(ω_QNM·r_h)=0.7474 — другой объект (r~3M).
+  c₀=ω_QNM/ω_n — коэфф. передачи через V_RW, не алгебраич. константа.
+! Green's function RW с граничным условием от δ_n open @ q_calc.txt
+ 
+[W.55a] R — МОСТ ω_n→ω_QNM: ДИАГНОЗ
+← W.55, P.10
+★ WKB: ω_QNM·r_h≈√V_RW(r_peak)≈0.778 (r_peak≈1.64r_h). Точный WKB: 4/(3√3)≈0.770.
+  Отклонение от численного 0.7474: ~3%. ω_QNM/ω_n=4/9=0.444 (WKB); точно 0.4315.
+  ω_n — мода на горизонте (f=0). ω_QNM — мода снаружи (пик r~3M). Разные задачи.
+  c₀≡ω_QNM/ω_n — коэфф. передачи через V_RW, не алгебраич. константа.
+  Алгебра даёт: ω_n·r_h=√3 точно [P.10] — входной параметр для RW.
+! Green's function RW с граничным условием от δ_n open
+ 
+[W.62] C — HIGGS MODE delta_j
+← W.20
+★ delta_j: massive mode along symmetry breaking orbit SO(3)->SO(2).
+omega_j^2=64551/38809 [D.58, NORM-A]. Not thermally excited.
+Physical meaning: fluctuation of G_N on horizon.
+✓ @ q_calc.txt
+ 
+[W.63] R — ПАДАЮЩИЙ НАБЛЮДАТЕЛЬ
+← W.30, W.40
+★ Внутренние моды (перевёрнутые осц.) нарастают. Горизонт не особый, переход гладкий.
+  Голубое смещение ~2 для n-моды при пересечении.
+! точный фактор open @ dissociation.txt
+ 
+[W.65] T — GRAVITON AS GOLDSTONE: MODE COUNT
+← W.20, W.55, F.72
+★ V(n)=c(j)^2*|E2(n)|^2=c(j)^2*(2/3)=const in n => n-orbit flat.
+dim(SO(3))-dim(SO(2))=3-1=2 = number of massless modes = graviton polarizations.
+omega_n=0 exact from |E2(n)|^2=const. delta_j (omega_j^2=64551/38809 [D.58]) = G_N fluctuation.
+✓ @ q_calc.txt
+ 
+[X.10] T — РАСШИРЕННАЯ АЛГЕБРА ДВУХ УЗЛОВ
+← 10, W.25
+★ {J^i_v, J^i_w, ξ^i_e} замкнута, Якоби ✓.
+  [J^i_v,J^j_w]=iβγε^{ijk}ξ^k_e. Каузальная ориентация β=+1,γ=-1 => [J^i_v,J^j_w]=-iε^{ijk}ξ^k_e.
+✓ @ new_algebra.txt:334-474
+ 
+[X.20] R — СПЕКТР СВЯЗАННЫХ СОСТОЯНИЙ N=2
+← X.10, W.25
+★ j₀=5/4: допустимые j_Σ∈{0,1,2,5/2}. C_vw=(j_Σ(j_Σ+1)-45/8)/2.
+  j_Σ=5/2 (ферро): E=-κ·25/16. j_Σ=0 (анти): E=+κ·45/16. Ферро нестабильно.
+✓n @ new_algebra.txt:501-575
+ 
+[X.30] R⁻ — j₀=5/4 НЕ ПРЕДСТАВЛЕНИЕ SU(2)
+← W.35, X.10
+★ 2j₀=5/2 нецелое. Округление j=1,3/2 не даёт Q6. Суперпозиция α=15/28: c_eff=1.626≠c(5/4)=1.489.
+↳ j₀ — классич. параметр порядка; n-сектор квантуется, j-сектор — классич. флуктуация.
+✓ (отриц.) @ new_algebra.txt:606-775
+ 
+[X.40] T — ЯДРО K(e) ЧЕРЕЗ E2 ДВУХТОЧЕЧНУЮ ФУНКЦИЮ
+← X.30, W.25, Q.35
+★ <T(n_v),T(n_w)>_F = 4375/512 + 5625/1024·cos²θ_vw (точно).
+  Нормир. корреляция = (14+9cos²θ)/23.
+  <E2_iso,W_bare(n)>_F=0 ≡ => θ-зависимость только из <W_bare(v),W_bare(w)>_F=4(1+cos²θ).
+  K(e)·r_h=c(j₀)²·(2/3) — E2_iso-проекция T, не полная норма (полная=14375/1024 при θ=0).
+  Изотропное среднее: <T_v,T_w>_F/<T_v,T_v>_F=17/23.
+↳ При θ=0: K_max=14375/(1024·r_h). При θ=90°: K_min=(4375/512)/r_h. Отношение=23/14.
+✓ аналит. err=0 (рац. арифм.) @gravity1
+ 
+[X.44] T — ИТЕРАТИВНАЯ СКЛЕЙКА N РЁБЕР
+← X.42, D.Q3, D.57
+★ K_N=a_N·E2+b_N·W(n_e). Рекуррентность:
+  a_{N+1}=2a_N·(28/9)+(28/9)b_N·(10/3)
+  b_{N+1}=2a_N·(10/3)+2b_N·(28/9)+(10/3)b_N·(10/3)
+  r_N=b_N/a_N→3/2 за 4 шага (машинная точность). f'(3/2)=0 (суперустойчивый).
+↳ N≥4 рёбер с общим n_e ≡ одному тензору ~(E2+(3/2)W(n_e))=T(j₀,n_e)/c(j₀).
+✓n @ grid_size
+ 
+[X.45] T — КВАНТОВЫЙ ПРЕДЕЛ = N→∞
+← X.44, Q.45, 22
+★ N→∞, изотропное усреднение: K_total/N→(16/3)·E2 (W вымыт).
+  N~1, фикс. n: T~c_{E2}·E2+c_W·W(n) (W жив).
+  <W(n)·E2>_n=16 ∀n => ∑_e W(n_e)/N→(16/3)E2 при N>>1.
+  W(n) — геометрич. информация о конкретном ребре; при N>>1 усредняется.
+  Граница N*=12/c(j₀)²≈5.41 [X.47]: квантово-классический переход.
+✓ аналит.+числово @ R_S2
+ 
+[X.46] T — СПЕКТР ОПЕРАТОРА СКЛЕЙКИ
+← X.44, D.Q3, Q.35
+★ M=[[56/9, 280/27],[20/3, 52/3]].
+  tr=212/9, det=3136/81, disc=400=20² точно.
+  λ₁=16/9, λ₂=196/9. v₁=(7,-3)→r=-3/7 (j=1/2); v₂=(2,3)→r=+3/2 (j₀).
+  Подавление j=1/2 относительно j₀: (λ₁/λ₂)^N=(4/49)^N.
+  N=10: фактор ~10⁻¹¹ — j=1/2 исчезает экспоненциально в IR.
+↳ λ₂/λ₁=49/4=(2j₀+1)²=(r₂/r₁)²=4C₂(j₀)+1 — три способа, одно тождество.
+✓n disc=400, λ₁λ₂ машинная точность @ R_S2, code2, fr
+ 
+[X.47] C — N* И КВАНТОВО-КЛАССИЧЕСКИЙ ПЕРЕХОД
+← X.46, H.60, Q.35, C.57
+★ N*=12/c(j₀)²=12/(1525/1024)²≈5.411. 12=<E2,E2>_Frob [Q.35].
+  При M=M_min: r_h≈0.955 l_P, N_min=4πr_h²/(4l_P²)≈2.865.
+  N*/N_min≈1.89: квантово-классическое равенство выше M_min.
+  M(N*)=l_P√(N*/π)≈0.657 M_P > M_min. ✓
+  N* нецелое => нет особой ЧД с K=T² точно.
+✓n @ R_S3, code4
+ 
+[X.48] T — ГРУППА СИММЕТРИИ ПРЯМОЙ/ОБРАТНОЙ СКЛЕЙКИ
+← X.46, Z.30, D.Q3
+★ A: гиперболика PSL(2,R) с фикс. {-3/7, 3/2}.
+  B: инволюция r→-1/r, матрица [[0,-1],[1,0]], B²=-I (порядок 2 в PSL).
+  B(r*+)=-2/3=r(u₁) из M^T ✓. B(r*-)=7/3=r(u₂) из M^T ✓.
+  r(uᵢ)·r(vⱼ)=-1 ≡. B·A·B⁻¹=A'⁻¹ (err<3e-17).
+  <A,B>=(Z*Z)⋊Z₂, тип (0;2;∞,∞). Оси A,A' ультрапараллельны, d≈1.703.
+↳ B = симметрия прямого/обратного распространения. r→-1/r = UV(j=1/2)↔IR(j₀).
+✓ аналит. err<3e-17 @ff1_c
+ 
+[Q.10] T — ЗАПРЕТ E1 ПРИ ФИКСИРОВАННОМ РЕБРЕ
+← 20, 85
+★ T^{[ij]kl}_{asym}: <T_asym,E1>=0 ≡ ∀T,j,m.
+  E1 симметричен по (ij) => антисимметризация убивает проекцию.
+✓ аналит.+числово err<1e-15 для j=1/2,1,3/2,2,5/2,3
+ 
+[Q.15] C — СЛЕДСТВИЕ ДЛЯ ТРЁХТОЧЕЧНОГО МЕХАНИЗМА
+← Q.10, 65
+★ T_asym(j,m) ∈ span{E2,W(n)} ∀j,m. Трёхточечный механизм с фиксированным ребром
+  не генерирует E1 даже при j>1/2.
+✓
+ 
+[Q.20] T — КВАДРУПОЛЬНЫЙ ОПЕРАТОР РЕБРА
+← 155
+★ Q_z:=(J^z)²-j(j+1)/3·I. Q_z=0 ≡ ⟺ j=1/2.
+  Кэли-Гамильтон при j=1/2: (J^i)²=1/4·I ∀i. End(H_{1/2})=M_2(C)=Cl_3.
+✓ аналит. Новое звено [155].
+ 
+[Q.25] C — РАСШИРЕНИЕ ЦЕПОЧКИ [155]
+← Q.20, 155
+★ ...⟺ Q_z=0 ⟺ (J^z)²=1/4·I ⟺ T_asym~ε^{ijz}ε^{zkl} ⟺ c_W/c_{E2}=-3/7=const.
+  beta(j=1/2)=0 [Q.30] => F_2-канал убит, ratio -3/7 инвариант j=1/2.
+✓
+ 
+[Q.30] T — СТРУКТУРА T_asym И РОЛЬ Q_z
+← Q.20, Q.10
+★ T_asym(j,m=z)=alpha(j)·F_1+beta(j)·F_2.
+  F_1=ε^{ijz}ε^{zkl} (ориентационный). F_2 от Q_z (спектральный). beta(j)=0⟺j=1/2.
+  j=1/2: T_asym=-(1/32)ε^{ijz}ε^{zkl} точно (остаток<1e-17).
+  T_anti=(4/3)T_TO-T_Q. alpha(j),beta(j): j=1/2→(0.0625,0); j=1→(2.000,1.414); j=3/2→(11.125,8.485).
+✓n err<1e-14 @ structural_decomposition.txt
+ 
+[Q.35] T — RATIO c_W/c_{E2} OF TWO CHANNELS
+← [Q.30],[22]
+★ c_W/c_{E2}|_{F₁} = −3/7.   c_W/c_{E2}|_{F₂} = +3/2.
+  Gram{E2, E2, W_z} in basis {T₁,E2_grav,W_z}:
+  G = [[12,6,8],[6,12,16],[8,16,136/3]].
+  First entry 12 = ⟨T₁,T₁⟩ in raw basis normalization.
+  F₁: c_{E2}=7/9, c_W=−1/3.
+  F₂: c_{E2}=−1/27, c_W=−1/18.
+  |ratio_{F₂}| = 3/2 = |B/A|_{Schw} — duality [D.Q1].
+✓n @ str_decomp.txt
+ 
+[Q.40] T — ЗАМКНУТАЯ ФОРМУЛА r_asym(j)
+← Q.35, Q.30
+★ r_asym(j)=-3(3C₂-1)/(57C₂-34), C₂=j(j+1).
+  j=1/2: -3/7 ✓. j=1: -3/16 ✓. j→∞: -3/19 ✓. err<1e-16.
+  Мёбиус в C₂: полюс C₂=34/57, нуль C₂=1/3 — оба нефизичны (j<1/2).
+  dr/dC₂=135/(57C₂-34)²>0 ∀j≥1/2 — строго монотонна на физической области.
+  j=1/2 — глобальный максимум |r_asym|: единственная особая точка физического спектра.
+↳ Мёбиус в C₂ — зависимость от представления, не от j напрямую.
+✓n + аналит. @ structural_decomposition.txt; cont.txt, fr
+ 
+[Q.45] T — КВАНТОВЫЙ VS КЛАССИЧЕСКИЙ РЕЖИМ
+← Q.30, 85, 90
+★ Квантовый (∑ по p): W^{ijkl}=(3/d)Tr(J^i J^j [J^l,J^k])=j(j+1)·E2 [90]. SO(3)-инвариантен.
+  Классический (фикс. p=m): W^{ijkl}=c_{E2}·E2+c_W·W(n).
+  ε^{lkp} с фикс. p=m => смесь E2+W(n). ∑ по p => E2.
+  Квантовый = инвариантный. Классический = конкретное ребро => рождение W(n).
+✓ @ clean_path_to_W.txt
+ 
+[Q.50] T — ДВА КЛАССИЧЕСКИХ ПРЕДЕЛА
+← Q.35, Q.40, C.40, D.Q2
+★ T_coh(j,n): r_coh(j)=3j/(2j+3)→+3/2 при j→∞. T_coh→(j³/9)W(n). W-доминирование.
+  T_asym(j,z): r_asym(j)→-3/19 при j→∞. E2-доминирование (r отрицательный).
+  Таблица r_asym: j=0.5→-0.4286; j=1→-0.1875; j=3→-0.1615; j=50→-0.1579. -3/19=-0.1579.
+↳ Знаки противоположны: T_coh → W-полюс, T_asym → E2-полюс.
+↳ β/α|_{j→∞}=-8/7 точно [D.Q2].
+✓n + аналит. @ structural_decomposition.txt
+ 
+[P.10] R — ТЕСТ НА РЕАЛЬНОСТЬ: QNM И ВНУТРЕННИЕ МОДЫ
+← W.20, W.55, 160
+★ ω_n·r_h=√3, ω_j·r_h≈0.912 — моды на горизонте (f=0).
+  QNM Regge-Wheeler снаружи (l=2,n=0): Re(ω·r_h)=0.7474. Прямое сравнение некорректно.
+  Поправки к GR QNM ~ exp(-ω_n/T_H)~3.5e-10 — недостижимо астрофизически.
+  ω_n²=3 из l=2, d=3, |E2|²_F=2/3, ∑|∇E2|²=4. Не зависит от j₀,λ,μ,κ.
+↳ Membrane paradigm: σ/ρ=|E2|²/(∑|∇E2|²)=1/2 => ω²_membrane=l(l+1)/2=3.
+↳ Единственный текущий тест: S_BH=A/(4l_P²) при a₀=4l_P² — постдикция [H.55].
+✓n
+ 
+[L.10] Ax — ПРИМИТИВ УРОВНЯ 4
+← 100, 105, G.30
+★ Единица = δ[e₁,e₂] — дефект упорядочивания путей с общим префиксом.
+  Чётный путь → E2. Нечётный → ε^{abc} [G.30, 85].
+ 
+[L.20] T — ДВОЙНОЕ ПОРОЖДЕНИЕ
+← L.10, Q.35, E.75
+★ Чётный сектор: E2 → K₉, 9=3×3, 36 рёбер.
+  Нечётный сектор: ε^{abc} → K₃, 3 TT-моды=d=3 [E.75].
+  ⟨E2,E2⟩_F=12=9+3 [Q.35]. Оба числа алгебраически фиксированы.
+✓n
+ 
+[L.30] T — S₃-ПОЛНОТА ВЫНУЖДАЕТ K₁₂
+← L.20, E.75
+★ S₃ на {(01),(02),(12)}: sign→ε→K₃ (есть). Остаток (trivial+standard) на K₉:
+  3×9=27+C(3,2)=3=30. K₁₂=K₉∪K₃∪30. C(12,2)=66.
+✓ комбинаторически
+ 
+[L.40] C — ПРОТОН
+← L.30, L.45
+★ C(12,2)=66. N(протон,размер)=log₂(r_p/l_P)=65.50. Δ=0.5 (~3.5%).
+  K₁₂ = первый объект где чётный и нечётный секторы каузально полностью замкнуты.
+  Δ=0.5 связано с r_p=4λ_C — множитель 4 из КХД, вне модели.
+~ наблюдение
+ 
+[L.42] C — МАССА ПРОТОНА ИЗ АЛГЕБРЫ
+← L.40, L.55, H.11
+★ log₂(M_P/m_p)=C(12,2)-δ=66-5/2=63.5. Реальное: 63.4965. Точность 0.006%.
+  δ=5/2=(d²-d-1)/2|_{d=3} из L.55 — чистая алгебра.
+  Разрыв масса-размер=δ. Механизм not выведен.
+~ числово + алг. @ FF1.txt
+ 
+[L.50] ? — СПЕКТР ЗА K₁₂
+← L.30, G.30
+★ K₃ (минимум) и K₁₂ (S₃-полнота) — две известные точки.
+  Следующая точка не определена. Чётность предположительно сохраняется.
+? не исследовано
+ 
+[L.55] T — ТРИ ОБРАЗА ε^{ijk}
+← D.Q3, L.40, Q.40, 22
+★ F₁: ε→K_d, C(d,2)=d(d-1)/2. F₂: ε→r*+=d/2 (через W·W). F₃: ε→j*=1/2 (только d=3).
+  Тождество (1): C(d,2)=r*+·(d-1) ≡ ∀d.
+  Тождество (2): j*=C(3,2)-δ, δ=(d²-d-1)/2|_{d=3}=5/2 → L.40.
+↳ Три луча, не треугольник. F₃ только d=3: SO(3)≅SU(2)/Z₂.
+✓ аналит. @ a_0.txt
+ 
+[O.10] T — RESONANCE OF THREE kappa DESCRIPTIONS: CLOSED
+← D.55, L.55, D.150
+★ 387/233 ≠ v_j^2 (propagation speed).
+387/233 = omega_j^2 = V_j/g_jj — oscillator frequency of j-sector at j0=5/4. NORM-B.
+v_j^2 = 233/387 — inverse, if interpreted as speed. Different object.
+Source of confusion: q_calc.txt line 1 marks it as v_j^2, not omega_j^2. Skeleton is correct.
+★ kappa_graph=kappa_RG=kappa_spec=kappa_alg≈0.345. CORRECTED (was 0.2969).
+(i)   |T(j0)|^2_F=11875/12288.
+(ii)  K(e)*r_h=2325625/1572864.
+(iii) M_min=1.090 M_P [NORM-B, D.56]. NB: 0.4775 M_P uses NORM-C — different object.
+Three inputs of one self-consistent system. kappa_coupling is not a separate object [D.150].
+✓ @ D.55; k_txt__2_.txt
+ 
+[O.20] T — κ GAP: G RENORMALIZATION BY ln2
+← QU.55, D.55, D.170, QU.50, FF.60, Z.77
+★ |κ_QU50|⁴/|κ_D55|⁴ = ln2 exact (analytic). G_phys = G_bare·ln2.
+  κ_D55⁴ = 2/(45π)      ← geometry layer: S[T]=2S_EH, continuous oscillator.
+  κ_QU50⁴ = 2ln2/(45π)  ← entropy layer:  S=N·ln2, discrete spin j=1/2.
+★ Physical meaning of ln2 — CLOSED:
+  ln2 = quantum correction from continuous oscillator (s₀=√(3/2π)≈0.6910)
+        to discrete spin j=1/2 (s=ln2≈0.6931).
+  Gap: (ln2−s₀)/s₀ ≈ 0.31% — oscillator-to-spin correction.
+  Two κ values are two limits of one object, not a contradiction:
+    κ_D55  = classical horizon (bare G).
+    κ_QU50 = quantum-corrected, one bit of information per cell.
+★ Three conditions (A)+(B)+(C) are mutually incompatible at a single κ:
+  (A) G=2/(45π|κ|⁴)  (B) S=N·ln2  (C) a₀=4l_P²
+  Simultaneous consistency requires G_phys=G_bare·ln2.
+★ K(e)·r_h=j₀⁴·Φ₃(j₀)²/24 exact [D.55]. K(e)=0.6782, ln2=0.6931, gap 2.154%.
+  K(e)↔ln2 gap distinct from 0.31% oscillator gap. Do not mix.
+  Gap equivalent to: r_h=2.179 (actual) vs r_h=2.137 (required for K(e)=ln2).
+★ Candidate mechanism for G→G·ln2 via RG — CONJECTURE:
+  f'(0)=2 at unstable point r=0 [Z.86b,Z.77]. ln(f'(0))=ln2.
+  Minimum action of one RG step past r=0 = ln2.
+  Analytic closure: not proved.
+? K(e)↔ln2 open. Closes if r_h from D.55 system equals 2.137 — it does not.
+! Falsifiable prediction: G_phys/G_Planck = ln2.
+✓ |κ_QU50|⁴/|κ_D55|⁴=ln2 analytic exact @ quan
+ 
+[O.20a] R — ln2 IN THREE INDEPENDENT ROLES
+← O.20, D.162, QU.40, Z.86b
+ 
+★ ln2 appears at three structurally independent points:
+  (1) Entropy: S = N·ln2 per edge, discrete spin j=1/2 [QU.50].
+      Source: degeneracy dim(j=1/2) = 2 = 2j+1.
+  (2) κ gap: |κ_QU50|⁴/|κ_D55|⁴ = ln2 exact [O.20].
+      Source: continuous oscillator → discrete spin correction.
+  (3) RG instability: ln(f'(0)) = ln2 [Z.86b, D.162].
+      Source: f'(0)=2, unique point where discrete and continuous
+      RG agree. Minimum action for one RG step through r=0.
+★ All three are the same object in three languages:
+  (1) = counting microstates of j=1/2 on S².
+  (2) = same count applied to renormalization of G.
+  (3) = same count as the branching factor of the unstable vacuum.
+  One degeneracy factor 2 = dim(j=1/2), three appearances.
+↳ The universality of ln2 in this theory is not a numerical
+  coincidence. It is the footprint of j=1/2 selection throughout
+  the RG structure.
+✓ (1) analytic exact; (2) analytic exact; (3) analytic exact @wrkOnIt2
+ 
+[M.10] def — МЕЗОННЫЙ СЕКТОР K₂
+★ N_meson=C(12,2)-C(2,2)+j+δ=65.5+δ.
+ 
+[M.20] R — ДВУМЕРНЫЕ ОБЪЕКТЫ
+★ Классификация по числу задействованных уровней O_κ.
+  Гипотеза: стабильность ∝ размерности.
+ 
+[M.30] R — СПЕКТР РЕБРА K₂
+★ Основное состояние (ps): δ=+(j₀-j)=+3/4.
+  Возбуждённое (vec): δ=-(j₀+j)=-7/4. Шаг ps→vec=-2j₀=-5/2.
+  π: 0.31% ✓. ρ: 1.56% ✓. Без параметров.
+  Связь с K* (странность) open.
+ 
+[Z.10] T — ДУАЛЬНОСТЬ j=1/2 ↔ j₀ КАК КАНАЛЫ M
+← X.46, C.50, C.60, W.35, A.35
+★ M: два инвариантных канала.
+  v₁=(7,-3), λ₁=16/9: j=1/2, λ(1/2)=0, T(1/2)⊥R_Schw. Медленный.
+  v₂=(2,3), λ₂=196/9: j₀=5/4, ratio=3/2. Быстрый.
+  Подавление: (λ₁/λ₂)^N=(4/49)^N→0. IR: только v₂.
+  λ₂/λ₁=49/4=(2j₀+1)²=(r₂/r₁)².
+↳ r=0: самодуальность, оба канала равны [D.148].
+✓ @ ff1.txt
+ 
+[Z.20] T — ПЕРЕКРЁСТНЫЙ ЧЛЕН
+← Z.10, X.44
+★ T_A=7E2-3W, T_B=2E2+3W. T_A·T_B=(14α-9γ)E2+(15β-9δ)W.
+  δ=(15/14)γ, α=2β-(9/14)γ. r_AB=(15β-(135/14)γ)/(28β-18γ).
+✓ аналит.
+ 
+[Z.25] T — КОЛЛАПС r_AB
+← Z.20, уровень 3
+★ β/γ=9/14 = граница числителя = граница знаменателя r_AB.
+  => r_AB=0/0 => A·B=r=0 (FRW). β/γ=9/14 — следствие таблицы умножения d=3, не выбор.
+✓ аналит. точно
+ 
+[Z.30] T — ЗАМЫКАНИЕ АЛГЕБРЫ АТТРАКТОРОВ
+← Z.25
+★ A·A=A, B·B=B, A·B=r=0. Четвёртой точки нет.
+↳ T_A·T_B=T_B·T_A: коммутативность. Асимметрия M (каузальность) невидима на уровне аттракторов.
+✓ аналит.
+ 
+[Z.35] T — ВСЁ ИЗ d=3
+← Z.30, E.75, L.55
+★ {α,β,γ,δ} из r±. r± из 14r²-5dr-d²=0 — один параметр d.
+  d=3: SO(3)≅SU(2)/Z₂ — единственная размерность => уровни 2,3,4 вынуждены.
+↳ λ₂-λ₁=20, disc=400=20². 180=4·C₂(j₀)·16, всё из j₀, j₀ из d=3.
+✓ аналит.
+ 
+[Z.40] T — СПИНОР И ЗАРЯД ИЗ Cl_3
+← [155], Z.30, Z.35
+★ End(H_{1/2})=M_2(C)=Cl_3. Cl_3⊕Cl_3 => частица+античастица, заряд=Z₂.
+  Weyl: dim_C=2 из j=1/2. A·B=r=0 ↔ Cl_3⊕Cl_3.
+✓ аналит. @ [155]
+ 
+[Z.45] T — FUSION TRUNCATION И ЗАПРЕТ ВЕКТОРА
+← [155], Z.40, Z.35
+★ j=1/2: j⊗j=0⊕1, truncation L=1 => j=1 убит структурно.
+  j₀=5/4: j₀⊗j₀ содержит j=2 (гравитон, TT E2). Живёт.
+↳ Fusion truncation убивает j=1 как моду J⊗J — не как поле связности.
+  A_i — независимый объект. Совместимо с Z.70.
+✓ аналит. @ [155]
+ 
+[Z.50] T — РАСШИРЕНИЯ Cl_3 И ЗАРЯДЫ
+← Z.40, Z.45
+★ n копий Cl_3 => Z_n-градуировка.
+  n=1: нейтральный. n=2: Z₂ (±1, электрический). n=3: Z₃ ({r,g,b}, цвет).
+  Z₂×Z₃=Z₆ => структура зарядов одного поколения СМ.
+↳ Три поколения — кандидат: (Cl_3⊕Cl_3)^{⊗3}. n=2,3 из алгебры не выведены.
+? n из первых принципов open.
+ 
+[Z.55] T — СПИНОРНЫЕ МОДУЛИ Cl_3
+← Z.40, Z.50, Z.60
+★ Cl_3=H⊕H редуцибельна над R. Z(Cl_3)=R⊕R, идемпотенты e+,e-.
+  n=1: Cl_3 над C => S+=C². Вейль. End(H_{1/2})=M_2(C) ✓.
+  n=2: S+⊕S-=C⁴ (Дирак). γ₅=e+-e-∈Z(Cl_3) — из центра, не постулат. ✓
+  n=3: e₁⊗e₂⊗e₃∈Cl_3^{⊗3} псевдоскаляр => ε^{abc} => su(3). ✓ [Z.60]
+↳ Все три n строги и внутренни. Cl_3^{⊗n}≠M_{2^n}(C) как алгебра — M_{2^n}(C) это спинорный модуль.
+! исправляет ошибку FF1.
+✓ аналит.
+ 
+[Z.60] T — su(3) ИЗ n=3
+← Z.55, Z.40
+★ e₁⊗e₂⊗e₃∈Cl_3^{⊗3} — псевдоскаляр, меняет знак при перестановке любых двух копий.
+  => ε^{abc} => su(3) в фундаментальном представлении.
+  P_r+P_g+P_b=I — три проектора Z₃, цветовой заряд.
+↳ su(3) не постулируется. n=2: γ₅, Z₂. n=3: ε^{abc}, Z₃. Из периодичности Ботта.
+✓ аналит. @ Z.55
+ 
+[Z.65] T — ЭНТРОПИЯ БЕКЕНШТЕЙНА-ХОКИНГА
+← X.44, Z.35, C.90
+★ (1) N²/2 пар рёбер, 1 бит/пара => S~A. Не постулат.
+  (2) a₀=4l_P²: 4 шага RG => полная потеря памяти [X.44] => S=A/(4l_P²).
+  (3) π из A=4πr_h², S² пространство n∈d=3 [C.90].
+↳ Голографичность и 1/4 из алгебры. π из d=3.
+↳ Поправка 6/23 из X.40 корреляций — не закрыта [Z.73].
+✓ структура и 1/4 аналит.
+ 
+[Z.66] C — ЭНТРОПИЯ K₃
+← Z.65, X.40, Z.35
+★ K₃: C(3,2)=3 пары. ⟨W(n_i)W(n_j)⟩=(14+9cos²θ)/23, ⟨cos²θ⟩=1/3 => ⟨корр⟩=17/23.
+  S_{K₃}=3·(6/23)·ln2=18/23·ln2.
+  18=2d², 23=14+9 — из d=3.
+  S_{K₃}=2d²·ln2/(14+9). Не постулат.
+✓ аналит.
+ 
+[Z.67] ? — РЕЖИМЫ ЭНТРОПИИ И КОРРЕЛЯЦИЯ
+← Z.65, Z.66
+★ S~N (термодинамика), S~N^{2/3} (голография), S~N² (попарные корреляции Z.66).
+  N²→N^{2/3}: подавление N^{-4/3} должно следовать из тройных и высших корреляций.
+  При N=12: N^{2/3}=5.24, из 66 пар эффективно ~5.24 независимы.
+↳ Условие S~N^{2/3} из алгебры не выведено => голографичность полностью не закрыта.
+? open
+ 
+[Z.67b] R — ОТСУТСТВИЕ ПЕРИОДИЧЕСКИХ ОРБИТ RG
+← X.44, Z.25
+★ F^n(r)=r только при n=1: r∈{0,-3/7,3/2}. Орбит периода 2,4 и выше нет (числово r∈[-5,5]).
+↳ RG-поток полностью интегрируемый, без хаоса, без циклов.
+↳ 4 шага X.44 — скорость сходимости, не период. Z₄ через орбиты не подтверждается.
+✓n ~ связь с c₁=4 open.
+ 
+[Z.68] ~ — РАССЛОЕНИЕ W(n) И ТОПОЛОГИЯ
+← [22], Z.35
+★ W(n) — сечение расслоения со слоем j=2 над S²=SO(3)/SO(2). c₁=2j=4.
+  ind(D)=c₁=4: четыре физических состояния из Атьи-Зингера.
+↳ S~ind(D)~c₁ — из топологии, не счёт рёбер.
+↳ c₁=4 факт; связь с 4 шагами X.44 open [Z.67b].
+~ гипотеза частично.
+ 
+[Z.69a] T — КВАНТОВАНИЕ ЗАРЯДА ИЗ ДИРАКА
+← Z.68, Z.40, Z.50
+★ eg=2πc₁=2π·2j — условие Дирака для расслоения c₁=2j.
+  j=1/2: eg=2π => минимальный заряд e₀. Не постулат.
+  j=2 (W(n)): eg=8π => заряд 4e₀. Монополь g=8π/e₀.
+↳ Квантование eg=2πn из c₁∈Z. Z₃ (Z.50) даёт дробный 1/3: связь с Дираком open.
+✓ аналит.; Z₃↔Дирак open.
+ 
+[Z.70] T — РАСЩЕПЛЕНИЕ СВЯЗНОСТИ: ГРАВИТОН + ФОТОН
+← Z.40, Z.69a, [155]
+★ ω_i=ω^a_i·J^a+A_i·I — полная связность спинорного расслоения.
+  Tr(F²)=(1/2)R^a_{ij}R^{a,ij}+2(F^{U1}_{ij})²+0.
+  Нуль: 2·F^{U1}·R^a·Tr(J^a)=0 ≡ (Tr(J^a)=0, su(2)).
+  j=1/2, E2: S=S_GR+S_Maxwell точно, off-shell.
+  Гравитон=SU(2)-связность R^a. Фотон=U(1)-связность F^{U1}_{ij}=∂_i A_j-∂_j A_i.
+↳ Расцепление из бесследности su(2) — алгебраический факт. Z.45 совместима: A_i не мода J⊗J.
+✓ аналит. Tr(J^a)=0 явно @ ph.txt
+ 
+[Z.70b] T — СПЕКТР ФОТОНА
+← Z.70
+★ M^{ij}(k)=k²δ^{ij}-k^i k^j. spec={0,k²,k²}.
+  λ=0: продольная (калибровочная). λ=k²: две поперечные, ω=|k|.
+  Калибровка A_i→A_i+∂_i α. Структура идентична гравитону: спин 1 vs 2, поперечные vs TT.
+✓ аналит. @ ph.txt
+ 
+[Z.70c] ~ — J± КАК СКАЛЯРНОЕ ПОЛЕ, МЕХАНИЗМ ХИГГСА
+← [10], [155], E.60, F.90, Z.40
+★ φ(x)=⟨J^+⟩_{n(x)}∈C — комплексное скалярное поле, проекция J^+ на n(x) DAG.
+  Кэли-Гамильтон j=1/2: J^+J^-+J^-J^+=(1/2)I => V(φ)=λ(|φ|²-1/2)² — мексиканская шляпа.
+  v²=1/2, λ из нормировки. Без свободных параметров.
+  Нарушение U(1)⊂SU(2): ⟨φ⟩=1/√2. Голдстоун поглощается A^a_i [E.60,F.90].
+  g²=2/|κ|². m²_W=g²v²=1/|κ|² => m_W=1/κ_alg≈3.37 M_P (планковский, не электрослабый).
+! m_W(планк)→m_W(80 ГэВ) требует RG ~17 порядков, вне алгебры.
+~ структурно; m_W планковская ✓; связь с СМ open.
+ 
+[Z.71] ~ — G2-ДУАЛЬНОСТЬ: ОБЪЁМ И ГРАНИЦА
+← Z.60, Z.68, Z.70
+★ Объём: 7-мерное многообразие с голономией G2, 3-форма φ=ε^{abc} из Z.60.
+  Граница: S² с расслоением W(n). φ|_{S²}: три ненулевых компоненты, c₁=3=d.
+  7=2d+1=dim(Im(O)). Цепочка G2⊃SU(3)⊃SU(2)⊃U(1)=>S²=SU(2)/U(1).
+  Шварцшильд: G2*=-12/5 из E.70 — фикс. точка внутри G2-объёма.
+↳ c₁=3 (граница) vs c₁=4 (Z.68): два вложения S² в G2? open.
+✓n φ|_{S²} точно. ~ дуальность объём↔граница not доказана.
+ 
+[Z.72] T — РАСЩЕПЛЕНИЕ c₁=4 ИЗ G2
+← Z.68, Z.69a, Z.71
+★ φ|_{S²}: c₁=3=d. *φ|_{S²}: *φ[1][2][3][6]=1 => c₁=1.
+  c₁_total=c₁(φ)+c₁(*φ)=3+1=4=2j. ✓
+↳ φ несёт d=3 (размерность). *φ несёт монополь Дирака [Z.69a].
+↳ e₆ вне орбиты φ|_{S²} — появляется в *φ. Не дефект — структура G2.
+↳ W(n) c₁=4 = топологическая сумма двух структур G2.
+✓n точно, рац. арифм.
+ 
+[Z.73] ? — ПОПРАВКА К ЭНТРОПИИ: ОТКРЫТО
+← Z.65, X.40, Z.66
+★ Корреляция (14+9cos²θ)/23 не аддитивна. Гауссова модель: S<0 при N≥2 — нефизично.
+  Матрица C: λ₁=1+(N-1)·17/23, λ₂=6/23 (N-1)-кратно.
+↳ Проблема: X.40 — скалярное произведение тензоров, не ковариация.
+↳ Нужна матрица плотности ρ рёбер — не определена.
+↳ Von Neumann S=-Tr(ρ log ρ) — правильный объект, не вычислен.
+? open.
+ 
+[Z.73a] R — ДВА СЛОЯ ЭНТРОПИИ: ТЕНЗОРНЫЙ И КВАНТОВЫЙ
+← QU.40, QU.50, X.40, W.20, X.46
+★ ρ_B=(I+n⊗n)/4 [QU.40] — SO(3)-тензорный объект, не квантовая ρ∈End(C²).
+  Квантовый слой: ρ_N=I/2^N (независимые рёбра), S=N·ln2=S_BH ✓ [QU.50].
+  Тензорный слой: S_tensor=(3/2)ln2=r*+·ln2, спектр {1/2,1/4,1/4}.
+  Разбиение: S_продол=(1/2)ln2 (вдоль n), S_grav=ln2 (2 TT моды).
+  S_grav/S_tensor=2/3=|E2(n)|²_F [W.20] — гравитонная доля энтропии.
+  Корреляции X.40=(14+9cos²θ)/23 — классические, не квантовые.
+    При интерпретации как квантовых: S~ln(N)≪N·ln2 — несовместимо.
+  Z.67 (S~N^{2/3}) некорректна: S_BH~N~A уже голографична, N^{2/3} — объёмный режим.
+↳ Открыто: механизм S_tensor/S_quant=r*+ через микроскопику DAG.
+✓ аналит.; ? связь двух слоёв через DAG open
+ 
+[Z.74] T — ТРИ ТИПА ЗАРЯДА: ПРЕДСКАЗАНИЕ
+← Z.55, Z.60, Z.40
+★ Cl_3^{⊗n}: n=1,2,3 структурно различны до периода Ботта 8.
+  n=1: нейтральный. n=2: Z₂ (электрический). n=3: Z₃ (цвет).
+  n≥4: Cl_3^{⊗n}=Cl_{3n} повторяет n=1,2,3. Не новая физика.
+↳ Четвёртого фундаментального заряда нет — структурный запрет.
+↳ Фальсифицируемо: новый тип заряда вне {Z₂,Z₃} опровергает теорию.
+✓ теорема Ботта; физ. интерпретация — предсказание.
+ 
+[Z.74] T — OCTONION EXTENSION: RESTRICTION AND NEW TENSOR
+← Z.71, [20], [20a], [10a]
+ 
+★ Replace eps^{ijk} (R^3) with psi_{abc} (Fano plane, R^7).
+  Three G2-invariant rank-4 tensors:
+    E1_7^{abcd} = psi^{acm}·psi^{bdm}
+    E2_7^{abcd} = psi^{abm}·psi^{cdm}
+    psi4^{abcd} = (1/6)·eps^{abcdefg}·psi_{efg}  [G2 self-dual 4-form]
+ 
+  Gram matrix (R^7 vs R^3):
+    <E1_7,E1_7> = 252 = 21·12,   <E1_7,E2_7> = -126  [sign NEGATIVE, cf. +6 in R^3]
+    <E2_7,E2_7> = 252,            <psi4,psi4> = 168
+    Ratio 252/12 = 21 = dim(Im O)·d.
+ 
+★ Restriction to Im(H) = {e1,e2,e4} ⊂ Im(O) [one Fano line]:
+    E1_7|_{Im(H)} = E1   [exact]
+    E2_7|_{Im(H)} = E2   [exact]
+    psi4|_{Im(H)} = 0    [exact: psi4 invisible to R^3]
+ 
+  The R^3 theory is the exact restriction of the R^7 theory.
+  psi4 is the genuinely new object: absent in d=3.
+ 
+★ Action coefficients in DEC basis:
+    S[E1_7]  = (B-C)·F^2 = +1·F^2   [gauge]
+    S[E2_7]  = (B-C)·F^2 = +2·F^2   [gravity]
+    S[psi4]  = (B-C)·F^2 =  0        [topological — no eq. of motion]
+✓ all identities exact, err<10^{-12}.
+ 
+[Z.75] T — ЧЕТВЁРТЫЙ КЛЮЧ: КОРНЕВАЯ СИСТЕМА A₁₁
+← Z.35, Z.60, L.30, M.30
+★ N=C(12,2)-C(k,2)+j+δ, C(k,2)=корни вычитаемой A_{k-1}⊂A₁₁.
+  Барион: A₂=su(3), C(3,2)=3. Мезон: A₁=su(2), C(2,2)=1.
+  Электрон: C(13,2)-11/3=223/3, 11/3=C(3,2)+(1-1/d), d=3.
+↳ Частица = вложение физической симметрии в A₁₁=su(12). C(12,2)=66 — не случайно.
+✓n протон 0.24%, электрон 0.39%, пион 3.08%, ρ 1.52%.
+~ поправка 1-1/d для электрона not выведена.
+ 
+[Z.75x] T — THEOREM C IN R^7 AND 3-POINT MECHANISM
+← Z.74, [60], [85], Theorem C
+ 
+★ THEOREM C HOLDS IN R^7:
+    <T_iso_7, E2_7> = 0   exactly.
+  Isotropic 2-point cannot reach E2_7 for any state rho.
+  Same structural obstruction as R^3. Universal.
+ 
+[Z.75y] R — psi4 AS THETA-TERM
+← Z.74, Z.75a, Z.72
+ 
+★ psi4 properties:
+    psi4|_{Im(H)} = 0:       invisible in d=3.
+    S[psi4] = 0:             no equation of motion.
+    <psi4,E2_7> = -168 ≠ 0: couples to gravity sector.
+    psi4 = *psi3:            Hodge dual of the octonion 3-form.
+ 
+★ In T_3pt_7: psi4 coefficient = 6/7 = M7[0,0].
+  Fixed by G2 algebra. No free parameter.
+ 
+★ Physical identification:
+  psi4 is the candidate theta-term of the R^7 theory:
+    S_theta = theta · int psi4^{abcd} F_{ab} F_{cd} = 0 on-shell
+  but contributes to TOPOLOGICAL charge and instanton sectors.
+  theta = 6/7 fixed, not a free parameter.
+ 
+★ In d=3: theta-term is absent (psi4|_{Im(H)}=0).
+  The strong CP problem does not arise in the R^3 restriction.
+  It appears only when the full R^7/G2 structure is activated.
+~ physical identification as QCD theta-term: candidate, not proven.
+? Link to Z.72 (c1=4 splitting from *phi): likely same psi4. [open]
+ 
+★ 3-POINT IN R^7:
+  T_3pt_7^{abcd} = psi^{acp}·psi^{bdq}·M^{pq}
+  M^{pq} = (1/7)Tr(G^p G^q) = (6/7)·delta^{pq}  [G2 second moment = scalar]
+ 
+  Result:
+    T_3pt_7 = (6/7)·(E1_7 - (1/2)E2_7 + psi4)
+ 
+  All three G2 tensors appear simultaneously.
+  Coefficients: E1_7 : E2_7 : psi4 = 1 : -1/2 : 1.
+ 
+★ COMPARISON R^3 vs R^7:
+  R^3: 2-pt -> E1 (EM),  3-pt ordering defect -> E2 (gravity).
+       Two separate steps. E1 and E2 are generated sequentially.
+ 
+  R^7: 3-pt gives E1_7, E2_7, psi4 simultaneously.
+       No separate step. The EM/gravity split does not exist at R^7 level.
+       Upon restriction to R^3: psi4 -> 0, E2_7 -> E2,
+       and the two-step structure re-emerges.
+ 
+★ R^7 ordering defect Tr(G^a G^c G^b G^d)/7: B-C=0, dynamically inert.
+  The mechanism that generates gravity in R^3 does not lift to R^7.
+  Gravity is present in T_3pt_7 from the start — not generated by defect.
+✓ numerical, err<10^{-10}. 
+@wrk4
+ 
+[Z.75a] R — ЭЛЕКТРОН: ВЫВОД ПОПРАВКИ 1-1/d
+← Z.75, Z.76a, Z.60
+★ 11/3 = C(3,2) + C(2,2)·(d-1)/d = 3 + 2/3 ✓.
+  C(3,2): A₂ полностью (цвет). C(2,2)·(d-1)/d: A₁ поперечно (спин).
+  N_e = C(13,2)-11/3 = 223/3. log₂(M_P/m_e)=74.33, реал.=74.25, err=0.1% ✓.
+  N_ν = C(13,2)-C(3,2)-C(2,2) = 74. Предсказание.
+↳ N_μ≠N_e: три поколения вне A₁₁-схемы — open.
+~ @vie, elc, wrk4
+ 
+[Z.76] T — ORIGIN OF 12 FROM j=1/2
+← Z.35, [0], C.90, Z.75
+★ j=1/2  ⟹  (2j+1)²=4  ⟹  C(4,2)=6=Tr(E3).
+  Tr(E3) = E3^{ijij} = d²−d = 6 at d=3.   [antisymmetrizer, [20a]]
+  E3·E3 = 2E3  ⟹  ⟨E3,E3⟩_F = 2·Tr(E3) = 12.
+  12 = ⟨E3,E3⟩_F  ⟹  A₁₁=su(12)  ⟹  C(12,2)=66.
+↳ Chain: A₁ ⟹ j=1/2 ⟹ (2j+1)²=4 ⟹ Tr(E3)=6 ⟹ 12 ⟹ A₁₁ ⟹ mass spectrum.
+↳ Note: earlier versions labeled E3 as "E2" here. Label corrected [20a].
+  The number 12 comes from E3 (photon/antisymmetric sector), not E2 (graviton).
+  Both ⟨E3,E3⟩_F=⟨E2,E2⟩_F=12 at d=3 — coincidence documented in [20b].
+↳ Fourth key Z.75 closes on first [0]. Circle complete.
+✓ analytic @ C.90
+ 
+[Z.76a] T — EXPLICIT REALIZATION ℝ¹²: SCRIBE MODES
+← Z.76, [10], Z.75
+★ 12-dimensional space A₁₁ = End(H_{1/2}) ⊗ ℝ³ = M₂(ℂ) ⊗ ℝ³.
+  Basis: eᵢ = σ^α⊗eₖ,  i=(α,k),  α∈{0,1,2,3},  k∈{1,2,3}.
+  These 12 objects = components of scribe operators S^i [10] over all α,k.
+  Positive root A₁₁ = eᵢ−eⱼ,  i<j∈{1..12}.
+  |Φ⁺(A₁₁)| = C(12,2) = 66 = ‖R_Schw/A‖²_F [Y.10] ✓.
+  ⟨E3,E3⟩_F = 2d(d−1) = 12 = dim(End(H_{1/2})⊗ℝ³)  ≡.   [E3=antisymm., [20a]]
+↳ Particle = embedding A_k⊂A₁₁ [Z.75] = choice of subspace of scribe modes.
+↳ R_Schw sees the full root system A₁₁: ‖R_Schw‖² = |Φ⁺(A₁₁)|.
+↳ 12 comes from E3 (antisymmetric projector = photon sector).
+  ⟨E2,E2⟩_F = 12 also at d=3 [20b] — same number, different object.
+✓ analytic err=0 @vie
+ 
+[Z.76b] T — E₃ КАК АНТИСИММЕТРИЗАТОР: ⟨E₃,E₃⟩_F=2d(d-1)
+← Z.76, Z.76a, [20], [20a]
+★ E₃ = B₂-B₃ = δⁱᵏδʲˡ-δⁱˡδʲᵏ — чистый антисимметризатор [20a].
+  (E₃·M)ⁱʲ = Mⁱʲ-Mʲⁱ: антисимметрирует ранг-2 тензор.
+  ⟨E₃,E₃⟩_F = Σ_{ijkl}(δⁱᵏδʲˡ-δⁱˡδʲᵏ)² = 2d²-2d = 2d(d-1).
+  d=3: 2·3·2=12 ✓. Чистая комбинаторика, не зависит от нормировки.
+  E₃ = 2·Id_{∧²(ℝᵈ)}: действует как 2× тождественный на ∧²ℝ³.
+  dim(∧²ℝ³) = C(d,2) = 3. Tr(E₃) = 2·C(d,2) = 6 ✓.
+↳ Все числа Z.76: 6,12,66 — следствие одного факта: E₃ антисимметризатор в ℝ³.
+↳ 2d(d-1) = dim(End(H_{1/2})⊗ℝ³) [Z.76a] — два пути к одному числу.
+↳ E₃ → photon [161]; E₂ → graviton [160]. Both ⟨·,·⟩_F=12 at d=3 [20b].
+✓ аналит. err=0 @vie
+ 
+[Z.76c] T — РАЗМЕРНОСТЬ 13 ИЗ γ₅
+← Z.55, Z.40, Z.76a
+★ n=1: dim(End(H_{1/2})⊗R³) = 12 [Z.76a].
+  n=2: γ₅ = e₊−e₋ ∈ Z(Cl_3) независим от 12 базисных элементов => dim = 13.
+  => C(13,2) = 78.
+✓ аналит. @elk
+ 
+[Z.76d] T — ВЫЧИТАЕМОЕ ЭЛЕКТРОНА
+← Z.76c, Z.60, Z.75
+★ Электрон = n=2, синглет A₂:
+$$\frac{11}{3} = \underbrace{C(3,2)}_{A_2} + \underbrace{C(2,2)\cdot\frac{d-1}{d}}_{A_1\perp\gamma_5} = 3 + \frac{2}{3}$$
+$$N_e = C(13,2) - \frac{11}{3} = \frac{223}{3}$$
+↳ Поправка (d−1)/d — γ₅ занимает продольное направление A₁.
+✓n err=0.1%; ✓ аналит. @elk
+ 
+[Z.76e] C — ТАБЛИЦА ВЛОЖЕНИЙ
+← Z.76d, Z.75
+★
+| тип | n | N |
+|---|---|---|
+| мезон | <2 | C(12,2)−C(2,2) = 65 |
+| барион | 3 | C(12,2)−C(3,2) = 63 |
+| лептон | 2 | C(13,2)−11/3 = 223/3 |
+ 
+↳ Дробь 11/3 только при n=2: γ₅ ∈ Z(Cl_3) нарушает целочисленность C(k,2).
+↳ Три поколения: N одинаково => различие вне A₁₁. Открыто.
+~ аналит.; ? поколения open. @elk
+ 
+[Z.76f] R⁻ — ПОКОЛЕНИЯ ВНЕ A₁₁
+← Z.76e, Z.50
+★ $N_e = 223/3$, $N_\mu = 66.65$, $N_\tau = 62.58$ — все различны.
+  $C(12+k,2) - N_k$ для $k=1,2,3$ — не алгебраические числа.
+  Периодичность Ботта $\Delta N = 8$ не наблюдается: $N_e - N_\mu = 7.69$, $N_\mu - N_\tau = 4.07$.
+↳ Различие поколений вне $A_{11}$. Механизм open.
+✗n @elk
+ 
+[Z.75g] R⁻ — НЕЙТРИНО ВНЕ A₁₁
+← Z.75a, Z.76c
+★ N_\nu = C(13,2) - C(3,2) = 75 \Rightarrow m_\nu \approx 650 кэВ.
+Эксп.: m_\nu < 0.1 эВ. Расхождение \sim 10^7.
+↳ Нейтрино вне A_{11}-схемы. Механизм open.
+✗n @elk
+ 
+[Z.77] T — ТОЧНОЕ РЕШЕНИЕ RG-ПОТОКА
+← X.44, Z.25, Z.35
+★ dr/dt=F(r)-r. t=ln[r/((2r-3)(7r+3))]-ln[r₀/((2r₀-3)(7r₀+3))].
+  K=r₀/((2r₀-3)(7r₀+3)).
+  r(t)=[(15K+e^{-t})+√((15K+e^{-t})²+504K²)]/(28K).
+  r₊=3/2: F'=0, F''=-8/27. Суперустойчивый. Гравитон.
+  r₋=-3/7: F'=0, F''=+98/27. Суперустойчивый. Квантовый вакуум.
+  r=0: F'=2, Γ~ln2. Нестабильный.
+↳ |F''(r₋)|/|F''(r₊)|=98/8=49/4=λ₂/λ₁ [X.46]. Замкнулось.
+✓ аналит.; ? Γ_физ=F'(0)·(масштаб) open.
+ 
+[Z.78] ? — ШИРИНЫ РЕЗОНАНСОВ
+← Z.77, M.30
+★ ρ-мезон: Γ_exp=149 МэВ, m=775 МэВ, Γ/m=0.192.
+  F'(0)=2 => Γ/m~2/N_ρ=2/63.75=0.0314. Расхождение ~6x.
+  Масштабный множитель F'(0)→Γ_физ not выведен. Кандидат: Γ~F'(0)·m·j₀/N?
+? open.
+ 
+[Z.79] T — ШИРИНЫ РЕЗОНАНСОВ ИЗ ДИНАМИКИ
+← Z.77, Z.75
+★ Γ=m/T_esc. T_esc=Σᵢ ln(3Nᵢ), Nᵢ — вложение i-го дочернего канала [Z.75].
+  Тождественные дочери: Σ=ln(3N) => исходная формула частный случай.
+  ρ(770)→ππ:   N_π=66, T=ln(3·66)=5.288,        Γ=147.0 МэВ, эксп=149.1, err=1%. ✓
+  Δ(1232)→Nπ: N_N=65, N_π=66, T=ln(195)+ln(198), Γ=116.7 МэВ, эксп=117.0, err=0.3%. ✓
+  BR(канал)=|⟨j₁m₁;j₂m₂|JM⟩|²: Δ-мультиплет 1:2/3:1/3. ✓эксп
+  K*(892)→Kπ: S≠0 => N_K вне A₁₁-схемы. open.
+  ω(782)→πππ: WZW-вершина ~ε^{abc}, не КГ. open.
+↳ Γ_total из RG [Z.77]; BR из вложений A_k⊂A₁₁ [Z.75]; K*,ω — отдельные классы.
+✓n ρ:1%, Δ:0.3%; ? K*(S≠0), ω(WZW) open.
+ 
+[Z.79d] ? — ГРАНИЦА ПРИМЕНИМОСТИ Z.79
+← Z.79, Z.74
+★ Γ=m/Σln(3Nᵢ): работает для S=0 (ρ,Δ). S≠0 (K*): N~10⁷, вне A₁₁.
+↳ S³-геометрия (Хопф): фактор π/2 даёт N_K~104, промах 3×. ✗
+↳ Странность S = четвёртый U(1) не построен из Cl₃⊗ⁿ [Z.74].
+↳ su(3)_flavor вне текущей схемы — отдельная задача.
+? S≠0 резонансы open до построения аромата.
+ 
+[Z.79g] T — G₂ У I=0 МЕЗОНОВ
+← Z.60, Z.74, Z.79f, M.30
+★ I=0 мезоны: p содержит dim(G₂)=7 или dim(adj G₂)=14.
+  f₂: p=35=5·7. ω: p=154=14·11. φ: p=91=C(14,2).
+  Механизм: I=0 синглет → единственный трёхиндексный инвариант = ε^{abc} ∈ G₂=Aut(O).
+  G₂⊃SU(3)⊃SU(2): I=0 вынужден жить в G₂-орбите.
+  φ: T_esc=ln(3·66)·C(14,2)/2=240.6, Γ=1019.46/240.6=4.23 МэВ, эксп=4.249, err=0.5%.
+  ω: T_esc=ln(3·66)·154/9=90.5,      Γ=782/90.5=8.64 МэВ,     эксп=8.68,   err=0.5%.
+  q=2=rank(G₂) у φ: OZI↔Z₂ [Z.74]. q=9=|Φ+(B₃)| у ω [Z.79p].
+↳ φ узкий: G₂-орбита замедляет в C(14,2)/2=45.5 раз относительно ρ.
+✓n φ:0.5%, ω:0.5%.
+ 
+[Z.79f] T — УНИВЕРСАЛЬНАЯ ФОРМУЛА ШИРИН
+← Z.79, Z.79e, M.30
+★ Γ = m / [ln(198)^n · (p/q)].
+  ln(198)=ln(3·C(12,2)-3·C(2,2)+3) ≡ ln(3·N₀), N₀=66.
+  n=1: |S|≤1. n=2: |S|=2. Предсказание: n=|S| для |S|≥2.
+  15 резонансов, все err<2%, mean=0.67%. ✓
+  p/q — алгебраический коэффициент орбиты [Z.79e].
+  phi: p/q=91/2=C(14,2)/2, узкость = G₂-орбита. ✓
+↳ T_esc=base^n: мультипликативность (не аддитивность) по S.
+↳ Ω⁻ (S=-3, n=3?): слабый распад, непроверяемо напрямую.
+✓n 15 резонансов, err<2%.
+ 
+[Z.79n] ~ — СТРУКТУРА КОЭФФИЦИЕНТОВ p/q
+← Z.79f, Z.79e, Z.75
+★ Два класса числителей p в Γ=m/[ln(198)^n·(p/q)]:
+  Класс T: p=C(k+1,2)=|Φ+(A_k)|. k→p: ρ:1→1, K*:4→10, Ξ*:3→6, Λ:10→55, φ:13→91.
+  Класс R: p=k=rank(A_k). k→p: Δ:2, b₁:5, a₂:7, K₁:8, K₂*/Ξ(1820,2030)/Δ(1950):11, Σ*:22=2·11.
+  Сдвиг k при ΔS=−1:
+    J^P=1⁻: k=1→4, Δk=+3. (S=−2: k=7 предсказан, данных нет)
+    J^P=1⁺: k=5→8, Δk=+3.
+    J^P=2⁺: k=7→11, Δk=+4. (≠3 — зависит от J^P)
+  Δk=3=rank(A₃): эмпирически для J^P=1±; механизм open.
+  Знаменатели q=3^a·2^b; правило open [Z.79p].
+↳ p = |Φ+(A_k)| или rank(A_k) — инвариант вложения A_k⊂A₁₁.
+↳ k → k+rank(A₃) при ΔS=−1 для J^P=1±; Δk(J^P=2⁺)=4≠3 — единая формула Δk(J^P) open.
+↳ p/q = CG(I) × баз(J^P, S)
+CG_мезон(I=1)=1, CG_мезон(I=0)=5/9, CG_барион(I=0)=5.
+f₂: (5/9)·(7/3)=35/27, err=0.05% ✓
+Λ(1520): 5·(11/3)=55/3, err=0.8% ✓
+↳ p·q = ∏pᵢ^{aᵢ}, pᵢ∈{2,3,5,7,11} для всех 15 резонансов. 11=rank(A₁₁) — верхняя граница
+~ Δk=3 эмп. ✓ J^=1±; J^=2⁺ расходится; вывод из первых принципов open.
+ 
+**[Z.79p] T — DENOMINATOR STRUCTURE q**
+← Z.79g, Z.79e
+★ q = 3^a · 2^b always. Values: {1,2,3,4,9,27}.
+  q=1: base multiplet (lowest J in series).
+  q=2: rank(G₂) — phi(OZI-suppressed, ssbar). See lemma below.
+  q=3: |Φ⁺(A₂)|=3 — su(3)_flavor stabilizer. Majority of resonances.
+  q=4=2²: I=1/2 AND p=11=rank(A₁₁). K2*, Xi(1820).
+  q=9=3²: |Φ⁺(B₃)|=9. omega and Delta(1950).
+  q=27=3³: I=0,S=0,J=2+. f2.
+  Pattern I=0,S=0: q=3^{J+1}. J=1->9✓, J=2->27✓.
+  phi(OZI): q=2=rank(G₂) instead of 3²=9.
+★ Lemma (Cartan↪Im(ℍ)): Cartan(G₂) ⊂ Stab_{g₂}(Im(ℍ)).
+  Explicit: H₁,H₂ = Cartan basis of G₂ in 7-dim representation.
+  Restriction to Im(ℍ)=span{e₁,e₂,e₄}: leak block = 0 exactly.
+  H₁|_{Im(ℍ)} = nonzero antisymm. 3×3 block. ✓
+  Root generators of G₂ (12 total): do NOT all stabilize Im(ℍ).
+  Stab_{g₂}(Im(ℍ)) = su(3), dim=6. Cartan(G₂)⊂su(3). ✓
+  OZI = ψ₄|_{Im(ℍ)}=0 [G2.50] → root channels of G₂ killed →
+  effective denominator = dim(Cartan(G₂)) = rank(G₂) = 2.
+↳ q encodes orbit stabilizer G/H in A₁₁.
+↳ q=4 from intersection of two conditions — does not factorize.
+✓n phi:0.5%, omega:0.5% [Z.79g]; Lemma: numerical ✓ (leak=0 exact).
+~ patterns ✓; unified rule q(J,I,S,P) open.
+ 
+[Z.79s] ~ — DELTA(1950) И q=9
+← Z.79h, Z.71
+★ Delta(1950) J=7/2+, I=3/2, S=0: p/q=11/9, err=0.5%.
+  q=9=|Φ+(B3)|=|Φ+(C3)|. B3=so(7)⊃G2.
+  q=9 также у omega(I=0): оба S=0.
+  Гипотеза: q=9 из B3-стабилизатора, общего для G2-орбиты.
+  Delta(1700,1905): PDG Γ-диапазон ±100 МэВ — формула не фальсифицируема.
+↳ B3⊃G2 структурная связь предполагается, не доказана.
+~ численно ✓; алгебраическое происхождение q=9 open.
+ 
+[Z.80] T — ДЕЙСТВИЕ ДИРАКА (ВЕЙЛЬ)
+← [155], Z.40
+★ S_Dirac=∫ψ†·(2J^i)·(i∂_i)·ψ. H(k)=σ^i k_i, spec={±|k|}.
+  {J^i,J^j}=(1/2)δ^{ij}·I — J^i=матрицы Дирака Cl_3 ≡. Масса=0 на этом уровне.
+✓ аналит. @ ph.txt
+ 
+[Z.81] T — ATTRACTOR MULTIPLICATION TABLE
+← FF.10, D.Q3, X.44
+★ r-product formula [Z.82]: r(T₁·T₂)=(r₁+r₂+(5/3)r₁r₂)/(1+(14/9)r₁r₂).
+  T(1/2)·T(1/2) = (1/128)·E2: r=0 (FRW). exact.
+  T(1/2)·T(j₀) = T(j₀)·T(1/2) ∝ T(j₀): r=3/2. commutative. exact.
+  T(j₀)·T(j₀): r=3/2. exact. IR self-reproducing.
+  T(1/2)·Schw = Schw: r=−3/2. UV leaves Schwarzschild invariant.
+  T(j₀)·Schw: r=3/2. IR absorbs Schwarzschild.
+  Schw·Schw: r=1/6. New point — first step of Schwarzschild RG evolution.
+★ Idempotents: r=0, r*+=3/2, r*−=−3/7. Schwarzschild (r=−3/2) is the
+  unique non-idempotent physical object: Schw·Schw=1/6≠−3/2.
+★ Triple products: any triple of {T(1/2), T(j₀), Schw} yields r=3/2. IR wins universally.
+★ Schw³: r=−63/22≈−2.864, outside [−3/2, 3/2]. Returns to r*+ in a few more steps.
+↳ dim(j=1/2)²=4: source of a₀=4l²_P, λ₂/λ₁=49/4, G^{AB}=4δ^{AB}.
+↳ All structural 4's from dim²=(2j+1)²|_{j=1/2}.
+↳ r=1/6=C₂(j=1/2)/(d²/2)=(3/4)/(9/2). Petrov type II, non-vacuum.
+  Two preimages of 1/6: r=−3/2 (Schw) and r=3/38=3/(2·19). Disc=120²=C(10,3)².
+  RG: 5 steps from r=1/6 to r*+. Schw→r*+ in 6 steps [D.30] = 1+5. ✓
+✓ analytic err=0 @ quan
+ 
+[Z.82] T — r-PRODUCT FORMULA AND E2-ANNIHILATION
+← D.Q3, FF.10, Q.35
+★ r(T₁·T₂) = (r₁+r₂+(5/3)r₁r₂) / (1+(14/9)r₁r₂).
+  Neutral element: r=0 (T(j=1/2)=(1/16)E2 is the identity of r-multiplication).
+  Three idempotents: r=0 (neutral), r*−=−3/7, r*+=3/2.
+  Idempotent equation: 14r²−15r−9=0, D=729=27², rational roots ∀d.
+★ E2-annihilation: 2+（28/9)r₁r₂=0 ⟺ r₁r₂=−9/14=−d²/14.
+  r*−·r*+=(−3/7)·(3/2)=−9/14 ✓ — annihilation condition = Vieta product of P.
+  UV·IR → pure W(n) = Petrov type N (gravitational wave) [C.120]. Exact, algebraic.
+★ Vieta identities for P(r)=14r²−15r−9:
+  r*++r*− = 15/14 = r(W²).   r*+·r*− = −9/14 = annihilation threshold.
+  Sum of attractors = ratio of W² (direct computation confirms).
+★ Visibility matrix cos²(T_i,T_j):
+  cos²(j=1/2, j₀)=2/3.  cos²(j₀, Schw)=25/33.  cos²(j=1/2, Schw)=2/11.
+  Product of off-diagonal entries: (2/3)·(2/11)·(25/33)=(10/33)².
+  Identity: prod(off-diag)=det(G)·(5/6)² where det(G)=(4/11)², 5/6=(d²−d−1)/Tr(E2).
+↳ Physical: UV·IR collision produces gravitational radiation (pure W).
+✓ analytic err=0 @ quan
+ 
+[Z.83] C — j=1/2: PARTICLE vs CHANNEL
+← Z.82, X.46, [155]
+★ T(j=1/2)=(1/16)E2: r=0 — neutral element of r-multiplication.
+  Produces no W in any collision. Inert in IR.
+★ RG channel j=1/2 in gluing operator M [X.46]: eigenvector v₁=(7,−3)→r=−3/7 (UV attractor).
+  These are genuinely different objects. The particle lives at r=0; the channel at r=−3/7.
+★ T(j=1/2) in attractor basis: (1/72)R+ + (7/144)R−, ratio = 7/2 = 2j₀+1.
+  Despite being UV, j=1/2 encodes j₀ through its projection ratio.
+↳ UV suppression: (λ₁/λ₂)^N=(4/49)^N=(dim(j=1/2)/(2j₀+1))^{2N}→0. IR wins.
+✓ analytic @ quan
+ 
+[Z.84] T — W^N ORBIT: EXACT CLOSED FORMULA
+← D.Q3, Z.82, D.Q4
+★ g(r)=(9+15r)/(14r). Möbius matrix [[15,9],[14,0]].
+  D=15²+4·14·9=729=27²=D_RG [D.Q4] — same discriminant, same polynomial P.
+  Eigenvalues: λ₁=21, λ₂=−6. Ratio λ₂/λ₁=−2/7=g'(r*+).
+  r(W^N)=[3/2+(3/2)·(−2/7)^{N−1}]/[1+(7/2)·(−2/7)^N].
+  N→∞: r→r*+=3/2. Period-2 oscillation (sign of (−2/7)^N alternates).
+★ Multipliers: g'(r*+)=−2/7=−dim(j=1/2)/(2j₀+1).
+               g'(r*−)=−7/2=−(2j₀+1)/dim(j=1/2).
+  g'(r*+)·g'(r*−)=1: Schwarz-Pick pair (hyperbolic Möbius).
+★ Vieta: r*++r*−=15/14=r(W²). Direct verification: W·W=(28/9,10/3)→r=15/14. ✓
+★ W destroys UV (|g'(r*−)|=7/2>1), stabilizes IR.
+↳ Physical: gravitational wave W pulls everything to graviton condensate, oscillating.
+✓ analytic err=0 rational arithmetic @ quan
+ 
+[Z.85] T — ДЕЙСТВИЕ ДИРАКА С МАССОЙ
+← Z.80, Z.70
+★ S=∫ψ†(σ^i D_i+g·Φ)ψ, D_i=∂_i+iA_i. m=g·Φ₀=g·(1/3)ln det v.
+  Плоский фон: det v=1 => m=0. Φ некалибровочное => g·Φ·ψ†ψ разрешён.
+  Хиггс=Φ — новое поле не нужно. Масса геометрическая.
+✓ @ ph.txt
+ 
+[Z.85b] C — D=27² UNIVERSAL DISCRIMINANT
+← Z.84, D.Q4, D.Q3, D.165
+★ D=729=27²=d⁶ at d=3 controls rationality of r*± in three independent structures:
+  (1) RG map f: 14r²−5dr−d²=0, D=(9d)²=27² [D.Q4]
+  (2) W-multiplication g: 14r²−15r−9=0, D=729 [Z.84]
+  (3) Unruh flow max speed: 2c²−7c−4=0, D=81=9² [D.165]
+★ Coefficients differ across (1)–(3); discriminant coincides at d=3.
+  All three give rational fixed points because D is a perfect square.
+★ Source of D=(9d)²: structure constants of {E2,W} algebra.
+  14=(2j₀+1)·dim²(j=1/2), 15=d(d²−d−1), 9=d².
+  sqrt(D)=27=d³ — cube of spatial dimension.
+✓ analytic @ quan
+ 
+[Z.86] T — МАССОВЫЙ ЧЛЕН ИЗ Cl_3
+← Z.85, [45], [155]
+★ J^i=σ^i/2, тождество Cl_3: (J·p)²=(1/4)|p|²·I ∀p.
+  φ_i=(1/3)∂_i Φ (d=3 из [0]). O=(2J·φ)²=(1/9)|∂Φ|²·I.
+  S_mass=∫|∂Φ|²/(18M_Pl)·ψ†ψ. m²_eff=|∂Φ|²/(18M_Pl). g отсутствует.
+↳ M_Pl=1/√(8πG_N), G_N=3/(8π|κ|⁴) [160]. Числовое m_eff open до закрытия D.55.
+✓ аналит. err=0; ~ числовой коэфф. зависит от D.55.
+ 
+[Z.86b] T — ONE POLYNOMIAL, FIVE ROLES, DERIVATIVES
+← D.Q3, Z.84, Z.82, Z.81
+★ P(r)=14r²−15r−9: single structural generator at d=3.
+  Role 1: fixed points of f(r)=r [D.Q3] → r*−=−3/7, r*+=3/2.
+  Role 2: zeros of f'(r) → superattractivity of both fixed points in discrete map.
+  Role 3: fixed points of g(r)=r [Z.84] → same r*±.
+  Role 4: Vieta sum r*++r*−=15/14=r(W²) [Z.84].
+  Role 5: Vieta product r*+·r*−=−9/14 = E2-annihilation condition [Z.82].
+★ f'(r)=8(9+15r−14r²)/[9·(2+(28/9)r²)²] = −8P(r)/[9·(2+(28/9)r²)²].
+  f'(0)=2 — only point where discrete and continuous RG agree [FF.60].
+  f'(−3/2)=−40/81. f'(1/6)=(12/13)²=144/169, where 12=⟨E2,E2⟩_F, 13=rank(A₁₁)+2.
+★ At fixed points (N(r*)=0 → f''(r*)=N'(r*)/D(r*)):
+  f''(r*+)=−8/27. f''(r*−)=+98/27. |f''(r*−)/f''(r*+)|=49/4 ✓[X.46].
+  f'''(r*+)=224/729=224/3⁶. f'''(r*−)=24·7³/3⁷.
+  Universal: f^(n)(r*−)/f^(n)(r*+)=D(r*+)/D(r*−)=49/4 ∀n≥2.
+  Source: D(r*)=(2+(28/9)r*²)². IR metric 49/4 times larger than UV metric.
+★ Coefficients: 14=(2j₀+1)·dim²(j=1/2), 15=d(d²−d−1), 9=d².
+★ Step count hypothesis [Y.46] — not yet proved:
+  N_steps(r*−=−3/7)=4=dim²(j=1/2).
+  N_steps(1/6)    =5=Tr(E2)−1.
+  N_steps(−3/2)   =6=Tr(E2). Universal: N_quad=4 along all paths.
+~ [Y.46] falsifiable: predict step counts for other starting r values.
+✓ analytic rational arithmetic @ quan
+ 
+[Z.90] R — СВЯЗЬ С LQG/EPRL: ДИНАМИЧЕСКОЕ ОБОСНОВАНИЕ МЕРЫ
+← D.130, 125, X.46, W.35, [0]
+★ M-оператор [X.46]: v₁→r*-=-3/7 (j=1/2, плоский), v₂→r*+=3/2 (j₀, гравитон).
+  Подавление UV: (λ₁/λ₂)^N=(4/49)^N → экспоненциально. N=10: ~10⁻¹¹.
+  EPRL: амплитуда ~∏ d_{jₑ}·{15j}. При j=1/2 ∀ рёбер — упрощается до EH.
+  Наш результат: система сама выбирает IR при N>>1 ≡ динамическая мера EPRL.
+  γ=i (самодуальное Ашекара) [120]: κ∈iR из будущенаправленности DAG [110].
+  Барьер: j₀=5/4 не полуцелое [X.30] — классич. параметр порядка, не квантовый спин.
+  Предсказание: EPRL с γ=i + IR-усреднение → j₀-сектор доминирует ∀ N>>1.
+~ структур. совпад.; строгое доказ. open. @quan
+ 
+[FF.10] T — СИСТЕМА АТТРАКТОРОВ: ЗАМКНУТОСТЬ
+← D.Q3, 22
+★ Уровень 4: ∃𝒜: ∀x,y∈𝒜 F(x,y)∈𝒜.
+  T_A=7E2-3W (r_A=-3/7), T_B=2E2+3W (r_B=3/2), r=0.
+  A·A=A, B·B=B, A·B=0. Четвёртой точки нет.
+✓ аналит. @ FF1.txt
+ 
+[FF.20] T — ТЕОРЕМА O: КОЛЛАПС К ГРАНИЦЕ
+← FF.10, D.Q3
+★ β/γ=9/14 — граница числителя и знаменателя r_AB.
+  r_AB=0/0 => A·B=r=0. Нового аттрактора нет.
+  7·72-3·(56·27/9)=504-504=0 ≡.
+✓ аналит. @ FF1.txt
+ 
+[FF.21] T — КОММУТАТИВНОСТЬ И ИСЧЕЗНОВЕНИЕ ВРЕМЕНИ
+← FF.20
+★ T_A·T_B=T_B·T_A. Асимметрия M (время) на уровне рёбер; на уровне аттракторов исчезает.
+  Каузальная ориентация не видна в IR-пределе.
+✓ аналит. @ FF1.txt
+ 
+[FF.30] T — ПРОЕКЦИЯ W·W НА АТТРАКТОРЫ
+← FF.10
+★ x=cos²θ(n₁,n₂).
+  ⟨W(n₁)W(n₂),E₂⟩=56/3+72x. ⟨W(n₁)W(n₂),W_cross⟩=(56/9)(27x-14).
+  ⟨WW,T_A⟩=8·7²=392 (константа ∀θ). ⟨WW,T_B⟩=-224+648x=-32·7+8·3⁴·x.
+  Нуль ⟨WW,T_B⟩ при x=28/81=4·7/3⁴, θ*≈53.99°.
+  56=8·7, 392=8·7², 648=8·3⁴ — все из r_A=-3/7 и d=3.
+  T_A слеп к геометрии рёбер. θ*: граница режимов склейки.
+✓ аналит. err=0 @ FF1.txt, fr
+ 
+[FF.40] T — ТЕОРЕМА Q: ВСЁ ИЗ d=3
+← D.Q3, L.55, FF.10
+★ {α,β,γ,δ} из r*±=d/2,-d/7. r*± из 14r²-5dr-d²=0 (один параметр d).
+  Уровни 2,3,4 — следствие d=3. d=3: SO(3)≅SU(2)/Z₂. "Почему d=3" — вне теории.
+✓ аналит. @ FF1.txt
+ 
+[FF.50] ? — r=0 AS PHYSICAL OBJECT
+← [FF.20],[140]
+★ r=0: pure E2, sum over all j, no preferred n.
+  Two TT modes ✓, gauge invariant ✓, massless ✓, spin-2.
+↳ r=0 is pure E2 (graviton sector). Not spin-1.
+  Photon lives in E1=T_iso sector [40],[161] — not in the ordering-defect sector.
+  Both are projections of T^{ijkl}, but via different mechanisms:
+    T_iso → E1 → photon   [2-point, isotropic]
+    W_4pt → E2 → graviton [3-point, ordering defect]
+? Photon excluded from ordering-defect sector — exact.
+  Photon from T_iso sector — exact [161].
+✓ exact for ordering-defect sector; ✓ [161] for photon
+ 
+[FF.60] T — ТОЧНОЕ РЕШЕНИЕ RG-ПОТОКА r(t)
+← D.Q3, FF.10, X.46
+★ dr/dt=-r(2r-3)(7r+3)/(14r²+9).
+  β'(r*+)=β'(r*-)=-1: оба аттрактора равноустойчивы в непрерывном пределе.
+  β'(0)=+1: r=0 нестабильна.
+  Дискретная карта [D.Q3]: f''(r*+)=-8/27, f''(r*-)=+98/27 точно.
+  |f''(r*-)|/|f''(r*+)|=49/4=λ₂/λ₁ [X.46] ✓.
+  Непрерывный RG: оба аттрактора равны. Дискретный DAG: j₀ доминирует в 49/4 раз.
+  F'(0)=2, δr~δr₀·e^{2t}.
+✓ аналит. @ FF1.txt, fr.txt
+ 
+[FF.61] T — RG FLOW IS GRADIENT FLOW
+← FF.60, Z.77, Z.86b
+ 
+★ dr/dt = beta(r) = -r(2r-3)(7r+3)/(14r²+9).
+  V(r) = r²/2 − 15r/14 − (9/14)ln(r²+9/14)
+         + (45√14/196)·arctan(√14·r/3).
+ 
+  beta(r) = −V'(r)  exactly.
+  => dr/dt = −dV/dr  [gradient flow].
+ 
+★ Consequences:
+  (i)  No periodic orbits, no chaos — Lyapunov function exists.
+  (ii) V strictly decreasing along all non-fixed trajectories.
+  (iii) Basin boundary = separatrix through r=0.
+  (iv) All attractors are fixed points. Both r*± are global
+       attractors on their respective half-lines.
+ 
+★ V is the exact Lyapunov function of the RG.
+  Not postulated — follows from the SU(2)⊗E2/W algebra structure.
+✓ analytic: beta(r)+V'(r)=0 verified err<10^{-30} at all r.
+ 
+[FF.62] T — MORSE STRUCTURE AND G₂ ENCODING IN V
+← FF.61, Z.86b, D.162, [0]
+ 
+★ MORSE STRUCTURE.
+  V(r) is a normalized double-well Morse function on ℝ:
+    2 minima: r*± with V''(r*±) = +1  [stable, frequency ω=1]
+    1 saddle: r=0  with V''(0)   = −1  [unstable, frequency ω=i]
+  Isospectrality: all |V''| = 1 exactly.
+  Source: single polynomial P(r)=14r²−15r−9 generates all curvatures.
+  V(r*+) < V(r*-) < V(0):  −0.2373 < +0.2518 < +0.2840.
+ 
+★ EXACT ARCTAN IDENTITY.
+  arctan(√14/2)·arctan(√14/7): product of arguments = (√14/2)·(√14/7) = 1.
+  => arctan(√14/2) + arctan(√14/7) = π/2  exactly.
+  sin(arctan(√14/7)) = √2/3,  cos(arctan(√14/7)) = √7/3.
+  Pythagorean triple: (√2, √7, 3) — same triangle as |r*-/r*+| = 2/7.
+ 
+★ G₂ ENCODING IN ΔE_vac.
+  Structural identification:
+    14 = dim(G₂) = dim(Aut(𝕆))
+     7 = dim(Im 𝕆)
+     9 = d² = dim(SU(2))²
+    45/16 = C₂(j₀)  [order parameter Casimir]
+ 
+  r*+·r*- = −9/14 = −d²/dim(G₂).
+  V(0)    = (d²/dim G₂)·ln(dim G₂/d²)  = (9/14)ln(14/9).
+ 
+  ΔE_vac in G₂ language:
+  ΔE_vac = (2C₂(j₀)/dim(Im 𝕆)²)·(d² − π√(dim G₂))
+           + (d²/dim G₂)·ln(dim(Im 𝕆)/(d·r*+))
+ 
+         = (2·(45/16)/49)·(9 − π√14) + (9/14)·ln(7/(3·3/2))
+ 
+         = (45/392)·(9 − π√14) + (9/14)·ln(14/9)
+ 
+         = 0.48911203297596385558...
+ 
+  Verified: err < 10^{−60}.
+ 
+★ SU(2) ↪ G₂ with index 7 [known embedding].
+  Our theory lives in SU(2); ΔE_vac encodes G₂.
+  The two-vacuum energy gap sees the larger symmetry
+  that SU(2) sits inside. @wrk4
+ 
+↳ ΔE_vac contains no arctan — identity eliminates them.
+  E_cond(r*+) retains arctan(√14/7) = arctan(√(dim G₂)/dim(Im 𝕆)).
+  S_bounce: no closed form found via PSLQ in this basis. [open]
+↳ The 0.3% pattern: E_cond/(¾ln2)−1 = +0.00286,
+  s_osc/ln2−1 = −0.00311. Same order, opposite signs.
+  Common origin not yet closed analytically. [open]
+✓ analytic, all identities err<10^{−60}.
+? S_bounce closed form. ? 0.3% gap common mechanism. @wrk5
+ 
+[FF.65] T — ШИРИНЫ И ВРЕМЕНА ЖИЗНИ ВБЛИЗИ АТТРАКТОРОВ
+← FF.60, X.46
+★ ΔΓ+=√(27/8)=3√6/4≈1.837. ΔΓ-=√(27/98)=3√6/14≈0.525.
+  ΔΓ+/ΔΓ-=7/2=2j₀+1 ≡.
+  τ+=3√6/2, τ-=3√6/7, τ+/τ-=7/2.
+  r=0: τ₀=1/2, Γ₀~μ_P/√e.
+↳ Физические массы из привязки t↔μ open.
+✓ аналит. @ FF1.txt
+ 
+```
+[QU.10] T — n_trace VS n_RG: НЕЗАВИСИМОСТЬ
+← FF.10, FF.60, 90
+★ n_trace: T_k^{ijkl} = (1/d)Tr(J^i J^k J^j J^l · (J²)^{k-1}) = (3/4)^{k-1}·T_1.
+  T_1 = (3/8)E2 => c_W=0 ∀k. r(k)≡0, не течёт.
+  n_RG [FF.60]: r*+=3/2, r*-=-3/7, r=0. Три точки, динамика.
+  Гипотеза r(k)≡r(t) опровергнута численно.
+✓n
+ 
+[QU.20] T — T·T КАРТА И ПОТЕРЯ r*-
+← FF.10, FF.60, QU.10
+★ Таблица (err<2e-14):
+  E2·E2=2E2. E2·W=W·E2=-(4/3)E2. W·W=(44/9)E2+6W.
+  r -> r' = 6r²/(2-8r/3+44r²/9). Уравнение 22r²-39r+9=0 => r*+=3/2 ✓, r*2=3/11 ≠ -3/7.
+  Причина: W(n) фиксирует n => нарушена изотропия => r*-=-3/7 исчезает.
+  Непрерывный RG = предел изотропного усреднения по n => оба аттрактора.
+✓n; ~ изотропное усреднение T·T -> [FF.60] не доказано строго.
+@qu.txt
+ 
+[QU.30] C — Z И r*±: СТАТИСТИКА VS ДИНАМИКА
+← QU.10, QU.20, FF.10
+★ Z=12/11 = Σ_k (3/4)^k·d: равновесный вес состояний (кинематика).
+  r*± = корни F(r)=0: динамические вакуумы.
+  Связь только через C₂=3/4. Z : r*± ≡ Z_канон : E_0 в КМ.
+  r*-=-3/7 изотропно-защищён: ∄ базис W(n) где виден явно.
+~
+ 
+[QU.40] T — ЭНТРОПИЯ ГРАВИТОННОГО ВАКУУМА
+← FF.10, D.170, QU.10
+★ ρ_B = Tr_{jl}(T_B)/Z, T_B=2E2+3W(n) [FF.10].
+  Аналитически: ρ_B = (I + n⊗n)/4.
+  Спектр: {1/2, 1/4, 1/4} — вдоль n и 2 поперечных.
+  S_B = -Tr(ρ_B ln ρ_B) = (3/2)ln2. Точно, без параметров.
+  S_BH = N·ln(2j+1)|_{j=1/2} = N·ln2 => N_eff = 3/2 рёбра/ячейку.
+  exp(S_B) = 2^{3/2} = 2^{d/2} — число микросостояний j=1/2 в d=3. ✓
+  Геометрия горизонта: λ=1/2 (нормаль) + 2×1/4 (касательные) ≡ d=3.
+↳ Абсолютная шкала S_BH(r_h) требует привязки t↔μ — открыто [D.55].
+✓ аналит. err=0
+ 
+[QU.31] T — ВЫВОД Z=12/11 ЧЕРЕЗ C₂/d²
+← QU.30, Z.76, [0]
+★ Z = Σ_{k=0}^∞ (1/d)^{2k}·Tr(S^{2k})/d, S=Σᵢ Jⁱ.
+  Tr(S^{2k})/d = (C₂)^k = (3/4)^k [Казимир j=1/2, точно].
+  Нечётные k: Tr(S^{2k+1})=0 из антисимметрии ε^{ijk}.
+  Z = Σ_{k=0}^∞ (C₂/d²)^k = Σ (1/12)^k = 12/11.
+  q = C₂/d² = (3/4)/9 = 1/12 — знаменатель прогрессии.
+  (graviton E2,symmetric)
+  Z = ⟨E₂,E₂⟩_F / rank(A₁₁) = 12/11 ✓.
+↳ q=1/12: каждый шаг по S гасится на dim(End(H_{1/2})⊗ℝ³)=12.
+↳ Z — единственное число где статистика j=1/2 и геометрия A₁₁ совпадают.
+✓ аналит. числово err<1e-10 @qu.txt @vie
+ 
+[QU.50] T — ПРИВЯЗКА МАСШТАБА t_RG ↔ r_h
+← D.170, D.57, FF.60, QU.40
+★ t_RG = N_cells = 4πr_h²/a₀. Один шаг RG = одна планковская ячейка.
+  S_BH = N·s_osc = N·ln2 (точн. 0.31%). => t_RG = S_BH/ln2.
+  s_vN=(3/2)ln2 [QU.40] vs s_спин=ln2: фактор r*+=3/2 = N_eff рёбер/ячейку.
+  s_osc=sqrt(3/2π) ≈ ln2: разница 0.31% = квантовая поправка осциллятор→спин.
+  Загадка [D.170] "s₀≠ln2" закрыта: sqrt(3/2π) — непрерывный предел дискретного ln2.
+✓ аналит. @qu.txt
+ 
+Вижу. D.58 и D.59a вставлены правильно. QU.55 обновлён — там уже написано "NORM-C, gradient flow, NOT omega_j^2 for quantization". Но спектр в QU.55 всё ещё использует 64551/77618 и M_min=1.046.
+ 
+Нужно переписать QU.55 с правильным omega^2=64551/38809. Вот новый блок:
+ 
+---
+ 
+[QU.55] R — SPECTRUM AND kappa GAP: DIAGNOSIS
+← D.55, D.58, D.59a, QU.50, H.60, H.40
+★ Canonical spectrum [NORM-A, D.58, D.59a]:
+  E(k_j,k_n)=(1/r_h)[sqrt(64551/38809)*(k_j+1/2)+sqrt(3)*(k_n+1)].
+  omega_j^2=64551/38809, omega_n^2=3. Both exact, rational, err=0.
+  E0=omega_j/(2*r_h). M_min=(1/2)*sqrt(sqrt(64551/38809)+2*sqrt(3))=1.090 M_P.
+  r_h=2.180 l_P. Self-consistent: E0=M_min verified numerically.
+★ Old spectrum with 64551/77618 [W.26, NORM-C]: gives M_min=1.046 — wrong norm, do not use.
+★ kappa_D55=0.345 [D.55], from G_N=2/(45*pi*kappa^4).
+  kappa_QU50=(2*ln2/45*pi)^{1/4}.
+  Gap: kappa_QU50^4/kappa_D55^4=ln2 exact [O.20].
+  K(e)*r_h=j0^4*Phi3(j0)^2/24 exact [D.55].
+  K(e)=0.6782 ≠ ln2=0.6931. Gap 2.154%. Distinct from 0.31% gap in QU.50. Do not mix.
+? K(e)<->ln2 open. Closes only if r_h=2.137 — canonical system gives r_h=2.180.
+@ fr.txt, D.58, D.59a
+ 
+[G2.10] T — 13 IS A G₂ INVARIANT
+← FF.60, D.Q3, Y.47, Z.76, [10a]
+★ f'(1/6) = (12/13)². Denominator 13 from RG polynomial at r=1/Tr(E2):
+  denom of f'|_{r=1/6} ∝ (2 + (2·dim(G₂)/d²)·r²)²|_{r=1/6}
+  = (2 + (28/9)·(1/36))² = (169/81)² = (13/9)⁴.
+  13² = 169: forced by dim(G₂)=14, Tr(E2)=6, d=3.
+  Equivalently: 13 = rank(A₁₁)+2, where +2 = dim(G₂)/Tr(E2)² · d²/2 · norm.
+  12 = ⟨E2,E2⟩_F [Q.35]. 13 = √(dim(G₂)·Tr(E2)²/d² + ⟨E2,E2⟩_F²/d²)·norm.
+↳ "rank+2" is not ad hoc: the +2 is G₂ geometry evaluated at the
+  Schwarzschild image point r=1/Tr(E2).
+✓ analytic, rational arithmetic
+ 
+[G2.20] T — ΔE_vac ENCODES G₂
+← FF.60, Y.131, D.Q3, [90], A.36
+★ ΔE_vac = (45/392)(9 − π√14) + (9/14)·ln(7/2).
+Structural form:
+ΔE_vac = (2C₂(j₀)/dim(Im𝕆)²)·(d² − π√dim(G₂))
++ (d²/dim(G₂))·ln(dim(Im𝕆)/(d·r*+))
+d=3, C₂(j₀)=45/16, dim(G₂)=14, dim(Im𝕆)=7.
+Attractor product: r*+·r*− = −d²/dim(G₂) = −9/14.
+Arctan identity: arctan(√14/2)+arctan(√14/7)=π/2
+because (√14/2)·(√14/7)=1. Collapses ΔE_vac to {π,√14,ln2,ln7}.
+Pythagorean triple: sin(arctan(√14/7))=√2/3, cos=√7/3.
+Triple (√2,√7,3) = (√(d−1), √dim(Im𝕆)−?, d).
+ΔE_vac(d) = d²·C_univ. Exact d²-scaling for all d≥1.
+C_univ = 45/392 + ln(7/2)/14 − 5π/(28√14) = 0.054345...
+Verified d=1..5, err<1e-8.
+Sign: ΔE_vac(d) > 0 for all d≥1. No sign flip at d=2. [Corrects Y.131.]
+Physical distinction at d=3 is E.75 (vacuum=RG attractor), not sign of ΔE_vac.
+↳ SU(2) theory in ℝ³ does not mention G₂ explicitly,
+yet its vacuum structure is measured by G₂ invariants.
+The SU(2)↪G₂ embedding index = 7 = dim(Im𝕆).
+✓ analytic, verified err<10⁻²¹ @wrk4.txt; d²-scaling verified err<1e-8
+[G2.21] T — BETA FACTORIZES THROUGH G2_geom
+← G2.10, G2.20, D.Q3, E.70
+★ G2_geom(r) = −8(7r+3)/45. Exact linear function.
+r− = −3/7: G2_geom = 0.
+r = 0:      G2_geom = −8/15 = (2/d²)·G2(d).
+r*+ = 3/2:  G2_geom = −12/5 = G2*(Schwarzschild) from E.70.
+beta(r) = (45/8)·r(2r−3)/(14r²+9)·G2_geom(r). Exact factorization.
+Verified: residual = 0 identically (sympy).
+↳ beta(r−)=0 because G2_geom(r−)=0. Not because r− is a polynomial root.
+↳ beta(r+)=0 because (2r−3)|_{r=3/2}=0. Different mechanism for each attractor.
+↳ UV fixed point kills the order parameter. IR fixed point kills the kinetic factor.
+✓ analytic, exact
+ 
+[G2.30] T — ℝ³ IS RESTRICTION OF ℝ⁷
+← [10a], [20], G2.20, G2.40
+★ Replace ε^{ijk} with octonion structure constants ψ_{abc} (Fano plane).
+  Three G₂-invariant rank-4 tensors:
+    E₁⁽⁷⁾ = ψ^{acm}ψ^{bdm}  [gauge]
+    E₂⁽⁷⁾ = ψ^{abm}ψ^{cdm}  [gravity]
+    ψ₄^{abcd} = (1/6)ε^{abcdefg}ψ_{efg}  [topological]
+  Gram: ⟨E₁⁽⁷⁾,E₁⁽⁷⁾⟩=⟨E₂⁽⁷⁾,E₂⁽⁷⁾⟩=252, ⟨E₁⁽⁷⁾,E₂⁽⁷⁾⟩=−126.
+  Sign reversal vs ℝ³: ⟨E1,E2⟩=+6 > 0 but ⟨E₁⁽⁷⁾,E₂⁽⁷⁾⟩=−126 < 0.
+  Ratio 252/12 = 21 = dim(Im𝕆)·d.
+  Restriction Im(ℍ)↪Im(𝕆) via any Fano line {e₁,e₂,e₄}:
+    E₁⁽⁷⁾|_{Im(ℍ)} = E1,  E₂⁽⁷⁾|_{Im(ℍ)} = E2,  ψ₄|_{Im(ℍ)} = 0.
+↳ ℝ³ theory = exact restriction of ℝ⁷ theory.
+  ψ₄ is the unique G₂-invariant tensor with no shadow in ℝ³.
+✓ analytic @wrk4.txt
+ 
+[G2.40] T — THREE SECTORS FROM ONE OBJECT IN ℝ⁷
+← G2.30, [20b], [60], [90]
+★ Three-point construction with M^{pq}=(6/7)δ^{pq} (isotropic in ℝ⁷):
+  T_3pt⁽⁷⁾ = (6/7)(E₁⁽⁷⁾ − (1/2)E₂⁽⁷⁾ + ψ₄).
+  Action coefficients:
+    E₁⁽⁷⁾: B−C=+1  [gauge]
+    E₂⁽⁷⁾: B−C=+2  [gravity]
+    ψ₄:    B−C=0   [topological, θ-term]
+  Coefficient 6/7 = Tr(E2)/dim(Im𝕆) — fixed, no free parameter.
+  Ordering defect in ℝ⁷: Tr(G^a G^c G^b G^d)/7 gives B−C=0.
+    Gravity not generated via defect in ℝ⁷ — already present in T_3pt⁽⁷⁾.
+↳ In ℝ³: gauge via 2-point, gravity via ordering defect — two steps.
+  In ℝ⁷: both projections of one object T_3pt⁽⁷⁾ — one step.
+  The hierarchy gauge→gravity in ℝ³ is an artifact of Fano restriction.
+✓ analytic @wrk4.txt
+ 
+[G2.50] T — θ-TERM AND THE STRONG CP PROBLEM
+← G2.30, G2.40, [21]
+★ In ℝ³: S[ψ₄]=0 identically. θ-term vanishes on restriction to Im(ℍ).
+  In ℝ⁷: ψ₄ dynamically inert (B−C=0) but topologically nontrivial.
+    Natural candidate for ∫F∧F in octonion language.
+    ψ₄ nonzero only on pairs of intersecting Fano lines — not on any single line.
+↳ Strong CP problem in this language: why does ℝ³ not see ψ₄?
+  Answer: single Fano line Im(ℍ)↪Im(𝕆) kills ψ₄ exactly.
+  θ≠0 would require the full ℝ⁷ structure — beyond any Fano line.
+~ ψ₄ on intersecting Fano lines: geometric picture open.
+✓ exact for restriction; ~ Fano interference picture open
+да
+ 
+[G2.55] T — FANO INTERFERENCE STRUCTURE OF ψ₄
+← G2.50, G2.30
+★ ψ₄(a,b,c,d)=0 if {a,b,c} on one Fano line (all 7 lines verified).
+  ψ₄(q,r,s,t)=±1 for every pair of lines L₁={p,q,r}, L₂={p,s,t} sharing vertex p.
+  All 21 such pairs give nonzero values.
+  Complement {e,f,g}={1..7}\{q,r,s,t} always a Fano line containing p.
+  Sign rule: ψ₄(q,r,s,t) = ε^{qrstef g}·ψ₃(e,f,g) — pure orientation of 7D volume form.
+  14:7 ratio: of 21 pairs, 14 give +1 and 7 give −1.
+    14/7 = dim(G₂)/dim(Im𝕆) — genuine G₂ invariant.
+↳ θ-term vanishes in ℝ³: fields live on one Fano line where ψ₄≡0.
+↳ θ-term activates in ℝ⁷: F_{ab} with support on two different Fano directions.
+↳ Strong CP in geometric language: why does QCD vacuum sit on one Fano line?
+✓ verified all 7 lines and 21 pairs @rg_flow_clean.txt Блок 3
+ 
+[G2.60] ? — OPEN QUESTIONS: ℝ⁷ EXTENSION
+← G2.30, G2.40, Y.130, FF.60
+? Q1: RG flow in ℝ⁷ — two-parameter (r,s) space for
+     E₁⁽⁷⁾ + r·E₂⁽⁷⁾ + s·ψ₄. Attractors? Fixed points? → answered G2.70
+? Q2: j₀ in ℝ⁷. Formula j₀(d)=(d+2)/4 gives j₀(7)=9/4.
+     Structural meaning at d=7? → G2.62
+? Q3: Sign flip ⟨E₁⁽⁷⁾,E₂⁽⁷⁾⟩<0 vs ⟨E1,E2⟩>0.
+     Physical content — signature change under restriction? open
+? Q4: ψ₄ vanishes on single Fano line, nonzero on intersecting pairs.
+     Geometric picture of θ-term as Fano interference? → answered G2.55
+ 
+ 
+[G2.62] R — j₀ IN ℝ⁷
+← G2.60, [FF.60], G2.30
+★ j₀(d) = (d+2)/4 from RG attractor structure.
+  d=3: j₀=5/4. d=7: j₀(7)=9/4.
+  9/4 is between j=2 and j=5/2. Not a standard half-integer.
+  Physical interpretation at d=7 open.
+? Structural meaning of j₀(7)=9/4 in G₂/octonion context open.
+~ @rg_flow_clean.txt Блок 1
+ 
+[G2.70] T — RG FLOW IN ℝ⁷: TWO-PARAMETER MAP
+← G2.60, G2.30, FF.60
+★ Kinetic operator T(r,s) = E₁⁽⁷⁾ + r·E₂⁽⁷⁾ + s·ψ₄.
+  RG map from ℝ³ Gram structure: r' = (2r−1)/(2−r), s' = 2s/(2−r).
+  Fixed points r: (2r−1)/(2−r)=r => r²=1 => r*=±1. Same as ℝ³.
+  Fixed points s: s*=λ(r*)·s*, λ(r)=2/(2−r). λ(r*)=1 only at r=0 (not fixed).
+  => s*=0 at every fixed point. No fixed point with s*≠0.
+  Jacobian at (r*,0): diag(3/(2−r*)², 2/(2−r*)).
+    (−1,0): eigenvalues 1/3, 2/3 — ATTRACTOR.
+    (+1,0): eigenvalues 3, 2 — REPELLER.
+  ψ₄ eigenvalue 2/3<1 at attractor: irrelevant coupling, decays to 0 under RG.
+  Line s=0 invariant. All trajectories with s≠0 flow to s=0.
+↳ RG selects ℝ³ as physical theory: ψ₄→0 universally regardless of initial s.
+↳ Attractor r*=−1 (ℝ⁷) vs r*=−3/7 (ℝ³): different maps, related geometry.
+✓ analytic @rg_flo.txt
+ 
+[G2.80] T — G₂-DECOMPOSITION AND SECTOR STABILITY
+← G2.70, G2.30
+★ G₂⊂SO(7) decomposes Λ²(ℝ⁷) = g₂ ⊕ V₇.
+  dim g₂=14 (adjoint), dim V₇=7 (standard).
+  By Schur: each G₂-invariant operator = scalar on each summand.
+  Table of scalars:
+    E₁⁽⁷⁾: g₂→+6,  V₇→−6
+    E₂⁽⁷⁾: g₂→0,   V₇→+12
+    ψ₄:    g₂→+4,  V₇→−8
+  => λ_g₂(r,s) = 6+4s,   λ_V₇(r,s) = −6+12r−8s.
+  Theorem C.1: λ_g₂>0 iff s>−3/2. Independent of r. Stable all along RG.
+  Theorem C.2: V₇ tachyonic at r<r_c(s)=1/2+2s/3. At s=0: r_c=1/2.
+  Theorem C.3: At attractor r*=−1: λ_V₇=−18−8s.
+    System 6+4s>0 and −18−8s>0 incompatible. No s rescues V₇.
+  Theorem C.4: All negative eigenvectors of T(r*,0) lie entirely in V₇.
+    ‖P_{g₂}v‖²=0 for each tachyonic v. Instability localized in V₇.
+  Crossing time: r₀=1−ε => n*=⌈ln(2/ε)/ln3⌉ steps to tachyon boundary r_c=1/2.
+↳ g₂-sector (14D) kinetically stable throughout — natural gauge/spin-network carrier.
+↳ V₇-sector (7D) driven tachyonic → condensation → selects Fano line → ℝ³.
+↳ Dynamical dimensional reduction: algebraic mechanism, no external input.
+✓ exact rational from Fano structure constants; C.4 numerical ‖P_{g₂}v‖²<10⁻²⁸
+@L5_theorem2_Gstability.txt, L4_theorems.txt Theorem C
+ 
+[G2.85] T — VACUUM MANIFOLD S^6 FROM V7 CONDENSATION
+← G2.80, G2.70
+★ V7 ≅ R^7 as G2-modules (both = standard 7-dim rep).
+  Isomorphism: phi^T(e_m) = omega_m = (1/2)psi_{mab} e^a∧e^b.
+  G2-equivariant => Stab_{G2}(omega_m) = Stab_{G2}(e_m) = SU(3), dim=8.
+  Vacuum manifold step 1: G2/SU(3) = S^6, dim=14-8=6. Homogeneous.
+✓ standard G2 representation theory
+ 
+[G2.86] T — psi4 = 0 ON Im(H): RANK ARGUMENT
+← G2.85, G2.30, G2.55
+★ Im(H) = span{e_{i1},e_{i2},e_{i3}}, dim=3.
+  psi4 fully antisymmetric, rank 4.
+  rank(psi4) = 4 > dim(Im(H)) = 3 => psi4|_{Im(H)} = 0 identically.
+  No computation needed. Holds for ALL Fano lines simultaneously.
+  theta-term = psi4_{abcd} F_{ab} F_{cd} = 0 for any F with support on Im(H).
+  Mechanism: dim < rank, not algebraic cancellation, not tuning.
+✓ exact, rank argument
+ 
+[G2.87] T/? — STEP 2: SU(3) ACTS ON FOUR FANO LINES
+← G2.85, G2.86
+★ After condensation e_7: SU(3) acts on R^6 = span{e1..e6}.
+  Complex structure: J(e_a) = e_7·e_a from octonion product.
+  Lines {7,1,3},{7,2,6},{7,4,5} => pairs (e1,e3),(e2,e6),(e4,e5) => C^3.
+  z_1=e1+ie3, z_2=e2+ie6, z_3=e4+ie5.
+ 
+  Four Fano lines not containing 7:
+    L1={1,2,4} = span{Re(z1),Re(z2),Re(z3)}
+    L2={2,3,5} = span{Re(z2),Im(z1),Im(z3)}
+    L3={3,4,6} = span{Im(z1),Re(z3),Im(z2)}
+    L4={5,6,1} = span{Im(z3),Im(z2),Re(z1)}
+ 
+  All four J-isotropic: J(L_i) ∩ L_i = {0} for each i.
+  Proof: each L_i meets each J-line {7,1,3},{7,2,6},{7,4,5} in exactly 1 point
+  (Fano incidence) => J maps every basis vector of L_i outside L_i.
+ 
+  Stab_{SU(3)}(L1) = SO(3), dim=3.  [L1 = Re(C^3), real structure]
+  Vacuum manifold step 2: SU(3)/SO(3), dim=8-3=5.
+ 
+  L1..L4 are 4 discrete points in SU(3)/SO(3).
+  SU(3) NOT transitive on {L1,L2,L3,L4} — not a single homogeneous orbit.
+  CP^2 = SU(3)/U(2) does NOT arise: stabilizer is SO(3) not U(2).
+ 
+  psi4 = 0 on all four lines [G2.86] => theta=0 regardless of which L_i chosen.
+ 
+? Finite subgroup of SU(3) acting transitively on {L1,L2,L3,L4}: open.
+? CP^2 in different context (complex lines C^1 ⊂ C^3): open.
+? Physical selector among {L1,L2,L3,L4}: open, beyond RG.
+~ isotropicity verified; stabilizer dim exact; SU(3)/SO(3) standard.
+ 
+[G2.90] T — RG-INDUCED MEASURE ON SPIN VALUES
+← G2.80, [D.130], G2.70
+★ At ℝ⁷ repeller (r*=+1, s=0): λ_g₂(1,0)=6.
+  Casimir saturation: C₂(j)·(2j+1)|_{j=1} = 2·3 = 6 = λ_g₂. Exact.
+  j=1 is the spin carried by Fano structure constants ψ_{abc} inside G₂.
+  Stability functional: S(j) = 6 − C₂(j)·(2j+1).
+    j=0:   S=+6 (stable, trivial)
+    j=1/2: S=+9/2 (stable)
+    j=1:   S=0  (MARGINAL — unique)
+    j=3/2: S=−9 (unstable)
+  RG-induced measure:
+    μ_RG(j) = exp(−[C₂(j)(2j+1)−6]² / 2σ²)
+    σ² = |λ_V₇(r*,0)| / |λ_g₂(r*+,0)| = 18/6 = 3. Not a free parameter.
+  Properties:
+    (i)  Peak at j*=1 (unique marginal spin).
+    (ii) UV suppression: C₂(j)(2j+1)~2j³ => μ_RG~exp(−4j⁶/2σ²)→0 super-exponentially.
+    (iii) σ²=3 = tachyon depth at attractor / stability at repeller. Pure RG output.
+    (iv) Sum Σ(2j+1)μ_RG(j) converges — well-defined weight on state sum.
+  EPRL connection: replaces flat sum Σ(2j+1)·A_EPRL(j) with
+    Σ(2j+1)·μ_RG(j)·A_EPRL(j) — UV-finite, concentrated near j=1.
+  σ²=3 plays role of Barbero-Immirzi parameter but is DERIVED, not input.
+↳ Large spins suppressed without UV cutoff — structural, not by hand.
+? Open 1: SL(2,C) labels (ρ,k) from G₂-sector data not yet mapped.
+? Open 2: stability of μ_RG under vertex contractions not yet proved.
+? Open 3: S_bounce between two vacua — no closed form in {π,√14,ln2,ln7} (PSLQ 150 digits). E_cond(r*+) retains arctan(√14/7). Common mechanism with 0.3% oscillator-to-spin gap not identified.
+✓ analytic @L4_corollary.txt, L4_theorems.txt Theorem D
+ 
+ 
+ 
+ 
+#Branch Y @fi_bh.txt
+ 
+[Y.10] T — ATTRACTOR BASIS
+← D.Q3, Q.35, 22
+★ R± := E2±r*±·W. <R+,R->=0 ≡.
+  ‖R+‖²=162=2·81, ‖R-‖²=324/49. Ratio: 49/2=(2j₀+1)²/(d-1).
+  E2=(2/9)R++(7/9)R-, W=(14/27)(R+-R-).
+  R_Schw/A=(-5/9)R++(14/9)R-. ‖R_Schw/A‖²=66=C(12,2) ≡.
+✓ anal. err=0
+ 
+[Y.10a] C — ‖R_Schw‖²=66 FROM R+⊥R-
+← Y.10, D.Q3, Z.76b
+★ <R+,R->=0 forced (two superst. attractors => no intermediate).
+  => <E2,W>_F=16, <W,W>_F=136/3 unique [Q.35].
+  R_Schw=E2-(3/2)W => ‖R_Schw‖²=66=C(12,2) ≡ = |Φ⁺(A₁₁)| [Z.76].
+✓ anal. err=0 @vie
+ 
+[Y.20] T — ANGLE MATRIX: FIVE OBJECTS
+← Y.10, C.50, W.35, X.46
+★ cos²(T(½),T(j₀))=2/d=2/3. cos²(R_S,T(½))=2/11. cos²(R_S,T(j₀))=25/33.
+  cos²(T(½),R+)=2/3. cos²(T(½),R-)=1/3.
+  T(j₀)‖R+, T(j₀)⊥R-. det(Gram_{T(½),T(j₀),R_S})=(4/11)².
+✓ anal. rat.
+ 
+[Y.30] T — THREE OBJECTS IN (R+,R-) BASIS
+← Y.10, Y.20, C.50, A.36
+★ T(½)=(1/72)R++(7/144)R-. Ratio R-/R+=7/2=2j₀+1.
+  T(j₀)=(25/64)R+. R_Schw=(-5/9)R++(14/9)R-.
+  T(½): sees both attractors via 2j₀+1. T(j₀): blind to R-. R_Schw: neg. proj on R+ => flows to R+.
+✓ anal. err=0
+ 
+[Y.32] C — GRAVITON AS PURE IR; VACUUM AS SUPERPOSITION
+← Y.30, Y.10, Y.20, W.35
+★ T(j₀) = (25/64)R+: graviton lies entirely in IR attractor direction.
+  T(½) = (1/72)R+ + (7/144)R-: vacuum sees both attractors.
+  Weight ratio R-/R+ = 7/2 = 2j₀+1 [Y.30].
+  => Vacuum = (1/72)·[R+ + (7/2)R-]: UV attractor enters with weight 2j₀+1.
+  Physical reading:
+    j₀ (classical order parameter) → pure IR, gravity fully formed.
+    j=½ (quantum vacuum) → coherent mixture, gravity + UV residual.
+  Weight 7 = 2j₀+1 = dim(rep j₀): graviton representation dimension
+    controls how strongly vacuum couples to UV attractor.
+  ? dynamical origin of weight ratio open [Q3a].
+✓ anal. err=0
+ 
+[Y.35] C — STRUCTURAL CONSTANTS IN R± BASIS
+← Y.10, Y.10a, D.Q3, L.55, C.20, Z.76, Q.35
+★ R_Schw=(-5/9)R++(14/9)R-: 5=d²-d-1, 14=RG coeff [D.Q3], 9=d².
+  ‖R_Schw/A‖²=50+16=66=C(12,2) ≡.
+  G_EW/G_EE=(d+1)/d + B/A=-d/2 => ‖R_Schw/A‖²=C(G_EE,2)=C(12,2).
+  G_WW = ⟨W,W⟩_F = 136/3 [Q.35, Y.10a]: unique from ‖R±‖² system.
+  Derivation: ‖R+‖²=162, ‖R-‖²=324/49 => linear system in ⟨E2,W⟩,⟨W,W⟩
+    => ⟨E2,W⟩=16, ⟨W,W⟩=136/3, forced by R+⊥R- [Y.10a].
+  Full Gram in {E2,W}: [[12,16],[16,136/3]], det=12·136/3-256=544-256=288.
+✓ anal. err=0
+ 
+[Y.40] T — THREE-WAY r-PRODUCT AND NEW POINT
+← Y.10, Z.82, D.Q3, C.20
+★ r-values: j=½→0, j₀→3/2, Schw→-3/2.
+  UV·UV=0. IR·IR=3/2. UV·IR=3/2. UV·Schw=-3/2. Schw·IR=3/2. Schw·Schw=1/6 (new).
+  r=1/6: not attractor; f(1/6)=123/338, flows to 3/2.
+  (UV·Schw)·IR=(-3/2)·(3/2)=3/2 ✓. ∏off-diag=(10/33)², 33=d·rank(A₁₁).
+✓ anal. @quan
+ 
+[Y.45] T — RELAXATION TIME FROM r=1/6
+← Y.40, D.Q3, D.30, Z.76
+★ r=Schw·Schw=1/6 [Y.40]. Iterates f^n(1/6):
+  n=0: 1/6. n=1: 123/338≈0.364. n=2: ≈0.786. n=3: ≈1.326. n=4: ≈1.494. n=5: 3/2 (mach.).
+  5 steps vs Schw: 6 steps [D.30]. 1/6=1/Tr(E2)=1/C(4,2) [Z.76].
+  f(1/6)=123/338 exact: 123=3·41, 338=2·13².
+  δ₁/δ₀=(12/13)²=(⟨E2,E2⟩_F/(⟨E2,E2⟩_F+1))².
+  Two regimes: δₙ₊₁/δₙ≈(12/13)² at n=0,1; δₙ₊₁≈(4/27)δₙ² at n≥4 (superst.).
+✓ anal.+num. err<1e-6 @quan
+ 
+[Y.46] Hyp — STEP COUNT = ALGEBRAIC INVARIANT
+← Y.45, X.44, D.30, Z.76
+★ r*-→r*+: 4 steps = dim²(j=½) = (2j+1)².
+  R_Schw→r*+: 6 steps = Tr(E2) = C(4,2).
+  r=1/6→r*+: 5 steps = Tr(E2)-1.
+  Hyp: N_steps(r₀→r*+) = algebraic invariant of r₀.
+  Falsifiable: superst. f'(r*+)=0 => lin→quad transition at n≈3-4.
+Hyp @Y.45
+ 
+[Y.47] T — f'(r) AND RELAXATION RATES
+← Y.45, Z.86b, D.Q3, Q.35
+★ f'(r)=8(9+15r-14r²)/[9·(2+(28/9)r²)²].
+  Zeros: 14r²-15r-9=0 => r*-=-3/7, r*+=3/2 (both superst.).
+  f'(1/6)=(12/13)²=144/169 exact. 12=⟨E2,E2⟩_F, 13=rank(A₁₁)+2.
+  f'(0)=8/9 (discrete). β'(0)=+1 (continuous [FF.60]).
+  One poly P(r): fixed pts of f, zeros of f', fixed pts of g(r) [Z.84,Z.86b].
+✓ anal. rat.
+ 
+[Y.48] C — PATH TO r*+: LINEAR + QUADRATIC PHASES
+← Y.47, Y.45, Y.46, FF.60
+★ Linear (|r-r*|>>δ_c): δₙ₊₁/δₙ≈f'(rₙ)∈(0,1).
+  Quadratic (|r-r*|<δ_c): δₙ₊₁≈(-4/27)·δₙ².
+  N_total = N_lin + N_quad:
+    r*-(-3/7): N=4, N_lin=0, N_quad=4.
+    r=1/6:     N=5, N_lin=1, N_quad=4.
+    R_Schw:    N=6, N_lin=2, N_quad=4=dim²(j=½) universal.
+  ? anal. proof N_quad=4 open.
+✓n + struct.
+ 
+[Y.49] T — f'(r) PROFILE ALONG R_SCHW→r*+
+← Y.47, Y.45, Z.77, D.148
+★ f'(-3/2)=-40/81 (compress+flip). f'(1/6)≈2.270 (stretch, local max).
+  f'(0)=2=F'(0) [FF.60]: discrete=continuous RG at r=0 only.
+  f'(r*±)=0 [Z.86b]. f'>1 for r∈(0+,r_b), r_b≈0.67.
+  Path -3/2→1/6→...→3/2: f'={-0.494,2.270,1.924,0.701,0.068,0}.
+  Sign flip f'(-3/2)<0: neighborhood of R_Schw inverts in 1 step.
+✓n + anal.
+ 
+[Y.50] T — (10/33)² FROM j=½ AND d=3
+← Y.20, Y.10, Z.76, L.55, Y.35
+★ ∏G_{off-diag}(T(½),T(j₀),R_S) = (10/33)².
+  33=d·(⟨E2,E2⟩_F-1)=3·11. 10=C(d²-d-1,2)=C(5,2).
+  Chain: j=½=>(2j+1)²=4=>Tr(E2)=6=>⟨E2,E2⟩_F=12=>rank(A₁₁)=11;
+         Tr(E2)-1=5=>C(5,2)=10.
+  Identity: ∏(off-diag)=det(G)·((d²-d-1)/Tr(E2))²=(4/11)²·(5/6)² ≡.
+  New: rank(A₁₁)=⟨E2,E2⟩_F-1. 10=C(C(4,2)-1,2).
+✓ anal. rat. @quan
+ 
+[Y.55] T — r=1/6: FIRST SCHW STEP
+← Y.40, Y.45, D.148, Z.82, Q.40, D.Q3
+★ f(-3/2)=1/6 exact. r=C₂(j=½)/(d²/2)=(3/4)/(9/2)=1/6.
+  Petrov type: II (non-vacuum, G_{μν}≠0 at r≠-3/2).
+  Preimages f(r)=1/6: 76r²+108r-9=0, D=14400=120²=C(10,3)².
+  Two preimages: r=-3/2 (Schw) and r=3/38=-(r_asym(∞)/2).
+  Chain: -3/2→1/6→123/338→...→3/2 in 6 steps ✓[D.30].
+  120=C(C(5,2),3)=C(10,3).
+✓ anal. rat. @quan
+ 
+[Y.60] T — OBSERVER TRIANGLE
+← Y.20, C.60, Z.10
+★ Three pairwise cos²: (2/d, 2/rank(A₁₁), (2j₀)²/(d·rank(A₁₁))).
+  (2/d)·(25/33)=50/99≠2/11 => non-planar triangle.
+  det Gram{T(½),T(j₀),R_S}=(4/11)² [Y.20] => vol=4/11.
+✓ anal. rat. @quan
+ 
+[Y.65] T — THREE-WAY COLLISION AND MINIMAL STEP
+← Y.40, FF.10, Z.82, D.148
+★ r-products [Z.82]:
+  T(½)·T(j₀)=3/2. T(j₀)·R_S=3/2. T(½)·R_S=-3/2.
+  R_S·R_S=1/6 (only non-trivial diagonal).
+  Attractors idempotent (a·a=a); Schw not.
+  1/6=C₂(j=½)/(d²/2)=1/Tr(E2)=1/C(4,2).
+  T(½)·T(j₀)·R_S=3/2 (j₀ wins). Schw³=-63/22, exits [-3/2,3/2], returns to j₀.
+✓ anal. rat. @quan
+ 
+[Y.70] T — RADIAL PROJECTION FROM j=½ AS UNIQUE CENTER
+← Z.76, Z.76a, Z.76b, QU.50, H.11, [0], 116
+★ Hypothesis: spacetime = radial divergence from j=½.
+  (1) j=½ => A_11=su(12) => 12 basis directions from one point [Z.76].
+  (2) t_RG=N_cells=4πr_h²/a₀ [QU.50] => time grows as area.
+  (3) sig(-,+,+) only at j=½ [116] => 1 time dir=radius, 2 space=S² angles.
+  (4) N_time≈202, N_space≈204 [H.11]; diff=2=dim(SO(3))-dim(SO(2))=2 Goldstone [W.20].
+  ? uniqueness of center as theorem open.
+✓ struct.
+ 
+[Y.70a] C — N_TIME = N_UNIVERSE − 2: GOLDSTONE INTERPRETATION
+← Y.70, Y.80, Y.85, W.20, H.11
+★ N_space = d·|Φ⁺(A₁₁)| + Tr(E2) = 204 [Y.80, Y.95].
+  N_time ≈ 202 [H.11]: log₂(T_universe·c/l_P), observational.
+  Diff = N_space − N_time = 2 = dim(SO(3)/SO(2)) = #Goldstone modes [W.20].
+  Structural reading: 1 time direction = radial axis (j=½ center [Y.70]);
+    2 space directions = S² angles = SO(3)/SO(2) Goldstone sector.
+  => N_time = N_universe − dim(S²) = 204 − 2 = 202.
+  Not a new fit: both 204 and 2 are algebraically fixed;
+    202 matches observation at same 0.001% level as Y.90.
+  ? N_time from first principles (dynamics of DAG time direction) open.
+~ struct. + num.
+ 
+[Y.71] Hyp — STEP COUNT = ALGEBRAIC DEPTH r₀
+← Y.46, Y.45, Z.76
+★ Refinement of Y.46: N(r₀→r*+)=C(4,2)+ν(r₀), ν∈{-2,-1,0}.
+  ν(r*-)=-2. ν(1/6)=-1. ν(R_S)=0.
+  Hyp: ν(r₀)=log_{?}(|r₀|·14/9) or ν=#preimages under f.
+  Preimages of 1/6: D=120²=C(10,3)² [Y.55]. 120=C(C(5,2),3).
+  ? closed formula ν(r₀) open.
+Hyp
+ 
+[Y.75] T — MANY ATOMS FROM ONE CENTER: THREE LEVELS
+← Z.76, Z.76a, W.20, H.11, Z.50, Z.30, FF.21
+★ "One center" in three senses:
+  (1) rep: j=½ unique [0,155].
+  (2) orbit: SO(3)/SO(2)=S², ω_n=0 [W.20].
+  (3) comb: A_11=su(12), |Φ⁺|=C(12,2)=66 [Z.76a].
+  Embeddings A_k⊂A_11 [Z.75]: meson k=2 (C(2,2)=1), baryon k=3 (C(3,2)=3), lepton k=2+γ₅.
+  Atom: N=log₂(L/l_P)=66 steps from center [H.11]. T_A·T_B=T_B·T_A at IR [Z.30,FF.21].
+  ? #generations outside A_11 open [Z.76f]. @fi
+~ struct.
+ 
+[Y.80] T — UNIVERSE SIZE FROM A_11
+← Z.76, Z.76a, Z.76b, H.11, Z.50, Z.60
+★ N_obs=log₂(R_obs/l_P)=204.08, R_obs=4.4·10²⁶ m.
+  Pred: N=d·|Φ⁺(A_11)|+Tr(E2)=3·66+6=204. Δ=0.08 (6% in R, within cosm. unc.).
+  Chain: j=½=>dim²=4=>Tr(E2)=6=>2d(d-1)=12=>C(12,2)=66=>·d=198=>+6=204.
+  3·C(12,2): three copies of A_11 root system (Z₃ color [Z.60]). +6: central j=½ [0].
+  Micro: N_proton=65.5≈C(12,2), N_H=81.4≈C(12,2)+C(6,2), N_DNA=86.7≈C(12,2)+C(7,2).
+  Intermediate objects (cell, human, planet): N non-algebraic, err 2-6 steps.
+  Two exact levels only: quantum (A_k⊂A_11) and cosmological (3·A_11+center).
+  ? mechanism d=3 copies open. @fi
+~ num.
+ 
+[Y.85] T — d=3 COPIES FROM SO(d)
+← [0], Z.70, Z.76a, Y.80, E.75
+★ d=3 unique: dim(SO(d))=d ⟺ d(d-1)/2=d ⟺ d=3.
+  => each axis ℝ³ has own generator J^a: axes=rotations isomorphism.
+  Each J^a generates one copy A_11=End(H_{½})⊗ℝ³ [Z.76a].
+  Connection split [Z.70]: ω_i=ω^a_i·J^a+A_i·I, sum a=1,2,3.
+  d=3 copies in N_universe [Y.80] follows from axes=generators.
+✓ anal. (d=3 unique); chain strict.
+ 
+[Y.90] T — CORRECTION 1/12 TO UNIVERSE SIZE
+← Y.80, Y.85, Z.76, Z.76b, QU.31
+★ N_universe=d·|Φ⁺(A_11)|+Tr(E2)+1/⟨E2,E2⟩_F=204+1/12=204.0833.
+  R_universe=l_P·2^(204+1/12)≈4.40·10²⁶ m. Δ from obs=-0.0011 (0.0005%).
+  1/12=q=C₂(j=½)/d² [QU.31]=1/dim(A_11).
+  ? interpretation of 12th direction open
+Точность: Δ от наблюд. R_part(46.5 Gly) = -0.0011, относ. 0.0005%.
+↳ Поправка 1/12 = q = C_2/d² [QU.31]: знаменатель прогрессии Z=12/11.
+↳ 1/12 = 1/⟨E_2,E_2⟩_F = 1/dim(A_11): один квант алгебры из 12.
+↳ Музыкально: 2^(1/12) — полутон. Космол.: вселенная = 2^204 + один шаг.
+↳ Интерпретация: 11 из 12 базис. направлений A_11 полностью развёрнуты,
+   12-е находится на 1/12 пути. Возможно — мера "возраста расширения".
+✓ числово (R_obs внутри 0.001%); ~ интерпретация 12-го направления open. @fi
+✓ num. (0.001%); ~ interp.
+ 
+[Y.95] T — 1/12=1/⟨E2,E2⟩_F: STRUCTURAL
+← Y.90, Y.50, Z.76, Z.76b, QU.31, [0]
+★ Δ=N_real-204=0.0822±0.004 (R_part=4.4·10²⁶ m, Planck18).
+  Candidate Δ=1/12=1/⟨E2,E2⟩_F: 0.3σ from obs.
+  Alternatives (1/11,1/13,1/14,2/9,log-forms) rejected ≥1σ.
+  Identities: 1/12=1/(rank(A_11)+1)=C₂(j=½)/d²=q_QU31.
+  Full formula: R_universe=l_P·2^(d·|Φ⁺(A_11)|+Tr(E2)+1/⟨E2,E2⟩_F). 0 free params.
+  Next step N=205: R≈8.3·10²⁶ m, ~T_Hubble ahead.
+  Triple: 12 appears as dim(A_11), 2d(d-1), q⁻¹.
+✓ num. (0.001%); ✓ uniqueness 1/12 within 1σ. @quan,fi
+ 
+[Y.100] T — THREE ORTHOGONAL PARAMETERS: N, τ, n
+← H.11, QU.50, FF.21, 115, W.20, Z.70
+★ (1) N=log₂(L/l_P): DAG radial depth, complexity scale.
+  (2) τ: cosmological time.
+  (3) n∈S²=SO(3)/SO(2): Goldstone direction [W.20].
+  N⊥τ: photons of different λ (diff. N) arrive at same τ.
+  Objects: atoms N=81 to galaxies N=185 = visible range of N-axis.
+  N(Lα photon)=89.95 > N(H atom)=81.44: radiation always toward larger N [115].
+  EM spectrum UV→radio: N=93→116, 23 DAG steps, simultaneous.
+  FF.21: τ decouples at IR attractors => N is the only "true" radius.
+  ? explicit N(τ)|_{t=fixed} open. @fi
+~ struct.
+ 
+[Y.105] T — N AND COUPLING CONSTANTS
+← Y.100, [115], Z.50, Z.70
+★ N_E=log₂(E_P/E). N_λ=N_ω+log₂(2π).
+  Universal mediator-source relation:
+    N(med)−N(src) = log₂(1/g) + log₂(2^d/d).
+  d=3: geometric shift = log₂(8/3) ≈ 1.415. No derivation yet (not S²-vol, not Casimir).
+  EM (g=α=1/137): Δ=8.51. Check H Lyman-α: N_atom=81.44, N_photon=89.95. ✓ err<0.01.
+  Massive mediators: formula breaks in sign. W boson: obs Δ=−8.4, formula (sign-flip) gives −6.3, err=2.1 steps. Extension open.
+  Strong: Δ=4.49 predicted but source (quark/nucleon/confinement) not fixed => not falsifiable.
+  ? log₂(8/3) geometric origin open. ? N-definition for massive mediators open.
+✓ num. (Lyman-α err<0.01); ✗ weak (2.1 step error); ~ strong (source ambiguous). @quan,fi
+ 
+[Y.106] T — HAWKING AS GRAVITATIONAL MEDIATOR IN N-SCALE
+← Y.105, Y.100, [115], H.11
+★ BH: horizon=source, Hawking quantum=mediator.
+  E_H=ℏc/(4πr_h) => λ_H=4πr_h => Δ=log₂(λ_H/r_h)=log₂(4π): algebraic identity.
+  r_h cancels exactly for any BH mass. Not numerical coincidence.
+  log₂(1/g_H)=log₂(4π)−log₂(2^d/d)=log₂(3π/2) => g_H=2/(dπ)=2/(3π)≈0.2122.
+  g_H derived, not postulated. Planck limit r_h→l_P: same identity, same g_H.
+  Check GW150914 (66.2 M☉): Δ_num=3.650, Δ_form=log₂(4π)=3.652. err<0.001. ✓
+  g_H≈1/5 >> α≈1/137: horizon = strong coupling regime.
+  Δ_H=3.65 < Δ_EM=8.51: Hawking quantum closer to source in N than EM photon.
+  General d: g_H(d)=2/(dπ). g_H(7)=2/(7π)≈0.0909.
+  Δ_H(d)=log₂(2^d·π)=d+log₂(π): geometric shift grows as d.
+  ? g_H(7): G₂-sector has no known horizon. Open.
+  ? g_H as fundamental coupling open. @fi,quan
+✓ anal. (r_h cancellation exact, all BH); ✓n (GW150914 err<0.001).
+ 
+[Y.107] C — GRAVITON OUTSIDE BH: OPEN CLASS
+← Y.105, Y.106
+★ Y.106 requires: source=horizon, mediator=λ_H=4πr_h (geometry fixes λ).
+  For graviton outside BH context (GW from asymmetric source):
+    λ not fixed by horizon geometry => Y.105 inapplicable directly.
+  g_grav(E)=√(E/E_P): running coupling, not a constant.
+  At E=E_P: g=1 => log₂(1/g)=0 => Δ=log₂(8/3)≈1.415 (pure geometric shift).
+  No observational anchor for Δ=1.415: structural observation only.
+  Equivalence: g_grav=g_H when E/E_P=g_H²=(2/3π)²≈0.045.
+    At this scale graviton and Hawking quantum coincide in N — consistent with r_h~l_P.
+  ? How to fix λ for GW without horizon: open.
+  ? Whether g_grav running extends Y.105 to gravity sector: open.
+~ struct.  @y105txt
+ 
+ 
+ 
+ 

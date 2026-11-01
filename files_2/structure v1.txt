@@ -1,0 +1,317 @@
+[0] su(2) unique: non-abelian + simple + rank=1 → su(2), unique. dim=3=d.
+ 
+[10] [S^i,S^j] = iκε^{ijk}S^k, κ∈iℝ. Group manifold = S³, r=1/|κ|. T^{ijkl} = (1/d)Tr(C^{ik}C^{jl}). Flat limit |κ|→0: gravity off, gauge survives.
+ 
+[10a] d=3 unique via three independent conditions on ε^{ijk}: structure constants, Hodge, two-term E1/E2.
+ 
+[10b] β(r) = −r(2r−3)(7r+3)/(14r²+9). Denominator forced by rank-4 symmetry: 14=dim(G₂), 9=d². Analytic continuation: 14w²+9=0 → w²=−9/14<0 → z₀=id/√14. √ and i enter simultaneously as one field extension ℝ→ℚ(i,√14). All subsequent √ from same source: ω_n=√3, ω_j=√(387/233), √14 primary.
+! open: derive 9=d² directly from T^{ijkl} trace (currently via Vieta a posteriori).
+ 
+[10b.1] β partial fractions: β(r) = −(r−r₋) + (d²/dimG₂)·(M·dimG₂·r − d·Cat)/(dimG₂·r²+d²). Identity: r₊ − d·Cat/dimG₂ = r₋ exactly. Correction term has zero derivative at r₊ → β'(r₊) = −1 exactly. β'(r₋) = 59/81 = −1 + M·dimG₂·Cat/d⁴. 59 = M·dimG₂·Cat − d⁴. β''(r₊) = −M·D/d³ = −8/27. β''(r₋) = −M·dimImO²·(dimG₂·Cat+1)/d⁷ = −2·49·71/2187. 71 = dimG₂·Cat+1. Pattern: dimG₂·n+1 prime for n∈{M,d,Cat,dim𝕆}.
+ 
+[10c] π hierarchy — three levels from one source z₀²<0:
+π/2 = arg(z₀). π = L_min/l_min = branching index of cover. 2π = β=1/T_H=8πM.
+Exact: T_H·r_h = 1/(4π) for any M. T_H·L_min = 1/(4M). N_min = π·(ω_j+2ω_n).
+ℤ/4ℤ: 4 rotations by π/2 return to start. 4=D=M².
+! open: derive L_min=π·l_min from dynamics (not definition).
+ 
+[10z] z₀ = id/√14 = 3i/√14, z₀²=−9/14. r₊·r₋=z₀² [Vieta]. V''(r±)=1 [isospectrality]. z₀ = branch point of double cover r→w. β-pole at z₀ is cover artifact — downstairs flow dw/dt=−(w−w*) is entire, no pole. Re(res β(z₀)) = |z₀|² follows from isospectrality.
+ 
+---
+ 
+Now [10z.1] through [10z.3].
+ 
+[10z.1] z₀ = i·√(r₊·|r₋|) = i·√(3/2 · 3/7) = 3i/√14. Complex pole = geometric mean of two real attractors.
+ω_n² = 2·r₊ = d = 3 exact. Goldstone frequency squared = twice IR attractor = space dimension.
+(r₊−z₀)/(r₋−z₀) = i·√(7/2). z₀ sees attractors at right angle, distance ratio √(7/2).
+Exact identity: arctan(√14/2) + arctan(√14/7) = π/2. dim(Im𝕆)=7 and rank(G₂)=2 encoded in positions of three complex points {r₊, r₋, z₀}.
+ 
+[10zt] and [10z.1a] — skip. These are derivations of cos²=2/3:1/3 which belongs in [Y.20] as a number to use.
+ 
+[10z.2] f(r) = z₀²/r, f²=id. f∗β=β exact. Residue divisor: 1/β = 1/r − 2/(2r−3) − 7/(7r+3). Four poles on ℙ¹ with integer residues: [0]:+1, [r₊]:−1, [r₋]:−1, [∞]:+1. Sum=0. Two f-orbits: {0,∞} and {r₊,r₋}.
+! f is invisible to Galois: permutes rational r₊,r₋ without touching the field. Arithmetic analog of f — open.
+ 
+[10z.2a] Characteristic polynomial x²−d²x+dim(G₂)=0, roots {M,dim(Im𝕆)} = {2,7}.
+Born rule: cos²(T,R₊) = 2/3, cos²(T,R₋) = 1/3 as projections of spectrum onto d.
+cos 2A = −5/9 = 1 + 1/z₀². Exact.
+! open: physical interpretation of this operator — clock mixing matrix?
+ 
+[10z.2b] All structural identities of theory expressible via rational spreads s(A)=sin²A without π. M + dim(Im𝕆) = d² ⟺ 2+7=9 = Pythagorean identity in spread space. π appears exactly once — converting spread to radians = one step up the weight ladder. All identities without π have weight 0; with π have weight ≥1.
+ 
+[10z.3] w = r + z₀²/r, f-invariant. dw/dt = −(w − w∗), w∗ = 15/14 = r₊+r₋. Single attractor, rate 1, no poles. Double cover r→w: r²−w·r+z₀²=0. β′(r₊) = β′(r₋) = −1: both attractors = two sheets over one point w∗. All upstairs structure = lift of trivial linear flow through cover branched at z₀. π = branching index of the cover, not property of the flow. Source of everything nontrivial: z₀²=r₊r₋<0.
+! open: β′(0)=+1 here vs f′(0)=2 in [D.162] — normalization conflict, ln2 derivation needs reconciliation.
+ 
+---
+ 
+Next: [10z.3a] through [10z.5a].
+ 
+[10z.3a] Aut(ℙ¹, S) = V₄ = {id, f, σ, fσ}. S = {z₀, z̄₀, r₊, r₋, 0, ∞}. f = deck transformation, σ = complex conjugation, fσ = CPT. Group is complete — no seventh symmetry exists in this category.
+! open: Aut(ℙ¹,S)=V₄ ↔ Gal(ℚ(i,√14)/ℚ) — group isomorphism not recorded explicitly.
+ 
+[10z.3b] V₄ = ℤ/2ℤ_arithmetic × ℤ/2ℤ_geometric. r₊=3/2, r₋=−3/7 ∈ ℚ (discriminant 729=27²). σ: Galois, i↦−i. f: geometric, no analog in Galois — f permutes rational points r₊↔r₋ without touching the field.
+! open: does an arithmetic analog of f exist in some field extension?
+ 
+[10z.4] Physical dictionary. w = r+z₀²/r (f-even), u = r−z₀²/r (f-odd). w∗=15/14, u∗=27/14.
+Key numbers: w∗·dim(G₂)=15=d(d+2). u∗·dim(G₂)=27=d³. 45=d·dim(G₂)·w∗.
+G_N = 2/(45π|κ|⁴). C₂(j₀)=45/16. r₊=j₀+1/4.
+u>0: gravity sheet (E2, r₊, j₀=5/4). u<0: gauge sheet (E1, r₋, j=1/2).
+Sheet-invariant: G_N, w∗, C₂(j₀), RG rate −1. Sheet-odd: u, sector label.
+z₀-condensation = fixing sign of u = gauge/gravity selection = Z₂ breaking.
+ 
+[10z.5] res β(z₀) = 9/14 + i·(45√14/392). Exact.
+Re(res β) = 9/14 = |z₀|² — branch point self-referential.
+Im(res β) = 45√14/392 = coefficient of π in ΔE_vac.
+Slope Im/Re = 5√14/28 = (dim G₂−d²)/(2√dim G₂). The 5 = new dof from d=3→G₂ embedding.
+c_β·c_V = 1 exact [round-trip through z₀ closes].
+Pythagorean identity: 5²+4·14 = 81 = 3⁴. dim G₂ = 2d²−4 is the unique solution of sin(arg res β)∈ℚ — not a Lie table fact, a rational-sin closure condition.
+! open: does res β determine ΔE_vac independently of V(r) integral (polynomial part 405/392)?
+! open: why Re(res β) = |z₀|² — general theorem for covers branched at their pole?
+ 
+[10z.5a] Three-sector resonance. ΔE_vac = 405/392 + (9/14)·ln(7/2) − (45√14/392)·π. 2π·ΔE_vac=3.073. Decomposition: 2π·ΔE_vac=3+1/14+δ, 1/14=M−u∗ exact; δ=0.001753, 14δ≈D·ε₂ to 2%. Hypothesis 14·(2π·ΔE_vac−3)=π/43 REFUTED: LHS≈1.025, π/43≈0.073.
+! open: is 14·(2π·ΔE_vac−3)−1=D·ε₂ exact or 2% coincidence.
+ 
+[10z.5a] — исправлен (часть о разложении)
+ 
+Три-секторный резонанс. ΔE_vac имеет три структурно различных слагаемых: алгебраическое 405/392, логарифмическое (9/14)·ln(7/2), топологическое −(45√14/392)·π. Вместе через ×2π:
+ 
+2π·ΔE_vac = 3.07318... Разложение: 2π·ΔE_vac = 3 + 1/14 + δ, где 1/14 = M − u∗ точно. Остаток:
+ 
+**14·(2π·ΔE_vac − 3) = 1.02454 = 1 + D·ε₂ + O(10⁻⁴)**
+ 
+Точнее: 14·(2π·ΔE_vac − 3) − 1 = 0.02454, а D·ε₂ = 0.02503, расхождение ≈ 0.048% (не точное равенство, но структурное совпадение на уровне 2%). Гипотеза «14·(2π·ΔE_vac − 3) = π/43» **неверна** — правая часть π/43 ≈ 0.073, тогда как левая ≈ 1.025.
+ 
+! open: является ли 14·(2π·ΔE_vac − 3) − 1 = D·ε₂ точным тождеством или лишь совпадением до 2%?
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Нет стой. Мы шли по скелету блок за блоком, я читал файл кусками и выписывал что брать. Сейчас мы у блоков al.20.2 и дальше. Продолжаем.
+ 
+[al.20.2] z₀ generates three independent towers. Tower 1 (algebraic, base-2): source |z₀|²=9/14. Tower 2 (trigonometric, base-π): source arg(z₀)=π/2. Tower 3 (κ-tower): source κ∈iℝ, separate — κ⁴=r₃·π/45. z₀ is the dividing line between towers 1 and 2. No fourth tower — but not proved.
+ 
+[al.30.00] Reflection coefficient = sin²θ. E1/E2: θ=60°, sin²=3/4=C₂(j=1/2). T(1/2) vs R_Schw: cos²=2/11, Hawking transmission 2/11 — geometric, not thermal.
+ 
+[al.31.00] T(1/2)=(2/3)R₊+(1/3)R₋. Sum=1: complete UV/IR decomposition. Born rule geometric from attractor angles.
+ 
+[al.32.00]–[al.36.00] — берём только структурный факт: R₊=excitation (graviton), R₋=condensate (vacuum). T(1/2) = boundary state between them. R₋ tachyonic → condenses → vacuum background. P(IR)=2/3, P(UV)=1/3 from geometry.
+ 
+[al.37.00] Hypothesis: ℏ~(3/14)·κ-scale = dim(SU(2))/dim(G₂) fraction of G₂ visible to SU(2) observer. ℏ suppressed near horizon by factor 11/3. Differs from Unruh.
+ 
+[al.37.01] π produced internally: tan A·tan B=1 ⟺ M·dim Im𝕆=dim G₂=14. Therefore π=2(A+B)=2(arctan(√14/2)+arctan(√14/7)).
+ 
+[al.37.02] 233=d²+dim G₂·D²=9+224. In ℚ(√−14): 233=3²+14·4², principal ideal. L(1,χ₋₅₆)=2π/√14, h(K)=D=4. Two independent invariants: δ_L=1/233, δ_M=D·ε₂. Ratio ≈5.83, no algebraic relation.
+ 
+[al.37.03] Regulator R=−0.682499... Weight 2. PSLQ at 80 digits empty.
+ 
+[al.37.04] z₀²≡16=4² (mod 233). Roots z₀≡±4≡±h(ℚ(√−14)) (mod 233). Transcendental β-function pole reduces mod p to class number.
+ 
+[al.37.05] Three canonical elements of O_K: z₀=(3/14)√(−14), π₂₃₃=3+4√(−14) with N=233, π₁₅₈=12+√(−14) with N=158. det(coefficient matrix)=−45=−d(D²−1). N(π₂₃₃)−N(π₁₅₈)=75=d·5².
+! open: structural meaning of det=−45.
+ 
+[al.37.06] Branch point tower: cos(2A₀)=−5/9, recurrence cos(2Aₙ₊₁)=2cos²(2Aₙ)−1. Numerators: a₀=5=dimG₂−d², a₁=31, a₂=4639. Pattern aₙ mod 14: 5,3,5,3 for n=0..4, breaks at n=5. Hypothesis "aₙ mod 14=5 for all n≥2" REFUTED. Correct: a_{2k} mod 14=5 holds for k=0,1,2 only.
+! open: why pattern breaks at n=5.
+ 
+[al.37.07] Two CM points from attractors: τ₂=i√(7/2), τ₁₄=i√14=2τ₂. 2-isogeny kernel = deck involution f(r₊)=r₋. ln2=logarithm of isogeny degree — structural origin of ln2. F(13)=233 divides N(j(i√14)) via Hilbert class polynomial.
+! open: derive ln2 from isogeny degree via period map.
+ 
+[al.37.08] Weight register: w=0 rationals, w=1 ln2/ln7/π, w=2 ln²2, w=3 π·ln²2. ε₂+1=(2/d)·π·ln²2 = weight-3 over weight-0. ε₂≠0 forced by weight separation. Kills all three Ω-shadows by weight mismatch. Equivalent to period conjecture for mixed Tate motives over ℤ[1/14].
+ 
+[al.37.09] M and dim Im𝕆 are spectrum of one operator x²−d²x+dim G₂=0. π=2(A+B) forced by product of roots=dim G₂=M·dim Im𝕆. Phase e^{−2iB}=(p₃/p₃*)² where [p₃] generates Cl(K)=ℤ/4.
+! open: why exactly 4 steps to principality of p₃.
+ 
+[al.37.10] Three clocks: algebraic π/2, counting ln2, geometric s₀=√(d/2π). ε₂=(ln2/s₀)²−1≈0.00626. D=h(K)=4 steps to full cycle. α/ω=2√14/5 exact from c_β. Desynchronization at n*≈40 oscillations.
+! open: n*≈40 in Planck or Hubble units.
+ 
+ 
+ 
+[al.37.12] Generator H on L = {ln2,ln7,B,π,1}. Spectrum: λ=0 triple {ln14,π,1}, λ=iπ/ln2 double {ln(2/7),4B−π}. e^{H·ln2}=F exact. Three levels: on L, on amplitude (scales by 4/49), on potential (phase (p₃/p₃*)²). Layer boundary: ω_n∈L, ω_j∉L.
+! open: construct H↑ as sheaf morphism ℋ₊→ℋ₋.
+[al.37.13] Gap lattice {0,1,5,7}·Δ where Δ=ln2−s₀. n=7: K(e)=7s₀−6ln2, gap_K=7Δ algebraically exact. n=5: |R|=5s₀−4ln2 first order only, dev_R=31.57·Δ² (PSLQ-irreducible at 150 digits, C not G₂-invariant). ε₂=x²−1 exact, x=ln2/s₀. Asymmetry: K on lattice because defined via G₂; R off lattice because contains ln3∉L.
+[al.37.14] T1: rate(r₊)+rate(r₋)=ω_H exact. rate(r)=ω_H·|z₀|²/|r−z₀|². |r₊−z₀|²=81/28, |r₋−z₀|²=81/98, sum of reciprocals = dimG₂/d². T2: rate_inst/rate_avg=Cat/d²=5/9 for both attractors simultaneously (Poisson kernel). T3: h∨+dimV₇+Σht(α)=4+7+16=27=d³, unique to G₂. Σht=D²=16 from exponents {1,Cat}.
+[al.37.14b] Cauchy-Schwarz gap |u×v|²=D²/d⁴=16/81 where u=(2/9,7/9), v=(2/3,1/3). α=u·v=D/d³=4/27. M+1=d [xiv-B] essential. Partition 4+7+16=27: same D²=16 as Σht(α). Three structures intersect at α: H-kinematics, projector geometry, xiv-B.
+[al.37.15] Berry phase γ=45π/49=45π/dimImO². Key: √14·√(2/7)=2 exact. r₋ inside z₀-orbit → winding −1 on r₋ sheet, 0 on r₊. γ/(2π)=45/98 fractional — system not quantizable on one sheet. ω_res=45π/(98·ln2)=|λ_H|·γ/(2π).
+[al.37.16] Spectral function P=2/(20−6√11·cos(8π/49))≈0.7516. All coefficients structural: 20=D·Cat, 6=h(G₂), 11=D+dimImO. Threshold C₂(j=½)=3/4. Berry phase closes 34.2% of gap δ. P≠3/4 exact — same obstruction as ε₂≠0.
+! open: does N=2 orbit layer close P→3/4 exactly.
+[al.37.17] ΔE_vac+δ_avg=405/392=d⁴·Cat/(dimG₂²·M) exact. Transcendental parts annihilate. Second identity: (405/392)·(2/9)·(7/9)=5/28=Cat/(D·dimV_fund), Fraction-exact.
+[al.37.18] ω_res∉E(k_j,k_n) is exact layer theorem: ω_res transcendental (Layer 5), E algebraic (Layer 1). PSLQ confirms no relation. H↑ is sheaf morphism ℋ₊→ℋ₋ with phase e^{iγ}, not endomorphism of ℋ. ω_j²=d²·(dimG₂·d+1)/(d²+dimG₂·D²)=9·43/233 exact, zero free parameters. 43=dimG₂·d+1.
+[al.37.19] Arithmetic layer separation in K=ℚ(√−14). Inert primes: 29=dimG₂·M+1, 43=dimG₂·d+1. Split primes: 59 (class 1=[p₃], order 4), 71=dimG₂·Cat+1 (class 2=[p₃]², order 2), 233=p (class 0, principal). 59=φ₁(√−14) mod 233 — Frobenius image of z₀. β'(r₋)=59/81: numerator = Frobenius image. 174=h(G₂)·29=φ₂(√−14) mod 233.
+Law: dimG₂·n+1 inert for n∈{M,d} (rank/dim invariants), split for n∈{Cat,dim𝕆} (exponent invariants).
+[al.37.20] β derivatives at r₋ carry split primes in order: β'→59 (class 1), β''→71 (class 2), β'''→19=dimG₂+Cat (class 1), β''''→113=dim𝕆·dimG₂+1 (split). All primes in β derivatives at r₋ are split. β at r₊ and r=0: only {M,D,Cat,dimImO}, no 71, no 59. [I₅₉] order 4 confirmed: 177=3·59=11²+14·2², so [I₅₉]·[p₃]=(11+2√(−14)) principal → [I₅₉]=[p₃]⁻¹. [I₇₁] order 2 confirmed: 5041=55²+14·12².
+! open: closed rule for which ideal class appears at order k in β Taylor at r₋.
+! open: 113 ideal class and explicit appearance in β''''(r₋).
+ 
+ 
+[al.37a] Core identity: j_min·dim G₂=dim Im𝕆 = (1/2)·14=7. r₊=d·j_min=3/2, 2j₀+1=dim Im𝕆·j_min=7/2. ℏ_eff(z₀)/ℏ=−i·√(7/2)=−i·√(dim V_{j₀}): imaginary ℏ_eff at branch point = Wick rotation forced by cover geometry, not postulated.
+ 
+[al.37b] ℏ_eff(r)=ℏ·r₊/r. Observer table: T(1/2): ℏ_eff=(2/3)ℏ₀. Schwarzschild: cos²(R_Schw,R₊)=25/33, ℏ_eff=(25/33)ℏ₀. Enhancement at horizon: factor 25/22>1.
+ 
+[al.37c] α_horizon=α_∞·(22/25)=(22/25)·(1/137)≈1/156. Ratio 22/25 exact from [Y.10,Y.30] alone. Absolute normalization is Hyp. Differs from Unruh. Falsifiable at neutron star surface, photon sphere, Hawking spectrum.
+ 
+[al.38.00] Quantumness Q=(UV weight)/(IR weight)=(1/3)/(2/3)=1/2=j. Fermions on condensation boundary → anticommutation from boundary geometry. Spin-statistics theorem = condensation boundary topology.
+ 
+[G2.86] ψ₄=0 on Im(ℍ) by rank argument: rank(ψ₄)=4>3=dim Im(ℍ). Holds for all Fano lines. No computation needed.
+ 
+[G2.87] After e₇ condensation: SU(3) acts on R⁶. Four Fano lines not containing 7: L₁..L₄. Stab_{SU(3)}(L₁)=SO(3). θ=0 on all four.
+! open: finite subgroup of SU(3) transitive on {L₁,L₂,L₃,L₄}.
+ 
+[G2.90] RG-induced measure on spin: σ²=λ_{V₇}/λ_{g₂}=18/6=3=tachyon depth ratio. j=1 marginal. σ²=3 plays role of Barbero-Immirzi parameter — derived.
+ 
+[G2.91] ψ₄/E₁₇ norm ratio = 2/3 = 1/r₊. Fano projection loses 8/23 of ‖T_3pt₇‖².
+ 
+[G2.92] Associator |[e_a,e_b,e_c]|²=4=dim²(j=1/2) for all 28 non-Fano triples. 28=2dim G₂. a₀=|assoc|²·l_P²=4l_P². Fourth path to a₀: pure non-associativity of 𝕆.
+ 
+[G2.93] K(e), s₀, ln2 = projections of one g₂-object. s₀=|α_short|/√T_long, ln2=ln(dim G₂/dim Im𝕆). K(e)≈7s₀−6ln2, gap 0.039%.
+ 
+[G2.94] 197=dimG₂²+1. 21517 prime from quadratic at j₀=5/4. ω_j²=64551/38809: 64551=3·21517, 38809=197². All four primes {43,197,233,21517} from one quadratic in j₀=5/4. New: 43=dimG₂·d+1 exact structural identity — not open. 197=dimG₂²+1 — structural by same pattern dimG₂·n+1 at n=dimG₂.
+ 
+[G2.95] Two gaps (κ-gap 2.154%, K(e)-gap 2.154%) = same number via r_h. Two projections of one g₂-object.
+ 
+---
+ 
+Next: [G2.96] through [G2.120].
+ 
+[G2.96] Energy trap K(e)→s₀→ln2. Gain (K→s₀): 1.871%, tunnel cost (s₀→ln2): 0.312%. s₀ boundary: 2C₂(j=1/2)=π·s₀². Classical gap ratio (s₀−K)/(ln2−s₀)≈2π−1/d to 0.085%. Entry through short g₂ root, exit through π₃(G₂)=ℤ tunnel.
+ 
+[G2.97] Full exceptional series via {M,D,d,Φ_n(D)}: dim G₂=D²−D+2=14, dim F₄=D·Φ₆(D)=52, dim E₆=M·d·Φ₆(D)=78, dim E₇=dim Im𝕆·(D²+d)=133, dim E₈=M³·(2D²−1)=248. Coxeter numbers: h(G₂)=6=d(d−1), h(E₈)/h(E₇)=Φ₂(D)/d.
+ 
+[G2.98] Cyclotomic catalogue: Φ₁(D)=d=3, Φ₂(D)=5, Φ₃(D)=21=d·dim Im𝕆, Φ₄(D)=17, Φ₆(D)=13. All at n|12. ω_n²=Φ₁(D)=d exact. N_space=D·d·Φ₄(D)=204. G_N=2/(π·Φ₂(D)·d²·|κ|⁴).
+ 
+[G2.99] Catalan factorizations C_2..C_10 through {D²−D±k}. ω/T_H=ΣC_n·(M²N)^{-n}. (d−1)²=M².
+ 
+[G2.100] 233=F₁₃. 387=F₁₄+M(D+1). ω_j²·ω_n²=27·43/233. ω_j²=d²·43/233=d²·(dimG₂·d+1)/(d²+dimG₂·D²) — zero free parameters. 43=dimG₂·d+1. Fibonacci-Cassini: F(14)=Φ₆(D)·ord_{F(13)}(M) structural.
+ 
+[G2.101] Three prime classes. Class I (algebraic ≤19): {11,13,17,19}. Class II (dynamical): {29,43,59,71,197,233}. Class III (quadratic ~10⁴): {21517}. New subdivision of Class II: inert in K={29,43,197}, split in K={59,71,233}. 29=dimG₂·M+1, 43=dimG₂·d+1, 71=dimG₂·Cat+1, 197=dimG₂²+1. Inert primes appear in spectrum (43 in ω_j²), split primes appear in RG flow (59 in β'(r₋), 71 in β''(r₋)). 233=p structural prime, split principal.
+! open: closed rule connecting ideal class of prime to its location in theory.
+ 
+[G2.102] ψ₄ fraction at Fano projection: 168/483=8/23=D·M/(D²+dim Im𝕆). 8/23≈34.8% of T_3pt norm lost. N_min≈C_4+14/15.
+ 
+[G2.103] Layer tower 0→5: ℕ/ℚ → ℚ(√n) → ℂ → ℍ → 𝕆 → {π,e,ln}. Hawking spectrum ω/T_H is Layer-1 object. K(e)∈Layer 1, s₀∈Layer 1+5, ln2∈Layer 5. Gaps = sequential extraction of π then e from one 𝕆-object.
+ 
+[G2.104] M=2 forced: G₂ is the unique rank-2 group with 7-dim representation = Im(𝕆). rank G₂=2 forced by octonion non-associativity.
+ 
+[G2.105] BH evaporation = associativization. Each Hawking step: one non-Fano triple→Fano. Last quantum carries energy=|associator|·T_H=2T_H. Complete evaporation → Im(ℍ) structure remains.
+ 
+[G2.106] Three distinct a₀: geometric 4l_P², bits 4ln2·l_P²≈2.773, Fano 4K(e)·l_P²≈2.713. Three physically different objects converging at large M.
+ 
+[G2.107] √3=|Fano line|=√d. ω_n²=3=d: Goldstone frequency = |Fano line|². v_Fano=(e_a+e_b+e_c)/√3, v_Fano²=−1 exact.
+ 
+[G2.108] exp(t·v_Fano) contains e, π, √3 as one object in Im(𝕆). Separation upon projection 𝕆→ℝ. Euler: exp(π·v_Fano)=−1 for each Fano line.
+ 
+[G2.109] ω/T_H=Σ C_n/(4N)^n=2N(1−√(1−1/N)) exact. Branch point y=1/4 ↔ N=1. C₂=2=M=rank G₂: last quantum. C₃=5=numerator of j₀.
+ 
+---
+ 
+Продолжаем — оставшиеся G2-блоки до конца скелета.
+ 
+Скелет пройден полностью. Последний кусок 6450–6704.
+ 
+[G2.110] Сумма ω/T_H: Σ(ω/T_H)_N = N_init + (1/4)·ln N_init + const. Коэффициент 1/4=1/D структурный.
+ 
+[G2.111] CF 387/233=[1;1,1,1,1,18,1,3]. Первые пять единиц — Fibonacci. Разрыв на шестом члене 18=M·d². ω_j²=φ+M(D+1)/F₁₃ где φ=F₁₄/F₁₃.
+ 
+[G2.113] F(13)=F(7)²+F(6)²=13²+8²=233. Pythagorean Fibonacci.
+ 
+[G2.114] 387=Cat(7)−Cat(5)=d²·43, где 43=Cat(5)+1. 387=F(14)+M(D+1).
+ 
+[G2.115] ω_j²=387/233 деривируется структурно: 43 из аналитики, 233 из Fibonacci-Cassini теоремы. ε=M(D+1)/F(13)=10/233. Closed.
+ 
+[G2.116] 14 условий для d=3. Новые (xiv-A) D=(d²−1)/2, (xiv-B) M=d−1. Count=14=dim G₂.
+ 
+[G2.117] Два независимых пути к Catalan: (1) Hawking-спектр коэффициенты, (2) топологические амплитуды A(Λ^m,SU(2m))=Cat(m−1). Один каталог, разные механизмы.
+ 
+[G2.119] Первая петля: arg(z₀)=π/2 из двух независимых источников — знак аттракторов и топология Hopf. Башня радиусов r_n=2l_P/π^{n-1}. Все π входят через arg(z₀). a₀=l_min²=4l_P² — квадрат, не круг.
+ 
+[G2.120] Четыре поворота на π/2: i¹→torsion/E1, i²→curvature/E2, i³→non-assoc/𝕆, i⁴=+1 возврат к целым. Cluster of fours: a₀=4, |assoc|²=4, D=4, y=1/4, N_quad=4, i⁴=1 — один объект.
+ 
+[G2.121] r₁=2l_P, r₃·π/45=κ⁴, ω_j≈20·r₄. r₁·r₊=d=3 точно. a₁=(dim Im𝕆)/d²=7/9 в разложении накрытия.
+ 
+[Y.10] R±=E2±r₊·W и E2±r₋·W. ⟨R₊,R₋⟩=0. ‖R₊‖²=162, ‖R₋‖²=324/49. R_Schw=(−5/9)R₊+(14/9)R₋, ‖R_Schw‖²=66.
+ 
+[Y.20] Угловая матрица: cos²(T(1/2),R₊)=2/3, cos²(T(1/2),R₋)=1/3, cos²(R_Schw,T(1/2))=2/11, cos²(T(j₀),R_Schw)=25/33.
+ 
+[Y.30] T(1/2)=(1/72)R₊+(7/144)R₋, отношение 7/2=2j₀+1. T(j₀)=(25/64)R₊. R_Schw=(−5/9)R₊+(14/9)R₋.
+ 
+[Y.35] Gram{E2,W}: [[12,16],[16,136/3]], det=288. ‖R_Schw‖²=50+16=66.
+ 
+[Y.40]–[Y.48c] берём:
+ 
+[Y.46] Step counts (hypothesis): r₋→r₊: 4=(2j+1)². R_Schw→r₊: 6=Tr(E2). r=1/6→r₊: 5.
+ 
+[Y.48a] α=4/27=D/d³ exact из cover map. δ₀=d³/dim G₂=27/14. α·δ₀=M/dim Im𝕆=2/7<1. Convergence в 4 шага.
+ 
+[Y.48b] Время до IR-вакуума квантовано: τ(r₀)=N(r₀)·t_P. Minimum τ=D·t_P=4t_P. Три наблюдателя: T(1/2)→4, r=1/6→5, R_Schw→6.
+ 
+[Y.48c] Hawking ratios по наблюдателям: N=4: ω/T_H=4(2−√3). N=5: 10−4√5. N=6: 12(1−√(5/6)). r=1/6 — Casimir checkpoint, нельзя миновать. Forbidden intermediate states.
+ 
+[Y.55] f(−3/2)=1/6=C₂(j=1/2)/(d²/2). Два прообраза: r=−3/2 и r=3/38, disc=120².
+ 
+[Y.60] Угловой треугольник наблюдателей (2/3, 2/11, 25/33) — непланарный.
+ 
+[Y.77] Таблица трёх наблюдателей: T(1/2): N=4, cos²=2/3, α=1/137. r=1/6: N=5, cos²=2/11, α=1/37. R_Schw: N=6, cos²=25/33, α=1/156. Sector asymmetry: K_up·K_down=2=cos²(T½,R₊)/cos²(T½,R₋).
+ 
+[Y.80] N_universe=d·|Φ⁺(A₁₁)|+Tr(E2)=3·66+6=204.
+ 
+[Y.85] d=3 unique: dim(SO(d))=d ⟺ d=3. Три оси = три поколения.
+ 
+[Y.90] N=204+1/12=204.0833. 1/12=q=C₂(j=1/2)/d².
+ 
+[Y.95] Наблюдательное подтверждение: Δ_obs=0.0822±0.004, кандидат 1/12=0.0833: 0.3σ. Все альтернативы ≥1σ.
+ 
+[Y.96] H₀=|z₀|/2^{N_time}. N_time=202.0833. Ошибка 0.045%. Предсказывает H₀=67.4, favors Planck CMB.
+ 
+[Y.97] Ω_Λ=0.68934 из Λt₀²=3π/5=M·d·arg(z₀)/(dim G₂−d²). Ошибка 0.065%. Предсказание Ω_Λ=0.689.
+ 
+[Y.105a] log₂(8/3) из |E2|²_⊥/|E2|²=2/d. ⟨V_W⟩=4·2/3=8/3=2^d/d.
+ 
+[Y.106] g_H=2/(dπ)≈0.212. Δ_H=log₂(4π)=3.652. GW150914: ошибка <0.001.
+ 
+---
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Continuing from where we stopped.
+ 
+[G2.40] T_3pt⁽⁷⁾=(6/7)(E₁⁽⁷⁾−(1/2)E₂⁽⁷⁾+ψ₄). Coefficient 6/7=Tr(E2)/dim Im𝕆. In R⁷: E1, E2, ψ₄ all appear simultaneously from 3-point — no hierarchy. In R³: gauge from 2-point, gravity from ordering defect — two separate steps. Hierarchy = Fano restriction artifact.
+ 
+[G2.50] θ_eff=0 structural: ψ₄|_{Im(ℍ)}=0 on any single Fano line. Strong CP problem does not arise in R³ — not suppressed, simply absent.
+ 
+[G2.55] ψ₄(a,b,c,d)=0 if {a,b,c} on one Fano line. 14 pairs give +1, 7 give −1. 14/7=dim G₂/dim Im𝕆 — G₂ invariant.
+ 
+[G2.62] j₀(d)=(d+2)/4. d=7: j₀(7)=9/4.
+ 
+[G2.70] RG flow in R⁷: two-parameter map (r,s). ψ₄ eigenvalue 2/3<1 at attractor (−1,0) → irrelevant, decays to 0. RG selects R³ universally — dynamical dimensional reduction without external input.
+ 
+[G2.80] V₇-sector tachyonic at attractor → condensation → Fano line selection → R³. g₂-sector (14D) kinetically stable: natural gauge/spin-network carrier. Crossing time deterministic.
+ 
+[G2.85] Vacuum manifold step 1: G₂/SU(3)=S⁶.
+ 
+[G2.88] θ=6/7 fixed by Tr(E2)/dim Im𝕆. Q_min=2=M. Instantons quantized Q=2. Theta-phases ω₇^{5n}, period 7. Z/7Z⊂PSL(2,7)⊂G₂ simultaneously geometric (spectrum on Im(𝕆)) and topological (θ-vacuum symmetry group). No free parameters.
+ 
+[Fano.H] Hamiltonian cycle holonomy H on Fano graph. det(H)=(−1)^7=−1, H∉G₂, order 6. H·e₁=+e₁: start vertex always fixed. σ=cyclic e_k↦e_{k+1 mod 7} has order 7, det=+1, σ∈G₂, σ*ψ₃=ψ₃, σ*ψ₄=ψ₄. Theta-phases ω₇^{5n}=spectrum of σ². σ≠H.
+ 
+[al.10.00] Hypothesis: 1/α=2·|Φ⁺(A₁₁)|+Tr(E₂)−1=2·66+6−1=137. Each breaking level removes 1 DOF.
+ 
+[al.20.1] z₀=3i/√14 plays the same structural role as e₇ in Im(𝕆): both are "residual elements" outside all canonical subalgebras. e₇²=−1 ↔ z₀²=−9/14<0. arg(e₇)=arg(z₀)=π/2. Role isomorphism, not identity.
+ 
+---
+ 
+Next: [al.20.2] through [al.38].

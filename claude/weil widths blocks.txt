@@ -1,0 +1,237 @@
+THE WEIL REPRESENTATION OF THE LENS FIELD; WIDTHS RE-PINNED; THE SOLAR ANGLE AGAINST TM1
+Session 2026-09-24. Continues LN, FLW, OM, EPI. Block numbers provisional: EPI.21, FLW.19,
+LN.27-LN.35. All statements computed (numpy, sympy, PARI via cypari2, PDG API 2026) or proved;
+hypotheses are marked T? and struct.
+ 
+ 
+=== AUDIT ===
+ 
+[EPI.21] R — PDG 2026 RE-PIN OF THE WIDTH SECTOR
+<- [Z.79f], [Z.79q], [EPI.10a]
+Gamma = m q/(p ln(198)^n) with the dictated (p,q,n) of Z.79f against PDG 2026 (API and listings).
+Deviation = Gamma_th/Gamma_PDG - 1.
+Registered fork (1), f2'(1525): PDG 2026 OUR FIT 72 +7/-6 MeV; theory 73.81, +2.5 percent,
++0.26 sigma. BESIII 2025 pole (psi(2S) radiative decays, T-matrix): sqrt(s) = 1515.7 - 33.7 i,
+Gamma = 67.4 +- 11.2, +0.57 sigma. Sub-averages by production mode disagree among themselves:
+e+e- and decays 86 +- 4 (-3.05 sigma), K beam 82 +- 6, pbar p 77 +- 5, central 70 +- 25.
+The headline value moved into the confirming window of Z.79q(1).
+Registered fork (3), Omega(2012): PDG 2026 6.3 +- 2.0 MeV. q = 4 gives 4.54 (-0.88 sigma),
+q = 9 gives 10.21 (+1.95 sigma). Belle 2025 sees about half of the decay through (Xi pi) K;
+if that channel is three-body, the state lies outside the quasi-two-body domain of Z.81b.
+K*(892): charged, hadroproduced, 48.5 +- 1.2 (S = 2.1), pulled down by BESIII 2025
+(D0 -> K- pi+ mu+ nu) 45.6 +- 0.8; theory 50.60, +4.3 percent, +1.75 sigma. Neutral 47.1 +- 0.5,
+theory +7.9 percent. Both charge states now lie below theory; the charge bit no longer selects.
+Outside the 2 percent commitment of Z.79q(4); the measurements are mutually inconsistent
+(CBAR 54.4 against BESIII 45.6).
+Within 2 percent, unchanged: rho0 -0.54, omega -0.35, phi -0.29, b1 -1.76, a2 -0.13, K1 -1.28,
+f2(1270) -0.29, K2*+- -1.85, Delta(1232) -0.44, Sigma*+ -1.5, Lambda(1520) -2.08 (PDG gives a range),
+Xi(1530) +0.32, Xi(1820) -1.23 percent. Delta(1950) inside the range 235-335.
+Registered prediction (2), a narrow I = 0 tensor near 2010 MeV with Gamma about 98 MeV:
+not in PDG 2026 (f2(2010) = 200 +- 60, -1.7 sigma if identified with it).
+Balance: one registered fork decided in favour, one leaning to q = 4, one former clean state
+outside the commitment.
+comp. (PDG API 2026, listings).
+ 
+ 
+=== FLOW ===
+ 
+[FLW.19] T — THE GENERATING ACT IS THE ENCIRCLING OF AN EXCEPTIONAL POINT
+<- [FLW.02], [FLW.03], [FLW.06], [LN.28]
+The Joukowski relation r + z0^2/r = w is the characteristic equation of the companion matrix
+  A(w) = [[0, 1], [-z0^2, w]],   r^2 - w r + z0^2 = 0,   tr A = w,   det A = z0^2.
+r+ and r- are the two eigenvalues of one matrix whose trace flows linearly, dw/dt = -(w - w0),
+at constant determinant: the flow beta is the flow of an eigenvalue. The eigenvalues coalesce
+at w = +-2 z0 with eigenvalue r = +-z0: the branch point is the eigenvalue at the exceptional
+point.
+z0^2 < 0  <=>  det A < 0  <=>  eigenvalues of opposite sign  <=>  w^2 - 4 z0^2 > 0 for real w.
+The real flow never meets a degeneracy and its eigenvalues stay real; the exceptional points
+sit at imaginary trace, reached by the quarter-turn Wick rotation of FLW.06. For z0^2 > 0 they
+would lie on the real axis.
+Monodromy of biorthogonally transported eigenvectors (quark, z0 = 3i/sqrt14): around one
+exceptional point M = [[0, a], [b, 0]] with ab = -1 (to 6e-4), M ~ S = [[0, -1], [1, 0]],
+M^2 = -I, M^4 = I; around both, M = I; around a regular point, M = I. One loop exchanges the
+sheets (the deck transformation f), two loops give -1 (phase pi), four loops the identity.
+The same element S acts on the lens space through the Weil representation as the quarter
+turn F, tr F = i [LN.28], with S^2 = -1 on the even half and +1 on the odd half: the continuous
+monodromy and the discrete quarter turn are one group element in two representations.
+comp. (eigenvector transport, 4000 steps per loop).
+ 
+ 
+=== FORWARD ===
+ 
+[LN.27] R — THE SOLAR ANGLE AGAINST THE TRIMAXIMAL FAMILY
+<- [LN.13], [FLW.05], [FLW.18]
+sin^2 theta_12 = tanh^2 chi_q = ((s - p)/(s + p))^2 = 25/81 = 0.308642, independent of theta_13.
+TM1 (|U_e1|^2 = 2/3): sin^2 theta_12 = 1 - 2/(3 cos^2 theta_13) = 0.31823 at sin^2 theta_13 = 0.02215.
+TM2 (|U_e2|^2 = 1/3): 0.34088.
+JUNO + global 2025: 0.3085 +- 0.0073. Pulls: 25/81 +0.02, TM1 +1.33, TM2 +4.44, TBM +3.40,
+16/49 +2.47, golden (tan = 1/phi) -4.40 sigma.
+Separation 25/81 - TM1 = 0.0096. JUNO after six years (0.54 percent, sigma 0.0017): 5.7 sigma.
+TM1 is the strongest surviving discrete-symmetry value and the relevant rival for the registration.
+The half Fourier transform F3^{1/2} on C^3 has first row (2/3, 1/6, 1/6) exactly, the TM1 column.
+comp.
+ 
+ 
+=== LENS ===
+ 
+[LN.28] T — THE LENS SPACE IS THE WEIL REPRESENTATION; (p, q, s) IS THE SPECTRUM OF THE QUARTER TURN
+<- [LN.01], [LN.20], [LN.25], [FLW.03]
+F = discrete Fourier transform on C^s, F^4 = 1: the quarter turn of the phase plane; F^alpha is
+the rotation by alpha pi/2. For s = 4k - 1 the eigenvalues (1, -1, i, -i) have multiplicities
+(k, k, k, k - 1):
+  p = mult(1),   q = 2p - 1 = dim of the odd part (eigenvalues +-i),   s = dim,   tr F = i.
+tr F = i holds iff s = 3 (mod 4); for s = 1 (mod 4), tr F = 1. The Gauss sum of LN.25 is the
+trace of the quarter turn, and its argument pi/2 is arg z0.
+F and the chirp diag psi(x^2/2), with scalar normalisation, generate a linear representation of
+SL(2, F_s) of order 24, 336, 1320 for s = 3, 7, 11: the Weil representation. It permutes the s + 1
+MUB lenses through PSL(2, s), the lens group.
+-I acts as -1 on the even half (dim 2p) and as +1 on the odd half (dim q). The odd half is a
+faithful linear representation of the lens group PSL(2, s); the even half is a faithful
+representation of SL(2, s), spinorial. Character values on the unipotent classes are
+(-1 +- sqrt(-s))/2, character field Q(sqrt(-s)); sigma exchanges the two conjugate halves [LN.01].
+Minimal unitary groups of the halves:
+  s = 3: U(2) + U(1); the determinant is the cubic character SL(2,3) -> Z3, equal on both halves;
+  s = 7: SU(4) + SU(3);
+  s = 11: SU(6) + SU(5).
+LN.01 (sigma twist), LN.20 (natural scale) and LN.25 (vertex, Gauss sum) are properties of this
+one representation.
+comp. (full groups; multiplicities; determinants; characters).
+ 
+[LN.29] T — THE ODD HALVES CARRY KLEIN'S QUARTIC AND KLEIN'S CUBIC THREEFOLD
+<- [LN.28], [F2.08], [G2 Klein quartic series]
+Molien counts of invariants of degree d = 0..8:
+  s = 7, odd half (dim 3):   1, 0, 0, 0, 1, 0, 1, 0, 1
+  s = 11, odd half (dim 5):  1, 0, 0, 1, 0, 1, 2, 1, 2
+The unique quartic invariant at s = 7 is x^3 y + y^3 z + z^3 x after one sign change: the Klein
+quartic lies in the projectivised odd half of the quark lens space. The unique cubic invariant at
+s = 11 is y1^2 y2 + y2^2 y3 + y3^2 y4 + y4^2 y5 + y5^2 y1, the Klein cubic threefold, whose
+automorphism group is PSL(2, 11). The cyclic order of the coordinates is multiplication by a
+quadratic residue: x2 mod 7, x3 mod 11.
+comp. (Molien series over the full groups; invariant forms as a nullspace).
+ 
+[LN.31] T — THE CHARGE CUBE ON THE QUARK LENSES: WEIGHT = TORUS ORBIT, ISOSPIN = LEGENDRE SYMBOL
+<- [F2.02], [F2.06], [LN.15], [LN.17], [LN.03], [LN.26], [cpp.204]
+PSL(2,7) on P^1(F_7) preserves exactly two affine structures AG(3,2) (two Steiner systems
+S(3,4,8), the planes of the extended Hamming code of LN.15); sigma exchanges them. With the
+translations PSL(2,7) generates AGL(3,2), order 1344.
+Origin at lens infinity. The Hamming-weight classes are the orbits of the split torus m -> 2m:
+  weight 0: {inf};  weight 1: one Legendre class;  weight 2: the other;  weight 3: {0}.
+Structure 0: weight 1 = non-residues {3,5,6}; structure 1 (= sigma of structure 0): residues.
+The charges Q = w(-1)^w/3 of F2.02 become, in structure 0:
+  nu = lens inf,  e = lens 0,  quarks = F_7^*,  Q(m) = 1/6 + (1/2)(m/7),
+residues -> u (+2/3), non-residues -> d (-1/3): Y = 1/6 on the quark lenses, T3 = (1/2)(m/7).
+Colour = the torus Z3: it fixes nu and e and cycles the three u and the three d. Of the 168
+elements of the lens group exactly three preserve the weights, the elements of this torus.
+Isospin doublets = complement pairs (translation by lens 0): inf <-> 0, 1 <-> 3, 2 <-> 6,
+4 <-> 5, i.e. (u, d) = (m, 3m), same colour. sigma exchanges the two structures: u <-> d at
+fixed nu, e.
+A charge assignment is fixed by an ordered lens pair (nu, e) and a structure: the torus fixing
+both lenses is unique and its orbits give u and d. The ordered pairs are the 56 contact points
+of the Klein quartic [LN.03], whose stabiliser C3 is the colour torus. Exchanging nu and e sends
+w -> 3 - w, the full complement (XOR of cpp.204).
+Reduction of the roots of beta mod 7 [LN.26]: r = 0 -> e; {r-, +-z0} -> nu; r+ = 3/2 = 5, a
+non-residue: a d lens in structure 0, a u lens in structure 1.
+The charge cube and the lens set are one set with PSL(2,7) acting through the two
+non-conjugate complements in AGL(3,2): transitively (lenses) and fixing nu (charges); the
+intersection is the colour Z3. The torus orbit sizes 1, 3, 3, 1 are the binomial
+multiplicities C(3, w) of F2.02.
+comp. (exhaustive: invariant designs, AGL closure, weights, stabilisers, complement map).
+ 
+[LN.32] T — THE CM TRIAD IS THE JACOBIAN OF THE INVARIANT VARIETIES OF THE WEIL HALVES
+<- [LN.28], [LN.29], [Z.95a], [Z.96b]
+s = 3: even half; the unique quartic invariant is the binary form u(u^3 + 2 sqrt2 v^3), I = 0,
+  cross-ratio e^{-i pi/3}: four equianharmonic (tetrahedral) points; y^2 = Phi4 has j = 0,
+  the class of 27a1. The odd half is one-dimensional and carries only x^3.
+s = 7: odd half, the Klein quartic; over Qbar Jac = E^3, E = 49a1 (j = -3375, CM by sqrt-7).
+  #C(F_p) = p + 1 - 3 a_p(49a1) at p = 1 (mod 7) (p = 29, 43); trace 0 at p != +-1 (mod 7):
+  the cubic twist by Q(zeta7)^+.
+s = 11: odd half, the Klein cubic threefold; over Qbar J = E^5, E = 121b1 (j = -32768, CM by
+  sqrt-11). With #X(F_p) = p^3 + p^2 + p + 1 - p t: t = -45, 0, 65 = 5 a_p(121b1) at
+  p = 23, 43, 67; t = 0 at p = 2, 3, 5, 7, 13, 17: the quintic twist by Q(zeta11)^+. Among the
+  curves of conductor 121 and 11a1, only 121b1 matches at every tested prime.
+Hence the three CM curves of the corpus are E_s^q, E_s of discriminant -s and q = 1, 3, 5: the
+triad is an output of the lens construction.
+comp. (point counts over F_p by exhaustion; a_p by PARI).
+ 
+[LN.33] T — COLOUR AND ISOSPIN ON THE QUARK LENSES; THE LENS GROUP SEES S(U(3) x U(2))
+<- [LN.31], [F2.06], [FLW.19]
+On the eight quark lenses (structure 0):
+  t: m -> 2m, the colour Z3, in PSL(2,7);
+  c: the complement (translation by lens 0), the isospin flip nu <-> e, u_j <-> d_j; a translation
+     of AGL(3,2), not in PSL(2,7);
+  r = S c: the transposition of two colours, fixing inf, 0, 4, 5; not in PSL(2,7).
+c commutes with t and with r; <t, r, c> = S3 x Z2, order 12 = W(SU(3)) x W(SU(2)); its
+charge-preserving part is the S3 of F2.06.
+PSL(2,7) meets <t, r, c> in a group of order 6: exactly the pairs with
+sgn(colour permutation) = sgn(isospin permutation), namely the torus (even, no flip) and the
+three conjugates of S (odd, with flip). The modular element S = r c is a colour transposition
+times the isospin flip.
+Reason: a nontrivial Moebius map fixes at most two points of P^1, while a bare colour
+transposition fixes four lenses.
+For permutation matrices det P = sgn, so the condition reads det A det B = 1: the permutation
+shadow of S(U(3) x U(2)) = (SU(3) x SU(2) x U(1))/Z6.
+comp. (group closure, intersections, fixed points).
+ 
+[LN.34] T? — THE MODULAR SIGNATURE (2, 3, inf) AND THE GLOBAL FORM OF THE GAUGE GROUP
+<- [LN.33], [FLW.19], [LN.08], [OM.04], [LN.31], [LN.03]
+Facts. PSL(2,Z) = Z2 * Z3 = <S> * <ST>; H/PSL(2,Z) has the elliptic points i (order 2) and rho
+(order 3) and one cusp; PSL(2,Z)^ab = Z6, generated by [T] = [ST] - [S].
+S: the deck transformation (Fricke, F2.20), the exceptional-point monodromy (FLW.19), the quarter
+turn on the lenses (LN.28); its fixed point is i, the gravitational point (OM.04, FLW.08).
+ST: the order-3 elements of PSL(2,7) form one class; the colour torus of LN.31 is one of them,
+and its fixed points on X(7) are the 56 contact points, lying over j = 0 (rho, the field of the
+neutrino sector).
+T: the cusp monodromy and Berry phase (LN.08), diagonal phases in the Weil representation.
+Hypothesis: SU(2) <-> the point of order 2, SU(3) <-> the point of order 3, U(1) <-> the cusp;
+the global form of the Standard Model group is (SU(3) x SU(2) x U(1))/Z6 with Z6 = PSL(2,Z)^ab,
+the hypercharge quantum 1/6 being [T] (Y = 1/6 on the quark lenses, LN.31). Independently
+supported by LN.33. The global form is experimentally open (line operators, monopole spectrum);
+SU(5) also gives Z6.
+struct.
+ 
+[LN.35] T — COLOUR AND ISOSPIN INSIDE THE WEIL REPRESENTATION OF THE QUARK SECTOR
+<- [LN.28], [LN.31], [LN.33], [FLW.19]
+C^7 = C^4 (even) + C^3 (odd), Weil normalisation W(S) = iF.
+The colour torus t (m -> 2m on the lenses; diag(a, 1/a), a = 3) acts on the odd half with
+eigenvalues (1, omega, omega^2), det 1: the order-3 element diag(1, omega, omega^2) of the
+Cartan torus of SU(3) on the triplet.
+W(S) on the odd half: eigenvalues (-1, -1, 1), det 1: the SU(3) lift of a colour transposition,
+the colour part of S found on the lenses [LN.33].
+W(S)^2 = -1 on the whole even half. The lepton lenses nu = inf and e = 0 correspond to
+delta_0 and e_0 = (1,...,1)/sqrt7; W(S) preserves span{delta_0, e_0} and squares to -1 there:
+the doublet is spinorial under S, as under the centre of SU(2).
+LN.30 (colour = linear half), LN.31 (colour = torus on the lenses) and LN.33 (S = colour
+transposition x isospin flip) are realised together in one representation.
+comp.
+ 
+[LN.30] T? — SECTOR ASSIGNMENT BY THE LINEAR HALF
+<- [LN.28], [F2.02], [LN.12]
+Hypothesis: colour is the half on which the lens group acts linearly. q = 3 occurs only at s = 7,
+so the quark sector is s = 7 by structure; PSL(2,7) = Sigma(168) sits in SU(3) through it.
+At s = 3 the lens space is a spinorial doublet plus a singlet carrying one Z3 charge (the
+determinant of the doublet equals the character of the singlet), the shape of L + e_R.
+At s = 11 the odd half is the fundamental of SU(5). The group S(U(3) x U(2)) of the Standard
+Model is assembled from the odd half at s = 7 and the even half at s = 3, and lies in SU(5),
+the odd half at s = 11.
+struct.
+ 
+ 
+=== DEAD ===
+ 
+- Mixing matrices as fractional powers F3^alpha of the qutrit Fourier transform. The vector e0 has
+  no component in the eigenspace of i, so |F^alpha_00|^2 >= (p+ - p-)^2 = 1/3, p+- = (1 +- 1/sqrt3)/2,
+  for every alpha and every branch; F^2 = parity forces a row of the form (a, b, b). The only PMNS
+  line of that shape has a = 0.022; CKM has none.
+- sin^2 theta_12 = 25/81 (or sin = 5/9) as an overlap of special rays of the Klein configuration.
+  All |<u,v>|^2 between eigen-rays of elements of orders 2, 3, 4, 7 in the 3-dimensional
+  representation of PSL(2,7) were listed; neither value occurs. The solar angle is a flow angle,
+  not a discrete-group angle, in line with Niven irrationality [LN.07].
+- The one-loop Pendleton-Ross fixed point y_t^2/g_3^2 = 2/9 as cos^2 delta_q. The physical top sits
+  at y_t^2/g_3^2 = 0.66 at m_t, far from that point.
+- EPI.10 forward line "Omega_c states Gamma = 17.9-18.6 MeV" (the formula with p/q = 6, n = 2 at
+  m = 3000-3119). PDG 2026: Omega_c(3000) 3.8, (3050) < 1.8, (3065) 3.5, (3090) 8.5, (3120) < 2.5 MeV.
+  Charm lies outside the domain of Z.81b; the line is withdrawn.
+- The charge cube at s = 11. Torus orbits 1 + 5 + 5 + 1 with Q = w(-1)^w/3 give total charge 2/3.
+- An invariant plane cubic for the neutrino Weil representation: the only cubic invariant is
+  (x1 - x2)^3, the cube of the odd coordinate.
+ 

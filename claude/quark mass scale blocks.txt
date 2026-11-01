@@ -1,0 +1,100 @@
+QUARK MASS RELATIONS: THE LIGHT REFERENCE SCALE, THE SCALE-FREE INVARIANT, THE LEPTON ANALOGUE
+Session 2026-09-24. Continues EPI. Block numbers provisional: EPI.22-EPI.24. Running with
+four-loop QCD and three-loop decoupling at m_Q(m_Q) (RunDec), alpha_s(M_Z) = 0.1180.
+Inputs PDG 2026 (API) and FLAG 2024.
+ 
+ 
+=== AUDIT ===
+ 
+[EPI.22] R — QUARK MASS MONOMIALS AND THE LIGHT REFERENCE SCALE
+<- [Z.76k], [Z.76ag], [EPI.04], [EPI.07]
+Light quark masses have no perturbative own scale; PDG and FLAG quote them at the reference
+scale mu0 = 2 GeV, heavy masses at mu = m_Q(m_Q). For a dimensionless monomial
+P = prod m_q^{a_q} in this convention
+  d ln P/d ln mu0 = -gamma_m(mu0) (a_u + a_d + a_s),   gamma_m(2 GeV) = 0.282 (nf = 4).
+The sum a_u + a_d + a_s is the light degree of P. P is free of mu0 exactly when its light
+degree vanishes; QED running enters at about 1e-3 per unit of ln mu0.
+  K_down = m_s^2/(m_d m_b)                          light degree +1
+  K_up   = m_c^2/(m_u m_t)                          light degree -1
+  Q = K_up K_down = m_c^2 m_s^2/(m_u m_d m_b m_t)   light degree 0
+  m_d m_s m_b/(m_e m_mu m_tau)                      light degree +2
+PDG 2026 inputs, light masses run from 2 GeV to mu0, heavy masses at their own scale:
+  mu0 [GeV]   1.5      2.0      2.5      3.0      m_b
+  K_down      0.4801   0.4387   0.4137   0.3965   0.3697
+  K_up        4.218    4.616    4.895    5.108    5.478
+  Q           2.0250   2.0250   2.0250   2.0250   2.0250
+  m_d m_s m_b/(m_e m_mu m_tau) = 22.82, 19.05, 15.56 at mu0 = 1.5, 2, 3 GeV.
+The values (4/(3 pi)) e^{ln^2 2/14} = 0.43923 and 3 pi/2 = 4.71239 are reached within one
+standard deviation only for mu0 in [1.86, 2.14] GeV and in [1.91, 2.46] GeV respectively.
+At one common scale above all thresholds every dimensionless mass monomial is RG invariant
+in QCD; there K_down = 0.3697, K_up = 1.873, Q = 0.6925.
+Rule: a quark-mass relation enters the theory only with light degree zero, or with its
+reference scale produced by the theory before comparison [EPI.04].
+comp. (RunDec; PDG 2026: u, d, s at 2 GeV; c, b at own scale; t MS-bar 162.5 GeV)
+ 
+[EPI.23] R — THE SCALE-FREE QUARK INVARIANT Q
+<- [EPI.22], [Z.76ag], [EPI.07]
+In terms of RG-invariant light ratios and own-scale heavy masses,
+  Q = (m_s/m_ud)^2 (1 + r)^2/(4 r) m_c(m_c)^2/(m_b(m_b) m_t(m_t)),   r = m_u/m_d.
+The heavy convention m_Q(m_Q) is the intrinsic one, the fixed point of m(mu) = mu, and is the
+convention of the original claim.
+PDG 2026: m_s/m_ud = 27.33 (+0.18/-0.14), r = 0.462(20), m_c = 1.2729(45) GeV,
+m_b = 4.186(6) GeV, m_t = 162.5 (+2.1/-1.5) GeV:
+  Q = 2.058 +- 2.4 percent.
+Error budget in percent: r 1.6, m_s/m_ud 1.2, m_t 1.1, m_c 0.7, m_b 0.1.
+FLAG 2024 Nf = 2+1+1 ratios, m_c(m_c) = 1.2741 from m_c(3 GeV) = 0.989(10):
+  Q = 2.035 +- 3.1 percent.
+The structural product of [Z.76ag], K_up K_down = M, gives Q = 2: +1.19 sigma (PDG 2026).
+With the tail, Q = M e^{ln^2 M/dim G2} = 2.06983: -0.24 sigma.
+Family (x/y) pi^k e^{j ln^2 2/n}, x, y, n in the alphabet, k and j in {-1, 0, 1}: 2499 members,
+26 within one standard deviation, median step 1.3e-3 against sigma 2.4e-2.
+M and M e^{ln^2 M/dim G2} differ by 3.43 percent and separate at 3 sigma once
+sigma(Q) <= 1.14 percent. With m_s/m_ud at the FLAG precision (0.3 percent) and m_t(m_t)
+converted from the pole mass (0.4 percent), the limiting input is r, which then has to be
+known to about 1.4 percent.
+Forward fork: Q = M against Q = M e^{ln^2 M/dim G2}, threshold sigma(Q) = 1.14 percent.
+Convention-free quark data for any blind derivation: m_s/m_ud = 27.33 (+0.18/-0.14),
+m_u/m_d = 0.462(20), m_c/m_s = 11.76 at a common scale (PDG 2026 inputs, nf = 4), and Q.
+comp. (RunDec; ratio route; alphabet family scan)
+ 
+[EPI.24] R — THE LEPTON ANALOGUE IS THE CIRCULANT PHASE
+<- [F6.1], [Z.94a], [Z.96]
+Lepton pole masses are physical and carry no reference scale.
+In the circulant form sqrt(m_k) = sqrt(M0) (1 + sqrt2 cos(delta + 2 pi k/3)), k = 0, 1, 2 for
+tau, e, mu, with amplitude sqrt2 (Koide Q = 2/3), the ratio R = m_mu^2/(m_e m_tau) depends on
+delta alone, with d ln R/d delta = 61.06.
+PDG 2026 (m_tau = 1776.932 +- 0.087 MeV): R = 12.294671, sigma_R/R = 4.9e-5, hence
+  delta = 0.22222238(80).
+  delta = 2/9:                       R = 12.294550, -0.20 sigma
+  R = 4 pi e^{-ln^2 2/22}:           R = 12.294911, +0.40 sigma, delta = 2/9 + 4.8e-7
+The tail formula and delta = 2/9 are two values of one parameter, 0.6 sigma apart. They
+separate at 3 sigma when sigma(m_tau) reaches 0.017 MeV.
+The phase delta = 0.2222220(19), close to 2/9, is in the literature (C. A. Brannen, The Lepton
+Masses, 2006), on top of Koide's relation (Y. Koide, 1981). Koide observed today: 0.66666460,
+relative deviation from 2/3 of -3.1e-6.
+comp. (mpmath, 30 digits; PDG 2026 API lepton masses)
+ 
+ 
+=== DEAD ===
+ 
+- K_down = (4/(3 pi)) e^{ln^2 2/14} and K_up = 3 pi/2 as zero-parameter relations. Both are
+  statements about the lattice reference scale mu0 = 2 GeV [EPI.22].
+- "MS-bar at mu = m_q(m_q) for each quark separately": the light inputs are at 2 GeV; light
+  quarks have no perturbative own scale.
+- The forward window m_s in [91.95, 93.15] MeV (FLAG7) and the entry "m_s FLAG-2027 window" of
+  EPI.07 and EPI.99. With PDG 2026 m_d and m_b the relation gives m_s = 92.96 +- 0.70 MeV, so
+  the window was narrower than the uncertainty of its own inputs, and its content is set by
+  mu0. Replaced by the Q fork [EPI.23].
+- "m_c = 1277 MeV predicted": with PDG 2026 m_u and m_t the relation gives 1286 +- 22 MeV, the
+  uncertainty set by m_u.
+- The precision 0.029 percent of the combined invariant: the input uncertainty of Q is 2.4 percent.
+- Input sets of the old preprint: 92.47, 4.675, 4171 are not the FLAG 2024 Nf = 2+1+1 averages
+  (93.46, 4.70, 4200); 4171 is the Nf = 2+1 value of m_b(m_b). The up-sector quotient with the
+  stated inputs 1278, 2.13, 162500 is 4.7188; the printed 4.698 corresponds to m_u = 2.14. The
+  combined 2.0692 uses a third set (1278, 93.5, 2.16, 162500, 4.70, 4183). With FLAG 2024
+  Nf = 2+1+1 as named: K_down = 0.4425 (+0.44 sigma), m_s(pred) = 93.12 +- 0.52 MeV.
+- Q_d/Q_e = m_d m_s m_b/(m_e m_mu m_tau) = 19 (F2) and its reading as a four-fold resonance of 19:
+  light degree 2, value 22.8, 19.05, 15.6 at mu0 = 1.5, 2, 3 GeV [EPI.22].
+- m_mu^2/(m_e m_tau) = 4 pi e^{-ln^2 2/22} (F6.1, Z.87c) as a hit independent of the circulant
+  phase: it is a second value of delta [EPI.24].
+ 

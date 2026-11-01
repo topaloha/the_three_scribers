@@ -1,0 +1,370 @@
+ARITHMETIC OF THE BETA CURVE AND MODULAR STRUCTURE OF SCHWARZSCHILD GEODESICS
+Session 2026-09-22. Block numbers provisional: series ORB and OM were not grepped
+against the full corpus. Renumber before merging.
+ 
+ 
+=== SERIES ORB — GENERAL RELATIVITY ===
+ 
+[ORB.01] T — GEODESIC ORBIT EQUATION IS AN ELLIPTIC CURVE; THE PERIHELION SHIFT IS THE GENUS JUMP
+Newtonian orbit: u'' + u = M/L^2, solution u = A + B cos(phi). Genus 0, conic,
+phi-period exactly 2 pi, orbit closes.
+Schwarzschild: u'' + u = M/L^2 + 3 M u^2, first integral
+(du/dphi)^2 = 2 M u^3 - u^2 + 2 M u/L^2 + (E^2-1)/L^2. Genus 1.
+The three roots satisfy u1 + u2 + u3 = 1/(2M) = 1/r_s.
+Gerber 1898: the retarded potential -mu/r (1 - rdot/c)^-2 = -mu/r (1 + 2 rdot/c + 3 rdot^2/c^2 + ...)
+produces the same cubic with the same coefficient 3, hence the same leading perihelion shift.
+Retardation and curvature are two routes to one genus jump; they agree at leading order
+and separate beyond it.
+In the weight classification the Newtonian orbit is weight 0 and the Schwarzschild orbit
+is weight 1. The perihelion shift is the first observable in gravitation carrying nonzero
+motivic weight.
+verified: symbolic and numeric.
+ 
+[ORB.02] T — THE MODULAR PASSPORT OF A BOUND ORBIT IS A SINGLE NUMBER
+Define turning points by r_peri = l/(1+e), r_apo = l/(1-e), and p = l/M.
+Weierstrass reduction w = M u/2 - 1/12 gives, exactly,
+  g2 = ((p-6)^2 + 12 e^2)/(12 p^2)
+  g3 = (p-6)((p-6)^2 - 36 e^2)/(216 p^3)
+  Delta = e^2 ((p-6)^2 - 4 e^2)^2/(16 p^6)
+  lambda = k^2 = 4e/(p - 6 + 2e) = 2e/(l/r_s - d + e)
+and j(lambda) = 1728 g2^3/Delta identically.
+g2 = 2 sum w_i^2 > 0 always, so j = 0 is unreachable: no gravitational orbit has
+complex multiplication by the Eisenstein field.
+Delta vanishes on three lines, e = 0 and l = (6 +/- 2e) M, meeting at p = 6, e = 0.
+The ISCO is the triple root of the orbit cubic, the cuspidal fibre of the family.
+The exact phi-period is Phi = 4 K(lambda)/sqrt(1 - (6-2e)/p), with expansion
+Phi/pi = 2 + 6/p + (3/2)(18 + e^2)/p^2 + (45/2)(6 + e^2)/p^3 + ...
+The leading constant d = 3 is the sum of e/p from the shape of the curve and
+(3-e)/p from the normalisation of the period; the e-dependence cancels identically.
+For circular orbits the period closes: Phi/2 pi = (1 - d r_s/r)^(-1/2), a square-root
+branch point at r = d r_s. The perihelion shift is the monodromy of a double cover.
+verified: symbolic in sympy; series to order p^-3; closed form to 12 digits.
+ 
+[ORB.03] T — j = 1728 IF AND ONLY IF THE CLOSEST APPROACH IS THE ISCO
+g3 = 0 is equivalent to one root of the orbit cubic sitting at u = 1/(6M), that is r = 6M.
+Three branches, r_peri = 6M, l = 6M, r_apo = 6M, giving lambda = 1/2, 2, -1.
+Only lambda = 1/2 is physical for bound orbits.
+Statement, timelike and null alike: a Schwarzschild geodesic has lemniscatic orbital
+curve, tau = i, j = 1728, complex multiplication by Z[i], exactly when its radius of
+closest approach equals 6M = r_ISCO.
+The ISCO is defined by the stability of massive circular orbits and has no mechanical
+meaning for light, yet it governs the arithmetic of null rays as well.
+verified: symbolic for timelike; exact roots for null.
+ 
+[ORB.04] T — CLOSED FORM ON THE ISCO-GRAZING FAMILY
+For r_peri = 6M, that is l = 6M(1+e), lambda = 1/2 for every e and
+  Phi = varpi sqrt(6(1+e)/e),  varpi = Gamma(1/4)^2/(2 sqrt(2 pi)) = 2.62205755429211981...
+The fibre is g3 = 0, g2 = (e r_s/l)^2.
+At e = 1, the parabolic orbit arriving from infinity and grazing the ISCO:
+  l = 12 M = D d M,  r_peri = 6M,  g2 = 1/(M d)^2 = 1/36,
+  Phi = 2 sqrt(d) varpi = 9.08307380880748287283...,  deflection Phi - pi = 340.4218 degrees.
+Real and imaginary half-periods are equal exactly, both sqrt(d) varpi; this is the
+self-dual point tau = i of the modular involution.
+General rule on any g3 = 0 fibre: omega_1 = varpi/(sqrt(2) g2^(1/4)).
+verified: 58 significant digits against the complete elliptic integral.
+ 
+[ORB.05] T — FOUR CHARACTERISTIC RADII AND THE TELESCOPE r1 r+ = d
+In geometrised mass units the four characteristic radii of Schwarzschild are
+  horizon 2M, photon sphere 3M, marginally bound circular 4M, ISCO 6M,
+that is {M, d, D, M d}. In units of r_s they are 1, 3/2, 2, 3.
+Hence the exact telescope
+  (r_ISCO/r_photon) (r_photon/r_s) = 2 * 3/2 = 3 = r_ISCO/r_s,
+which realises r1 r+ = d with both factors ratios of like quantities, dynamic role.
+The photon sphere in units of r_s equals r+ = 3/2 exactly.
+The separatrix of bound orbits is l_sep/r_s = d + e, sweeping exactly the interval
+[d, D] as e runs from 0 to 1; D - d = 1 and D + d = dim ImO.
+verified: exact.
+ 
+[ORB.06] T — NULL GEODESICS: CONSTANT g2, THE LEMNISCATIC RAY, CYCLE BALANCE
+With v = r_s/r and beta = 4 M^2/b^2 the null orbit equation is (dv/dphi)^2 = v^3 - v^2 + beta.
+Weierstrass form gives g2 = 1/12 identically, independent of impact parameter;
+only g3 = (2/27 - beta)/16 varies.
+g3 = 0 at b^2 = 54 M^2, that is b = 3 sqrt(6) M = sqrt(M) b_crit, with b_crit = 3 sqrt(3) M = d^(3/2) M.
+The turning point of that ray is r0 = 6M, consistent with ORB.03.
+On that fibre the two cycles of the orbital torus are equal in magnitude:
+the exterior scattering arc and the interior plunging arc both give 3^(1/4) varpi.
+b_crit^2 = d^3 M^2 and b_lemn^2 = M d^3 M^2.
+verified: exact roots and 20-digit integration.
+ 
+[ORB.07] R — THE GRAVITATIONAL SECTOR CARRIES disc -4
+General relativity selects, with no input, the field Q(i): discriminant -4,
+class number 1, automorphism group of order D = 4, period varpi.
+The flavour field is K_q = Q(sqrt-14), discriminant -56 = -4 * dim G2, class number 4,
+Cl = Z/4 cyclic. The cyclic structure is a proof, not a computation: -56 = (-8)(7) has
+two prime discriminants, hence 2^(2-1) = 2 ambiguous classes, hence a single element of
+order 2 in a group of order 4.
+Ramified primes of K_q are {2, 7} = {M, dim ImO}: the prime M ramifies through the
+gravitational factor -4, the prime dim ImO through the octonionic factor.
+Four independent occurrences of the cyclic group of order 4 acting as automorphisms
+or as classes: Cl(K_q); Aut of the lemniscatic fibre from ORB.03; order(i) = D in the
+gravitational sector; a0 = D l_P^2.
+Hilbert class polynomial of K_q, computed from the four reduced forms:
+  H(-56)(X) = X^4 - 16220384512 X^3 + 2059647197077504 X^2
+              + 2257767342088912896 X + 10064086044321563803648
+irreducible, constant term 2^24 * 11^6 * 17^3 * 41^3.
+verified: eta products at the four CM points; integrality of all four symmetric functions.
+ 
+ 
+=== SERIES OM — THE CURVE OF THE BETA FUNCTION ===
+ 
+[OM.01] T — THE CURVE OF THE BETA NUMERATOR, AND THE ORIGIN OF THE POINT omega
+The numerator N(r) = -r(2r-3)(7r+3) = -14 r^3 + 15 r^2 + 9 r is a cubic and defines an
+elliptic curve canonically. Clearing by X = -14 r, Y = -14 y:
+  E_beta : Y^2 = X^3 + 15 X^2 - 126 X = X(X + 21)(X - 6),   r = -X/14
+Its 2-torsion is exactly the fixed point set of the flow: X = 0, -21, 6 gives r = 0, r+, r-.
+Dividing the roots by d gives the curve with roots {0, -7, 2}, which is the curve
+[0,-1,0,-22,40] of Z.93b after translation by -2, that is the point omega of that block.
+Hence omega is not a point of the theory: it is the beta curve untwisted by d, and
+j(omega) = 19248832/3969 = M^8 (d^4 - dim G2)^3/(d^4 dim G2^2) is the j-invariant of the
+curve whose points of order two are the zeros of beta. This closes the open question of Z.93b.
+verified: identical c4, c6, conductor and BSD data reproduced independently.
+ 
+[OM.02] T — MORDELL-WEIL OF THE BETA CURVE: RANK ONE, GENERATOR AT r = -1/M
+Complete descent via the 2-isogeny on E_beta gives |image of alpha| = 8 and
+|image of alpha-prime| = 1, hence rank = 3 + 0 - 2 = 1. Selmer equals the image, so
+Sha[2] is trivial.
+  E_beta(Q) = Z x (Z/2)^2,  generator P = (7, 14).
+In the flow coordinate P sits at
+  r = -1/M,  y = -1,  that is N(-1/M) = 1 exactly,
+and beta(-1/M) = 1/(25/2) = M/Cat^2.
+The coset P + V4 consists of four points, all in the alphabet:
+  r = -1/M,                    y = 1
+  r = d^2/dim ImO = 9/7,       y = M d^2/dim ImO
+  r = -M^2 d = -12,            y = M d^4
+  r = d/|disc K_q| = 3/56,     y = d^4/(M^4 dim ImO)
+and 2P sits at r = -Cat^4/(M^5 dim ImO) = -625/224. Beyond 2P the coordinates leave the
+alphabet, as the quadratic growth of the canonical height requires.
+Canonical height of the generator: hhat(P) = 1.656156, obtained both as the limit of
+h(2^n P)/4^n and from L'(1)/Omega.
+verified: 2-descent with local conditions at 2, 3, 7; exact rational arithmetic on nP.
+ 
+[OM.03] T — BSD DATA OF THE BETA CURVE AND OF THE omega CURVE
+Tate's algorithm. On the omega curve at d and dim ImO the reduction is multiplicative,
+v(c4) = 0, exponent 1; at M the singular point is at the origin, b2 = -20 with v2 = 2,
+a6 = 0, b8 = -a4^2 = -196 with v2 = 2 < 3, so Kodaira III, m = 2, f = v(Delta) - m + 1 = 5.
+  N(omega) = 2^5 * 3 * 7 = 672 = M^5 d dim ImO
+On E_beta the reduction at d is additive of type I_4* with f = 2, and
+  N(E_beta) = 2^5 * 3^2 * 7 = 2016 = M^5 d^2 dim ImO
+Both conductors are confirmed independently by the functional equation: summing a_n to
+n = 600 and n = 3000 respectively, the BSD quotient is an integer only at these values
+and at no other candidate tested.
+  omega curve, rank 0: a3 = a7 = -1 nonsplit, c2 = c3 = c7 = 2, product M^3 = 8,
+      L(1) = Omega, L/Omega = 1/M, |Sha| = 1.
+  its twist by -1, rank 0: a3 = a7 = +1 split, c3 = 4, product D^2 = 16,
+      L/Omega = 1, |Sha| = 1.
+  E_beta, rank 1: c2 = 2 (III), c3 = 4 (I_4*), c7 = 2 (I_2 split), product D^2 = 16,
+      L'(1) = Omega Reg exactly, |Sha| = 1.
+In every case the Tamagawa product cancels the square of the torsion order.
+verified: L and L-prime values to 12 digits; Tamagawa numbers from the reduction types.
+ 
+[OM.04] T — SIGMA IS THE QUADRATIC TWIST BY MINUS ONE, ACTING AS THE MODULAR INVOLUTION
+The twist by -1 exchanges the two periods of the curve exactly:
+  Omega_re(omega) = 1.4729892849024135483 = Omega_im(twist), difference 0.
+On the modular parameter it acts as tau -> -1/tau; the product of the two values of
+Im tau is 1.000000000000000. Hence the conjugation sigma of the theory is realised as
+the modular involution S, exchanging the two cycles of H1 of the orbital torus.
+The unique fixed point of S in the upper half plane is tau = i, which by ORB.03 is the
+gravitational lemniscatic point.
+The omega curve does not sit at the fixed point:
+  tau(omega) = 0.75628717644636963535 i, hyperbolic distance to i equal to 0.27933411190799852.
+The involution f, exchanging r+ and r- and fixing 0, acts on lambda in the same way as
+sigma, so f sigma acts trivially on lambda and is an isomorphism defined over Q(i),
+becoming an automorphism over Q exactly when j = 1728.
+Two distinct copies of V4 must be kept apart: the module of points and the acting group
+<f, sigma>. V4 acting on V4 is the regular representation.
+verified: periods to 20 digits; product of tau values exact to working precision.
+ 
+[OM.05] T — INVARIANTS OF THE BETA CURVE IN THE ALPHABET
+  lambda = dim ImO/d^2 = 7/9; on the -1 twist M/d^2 = 2/9. The two are 1 - lambda of
+  each other, which is the identity M + dim ImO = d^2, and lambda(1-lambda) = dim G2/d^4,
+  which is M dim ImO = dim G2.
+  The full lambda orbit is {2/9, 7/9, 9/2, 9/7, -2/7, -7/2}; it contains -7/2 = r+/r-,
+  so the invariant 7/2 is a modular lambda value and the other five are its S3 orbit.
+  Delta(omega) = M^6 d^4 dim ImO^2; Delta(E_beta) = M^6 d^10 dim ImO^2.
+  Bad reduction occurs exactly at {M, d, dim ImO} and nowhere else.
+  Potentially good reduction at M; potentially multiplicative at d and at dim ImO.
+  c4 = M^4 (d^4 - dim G2) = 2^4 * 67, where 67 is the Eisenstein form a^2 - ab + b^2
+  evaluated on the cleared roots.
+  The 2-isogenous partner carries c4' = -M^4 (dim G2 - d) F7 = -2^4 * 11 * 13.
+  Omega_re(omega)/Omega_re(E_beta) = sqrt(d), the signature of the twist.
+verified: symbolic factorisations; periods to 20 digits.
+ 
+[OM.06] T — RANK OF EVERY TWIST BY THE STRUCTURAL PRIMES IS A QUADRATIC FORM OVER F2
+For E^{(T)} : y^2 = x(x - dim ImO T)(x + M T) with T = eps M^a d^b (dim ImO)^c,
+eps = +/-1 and a, b, c in {0,1}, complete 2-descent resolves all sixteen cases exactly.
+Every rank is 0 or 1, and
+  rank(T) = a + [eps = -1](b + c) + b c   (mod 2)
+holds without exception on all sixteen.
+  rank 0 : T = 1, d, dim ImO, M d dim ImO, and the negatives of 1, M d, dim G2, M d dim ImO
+  rank 1 : the other eight.
+Equivalently this is the sign of the functional equation as a quadratic form on the
+F2-space spanned by {sign, M, d, dim ImO}. The twist by M always flips the parity; the
+sign flips it once for each of d and dim ImO dividing T; and there is a cross term b c.
+The rank is invariant under T -> -M d dim ImO T, the twist by the signed product of all
+primes of bad reduction; verified on all eight pairs.
+verified: local conditions at the bad primes and at the real place, global search to height 900.
+ 
+[OM.07] O — HYPERBOLIC MAP OF THE FOUR CURVES
+Inverting j on the fundamental domain places the four curves of Z.93b in the upper
+half plane and measures each against the gravitational fixed point tau = i.
+  14a1,    N = M dim ImO,        tau = 0.2831983993 + 0.9590613466 i,  d = 0.29115594749546550
+  omega,   N = M^5 d dim ImO,    tau = 1.3222490492 i,                 d = 0.27933411190799852
+  E_beta,  N = M^8 d dim ImO,    tau = 0.2260779516 + 0.9741092135 i,  d = 0.23005227030576372
+  E_beta', N = M^8 d dim ImO,    tau = 1.2586657991 i,                 d = 0.23005227030576372
+(the names E_beta, E_beta-prime here are those of Z.93b, not the curve of OM.01.)
+The last two are equidistant from i to all computed digits, because tau' = (tau + 1)/2
+modulo SL2(Z) sends the pair to i y and i/y. This is the 2-isogeny of Z.93b seen in the metric.
+Across the four, the distance to the gravitational point decreases as the conductor grows.
+Four points only; recorded as a direction, not as a law.
+verified: j recovered from tau to 14 digits in each case.
+ 
+ 
+=== DEAD ===
+ 
+eps2 as an object of the theory. Grammar density measured for the first time. Restricting
+to alphabet coefficients {1, 2, 1/2, 3, 1/3, 2/3, 3/2, 4, 1/4, 7, 1/7, 2/7, 7/2, 14, 1/14},
+alphabet logarithms {ln 2, ln 7, ln 14}, powers of pi up to two and of the logarithm up to
+three, and values in [1, 20], there are 213 expressions, of which 12 land within 0.63
+percent of an integer. The eps2 expression 2 pi ln^2 2 = 3.018775 is the worst of the twelve.
+Tighter members of the same family include (7/2) pi = 10.9956 within 0.040 percent of
+dim G2 - d = 11, and 4 pi^2 ln^2 2 = 18.9675 within 0.171 percent of 19, and
+(1/2) pi^2 ln 14 = 13.0232 within 0.179 percent of F7 = 13, and ln^2 14 = 6.9646 within
+0.505 percent of dim ImO. By rule A.0 the whole class carries no evidential content.
+The impossibility of the exact identity is sharper than the Baker argument used so far:
+2 pi ln^2 2 is a period of weight 3 carrying one Tate twist, and d is a rational of
+weight 0, so equality is excluded by the grading of the period algebra.
+Searches that returned nothing: PSLQ at 60 digits and maxcoeff 10^4 on
+{eps2, 1, tau, tau^2}, {eps2, 1, pi, ln2, tau}, {eps2, 1, tau, pi, ln2, ln^2 2},
+{eps2, 1, Omega_1, pi}, {eps2, 1, varpi/pi, tau}; PSLQ on the hyperbolic distances of
+OM.07; PSLQ at 50 digits on {eps2, 1, log(Omega/Omega_-56), pi} and on
+{Omega(omega), Omega(-56), Omega(-4), pi}; PSLQ at 80 digits and maxcoeff 10^8 on the
+weight-3 basis {2 pi ln^2 2, 1, zeta(3), pi^3, pi^2 ln 2, ln^3 2}.
+Chowla-Selberg periods used, with the normalisation verified on eight discriminants:
+prod_j |eta(tau_j)|^4/a_j = (2 pi |D|)^(-h) prod_m Gamma(m/|D|)^(chi(m) w/2);
+Omega(-4) = 0.5901702995080481, Omega(-56) = 0.2411595165156391.
+ 
+tau = i sqrt(14) among Schwarzschild orbits. The orbit exists for every eccentricity:
+lambda(i sqrt14) = 0.00012562146105735608, algebraic of degree 4 as h(-56) requires, and
+l/r_s then runs from 800 to 16000. No condition of general relativity looks at that locus.
+ 
+Circular orbit with Delta phi/2 pi = 13/14 = F7/dim G2 at p = 2 * 3^7/533. Reverse
+engineered from the alphabet.
+ 
+Kerr as a source of 7/2. One-parameter family, any target attained, vacuous.
+ 
+The three additive readings of 67 in the alphabet. Three exact readings of one small prime
+is the signature of alphabet saturation. Only the positional facts are used.
+ 
+The ladder nP for n >= 3. The coordinates of 3P already contain 83 and of 4P contain
+422881; only P, 2P and the coset P + V4 stay in the alphabet.
+ 
+ 
+=== CORRECTIONS REQUIRED IN THE CORPUS ===
+ 
+1. Inert primes of K_q. The old list {19, 43, 67, 71, 197, 233} in F2_123456_clean is
+wrong on three entries. Kronecker symbol (-56/p): inert at 43, 67, 197; split at 19, 71, 233.
+The correct statement for 19 is already present in Z.87d. The identity
+233 = d^2 + dim G2 D^2 = N(3 + 4 sqrt-14) itself proves 233 splits, since a prime that is
+a norm cannot be inert. Representations: 19 by the form (3,2,5), 71 by (2,0,7),
+233 by (1,0,14); 43 by none, hence inert.
+ 
+2. The symbol s0 denotes two different constants. In gappp and p_adic it is
+sqrt(d/2 pi) = 0.690988298942671; in beginning_of_theory it is ln2/ln pi = 0.605511561398280.
+They differ by 0.0855. Both are compared with ln 2 in different files.
+ 
+3. eps2 = 2 pi ln^2 2/d - 1 = 0.00625843928033085. The value 0.00686 in gappp2a_clean is
+wrong, and the form "pi ln^2 M/(2d)" in the project description is wrong; the value 0.00626
+in p_adic is right, and 0.63 percent refers to the latter.
+ 
+4. The perihelion advance of Mercury is not an artefact of subtraction. The planetary
+contributions are linear in the perturbing masses, which are measured today by Doppler
+tracking of spacecraft at the planets themselves, independently of any perihelion fit;
+modern ephemerides fit the PPN parameters directly to ranging data without subtracting.
+The relativistic advance is a one-parameter law checked across the family:
+Mercury 42.981, Venus 8.625, Earth 3.839, Mars 1.351, Icarus 10.057 arcsec per century.
+Binary pulsars measure the same effect directly with no celestial mechanics at all:
+PSR B1913+16 gives 4.2266 degrees per year, PSR J0737-3039 gives 16.8993.
+ 
+ 
+=== SERIES OM, CONTINUED — THE ROOT-SUBSET CLASSIFICATION ===
+ 
+[OM.08] T — EVERY ELLIPTIC CURVE OF THE THEORY IS A CUBIC ON A SUBSET OF THE FIVE ROOTS OF BETA
+Beta = N/D has five roots: {0, r+, r-} from the numerator and {z0, -z0} from the denominator.
+Cubics on subsets of these five points give, exactly:
+  {0, r+, r-}    : the beta curve of OM.01, j = M^8 (d^4 - dim G2)^3/(d^4 dim G2^2), rank 1,
+                   conductor M^5 d^2 dim ImO; its twist by d is the omega curve, conductor M^5 d dim ImO
+  {0, z0, -z0}   : j = 1728, complex multiplication by Z[i]  -- the gravitational curve
+  {r+, z0, -z0}  : j = -M^5/d^4 = -32/81, the only member with negative j; not previously used
+  {r-, z0, -z0}  : j = M^6 19^3/(d^4 dim ImO) = 438976/567 -- the curve E_beta of Z.93b, level M^8 d dim ImO
+  its 2-isogeny  : j = M^6 29^3/(d^2 dim ImO^2) = 1560896/441 -- the curve E_beta-prime of Z.93b
+  X0(14)         : j = Cat^3 (dim G2 d + 1)^3/(M^6 dim ImO^3), the prime 43 = dim G2 d + 1
+  {all five}     : the genus-2 curve of OM.10
+Verification of the identification: the curve [0,1,0,13,-15] of Z.93b factors as
+(x-1)(x^2+2x+15) and the quadratic factor has discriminant -56 = disc(K_q), so its
+2-torsion field is exactly K_q. Its 2-isogeny partner [0,1,0,-77,-213] factors as
+(x+3)(x^2-2x-71) with quadratic discriminant 288, field Q(sqrt2).
+Every mixed member has 2-torsion field Q(z0) = K_q, since the quadratic factor
+x^2 - z0^2 has discriminant 4 z0^2 = -18/7 independently of t.
+The three roots of N behave differently in the mixed construction: the trivial fixed point
+gives gravity, the IR attractor gives nothing outside {M, d}, and the UV attractor gives
+the prime 19. This is the first structural, as opposed to numerical, distinction between
+r+ and r-.
+verified: exact rational arithmetic on c4, Delta and j.
+ 
+[OM.09] T — c4 OF THE MIXED FAMILY, AND THE SELECTION RULE FOR NEW PRIMES
+For y^2 = (x - t)(x^2 - z0^2),
+  c4(t) = (8/dim ImO) (D(t) - h(G2)^2),  D(t) = dim G2 t^2 + d^2,  h(G2) = M d = 6
+verified symbolically. The three values divide by d^2:
+  D(0) - 36 = d^2 (-d),  D(r+) - 36 = d^2 (1/M),  D(r-) - 36 = d^2 (-19/dim ImO).
+With t = p/q in lowest terms the numerator is dim G2 p^2 - d^3 q^2 = 14 p^2 - 27 q^2.
+A prime l divides some value of this form with gcd(p,q)=1 if and only if 14*27 = 378,
+which is 42 modulo squares, is a quadratic residue mod l, that is if and only if l splits
+in Q(sqrt(M d dim ImO)) = Q(sqrt42).
+The four special primes of the theory split accordingly:
+  19 and 29, which come from the mixed construction, split in Q(sqrt42);
+  43 and 67, which come from X0(14) and from the unmixed numerator, are inert in Q(sqrt42).
+No exception among the four. The condition is necessary and not sufficient: 11, 13, 17,
+41, 47 and 53 also split, so the field says which primes are possible and the parameter
+t = r- says which one occurs.
+The same field appears independently in OM.06: the rank of every twist of the numerator
+curve is invariant under T -> -M d dim ImO T.
+verified: symbolic identity; Legendre symbols; the four primes checked directly.
+ 
+[OM.10] T — THE GENUS-2 CURVE OF THE FULL BETA FUNCTION
+Since y^2 = beta(r) is meaningless but (yD)^2 = N D is not, the natural curve of the whole
+beta function is
+  C : y^2 = N(r) D(r) = -196 r (r - r+)(r - r-)(r - z0)(r + z0)
+of genus 2. Its six Weierstrass points are {0, infinity, r+, r-, z0, -z0}: every
+distinguished point of the theory and nothing else.
+The product N D = -196 r^5 + 210 r^4 + 135 r^2 + 81 r has vanishing cubic coefficient
+identically, which is equivalent to g = f/r being anti-reciprocal under r -> z0^2/r:
+  r^4 g(z0^2/r) = -(z0^2)^2 g(r),   r^6 f(z0^2/r) = -(z0^2)^3 f(r).
+That involution sends 0 to infinity, exchanges r+ and r- -- which is exactly the Vieta
+relation r+ r- = z0^2 -- and fixes z0 and -z0. The branch points are its only fixed points.
+It lifts to an automorphism alpha of C with alpha^2 equal to the hyperelliptic involution,
+so alpha acts as a square root of -1 on Jac(C): the ring Z[i] acts on the Jacobian of the
+beta curve. alpha is defined over Q(sqrt(dim G2)), with kappa = 27 sqrt14/196.
+Counting points for all p < 500 gives: a_p(C) is nonzero only when (M/p) = +1 and
+(dim ImO/p) = +1, that is only for primes splitting completely in Q(sqrt M, sqrt dim ImO),
+with no exception; 19 of the 21 such primes have a_p nonzero, and 4 divides every a_p.
+The genus field of K_q is Q(sqrt M, sqrt(-dim ImO)), from the prime discriminant
+factorisation -56 = M^3 (-dim ImO).
+The Jacobian does not split as the product of the numerator curve and the denominator curve:
+a_p(C) equals a_p(E_num) + a_p(E_den) for only 7 of 44 primes tested.
+The denominator alone gives y^2 = r(dim G2 r^2 + d^2), which reduces to y^2 = x^3 + 126x
+with 126 = M d^2 dim ImO; c6 = 0, so j = 1728 and the complex multiplication by Z[i] is
+forced by the evenness of D, that is by the branch points being symmetric about the origin.
+verified: symbolic involution; point counts to p < 500.
+ 
+[OM.11] T — THE GRAVITATIONAL CURVE IS THE UNIQUE CM MEMBER OF THE MIXED FAMILY
+On the mixed family the j-invariant is
+  j(t) = -(M^6/d^2) (dim G2 t^2 - d^3)^3/(dim G2 t^2 + d^2)^2
+and the discriminant is -(288/7)(t^2 + d^2/dim G2)^2, which never vanishes: the family has
+no degenerate member, and j is never 0 or infinity at finite t.
+Setting j(t) equal to each of the thirteen rational CM j-invariants and solving over Q,
+the only solution is t = 0 with j = 1728. Hence among all curves whose 2-torsion consists
+of one rational point together with the branch pair, exactly one has complex multiplication,
+and it is the one built on the trivial fixed point of the flow.
+The equation j(1728) factors as w(w + d^4)^2 = 0 with w = dim G2 t^2, so the other two
+roots sit at t = +/- d z0, off the rational line.
+verified: exact solution of the cubic in w for each CM invariant.

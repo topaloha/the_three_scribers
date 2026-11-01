@@ -1,0 +1,327 @@
+GALOIS, GAUSS SUMS AND THE PLATONIC LENS SETS
+Session 2026-09-23, second part. Continues series LN (lens ladder) and FLW (flow covering).
+Block numbers provisional. All statements are symbolic, exact-rational or exhaustive
+computation unless marked struct.
+ 
+ 
+=== FLOW SIDE ===
+ 
+[FLW.13] T — THE NEUTRINO-CKM BRIDGE IS THE STATEMENT D = 4
+<- [cpp.92], [LN.02], [LN.05]
+In the one-integer family p = k, s = Dk - 1, q = 1 with D left free:
+  gamma_1/2pi - cos^2 delta_2 = (D - 4)/((D - 1)^2 (2D + 1)).
+cpp.92 holds iff D = 4. Scan over all bridges X_k = Y_j, X in {gamma/2pi, gamma^/2pi},
+Y in {cos^2 delta, sin^2 delta, tanh chi, gamma/2pi, gamma^/2pi}, k, j in {1,2,3}: the only
+bridge with root D = 4 is cpp.92; all others need D in {2, 5/2, 8/3, 7/2, 3/2, 5/3, 4/3, 7/6}
+or an irrational D. The exclusivity recorded in cpp.92 is the statement that at D = 4 exactly
+one bridge survives. D is the conductor of the character (-1/s) that selects the sectors.
+Every sector quantity is a rational function of (k, D). An identity between sector quantities,
+or between a sector quantity and an alphabet number, is therefore a family identity, or
+equivalent to D = 4, or false. Equivalent to D = 4: cpp.92; the base 9 gamma_nu = 4 pi of
+cpp.96 (roots 4 and 5/2); P2 = 0 of cpp.140; m^2 = 1/d of cpp.142 and cpp.158;
+gamma^_nu/2pi = 2/3 = M/(M+1); delta_nu = 60 deg; d^2 = M + dim ImO of cpp.12 read as
+p_q + s_q = s_nu^2; sin theta_12 = 5/9; p s = dim G2 and s - p = Cat for the quark; N_lep = 33.
+These count as one piece of evidence.
+symbolic.
+ 
+[FLW.14] T — THE SECTOR RAPIDITIES ACCUMULATE AT ln M
+<- [FLW.04], [LN.05], [LN.06], [LN.07]
+  e^{2 chi_k} = s/p = D - 1/k,   chi_k -> chi_inf = (1/2) ln D = ln M.
+With the lens count L = s + 1 = D k:
+  chi_k = ln M - (1/2) ln(L/(L - 1)).
+Neutrino L = 4: 0.549306; quark L = 8: 0.626381; lepton L = 12: 0.649641.
+At the limit hbar_eff = e^chi = M, gd(ln M) = arctan(3/4) = A_inf, delta_inf = arctan M.
+  tanh chi_k = (d k - 1)/(Cat k - 1) = sin A_k,
+so the universal triangle of LN.05 is the Gudermannian triangle of the rapidity: legs
+(sinh chi, 1), hypotenuse cosh chi, scaled by 2 sqrt(p s). Within the theory
+theta_12 = gd(chi_q) and delta_CKM = pi/4 + theta_12/2.
+symbolic.
+struct. the limit rapidity ln M as the 2-isogeny measure and t_min of the corpus: hypothesis;
+the limit field Q(i) carries the endomorphism 1 + i of norm M.
+ 
+[FLW.15] T — THE INVARIANT BERRY PHASE IS A DISCRETE FRESNEL PHASE
+<- [LN.04], [LN.08]
+For s = 3 (mod 4) and p = (s + 1)/4:
+  sum_{x in F_s} zeta_s^{x^2 + x} = e^{i gamma^} sum_{x in F_s} zeta_s^{x^2}
+                                  = e^{i gamma^} i sqrt(s) = sqrt(s) zeta_{4s}^{-1}.
+The exponent -p = -1/4 in F_s is the completing-the-square constant of x^2 + x, so the D = 4
+of the ladder is the 4 of b^2 - 4ac; the factor i is the sign of the Gauss sum at
+s = 3 (mod 4), i.e. (-1/s). Hence
+  gamma^/2pi = 3/4 - 1/(4s):
+three quarter turns minus one tick of the 4s-clock; the limit 3/4 = d/D is LN.06.
+Pancharatnam form. e0 the flat vector of lens 0; c1, c0 the chirps of momentum 1 and 0 in
+lens 1; delta0 the position-0 vector of lens infinity:
+  <e0|c1><c1|delta0><delta0|c0><c0|e0> = s^{-2} e^{i gamma^},
+gauge invariant; the quarter turns of the passages 0 -> 1 and 1 -> 0 cancel. For a general loop
+through lenses (0, 1, inf, 1) the exponent is Delta(u + v + 4c)/4 and every s-th root occurs,
+so the unit-step loop at the origin is a choice.
+numeric for s = 3, 7, 11, 19, 23, 31, 43; algebraic proof.
+struct. the flow Berry phase as the Pancharatnam phase of the elementary lens loop, area 1/4
+in the discrete phase space F_s^2: hypothesis.
+ 
+[FLW.16] T — KERR: TWO DEGENERATIONS MEET AT a = 1
+<- [FLW.09], [FLW.12], [ORB.02]
+  x^2 = kappa^2/Omega^2 = 1 - 6 v^2 + 8 a v^3 - 3 a^2 v^4,   d(x^2)/dv = -12 v (a v - 1)^2,
+  disc_v(x^2) = -6912 a^2 (a - 1)^2 (a + 1)^2.
+The radial potential at the ISCO is -(1/9) r (r - 6)^3 at a = 0 and -(2/3) r (r - 1)^3 at
+a = 1: a triple root in both, the same cuspidal degeneration of the orbit. The additional
+degeneracy at a = +-1 is the horizon Delta = r^2 - 2r + a^2 turning into a double root at the
+ISCO radius. Extremal Kerr is the point where the ISCO cusp meets the horizon degeneration.
+symbolic.
+ 
+ 
+[FLW.17] T — IN FLAT LambdaCDM THE AGE IS A RAPIDITY; Lambda t0^2 IS NOT AN INDEPENDENT PREDICTION
+<- [cosmology_preprint_v1 3, 4]
+In flat LambdaCDM, a ~ sinh^{2/3}((3/2) sqrt(Lambda/3) t), hence
+  sqrt(Lambda/3) t0 = (2/3) artanh(sqrt(Omega_Lambda)),   Lambda t0^2 = (4/3) artanh^2(sqrt(Omega_Lambda)).
+Lambda t0^2 is a function of Omega_Lambda alone. Lambda t0^2 = 3 pi/5 gives
+Omega_Lambda = 0.689345; Omega_Lambda = 2/3 + (32/9) eps2 gives 0.688919; they agree to
+6e-4 and are one statement. Omega_m = 1 - Omega_Lambda is a third copy.
+Read as a law at all times, Lambda = lambda/t^2 with lambda = 3 pi/5 gives
+2 dH/dt + 3 H^2 = lambda/t^2, attractor H = h/t with h = (1 + sqrt(1 + 3 lambda))/3 = 1.19323 and
+Omega_Lambda = lambda/(3 h^2) = 0.44129, contradicting 0.6889. Holographic dark energy with the
+event horizon (c = 1) gives w0 = -0.887 and wa = +0.229, the opposite sign to the DESI DR2
+preference. The cosmology of the theory is therefore LambdaCDM with constant Lambda, and the
+LambdaCDM bound on the neutrino mass sum applies without relaxation.
+symbolic plus numerics.
+ 
+ 
+=== LENS SIDE ===
+ 
+[LN.09] T — GALOIS SELECTS THE THREE SECTORS
+<- [LN.01], [LN.02], [LN.08]
+PSL(2,s), s prime, has a subgroup of index s iff s in {2, 3, 5, 7, 11} (Galois 1832, Dickson).
+Computed: index-s subgroups exist for s = 3, 5, 7, 11 and do not exist for
+s = 13, 17, 19, 23, 29, 31. With the orientation condition s = 3 (mod 4):
+  s in {3, 7, 11},
+with no alphabet input and no chosen threshold.
+Point stabilisers, order (s^2 - 1)/2 = D k (2k - 1):
+  s = 3:  V4, order 4;
+  s = 7:  S4 = O, order 24; two classes, the Fano points and the Fano lines, exchanged by sigma;
+  s = 11: A5 = I, order 60; two classes, points and blocks of the Paley biplane, exchanged
+          by sigma;
+  s = 5 (removed by orientation): A4 = T, order 12.
+The bound is |A5| = 60, the largest exceptional finite rotation group (Klein). T is the largest
+common subgroup of O and I, so the stabiliser of the only prime removed by the orientation
+condition is the common part of the quark and lepton stabilisers.
+LN.08 cuts at k = 3 with the bound g <= 3 set by the lepton value; here the bound is not
+adjustable. Both are saturated at k = 3: k(k + 1) = 12 = D d and k(2k - 1) = 15.
+comp. (index-s subgroup search for s <= 31); anal. (Galois, Dickson classification).
+ 
+[LN.10] T — THE GALOIS ACTION IS THE SYMMETRY OF THE s UNITS
+<- [LN.09], [cpp.160]
+The Paley design of quadratic residues mod s, automorphism group by exhaustive backtracking:
+  s = 7:  2-(7,3,1), the Fano plane,     order 168 = |PSL(2,7)|;
+  s = 11: 2-(11,5,2), the Paley biplane, order 660 = |PSL(2,11)|;
+  s = 19: 2-(19,9,4),                    order 171 = s(s - 1)/2, affine maps only.
+Selection rule: a sector exists when its lens group is a symmetry of its s units. For s = 7
+the incidence is the binary product of O, blocks of d = 3. For s = 11 there is no binary
+product, the Hurwitz wall being passed, and the incidence is 5-ary, blocks of Cat = 5. The
+lepton sector is the only one lying between the Hurwitz wall and the Galois wall.
+comp. (automorphism counts).
+struct. the biplane points as the units of the lepton sector: hypothesis.
+ 
+[LN.11] T — THE LENS SET OF EACH SECTOR IS A PLATONIC VERTEX SET
+<- [LN.09], [LN.06]
+Orbits of the Galois stabiliser on the s + 1 lenses:
+  s = 3:  V4 regular on 4; the lens group A4 is the rotation group of the tetrahedron on its
+          vertices;
+  s = 7:  S4 transitive on 8, stabiliser C3: the cube;
+  s = 11: A5 transitive on 12, stabiliser C5: the icosahedron;
+  s = 5:  A4 transitive on 6, stabiliser C2: the octahedron under T.
+The dodecahedron, 20 = s + 1 at s = 19, does not occur: s = 19 has no Galois action.
+Conjugates found: 14 at s = 7 and 22 at s = 11, two classes each.
+On the 12 lepton lenses the A5-orbitals on unordered pairs have sizes 6, 30, 30. Each
+30-orbital is an icosahedron graph, degree 5, with 20 triangular faces, consistently
+orientable. The Legendre chirality ((a - b)(b - c)(c - a) / 11) of the oriented faces is -1 on
+all 20 faces of one and +1 on all 20 faces of the other. The two are the icosahedron and the
+great icosahedron, exchanged by sqrt5 -> -sqrt5: on the lepton lenses this Galois conjugation
+reverses the CP-odd sign.
+The icosahedral symmetry of the limit k -> infinity [LN.06] is already present at k = 3.
+comp. (orbits, orbitals, face orientation, Legendre symbols; infinity handled in homogeneous
+      coordinates).
+ 
+[LN.12] T — DISCRETE COLOUR: THE STABILISER OF e7 IS DELTA(96)
+<- [LN.09], [cpp.174], [F2 monomial group of order 1344]
+Of the 1344 monomial automorphisms of O, 96 fix e7. On (span{1, e7})^perp with J = L_{e7}
+they act C-linearly by monomial 3 x 3 matrices with entries in mu4 = {+-1, +-i} and
+determinant 1. The image equals, as a set of matrices,
+  Delta(96) = (Z4 x Z4) x| S3 in SU(3).
+Complex coordinates are the three Fano lines through 7, (1,6), (2,5), (3,4): the three
+quaternionic subalgebras containing e7. 1344/14 = 96: the monomial group is transitive on the
+14 units +-e_i with stabiliser Delta(96), the discrete counterpart of G2/SU(3) = S^6.
+Delta(96) -> S4 with kernel Z2^2, the four pure sign automorphisms fixing e7; the image S4 is
+the Galois stabiliser of a Fano point in PSL(2,7) [LN.09].
+One floor down: the monomial automorphisms of H form S4 = V4 x| S3 with V4 the pure signs.
+The neutrino lens group PSL(2,3) = A4 = V4 x| C3 is its even part; its Galois action on
+3 points is i -> j -> k with stabiliser V4; the stabiliser of +i is C4 = mu4 in U(1).
+comp. (enumeration of 1344; complex representation; set equality with Delta(96)).
+struct. Delta(96) as discrete colour and C4 as discrete U(1): a reading.
+ 
+[LN.14] T — SIGMA IS COMPLEX CONJUGATION ON THE CM LATTICE; LENS INFINITY IS THE KERNEL OF sqrt(-N)
+<- [LN.01], [LN.03], [LN.02], [F2.06]
+Lattice O_K: Z + sqrt(-N) Z for N = 14, 33; Z[omega] for N = 3. Lenses = lines of O_K/s O_K = F_s^2,
+lens m <-> span(1 + m sqrt(-N)), lens infinity <-> span(sqrt(-N)). Number of lenses stable under
+the CM endomorphism sqrt(-N):
+                 s = 3        s = 7        s = 11
+  K_nu = Q(sqrt-3)   1 (kernel)   2            0
+  K_q  = Q(sqrt-14)  2            1 (kernel)   0
+  K_lep= Q(sqrt-33)  1 (kernel)   2            1 (kernel)
+i.e. 1 + (disc/s). In its own field every sector is ramified, since s | N = p s, so the lens
+count splits as L = 1 + s: one lens is the kernel of sqrt(-N) mod s, the other s form the
+difference space. For the quark, 8 = 1 + 7 is the ramification of 7 in Q(sqrt-14) and the unit
+of O is the kernel of sqrt(-14) mod 7.
+Complex conjugation fixes exactly two lenses in all nine cases; the ramified lens is always one
+of them, the other is lens 0; it exchanges the two CM-stable lenses of a split prime. This is
+the sigma of LN.01 (m -> -m, fixed 0 and infinity), now an arithmetic object of the field.
+The Pancharatnam loop of FLW.15 visits both sigma-fixed lenses, 0 and the CM kernel, and lens 1.
+exhaustive computation over F_s^2.
+ 
+[LN.15] T — THE QUARK AND LEPTON SECTORS CARRY THE TWO PERFECT QUADRATIC-RESIDUE CODES
+<- [LN.09], [LN.10], [cpp.28], [cpp.36], [cpp.76]
+In the ladder p = k = 4^{-1} (mod s) is a quadratic residue mod s, so the quadratic-residue
+code of length s over F_p exists whenever p is prime:
+  quark  (p,s) = (2,7):  [7,4,3] over F2, weights {0:1, 3:7, 4:7, 7:1}, the Hamming code;
+         perfect, 2^4 (1 + 7) = 2^7; the seven words of weight 3 are the Fano lines;
+  lepton (p,s) = (3,11): [11,6,5] over F3, weights {0:1, 5:132, 6:132, 8:330, 9:110, 11:24},
+         the ternary Golay code; perfect, 3^6 (1 + 2*11 + 4*55) = 3^11;
+  neutrino p = 1: no field, no code.
+Cross pairs do not exist: 3 is a non-residue mod 7 and 2 a non-residue mod 11. The binary
+alphabet of the quark and the ternary alphabet of the lepton are forced by quadratic
+reciprocity; this is the origin of the octonion (base M) and ternary (base d) chains.
+By Tietavainen-van Lint the nontrivial perfect codes are the Hamming codes and the two Golay
+codes; on the ladder with p prime the QR code is perfect exactly at k = 2 and k = 3. The binary
+Golay code [23,12,7] sits at s = 23, beyond the Galois wall.
+Gleason-Prange, verified: the extended codes [8,4,4]_2 (weights 0:1, 4:14, 8:1) and
+[12,6,6]_3 (weights 0:1, 6:264, 9:440, 12:24) are invariant under x -> x + 1 and x -> -1/x on
+the s + 1 coordinates, which are the lenses. For the quark the action is by permutations; for
+the lepton it is monomial with sign (x/11) on x =/= 0, infinity and signs (-1, +1) on (0, inf).
+Aut of the extended codes: AGL(3,2), order 1344, for the quark, the lenses being F2^3 = the
+Cayley-Dickson labels {1, e1, ..., e7} with lens infinity at 1; 2.M12 for the lepton, whose
+12 lenses carry the Steiner system S(5,6,12).
+comp. (codes built by factoring x^s - 1; weight enumerators; perfectness; invariance checks).
+ 
+[LN.16] T — LIFTS OF THE GALOIS STABILISERS AND THEIR REALITY TYPES
+<- [LN.12], [LN.15]
+The monomial action of the lepton lens group on its extended code generates a group of order
+1320 with T^2 = -I, centre of order 2 and a single involution: SL(2,11). The preimage of the
+Galois stabiliser A5 has order 120, one involution, element orders
+{1:1, 2:1, 3:20, 4:30, 5:24, 6:20, 10:24}: the binary icosahedral group 2I, transitive on the
+12 lenses.
+Metaplectic lifts (Clifford group SL(2,s)) of the Galois stabilisers: Q8 (neutrino), 2O (quark),
+2I (lepton), all in SU(2). Algebraic lifts (monomial automorphisms of the algebra of
+dimension s + 1): C4 in U(1) for H, Delta(96) in SU(3) for O; none for s = 11.
+Frobenius-Schur indicator of the Delta(96) triplet: 0, a genuinely complex representation,
+30 of 96 traces non-real. Q8, 2O, 2I have no complex irreducible representations: faithful
+irreducibles are quaternionic (indicator -1), the rest real; the 3-dimensional
+representations of 2I factor through A5 in SO(3).
+comp. (group closure, orders, involutions, indicator).
+struct. the complex triplet exists only in the quark sector and only through O; the doublets
+are pseudoreal in every sector. This matches the reality types of colour and weak isospin.
+Why the gauge group of a sector should be the lift of its Galois stabiliser is not derived.
+ 
+[LN.17] T — BOTH ACTIONS OF THE LEPTON LENS GROUP LIVE ON THE TERNARY GOLAY CODE
+<- [LN.09], [LN.10], [LN.15]
+The supports of the weight-5 words of [11,6,5]_3 are 66 blocks forming the Steiner system
+S(4,5,11), every 4-set in exactly one block; its automorphism group is M11. The 11 blocks of the
+non-residue Paley biplane are among them, and all 660 automorphisms of that biplane preserve
+all 66 blocks. Hence the Galois action of PSL(2,11) on the 11 units is PSL(2,11) < M11 on the
+code positions, while the lens action is PSL(2,11) on the 12 positions of the extended code.
+Quark analogue: Galois action = Aut(Fano) = GL(3,2) on the 7 positions of the Hamming code;
+lens action = PSL(2,7) < AGL(3,2) on the 8 extended positions.
+Rule for the charged sectors: units are the positions of the perfect code over F_p, lenses the
+extended positions, and the lens group acts on both. At s = 23 the binary Golay code carries the
+lens action, PSL(2,23) < M24, but no Galois action, PSL(2,23) not being a subgroup of M23.
+The Galois bound [LN.09], the genus bound [LN.08] and perfection [LN.15] meet at k = 3 in
+M11 < M12.
+comp. (Steiner property; containment of the biplane blocks; invariance under all 660
+      automorphisms).
+ 
+[LN.18] T — McKAY IMAGES OF THE SECTORS: D4, E7, E8; THE REMOVED PRIME GIVES E6
+<- [LN.09], [LN.16], [F2.18e], [F2.18f]
+Metaplectic lifts of the Galois stabilisers, found as subgroups of SL(2,s) with one involution:
+  s = 3:  Q8, element orders {1:1, 2:1, 4:6}
+  s = 7:  2O, {1:1, 2:1, 3:8, 4:18, 6:8, 8:12}
+  s = 5:  2T, {1:1, 2:1, 3:8, 4:6, 6:8}
+  s = 11: 2I, {1:1, 2:1, 3:20, 4:30, 5:24, 6:20, 10:24}
+McKay correspondence: Q8 -> affine D4, 2O -> affine E7, 2T -> affine E6, 2I -> affine E8.
+Second routes to the same algebras: for the quark, E7 through the 28 bitangents of X(7) and the
+56 (-1)-curves of dP2 [F2.18e, F2.18f]; for the neutrino, D4 through
+  PSL(2,3) = A4 = Z(Spin(8)) x| C3,
+the Galois stabiliser V4 being the centre Z2 x Z2 of Spin(8) and the Galois action on three
+points being triality on {8v, 8s, 8c}; for the lepton, E8 through Kostant's construction for
+PSL(2,11) > A5, not recomputed here.
+comp. (subgroups and element orders); anal. (McKay; centre and outer automorphisms of Spin(8)).
+struct. the three units of the neutrino sector as {8v, 8s, 8c}: hypothesis.
+struct. the Koide circulant of the charged leptons as the triality orbit C3 = A4/V4 with
+parameters Q = gamma^_nu/2pi = 2/3 and delta = gamma_nu/2pi = 2/9: a reading of the Koide-Brannen
+relation, not a prediction. PDG masses (m_tau = 1776.93 +- 0.09 MeV) give Q = 0.666664(5) and
+delta = 0.2222248(63), both within 0.4 sigma of 2/3 and 2/9.
+ 
+[LN.19] T — THE CHARGED SECTOR TRIPLES ARE THE PARAMETERS OF THE PERFECT QR CODES
+<- [LN.15], [LN.02], [FLW.15]
+Sphere-packing condition for a quadratic-residue code of length s over a prime alphabet l,
+l a residue mod s, redundancy (s-1)/2:
+  sum_{i <= t} C(s,i)(l - 1)^i = l^{(s-1)/2}.
+Search over primes l < 200 and s in {3, 7, 11, 19, 23, 31, 43, 47}: solutions only
+  s = 7:  l = 2, t = 1 (1 + 7 = 2^3);          ladder p = (s + 1)/4 = 2
+  s = 11: l = 3, t = 2 (1 + 22 + 220 = 3^5);   ladder p = 3
+  s = 23: l = 2, t = 3;                        ladder p = 6, disagreement; no Galois action
+  s = 3:  none;                                ladder p = 1
+For the quark and the lepton the first entry of the triple is fixed twice: by the ladder
+s + 1 = D p and by the alphabet of the unique perfect code of length s. The two agree at s = 7
+and s = 11 and nowhere else; for the Hamming case 4p = p^3 forces p = 2, for the Golay case
+12 = 4 * 3 holds separately.
+Derivation of the triples (p, 1, s) with no alphabet input: sigma outer gives s = 3 (mod 4);
+Galois gives s <= 11, hence s in {3, 7, 11}; p is fixed by the perfect code (charged sectors)
+and by the Fresnel exponent p = 4^{-1} mod s (all three). The scale q is outside this chain.
+comp. (exhaustive sphere-packing search).
+ 
+[LN.13] R — STATUS AGAINST 2025-2026 DATA
+<- [LN.07], [cosmology_preprint_v1 7.2], [four_CP_phases_preprint 7.6]
+sin^2 theta_12. JUNO, 59.1 days: 0.3092 +- 0.0087. JUNO + solar + KamLAND: 0.3085 +- 0.0073.
+  25/81 = 0.308642                 +0.02 sigma
+  16/49 = 0.326531                 +2.47 sigma
+  tribimaximal 1/3                 +3.40 sigma
+  golden ratio, tan = 1/phi         -4.40 sigma
+  golden ratio, cos = phi/2        +5.07 sigma
+  hexagonal 1/4                    -8.0 sigma
+  bimaximal 1/2                    excluded
+The fork 25/81 against 16/49 is decided at 2.5 sigma for the quark triangle k = 2. All
+classical discrete-group values are beyond 3 sigma.
+delta_CKM = arcsin sqrt(7/9) = 61.874 deg; LHCb combination 2025, gamma = 62.8 +- 2.6 deg:
+-0.36 sigma.
+sin^2 theta_23. T2K + NOvA joint, with reactor theta_13: 0.56 (+0.03/-0.05), upper octant
+favoured with Bayes factor 3.5. Branch A 9/19: -1.73 sigma; Branch B 19/32: +1.12 sigma.
+Undecided; DUNE and Hyper-Kamiokande.
+Sum of neutrino masses. Prediction m = 8.58, 12.15, 50.80 meV, sum 71.5 meV. DESI DR2 BAO + CMB
+in LambdaCDM: < 64.2 meV (95%), Feldman-Cousins < 53 meV; ACT DR6 + Planck + DESI DR2:
+< 52 meV; w0waCDM: < 163 meV. In LambdaCDM the prediction lies above the 95% bound; it survives
+if dark energy evolves. The same LambdaCDM fits are in about 3 sigma tension with the
+oscillation minimum 58.7 meV for normal ordering. m1 = sqrt(m3^2 - Delta m^2_31) with
+m3 = 50.86 meV only 1.4 percent above sqrt(Delta m^2_31) = 50.1 meV, so the sum is set by that
+1.4 percent.
+Sources: arXiv:2511.14593, arXiv:2511.21650, LHCb outreach 2025-11-25, Nature 2025 T2K+NOvA
+(arXiv:2510.19888), arXiv:2503.14744, arXiv:2606.17994.
+ 
+ 
+=== DEAD ===
+ 
+- Mixing angles as angles between adjacent vertices of the sector polyhedron: cube 70.53 deg
+  against delta_q = 61.87, icosahedron 63.43 against delta_l = 62.42, tetrahedron 109.47
+  against 60. Bargmann phases of lens triangles are rational multiples of pi, sector angles
+  are irrational by Niven, so no lens phase can be a sector angle.
+- cpp.92, the base of cpp.96, cpp.140, cpp.142, cpp.158 and the partition d^2 = M + dim ImO
+  counted as independent confirmations. They are one bit, D = 4 [FLW.13].
+- The hierarchy selection "sum < 72 meV, normal ordering just below the bound" of
+  cosmology_preprint_v1 section 7.2 and four_CP_phases_preprint section 7.6. The bound it
+  quotes is DESI 2024; DESI DR2 gives < 64.2 meV in LambdaCDM.
+- Evolving dark energy through Lambda ~ 1/r_h^2 as a way to relax the neutrino-mass bound.
+  With r_h proportional to t it gives Omega_Lambda = 0.441 [FLW.17]; with the event horizon it
+  gives wa > 0, opposite to DESI.
+- The circulant with the Berry phases of its own sector as a universal mass law. u, c, t give
+  Q = 0.849; d, s, b give Q = 0.731 and delta = 0.110, against gamma^_q/2pi = 5/7 and
+  gamma_q/2pi = 0.051 (q = 1) or 0.459 (q = 3).
+- Delta(96) or S4 as generators of theta_12. The theory's theta_12 is gd(chi_q), not a
+  group-theoretic mixing pattern; tribimaximal and golden-ratio patterns are beyond 3 sigma.
+ 

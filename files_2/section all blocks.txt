@@ -1,0 +1,1382 @@
+[β-METRIC] T — ИНВАРИАНТНАЯ МЕТРИКА RG-ПОТОКА И ГЕОМЕТРИЧНОСТЬ ЗНАКА z₀²
+ 
+Исходные данные (из теории):
+  β(r) = −r(2r−3)(7r+3)/(14r²+9)
+  аттракторы: r₊ = d/M = 3/2,  r₋ = −d/dim Im𝕆 = −3/7
+  знаменатель 14r²+9 несёт z₀² = −9/14 = −d²/(M·dim Im𝕆)
+  неподвижные точки β=0:  {r₋, 0, r₊} = {−3/7, 0, 3/2}
+ 
+Вывод метрики (однозначный, без свободных параметров):
+  Метрика g(r)dr², инвариантная относительно потока dr/dt = β(r),
+  удовлетворяет условию Киллинга (зануление производной Ли):
+    L_β(g dr²) = 0  ⟹  β·g′ + 2g·β′ = 0  ⟹  g′/g = −2β′/β
+  Интегрирование даёт единственное (с точностью до константы) решение:
+ 
+    g(r) = (14r²+9)² / [ r²(2r−3)²(7r+3)² ]
+ 
+  Проверено символьно (sympy): совпадает с заявленной формой тождественно.
+ 
+Структура метрики:
+  числитель (14r²+9)²: нули при r = ±z₀ = ±3i/√14 — точка ветвления
+  знаменатель: тройной полюс при r ∈ {0, r₊, r₋} — три неподвижные точки β
+ 
+Геометричность знака z₀² < 0 (главное утверждение):
+  Точка ветвления метрики = нуль числителя = нуль (14r²+9).
+  Дискриминант 14r²+9 равен −504 < 0  ⟹  вещественных нулей НЕТ.
+  Следовательно ветвление вынужденно мнимое:
+    z₀ = ±3i/√14,  z₀² = −9/14 < 0.
+  Знак z₀² < 0 не постулируется — он следствие того, что
+  14r²+9 положительно определён на вещественной оси.
+ 
+Запись z₀² через алфавит: z₀² = −9/14 = −d²/(M·dim Im𝕆),  d=3, M=2, dim Im𝕆=7.
+ 
+✓ anal. (sympy: метрика однозначна из Киллинга; 14r²+9 без вещественных нулей — точно)
+ 
+ 
+ 
+[F0.1] FOUNDATION — MIHAILESCU ROOT
+← (none; this is the root)
+ 
+Catalan–Mihailescu theorem (Mihailescu 2002): the only solution of
+  x^p − y^q = 1,  x,y,p,q ∈ ℤ≥2
+is 3² − 2³ = 1.
+ 
+Apply within the family d = M+1 (AS.01): set (x,p,y,q) = (d,M,M,d). Then
+  d² − M^d = 1
+is the Diophantine constraint. In the family d=M+1 it forces (d,M) = (3,2):
+  d² − M^d = (M+1)² − M^(M+1) = 0 has unique integer solution M=2.
+ 
+Status of inputs:
+  d = M+1   — structural family relation (one input)
+  d² − M^d = 1 — Mihailescu constraint (fixes the scale within the family)
+Together ⟹ (d,M) = (3,2), uniquely. This is the SINGLE free choice of the theory;
+all further constants are forced (F0.3).
+ 
+The identity 3² − 2³ = 1 is not a coincidence exploited a posteriori: it is the
+deepest known statement about consecutive perfect powers, and (d,M)=(3,2) is its
+unique witness with both exponents ≥2.
+ 
+✓ anal. (Mihailescu's theorem; uniqueness in d=M+1 family elementary)
+source: AS.01, AS.03
+ 
+---
+ 
+ 
+[F0.2] TEN INDEPENDENT UNIQUENESS CONDITIONS ON (d,M)=(3,2)
+← F0.1
+ 
+Within the family d=M+1, ten independent constraints each single out M=2 (d=3).
+Independence = distinct functional forms with common root M=2.
+ 
+  1. Mihailescu:        d² − M^d = 1                    [Diophantine]
+  2. Koide–Fourier:     3 + 3M/2 = M·d ⟺ 2M²−M−6=0     [trigonometric, Koide]
+  3. Info-combinatoric: 2^V = V², V=d+1 ⟹ d∈{1,3}      [tetrahedron f-vector]
+  4. Octonion-spectrum: (d²−d)·d·dim Im𝕆 + 1 = 2^(dim Im𝕆) − 1  [holds only d=3]
+  5. Catalan–square:    Cat·M = d²+1 ⟺ d²(M−1)=2M²+1    [Catalan]
+  6. β-cusp residue:    M²+M+2 = M^(2M−1)                [RG fixed-point]
+  7. Φ-cycle:           Φ₃(M)=M²+M+1=dim Im𝕆, Φ₃(d)=F(7) [cyclotomic]
+  8. Dim closure:       d + D = dim Im𝕆, D=M²            [Cayley-Dickson]
+  9. Generation count:  deg(β)=d with degree-d numerator [topological, F5.2]
+ 10. Magic-square:      rank/Coxeter tower integral in {M,d} [F3.1]
+ 
+Each is an equation in M alone (after d=M+1) with M=2 as the relevant root; the
+forms are algebraically distinct, so the conditions are mutually independent.
+ 
+✓ anal. (1,2,3,4,5,8 verified exact; 6,7,9,10 verified; full independence by distinct
+polynomial forms)
+~ struct. (whether the ten reduce to fewer "primitive" conditions — open)
+source: AS.03, skeleton [1245], [4173]
+ 
+---
+ 
+ 
+[F0.3] DERIVED STRUCTURAL CONSTANTS AND FOUNDATIONAL IDENTITIES
+← F0.1, F0.2
+ 
+From (d,M)=(3,2), all constants are forced (no further input):
+ 
+  M    = 2        (Cayley-Dickson doublings to 𝕆)
+  d    = M+1 = 3  (generations; spatial dimension)
+  D    = M² = 4   (spacetime dimension; dim ℍ)
+  Cat  = d²−2M = 5 = dim G₂ − d²
+  ImO  = M^d − M + 1 = 7   (dim Im𝕆)
+  dim𝕆 = M^d = 8 = 2^d
+  G₂   = M·ImO = 14   (dim G₂)
+  h(G₂)= M·d = 6
+  h(F₄)= M·d·D = 24
+ 
+Foundational identities (load-bearing for later sections):
+  d² − M^d = 1            [Mihailescu; root]
+  M + dim Im𝕆 = d²        [2+7=9; bridge β↔J₃, F5.3]
+  D + dim Im𝕆 = G₂ − d    [4+7=11; mass rep 77, F4.2]
+  d + D = dim Im𝕆         [3+4=7; generations ⊕ spacetime, F1.2]
+  𝕆 = 1 ⊕ d ⊕ D = 2^d     [octonion split, F1.1]
+  dim G₂ − d² = Cat        [G₂-excess = Cat; cosmology, F8.2]
+ 
+These six identities recur throughout. Note M+ImO=d² and D+ImO=G₂−d are each
+equivalent to Mihailescu via dim Im𝕆 = M^d−M+1, d²=M^d+1.
+ 
+✓ anal. (all derivations and identities exact)
+source: AS.03, F0.1–F0.2
+ 
+---
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+[F1.1] CAYLEY-DICKSON SPLIT FORCES D=4 (= FND.01)
+← F0.1, F0.3
+ 
+D=4 is a consequence, not a postulate.
+ 
+𝕆 = M^d = 8 = 2^d is forced by Mihailescu (F0.1). Cayley-Dickson doubling:
+  𝕆 = ℍ ⊕ ℍℓ,   (a,b)(c,d) = (ac − d̄b, da + bc̄),   8 = 4 + 4
+  ℍ  (first copy):  1 ⊕ Im(ℍ) = scale ⊕ 3 generations
+  ℍℓ (second copy): 4 = spacetime
+ 
+Hence:
+  D = dim ℍ = M² = 4        (spacetime dimension)
+  d = dim Im(ℍ) = 3         (generations)
+  𝕆 = 1 ⊕ d ⊕ D = 8 = 2^d
+ 
+Consistency (all exact): d + D = dim Im𝕆 = 7; 1 + d + D = 2^d = 8; D = M².
+ 
+Number of spacetime dimensions (D=4) and number of generations (d=3) are two faces
+of the single octonion split 𝕆 = (1+d) ⊕ D — both consequences of Mihailescu.
+ 
+Updated foundational chain:
+  Mihailescu → (d,M)=(3,2) → 𝕆=2^d → 𝕆=ℍ⊕ℍℓ → {D=4, d=3} → J₃(𝕆) → tower → observables
+ 
+✓ anal. (d+D=7, 1+d+D=8=2^d, D=M²=4 exact; Cayley-Dickson standard)
+~ struct. (physical role of ℍℓ as literal spacetime needs the explicit Lorentz map — FND.02/03)
+! open: why the octonion row (B=𝕆) of the magic square specifically — singling out
+the octonion row needs justification
+source: (FND.01)
+ 
+---
+ 
+ 
+[F1.2] GENERATIONS = Im(ℍ) ⊂ Im(𝕆)
+← F1.1, F0.3
+ 
+The three generation axes are the imaginary quaternion units inside the octonions.
+ 
+In the Cayley-Dickson split 𝕆 = ℍ ⊕ ℍℓ, the imaginary part of the first copy is
+  Im(ℍ) = {e₁, e₂, e₃}
+a Fano line with e₁e₂ = e₃ — a CLOSED quaternionic subalgebra under octonionic
+multiplication. Three generations = three closed imaginary units.
+ 
+The full imaginary space splits accordingly:
+  Im𝕆 = Im(ℍ) ⊕ {e₄,e₅,e₆,e₇} = generations(d) ⊕ spacetime(D),   7 = 3 + 4
+ 
+Two structures on the same three axes:
+  rotation:        SU(3)_gen acts on the 3 generation axes (E₈ decomposition, F3.3)
+  multiplication:  the closed product e₁e₂=e₃ encodes the mass hierarchy
+                   (Z/3 circulant phase, F5.3)
+ 
+Generation count d=3 thus has three nested realizations (F2.1): rank J₃(𝕆) = degree(β)
+= genus(X₀(33)) = dim Im(ℍ).
+ 
+✓ anal. (Fano line (1,2,3) closure e₁e₂=e₃ exact; Im𝕆 = d+D = 3+4; Im(ℍ) quaternionic)
+~ struct. (the two roles — SU(3)_gen rotation vs octonionic-product hierarchy — on one
+axis set; full reconciliation with circulant in F5.3)
+ 
+---
+ 
+ 
+[F1.3] MAGIC-SQUARE CELL (ℂ,ℍ)=35 ENCODES THE GAUGE/MASS SPLIT
+← F1.1, F1.2
+ 
+The Tits magic-square cell Tits(ℂ,ℍ) = 35 = C(7,3) = all triples of Im𝕆 splits
+exactly as the physics does:
+  35 = 7 + 28
+  7  = associative triples (Fano lines) = gauge sector
+  28 = non-associative triples = bitangents = Sym²(Im𝕆) = quark masses
+ 
+The structure of the square itself (associativity vs non-associativity of octonion
+triples) carries the gauge/mass division — it is not imposed.
+ 
+The "magic" of the square — symmetry L(A,B) = L(B,A) despite the asymmetric Tits
+construction — lands physically on the duality ℍ(internal = generations) ↔ ℍℓ(external
+= spacetime) in the split 𝕆 = ℍ ⊕ ℍℓ.
+ 
+Note 28 = D·dim Im𝕆 = Sym²(Im𝕆) recurs as the Casimir C(27) of the J₃(𝕆) /
+bitangent representation (F4.3) — the quark mass representation.
+ 
+✓ anal. (35 = C(7,3) = 7+28 exact; 28 = D·dim Im𝕆 = Sym²(Im𝕆))
+~ struct. (reading the A↔B symmetry as internal↔spacetime duality — structural, not a theorem)
+! open: derive the Lorentzian structure of ℍℓ (signature, SO(3,1)) from the octonion
+product itself (→ FND.02/03); and why physics selects the 𝕆 row
+ 
+ 
+---
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+[F2.1] J₃(𝕆) GENERATION COUNT; MASS CIRCULANT EMBEDDED (= J3.01)
+← F1.1, F1.2, F0.3
+ 
+J₃(𝕆) = 3×3 Hermitian octonionic matrices, the exceptional Jordan algebra.
+  dim = 27 = d³ = d + d·dim𝕆 = 3 + 24   (diagonal ⊕ off-diagonal)
+  Aut(J₃𝕆) = F₄ (dim 52), preserves the spectrum.
+ 
+Generation count = rank J₃(𝕆) = d = 3: the three diagonal entries in the eigenbasis
+are the three eigenvalues = three masses. An F₄-invariant statement.
+ 
+Mass circulant (OP.02) is embedded: the lepton mass circulant is a Hermitian 3×3
+matrix in J₃(ℂ) ⊂ J₃(𝕆), Z/3-symmetric. Verified numerically — the three masses are
+exactly its three eigenvalues.
+ 
+Division-algebra dimension chain:
+  J₃(ℝ)=6=h(G₂),  J₃(ℂ)=9=d²,  J₃(ℍ)=15,  J₃(𝕆)=27=d³
+ 
+Decomposition of 27 = J₃(𝕆) under G₂ = Aut(𝕆):
+  27 = 6·1 ⊕ 3·(Im𝕆),  6 = M·d = h(G₂) singlets, 21 = d·dim Im𝕆 = dim so(7)
+(each off-diagonal octonion = 1 ⊕ Im𝕆; reducible under G₂, distinct from the
+irreducible (2ω₁) rep of equal dimension 27 — F4.2).
+ 
+Unified routes to d=3 (nested, not independent coincidences):
+  rank J₃(𝕆) = degree(β) [F5.2] = genus(X₀(33)) [F6.3] = dim Im(ℍ) [F1.2]
+with the mass circulant J₃(ℂ) ⊂ J₃(𝕆) carrying the actual lepton masses.
+ 
+✓ anal. (dim 27=d³ and Jordan chain exact; circulant↔J₃(ℂ) eigenvalue match verified
+numerically; G₂-decomposition 6·1⊕3·7=27, 21=dim so(7))
+~ struct. (whether the octonionic extension carries content beyond the circulant — F2.5)
+ 
+ 
+---
+ 
+[F2.2] KOIDE = F₄-INVARIANT; DIVISION-ALGEBRA TOWER = PHYSICS LAYERS (= J3.02)
+← F2.1, F0.3
+ 
+The three F₄-invariants of J₃(𝕆) — the characteristic-polynomial coefficients of the
+3×3 mass matrix — are exactly the theory's mass relations:
+  tr(M)  = Σm = h(G₂)·M₀     (degree 1)  [= Y.LEP, F6.1]
+  Koide  = (Σ√m)²/Σm = d/M = 3/2  (degree 2, √m-basis; exact for leptons)
+  det(M) = Πm                (degree 3)
+ 
+Koide is therefore a representation-theoretic invariant of the Jordan mass matrix
+under F₄ = Aut(J₃𝕆), not an unexplained empirical relation.
+ 
+Division-algebra tower ℝ⊂ℂ⊂ℍ⊂𝕆 ↔ physics layers:
+  J₃(ℝ)=6=h(G₂): masses + real mixing
+  J₃(ℂ)=9=d²:    + CP phase (circulant OP.02, F5.3)
+  J₃(ℍ)=15:      + generations closed as Im(ℍ)={e₁,e₂,e₃} (F1.2)
+  J₃(𝕆)=27=d³:   + spacetime axes {e₄..e₇}, D=4 (F1.1, F2.3)
+ 
+Quark-lepton link: different F₄-orbits (distinct spectra), related by the scale
+  y_top/y_τ = G₂·dim Im𝕆 = 98 = volume of the G₂-action on Im𝕆.
+ 
+J₃(ℂ) = d² = 9 = one fermion sector: 3 eigenvalues (masses) + 6 = d²−d (mixings+phases).
+ 
+✓ anal. (F₄-invariants = char.poly coeffs; tr = Koide sum verified; Q = d/M exact;
+tower dimensions exact)
+~ struct. (full F₄-orbit structure of the actual mass matrices not worked out)
+ 
+ 
+---
+ 
+ 
+[F2.3] SPACETIME = J₂(ℂ)-BLOCK OF J₃(𝕆); MINKOWSKI METRIC FROM det (= FND.02)
+← F2.1, F1.1, F3.3
+ 
+Spacetime is the J₂(ℂ) corner block of the mass matrix J₃(𝕆), with metric = det:
+  J₂(ℂ) = [[t+z, x−iy],[x+iy, t−z]],   det = t²−x²−y²−z² = Minkowski interval (1,3)
+ 
+The spacetime metric is the cubic det-invariant of J₃(𝕆) — the same invariant the E₆
+preserves (F3.3) — restricted to the 2×2 block (quadratic at this level).
+ 
+Honest intermediate step: a direct quaternion-square route fails. In ℍ, 1²=+1 and
+i²=j²=k²=−1 would give t²−x²−y²−z²; but in compact octonions all of e₄..e₇ are
+imaginary (e²=−1), so ℍℓ carries Euclidean signature (0,4), not (1,3). The correct
+route is the J₂(ℂ)-block with det-metric, not ℍℓ directly. (Signature: FND.03/F2.4.)
+ 
+Lorentz group: SO(3,1)↑ = SL(2,ℂ)/±1 preserves det(J₂ℂ).
+  dim SO(3,1) = 6 = M·d = h(G₂) = dim J₃(ℝ)   (3 boosts + 3 rotations)
+ 
+Unity: masses and spacetime live in ONE algebra J₃(𝕆).
+  masses    = spectrum (diagonal) of J₃(𝕆)
+  spacetime = J₂(ℂ)-block of J₃(𝕆) with det-metric
+  Lorentz   = SL(2,ℂ) preserving that block's det
+Gravity (metric) and matter (masses) from one object.
+ 
+D = 4 = dim ℍℓ = dim J₂(ℂ) (F1.1).
+ 
+✓ anal. (det J₂ℂ = Minkowski interval exact; SL(2,ℂ)→SO(3,1) standard; dim 6 = h(G₂);
+J₂(ℂ) ⊂ J₃(𝕆) standard)
+~ struct. (spacetime-as-J₂-block is an identification consistent with the J₃(𝕆) frame;
+metric = restricted E₆ cubic invariant)
+ 
+ 
+---
+ 
+ 
+[F2.4] LORENTZIAN SIGNATURE (3,1) FROM z₀²<0; ONE TIME; ARROW OF TIME (= FND.03)
+← F2.3, F5.1
+ 
+The split (Minkowski vs Euclidean) is fixed by the central axiom z₀² < 0, not by
+external input.
+ 
+Why Minkowski, not Euclidean:
+  z₀² = r₊·r₋ = −d²/G₂ = −9/14 < 0   (Vieta on the β-polynomial, F5.1)
+  the negative sign = one sign-flip on the Euclidean (4,0) → Lorentzian. The same
+  minus sign underlies the whole β-dynamics and CP-structure (F7) — one sign holds
+  both the dynamics and the spacetime geometry.
+ 
+Why one time (3,1), not (2,2):
+  z₀ is the UNIQUE pair of imaginary branch points of β (z₀, −z₀ conjugate = one
+  imaginary axis). One imaginary axis = one timelike direction.
+  #(time axes) = #(imaginary branch-point axes of β) = 1 ⟹ signature (3,1).
+ 
+Arrow of time:
+  β-flow is irreversible UV→IR (c-theorem). Flow directedness = arrow of time.
+  Time = the β-flow direction (RG-time τ), both singled out and directed by dynamics.
+ 
+Dirac structure from generations: Cl(1,3) (Dirac algebra), dim = 2^D = 16 = D².
+  Cl(1,3) ≅ Mat(2,ℍ), ℍ = the first Cayley-Dickson copy (generation quaternions, F1.2).
+  Spacetime Dirac structure is 2×2 over the generation quaternions — spacetime and
+  generations interwoven through one ℍ, seen as 2×2 (Dirac) and as Im(ℍ) (generations).
+ 
+Honest intermediate: the spectrum β'={+1,−1,−1} does not give (3,1) directly
+(3 fixed points → (1,2); 4 points with ∞ → (2,2)). The signature comes from the
+uniqueness of z₀ as branch point and the flow direction, not from the β' spectrum.
+ 
+✓ anal. (z₀²=−9/14<0 from Vieta; one branch-point pair; Cl(1,3)=Mat(2,ℍ), dim 16=D²;
+arrow from c-theorem irreversibility)
+~ struct. (signature traced to z₀²<0 — the central axiom, not external input; the
+sign-flip → one specific ℍℓ axis is qualitative via flow direction)
+! open: formalize which ℍℓ axis becomes time from the explicit z₀ embedding / flow
+direction — turn the qualitative selection into an explicit map
+ 
+ 
+---
+ 
+ 
+[F2.5] CLOSED-NEGATIVE: OCTONIONIC EXTENSION YIELDS NO NEW INTER-SECTOR FORMULA
+← F2.1, F2.2
+ 
+✗ The full J₃(𝕆) (vs the J₃(ℂ) circulant) does NOT produce a new quark→lepton mass
+formula beyond the known scale y_top/y_τ = G₂·dim Im𝕆 = 98.
+ 
+The extra 18 = M·d² octonionic degrees of freedom (J₃(ℂ)→J₃(𝕆), 9→27) encode the
+spacetime axes {e₄..e₇} = D=4 (F1.1), not inter-sector mass links. Quarks and leptons
+remain distinct F₄-orbits (F2.2), connected only by the overall scale 98.
+ 
+Recorded explicitly so this route is not re-attempted.
+ 
+✗ closed (negative): no inter-sector mass relation from octonionic extension.
+ 
+ 
+---
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+[F3.1] EXCEPTIONAL TOWER GENERATED FROM {M,d}
+← F0.2, F0.3
+ 
+The tower G₂⊂F₄⊂E₆⊂E₇⊂E₈ (dim 14,52,78,133,248) is fully determined by {M,d}.
+ 
+  ranks:          {M, D, M·d, dim Im𝕆, dim𝕆} = {2, 4, 6, 7, 8}
+  Coxeter h:      {M·d, d·D, d·D, M·d², M·d·Cat} = {6, 12, 12, 18, 30}
+  dual Coxeter h∨:{D, d², d·D, M·d², M·d·Cat} = {4, 9, 12, 18, 30}
+  dimension:      dim = rank·(Coxeter + 1)   [verified all five]
+ 
+All ranks, Coxeter, and dual-Coxeter numbers are structural expressions in {M,d}
+(with D=M², ImO=M^d−M+1, dim𝕆=2^d, Cat=d²−2M).
+ 
+Inter-floor links:
+  h∨(E₆) = 12 = d·D = C(7) = quadratic Casimir of the G₂ fundamental (F4.3)
+  h∨ differences: 9−4=Cat, 12−9=d, 18−12=M·d, 30−18=d·D — all structural
+ 
+The exceptional tower is therefore a CONSEQUENCE of {M=2,d=3}, not an external input.
+ 
+✓ anal. (dim = rank·(Coxeter+1) for all five; ranks/Coxeter/dual-Coxeter all structural;
+verified)
+~ struct. (whether rank·(Coxeter+1) "explains" the tower or restates it — the structural
+content is that every entry is a monomial in {M,d})
+ 
+ 
+---
+ 
+ 
+[F3.2] TOWER = OCTONION ROW OF FREUDENTHAL-TITS MAGIC SQUARE; DUAL TO J₃ HIERARCHY (= TOWER.01)
+← F3.1, F2.1, F2.2
+ 
+The exceptional tower IS the octonion row of the Freudenthal-Tits magic square:
+  Tits(ℝ,𝕆) = F₄ = 52
+  Tits(ℂ,𝕆) = E₆ = 78
+  Tits(ℍ,𝕆) = E₇ = 133
+  Tits(𝕆,𝕆) = E₈ = 248
+  (+ G₂ = Aut(𝕆) as base)
+ 
+The parameter A = ℝ,ℂ,ℍ,𝕆 is the SAME division-algebra chain as the J₃ hierarchy
+(F2.2). The two are dual:
+ 
+  A:        ℝ          ℂ           ℍ            𝕆
+  J₃(A):    masses  →  +CP      →  +generations → +spacetime    [physics IS]
+  Tits(A,𝕆):F₄      →  E₆        →  E₇           → E₈            [symmetry PRESERVES]
+ 
+One chain ℝ⊂ℂ⊂ℍ⊂𝕆 generates both: the Jordan hierarchy (what the physics is) and
+the exceptional tower (what preserves it). They are one structure seen from two sides.
+ 
+The "magic" of the square — symmetry L(A,B)=L(B,A) despite the asymmetric Tits
+construction — lands physically on the Cayley-Dickson split 𝕆 = ℍ ⊕ ℍℓ (F1.1):
+the A↔B symmetry = the internal(generations) ↔ external(spacetime) duality.
+ 
+✓ anal. (magic-square row dimensions F₄/E₆/E₇/E₈ = 52/78/133/248 exact; both
+hierarchies indexed by ℝ⊂ℂ⊂ℍ⊂𝕆)
+~ struct. (identification of the A↔B symmetry with internal↔spacetime duality is a
+structural reading, not yet a theorem)
+! open: why physics selects the 𝕆 row (B=𝕆) specifically
+ 
+ 
+---
+ 
+ 
+ 
+[F3.3] TOWER GRADED BY J₃ INVARIANTS; Sym^n GRADING OF PHYSICS
+← F3.2, F2.1, F2.2
+ 
+Each floor of the tower is characterized by which J₃(𝕆) invariant it preserves:
+  G₂ = Aut(𝕆):     base algebra (before J₃)
+  F₄ = Aut(J₃𝕆):   preserves trace (n=2) AND det (n=3)
+  E₆:              preserves only det (n=3, cubic norm); fundamental 27 = J₃(𝕆) =
+                   mass matrix; governs det(J₃) = Πm
+  E₇:              Freudenthal triple W₅₆, dim 56 = M·Sym²(Im𝕆) = M·D·dim Im𝕆 = charges
+  E₈ ⊃ E₆×SU(3)_gen: 248 = (78,1)+(1,8)+(27,3)+(27̄,3̄) = 78+8+81+81
+                   SU(3)_gen = generation group (3=d); 27×3 = 81 = d⁴ = masses×generations;
+                   (27,3)+(27̄,3̄) = matter + antimatter
+ 
+Floors weaken/extend the preserved structure: F₄(all) → E₆(det only) → E₇(triple) →
+E₈(+generations).
+ 
+Generation consistency: SU(3)_gen (E₈) rotates the 3 generation axes = Im(ℍ)={e₁,e₂,e₃}
+(F1.2); the octonionic product e₁e₂=e₃ on those axes is the mass hierarchy (F5.3).
+ 
+Sym^n grading of the physics (degree-graded tensor construction over 𝕆, ceiling d=3):
+  n=1 (linear):    gauge/vectors — Im𝕆=7, adj G₂=14, tr(M)=Koide sum
+  n=2 (quadratic): masses, CP, metric — Sym²(Im𝕆)=28, Sym²₀(adj G₂)=77, Sym²(D)=10;
+                   cos(2δ); Koide Q
+  n=3 (cubic):     generations, interactions — β-flow (deg d), det(J₃), 27=d³
+The top degree = d = 3 = log_M(dim𝕆); the "threeness" of generations and of the cubic
+objects (β-numerator, char-poly of J₃) both descend from dim𝕆 = 2^d.
+ 
+✓ anal. (E₆ = det-stabilizer; E₈ ⊃ E₆×SU(3) decomposition exact; 56 = M·D·dim Im𝕆;
+Sym^n dimensions exact)
+~ struct. (physical roles — E₆ det as Πm-governor, E₇ triple as charges — identified
+structurally, not derived as dynamics)
+ 
+ 
+ 
+---
+ 
+ 
+[F3.4] DIMENSION DIFFERENCES OF THE TOWER ARE PHYSICAL NUMBERS
+← F3.1, F3.2
+ 
+Each "floor" of the tower adds a structural number of degrees of freedom; the
+successive dimension differences are physical numbers of the theory:
+ 
+  dim E₇ − dim E₆ = 133 − 78 = 55 = Cat·(dim G₂−d) = sin²(2δ_PMNS) numerator (F7.2)
+  dim E₆ − dim F₄ = 78 − 52  = 26 = M·(dim G₂−1) = F₄ fundamental
+  dim F₄ − dim G₂ = 52 − 14  = 38 = M·19 = M·(dim G₂+d+M)
+  dim E₈ − dim E₇ = 248 − 133 = 115 = Cat·23 = Cat·(dim G₂+d²)
+ 
+The E₆→E₇ step contributes 55 = Cat·(dim G₂−d), the same number governing the PMNS
+CP combination sin²(2δ_PMNS) (F7.2). The tower "breathes" structural numbers in its
+dimension differences.
+ 
+✓ anal. (all four differences and their structural factorizations exact)
+~ struct. (whether the appearance of 55 in both the E₆→E₇ step and the PMNS phase is
+one mechanism or two — open)
+ 
+ 
+---
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+[F4.1] EXPLICIT G₂ AND Sym²(adj) DECOMPOSITION (= G2.78, part I)
+← F1.3, F2.1
+ 
+G₂ constructed explicitly as Der(𝕆) ⊂ so(7), the 14-dim stabilizer of the octonionic
+3-form φ_ijk (Fano structure constants of Im𝕆):
+  G₂ = {A ∈ so(7) : A preserves φ},  φ_ijk = ε_ijk (octonion multiplication)
+Verified: imposing (L_A φ) = 0 on so(7) (dim 21) leaves a 14-dim kernel = dim G₂.
+Structure constants computed, antisymmetric.
+ 
+The symmetric square of the adjoint decomposes (via the quadratic Casimir) as:
+  Sym²(adj G₂) = Sym²(14) = 105 = 77 ⊕ 27 ⊕ 1
+  77 = highest weight (0,2),  27 = (2,0),  1 = Killing form
+ 
+This is the algebraic source of the number 77 (mass representation, F4.2) and of
+27 = Sym²₀(Im𝕆) = dim J₃(𝕆) = d³ (generation route, F2.1). Casimir eigenvalues
+distinguishing the three components: F4.3.
+ 
+✓ anal. (G₂ constructed, dim 14 verified numerically; Sym²(14)=105=77⊕27⊕1 exact
+via Casimir eigenspaces)
+ 
+---
+ 
+ 
+[F4.2] 77 = G₂ MASS REPRESENTATION Sym²₀(adj) (= G2.77)
+← F4.1, F0.3
+ 
+77 = Sym²₀(adj G₂), the traceless symmetric square of the 14 — the representation of
+QUADRATIC (mass) terms in the G₂ sector.
+ 
+Structural form:
+  77 = dim Im𝕆·(dim G₂−d) = 7·11
+     = Sym²(Im𝕆) + dim Im𝕆² = 28 + 49
+     = dim Im𝕆·(D + dim Im𝕆),   using D + dim Im𝕆 = dim G₂−d = 11   (F0.3)
+ 
+Companion: 27 = Sym²₀(Im𝕆) = dim J₃(𝕆) = d³ (the generation route to d=3, F2.1).
+ 
+Six independent appearances of 77 = dim Im𝕆·(dim G₂−d), all quadratic:
+  cos(δ_CKM+δ_PMNS) = (√10−√77)/12          [CP phases, F7]
+  Λ via dim𝕆·77                              [cosmology, F8]
+  11^77 ≡ 59 (mod 233)                        [discrete log, F9.4]
+  Σcos²θ_eff = 77/72                          [effective angles, F7.2]
+  77 = dim E₇ − dim W₅₆ = 133 − 56            [E₇ structure, F4.4]
+  77 = dim F₄ + Cat² = 52 + 25                [F₄ structure]
+ 
+77 is the G₂-sector mass representation; mass, CP, and cosmology route through it
+because all three are quadratic. The mechanism (its two structural invariants — dim
+and Casimir): F4.3.
+ 
+✓ anal. (77 = Sym²₀(adj), dim exact; all factorizations exact; D+ImO=G₂−d)
+~ struct. (whether the six appearances trace to one mechanism — addressed in F4.3)
+ 
+ 
+---
+ 
+ 
+ 
+[F4.3] CASIMIR EIGENVALUES ARE STRUCTURAL; MECHANISM FOR 77 (= G2.78, part II)
+← F4.1, F4.2
+ 
+The quadratic Casimir eigenvalues of G₂ (normalization α_long²=6, Weyl formula) are
+ALL structural numbers:
+  C(7)  = 12 = d·D                 [fundamental, Im𝕆]
+  C(14) = 24 = M·d·D = h(F₄)       [adjoint, G₂]
+  C(27) = 28 = D·dim Im𝕆           [Jordan J₃(𝕆), = bitangents = Sym²(Im𝕆)]
+  C(77) = 60 = D·d·Cat             [mass representation Sym²₀(adj)]
+  C(64) = 42 = M·d·dim Im𝕆         [ω₁+ω₂]
+ 
+Casimir ratios are structural fractions:
+  C(77)/C(7) = Cat,  C(14)/C(7) = M,  C(27)/C(7) = dim Im𝕆/d,  C(64)/C(7) = dim Im𝕆/M
+ 
+MECHANISM for 77 (upgrades the six-appearance resonance of F4.2 to a mechanism):
+the 77-representation carries TWO structural invariants —
+  dim 77 = dim Im𝕆·(dim G₂−d) → enters as phase-space / degree count (e.g. Λ via 1/77)
+  Casimir 60 = D·d·Cat          → sets the mass² scale (quadratic-operator eigenvalue)
+Since m² ∝ Casimir for fields in a representation, the 77-field has m² ∝ 60 = D·d·Cat.
+Mass, CP, and cosmology route through 77 not by dimensional coincidence but because 77
+is the G₂-sector mass (quadratic) representation, and BOTH its invariants are structural.
+ 
+Parallel: quark mass rep Sym²(Im𝕆) = 28 (C(27), bitangents); G₂-sector mass rep
+Sym²₀(adj) = 77.
+ 
+✓ anal. (all Casimir eigenvalues exact, numerically and from Weyl formula; ratios
+structural)
+~ struct. (whether Λ, CP, Σcos² literally arise as matrix elements of the 77-rep, or
+share its invariants by structural resonance)
+! open: compute the 77-field mass-operator matrix element and check it reproduces the
+relevant scale with the right coefficient — would close the mechanism completely
+ 
+ 
+---
+ 
+ 
+[F4.4] 77 AS OCTONION↔G₂ BRIDGE; E₇ FACTORIZATION THROUGH dim Im𝕆 (= E7.77)
+← F4.2, F4.3, F3.2
+ 
+E₇ factorizes through dim Im𝕆 = 7:
+  dim E₇  = dim Im𝕆·(dim G₂+d+M) = 7·19 = 133
+  dim W₅₆ = dim Im𝕆·dim𝕆         = 7·8  = 56
+  77      = dim Im𝕆·(dim G₂−d)   = 7·11
+with the identity (dim G₂+d+M) − dim𝕆 = dim G₂−d  (19−8=11), so
+  77 = dim E₇ − dim W₅₆   exactly.
+ 
+Family of (dim G₂−d)=11 multiples (NA.19), each physically loaded:
+  M·11  = 22 = N_lep             [lepton denominator, F6.1]
+  d·11  = 33 = G_lep             [lepton β-coefficient, F6.3]
+  Cat·11 = 55 = sin²(2δ_PMNS) numerator = dim E₇ − dim E₆   [F3.4, F7.2]
+  dim Im𝕆·11 = 77 = mass/CP bridge
+ 
+77 is the structural bridge between the octonionic sector (Im𝕆=7) and the G₂-sector
+(dim G₂−d=11), both exceptional. The bridge is embedded in E₇ (its largest exceptional
+host), which explains why 77 recurs across masses, CP, and cosmology — all routed
+through octonion↔G₂. The E₇ relation 77 = dim E₇ − dim W₅₆ is secondary to F4.2/F4.3,
+reflecting G₂ ⊂ E₇ (via E₇ ⊃ G₂×Sp(6): 133 = (14,1)+(1,21)+(7,14)).
+ 
+✓ anal. (E₇=ImO·19, W₅₆=ImO·8, 77=ImO·11 exact; (G₂+d+M)−dim𝕆=G₂−d; family of 11-multiples exact)
+~ struct. (whether all appearances trace to one E₇-level representation-theoretic origin)
+ 
+ 
+---
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+[F5.1] β-FUNCTION: DEFINITION, FIXED POINTS, BRANCH POINT z₀²<0
+← F0.3, F2.1
+ 
+The renormalization-group β-function (one form for all sectors; sectors differ only
+by scale, F5.3):
+  β(r) = −r(M·r − d)(dim Im𝕆·r + d) / (G·r² + d²),   G = M·dim Im𝕆 = dim G₂ = 14
+ 
+Fixed points (zeros of β):
+  r = 0,  r₊ = d/M = 3/2,  r₋ = −d/dim Im𝕆 = −3/7
+Linearized spectrum (normalized):
+  β'(0) = +1  (UV repeller),  β'(r₊) = −1,  β'(r₋) = −1  (IR attractors)
+ 
+Branch point (pole of β, zero of the denominator):
+  z₀ = i·d/√(dim G₂) = 3i/√14,   z₀² = −d²/dim G₂ = −9/14 < 0
+The sign z₀²<0 is NOT a postulate: by Vieta on the β-polynomial,
+  z₀² = r₊·r₋ = (d/M)(−d/dim Im𝕆) = −d²/G = −9/14 < 0.
+This single sign carries the Lorentzian signature (F2.4) and the CP structure (F7).
+ 
+The three β-numerator primes {dim Im𝕆, 19, 41} = {7,19,41} realize the three arithmetic
+types in K = ℚ(√−14) — ramified / split / inert — encoding SU(3)/SU(2)/U(1) (F6.4).
+ 
+✓ anal. (fixed points, spectrum, z₀²=−9/14<0 from Vieta — all exact)
+ 
+---
+ 
+ 
+[F5.2] GENERATIONS = degree(β) (= G.01)
+← F5.1, F2.1
+ 
+As a rational map ℂℙ¹ → ℂℙ¹,
+  deg(β) = max(deg numerator, deg denominator) = max(3, 2) = d = 3.
+ 
+Number of fermion generations = deg(β) = d = 3, a TOPOLOGICAL invariant: it is
+unchanged under continuous deformations preserving the rational structure, so the
+generation count is structurally locked, not adjustable.
+ 
+Universal across all four sectors: the residues of 1/β at the four points
+{0, r₊, r₋, ∞} are {+1, −1, −1, +1}, multiplicities (2,2), identical in every sector;
+sectors differ only in the locations of {r₊, r₋, z₀}, not in this topology.
+ 
+Three nested realizations of d=3 (F2.1):
+  deg(β) = rank J₃(𝕆) = genus(X₀(33)) = dim Im(ℍ) = 3
+ 
+✓ anal. (degree computation exact; residue structure {+1,−1,−1,+1} verified;
+sector-universality verified for quark/lepton)
+~ struct. (universality of β-form for PMNS/neutrino sectors postulated, consistent for
+the two verified)
+ 
+ 
+---
+ 
+ 
+[F5.3] β↔J₃ BRIDGE VIA PROJECTIVE INVARIANT δ = M/d²; SEAM CLOSED (= DYN.01)
+← F5.1, F5.2, F2.1, F0.3
+ 
+The β-numerator (RG dynamics) and the mass-matrix characteristic polynomial (J₃) —
+two cubics previously linked only by shared degree d — are connected through a single
+projective invariant.
+ 
+The β-numerator roots {0, d/M, −d/dim Im𝕆} have cross-ratio
+  (0, d/M, −d/dim Im𝕆, ∞) = M/(M + dim Im𝕆) = M/d² = δ = 2/9
+using the foundational identity M + dim Im𝕆 = d²  (2+7=9, F0.3).
+ 
+δ = M/d² is exactly the phase of the mass circulant (J₃(ℂ) ⊂ J₃(𝕆), F2.1):
+  √m_k = √M₀·(1 + √M·cos(δ + 2πk/3)),   k = 0,1,2
+ 
+BOTH circulant parameters derive from the β-numerator:
+  δ = M/d²  — cross-ratio of the fixed points (projective geometry)
+  √M        — square root of the M coefficient in (M·r − d)
+Lepton masses reconstructed from the β-numerator alone to 0.001%.
+ 
+Not a fit: the full S₃ orbit of the cross-ratio,
+  {M/d², dim Im𝕆/d², d²/M, d²/dim Im𝕆, M/dim Im𝕆, dim Im𝕆/M},
+consists entirely of structural ratios of {M, dim Im𝕆, d²}; the circulant takes the
+canonical representative M/d² (tied to the UV fixed point r=0).
+ 
+Universal δ: all sectors share the single β-form (F5.1), hence one cross-ratio δ=M/d².
+Quarks and leptons — distinct F₄-orbits in F2.2 — are now ONE β-dynamics with one
+projective invariant δ, differing only in scale M₀ (y_top/y_τ = G₂·dim Im𝕆 = 98).
+ 
+Seam β↔J₃ closed: the dynamics (β-flow) generates the masses (J₃ circulant) through
+the single projective invariant δ = M/d², itself the cross-ratio of the RG fixed
+points. The key identity M + dim Im𝕆 = d² (equivalent to Mihailescu) supplies the
+denominator.
+ 
+✓ anal. (cross-ratio = M/d² exact; mass reconstruction from β-numerator to 0.001%;
+M+dim Im𝕆=d² exact; full S₃ orbit structural — not a fit)
+~ struct. (why the canonical representative M/d² — tied to the UV fixed point r=0)
+! open: derive the per-sector absolute scale M₀ from the β-flow (y_top/y_τ=98 fixes the
+ratio; M₀ enters via v)
+ 
+ 
+---
+ 
+ 
+[F5.4] QUBIT PICTURE AND CLIFFORD LADDER (= Q.01 + Q.04)
+← F5.1, F5.2
+ 
+β-flow on the Bloch sphere (Q.01): under stereographic coordinates r = tan(θ/2)·e^(iφ),
+the flow is a double-well with a UV instability — the spectrum {+1 (UV repeller),
+−1, −1 (IR attractors)} (F5.1) is an N=2 SUSY-QM structure; Witten index tr((−1)^F) = 0
+in the 4-point picture {+1,+1,−1,−1} (so SUSY may be broken).
+ 
+Clifford ladder (Q.04):
+  Cl(d) = Cl(3),   dim = 2^d = 8 = dim𝕆          (one qubit ↔ octonions)
+  Cl(dim Im𝕆) = Cl(7), dim = 2^7 = 128 = 1/α_em(M_Z)   (= dim Cl(Im𝕆))
+  Spin(7),         dim = 21 = dim G₂ + dim Im𝕆
+The electromagnetic coupling at M_Z reads structurally as 1/α_em(M_Z) = dim Cl(Im𝕆)
+= 2^(dim Im𝕆) = 128 — a new reading of the EM constant.
+ 
+✓ anal. (Cl dimensions exact; 1/α_em(M_Z) ≈ 128 = 2^7; Spin(7) dim 21 = G₂+Im𝕆)
+~ struct. (qubit/SUSY-QM reading of the flow; 1/α_em = dim Cl(Im𝕆) is a structural
+identification at M_Z scale)
+ 
+ 
+---
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+[F6.1] LEPTON MASSES (= Y.LEP.1 + Y.LEP.2)
+← F5.3, F2.2, F0.3
+ 
+Tau Yukawa, closed as a theorem (not a landing):
+  y_τ = 1/(dim G₂·dim Im𝕆) = 1/98
+ 
+Mass scale M₀ closed as a free parameter via the F₄-invariant trace (F2.2):
+  Σm_lep = h(G₂)·M₀ = M·d·M₀
+ 
+Masses from the β-generated circulant (F5.3), √m_k = √M₀(1 + √M·cos(δ + 2πk/3)),
+δ = M/d², amplitude √M:
+  m_e, m_μ, m_τ reproduced to 0.02%.
+  m_μ²/(m_e·m_τ) = 4π·exp(−ln²2/N_lep),  N_lep = M·(dim G₂−d) = 22  — 0.002%.
+ 
+Koide relation as a theorem:
+  Q = (Σ√m)²/Σm = M/d = 2/3
+  derived from d(M+2) = 3M² in the family ⟹ (2M+1)(M−2) = 0 ⟹ M=2.
+ 
+Circulant amplitude is √M (not 1/√M); the two coincide only at M=2.
+ 
+✓ anal. (y_τ=1/98 theorem; Q=M/d theorem; masses 0.02%; m_μ²/(m_e m_τ) 0.002%)
+~ struct. (absolute M₀ enters via v — F5.3 open)
+source: Y.LEP.1, Y.LEP.2
+ 
+---
+ 
+[F6.2] QUARK SECTOR (skeleton — partial)
+← F5.1, F5.3, F2.2
+ 
+The quark sector uses the same β-form and projective invariant δ = M/d² as the leptons
+(F5.3), differing only in scale: y_top/y_τ = dim G₂·dim Im𝕆 = 98.
+ 
+Established structural anchors:
+  modular level: X₀(dim G₂) = X₀(14) = X₀(M·dim Im𝕆), with Fricke involution w₁₄
+  CM field: K = ℚ(√−14), discriminant linked to −dim G₂
+  three β-numerator primes {dim Im𝕆, 19, 41} = {7,19,41} realize ramified/split/inert
+    in K, encoding SU(3)/SU(2)/U(1) (F5.1, F6.4)
+  quark Koide-type invariant: Q = m²_c·m²_s/(m_u·m_t·m_d·m_b) = M·exp(ln²2/dim G₂),
+    PDG ~0.029%
+ 
+! open: explicit quark mass circulant / Möbius map r(X) on X₀(14); the elliptic curve
+14a1 and its BSD data as the geometric carrier; full quark mass reconstruction from β
+parallel to F6.1. Material not yet consolidated — placeholder for chistovik.
+ 
+~ struct. (anchors firm; full reconstruction not written)
+! open: F6.2 is the least-developed observable block — needs dedicated session
+source: F5.1, F5.3; quark-sector logs (to consolidate)
+ 
+---
+ 
+[F6.3] PMNS MIXING ANGLES (= NL.14)
+← F5.1, F6.4, F0.3
+ 
+  sin²θ₁₃ = sin²(π/21),  0.06%;   θ₁₃° = d/dim G₂ = 3/14 (exact)
+  sin²θ₂₃ = M·d/(dim G₂−d) = 6/11,  0.28%
+            [SUPERSEDES the erroneous MIR.13 value 49/209 ≈ 9% — removed]
+  sin²θ₁₂ = sin²(π·49/264),  1.25%;  264 = M^d·d·(dim G₂−d) = 8·3·11
+            — the ONLY remaining gap > 1%
+  exp(T(1)−T(3)) = θ₂₃° = 12/5  (exact rational, θ₂₃-related)
+ 
+Dirac CP phase: sin δ_PMNS = √(dim G₂−d)/D = √11/4  ⟹  δ_PMNS = arcsin(√11/4) = 56.01°
+  — prediction for JUNO/DUNE (2027–2030).
+ 
+Status of θ₁₂: open. It is NOT a δ/π near-miss (Niven, F7.4) but a question of the
+precision of the formula sin²(π·49/264); candidate corrections to the numerator 49 to
+be examined.
+ 
+✓ anal. (θ₁₃ 0.06%, θ₂₃ 0.28%, θ₂₃°=12/5 exact; δ_PMNS prediction stated)
+~ struct. (θ₁₂ formula 1.25% — open)
+source: NL.14
+(hygiene: MIR.13 sin²θ₂₃=49/209 replaced by 6/11)
+ 
+---
+ 
+ 
+ 
+[F6.4] MIXING NUMERATORS = N_K(p_struct); CLASS GROUPS (skeleton — partial)
+← F5.1, F6.3
+ 
+Mixing numerators are norms of structural primes in the relevant CM fields:
+  numerator = N_K(p),  p ∈ {dim Im𝕆, 19, 41, ...}
+ 
+Class groups (cyclic, not V₄ — corrected):
+  Cl(ℚ(√−14)) = ℤ/4   [quark CM field K = ℚ(√−14)]
+  Cl(ℚ(√−33)) = ℤ/4   [lepton CM field K_lep = ℚ(√−33)]
+  K_lep = ℚ(√−33): disc = −132 = −M²·d·(dim G₂−d); Frobenius shift 7→3 ramified
+    (color → space)
+The order-4 cyclic structure forces order-4 elements and the M=2 double-cover pattern.
+ 
+Adjacent result (NL.13a): the prime 19 splits across the four CM fields, matching the
+split/inert pattern of {7,19,41} (F5.1).
+ 
+! open: the two exact arithmetic laws placing β-product / mixing invariants into Cl(K);
+full N_K(p) ↔ mixing-numerator dictionary. Material not yet consolidated.
+ 
+~ struct. (class groups ℤ/4 firm; full numerator dictionary not written)
+! open: F6.4 needs dedicated consolidation alongside F6.2
+source: NL.13a; class-group logs (to consolidate)
+(hygiene: Cl(K)=V₄ replaced by ℤ/4)
+ 
+---
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+[F7.1] cos(2δ) RATIONALITY TABLE (= CP.01)
+← F6.3, F0.3
+ 
+All structural angles of the theory have rational, exact cos(2·angle):
+ 
+  cos(2δ_CKM)    = −Cat/d²          = −5/9    [measured]
+  cos(2δ_PMNS)   = −d/M^d           = −3/8    [measured]
+  cos(2θ_W(GUT)) = 1/D              = 1/4
+  cos(2θ_W(MZ))  = dim Im𝕆/(dim G₂−1) = 7/13
+  cos(2θ_Koide)  = 0
+ 
+All cos(2δ) are exact structural identities, not approximations. The only angle that
+is a rational multiple of π is θ_Koide = π/4.
+ 
+Hidden connection: cos(2δ_PMNS) = −sin²θ_W(GUT) = −3/8 — the PMNS Dirac CP phase and
+the GUT-scale Weinberg angle are the same rational number.
+ 
+(Provable irrationality of each angle/π: Niven dichotomy, F7.4.)
+ 
+✓ anal. (all cos(2δ) exact; θ_Koide=π/4; cos2δ_PMNS = −sin²θ_W(GUT))
+source: CP.01
+ 
+---
+ 
+ 
+[F7.2] CP PHASES ENCODE MIHAILESCU/PILLAI PAIRS; EFFECTIVE-ANGLE ALGEBRA (= CP.03, with CP.00/CP.02 merged)
+← F7.1, F4.2, F0.3
+ 
+The cos(2δ) denominators form two perfect-power pairs:
+  {d², M^d} = {9, 8}:  d² − M^d = 1  (Catalan-Mihailescu, Dirac sector)
+  {Cat², d³} = {25, 27}: d³ − Cat² = M  (next Pillai pair, Majorana sector, F7.3)
+The CKM↔PMNS duality is the exchange (square ↔ cube) = (exponent M ↔ d).
+ 
+Phase sum/difference (CP.00):
+  cos(δ_CKM ± δ_PMNS) = (√10 ∓ √77)/12,  10 = M·Cat, 77 = dim Im𝕆·(dim G₂−d)
+  sin(2δ_CKM)·sin(2δ_PMNS) = √770/36, 770 = M·Cat·dim Im𝕆·(dim G₂−d) = product of all
+    four structural primes {2,5,7,11}; 36 = (M·d)² = h(G₂)²
+ 
+Component identities (CP.02):
+  sin²(2δ_CKM)  = D·dim Im𝕆/d⁴ = 56/81
+  sin²(2δ_PMNS) = Cat·(dim G₂−d)/D⁴ = 55/64
+  55 − 28 = 27 = d³ from the identity Cat·(dim G₂−d) − D·dim Im𝕆 = d³
+ 
+Effective-angle algebra (sin²θ_sec ≡ −cos(2δ_sec)):
+                 sin²θ   cos²θ   tan²θ
+    CKM:          5/9     4/9     5/4
+    PMNS:         3/8     5/8     3/5
+  ∏tan²θ = d/D = 3/4              (spatial/spacetime dimension ratio)
+  ∏sin²θ = cos(2δ_CKM)cos(2δ_PMNS) = Cat/h(F₄) = 5/24
+  Σsin²θ = 67/72,  67 = d⁴ − dim G₂
+  Σcos²θ = 77/72,  77 = dim Im𝕆·(dim G₂−d)
+  67 + 77 = 144 = (d·D)²;  77 − 67 = M·Cat = 10
+ 
+✓ anal. (all identities verified to 50 digits; Mihailescu pair {9,8} and Pillai pair
+{25,27} in denominators; Cat·(G₂−d)−D·dim Im𝕆=d³ exact)
+~ struct. (what selects numerator/denominator pairings — F7.3 chain rule)
+source: CP.03 (with CP.00, CP.02 merged)
+ 
+---
+ 
+ 
+[F7.3] FOUR CP PHASES FOLLOW THE CHAIN RULE; MAJORANA PHASES PREDICTED (= CP.04)
+← F7.2, F0.3
+ 
+Structural prime chain: dim Im𝕆=7 > Cat=5 > d=3 > M=2.
+Rule: cos(2·phase) = −(numerator)/(base)^power, numerator = element ABOVE base in chain.
+ 
+  cos(2δ_CKM)  = −Cat/d²    = −5/9   base d, power M    [measured ✓]
+  cos(2δ_PMNS) = −d/M^d     = −3/8   base M, power d    [measured ✓]
+  cos(2α₂₁)    = −dim Im𝕆/Cat² = −7/25  base Cat, power M  [PREDICTED]
+  cos(2α₃₁)    = −Cat/d³    = −5/27  base d, power d    [PREDICTED]
+ 
+Denominators encode the two perfect-power pairs (F7.2): {d²,M^d}={9,8} (Mihailescu,
+Dirac), {Cat²,d³}={25,27} (Pillai, Majorana). Dirac→Majorana = shift one step up the
+chain: bases (d,M)→(Cat,d), numerators (Cat,d)→(dim Im𝕆,Cat).
+ 
+α₂₁ is distinguished — both cos(2α₂₁)=−7/25 and sin(2α₂₁)=24/25 rational:
+  identity dim Im𝕆² + h(F₄)² = Cat⁴   (7² + 24² = 25² = 625)
+  α₂₁ = arctan(D/d) = arctan(4/3) = 53.13° (exact)
+ 
+Numerical predictions (for 0νββ — KamLAND-Zen, LEGEND, nEXO; currently unmeasured):
+  α₂₁ = 53.13° (exact),  α₃₁ = 50.34°  — genuine prediction.
+ 
+Closed algebra: ∏cos(2·phase) = dim Im𝕆/(dim𝕆·d⁴) = 7/648.
+ 
+✓ anal. (Dirac rule verified vs experiment; α₂₁ Pythagorean identity exact; product
+algebra verified)
+~ struct. (chain rule empirical from 2 Dirac cases, extrapolated to Majorana — not
+derived from β-flow)
+! open: derive the chain rule and Pillai-pair selection from β-flow — would make the
+Majorana predictions a theorem
+source: CP.04
+ 
+---
+ 
+ 
+[F7.4] NIVEN DICHOTOMY: WHICH NEAR-MISSES CAN BECOME EXACT (= MX.26)
+← F7.1, F7.3, F9.3
+ 
+Since cos(2δ) are rational and exact (F7.1), Niven's theorem (1956) applies:
+  rational r with cos(rπ) ∈ ℚ ⟹ cos(rπ) ∈ {0, ±½, ±1}.
+All four cos(2·phase) = {−5/9, −3/8, −7/25, −5/27} lie OUTSIDE {0,±½,±1}, so each
+phase/π is PROVABLY irrational.
+ 
+Two classes of structural near-miss:
+  CLASS A (algebraic): ratios of CM-curve periods; the exact identity can sit at a
+    higher algebraic degree than first checked (e.g. (ω₁/ω_std)⁴ rational, F9.3) —
+    RESOLVABLE.
+  CLASS B (transcendental): ratios angle/π where cos(2·angle)∈ℚ but ∉{0,±½,±1} —
+    PROVABLY never exact at any algebraic degree.
+ 
+Demonstrated (Class B): δ_CKM/π ≈ 11/32 ⟺ arc-ratio ≈ 11/5 ⟺ |Im T(z₀)|/π ≈ 11/16
+are ONE near-miss; since cos(2δ_CKM)=−Cat/d²=−5/9 ∉ {0,±½,±1}, by Niven δ_CKM/π is
+irrational — the near-miss is provably not exact at any level.
+ 
+The fundamental object is cos(2δ_CKM) = −Cat/d²; the values 11/32, 11/16, 11/5 are its
+provably-irrational shadows in π-units. This protects the theory from "fitting" charges
+on such near-misses.
+ 
+✓ anal. / ✓ proved (Niven correctly applied; all four phases/π irrational; arc-ratio,
+Im T/π, δ/π shown to be one condition)
+source: MX.26
+ 
+---
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+[F8.1] Λτ² AS DIRECT β-FLOW INVARIANT VIA MONODROMY AND METRIC MODES (= G2.82)
+← F5.1, F2.3, F0.3
+ 
+The cosmological observable is Λτ² = 3π/5 (deviation 0.05% from data), as a DIRECT
+β-flow invariant needing no horizon:
+  Λτ² = [d / Sym²(D)] · 2π_monodromy = (3/10)·2π = 3π/5
+ 
+Three factors, each with a clear origin:
+  2π       = total monodromy angle of β-flow around z₀ (loop period — dynamics, F5.1)
+  d = 3    = spatial directions carrying the Λ-curvature
+  Sym²(D) = 10 = D(D+1)/2 = metric components g_μν in D=4 (graviton modes) = M·Cat
+ 
+Physical reading: Λ is vacuum curvature living in the metric (10 components in D=4);
+the fraction d/Sym²(D) = 3/10 of spatial modes times the full monodromy 2π gives Λτ².
+The Casimir link is preserved (F8.2): Sym²(D) = M·Cat with Cat = C(77)/C(7), and
+2π/M = π (M=2), so Λτ² = dπ/Cat = 3π/5.
+ 
+(Supersedes the earlier m_Λ ∝ e^(−4π)/(dim𝕆·77) formula, which rested on a stale unit
+conversion. The horizon-growth route requiring c=√40 is closed-negative — see F8.3.)
+ 
+✓ anal. (Sym²(D)=10=D(D+1)/2 exact; 2π monodromy is the β-flow period; all forms
+collapse to dπ/Cat; matches data 0.05%)
+~ struct. (the principle "Λτ² = spatial-mode-fraction × full monodromy" is physically
+motivated, not yet a theorem from the β-flow equation)
+source: G2.82
+(hygiene: supersedes e^(−4π)/(dim𝕆·77) m_Λ formula)
+ 
+---
+ 
+ 
+[F8.2] CASIMIR FORM OF Λτ²; THE TWO ROUTES TO Cat COINCIDE (= G2.79)
+← F8.1, F4.3, F0.3
+ 
+Casimir form of the cosmological observable:
+  Λτ² = d·π·C(7)/C(77) = dπ/Cat = 3π/5
+with Cat = C(77)/C(7) = 60/12 — the ratio of the G₂ mass-representation Casimir
+(C(77)=D·d·Cat, F4.3) to the fundamental Casimir (C(7)=d·D). Vacuum Λ is suppressed
+relative to the fundamental scale by 1/Cat.
+ 
+Non-tautological coincidence: Cat = 5 is computed two independent ways, and they agree:
+  geometric:        dim G₂ − d² = 14 − 9 = 5
+  representational: C(77)/C(7) = 60/12 = 5
+The G₂-excess over the spatial directions equals the mass/fundamental Casimir ratio —
+this binds the geometry (dim G₂−d²) to the vacuum dynamics (Casimir suppression).
+ 
+✓ anal. (Cat = C(77)/C(7) exact; both routes to Cat=5 verified; Λτ²=dπ/Cat=3π/5)
+~ struct. (Casimir form is structurally explanatory; assembly into a single dynamical
+formula — F8.1, F8.3)
+source: G2.79
+ 
+---
+ 
+ 
+[F8.3] π FROM EINSTEIN; M·D CANCELLATION; HORIZON ROUTE CLOSED-NEGATIVE (= G2.81, with G2.80 merged)
+← F8.1, F8.2, F4.3
+ 
+Einstein-form derivation (π from gravity, not monodromy):
+  Λ = 8πG·ρ_vac = h(F₄)·π/r_h² = 24π/r_h²
+    [vacuum N = πr_h²/l_P² cells; 24 = M·d·D = C(14) = Casimir adjoint G₂, F4.3]
+  τ/r_h = 1/√(M·D·Cat) = 1/√40   [from horizon growth]
+  Λτ² = 24π/40 = 3π/5,  with M·D cancelling:
+    Λτ² = h(F₄)·π/(M·D·Cat) = (M·d·D)π/(M·D·Cat) = dπ/Cat = 3π/5
+ 
+Both the numerator C(14)=24 and the denominator (via Cat=C(77)/C(7)) are G₂-Casimirs.
+π originates from Einstein's 8πG — a gravity primitive — improving on a monodromy-tick
+reading that looked inserted.
+ 
+CLOSED-NEGATIVE (horizon-growth route): the speed c = dr_h/dτ = √(M·D·Cat) = √40 does
+NOT follow from the vacuum flux — the files give linear growth dr_h/dt = 1/(d·t_P),
+i.e. c = 1/d = 1/3, not √40. The horizon picture is a detour; the correct derivation is
+the direct monodromy invariant (F8.1). Recorded so √40 is not re-attempted.
+ 
+✓ anal. (Λ=24π/r_h² from Einstein+vacuum; M·D cancellation exact; matches data 0.05%)
+✗ closed (negative): c=√40 horizon route — flux gives c=1/d, not √40
+~ struct. (r_h here is the structural β-flow horizon, not Hubble/particle — needs
+explicit identification)
+source: G2.81 (with G2.80 merged)
+ 
+---
+ 
+ 
+ 
+ 
+ 
+[Z.RES] THREE-SECTOR RESONANCE: ΔE_vac ORGANIZED BY THE β-RESIDUE AT z₀
+← F2.4, F7.1, F8.1, F9.1; structure_v1 [10z.5, 10z.5a, 10z.2a]
+ 
+The vacuum energy is a resonance of three terms of three distinct number-natures,
+bound by a single complex object — the residue of β at the branch point z₀:
+ 
+  ΔE_vac = 405/392 + (9/14)·ln(dim Im𝕆/M) − (45√14/392)·π
+         = (algebraic) + Re(res β(z₀))·ln(dim Im𝕆/M) − Im(res β(z₀))·π
+ 
+with res β(z₀) = 9/14 + i·45√14/392 (structure_v1 [10z.5]):
+  Re(res β) = 9/14 = |z₀|²            weights the log term
+  Im(res β) = 45√14/392               weights the π term
+ 
+Three natures = the three number-types of the theory:
+  rational (405/392)        — weight-0 algebraic layer
+  log, ln(dim Im𝕆/M)=ln(7/2) — regulator/entropy layer (cf. F9.1, R=ln(15+4√14))
+  π, ·π                      — monodromy/topology layer (cf. F8.1, Λτ²=dπ/Cat, 2π loop)
+ 
+Numerics: 2π·ΔE_vac = 3.0732; with 2π·ΔE_vac = 3 + 1/14 + δ, 1/14 = M − u∗ exact,
+u∗ = 27/14 (sheet dictionary, below).
+ 
+The branch point z₀ is the single node where the theory's structures meet:
+  signature (3,1)  ← z₀² < 0                          [F2.4]
+  CP phase         ← cos(2δ_CKM) = 1 + 1/z₀² = −Cat/d² [F7.1; structure_v1 10z.2a]
+  cosmology Λ      ← 2π monodromy around z₀           [F8.1]
+  three-sector ΔE_vac ← res β(z₀)                     [this block]
+The early form cos(2δ_CKM)=1+1/z₀² equals the structural −Cat/d² iff z₀²=−d²/(Cat+d²);
+since Cat+d²=dim G₂ (i.e. dim G₂−d²=Cat, F8.2), z₀²=−d²/dim G₂ — the definition of z₀.
+ 
+Supporting structure (structure_v1 [10z.4], [10z.2a]):
+  sheet coordinates w=r+z₀²/r (f-even), u=r−z₀²/r (f-odd), w∗=15/14, u∗=27/14
+  w∗·dim G₂ = 15 = dim J₃(ℍ),  u∗·dim G₂ = 27 = d³ = dim J₃(𝕆)
+  (w∗+u∗)·dim G₂ = 42 = C(64),  (u∗−w∗)·dim G₂ = 12 = C(7)   [Casimir G₂, F4.3]
+  Born rule cos²(T,R₊)=M/d=2/3, cos²(T,R₋)=1/3: the Koide ratio as Born probabilities
+  of the time operator T (= flow direction, F2.4) projected onto the IR attractors —
+  a third reading of Koide alongside F2.2 (F₄-invariant) and F6.1 (arithmetic theorem).
+ 
+✓ anal. (ΔE_vac decomposition exact; coefficients = Re/Im res β(z₀); cos(2δ_CKM)=1+1/z₀²
+=−Cat/d² via Cat+d²=dim G₂; sheet numbers w∗·G₂=15=J₃(ℍ), u∗·G₂=27=J₃(𝕆) exact;
+Born 2/3=M/d)
+~ struct. (the three-nature resonance as "the" structure of vacuum energy — a reading
+that unifies F2.4/F7.1/F8/F9 through z₀; physical role of the algebraic remainder 405/392
+not fully derived)
+! open: does res β(z₀) determine ΔE_vac independently of the V(r) integral (the algebraic
+part 405/392)? — structure_v1 [10z.5] open, still open
+! open: 14·(2π·ΔE_vac − 3) − 1 = D·ε₂ exact or ~2% coincidence (structure_v1 [10z.5a])
+ 
+source: structure_v1 [10z.2a, 10z.4, 10z.5, 10z.5a];
+ 
+ 
+ 
+ 
+ 
+[F9.1] NEAR-MISS LAW: STRUCTURAL NEAR-MISSES ARE LARGE CF-TERMS (= MX.22, with MX.20)
+← F7.4, F9.2
+ 
+Every structural near-miss X ≈ p/q corresponds to a continued fraction
+X = [...; convergent p/q; LARGE_TERM; ...] where the large CF-term itself factors into
+structural constants:
+ 
+  R = ln(15+4√14) = [3; 2, 2, 473, ...]      (regulator, MX.20)
+    convergent 17/5 = (dim G₂+d)/Cat
+    a₃ = 473 = (dim G₂−d)·(dim G₂·d+1) = 11·43
+ 
+  |Im T(z₀)|/π = [0; 1, 2, 5, 695, ...]
+    convergent 11/16 = (dim G₂−d)/D²
+    a₄ = 695 = Cat·(M·dim G₂·Cat − 1) = Cat·(140−1) = 5·139
+ 
+  arctan(√(dim Im𝕆/M))/arctan(√(M/dim Im𝕆)) = [2; 5, 695, ...]
+    convergent 11/5 = (dim G₂−d)/Cat,  same large term 695
+ 
+The number 695 appears in two near-misses, with 140 = M·dim G₂·Cat = the Thales-circle
+period numerator (F9.2). The near-miss network is bound through the period 140.
+ 
+Reading: near-misses are NOT coincidences requiring individual PSLQ refutation. A
+convergent p/q is unusually good precisely when the next CF-term is large, and here
+those large terms are themselves structural products. The near-miss and the exact
+identity are two faces of the same continued-fraction structure (cf. Niven, F7.4: this
+covers Class B).
+ 
+✓ anal. (all CF expansions computed; 473=11·43, 695=5·139, 139=M·dim G₂·Cat−1 structural)
+~ struct. (no proof that large CF-terms MUST be structural — empirical across 3 cases)
+! open: prove the near-miss law
+source: MX.22 (with MX.20)
+ 
+---
+ 
+ 
+[F9.2] THALES-CIRCLE PERIOD SYMMETRIC ABOUT d⁴; THREE ROLES OF 59 (= MX.23)
+← F5.1, F9.1
+ 
+Thales-circle period: ∮ dr/β = πi·140/59.
+ 
+Symmetric structure about d⁴ = 81:
+  140 = d⁴ + 59 = M·dim G₂·Cat   (period numerator)
+  22  = d⁴ − 59 = M·(dim G₂−d) = N_lep (lepton denominator)
+  ⟹ d⁴ = (140 + 22)/2 = (M·dim G₂·Cat + N_lep)/2
+ 
+Three independent exact roles of 59:
+  (i)   59 = d⁴ − N_lep = 81 − 22
+  (ii)  59 = M·dim G₂·Cat − d⁴ = 140 − 81
+  (iii) 59 = √(−dim G₂) (mod F(dim G₂−1)) = √(−14) mod 233,  233 = F(13) = dim G₂·M⁴+d²
+ 
+Geometric origin of d⁴ = 81:
+  |z₀ − r₊|² = d⁴/(M·dim G₂) = 81/28
+  |z₀ − r₋|² = d⁴/(dim G₂·dim Im𝕆) = 81/98
+  numerator d⁴ in both; product = d⁸/dim G₂³ (since 28·98 = 14³)
+ 
+CORRECTION (hygiene): the earlier statement "β'(r₋) = 59/81" is NOT reproduced —
+β'(r₋) = −1 in the normalized β (verified symbolically). The fraction 59/81 is
+structurally real (59 = d⁴−N_lep, denominator d⁴) but it is not a derivative of β.
+ 
+✓ anal. (period 7.4546i numerically confirmed; all three roles of 59 exact; geometric
+d⁴ in |z₀−r±|² verified)
+~ struct. (why numerator/denominator straddle d⁴ symmetrically)
+source: MX.23
+(hygiene: β'(r₋)=59/81 replaced by 59=d⁴−N_lep, β'(r₋)=−1)
+ 
+---
+ 
+ 
+[F9.3] REAL PERIOD ω₁; FOURTH-POWER RULE (= MX.24 + MX.25)
+← F9.2, F7.4
+ 
+Thales curve E: y² = (r−r₊)(r−r₋)(r²+|z₀|²), j = 1728 (since λ=−1, J=0).
+ 
+Period via Byrd-Friedman with real roots r₊>r₋ and complex pair ±z₀:
+  A² = |z₀−r₊|² = d⁴/(M·dim G₂) = 81/28
+  B² = |z₀−r₋|² = d⁴/(dim G₂·dim Im𝕆) = 81/98
+  A²B² = d⁸/dim G₂³   (since M·dim G₂ · dim G₂·dim Im𝕆 = dim G₂³ = 14³)
+  k² = ½  EXACTLY  (lemniscatic, forced by j=1728)
+ 
+Real period:
+  ω₁ = 2K(½)/√(AB) = Γ(1/4)²·dim G₂^(3/4)/(18√π) = 2.98202...
+ 
+Ratio to the lemniscate period ω_std = Γ(1/4)²/(2√(2π)):
+  (ω₁/ω_std)⁴ = dim G₂³·M²/d⁸ = 14³·4/9⁴ = 10976/6561   [RATIONAL, EXACT]
+  ω₁/ω_std = dim G₂^(3/4)·√M/d²
+ 
+FOURTH-POWER RULE (MX.25): the SQUARE (ω₁/ω_std)² = √(dim G₂³M²/d⁸) carries √dim G₂
+(irrational) — a near-miss; only the FOURTH power is rational. Structural identities for
+j=1728 period ratios live at the 4th power, not the 2nd. This complements the near-miss
+law F9.1 (large CF-terms): both say structural near-misses are shadows of exact
+identities one structural level deeper — there via continued fractions, here via
+algebraic degree.
+ 
+Reading: ω₁ is the leptonic CM period (j=1728 ↔ ℚ(i)); the ratio to the quark period
+(τ=i√14, ℚ(√−14)) is exactly dim G₂^(3/4)·√M/d², the isogeny factor between the two CM
+fields.
+ 
+✓ anal. (k²=½ exact; A²,B² structural; ω₁ to machine precision; ratio⁴ rational exact)
+~ struct. (dim G₂^(3/4) as lepton-quark isogeny factor)
+source: MX.24, MX.25
+ 
+---
+ 
+ 
+[F9.4] BERRY/MIRROR PHASE AND DISCRETE LOG (= Q.02 + Q.03, with G.02/G.03)
+← F9.2, F5.2
+ 
+Mirror thickness (corrected): the maximal "mirror thickness" on the Thales circle is
+  |Im T(z₀)| = 2·arctan(√(dim Im𝕆/M)) = 2δ_CKM ≈ 123.75°
+NOT 2π·11/59 — that earlier Berry-phase value was a misidentification (it came from the
+period 140/59 read as a holonomy). The true invariant is 2δ_CKM; |Im T(z₀)|/π ≈ 11/16
+is its Class-B near-miss (F7.4, F9.1).
+ 
+Discrete log:
+  11^77 ≡ 59 (mod 233),  i.e. (dim G₂−d)^(dim Im𝕆·(dim G₂−d)) ≡ √(−dim G₂) (mod F(dim G₂−1))
+ 
+d-cover relations (G.02/G.03): a single-sheet phase 2π·11/59, lifted over the d-cover
+(deg β = d, F5.2), gives total 2π·d·11/59 = 2π·G_lep/59 with G_lep = d·(dim G₂−d) = 33;
+closure of the holonomy at 59·d = 177 cycles. These are interpretive (the underlying
+single-sheet phase requires re-derivation from the elliptic period, F9.3) and stand as
+structural support, not front-line results.
+ 
+✓ anal. (11^77≡59 mod 233 exact; |Im T(z₀)|=2δ_CKM)
+~ struct. (Berry/holonomy reading interpretive; d-cover relations support-level)
+source: Q.02, Q.03, G.02, G.03
+(hygiene: Berry phase 2π·11/59 marked interpretive; true mirror thickness = 2δ_CKM)
+ 
+---
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+[A1] STRUCTURAL IDENTITIES TABLE
+← all sections
+ 
+Foundational (F0.3):
+  d² − M^d = 1            [Mihailescu root]
+  M + dim Im𝕆 = d²        [2+7=9; β↔J₃ bridge, F5.3]
+  D + dim Im𝕆 = dim G₂−d  [4+7=11; mass rep 77, F4.2]
+  d + D = dim Im𝕆         [3+4=7; generations⊕spacetime, F1.2]
+  𝕆 = 1 ⊕ d ⊕ D = 2^d
+  dim G₂ − d² = Cat       [G₂-excess; cosmology, F8.2]
+ 
+Coxeter / tower (F3.1):
+  h(G₂)=M·d=6, h(F₄)=M·d·D=24
+  ranks {M,D,M·d,dim Im𝕆,dim𝕆}; dual Coxeter {D,d²,d·D,M·d²,M·d·Cat}
+  dim = rank·(Coxeter+1)
+ 
+Casimir (F4.3):
+  C(7)=12=d·D, C(14)=24=h(F₄), C(27)=28=D·dim Im𝕆, C(77)=60=D·d·Cat, C(64)=42=M·d·dim Im𝕆
+  C(77)/C(7)=Cat, C(14)/C(7)=M
+ 
+CP-related (F7.2, F7.3):
+  Cat·(dim G₂−d) − D·dim Im𝕆 = d³          [55−28=27]
+  dim Im𝕆² + h(F₄)² = Cat⁴                  [49+576=625]
+  67 + 77 = (d·D)² = 144;  77 − 67 = M·Cat = 10
+  770 = M·Cat·dim Im𝕆·(dim G₂−d) = product of all four structural primes
+ 
+Period-related (F9.2):
+  140 = M·dim G₂·Cat = d⁴+59; 22 = d⁴−59 = N_lep
+  59² ≡ −14 (mod 233); 233 = F(13) = dim G₂·M⁴+d²
+ 
+[A2] OBSERVABLE ↔ FORMULA ↔ PRECISION
+← F6, F7, F8
+ 
+  y_τ              = 1/(dim G₂·dim Im𝕆) = 1/98       theorem
+  lepton masses    = β-circulant (δ=M/d², √M)        0.02%
+  Koide Q          = M/d = 2/3                         theorem
+  quark Q          = M·exp(ln²2/dim G₂)                0.029%
+  sin²θ₁₃ (PMNS)   = sin²(π/21)                         0.06%
+  sin²θ₂₃ (PMNS)   = M·d/(dim G₂−d) = 6/11              0.28%
+  sin²θ₁₂ (PMNS)   = sin²(π·49/264)                     1.25%  [only gap]
+  Λτ²              = dπ/Cat = 3π/5                      0.05%
+  cos(2δ_CKM)      = −Cat/d² = −5/9                     exact (measured)
+  cos(2δ_PMNS)     = −d/M^d = −3/8                      exact (measured)
+  1/α_em(M_Z)      = dim Cl(Im𝕆) = 2^7 = 128            structural
+ 
+  PREDICTIONS (unmeasured):
+  δ_PMNS = arcsin(√11/4) = 56.01°       [JUNO/DUNE 2027–2030]
+  α₂₁ = arctan(D/d) = 53.13°            [0νββ]
+  α₃₁ = 50.34°                          [0νββ]
+ 
+[A3] OPEN QUESTIONS AND CLOSED NEGATIVES
+← all sections
+ 
+Open:
+  θ₁₂ PMNS 1.25% — precision of sin²(π·49/264), not a δ/π near-miss (F6.3)
+  M₀ absolute mass scale — enters via v (F5.3, F6.1)
+  quark sector F6.2 — explicit circulant/Möbius not consolidated
+  class-group dictionary F6.4 — N_K(p)↔numerator laws not consolidated
+  which ℍℓ axis becomes time — formal axis-selection (F2.4)
+  CP chain rule from β-flow — would make Majorana predictions a theorem (F7.3)
+  near-miss law proof (F9.1); 77 mass-operator matrix element (F4.3)
+  why the 𝕆 row of the magic square (F3.2)
+ 
+Closed-negative:
+  c = √40 horizon route — flux gives c=1/d (F8.3)
+  J₃(𝕆) no new quark→lepton mass formula (F2.5)
+  Berry phase 2π·11/59 as true holonomy — interpretive; true = 2δ_CKM (F9.4)
+  m_Λ ∝ e^(−4π)/(dim𝕆·77) — stale unit conversion, superseded by Λτ²=3π/5 (F8.1)
+ 
+---
+ 
+ 

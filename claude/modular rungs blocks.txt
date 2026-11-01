@@ -1,0 +1,227 @@
+MODULAR POINTS ON THE RUNGS; ONE GENERATION ON s = 7, THREE ON P^1(Z/14); THE WIDTH FORMULA OUT OF SAMPLE
+Session 2026-09-24, second part. Continues LAD, EPI. Block numbers provisional: LAD.13-LAD.18,
+EPI.25. All statements computed (exhaustive enumeration over SL(2, F_s), PDG API 2026) or proved;
+hypotheses are marked T? and struct.
+ 
+ 
+=== SERIES LAD ===
+ 
+[LAD.13] T — THE THREE RUNGS ARE THE THREE SPLITTING TYPES OF ST; S IS FREE ON EVERY RUNG
+<- [LAD.05], [LN.28], [LN.34], [FLW.19]
+PSL(2,Z) = <S> * <ST> reduces to the lens group PSL(2, F_s) acting on the lens set P^1(F_s).
+A Moebius map with matrix A fixes the roots of c z^2 + (d - a) z - b, of discriminant (tr A)^2 - 4:
+  S = ((0,-1),(1,0)),  tr 0, disc -4:  1 + (-1/s) fixed lenses;
+  ST = ((0,-1),(1,1)), tr 1, disc -3:  1 + (-3/s) fixed lenses, one at s = 3;
+  T = ((1,1),(0,1)),   tr 2, disc 0:   exactly one fixed lens, the cusp inf.
+On the ladder s = 4k - 1:
+  s = 3 (mod 4) for every k, so S fixes no lens on any rung: the elliptic point i, the fixed point
+  of the deck transformation and of the exceptional-point monodromy [FLW.19], never reduces to a lens;
+  s = k - 1 (mod 3), so k = 1, 2, 3 run once through the three classes: s = 3 ramified, s = 7 split,
+  s = 11 inert in Q(sqrt-3), and ST fixes 1, 2, 0 lenses.
+Cycle types on P^1(F_s):
+  s = 3:  S [2,2],   ST [1,3],      T [1,3]
+  s = 7:  S [2^4],   ST [1,1,3,3],  T [1,7];   ST fixes {2, 4}
+  s = 11: S [2^6],   ST [3^4],      T [1,11]
+  controls s = 5: S fixes {2, 3}, ST free;  s = 13: S fixes {5, 8}, ST fixes {3, 9}.
+At s = 7 the fixed lenses of ST are the roots of z^2 + z + 1, the primitive cube roots of unity
+{2, 4}: the reduction of the elliptic point rho modulo the two primes above 7 in Z[rho].
+The bound k <= 3 of LAD.05 is one full period of the splitting type in k: each Frobenius class of
+Q(sqrt-3) occurs on exactly one rung.
+In the character fields Q(sqrt-s) of the Weil representations [LN.28] the three rung primes form a
+cyclic Latin square of splitting types:
+  Q(sqrt-3):  3 ram,   7 split, 11 inert
+  Q(sqrt-7):  3 inert, 7 ram,   11 split
+  Q(sqrt-11): 3 split, 7 inert, 11 ram.
+For primes = 3 (mod 4), (-a/b) = (b/a), so "b splits in Q(sqrt-a)" means b is a residue mod a.
+Consecutive entries are forced by the square step: s_{k+1} = s_k + D, so s_{k+1} is congruent to
+D = M^2 modulo s_k. The closure
+(3/11) = +1 follows from 11 = 3 (mod 8). About 30 percent of triples of primes = 3 (mod 4) are
+cyclic in this sense, so the square is structure, not evidence.
+symbolic (discriminants, reciprocity); comp. (cycle types by enumeration).
+ 
+[LAD.14] T — A COLOUR TORUS COMPATIBLE WITH ISOSPIN EXISTS ONLY ON THE MIDDLE RUNG
+<- [LAD.13], [LN.31], [LN.33], [LN.35]
+Charge classes on P^1(F_s) as in LN.31: nu = inf, e = 0, u = quadratic residues, d = non-residues.
+An element of order 3 preserving the four classes fixes inf and 0, hence is a diagonal torus
+m -> lambda m with lambda a square of order 3 in F_s^*. It exists iff 3 | s - 1, and multiplication
+by a square preserves the Legendre classes, so it then preserves all four.
+Exhaustive over PSL(2, F_s):
+  s = 3:  8 elements of order 3, one fixed lens each, none preserves the classes;
+  s = 7:  56 elements, two fixed lenses each, exactly 2 preserve them (t and t^-1 of LN.31);
+  s = 11: 110 elements, no fixed lens, none;
+  controls s = 5: none; s = 13: 2 (4 quark triplets); s = 19: 2 (6 quark triplets).
+Where it exists the torus has two colour singlets (nu, e) and (s - 1)/3 triplets, half up-type
+and half down-type. One u triplet and one d triplet, (s - 1)/3 = 2, occurs only at s = 7.
+Among the rungs a full generation nu, e, u x3, d x3 with colour inside the lens group therefore
+sits on k = 2 alone, and the lepton lenses are its colour singlets, the reductions of rho [LAD.13].
+This fixes the rung of the generation without LN.30: the one remaining choice named in LAD.08 is
+replaced by the charge rule of LN.31 together with the requirement that colour act inside the
+lens group.
+proof; comp. (exhaustive over SL(2, F_s)).
+ 
+[LAD.15] T? — ONE GENERATION ON ONE RUNG: delta_PMNS = pi + delta_CKM AND delta_PMNS = 5 pi/4 + theta_12/2
+<- [LAD.14], [LAD.12], [LN.23], [LN.35], [FLW.05], [FLW.18]
+struct. hypothesis: a sector takes its flavour rung from the lens set that carries it. By LAD.14
+the whole generation is carried by s = 7, so leptons and quarks share k = 2.
+Source of the sign: in the Weil representation on C^7 = C^4 (even) + C^3 (odd), W(S) = iF,
+W(S)^2 = -P. The lepton lenses nu, e are delta_0 and e_0, both even, and W(S)^2 = -1 on their span;
+the colour triplet lies in the odd half, where W(S)^2 = +1 [LN.35]. The central sign e^{i pi}
+that LN.23 took from the ternary Golay code at s = 11 is present on the middle rung as the
+spinorial sign of the lepton doublet. S is the monodromy of one encircling of the exceptional
+point [FLW.19] and its fixed point i reduces to no lens [LAD.13]; its only discrete trace is this
+sign. The lepton phase exceeds the quark phase by the phase of two encirclings.
+Consequences:
+  delta_CKM = arctan e^{chi_2} = 61.874 deg,  delta_PMNS = pi + arctan e^{chi_2} = 241.874 deg,
+  delta_PMNS - delta_CKM = pi  (a relation between two measured phases, delta_CKM ~ gamma);
+  sin^2 theta_12 = tanh^2 chi_2 = 25/81 becomes an own-rung quantity, and LAD.12 disappears;
+  with FLW.18, delta_PMNS = 5 pi/4 + theta_12/2 identically in chi: from JUNO + global
+  theta_12 = 33.740 +- 0.453 deg, delta_PMNS = 241.87 +- 0.23 deg, with J_PMNS < 0.
+Data: NuFIT 6.0 NO with SK 212 (+26/-41) deg, +1.15 sigma; IO 274 (+22/-25), -1.3 sigma.
+gamma: LHCb combination 62.8 +- 2.6 deg, BESIII + LHCb joint 71.3 +- 5 deg, LHCb B -> D(KS h h) h
+68.1 +- 6.7 deg, PDG 2026 66.4 (+2.7/-2.8) deg; indirect fits without direct gamma: UTfit
+64.9 +- 1.4 deg, CKMfitter 66.29 (+0.72/-1.86) deg, which lie 2.2 and 2.4 sigma above 61.87 deg and
+1.0 and 1.5 sigma above the ceiling of LAD.04. The relation predicts delta_PMNS = 242.8 +- 2.6 deg
+from the LHCb combination.
+The rung values pi + delta_k = 240, 241.874, 242.425 deg differ by 2.4 deg, below the resolution
+of DUNE and Hyper-K; what they test is the window pi + [60, 63.435) deg and sign(J_PMNS) < 0.
+The ceiling 63.435 deg of LAD.04 applies to gamma and to delta_PMNS - pi alike.
+struct.
+ 
+ 
+[LAD.16] T — THE QUARK LEVEL IS THREE COPIES OF THE LENS SET: P^1(Z/14) = P^1(F_2) x P^1(F_7)
+<- [LAD.13], [LAD.14], [LN.31]
+Gamma_0(14)\SL(2,Z) = P^1(Z/14): 24 points, the index of Gamma_0(14). By the Chinese remainder theorem
+  P^1(Z/14) = P^1(F_2) x P^1(F_7),   24 = 3 x 8,
+and SL(2,Z) acts through PSL(2, Z/14) = PSL(2, F_2) x PSL(2, F_7) = S3 x PSL(2,7), order 1008.
+The factor P^1(F_7) is the lens set of LN.31, one left-handed generation. The factor P^1(F_p), p = 2,
+has p + 1 = 3 points, permuted by S3 = PSL(2, F_2), which commutes with the lens group.
+Reductions mod 2: S is the transposition fixing 1, T the transposition fixing inf, ST a 3-cycle
+(2 is inert in Q(sqrt-3)). The modular element ST acts on 3 x 8 as a 3-cycle of the copies times the
+colour torus on each copy; S as a transposition of two copies times the lens involution.
+Other rungs: k = 1, N = 3, P^1(F_3), one copy; k = 3, N = 33, P^1(F_3) x P^1(F_11) = 4 x 12. The copy
+count p + 1 is 3 on the middle rung only.
+symbolic (CRT).
+ 
+[LAD.17] T — THE GOLAY CODE ON P^1(Z/14) FROM THE sigma-PAIR OF HAMMING CODES
+<- [LAD.16], [LN.15], [LN.17], [LN.31], [LN.33]
+H, Hbar: the extended quadratic-residue and non-residue codes [8,4,4] on the lens set, spanned by the
+translates of {1,2,4} and of {3,5,6} and extended by parity. They are the two Steiner systems
+S(3,4,8) of LN.31, exchanged by sigma; H meet Hbar = {0, 1}; Aut H = AGL(3,2) of order 1344 with
+translation group T_H; Aut H meet Aut Hbar = PSL(2,7).
+Turyn:
+  G = {(a + x, b + x, a + b + x) : a, b in H, x in Hbar}
+has 4096 words with weight distribution 1, 759, 2576, 759, 1: G is the extended binary Golay code.
+Its three blocks are octads forming a trio, indexed by the nonzero vectors a, b, a + b of F_2^2, that
+is by P^1(F_2). PSL(2, Z/14) acts on G, the lens group diagonally and S3 by permuting blocks. Octads
+meet the trio as (8,0,0) three times, (4,4,0) 84 times, (4,2,2) 672 times.
+Uniqueness. The permutation module F_2^24 of PSL(2, Z/14) on P^1(Z/14) has exactly 36 invariant
+subspaces. Four have dimension 12, and all four are self-dual: H+H+H and Hbar+Hbar+Hbar, with
+minimum weight 4 and 42 words of weight 4, and G and its sigma-image, the Turyn code with H and Hbar
+exchanged, with minimum weight 8. The Golay code is therefore the unique PSL(2, Z/14)-invariant
+self-dual code on P^1(Z/14) with minimum distance 8, up to sigma; the only alternative is three
+unglued copies of the Hamming code.
+Contrast, level 33: the image of SL(2,Z) on P^1(Z/33) = P^1(F_3) x P^1(F_11) is A4 x PSL(2,11), the
+binary permutation module F_2^48 has 32 invariant subspaces, six of dimension 24, and none of them is
+self-orthogonal. A binary self-dual structure exists on the quark level only, in line with the
+alphabet F_p of LN.15 (p = 2 on the quark rung).
+Trio stabiliser in Aut G = M24: 2^6:(S3 x PSL(2,7)), order 64512. The normal 2^6 is the set of triples
+of T_H-translations with product 1 (64 of the 512 triples preserve G; no nontrivial triple of
+T_Hbar-translations does). The isospin flip c of LN.31 (inf <-> 0, 1 <-> 3, 2 <-> 6, 4 <-> 5) lies in T_H.
+In M24 the centraliser of the diagonal lens group is S3 and its normaliser is S3 x PSL(2,7) =
+PSL(2, Z/14).
+Complements to 2^6 in 2^6:PSL(2,7) form four classes: the diagonal lens group, transitive on every
+block and S3-invariant; and three classes transitive on one block and fixing a point on the other two,
+each invariant under one transposition. No class fixes a point on all three blocks.
+The colour torus fixes exactly six of the 24 points, nu and e on each block, and cycles the other
+eighteen in six triplets. Its centraliser in the trio group is Z3 x S4, with
+S4 = {1, (c,c,1), (c,1,c), (1,c,c)} : S3.
+comp. (GAP 4.12: M24, trio stabiliser, complement classes, centralisers, normaliser, MeatAxe
+submodule lattice; Python: code and weights).
+ 
+[LAD.18] T? — THE THREE GENERATIONS ARE THE P^1(F_2) FACTOR OF THE QUARK LEVEL
+<- [LAD.14], [LAD.16], [LAD.17]
+struct. hypothesis: the three generations are the three points of P^1(F_p) on the generation rung,
+n_gen = p + 1 = 3, and the Golay code G is the structure that binds them.
+Consequences inside the construction, none of them put in:
+  the family symmetry S3 = PSL(2, F_2) is the full commutant of the generation-blind lens group in M24;
+  a generation-blind copy of PSL(2,7) must be the transitive (lens) one; the point-fixing action of
+  LN.31 can hold on at most two generations at once;
+  the colour torus fixes the six left-handed leptons of three generations and nothing else;
+  the lens element S = colour transposition x isospin flip [LN.33] acts on all generations alike, while
+  the bare isospin flip c enters the code group only in pairs of generations, (c,c,c) not being an
+  automorphism of G;
+  the modular S acts on the generations as the transposition fixing one of them, a residual Z2 that
+  exchanges two generations and fixes the third.
+The generation set on the flow curve. P^1(F_2) = Gamma_0(2)\SL(2,Z) is canonically the set of nonzero
+2-torsion points of an elliptic curve, and for a quartic model these are the three ways of splitting
+its four roots into two pairs. For the flow curve y^2 = (r - r+)(r - r-)(r^2 + |z0|^2), with
+cross-ratio -1 and j = 1728 [Z.89], the three generations are
+  {r+, r-} | {z0, -z0},   {r+, z0} | {r-, -z0},   {r+, -z0} | {r-, z0},
+the family group S3 is the anharmonic group, and both the complex multiplication by i (the element S
+fixing tau = i, a 4-cycle r+ -> z0 -> r- -> -z0 on the roots) and complex conjugation fix the first
+splitting (attractors against branch points) and exchange the other two. The residual Z2 is a
+generalised CP: conjugation combined with the exchange of two generations. Imposed on the lepton
+mass matrix it would be the mu-tau reflection (theta_23 = 45 deg, delta_PMNS = +-90 deg), which
+LAD.15 does not satisfy; either the lepton mass matrix does not carry it or LAD.15 fails.
+The count 3 = p + 1 carries no weight by itself. The content is that the sigma-pair of Hamming codes
+already present on the quark lens set generates the Golay code on P^1(Z/14); that among the self-dual
+structures invariant under the level-14 group the Golay code is the only one of maximal distance
+(the alternative being three unglued generations); and that M24 then fixes both the family group and
+the type of the generation-blind group.
+struct.
+ 
+ 
+=== AUDIT ===
+ 
+[EPI.25] R — THE WIDTH FORMULA: GRAMMAR DENSITY AND OUT-OF-SAMPLE DICTATION
+<- [EPI.21], [EPI.10], [Z.79f], [Z.81b], [Z.81d]
+Grammar: Gamma/m = q/(p ln(198)^n), p in {k, C(k+1,2) : k <= 12} + {22, 35, 91, 154},
+q in {1, 2, 3, 4, 9, 27}.
+Coverage of ln(Gamma/m) on [0.003, 0.35] by windows +-2 percent, n = 1: 57.5 percent (109 values,
+median step 3.8 percent); with p restricted to the fourteen values of the Z.79f table, 41.4 percent.
+Empirical: the 50 light hadrons of PDG 2026 outside the table with sigma_Gamma/Gamma <= 0.2 lie
+within 2 percent of a grammar value in 54 percent (full) and 36 percent (restricted) of cases.
+Dictation out of sample. The law of Z.81b depends on (L, J, |S|, I) only; a state sharing them with
+a calibration state inherits its (p, q, n). PDG 2026:
+  K1(1400)   (8,3,1)   99.5 vs 173.9 +- 12.6   -42.8 percent  -5.9 sigma
+  K*(1410)   (10,3,1)  80.2 vs 231.8 +- 21.4   -65.4 percent  -7.1 sigma
+  a2(1700)   (7,3,1)  138.2 vs 378.1 +- 53.4   -63.4 percent  -4.5 sigma
+  K2*(1980)  (11,4,1) 137.1 vs 348.0 +- 38.9   -60.6 percent  -5.4 sigma
+  rho(1450)  -30.7, K*(1680) -69.8, a1(1640) -26.2, K1(1650) -22.0, rho(1700) +30.1 percent.
+0/9 within 2 percent, 0/9 within 20 percent, 8/9 below the measured width. For K1(1400) every q of
+the grammar misses: 33.2, 66.3, 99.5, 132.6, 298.4 MeV, the nearest at -3.3 sigma.
+Domain. K1(1400) meets every criterion of Z.81b: K*(892) pi 94 +- 6 percent, 376 MeV above
+threshold. K1(1270) has no single dominant channel: K rho 53 +- 8, K*(892) pi 18 +- 4,
+K0*(1430) pi 14 +- 8, K omega 9.6 +- 2.1 percent, and its largest, K rho, lies 13 MeV below threshold.
+The threshold criterion of Z.81d does not separate hits from misses: phi(1020) sits 24-32 MeV above
+K Kbar, h1(1415) 24 MeV above K* Kbar.
+Verdict: the formula encodes the calibration states; the dictation does not transfer to states
+with the same quantum numbers, and the free grammar covers 40-60 percent of the axis. EPI.21 is
+closed as a numbers check. The misses are one-sided, too narrow on every excitation but one: the
+formula lacks the phase-space variable.
+comp. (PDG API 2026: masses, widths, branching fractions; grammar by enumeration).
+ 
+ 
+=== CORRECTIONS REQUIRED IN THE CORPUS ===
+ 
+1. Z.81d: "all 16 verified states satisfy it" is false. phi(1020) is 24-32 MeV from its dominant
+threshold and K1(1270) lies below the threshold of its dominant channel.
+2. Z.79f, Z.81b: the K1 entry of the calibration set, K1(1270), has no single dominant channel and
+sits below the threshold of its largest one; the K1 state inside the domain of Z.81b is K1(1400).
+3. EPI.99 floor 1 and EPI.10 ("first sector to survive"): superseded by EPI.25.
+4. LN.23: the central sign has a source on the middle rung (LAD.15), not only at s = 11.
+5. F2 passport of X0(14): "PSL(2, Z/14) = S3 x PSL(2,7): charge stabiliser x generation group".
+In LAD.16-LAD.18 the roles are the other way round: S3 = PSL(2, F_2) permutes the generations and
+PSL(2,7) acts inside each of them.
+6. LN.15, LN.17: the binary Golay code is reached without leaving the quark rung, by the Turyn
+construction from H and Hbar on P^1(Z/14) (LAD.17); "beyond the Galois wall" applies only to its QR
+presentation at s = 23.
+ 
+ 
+=== DEAD ===
+ 
+- Gamma = m q/(p ln(198)^n) as evidence: significance 1e-7..1e-5 of Z.79f and EPI.10, the 16/16
+  count of EPI.19, the 2 percent blanket commitment of Z.79q(4). Out of sample 0/9.
+- The threshold domain hypothesis of Z.81d (>= 70 MeV).
+- Koide as the Gram spectrum of three qubit states with pairwise overlap 1/sqrt2 and Bargmann phase
+  3 delta: prior art (Brannen 2008; arXiv:2605.10245), not a result of the theory.

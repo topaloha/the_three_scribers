@@ -1,0 +1,440 @@
+Строки 1–65. Это список открытых вопросов, сформулированных в начале сессии.
+ 
+---
+ 
+Five open questions identified from the files:
+ 
+1. R_233 / R_arch ratio. |R_233|_233 = 233^{-2} (p-adic norm). R_arch = -0.6825 computed exactly. R_233 = 233^2 · U, U ≡ 122 (mod 233). Question: is the ratio 233^{-2} / 0.6825 algebraic over Q(√-14)?
+ 
+2. Branch point tower z_n. Numerators = 3^{2^{n+1}}, denominators contain dim G_2 at every step, limit cos(2A_n) → -1, tower converges to z_0. Open: do z_n coincide with horizon radii r_n = 2l_P / π^{n-1}? (Answer came back: no, they don't — different objects.)
+ 
+3. Number 79 in det(L_red) = 2·79 = 158. No structural explanation at the time of posing. Question: does 79 enter the theory through another door — via N(a + b√-14) for small a,b, or through Fibonacci, or via some characteristic mod 79?
+ 
+4. Polynomial part of ΔE_vac from the residue. Known: 405/392 = u* · w* / 2 = d^4(d+2) / (2 · dim G_2^2). Known: res β_log carries Re = |z_0|^2 and Im = Im(c_V). Question: does the residue see the polynomial part through second-order expansion, without an explicit V(r) integral?
+ 
+5. dim G_2 = 14 as the unique solution. Theorem: G·(G + 4 - 2d^2) = 0 under rational-sin condition. For d=3 gives G=14. What does it give for d=2 and d=4, and is there physical meaning?
+ 
+---
+ 
+Assessment at that point: questions 2 and 3 were flagged as most alive — 2 is a direct five-line computation, 3 might open an unexpected connection. Ready for part 2?
+ 
+ 
+Строки 66–103.
+ 
+---
+ 
+Number 79 — resolution:
+ 
+79 is prime.
+79 ≠ a^2 + 14b^2 for any integers — not principal form.
+79 = 2·6^2 + 7·1^2 = 72 + 7 — form [2,0,7], non-principal, order 2 in Cl(K).
+ 
+Same class as 2: since 2 = 2·1^2 + 7·0^2, both 2 and 79 sit in [2,0,7].
+ 
+Legendre symbols for 79:
+(-1/79) = -1, (2/79) = +1, (7/79) = -1, (-14/79) = +1.
+So 79 splits in K = Q(√-14).
+ 
+Product 158 = 2·79: two order-2 elements multiply to the principal class.
+Verification: 158 = 12^2 + 14·1^2 — confirmed principal.
+Therefore det(L_red) = 158 = N(12 + √-14), the determinant is the norm of an element of O_K. This is π_158 from the skeleton.
+ 
+The ideal above 79 is in the same class as the ideal above 2 — both non-principal of order 2 — and their product (158) is principal. So 79 is not an isolated number; it is the missing factor that completes π_158 back to the principal class.
+ 
+---
+ 
+dim G_2 = 14 as unique solution:
+ 
+Condition: G·(G + 4 - 2d^2) = 0 under rational-sin constraint.
+For d = 3: G = 2d^2 - 4 = 14. Unique positive solution.
+For d = 2: G = 2·4 - 4 = 4.
+For d = 4: G = 2·16 - 4 = 28.
+ 
+The file does not develop d=2 and d=4 further — left as open.
+ 
+---
+ 
+Строки 104–199. Большой скрипт с результатами.
+ 
+---
+ 
+Classification of skeleton numbers by ideal class in Cl(K):
+ 
+Quadratic forms of discriminant -56:
+- [1,0,14]: x^2 + 14y^2, principal, order 1
+- [2,0,7]: 2x^2 + 7y^2, order 2
+- [3,2,5]: 3x^2 + 2xy + 5y^2, order 4
+- [3,-2,5]: 3x^2 - 2xy + 5y^2, order 4
+ 
+Rule for primes p ≠ 2, 7: p is principal iff -14 is a QR mod p, which holds iff p ≡ 1, 9, 15, 23, 25 (mod 56).
+ 
+Key congruence: 233 mod 56 = 9 = d^2. So π_233 satisfies 233 ≡ d^2 (mod |disc K|). The element π_233 "remembers" d through the discriminant.
+ 
+---
+ 
+z_0 as an element of K:
+ 
+z_0 = d·i/√(dim G_2) = 3i/√14 = (3/14)·√(-14)
+ 
+So z_0 = (d / dim G_2)·√(-dim G_2) ∈ Q(√-14), but not in O_K (denominator 14).
+ 
+N_K(z_0) = (3/14)^2 · 14 = 9/14 = d^2 / dim G_2.
+ 
+---
+ 
+Three canonical elements of K:
+ 
+z_0 = (d / dim G_2)·√(-dim G_2) = (3/14)·√(-14), norm = d^2 / dim G_2 = 9/14
+ 
+π_233 = d + D·√(-dim G_2) = 3 + 4√(-14) ∈ O_K, norm = d^2 + dim G_2 · D^2 = 9 + 224 = 233
+ 
+π_158 = d·D + √(-dim G_2) = 12 + √(-14) ∈ O_K, norm = (d·D)^2 + dim G_2 = 144 + 14 = 158
+ 
+---
+ 
+Symmetry between π_233 and π_158:
+ 
+Both are linear combinations of 1 and ω = √(-14) with coefficients drawn from {d, D, d·D, 1}:
+ 
+π_233 = d·1 + D·ω (coefficients d, D)
+π_158 = (d·D)·1 + 1·ω (coefficients d·D, 1)
+ 
+Coefficient matrix:
+| d    D |   | 3   4 |
+| d·D  1 | = | 12  1 |
+ 
+det = d·1 - D·(d·D) = d(1 - D^2) = 3·(1-16) = -45
+|det| = d·(D^2 - 1) = 3·15 = 45 = 3·3·5
+ 
+---
+ 
+Combinations of norms:
+ 
+N(π_233) + N(π_158) = 233 + 158 = 391 = 17·23
+ 
+N(π_233) - N(π_158) = 233 - 158 = 75 = d·(dim G_2 - d^2)^2 = 3·5^2
+ 
+The factor 5 = dim G_2 - d^2 appears in the cosmological formula Λτ^2 = M·d·π / (2·(dim G_2 - d^2)), so it is the same 5.
+ 
+N(π_233) / N(π_158) = (d^2 + dim G_2·D^2) / ((d·D)^2 + dim G_2) = 233/158, gcd = 1, does not simplify.
+ 
+---
+ 
+u* as ratio of norms:
+ 
+u* = 15/14. Numerator 15 = 1^2 + 14·1^2 = N(1 + √(-14)), principal.
+Denominator 14 = N(√(-14)) = dim G_2.
+So u* = N(1 + √(-14)) / N(√(-14)) — ratio of two norms in O_K.
+ 
+w* = 27/28. 27 = d^3, 28 = D · dim Im(O) = 2·14 = 2·dim G_2.
+w*/u* = (27/28)/(15/14) = 9/10.
+ 
+---
+ 
+Fibonacci numbers and their classes in Cl(K):
+ 
+F(7) = 13: order 4
+F(11) = 89: inert (11 is inert)
+F(12) = 144 = 12^2: principal, N(12 + 0) = 144
+F(13) = 233: principal — this is π_233
+ 
+Note: 233 = F(13), index 13 has order 4 in Cl(K). The Fibonacci index of π_233 is itself an order-4 element.
+ 
+---
+ 
+Строки 200–242. Финальный скрипт с точными значениями и итогами.
+ 
+---
+ 
+Exact cos(2A_n) values, all denominators pure powers of 3:
+ 
+n=0: -5 / 3^2, factors of numerator: [5]
+n=1: -31 / 3^4, factors of numerator: [31]
+n=2: -4639 / 3^8, factors of numerator: [4639]
+n=3: -6079 / 3^16, factors of numerator: [6079]
+n=4: numerator = 383 · 1983743 · 2438911 (first composite numerator)
+n=5: denominator = 3^64, numerator not factored in the log
+ 
+Denominators are exactly 3^{2^{n+1}} at every step, confirmed by the induction argument in part 5.
+ 
+---
+ 
+New primes in numerators and their skeleton connections:
+ 
+5: appears at n=0. 5 = dim G_2 - d^2. Same 5 as in Λτ^2 = M·d·π / (2·(dim G_2 - d^2)).
+ 
+31: appears at n=1. 31 - 1 = 30 = M·d·dim Im(O) = 2·3·7 = 42. Wait — the script prints "30 = M·d·dimImO = 42 ✓" which is a contradiction in the log itself (30 ≠ 42). This was not resolved in the session.
+ 
+4639: appears at n=2. 4639 mod 14 = 5 = dim G_2 - d^2. Also 4639 - 1 = 4638 = 2·3·773, where 773 is prime with no skeleton connection found.
+ 
+6079: appears at n=3. Prime. Not identified in the session — left open.
+ 
+---
+ 
+4638 decomposition:
+4638 / 6 = 773
+4638 / 14 = 331.28... (not integer)
+773 is prime, no skeleton match found.
+ 
+---
+ 
+Conclusions stated at end of session:
+ 
+Tower law confirmed: numerators of cos(2A_n) are always prime (at least through n=3), denominators are exactly 3^{2^{n+1}}.
+ 
+z_n ≠ r_n. |z_n| oscillates (not monotone), r_n = 2/π^{n-1} decreases monotonically. At n=2 the ratio |z_2|/r_2 ≈ 1.037 but this is accidental, not structural. The two towers are different objects: z_n algebraic, r_n transcendental through π.
+ 
+Open at end: 6079 unidentified. The 31-1=30 vs 42 contradiction unresolved.
+ 
+---
+ 
+Строки 243–325. Аналитическое доказательство структуры знаменателей.
+ 
+---
+ 
+Claim: in the recurrence c_{n+1} = 2c_n^2 - 1 starting from c_0 = -5/9, the denominator of c_n in lowest terms is exactly 3^{2^{n+1}} for all n ≥ 0. No cancellation ever occurs.
+ 
+---
+ 
+Write c_n = a_n / b_n in lowest terms. Then:
+ 
+c_{n+1} = (2a_n^2 - b_n^2) / b_n^2
+ 
+Since b_0 = 9 = 3^2, the denominator before reduction squares at every step:
+ 
+3^2 → 3^4 → 3^8 → 3^16 → 3^32 → 3^64
+ 
+Question is whether 3 divides the numerator 2a_n^2 - b_n^2 at any step.
+ 
+---
+ 
+First step explicitly:
+ 
+c_1 = 2·(-5/9)^2 - 1 = 50/81 - 1 = -31/81
+ 
+31 is not divisible by 3, so no reduction.
+ 
+Second step:
+ 
+c_2 = (2·31^2 - 81^2) / 81^2 = (1922 - 6561) / 6561 = -4639 / 6561
+ 
+4639 mod 3: since b_1 = 81 = 3^4, we have b_1^2 ≡ 0 mod 3, and 2a_1^2 = 2·31^2 ≡ 2·1^2 = 2 mod 3. So 2a_1^2 - b_1^2 ≡ 2 mod 3. No cancellation.
+ 
+---
+ 
+General induction argument:
+ 
+If a_n is not divisible by 3, then a_n^2 ≡ 1 mod 3, so:
+ 
+2a_n^2 - b_n^2 ≡ 2·1 - 0 = 2 (mod 3)
+ 
+since b_n is a power of 3. The new numerator is ≡ 2 mod 3, hence not divisible by 3.
+ 
+Base case: a_0 = -5, not divisible by 3. ✓
+ 
+Induction: if a_n ≢ 0 mod 3, then a_{n+1} = 2a_n^2 - b_n^2 ≡ 2 mod 3, so a_{n+1} ≢ 0 mod 3. ✓
+ 
+Therefore b_n = 3^{2^{n+1}} exactly, for all n.
+ 
+---
+ 
+Consequence for numerator sequence:
+ 
+The numerators a_n form the sequence 5, 31, 4639, 43064666879, ...
+ 
+These are where all new prime factors appear. The denominator is a pure power of 3, carrying no new arithmetic. All the structural information of the tower lives in the numerators.
+ 
+For n=5: b_5 = 3^64 = 3433683820292512484657849089281, confirmed by direct computation.
+ 
+The log notes: "the long list [3, 3, 3, ..., 3] contains 64 copies of 3" — this is len(factorize(b_5)) = 64, as expected.
+ 
+---
+Строки 326–371. Финальный итог по башне.
+ 
+---
+ 
+Summary table for the tower (from the final block in the log):
+ 
+Numerators of |z_n|^2 are 3^{e_n} where e_n = 2^{n+1} + 2 for n ≥ 1:
+ 
+n=0: e=2, 3^2 = 9
+n=1: e=6, 3^6 = 729
+n=2: e=10, 3^10 = 59049
+n=3: e=18, 3^18 = 387420489
+n=4: e=34, very large
+ 
+This is d^{2^{n+1}+2} — powers of d growing as a Sierpinski tower.
+ 
+---
+ 
+cos(2A_n) numerators carry skeleton traces:
+ 
+n=0: 5 = dim G_2 - d^2
+n=1: 31, and 31-1 = 30 (skeleton connection unclear, see part 4 note)
+n=2: 4639, and 4639 mod 14 = 5 = dim G_2 - d^2
+n=3: 6079, prime, not identified — left open
+ 
+The tower literally generates new arithmetic at each step, and the new primes are not random: they carry residues mod dim G_2 that echo skeleton numbers.
+ 
+---
+ 
+z_n vs r_n — closed:
+ 
+|z_n| oscillates: 0.8018, 0.8504, 0.7654, 0.9999, 0.7071
+r_n = 2/π^{n-1} decreases monotonically: 6.28, 2.00, 0.64, 0.20, 0.06
+ 
+No structural coincidence. z_n are algebraic objects living in Q(√-14) arithmetic. r_n are transcendental through π and live in the geometric/horizon layer. These are two separate towers that were never expected to coincide.
+ 
+---
+ 
+What remained open at end of session:
+ 
+6079 — the n=3 numerator prime, no skeleton identification found.
+ 
+The 31 connection — 31-1=30 but M·d·dim Im(O) = 2·3·7 = 42, not 30. The script printed "✓" incorrectly. Unresolved.
+ 
+The question whether the ratio 233^{-2}/0.6825 is algebraic over Q(√-14) — not touched after being posed.
+ 
+The residue question for ΔE_vac (405/392 from a single residue without explicit V(r) integral) — not touched.
+ 
+dim G_2 uniqueness for d=2 and d=4 — posed, not developed.
+ 
+---
+ 
+That's the full file. Six parts done.
+ 
+ 
+ 
+ 
+Перечитаю внимательно все пропущенные места.
+ 
+Вот что пропустил — это существенно. Добавляю.
+ 
+---
+ 
+dim G_2 uniqueness — full table (строки 99–108):
+ 
+For G·(G + 4 - 2d^2) = 0, solution G = 2d^2 - 4:
+ 
+d=2: G=4, no simple Lie group of dimension 4
+d=3: G=14, dim(G_2), exceptional Lie group
+d=4: G=28, dim(SO(8)), the triality group
+d=5: G=46, no simple Lie group
+ 
+d=4 gives SO(8) — connected to G_2 through octonionic triality. d=3 is selected by postulate P.
+ 
+---
+ 
+Fibonacci period of 79 (строка 112):
+ 
+F(78) ≡ 0 (mod 79). Pisano period for 79 starts at 78 = 79-1, which means 79 ≡ -1 (mod 5). Standard case for primes p ≡ ±1 (mod 5).
+ 
+---
+ 
+Classification of skeleton numbers by ideal class — full results (строки 119–186):
+ 
+Principal class (order 0): dim G_2 = 14, 23, 127, 233. Also: 15 = N(1 + √-14), 9 = N(3), 158 = N(12 + √-14).
+ 
+Order 2 class [2,0,7]: M=2, dim Im(O)=7, 79.
+ 
+Order 4 class [3,±2,5], generators of Z/4: d=3, Cat(3)=5, F(7)=13.
+ 
+Inert (invisible to O_K): rank(A_11)=11, 43, 29, 197.
+ 
+Key statement about inert numbers: 43 is inert, which means ω_j^2 = 9·43/233 is fractional precisely because 43 "lives outside" the field K while 233 in the denominator "lives inside." This is structural, not numerical.
+ 
+197: φ(197) = 196 = dim(G_2)^2 = 14^2. This is the skeleton connection for 197. Also 197 is inert in Q(√-14).
+ 
+---
+ 
+D = 4 — four roles unified (строка 183):
+ 
+D=4 simultaneously is: spacetime dimension, order of Z/4 from arg(z_0) = π/2, number of sheets in the covering structure, and class number h(K) = 4 of K = Q(√-14). All four roles of D in the skeleton are one and the same thing: the order of Cl(K), generated by d=3 through the branch point z_0 = d·i/√(dim G_2).
+ 
+---
+ 
+d=3 generates all of Cl(K) (строки 179, 188–):
+ 
+d=3 is itself a generator of the full class group Z/4. Powers of the ideal p_3 above 3:
+ 
+p_3^0: principal class — dim G_2=14, 23, 127, 233
+p_3^1: order-4 class [3,2,5] — d=3, Cat(3)=5, F(7)=13
+p_3^2: order-2 class [2,0,7] — M=2, dim Im(O)=7, 79
+p_3^3: order-4 class [3,-2,5] — inverse generator
+ 
+Key: p_3^2 = class of p_2. So the ideal above d^2 equals the ideal above M in Cl(K).
+ 
+---
+ 
+Products table — class addition in Z/4:
+ 
+det(L_red) = 2·79: class 2 + 2 = 0 = principal, confirmed N(12+√-14) = 158.
+3·233 = 699: class 4+0 = 4 = order 4.
+2·233 = 466: class 2+0 = 2 = order 2.
+43·127 = 5461: inert · principal = inert (43 from 233^2-1 = 3·43·127).
+3·127 = 381: class 4+0 = order 4.
+ 
+---
+ 
+Numbers without quadratic form representation — classes via factorization:
+ 
+132 = Cat(6) = 4·3·11: factors classes 0+4+inert → not representable (odd number of inert).
+143 = dim(A_11) = 11·13: inert · order-4 → not representable.
+168 = |PSL(2,7)| = 8·3·7: mixed, not representable.
+429 = Cat(7) = 3·11·13: order-4 · inert · order-4 = inert → not representable.
+ 
+---
+ 
+Proposed new skeleton block: [10z.4] — arithmetic of Q(√-14) as the intrinsic structure of the branch field. This was the stated next step at the end of the session.
+ 
+ 
+ 
+Перечитаю секции которые просматривал быстро.
+ 
+Вот что пропустил — это важные нарративные куски.
+ 
+---
+ 
+Origin of Q(√-14) — derivation (строки 130–134):
+ 
+Q(√-14) is not inserted by hand. It emerges from z_0. The RG branch point satisfies z_0^2 = -d^2/dim G_2 = -9/14. Minimal polynomial over Q: 14z^2 + 9 = 0. Root z_0 = 3i/√14. Therefore Q(z_0) = Q(√-14). The matrix L_red "knows" about this field because all its arithmetic lives in O_K.
+ 
+---
+ 
+Why det(L_red) = 158 is in O_K (строки 136–140):
+ 
+det(L_red) = 158 = N(α) where α = d·D + √(-dim G_2) = 12 + √-14. This element uses only structural constants: d=3, D=4, dim G_2=14. Norm: (d·D)^2 + dim G_2 = 144 + 14 = 158. Exact.
+ 
+The number 12 = d·D is the product of the algebra rank by the class number of the field, which is itself determined by the same algebra. This is recursive: D = h(K) = 4 = D of the skeleton. The same digit in two roles.
+ 
+---
+ 
+π_233 derived (строки 147–160):
+ 
+233 = d^2 + dim G_2·D^2 = 9 + 14·16 = 9 + 224. Element: π_233 = d + D·√(-dim G_2) = 3 + 4√-14, norm exactly 233. Zero free parameters.
+ 
+The pair in full:
+ 
+π_233 = d + D·√(-dim G_2), N = d^2 + dim G_2·D^2 = 233
+π_158 = d·D + √(-dim G_2), N = (d·D)^2 + dim G_2 = 158
+ 
+Symmetry: the product d·D = 12 appears in both — as the real part of π_158, and as the coefficient product in π_233.
+ 
+Character difference: π_233 is irreducible in O_K because its norm 233 is prime. π_158 factors as p_2·p_79 — two non-principal ideals of order 2 that "find each other" to become principal.
+ 
+Also noted: 233 = F(13), 233 mod 14 = 9 = d^2. Whether this is accidental or structural — left open.
+ 
+---
+ 
+Open question posed explicitly (строка 125):
+ 
+Where does L_red get its lattice over Q(√-14) in the first place? If L was built from structural constants d=3 and dim G_2=14, then the appearance of a norm from Q(√-14) is a trace of the field of prime splitting in the theory. This should be formalized.
+ 
+---
+ 
+Observation about n=3 in the tower (строка 119):
+ 
+|z_3| → 1 very closely — almost the unit circle. The tower passes through "almost unity" at n=3. This was flagged as an interesting point even though it is not exact.
+ 
+ 
+ 

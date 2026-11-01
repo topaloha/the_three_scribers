@@ -1,0 +1,195 @@
+[Z.80] R — FROBENIUS–CROSS-RATIO BIJECTION ✓anal.
+← [10b], Z.76, BSD-blocks
+ 
+K=Q(√−14), disc=−56=−M³·dimImO. E[2]={r+,r−,z0,−z0}, CR{r+,r−,z0,−z0}=−1 harmonic.
+Frob_p acts on E[2] via sqrt(−14) in F_p:
+  ram(7): sqrt(−14)≡0 mod 7, z0→branch degeneration
+  split(19): sqrt(−14)∈F_19, Frob=id on E[2]
+  inert(41): sqrt(−14)∉F_41, Frob swaps z0↔−z0
+S3 involutions on CR orbit {−1,½,2}:
+  1/λ fixes −1 (ramified); 1−λ fixes ½ (inert); λ/(λ−1) fixes 2 (split)
+Bijection: ram(7)↔−1, inert(41)↔½, split(19)↔2.
+σ:λ→1/λ swaps split↔inert (½↔2), fixes −1 = arithmetic p=p·p' conjugacy vs p=p².
+Genus-independent: no L/Ω, no period, no Jacobian. Works for any genus curve.
+Verified: jacobi_symbol(−14 mod p, p) for p∈{7,19,41}; E[2] permutation computed.
+! open: derive which involution = which sector from first principles (not by matching).
+! open: is this bijection functorial (works for all three β-function primes simultaneously)?
+ 
+---
+ 
+[Z.80a] R — BSD DENOMINATORS REALIZE THE BIJECTION ✓num.
+← Z.80
+ 
+Levels {14,11,19} in Q(√−14): 14=2·7 ram; 11 inert (jacobi(−14,11)=−1); 19 split (jacobi(−14,19)=+1).
+L/Ω computed independently (full a_p, no cutoff, mpmath dps=40):
+  14a4: L/Ω=1/18=1/(M·d²) ✓
+  11a1: L/Ω=1/5=1/Cat ✓
+  19a1: L/Ω=1/3=1/d ✓ (computed this session, new)
+σ:λ→1/λ swaps (inert,Cat)↔(split,d), fixes (ram,Md²) — same conjugacy as Z.80.
+Denominators {Md²,Cat,d}={18,5,3} all in theory alphabet. Sum 18+5+3=26=dimG2+d·D.
+WARNING: denominators follow from small-curve torsion orders; alphabet density [2..18]
+  makes coincidence plausible. Not derived from Frobenius type. Dictionary, not law.
+✗ closed: BSD-triple as Grail — tautology via torsion. Not pursued further.
+ 
+---
+ 
+[Z.81] R — MESON WIDTH RULES: q FROM su(3)+OZI ~struct.
+← Z.79f, Z.79p
+ 
+q-rule for I=0 mesons: q = 3^k, k = (J+1) − [ss̄-dominant], floor q=rank(G2)=2 if k≤1.
+  3 = |Φ+(A2)| = su(3)_flavor positive roots.
+  (J+1): one su(3) triple per spin level.
+  −[ss̄]: strangeness removes one active triple (OZI partial suppression).
+  floor: k≤1 ss̄ → only OZI channel survives → q=rank(G2)=2.
+Verified (all I=0):
+  ω(782) J=1 nn̄: k=2, q=9, Γ_th=8.65 exp=8.68 (−0.4%)
+  φ(1020) J=1 ss̄: k=1→floor, q=2, Γ_th=4.24 exp=4.249 (−0.3%)
+  f2(1270) J=2 nn̄: k=3, q=27, Γ_th=186.1 exp=186.6 (−0.3%)
+  f2'(1525) J=2 ss̄: k=2, q=9, Γ_th=74.2 exp=73+6/−5 PDG2024 (+1.6%) ← new PDG, web
+    q=9 unique in window [68,79]: q=4→33, q=27→222 both miss. Falsifiable.
+q no longer free for I=0 mesons.
+Falsifiable: narrow I=0 2++ ss̄ tensor → Γ = M/(ln198·35/9) = M/20.56.
+  e.g. M≈2010 → Γ≈98 MeV.
+! open: derive k(strangeness) from su(3) stabilizer formally.
+! open: glueball states (f2(1950) Γ~470) outside scheme — consistent (no qq̄ p).
+ 
+---
+ 
+[Z.81a] R — MESON WIDTH RULES: p FROM (J,L,S) ~struct.
+← Z.79n, Z.81
+ 
+p-rule for mesons:
+  Class R (L=1, P-wave): k = Cat + M·(J−1) + (J+2)·|S|, p=k
+  Class T (L=0, S-wave): k = (d−M) + (J+2)·|S|, p=C(k+1,2)
+  I=0: p→G2-orbit {35,91,154} by [Z.79g]; q from Z.81.
+Class rule (mesons): L=0 → Class T; L=1 → Class R. No exceptions in calibration set.
+  Geometric: S-wave (no node) → triangular orbit; P-wave (1 node) → rank.
+Strange shift Δk=(J+2)·|S| unifies old "Δk=+3 for J=1, +4 for J=2":
+  J=1: Δk=3=d; J=2: Δk=4=D; general Δk=J+2 per unit |S|.
+Baseline k(S=0, Class R): 1+→Cat=5, 2+→dimImO=7 → k=Cat+M·(J−1) verified.
+Verified: ρ p=1, K* p=10, b1 p=5, a2 p=7 (Γ=106.8 vs 107±5 PDG), K1(1270) p=8.
+  a2(1320) I=1 2+: p=dimImO=7, q=3, Γ_th=106.8 exp=107±5 ✓
+Combined: narrow I=0 meson Γ fully fixed by quantum numbers (p and q both closed).
+Limit: broad/threshold states (a0(1450), glueballs) outside tunneling formula.
+! open: derive Δk=J+2 from orbital angular momentum algebra.
+! open: baryon class rule — separate (see Z.82).
+ 
+---
+ 
+[Z.82] R — BARYON BASELINE k=d²+|S| FOR EXCITED 3/2− ✓num.
+← Z.79f, Z.81a
+ 
+L=1 orbital excitations, J^P=3/2−, excited baryons:
+  Λ(1520) S=−1: k=d²+1=10, Class T p=C(11,2)=55, Γ_th=15.7 exp=15.7 ✓
+  Ξ(1820) S=−2: k=d²+2=11, Class R p=11=rank(A11), Γ_th=23.7 exp=24+15/−10 ✓
+  Ω(2012) S=−3: k=d²+3=d(d+1)=12, since |S|=d=3
+    n=|S|=3, Class R p=12, q=4 → Γ_th=4.53 (PDG 6.4+3.0/−2.6, low edge)
+    q=9 → Γ_th=10.2 (above window). q not closed for baryons.
+k=d²+|S| on A11/d-structure, distinct from meson baseline {M,Cat,dimImO}.
+Baryon class by su(3)-irrep × |S|:
+  decuplet: |S|=0→R, |S|=1→R, |S|=2→T
+  octet-exc: |S|=1→T, |S|=2→R  (INVERTED vs decuplet)
+Attempted: baryon class ↔ Frobenius type in K — FAILED (composite k, counterexample b1).
+Reason: K-arithmetic built on M=2 double cover (pairs). Baryon qqq = triple → different ring.
+✗ closed: baryon class from Frobenius of K=Q(√−14). Use Z[ω] instead (Z.83).
+! open: baryon q-rule (qqq mixed symmetry, no su(3)+OZI derivation).
+! open: Class T/R for baryons from su(3)-irrep symmetry (10 symmetric, 8 mixed).
+ 
+---
+ 
+[Z.83] ✓num. — DECUPLET WIDTHS = Z[ω] NORMS, OCTET ≠
+← Z.82, Z.79f
+ 
+Z[ω]=ℤ[e^{2πi/3}], N(a+bω)=a²−ab+b². Eisenstein norm density in [1,1000]=27.7%.
+Exact norms — J=3/2 decuplet (5/5):
+  Ξ*(1530)=9=d²=N(3,0) (ram); Σ*(1385)=36=D·d²=N(6,0); Δ(1232)=117=d²·13, 13=dimG2−1 split;
+  Λ(1520)=16=M⁴=N(4,0) (inert²); Δ(1700)=300=D·d·Cat²=N(?,?) (inert²·ram·inert²).
+✗ evidence claim [EPI.12]: honest windows give P = 0.079; norm identities retained as dictionary [class D].
+Nucleon octet (9 states, PDG 2024 web): 0/9 norms, expected 2.5 by chance.
+Σ*(1385)⁻=39=3·13=N(7,2): norm Z[ω] ✓ — NOT in calibration set, new independent point.
+Higher spin / radial excited: Δ(1600),Δ(1905),Δ(1950),Σ(1775),Ξ(1820)=24=2³·3 NOT norms.
+  24: 2³ inert odd power → not norm. Consistent: these are not ground/J=3/2.
+Ξ(1950)=60: NOT norm (60=2²·3·5, 5 inert odd) — J^P unknown, not 3/2 decuplet. Consistent.
+Ξ(2030)=20: NOT norm — J^P≥5/2. Consistent.
+Ω(2109) BESIII 2025: Γ=18.3±16.4±5.7 MeV. Error ±17 MeV.
+  18 NOT norm (18=2·3², 2 inert odd). Nearest norms: 19(+0.04σ), 16(−0.13σ).
+  Window [1,36] has 15 norms → NOT falsifiable at current precision.
+  Needs ±3 MeV measurement. Future test: BESIII/Belle II Ω(2109) width refinement.
+Structural: decuplet Sym³(qqq) ↔ ω³=1 in Z[ω] (no mixed projector).
+  Octet mixed symmetry → breaks ω³=1 → not in Z[ω].
+Three Frobenius types present in Z[ω] norms:
+  ram(3): Ξ*=d², Σ*=D·d²; split(13): Δ(1232)=d²·13; inert(2): Λ=M⁴.
+  Same {ram,split,inert} trifold as Q(√−14) cross-ratio part — different ring, same S3.
+! open: Ω(2109) width at ±3 MeV → decisive test.
+! open: why J=3/2 specifically → Z[ω] (higher spins miss).
+! open: derive b(S) for excited decuplet from A3-representation.
+ 
+---
+ 
+[Z.83a] R — GROUND DECUPLET CLOSED FORM ~struct.
+← Z.83
+ 
+Γ(ground decuplet, J=3/2+) = d² · N(a,b), N(a,b)=a²−ab+b².
+  a = M^(2−|S|) = 2^(2−|S|): halves per unit strangeness.
+  b = max(0, n_light − M) = max(0, 1−|S|): imaginary phase, active only at S=0.
+  n_light = d−|S| = 3−|S|.
+S=0:  9·N(4,1)=9·13=117 → Δ(1232) ✓
+S=−1: 9·N(2,0)=9·4=36   → Σ*(1385) ✓
+S=−2: 9·N(1,0)=9·1=9    → Ξ*(1530) ✓
+S=−3: a=M^(−1)=½ ∉ ℤ → no norm → no strong width → Ω(1672) weak-only ✓ (not put in!)
+  Formula predicts the exact member where strong decay vanishes — not built in.
+Physical meaning:
+  d²: triple-symmetry Sym³(qqq) ↔ ω³=1.
+  a halves: M=2 factor per strangeness unit.
+  b: imaginary phase active when n_light>M=2 (flavor excess over pair) → u,d degeneracy.
+  b=0 at S≠0: strangeness breaks u,d degeneracy → phase quenched.
+WARNING: formula fitted on 3 points + Ω absence. Not independent prediction until 4th point.
+  Fourth independent point needed or derivation from A3 representation.
+! open: derive a=M^(2−|S|) from A3 action on strange/light split.
+! open: derive b(S) from Young projector of Sym³.
+! open: formula for excited decuplet (Δ(1700)=300=D·d·Cat² holds but mechanism open).
+ 
+---
+ 
+[Z.84] R — TWO RINGS = TWO QUOTIENTS OF S3 ~struct.
+← Z.83, Z.80
+ 
+Three-quark permutation S3, |S3|=6=d·M. Exact sequence:
+  1 → A3 → S3 → Z/2 → 1
+  A3=Z/3 → ω³=1 → Z[ω]=Q(√−3) → DECUPLET (Sym³, full symmetry) [Z.83]
+  S3/A3=Z/2 → M=2 → double cover → Q(√−14) → MESONS (qq̄ pairs) [Z.81]
+Three transpositions (ij)∈S3 = pair-exchanges = M=2 substructures inside triple.
+  → meson ring Q(√−14) embeds in same compositum as baryon ring Q(√−3).
+Compositum L=Q(√−14,√−3), degree 4, Gal(L/Q)=V4=Z/2×Z/2.
+Three quadratic subfields:
+  Q(√−14) disc −56=−M³·dimImO: mesons
+  Q(√−3)  disc −3=−d:          decuplet
+  Q(√42)  disc 168=|PSL(2,7)|: third sector
+42=M·d·dimImO. Disc cocycle: (−56)·(−3)=168 exact.
+168=|PSL(2,7)|=|GL(3,F2)|=Aut(Fano) — central object of theory.
+V4 here ≅ E[2]={r+,r−,z0,−z0} of cross-ratio part [Z.80] → same V4, two manifestations.
+|V4|=D=4 = {id(all), mesons, decuplet, octet}.
+Q(√42) real: Pell norms dense → no discrete phase lattice → octet widths "smeared".
+  Explains 0/9 Z[ω] misses structurally: octet in real subfield, not imaginary.
+3⊗3⊗3=10⊕8⊕8⊕1, dims sum 27=d^d. Multiplet↔subfield via Young symmetry.
+WARNING: octet↔Q(√42) is consistency-assignment, not norm-proven (real norms dense).
+! open: derive sector↔involution from S3 Young representations formally.
+! open: connect Q(√42) real structure to octet width distribution.
+! open: V4=E[2] identification: prove via explicit Galois action on {r+,r−,z0,−z0}.
+ 
+---
+ 
+[Z.84a] C — NEGATIVE RESULTS THIS SESSION
+← Z.80, Z.81, Z.82, Z.83, Z.84
+ 
+✗ BSD-triple {14,11,19} as structural Grail: denominators {18,5,3} follow from torsion
+  of small curves; alphabet density [2..18] makes coincidence plausible. Dictionary.
+✗ 18+5+2=Cat²: t=2 not unique (t=4→27=d³, t=10→33 also hit alphabet). Density artifact.
+✗ Forward Ω(2012) width 4.95 MeV "0.58σ": menu (p,q) gives ~60 values in [1,200] MeV,
+  mean gap 3 MeV → any resonance with exp error >3 MeV finds a match trivially.
+  Retracted. Not falsifiable at current PDG precision.
+✗ Baryon class ↔ Frobenius type in Q(√−14): composite k, counterexample b1(1235)
+  (split k=5 but Class R). Failed. Baryons need Z[ω], not Q(√−14).
+✗ Linear map CR-orbit → BSD denominators: Möbius gave (−13/3, 41/3), image 2/23. Garbage.
+✗ Jakobiani from structural roots for period triple: genus-3 Jacobian approach abandoned.
+  Tautological (abelian variety from structural roots inherits structure by construction).

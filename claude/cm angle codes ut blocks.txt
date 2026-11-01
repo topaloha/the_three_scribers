@@ -1,0 +1,150 @@
+THE CM ANGLE OF THE FLOW, THE TERNARY CODE ON THE LEPTON LEVEL, AND THE UNITARITY TRIANGLE AT gamma = 61.87 DEG
+Session 2026-09-25. Continues FLW, LAD, LAP. Block numbers provisional: FLW.20, LAD.19-LAD.20,
+LAP.07-LAP.08. All statements symbolic, exhaustive or computed (mpmath, numpy, scipy);
+hypotheses are marked T? and struct. External data: PDG 2026, Belle II 2024.
+ 
+ 
+=== SERIES FLW ===
+ 
+[FLW.20] T — THE RG TIME AT THE EXCEPTIONAL POINTS IS -ln(q(p+s)) -+ 2 i delta
+<- [FLW.19], [RES.01]
+With t(r) = ln[ r/((p r - q)(s r + q)) ] and z0 = i q/sqrt(ps),
+  (p z0 - q)(s z0 + q) = -2q^2 + q(p - s) z0,   z0/P(z0) = 1/( q (sqrt p + i sqrt s)^2 ),
+hence
+  t(+-z0) = -ln( q (p + s) ) -+ 2 i delta,    delta = arctan sqrt(s/p),
+and the two exceptional points are separated by the purely imaginary time t(-z0) - t(z0) = 4 i delta.
+In the linear coordinate, e^{-t} = ps (w - w0) with w0 = r+ + r-; the exceptional point w = 2 z0 is
+seen from the attractor w0 at the angle
+  arg(2 z0 - w0) = pi/2 + gd chi = 2 delta.
+The CP angle is half the imaginary RG time from the physical axis to the exceptional point.
+Values e^{-t(z0)} = q(p+s) e^{2 i delta}: 4 e^{2 pi i/3} (k = 1), 27 e^{2 i gamma} (k = 2),
+70 e^{2 i delta_3} (k = 3).
+symbolic; comp. (30 digits on the three members).
+ 
+ 
+=== SERIES LAD ===
+ 
+[LAD.19] T — THE FLOW IS ONE ANGLE: THE ARGUMENT OF THE CM POINT tau_s = (1 + sqrt(-s))/2
+<- [LAD.08], [LAD.10], [LAD.13], [LN.32], [ORB.03], [ORB.07]
+tau_s generates the ring of integers of Q(sqrt(-s)); for s = 3, 7, 11 the class number is one, and
+j(tau_s) = 0, -15^3, -32^3 are the j-invariants of the CM curves 27a1, 49a1, 121b1 of LN.32.
+  p = N(tau_s),   x^2 + x + p = (x + tau_s)(x + conj tau_s),   disc = -s,
+  q = (s - 1)/2 is the double root of x^2 + x + p mod s, the reduction of -tau_s at the ramified
+  prime (sqrt(-s)),   q = -Tr(tau_s^2).
+With phi = arg tau_s (tan phi = sqrt s) every quantity of the template is trigonometric in phi:
+  s = tan^2 phi,  p = 1/(4 cos^2 phi),  r+ = -2 cos 2phi,  r- = cos 2phi/(2 sin^2 phi),
+  |z0| = |cos 2phi|/sin phi,  e^chi = tan delta = 2 sin phi = |tau - conj tau|/|tau|.
+All tau_s lie on the edge Re tau = 1/2 of the fundamental domain, at heights sqrt(s)/2:
+  phi = 60 deg (k = 1, tau = e^{i pi/3}),  69.2952 deg (k = 2),  73.2213 deg (k = 3),
+  phi -> 90 deg at the cusp, with r+ -> 2, r- -> -1/2, |z0| -> 1, chi -> ln 2.
+The rapidity deficit is hyperbolic: ln 2 - chi = ln cosh d, where d is the hyperbolic distance of
+tau_s from the imaginary axis and cosh^2 d = L/(L - 1), L = s + 1 = 4 N(tau_s) the lens count.
+Below the flavour band:
+  phi = 45 deg, tau = (1 + i)/2 ~ i (j = 1728): r+, r- and z0 all collapse to 0; chi = (1/2) ln 2;
+  phi = 30 deg, tau = (1 + i/sqrt3)/2 ~ rho (j = 0): r+ = -1, r- = +1, |z0| = 1, chi = 0, the
+  Schwarzschild member (1,1,1) with its two attractors relabelled; this is the rung k = 1/d of LAD.10.
+The involution tau -> (tau - 1)/(2 tau - 1) of PSL(2,Z), of order two with fixed point (1 + i)/2,
+sends phi to 90 deg - phi and e^{2 chi} to 4 - e^{2 chi}; it exchanges the vacuum member and the
+neutrino member across the degenerate Gaussian point.
+struct. reading: the Gaussian point i, where the flow collapses onto its zero, is the point that
+ORB.03 attaches to ISCO-grazing orbits (the zero of the vacuum flow is the ISCO), while the vacuum
+and the neutrino member are the two Eisenstein points on either side of it. LAD.10 (gravity at a
+rho-type point) and ORB.07 (the gravitational field Q(i)) then refer to two different objects.
+verified: symbolic; 25-digit numeric on all members and on phi = 30, 45, 90 deg.
+ 
+[LAD.20] T — THE LEPTON LEVEL CARRIES THE TERNARY TWIN OF THE GOLAY CODE, WITH d = 12
+<- [LAD.16], [LAD.17], [LN.15]
+On P^1(F_11) the extended ternary quadratic-residue and non-residue codes are ternary Golay codes
+[12,6,6]_3 (weights 1 + 264 + 440 + 24). For a matching choice of the sign of the extension:
+  both are preserved by one and the same monomial action of PSL(2,11), found by exhaustive
+  search over sign vectors;
+  C_QR meet C_NQR = {0}, so F_3^12 = C_QR + C_NQR (the binary pair has H meet Hbar = {0, 1});
+  the commutant of the monomial module F_3^12 has dimension 2, so the two summands are absolutely
+  irreducible and non-isomorphic;
+  the multiplier x -> -x, with signs, carries C_QR onto C_NQR: the sigma of the binary case.
+Level 33: P^1(Z/33) = P^1(F_3) x P^1(F_11), 48 = 4 x 12, image of SL(2,Z) = A4 x PSL(2,11).
+Over F_3, F_3^4 = 1 + 3 (A4 two-transitive, 3 does not divide 4), so
+  F_3^48 = (1 + 3) x (C_QR + C_NQR)
+has four pairwise non-isomorphic absolutely irreducible summands, and the invariant self-dual
+ternary codes are exactly four:
+  F_3^4 x C_QR and F_3^4 x C_NQR, minimum distance 6 (four unglued copies);
+  T(C1, C2) = { (x + a1, x + a2, x + a3, x + a4) : x in C1, a_i in C2, a1 + a2 + a3 + a4 = 0 }
+  with {C1, C2} = {C_QR, C_NQR}, exchanged by sigma: [48, 24, 12]_3.
+d = 12 is exact: attained by (a, -a, 0, 0), and proved as a lower bound by Brouwer-Zimmermann
+enumeration over two disjoint information sets (all messages of weight <= 5 on each).
+The construction is the Turyn gluing of LAD.17 with P^1(F_2) replaced by P^1(F_3): the diagonal
+carries one code of the sigma-pair, the sum-zero part the other. In both cases d = 2 d(component).
+Why the alphabet F_p carries these codes on every rung: p = (s + 1)/4 is the inverse of 4, that is
+p = (1/2)^2 mod s, so p is always a quadratic residue mod s; the quadratic-residue codes over F_p of
+length s exist (2 = 3^2 mod 7, 3 = 5^2 mod 11), and s = 3 (mod 4) makes their extensions self-dual.
+The code ladder: k = 1, p = 1, no alphabet; k = 2, binary Golay [24,12,8], extremal (bound 8);
+k = 3, ternary [48,24,12], not extremal (bound 15). The base of the lepton gluing, P^1(F_3), is the
+lens set of the bottom rung.
+struct. reading: maximal distinguishability singles out the middle rung, in line with LAD.14-LAD.15
+(one generation on s = 7).
+comp. (exhaustive signed lifts over 4096 sign vectors; commutant by linear algebra over F_3;
+minimum distance by information-set enumeration).
+ 
+ 
+=== SERIES LAP ===
+ 
+[LAP.07] R — THE UNITARITY TRIANGLE AT gamma = arctan sqrt(7/2)
+<- [LAP.02], [four_CP_phases_preprint_v2 6.2]
+With sin 2 beta = 0.710 +- 0.011 (beta = 22.62 +- 0.45 deg) and gamma = 61.8745 deg the triangle is
+fixed:
+  alpha = 95.51 deg,   R_u = sin beta/sin alpha = 0.3864,   R_t = sin gamma/sin alpha = 0.8860,
+  (rho-bar, eta-bar) = (0.1821, 0.3407)   [PDG 2026 global fit (0.1576, 0.3556)],
+  |V_ub/V_cb| = lambda R_u/(1 - lambda^2/2) = 0.0893,
+  |V_td/V_ts| = lambda R_t (1 + (1/2)(1 - 2 rho-bar) lambda^2) = 0.2027,
+  J = A^2 lambda^6 eta-bar = 3.03e-5   [fit 3.16e-5].
+With the measured Delta m_d, Delta m_s the last line fixes the lattice ratio
+  xi = f_Bs sqrt(B_Bs)/(f_B sqrt(B_B)) = 1.191 +- 0.006.
+Comparison, PDG 2026:
+  |V_ub/V_cb|: avg 3.89/40.7, excl 3.75/39.5, incl 4.06/42.0 give 0.095-0.097, pulls -1.1 to -1.3;
+  xi: 1.216 +- 0.016 (Nf = 2+1+1), pull -1.5;
+  alpha: PDG 84.1 (+3.7/-3.0), +3.1; UTfit 94.9 +- 4.7, +0.1; Belle II rho rho 92.6 (+4.5/-4.7), +0.6.
+Reduced fit of (rho-bar, eta-bar) to beta, R_u, R_t, with and without alpha, no epsilon_K, no
+direct gamma:
+  no alpha: gamma_ind = 64.5 [62.5, 66.5], Delta chi^2 at 61.87 deg = 1.75 (1.3 sigma);
+  alpha PDG: 66.4, 6.8 (2.6 sigma);  alpha UTfit: 64.2, 1.6 (1.3 sigma);
+  alpha Belle II rho rho: 64.5, 2.1 (1.5 sigma).
+The choice between inclusive and exclusive |V_ub| moves these by less than 0.05 in Delta chi^2.
+Two tests of gamma independent of B -> D K: a lattice xi at 0.5 percent separates 1.191 from 1.216
+at about 3.5 sigma; a direct alpha at 1 deg separates 95.5 from 84 deg.
+comp. (PDG 2026 CKM review; scipy).
+ 
+[LAP.08] R — alpha FROM B -> rho rho AGREES WITH THE LADDER
+<- [LAP.07]
+Belle II, B0 -> rho+ rho- (2024): S = -0.26 +- 0.19 +- 0.08, C = -0.02 +- 0.12; isospin analysis
+alpha = 92.6 (+4.5/-4.7) deg, 0.6 sigma below 95.5 deg. With S = sqrt(1 - C^2) sin 2 alpha_eff and
+S < 0, the effective rho rho angle lies above 90 deg (about 97.5 deg for the Belle II values); the
+PDG review quotes the rho rho penguin shift as a single solution (3 +- 5) deg. The frequentist world average 84.1 deg is pulled below 90 deg by the
+pi pi system, whose penguin shift has two solutions (13 and 27 deg), and by rho pi.
+Through unitarity the rho rho value gives gamma = 180 - 22.6 - 92.6 = 64.8 deg, 0.6 sigma above the
+prediction. Every current determination of gamma lies above 61.87 deg; none of the single clean
+ones by more than 1.6 sigma.
+ 
+ 
+=== CORRECTIONS REQUIRED IN THE CORPUS ===
+ 
+1. LAP.02 and LAD.04 use the LHCb combination 65.4 (+3.8/-4.2) deg and a PDG value 65.4 +- 3.3 deg.
+Current values: LHCb combination 2025 62.8 +- 2.6 deg (prediction -0.36 sigma), PDG 2026 66.4
+(+2.7/-2.8) deg (-1.6 sigma). The projections of LAP.02 must be redone from these centres.
+2. LAP.04 uses the NuFIT 6.0 normal-ordering fit without Super-Kamiokande (177 deg). With it the fit
+is 212 (+26/-41) deg and pi + delta_2 = 241.87 deg lies at +1.15 sigma; both variants contain the
+ladder window inside 3 sigma (124-364 and 96-422 deg). Quote both variants.
+3. LAD.12, LAP.03 and the delta_PMNS fork of sector_ladder_blocks: the premise that the leptons sit
+on a rung of their own is superseded by LAD.14, where the whole generation is carried by s = 7.
+4. four_CP_phases_preprint_v2, rule R3 (delta_PMNS = pi + delta_3, charged-lepton member k = 3):
+LAD.14-LAD.15 put the lepton lenses on s = 7; the consistent rule is delta_PMNS = pi + delta_2,
+which makes gamma, theta_12 and delta_PMNS functions of one rapidity (see next steps).
+5. four_CP_phases_preprint_v2, section 6.2: add the Belle II rho rho determination of alpha (LAP.08)
+and the tests of LAP.07 (xi, |V_ub/V_cb|).
+ 
+ 
+=== DEAD ===
+ 
+- An extremal ternary code on the lepton level. Among the self-dual ternary codes invariant under
+  the level-33 group the best has d = 12; the extremal value 15 is not reached (LAD.20).
+- The tribimaximal angles as mirrors of the ladder: tan^2 delta' = 1/k gives 45 and 35.26 deg at
+  k = 1, 2 under the involution of LAD.19. Arithmetic coincidence, no weight.

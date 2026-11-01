@@ -1,0 +1,470 @@
+**[cpp.02] MERSENNE TOWER**
+M=2, d=2^M−1=3, imO=2^d−1=7, Mer=2^imO−1=127. Exponent chain closed on itself: M→d→imO→Mer, each element is the exponent of the next. Breaks off at 127, next term 2¹²⁷−1 out of scale.
+✓ confirmed
+ 
+**[cpp.04] TWO CHAINS (ternary/octonion)**
+Ternary: d=M+1=3, Cat=M²+1=5, dGd=M³+M+1=11. Octonion: imO=M³−1=7, F7=M⁴−M−1=13, Mer=M⁷−1=127. Meeting point — Mihailescu-Catalan identity d²−M³=1, giving imO=d²−M, F7=d²+M².
+✓ confirmed
+ 
+**[cpp.06] FULL ALPHABET GENERATION**
+Mersenne spine {d=3, imO=7, Mer=127}, x→2^x−1. Tree branches {Cat=5, dGd=11, F7=13}: Cat=2M+1=5, dGd=2Cat+1=11, F7=2imO−1=13. M + spine(3) + branches(3) = 7 letters = {2,3,5,7,11,13,127}.
+✓ confirmed
+ 
+**[cpp.08] MERSENNE vs SYLVESTER TWINS**
+Mersenne: 2,3,7,127. Sylvester: 2,3,7,43. 127−43=84=M²·d·imO. 127+43=170=M·Cat·F7. 43 in principal class of form disc(−91); 127/β-functions in non-principal.
+✓ confirmed — 43 identified as Sylvester's twin of Mersenne, different ideal classes
+ 
+**[cpp.10] THREE BASES VIA UNIT CORRECTION**
+M=2, d=M+1=3, Cat=M²+1=5 — first three primes, each = 2^k±1
+ 
+**[cpp.12] CP PHASES AS BASE PARTITIONS (core)**
+cos²δ_CKM=M/d², sin²δ_CKM=imO/d² → d²=M+imO (9=2+7). cos²δ_PMNS=Cat/M⁴, sin²δ_PMNS=dGd/M⁴ → M⁴=Cat+dGd (16=5+11). cos²α_21=d²/Cat², sin²α_21=M⁴/Cat² → Cat²=d²+M⁴ (25=9+16). cos²α_31=dGd/d³, sin²α_31=M⁴/d³ → d³=dGd+M⁴ (27=11+16). Two fundamental (δ_CKM, δ_PMNS), two derived by substitution. Asymmetries 5,6,7,5 = Cat, M·d, imO, Cat — centered on M·d±1.
+✓ confirmed, all Majorana/Dirac identities exact
+ 
+**[cpp.14] SINGLE GENERATING PHASE**
+cos2(δ_CKM)=−Cat/d²·1. cos2(δ_PMNS)=−Cat/d²·d³/(M³·Cat). cos2(α_21)=−Cat/d²·d²·imO/Cat³. cos2(α_31)=−Cat/d²·1/d. δ_CKM is the only independent CP phase; the other three are its alphabet multiples.
+✓ confirmed exactly
+ 
+**[cpp.16] ALPHABET PYTHAGOREAN TRIPLES**
+3-4-5 = d, M², Cat (d²+M⁴=Cat²). 5-12-13 = Cat, M²·d, F7 (Cat²+(M²d)²=F7²). 7-24-25 = imO, M³·d, Cat² (imO²+(M³d)²=Cat⁴). 9-40-41 = d², M³·Cat, b₁ (d⁴+(M³Cat)²=b₁²). Hypotenuses Cat, F7, Cat², b₁ representable by non-principal form of disc(−91): 5x²+3xy+5y².
+✓ confirmed — system of 4 triples, links Pythagorean and class-group algebras
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+**[cpp.18] SECTORS AS F2 VECTORS / GROUP STRUCTURE**
+Discriminants of 5 sectors as vectors over basis (M,d,Cat,imO,dGd,F7): nu=3=d→(0,1,0,0,0,0); q=14=M·imO→(1,0,0,1,0,0); lep=33=d·dGd→(0,1,0,0,1,0); bridge=55=Cat·dGd→(0,0,1,0,1,0); gauge=91=imO·F7→(0,0,0,1,0,1). Composition = XOR (squarefree product kills squares mod 2).
+✓ confirmed exact: rank=5, closure=31=2⁵−1, group is (ℤ/2)⁵, order 32
+ 
+**[cpp.20] OCTONION PARITY (conservation law)**
+Unique linear form annihilating all five sectors over 𝔽₂: M+imO+F7≡0. Checked on all sectors: nu(0), q(1+1=0), lep(0), bridge(0), gauge(1+1=0).
+✓ confirmed — single conserved 𝔽₂-charge: octonion parity, none of the 31 closure elements violate it
+ 
+**[cpp.22] TERNARY-ADDITIVE / OCTONION-MULTIPLICATIVE SPLICE**
+d+dGd=14=M·imO; d+Cat=8=M³; Cat+dGd=16=M⁴. Ternary chain sums land on octonion products/powers of two. Directional: ternary addition feeds octonion multiplication, not reverse. Product of extreme sums 8·16=128=M⁷=Mer+1.
+✓ confirmed exact
+ 
+**[cpp.24] CATALAN LADDER / TREE OF TWO x→2x±1**
+From M=2, paths by sign: 3=[−], 5=[+], 7=[−,+], 11=[+,+], 13=[−,+,−], 127=[−,+,+,+,+,+,+] (seven doublings, pure octonion branch, depth=dimImO). Sign encodes nature: minus→octonion, plus→ternary. Mersenne 127=M⁷−1 is the deepest octonion leaf.
+✓ confirmed — generating principle of whole alphabet from M=2 by x→2x±1
+ 
+**[cpp.26] PURE PRIMES AS SECTOR COMPOSITIONS (asymmetry of basis)**
+d=nu (itself); dGd=nu+lep; Cat=nu+lep+bridge (deepest, 3-sector composition). M, imO, F7 not reachable individually by any sector composition — only paired, protected by octonion parity.
+✓ confirmed — ternary primes {d,dGd,Cat} are singular/reachable; octonion primes {M,imO,F7} are collective/protected
+ 
+**[cpp.28] 3+2 SPLIT OF THE GROUP (two natures, different dimension)**
+Ternary block rank=3 (full), octonion block rank=2 (parity-truncated from 3). Sectors split cleanly: {nu,lep,bridge} live entirely in ternary subspace, {q,gauge} entirely in octonion subspace — no sector mixed. 3+2=5 sectors total. Ternary triple linked via dGd=11; octonion pair linked via imO=7.
+✓ confirmed exact — explains sector count 5 as sum of full ternary (dim 3) + truncated octonion (dim 2)
+ 
+ 
+ 
+Вот все подтверждённые блоки скелета из cpp_18_s.txt, продолжая сквозную нумерацию с cpp.30:
+ 
+[cpp.30] FIVE SECTOR FIELDS AS DISCRIMINANTS
+Sector discriminants: nu=-3=d, q=-14=M·imO, lep=-33=d·dGd, bridge=-55=Cat·dGd, gauge=-91=imO·F7. All squarefree products of alphabet primes, all with class number = power of M (h=1,4,4,4,2 respectively).
+✓ confirmed — five CM fields with alphabetic discriminants form the sector basis
+ 
+[cpp.32] BETA FUNCTION FORM = NON-PRINCIPAL FORM OF FIELD -91
+b(i)=Cat·i²−d·i+Cat for i=-5..9 all representable by non-principal form 5x²+3xy+5y² of disc(-91), including composite values. Beta form and non-principal class of Q(sqrt-91) are the same object.
+✓ confirmed identity — beta-function values are exactly the non-principal-class primes of gauge field -91
+ 
+[cpp.34] STANDARD MODEL AS NON-PRINCIPAL CLASS CRITERION
+Primes representable by non-principal form of disc(-91) (5,19,31,41,73...) are exactly beta-function values; primes in principal class (23,29,43,53,79,107,113) are not. Quark Frobenius 43 sits in principal class — explains why it is not a beta function.
+✓ confirmed — p is a valid beta-function coefficient iff p lies in non-principal ideal class of Q(sqrt-91)
+ 
+[cpp.36] TWO CHAINS AS GRAPH COMPONENTS
+Five discriminants read as graph edges on vertices {M,d,Cat,imO,dGd,F7}: nu=loop on d, q={M,imO}, lep={d,dGd}, bridge={Cat,dGd}, gauge={imO,F7}. Graph splits into two disconnected chains: octonion M-imO-F7 (2-7-13) and ternary Cat-dGd-d (5-11-3), no shared vertices.
+✓ confirmed — two chains connected only through field composition, not directly
+ 
+[cpp.38] CATALAN ±1 IN CHAIN MIDPOINTS
+Octonion chain: F7 = M·imO − 1 = 13. Ternary chain: dGd = M·Cat + 1 = 11. Same generating law M·x±1, opposite signs distinguishing the two natures (shadow of 3²−2³=1).
+✓ confirmed exact in both chains
+ 
+[cpp.40] FIELD COMPOSITION LATTICE CLOSES UNDER h=2^k
+Pairwise discriminant products mostly give class number = power of M: -42(h=4), -165(h=8), -273(h=8), -462(h=8), -770(h=32), -15(h=2), -3003(h=8), -5005(h=32) — nine of nine except two exceptions where F7=13 meets 11 or 7 (-1001 h=40, -1274→-26 h=6). Master field (product of all five discriminants) has squarefree part 130=M·Cat·F7.
+✓ confirmed — five sectors generate lattice of fields closed under h=2^k almost everywhere
+ 
+[cpp.42] THREE NEUTRINO MASSES IN THREE DIFFERENT FIELDS
+m1=858 is a norm in Q(sqrt-143) (form 6x²−5xy+7y²); m2=1215 is a norm in Q(sqrt-14),(sqrt-11),(sqrt-35),(sqrt-15); m3=5080 is a norm in Q(sqrt-55) and Q(sqrt-154). Three masses live in three distinct arithmetic fields, not one.
+✓ confirmed — three masses correspond to three different field norms (bridge field -143 links dGd·F7, i.e. ternary-mid × octonion-right)
+ 
+ 
+ 
+[cpp.44] SECTOR CAYLEY TABLE / COMPOSITION CLOSURE
+Composition (squarefree product) of 5 sector discriminants closes into 31 fields; all but 8 exceptions have class number = power of M. Cayley table computed explicitly for nu, q, lep, bridge, gauge — every sector squared gives squarefree=1 (order 2 element).
+✓ confirmed — five sectors generate a closed composition structure, each an involution
+[cpp.46] CROSS-CHAIN SUM/PRODUCT TABLE (octonion × ternary)
+Every pairing of one octonion prime {2,7,13} with one ternary prime {3,5,11} gives an alphabetic sum and an alphabetic product: e.g. 2,11→sum=F7,prod=M·dGd; 7,5→sum=M²·d,prod=Cat·imO; 13,11→sum=M³·d,prod=dGd·F7. Full bilinear closure between the two chains.
+✓ confirmed — complete cross table, nine pairs all alphabetic in both sum and product
+Не включаю: field −770 depth/order hypothesis (уже опровергнуто в этом файле, строка 394, и повторно в cpp_19_s.txt).
+ 
+ 
+ 
+ 
+ 
+[cpp.48] BETA FORM AS DIAGONAL OF FIELD -91 NORM FORM
+b(i)=Cat·i²−d·i+Cat is identical to the principal-class form Cat·x²+d·xy+Cat·y² of disc(-91) restricted to x=1, y=-i. Values b(-2..4) = 31,13,5,7,19,41,73 all represented by non-principal form 5x²+3xy+5y², none by principal form x²+91y². Gauge couplings live in the non-trivial ideal class of Q(sqrt-91).
+✓ confirmed exact — beta-function values are norms in the non-principal class of the gauge field
+ 
+[cpp.50] DIFFERENCE LATTICE: BETA FUNCTIONS AS DISTANCES BETWEEN FIELDS
+Using quark field discriminant 14 as origin: 33−14=19=b₂, 55−14=41=b₁, 45−14=31=b(−2), and b₃=7=dimImO sits inside 14=M·b₃. Beta-function coefficients (SU(3),SU(2),U(1)-like) equal distances from the quark-field discriminant to lepton, bridge, and Berry-numerator fields.
+✓ confirmed — running couplings recovered as differences between sector CM-field discriminants
+ 
+[cpp.52] CLASS NUMBER = POWER OF M (law, with exceptions)
+Across 21 tested CM fields, 17 have h(K) = 2^k exactly (including all five physical sectors: -3 h=1, -14 h=4, -33 h=4, -55 h=4, -91 h=2). Four exceptions break the law: -26(h=6), -110(h=12), -143(h=10), -182(h=12) — all mixing dGd/F7 (11,13) directly or carrying an extra factor of d.
+✓ confirmed as a near-universal law with identified exception pattern
+ 
+[cpp.54] Cat AS NON-FIELD BRIDGE
+Cat=5 never appears alone in any of the five sector discriminants, yet governs the beta form (Cat·i²+Cat), the gauge angle (cos=d/(M·Cat)), the PMNS subradical (55=Cat·dGd), and closure defects (powers of Cat in denominators). Cat·(ternary or octonion multiple) minus a field discriminant consistently lands back in the alphabet (e.g. |55−91|=36=M²d², |65−91|=26=M·F7).
+✓ confirmed — Cat identified as a dynamical connector between the ternary (d-based) and octonion (dimImO-based) field branches, not a field-builder itself
+ 
+[cpp.56] ANGLE CLOSURE DEFECTS CARRY OWN FIELD DISCRIMINANT
+Gauge angle θ_β=arccos(3/10): 1−cos(θ_β)=dimImO/(M·Cat); 1−cos(2θ_β)=dimImO·F7/(M·Cat²)=91/50 (numerator = own field discriminant 91); 1−cos(5θ_β)=dimImO/(M·Cat⁵). Quark angle: 1−cos(3·2δ_CKM)=M·dimImO/d⁶ (numerator=14=own field discriminant). Each sector's angle closure defect is an exact alphabetic fraction carrying that sector's CM discriminant.
+✓ confirmed exact for gauge and quark sectors — near-miss reinterpreted as exact identity with alphabetic defect, not irrational
+ 
+[cpp.58] RATIONAL COSINE PAIRWISE ALGEBRA
+Pairwise differences/products of the five characteristic rational cosines (3/10, 2/9, 5/9, 3/8, 7/25, 5/27) are alphabetic: e.g. 3/10−2/9=7/90=dimImO/(M·d²·Cat); 2/9·5/27=10/243=M·Cat/d⁵; 2/9+5/27=11/27=dGd/d³. Sums are sometimes alphabetic too (unlike in later mass-norm work), differences and products consistently so.
+✓ confirmed — systematic alphabetic algebra across sector angle cosines
+ 
+ 
+ 
+ 
+ 
+[cpp.60] CP PHASE MULTIPLIERS — RANK 3, NOT A GROUP
+Four cos2(phase)/cos2(δ_CKM) ratios: 1, d³/(M³·Cat), d²·dimImO/Cat³, 1/d — closure under multiplication fails (products/inverses fall outside the set). In log-space (e_M,e_d,e_Cat,e_imO) the three non-trivial multipliers have rank 3, not rank 1 or 4 — three independent generators, not a finite group.
+✓ confirmed — structure is rank-3 lattice of exponents, not a closed multiplicative group
+ 
+[cpp.62] ANY OF THE FOUR CP PHASES GENERATES ALL OTHERS
+Not only δ_CKM: each of δ_CKM, δ_PMNS, α_21, α_31 generates the other three via alphabetic multipliers (verified symmetrically in all four directions). No single phase is privileged as "the source."
+✓ confirmed — four CP phases form a symmetric equivalence class under alphabetic-multiplier relation, not a hierarchy
+ 
+[cpp.64] TWO FUNDAMENTAL PARTITIONS, TWO DERIVED
+d²=M+dimImO (9=2+7) and M⁴=Cat+(dG−d) (16=5+11) are independent/fundamental. Cat²=d²+M⁴ (25=9+16) and d³=(dG−d)+M⁴=Cat+2(dG−d) (27=5+22) are algebraically derived from the first two by substitution.
+✓ confirmed exact — only two independent additive identities generate all four CP-phase partitions
+ 
+[cpp.66] dimImO ENTERS CP STRUCTURE THROUGH A21 ONLY
+In the rank-3 multiplier lattice, the e_imO (dimImO exponent) coordinate is non-zero only in the α_21 multiplier (d²·dimImO/Cat³). Removing α_21 removes all dimImO-dependence from the CP structure.
+✓ confirmed — α_21 is the unique carrier of dimImO in CP-violation
+ 
+[cpp.68] THREE BASES IN CP DENOMINATORS = FIRST THREE PRIMES
+δ_CKM denominator d²=9 (base d=3); a_31 denominator d³=27 (base d=3); δ_PMNS denominator M⁴=16 (base M=2); a_21 denominator Cat²=25 (base Cat=5). Three bases {2,3,5} = first three primes, linked via Catalan 3²−2³=1.
+✓ confirmed
+ 
+[cpp.70] TWO DIFFERENT PRIME TRIPLES: ADDITIVE VS UNDER-RADICAL
+CP denominators use base triple {2,3,5} (M,d,Cat) additively. Angle composition (sin(2δ_CKM)·sin(2α_31)) produces √154=√(M·dimImO·(dG−d))=√(2·7·11), a different triple {2,7,11} appearing multiplicatively under a radical.
+✓ confirmed — two distinct prime triples operate in different (additive vs multiplicative/radical) roles
+ 
+[cpp.72] β-FUNCTIONS AS ALPHABETIC ADDITIVE PARTITIONS
+b₁=41=d²+M⁵ (9+32); b₂=19=M³+(dG−d) (8+11); b₃=7=dimImO. All three Standard Model gauge coefficients expressed as alphabet partitions, paralleling the CP-phase partition structure.
+✓ confirmed for b₁,b₂; b₃ trivial (single letter)
+ 
+[cpp.74] BETA FORM b(i)=Cat·i²−d·i+Cat, DISCRIMINANT −91
+b(1)=7, b(2)=19, b(3)=41 (the three SM gauge coefficients), b(0)=Cat=5, b(−1)=F7=13, b(4)=73. Discriminant of the form = −dimImO·F7 = −91, matching the gauge sector field exactly. Second difference of (7,19,41) = 10 = M·Cat.
+✓ confirmed exact — beta-function triple generated by one quadratic form with alphabetic discriminant
+ 
+[cpp.76] FOUR CM FIELDS AS GRAPH ON PRIMES — TWO DISCONNECTED COMPONENTS
+Sector discriminants factor as: nu=−(d), q=−(M·dimImO), lep=−(d·(dG−d)), gauge=−(dimImO·F7). As a graph on primes {M,d,dimImO,(dG−d),F7}: octonion branch M—dimImO—F7 (chain via q,gauge, sharing dimImO=7) and ternary branch d—(dG−d) (via lep, nu is a loop on d). No shared prime between branches — two disconnected components, not three.
+✓ confirmed — clean two-branch split of the four known sector fields; Cat=5 absent from all four discriminants (appears only in dynamics: beta-form, angles, CP-asymmetry)
+ 
+[cpp.78] SUBRADICALS OF SECTOR ANGLES: DIFFERENCE GIVES β-FUNCTION
+Each angle carries a subradical: δ_CKM→√14, α_31→√(dG−d)=√11, δ_PMNS→√55=√(Cat·(dG−d)), θ_β→√91. Difference 55−14=41=b₁ (U(1) coefficient); 91−55=36=M²d².
+✓ confirmed — subradical differences reproduce beta-function values, linking CP-angle structure to gauge coupling constants
+ 
+[cpp.80] SMALL ALPHABET PRIMES CLOSED UNDER BOTH + AND ×
+All 15 pairs from {2,3,5,7,11,13} give alphabetic sums AND alphabetic products (e.g. 2+3=5=Cat, 5+11=16=M⁴, 11+13=24=M³·d). All powers p² and p³ for p in the alphabet are also alphabetic.
+✓ confirmed — small alphabet primes form a closed island under both operations simultaneously
+ 
+[cpp.82] NEUTRINO MASS SUBLATTICE: RANK 3 IN Z^7, TWO NONTRIVIAL IDENTITIES
+Three neutrino masses as exponent vectors over (M,d,Cat,dimImO,dG−d,F7,Mer7) have rank 3. Kernel gives four relations, two trivial (e(dimImO)=0 always; e(dG−d)=e(F7) always) and two nontrivial: e(M)=e(F7)+3·e(Mer7), and e(d)+5·e(Mer7)=5·e(Cat)+e(F7).
+✓ confirmed exact on all three masses — neutrino masses live in a 3-dim sublattice controlled by (Cat, F7, Mer7) with d,M pulled along
+ 
+[cpp.84] NEUTRINO MASSES AVOID dimImO ENTIRELY
+e(dimImO)=0 for all three neutrino masses, while dimImO=7 appears elsewhere in the theory (quark Berry denominator 49, CP_21 numerator). First clean separation: neutrino masses and quark/CP structure draw on different alphabet subsets.
+✓ confirmed
+ 
+[cpp.86] RATIONAL DUBLET (δ_CKM, α_31): ALL THREE SYMMETRIC COMBINATIONS ALPHABETIC
+cos(2δ_CKM)+cos(2α_31)=−20/27=−M²Cat/d³; cos(2δ_CKM)−cos(2α_31)=−10/27=−M·Cat/d³; cos(2δ_CKM)·cos(2α_31)=25/243=Cat²/d⁵. Unique among all 6 possible CP-phase pairs — the only pair where sum, difference, AND product are all alphabetic.
+✓ confirmed — δ_CKM and α_31 are roots of rational quadratic 243x²+180x+25=0 with discriminant 8100=(M·d²·Cat)²=90²
+ 
+[cpp.88] CP PHASES AS PARTITIONS ON THREE DIFFERENT BASES
+Single-angle (not doubled) identities: cos²δ_CKM=M/d², sin²δ_CKM=dimImO/d² → d²=M+dimImO. cos²α_31=(dG−d)/d³, sin²α_31=M⁴/d³ → d³=(dG−d)+M⁴. cos²δ_PMNS=Cat/M⁴, sin²δ_PMNS=(dG−d)/M⁴ → M⁴=Cat+(dG−d). Four phases split across three different bases: d(δ_CKM,α_31), M(δ_PMNS), Cat(α_21) — three separate arithmetic natures, not one algebra.
+✓ confirmed exact — same partition-of-base-into-two-letters structure found independently here as in later files
+ 
+[cpp.90] QUARK-NEUTRINO-LEPTON CHAIN VIA BERRY NUMERATORS
+Berry phase numerators (common denominator 9702): quark=4455=d⁴·Cat·(dG−d), neutrino=2156=M²·dimImO²·(dG−d), lepton=784=M⁴·dimImO². Quark and neutrino share factor (dG−d)=11; neutrino and lepton share factor dimImO²=49; quark and lepton share nothing. Neutrino sits as the connecting link in a chain q—11—ν—49—ℓ, not a three-way resonance.
+✓ confirmed — chain structure with neutrino as bridge, distinct link primes on each side
+ 
+ 
+ 
+ 
+ 
+[cpp.92] γ_ν = 4π·cos²(δ_CKM) — SINGLE UNIQUE BERRY-CP BRIDGE
+Only b_ν (neutrino Berry phase) equals cos² of any CP phase — specifically cos²(δ_CKM)=2/9=M/d². Neither b_q nor b_ℓ match any CP phase's cos² or sin² at any level. Not a system of correspondences but one exceptional, exclusive link between the neutrino sector and the quark Dirac phase.
+✓ confirmed — unique, exact identity: γ_ν/(2π) = cos²(δ_CKM) = M/d²
+ 
+[cpp.94] BERRY TRIPLE DISCRIMINANT = (19·3671)², CARRIES SU(2) β-FUNCTION
+Discriminant of cubic with roots (b_q, b_ν, b_ℓ) has numerator 4864923001 = 19²·3671² = 69749², denominator = M²·d¹²·dimImO⁶·(dG−d)² (fully alphabetic). 19 = b₂ (SU(2) beta-function numerator in SM) appears squared in the discriminant and cubed (19³=6859) in the second symmetric function e₂.
+✓ confirmed exact — SU(2) beta-function coefficient embedded in Berry-phase discriminant structure; 3671 remains an unexplained "foreign" prime
+ 
+[cpp.96] LEPTON-NEUTRINO RESONANCE FAMILY (4π SPINOR CLOSURE)
+Integer solutions to n_ν·γ_ν + n_ℓ·γ_ℓ = 4π form a one-parameter family (n_ν,n_ℓ)=(5+4t, 11−11t). Step (Δn_ν,Δn_ℓ)=(M²,−(dG−d))=(4,−11). Base solution (5,11)=(Cat,dG−d). All solutions close to 4π (spinor/720°), not 2π. Quark sector shows no resonance with neutrino or lepton sectors at |n|≤20 — quark isolated.
+✓ confirmed — exact family of spinor-closure resonances linking neutrino and lepton Berry phases only
+ 
+[cpp.98] MERSENNE 127 = M·d²·dimImO + 1 (CATALAN UNIT)
+127 = 2⁷−1 decomposes as M·d²·dimImO+1 = 2·9·7+1 = 126+1, where the +1 is exactly the Catalan unit from 3²−2³=1. Structural cause of 127's appearance identified directly, not via class-field splitting (127 splits in all three tested CM fields ℚ(√−3,−14,−33), so splitting behavior doesn't discriminate).
+✓ confirmed exact — clean algebraic identity for Mersenne-7 from three alphabet primes plus Catalan unit
+ 
+[cpp.100] NEUTRINO MASS PREFACTORS Z_i FULLY ALPHABETIC WITH MERSENNE
+m_i = v²/(M_Pl·exp(−4π)·Z_i) with Z_3=D·dimImO=28, Z_2=M³·D·dimImO·Mer7/d⁵, Z_1=D²·Cat·dimImO·Mer7/(d·(dG−d)·F7). All three Z factors are alphabetic dimensionless numbers carrying Mer7=127.
+✓ confirmed — exact algebraic decomposition of all three mass prefactors
+ 
+[cpp.102] MULTIPLICATIVE CLOSURE, ADDITIVE LEAKAGE (mass sector)
+Neutrino mass products and ratios are fully alphabetic (m_1·m_2·m_3, all pairwise ratios). Sums and differences leak into foreign primes: Σm_ν=7153=23·311; m_2−m_1=357=d·dimImO·17; m_3−m_1=4222=M·2111; m_3−m_2=3865=Cat·773. Multiplicative structure closed, additive structure not, in the mass sector specifically.
+✓ confirmed on neutrino masses — later files (cpp_15_s) show this pattern does NOT hold universally (small-prime sums ARE alphabetic), so this is a mass-sector-specific observation, not a global law
+ 
+ 
+ 
+ 
+ 
+ 
+[cpp.104] γ_ν = 4π·cos²(δ_CKM) — EXACT, DISCOVERED
+2·b_ν−1 = 4/9−1 = −5/9 = cos(2δ_CKM) exactly. Equivalent to γ_ν/(2π)=cos²(δ_CKM)=2/9 and 1−γ_ν/(2π)=sin²(δ_CKM)=7/9. First appearance of this identity — later confirmed as unique (no analogous γ_q↔cos²(δ_PMNS) or similar cross-links found).
+✓ confirmed exact — same identity later re-verified independently in cpp_14_s
+ 
+[cpp.106] LEPTON-NEUTRINO RESONANCE 5γ_ν+11γ_ℓ=4π, QUARK ISOLATED
+Smallest non-trivial integer combination: 5·b_ν+11·b_ℓ=2 (i.e. 5γ_ν+11γ_ℓ=4π), coefficients (Cat, dG−d)=(5,11). Also 13·b_ν−11·b_ℓ=2 and 14·b_ν+11·b_ℓ=4. No integer combination found linking quark Berry with either other sector at |n|≤20 — quark sector incommensurable with neutrino/lepton at this scale.
+✓ confirmed — same result later reproduced in cpp_14_s with extended family (5+4t, 11−11t)
+ 
+[cpp.108] NEUTRINO MASSES DECOMPOSED WITH MERSENNE-7
+m_1=858=M·d·(dG−d)·F7, m_2=1215=d⁵·Cat, m_3=5080=M³·Cat·(2^dimImO−1)=M³·Cat·127, all in hundredths of meV. m_3/m_1=2540/429=(D·Cat·Mer7)/(d·(dG−d)·F7). Earlier near-miss m_3/m_1≈6=M·d resolved as shadow of this exact Mersenne-bearing ratio.
+✓ confirmed exact — first derivation of this decomposition, later reproduced identically in cpp_14_s
+ 
+[cpp.110] QUARK BERRY DEFECT: 53 = D·dimG2 − d
+Quark Berry defect 53/98 has "foreign" prime 53 in numerator, but 53=4·14−3=D·dimG2−d resolves it as an alphabetic combination (not a simple product but a linear one). Quark is the only sector whose Berry defect numerator initially appeared non-alphabetic before this resolution.
+✓ confirmed — 53 expressed exactly as D·dimG2−d, though structurally different (additive, not multiplicative) from other sectors' defects
+ 
+[cpp.112] BERRY TRIPLE DISCRIMINANT NUMERATOR = 19²·3671²
+Discriminant of cubic with roots (b_q,b_ν,b_ℓ) = 4864923001/30261375069156, numerator factors as 19²·3671². Denominator = M²·d¹²·dimImO⁶·(dG−d)² (fully alphabetic). First identification of this factorization (later connected to SM β-function b₂=19 in cpp_14_s).
+✓ confirmed — same discriminant independently re-derived and factored identically in cpp_14_s
+ 
+ 
+ 
+ 
+ 
+[cpp.114] STABILITY CURVE β²+αβ−2α=0 IS A HYPERBOLA
+Conic discriminant B²−4AC=1>0 confirms hyperbola. Rational points exist where α²+8α is a perfect square: α=1/3→β=2/3 (25/9=(5/3)²), α=1→β=1 (9=3²). The Born point (1/3,2/3) is a rational point on this hyperbola.
+✓ confirmed — exact classification of the curve and verification of rational points
+ 
+[cpp.116] γ_ν AND cos(2δ_CKM) SHARE DENOMINATOR d²=9 (first observation)
+γ_ν/π=4/9, cos(2δ_CKM)=−5/9, both denominator 9=d². This is the first sighting of the γ_ν↔δ_CKM connection before it was resolved into the exact identity γ_ν=4π·cos²(δ_CKM) (later confirmed in cpp_12_s).
+✓ confirmed as precursor observation — the shared-denominator coincidence is what triggered the later exact derivation
+ 
+[cpp.118] m_ν ~ exp(−4π) MATCHES BERRY PHASE 4π SCALE (hypothesis, not derivation)
+Neutrino mass formula m_ν=v²/(M_Pl·exp(−4π)·28) uses exp(−4π); Berry phase formula γ=4π·|Im c|/ℏ also uses 4π. Numerically exp(−4π)≈3.5×10⁻⁶ reproduces m_3≈50.8 meV given 28=D·dimImO.
+? open — this is a proposed physical interpretation (tunneling amplitude between sheets), not an algebraic identity; flagged by the source itself as a hypothesis to verify further, not a closed result
+ 
+ 
+ 
+[cpp.120] EQUILIBRIUM POINT (1/3, 2/3) EXACT AND MASS-UNIVERSAL
+At (α=1/3, β=2/3), H_2 eigenvalues are exactly {−2m, −2m/3, m/3, 7m/3} for all m tested (0.1 to 5.0) — bind_E=0 identically, not approximately. The equilibrium point is independent of the overall mass scale m.
+✓ confirmed exact — ground state energy is exactly −2m at this point for any m
+ 
+[cpp.122] GROUND STATE = WEIGHTED BELL-STATE MIXTURE 9:4 (F7 DENOMINATOR)
+Ground state at (1/3,2/3) is exactly (3(|00⟩+|11⟩)−2(|01⟩+|10⟩))/√26. Overlap probabilities: P(Φ+)=9/13=d²/F7, P(Ψ+)=4/13=D/F7, with d²+D=13=F7. No overlap with antisymmetric Bell states Φ−,Ψ−.
+✓ confirmed exact — Bell-state decomposition with alphabetic weights summing via F7=13
+ 
+[cpp.124] STABILITY CURVE EXPLICIT: det(H_2+2mI)=0 FACTORS INTO FOUR BRANCHES
+β²+αβ−2α=0 is one of four branches of det(H_2+2mI)=0; others are β=2, β=α−2, and the conjugate radical branch. Points (0,1/3): not on curve (det=−35/81≠0); (1/3,2/3) and (1,1): exactly on curve (det=0).
+✓ confirmed exact — full factorization of the equilibrium determinant
+ 
+[cpp.126] MASS SPECTRUM GAPS IN RATIO 4:7:9 = D:dimImO:d²
+Excitation gaps above ground level −2m: to −2m/3 is 4m/3, to m/3 is 7m/3, to 7m/3 is 13m/3. Ratios reduce to 4:7:9 exactly = D:dimImO:d² (D=M²=4, dimImO=7, d²=9). Sum 4+7+9=20=D·Cat; product 4·7·9=252=M²·d²·dimImO.
+✓ confirmed exact — excitation spectrum quantized by alphabet triad, holds for all three sectors (only overall scale m=|z₀|_sec differs)
+ 
+[cpp.128] TOP LEVEL 7m/3 = (dimImO/d)·m
+Top excited level E3=7m/3 equals (dimImO/d)·m exactly; ground E0=−2m=−M·m. Ratio |E3/E0|=7/6=dimImO/(M·d).
+✓ confirmed exact
+ 
+[cpp.130] THREE-GENERATION CIRCULANT: MODES {M, −1, −1}
+Circulant C₃+C₃ᵀ eigenvalues are {2cos(0), 2cos(2π/3), 2cos(4π/3)} = {2,−1,−1} exactly, where 2=M is the non-degenerate mode and −1 is doubly degenerate. Full 6D Hamiltonian (3 generations × 2 sheets) spectrum splits into three mass-mode pairs.
+✓ confirmed exact — circulant structure gives M as the singled-out generation mode
+ 
+ 
+ 
+ 
+ 
+[cpp.132] THREE BERRY PHASES DERIVED FROM β-FUNCTION RESIDUES (corrected)
+Using template β=-r(pr-q)(sr+q)/(ps·r²+q²) with (p,q,s)=(2,3,7) quark, (1,1,3) neutrino, (11,1,3) lepton: |z₀|²_q=9/14, |z₀|²_ν=1/3, |z₀|²_ℓ=1/33. Full 4π-monodromy Berry phases: γ_q=45π/49, γ_ν=4π/9, γ_ℓ=16π/99.
+✓ confirmed exact after correcting an initial factor-of-2 error (γ=4π·|Im c|/|ℏ_eff|, not 2π·...) — matches values used consistently in later files (cpp_10_s, cpp_11_s, cpp_12_s)
+ 
+[cpp.134] BERRY PHASE DENOMINATORS/NUMERATORS ALPHABETIC
+γ_q=45π/49: denominator 49=dimImO², numerator 45=d²·Cat. γ_ν=4π/9: denominator 9=d², numerator 4=D=M². γ_ℓ=16π/99: denominator 99=d²·(dG−d), numerator 16=D²=M⁴.
+✓ confirmed — same decomposition later re-verified in cpp_10_s
+ 
+[cpp.136] SEESAW SCALE FROM |z₀|²_ν CONSISTENT WITH GUT
+Using y_D=|z₀|²_ν=1/3 as neutrino Dirac Yukawa: M_R=m_D²/m_ν≈1.35×10¹⁴ GeV, matching expected GUT-scale type-I seesaw and consistent with the theory's m_ββ≈9.5 meV prediction.
+✓ confirmed as order-of-magnitude consistency check, not exact identity — explicitly flagged by source as reasonable but not derived to precision
+ 
+[cpp.138] NEGATIVE RESULTS (explicitly closed, not to carry forward)
+(a) 45/56 vs ω_j/(2|z₀|_q): NOT an identity — numerically 5208.72 vs 5207.14, differ by ~1.58, confirmed non-equal. (b) γ_q vs 2·δ_CKM: no direct relation found. (c) Class number h(K)=4 for both quark and lepton fields does NOT determine |z₀|² (9/14 vs 1/33 differ) — class number does not resolve the neutrino-lepton ordering inversion puzzle. (d) y_τ ≈ |z₀|²_ℓ/3 = 1/99 only to ~1% precision, not exact — generation-dependent Yukawa structure not captured by a single |z₀|² constant.
+✗ all four explicitly refuted/closed by the source — do not treat as established results
+ 
+ 
+ 
+ 
+ 
+[cpp.140] MAGIC ANGLE UNIQUE TO NEUTRINO SECTOR
+P₂(cosθ)=(3|z₀|²−1)/2 for the three sectors: neutrino (|z₀|²=1/3) gives P₂=0 exactly (magic angle); lepton (|z₀|²=1/33) gives P₂=−5/11; quark (|z₀|²=9/14) gives P₂=13/28. Only neutrino sits at the magic angle where the inter-sheet quadrupole vanishes. 11=dimImO+D, 13=F7, 28=D·dimImO are alphabetic.
+✓ confirmed exact — three rational P₂ values computed precisely, neutrino uniquely at zero
+ 
+[cpp.142] NEUTRINO SITS ON LIGHT-CONE: m²_ν = |z₀|²_ν = 1/d = c²
+For the neutrino sector, m²_ν=1/3=1/d, matching c²=1/d in the same normalization (via Catalan: d=M+1). Quark (9/14) and lepton (1/33) do not equal c². Structural candidate explanation for neutrino's near-masslessness/ultra-relativistic behavior.
+✓ confirmed exact as an algebraic identity (m²_ν=1/d); the physical interpretation (light-cone position) is explicitly flagged by the source as structural interpretation, not proven physics
+ 
+[cpp.144] GRAVITY BINDS, ELECTROMAGNETISM REPELS — MECHANISM CONFIRMED, COEFFICIENTS PROVISIONAL
+Two-particle Hamiltonian with E1 (repulsive, photon-like) and E2 (attractive, graviton-like) channels: E1-only gives bind_E=+0.177 (unbound), E2-only gives bind_E=−0.036 (bound), E1+E2 together gives bind_E=+0.096 (thin balance). Test coefficients g_E1=(2/3)m, g_E2=(1/2)m were chosen by hand, not derived.
+✓ confirmed as qualitative mechanism (sign pattern is real) — explicitly marked mixed/open by source since exact coefficients remain undetermined; this is superseded by the later exact equilibrium point (1/3,2/3) found in cpp_09_s/cpp_10_s
+ 
+Explicitly refuted, excluded from the record:
+✗ [cpp.138-style] Mass is NOT monotonic in |z₀|²_sector (neutrino/lepton order inverts relative to mass order) — confirmed negative result, |z₀|² is not mass directly
+✗ y_top ≈ √d·(1/√d)=1 connection retracted — coincidental, no structural basis (quark sector |z₀|²=9/14 gives y_top/√|z₀|²=1.235, not 1)
+✗ ω_j/(2|z₀|_q) ≈ 45/56 — close (0.80369 vs 0.80357) but explicitly NOT exact, later fully refuted in cpp_09_s
+ 
+ 
+ 
+ 
+ 
+[cpp.146] EM/GRAVITY COUPLING RATIO = BORN IR PROBABILITY = 2/3
+E1 (photon) coupling = |κ|²·j(j+1)/3, E2 (graviton) coupling = |κ|⁴·j(j+1)/2. At j=1/2 and |κ|=1: E1/E2 = 2/3 exactly = n² = M/(M+1) = Born IR-sector probability.
+✓ confirmed exact — E1/E2=2/3 derived analytically from the stated coupling formulas, not fitted
+ 
+[cpp.148] MASS² = QUADRUPOLE-NULL POINT (magic angle, general form)
+m²_dAr=1/d=cos²θ at θ=arccos(1/√3); Legendre P₂(cosθ)=(3cos²θ−1)/2=0 exactly at this angle. Interpretation: mass is the monopole (l=0) part of inter-sheet coupling, with the quadrupole (l=2) part vanishing exactly at m²=1/d.
+✓ confirmed exact algebraically (P₂(1/√3)=0) — this is the general derivation later specialized to the neutrino sector specifically in cpp_08_s (cpp.140)
+ 
+Explicitly conditional/open, not to be treated as established:
+~ [cpp.150] y_top = √d·m_dAr = 1 — internally consistent (1=√3·(1/√3)) and gives m_top=v/√2≈174.1 GeV (~1% from experiment 172.5 GeV), but the source explicitly flags: WHY the top quark specifically sits at m_dAr=1/√d is not derived. This is later retracted in cpp_08_s (cpp.144 refutation list) once m²_dAr=1/3 was shown to be neutrino-specific (|z₀|²_ν), not universal — making the top-quark identification unfounded.
+✗ do not carry forward as confirmed — superseded by cpp_08_s's retraction
+ 
+Note: this file's single-fermion/two-fermion Hamiltonian mechanics (self-hopping=mass, cross-hopping=interaction) and the √17 spectrum observation are exploratory setup that gets refined in cpp_08_s through cpp_10_s (culminating in the exact equilibrium point (1/3,2/3) and gap ratios 4:7:9) — not repeating those provisional intermediate numbers here since the later, more precise versions supersede them.
+ 
+ 
+ 
+[cpp.152] LEPTON CIRCULANT MASSES MATCH EXPERIMENT PRECISELY
+Formula √m_k=√M₀·(1+√M·cos(δ+2πk/3)) with δ=M/d²=2/9, M₀=0.314 GeV gives m_e=0.511 MeV, m_μ=105.707 MeV, m_τ=1777.782 MeV. Predicted ratios m_μ/m_e=206.770, m_τ/m_e=3477.47 vs experimental 206.768, 3477.23. Koide Q=2/3 exactly by construction.
+✓ confirmed — sub-0.01% match to experimental lepton mass ratios from this specific circulant formula
+ 
+[cpp.154] 4 FANO TRIPLES CENTER TO EXACT BCC LATTICE (angle −1/3, rank 3)
+Gram matrix of 4 centered Fano-triple vectors gives all pairwise cosines = exactly −1/3, and rank of the centered vector matrix = 3. This is the exact defining signature of a body-centered-cubic (BCC) lattice.
+✓ confirmed exact — BCC structure derived precisely from octonion Fano-plane triples, not approximated
+ 
+[cpp.156] EM/GRAVITY COUPLING RATIO E1/E2 = 2/3 (same as cpp_07_s, independently re-derived)
+From j(j+1)=3/4: E1_coeff/|κ|²=j(j+1)/3=1/4, E2_coeff/|κ|⁴=j(j+1)/2=3/8. At |κ|=1: E1/E2=2/3=n²=cos²(T,R₊), the Born IR probability.
+✓ confirmed exact — same result as cpp.146, independently reproduced
+ 
+[cpp.158] m²_dAr = 1/d = 1/(M+1) TIED TO CATALAN/MIHĂILESCU IDENTITY
+The d'Ariano lattice mass parameter m²_dAr=1/3 equals 1/d where d=M+1 is fixed by Mihăilescu's theorem (3²−2³=1, the unique solution to x^p−y^q=1). If d≠M+1, this mass scale would differ.
+✓ confirmed as an exact algebraic tie-in (1/d=1/(M+1) given d=3,M=2) — the physical significance (interpreting this as neutrino mass specifically) is refined/corrected later in cpp_08_s, where m²_dAr=1/3 is shown to be neutrino-sector-specific (|z₀|²_ν), not a universal fermion mass parameter
+ 
+Explicitly flagged as approximate/non-exact by the source — not to carry forward as identities:
+~ M₀≈0.314 GeV ≈ π/10 — flagged explicitly as "probably a coincidence of units," no structural basis given
+~ ln(M_Pl/M₀)≈45=d·dimG2·w* — off by 0.107, described as "structural closeness," not exact
+~ y_top=√d·m_dAr=1 giving m_top=v/√2≈174 GeV (~1% from experiment) — this is the same claim later explicitly retracted in cpp_08_s (QU.D14-rev) once m²_dAr was shown to be neutrino-specific, not universal; do not treat as confirmed
+✗ ω_j²≈m²+M²/d — explicitly checked and found NOT to match (5/3 vs 387/233)
+~ n*≈40 (e-foldings) vs ln(M_Pl/M0)/n*≈9/8 — off by 0.0025, flagged as approximate only
+ 
+ 
+ 
+[cpp.160] 4 QUATERNIONIC SUBALGEBRAS + 1 DISTINGUISHED UNIT = 5 = Cat
+Fano-plane triples {(1,2,4),(1,3,7),(2,3,5),(4,5,7)} in Im(𝕆) pairwise intersect in exactly one element each, and the six pairwise intersections give exactly six distinct elements {1,2,3,4,5,7} — leaving element 6 (e_6) outside all four triples. 4 quaternionic subalgebras + 1 distinguished unit = 5 = Cat = d²−M·D (=9−8=... actually verified as d²−D=9−4=5).
+✓ confirmed combinatorially exact — clean structural count, not approximate
+ 
+[cpp.162] S_ent = (1/d)·log(d^d/D), EXACT ALPHABETIC FORM
+Entanglement entropy at m²_dAr=1/3: S_ent=−m²log(m²)−n²log(n²)=log(3)−(2/3)log(2). This equals exactly (1/d)·log(d^d/D)=(1/3)·log(27/4), where d^d=27=dim J₃(𝕆) and D=M²=4. Verified by hand algebra: log(3)−(2/3)log(2)=(1/3)(3log3−2log2)=(1/3)log(27/4).
+✓ confirmed exact — source explicitly notes Sage's symbolic simplify() gave a false negative on this (log-base mismatch is a known Sage limitation), but manual and high-precision numerical verification confirm the identity to 10⁻¹⁶
+ 
+[cpp.164] S_ent DECOMPOSES VIA NEUTRINO SHANNON ENTROPY
+S_ent = V(0)_ν + n²·log(d/M) = (1/3)log(3) + (2/3)log(3/2), where V(0)_ν=(1/3)log(3) is the Shannon entropy of the neutrino sector from a separate formula (SI.14).
+✓ confirmed exact — links the two-sheet entanglement entropy to the neutrino-sector Shannon entropy via a clean additive decomposition
+ 
+[cpp.166] MAGIC ANGLE DUALITY: θ_ent = 90° − θ_tetra
+θ_ent=arcsin(1/√3)=35.264° is exactly complementary to θ_tetra=arccos(1/√3)=54.736° (the tetrahedral angle between two Im(ℍ)↪Im(𝕆) embeddings): 35.264°+54.736°=90.000° exactly.
+✓ confirmed exact — corrects an earlier arithmetic error in the same working (source explicitly flags and fixes its own mistake, arcsin(1/√3)≠33.56° as first miscalculated)
+ 
+Explicitly refuted, excluded:
+✗ S_ent = |z₀|²−ε₂ — checked to 7 decimal places, found NOT equal (0.6365987 vs 0.6365142, off by 0.0000845); explicitly closed as coincidental proximity, not identity
+ 
+ 
+ 
+[cpp.168] ±1/3 SIGN DUALITY: FANO ANGLE vs BCC ANGLE
+In Im(𝕆), any two Fano-plane lines intersect at exactly one point, giving cos∠=1/3 for all 21 pairs (positive). In the d'Ariano BCC lattice, any two of the four generators h_i give cos∠=−1/3 for all 6 pairs (negative, tetrahedral). Same magnitude 1/3=1/(M+1), opposite sign, interpreted as related via the deck transformation r↦z₀²/r.
+✓ confirmed exact — both angle values (+1/3 for all 21 Fano pairs, −1/3 for all 6 BCC pairs) verified precisely
+ 
+[cpp.170] MASS = INTER-LEAF ENTANGLEMENT (Bell states at k=0)
+d'Ariano two-sheet Dirac Hamiltonian at k=0 has eigenstates ψ=(|+⟩±i|−⟩)/√2 — maximally entangled Bell states between sheets R₊,R₋. Interpretation: m=0 gives a product state (particle on one sheet only, massless); m>0 gives entanglement; mass is the entanglement amplitude between cover sheets. At m²_dAr=1/3, this is NOT maximal entanglement (max is at m²=1/2).
+✓ confirmed exact for the algebraic Bell-state structure (n²+m²=1 normalization verified) — the physical interpretation is explicitly marked by the source as structural interpretation, not proven physics
+ 
+[cpp.172] ENTANGLEMENT ENTROPY S_ent=ln(3)−(2/3)ln(2)≈0.6365 (first derivation)
+S_ent=−m²ln(m²)−n²ln(n²) at m²=1/3,n²=2/3 gives exactly ln(3)−(2/3)ln(2)=0.6365142. S/S_max=0.9183 where S_max=ln(2) occurs at m²=1/2. This is the first computation of this value; its exact alphabetic form (1/d)·log(d^d/D) is derived later in cpp_04_s (cpp.162).
+✓ confirmed exact numerically — the compact alphabetic form is confirmed separately later
+ 
+[cpp.174] BCC DIRECTION COUNT = OCTONION/QUATERNION COSET DIMENSION
+Choosing a quaternionic subalgebra Im(ℍ)⊂Im(𝕆) splits the 7 octonion imaginary units into 3 (quaternion basis) + 4 (remainder). This remainder dimension 4 = dim(Im𝕆)−dim(Im(ℍ)) = D = M² matches exactly the number of BCC lattice generators (h₁,h₂,h₃,h₄ with h₁+h₂+h₃+h₄=0) in d'Ariano's construction.
+✓ confirmed exact — clean dimensional identity 7−3=4=D
+ 
+[cpp.176] TWO MASS SCALES m²_cover=18/7 AND m'²=405/196, RATIO 45/56
+m²_cover(u*,w*)=18/7 (sum/difference of attractors) vs m'²(r₊,|r₋|)=405/196 (attractors themselves). Ratio m'²/m²_cover=45/56 exactly, where 45=d·dimG2·w* and 56=D·dimG2=M²·dimG2.
+✓ confirmed exact as a ratio identity — the RG-flow physical interpretation (IR vs UV mass) is explicitly marked as a hypothesis, not proven
+ 
+Explicitly refuted or closed as non-structural, excluded from the record:
+✗ ω_j²−φ contains √5 explicitly, confirmed NOT structural (φ golden ratio proximity is coincidental)
+✗ ω_j²−φ ≈ 1/24 = 1/(D²+M³): off by factor 1.03, not exact
+✗ m'²/m²_cover=45/56 vs ln(45/56)/ε₂: no structural ratio found (≈−34.8, not clean)
+✗ Direct projection Im𝕆→ℝ³ giving explicit BCC vectors: attempted, no clean projection found (only the coset-dimension count in cpp.174 succeeded, not an explicit map)
+ 
+ 
+ 
+[cpp.178] Cl(3,1) FROM COVER IDENTITY, STRUCTURAL MASS m²=18/7
+All 10 anticommutator relations {γ^μ,γ^ν}=2η_μν·I verified exactly for Cl(3,1). For p=u·γ⁰+w·γⁱ at (u*,w*)=(27/14,15/14): p²=18/7·I exactly, matching −4z₀² exactly. m²_cover=−4z₀²=M·d²/dimImO=18/7, m_cover=6/√14.
+✓ confirmed exact — all anticommutators, p² value, and traces verified precisely
+ 
+[cpp.180] BCC LATTICE ANGLES = BORN UV PROBABILITY (−1/3)
+D'Ariano-Perinotti's BCC lattice generators h_i satisfy cos∠(h_i,h_j)=−1/3 for all 6 tetrahedral pairs, exactly matching −cos²(T,R₋)=−1/(M+1). Equivalent via double-angle: cos(2·arccos(1/√3))=2(1/3)−1=−1/3, so arccos(−1/3)=2·arccos(1/√3), twice the theory's own tetrahedral angle between Im(ℍ)↪Im(𝕆) embeddings.
+✓ confirmed exact — both the −1/3 angle value and the double-angle relationship verified precisely
+ 
+[cpp.182] BORN NORMALIZATION = D'ARIANO COUPLING, c²=1/d
+D'Ariano coupling matrix requires n²+m²=1. Identifying n²=cos²(T,R₊)=M/(M+1)=2/3 and m²_dAr=cos²(T,R₋)=1/(M+1)=1/3 gives exact Born completeness. Then m_dAr=1/√d and c²=1/d=m²_dAr (speed of light squared equals UV-sector probability in this normalization). Dispersion at k=0: ω(0)=arccos(1/3)/2 exactly.
+✓ confirmed exact — n²+m²=1 identity, c²=1/d identification, and ω(0) formula all verified precisely
+ 
+[cpp.184] TWO STRUCTURAL MASSES FROM ATTRACTOR PAIRS, RATIO 45/56
+m²_cover=18/7=M·d²/dimImO (from sum/difference of attractors u*,w*) vs m'²=405/196=d⁴·Cat/dimG2² (from attractors themselves r₊,r₋). Ratio m'²/m²_cover=45/56=d·w*/D exactly, where 45=d·dimG2·w* (same 45 appearing in G_N=2/(45π|κ|⁴)) and 56=D·dimG2=M²·dimG2.
+✓ confirmed exact — both masses and their ratio computed precisely; physical interpretation (which mass is IR/UV, fermion/boson) explicitly left open by the source
+ 
+Explicitly refuted or closed as non-structural, excluded:
+✗ arccos(−1/3) = 2·arccos(1/√3) was initially miscalculated as false in one comparison attempt but the correct double-angle identity (cpp.180) IS confirmed exact — the earlier failed numeric check in the same file was a computational slip, corrected within the same working
+✗ ω_j²−φ (golden ratio) proximity: confirmed non-structural, contains √5 (this matches the same refutation already recorded in cpp_03_s/cpp.170s territory — consistent across files)
+✗ Born 2/3 interpreted as QED vertex modification: explicitly ruled out (would predict unobserved cross-section deficit); only weak speculative link to ΩΛ cosmological parameter remains, not a hard identity
+ 
+[cpp.186] ℏ AS PROJECTION, NOT CONSTANT (pre-Dirac framework)
+ℏ_eff(r)=ℏ·r₊/r; at the branch point z₀, ℏ_eff(z₀)/ℏ=−i·√(dim V_{j₀})=−i·√(7/2). ℏ becomes an observer-dependent projection amplitude rather than a fixed constant, becoming imaginary exactly at the branch point.
+✓ confirmed as an established prior result being carried into this new direction (not newly derived in this file, but foundational context for what follows)
+ 
+[cpp.188] BORN RULE AS GEOMETRIC ANGLE: P(IR)=2/3, P(UV)=1/3
+cos²(T_{1/2},R₊)=M/(M+1)=2/3, cos²(T_{1/2},R₋)=1/(M+1)=1/3. Differs from the naive 1/2 expected for symmetric superposition; derived from sheet geometry rather than postulated.
+✓ confirmed as established prior result, foundational to the d'Ariano identification made later in this same file (cpp.190 below)
+ 
+[cpp.190] COVER IDENTITY → Cl(3,1) → STRUCTURAL MASS m²=18/7 (first derivation)
+p=u·γ⁰+w·γ¹ in Cl(3,1) gives p²=(u²−w²)·I; at attractor values (u*,w*)=(27/14,15/14), p²=18/7 exactly, matching −4z₀² exactly. m²_cover=4d²/dimG2=18/7, m_cover=2|z₀|=6/√14.
+✓ confirmed exact — this is the first derivation of this identity, independently re-confirmed with full anticommutator verification in cpp_02_s (cpp.178)
+ 
+[cpp.192] BORN 2/3:1/3 = D'ARIANO NORMALIZATION n²+m²=1, c²=1/d (first derivation)
+Identifying n²=cos²(T,R₊)=2/3 and m²_dAr=cos²(T,R₋)=1/3 with d'Ariano's Dirac-QCA coupling normalization n²+m²=1 gives an exact match. This gives m_dAr=1/√d and c²=1/d=m²_dAr in this normalization scheme.
+✓ confirmed exact — first derivation, independently re-confirmed in cpp_02_s (cpp.182); note the two masses m²_cover=18/7 and m²_dAr=1/3 are explicitly identified as two distinct projections (geometric vs amplitude), not conflated
+ 
+Explicitly noted as non-matching (informative negative, not an error):
+✗ Zitterbewegung ω_Zit=2m_dAr≈1.155 vs Berry resonance ω_res=45π/(98ln2)≈0.662 — ratio ≈1.74, explicitly confirmed NOT structural; correctly interpreted by the source as two distinct physical phenomena (intra-sheet vs inter-sheet) that should not be expected to coincide

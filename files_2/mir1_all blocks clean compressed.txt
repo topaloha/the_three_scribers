@@ -1,0 +1,374 @@
+[MIR.01] R — CM FIELD HIERARCHY: THREE LEVELS
+← [F2.01], [F2.05], [F2.06], [F2.08]
+ 
+K_quark = ℚ(√−14): disc = −M³·dim Im𝕆 = −56, h = 4, 7 = ram → confinement
+K_lep   = ℚ(√−33): disc = −M²·d·(dim G₂−d) = −132, h = 4, 7 = spl → unconfined
+K_ν     = ℚ(√−3):  disc = −d = −3, h = 1, j = 0, Coxeter(G₂) = 6
+ 
+K_lep уникальна: единственное мнимо-квадратичное поле с {7 ≠ ram, 19 = spl, h = 4} — отбор по 52 кандидатам, не постулат.
+K_ν: h = 1, j = 0, 6-кратная симметрия → θ₂₃^PMNS ≈ 45°.
+Иерархия disc: показатель M падает M³→M²→M⁰; второй множитель: 7 → 33 → 3 (G₂-разложение).
+ 
+Ошибки PMNS при K_lep = ℚ(√−33): θ₁₃ 0.031%, θ₁₂ 0.63%, θ₂₃ 9% (открыто).
+ 
+✓ anal. (все формулы disc точны; h точны; K_lep uniqueness via 52-filter)
+~ struct. (единственность K_lep не доказана аналитически; связь 6-кратн. симм. K_ν с θ₂₃≈45° не выведена)
+! open: доказать единственность K_lep без перебора
+! open: θ₂₃^PMNS 9% — кандидат: поправка Γ(1/3) из j=0
+ 
+ 
+[MIR.02] R — NORM RULE FOR MIXING NUMERATORS
+← [MIR.01], [F2.08], [F2.09]
+ 
+Numerator = N_K(7) where Frobenius type of 7 in sector CM field determines the norm:
+ 
+```
+K_quark: 7 ram → N(p₇) = 7   → CKM θ₂₃ = sin(π·7/525)
+K_lep:   7 inert → N(7) = 49  → PMNS θ₁₂ = sin(π·49/264), θ₂₃ = sin(π·49/209)
+```
+ 
+θ₁₃ numerator = 11 = dim G₂ − d, structural prime of K_lep (33 = 3·11). Not the norm of 7 — separate rule, not yet formulated.
+ 
+PMNS denominators all factor through 11: 264 = 2·132, 209 = 11·19, 231 = 11·3·7.
+Errors: θ₁₂ 0.63%, θ₁₃ 0.031%, θ₂₃ 9% (open).
+ 
+✓ anal. (numerator norms exact; denominator 11-factorization exact)
+~ struct. (norm rule not proved; Frobenius of 11 in K_lep not computed)
+! open: Frobenius type of 11 in K_lep = ℚ(√−33) → N_{K_lep}(11) = 11 or 121?
+! open: unify numerators {7, 49, 11} into one theorem
+ 
+---
+ 
+**[MIR.03] R — CKM DENOMINATORS: STRUCTURAL FORMULAS AND THE 7→11 SHIFT**
+← [F2.08], [F2.09], [MIR.01], [MIR.02]
+ 
+```
+den₁₃ = 840 = Cat · |PSL(2,7)| = 5·168 = Cat·n_g·|disc(K)| = 5·3·56
+den₂₃ = 525 = n_g · Cat² · dim Im𝕆 = 3·25·7
+den₁₂ = 263 = dim G₂·M⁴ + d² + M·d·Cat = 233 + 30
+```
+ 
+Exact ratios: den₁₃/den₂₃ = 8/5 = dim𝕆/Cat; θ₂₃/θ₁₃ = 56/5 = |disc(K)|/Cat.
+ 
+7→11 shift (quark→lepton sector, same rule as CP phases [MIR.05]):
+ 
+264 = den₁₃·(11/7)/Cat;   209 = 11·19;   231 = 11·d·7
+ 
+ 
+Fabry-Perot resonance does NOT reproduce denominators (error ≈ 0.48). Source: field arithmetic of K via PSL(2,7) + octonion combinatorics.
+ 
+✓ anal. (all formulas exact; ratios exact; 7→11 shift exact)
+~ struct. (den₁₃ = Cat·|PSL(2,7)| not derived from first principles; 7→11 not proved as theorem)
+! open: gap 30 = M·d·Cat in den₁₂ — structural origin unknown
+! open: ×60 span of CKM angles — candidates 60 = M·d·Cat·D and 60 = |A₅|
+! open: 7→11, d→D substitution rule → theorem linking quark and lepton sectors
+ 
+ 
+ 
+[MIR.04] R — T(z₀): MIRROR MAP AND THE CKM CP PHASE
+← [F2.01], [F2.09], [F2.11], [MIR.03]
+ 
+Re T(z₀) = ln(14/27) = ln(dim G₂ / d^d)
+Im T(z₀) = −2 arctan(√(dim Im𝕆 / M)) = −2 arctan(√(7/2))
+ 
+δ_CKM = arcsin(√7/3) = |Im T(z₀)|/2 = arctan(√(7/2)) ≈ 61.87°
+vs PDG ≈ 65.4 ± 3.3°. J error 1.77%, zero free parameters. Derivation prior to data.
+ 
+Re T(z₀): ratio 14/27 = dim G₂/d^d links to d^d = 27 partition {16, 7, 4} [F2.17].
+Im T(z₀): generates branching tower c_{n+1} = 2c_n² − 1 with c₀ = −5/9.
+Lepton analog: δ_PMNS = |Im T_lep(z_lep)|/2, z_lep² = −11/16 [MIR.05] — not yet derived from explicit β-function.
+Anti-resonances of Im T(z₀): candidate for fourth-generation prohibition. No numbers yet.
+ 
+✓ anal. (Re T exact; Im T exact; δ_CKM = |Im T|/2 exact; J error 1.77%)
+~ struct. (why δ = |Im T|/2 specifically — not proved; tower connection not formalized)
+! open: derive δ = |Im T(z₀)|/2 from monodromy of β-function at z₀
+! open: construct parallel β-function for K_lep, derive δ_PMNS = |Im T_lep|/2
+! open: compute anti-resonances of Im T(z₀), test as fourth-generation prohibition
+ 
+---
+ 
+[MIR.05] R — LEPTON CP PHASE: sin δ_PMNS = √11/4
+← [MIR.01], [MIR.04], [F2.09]
+ 
+Unified CP-phase scheme (substitution 7→11, M→Cat, d→D):
+ 
+CKM:  sin²δ = 7/9,  cos²δ = 2/9,  denom² = d² = 9
+PMNS: sin²δ = 11/16, cos²δ = 5/16, denom² = D² = 16
+ 
+sin δ_PMNS = √11/4 ≈ 0.829, δ_PMNS = arctan(√(11/5)) = 56.01°
+Pythagorean: 11/16 + 5/16 = 1. Zero free parameters.
+ 
+Normalization rule: denom² = d² for quarks (confined to 3-space), D² for leptons (propagate in full spacetime). Follows from confinement structure of CM fields.
+ 
+Key identity: |z_lep|² = 11/16 = sin²δ_PMNS. For quarks: |z₀|² = 9/14, sin δ_CKM = √7/3. General pattern: |branch point| = sin(CP phase) — not yet written as theorem.
+ 
+Physical prediction: δ_PMNS = 56° or 124° or 304°, within current T2K uncertainty. Test: JUNO/DUNE 2025–2030. Falsifiable, zero free parameters.
+ 
+Unification prediction: K_lep and K_quark have different RG attractors → Yukawa unification between sectors fails → standard SU(5)/SO(10) GUT unification ruled out.
+ 
+✓ anal. (Pythagorean identity exact; δ_PMNS exact; |z_lep|² = 11/16 exact)
+~ struct. (d² vs D² normalization argued, not derived; leptonic β-function not constructed)
+! open: derive d² vs D² from confinement structure as theorem
+! open: construct β-function for K_lep, verify z_lep² = −11/16
+! open: general theorem |branch point| = sin(CP phase) for each SM sector
+ 
+ 
+[MIR.06] R — FROBENIUS TABLE: THREE FIELDS, THREE SECTORS, 7:2 ASYMMETRY
+← [MIR.01], [F2.06], [F2.18]
+ 
+Frobenius type of prime 7 in sector CM field = SM gauge group:
+ram → SU(3) (confinement), spl → SU(2) (doublets), ine → U(1) (hypercharge)
+ 
+Full table for primes {7, 19, 41} = β-numerators {b₃, b₂, b₁}:
+ 
+prime | K_quark ℚ(√−14) | K_lep ℚ(√−33) | K_ν ℚ(√−3) | role
+7     | ram              | spl            | spl         | confinement on/off
+19    | spl              | spl            | spl         | SU(2) universal
+41    | ine              | spl            | ine         | U(1) visibility
+ 
+K_lep vs K_ν differ only in prime 41 (spl vs ine) = entire electron/neutrino distinction.
+ 
+Same three primes {7, 19, 41} are SM one-loop β-numerators [F2.06, F2.18] — one arithmetic set, two structural functions.
+ 
+7:2 asymmetry rate(r₊)/rate(r₋) = dim Im𝕆 : M = 7:2 is universal (β-function property, not field-specific). Frobenius type controls which gauge sectors inherit it:
+K_quark: SU(3) + electroweak; K_lep: electroweak only; K_ν: SU(2) only.
+K_lep asymmetry candidate: 11:5 = (dim G₂−d):Cat. K_ν candidate: 1:1 (j=0 symmetry → near-maximal θ₂₃). Not computed.
+ 
+✓ anal. (Frobenius types exact; 7:2 ratio exact)
+~ struct. (ram/spl/ine → SU(3)/SU(2)/U(1) not derived as theorem; sector asymmetry reading is structural argument)
+! open: formalize Frobenius type → gauge group as theorem
+! open: compute K_lep asymmetry ratio explicitly; verify 1:1 for K_ν
+! open: derive why 19 is split in all three fields — structural universality of SU(2)
+ 
+---
+ 
+[MIR.07] R — V₄ = Gal(ℚ(i,√14)/ℚ): CP VIOLATION FORCED BY INVOLUTION SIGN
+← [F2.01], [F2.05], [MIR.01]
+ 
+Gal(ℚ(i,√14)/ℚ) = V₄ = {id, CP, CT, T} с generators:
+σ: i → −i, √14 → √14   (= CP)
+f: i → i,  √14 → −√14  (= CT)
+ 
+f acts on RG variable: f(r) = z₀²/r = −9/(14r).
+f(r₊) = −9/(14·3/2) = −3/7 = r₋ exactly. f² = id. Thales circle = геометрическое место этого обмена.
+ 
+CP violation forced by Vieta:
+CP ≠ 0 ↔ f orientation-reversing ↔ z₀² < 0 ↔ z₀ purely imaginary.
+z₀² = r₊·r₋ = (3/2)·(−3/7) = −9/14 < 0 — forced by IR attractor r₊ > 0 and UV repeller r₋ < 0. Not chosen.
+ 
+Transition thickness: |Im T(z₀)| = 2arctan(√(7/2)) ≈ 2.16 RG-time units at points ±z₀ (dawn/dusk of sheet crossing). Universality claim: same formula for any G₂-type involution system.
+ 
+Fixed points: each non-trivial element of V₄ has 2 fixed points in ℚ(i,√14). Total = 3·2 = 6 = h(G₂) = Coxeter(G₂). Result is about orbit structure, not a character trace — the representation where this becomes a trace identity is not identified.
+ 
+✓ anal. (f(r₊) = r₋ exact; z₀² < 0 from Vieta exact; fixed-point count = 6 exact)
+~ struct. (σ = CP not derived from RG flow first principles; universality not proved beyond G₂)
+! open: derive σ = CP from RG flow structure
+! open: identify representation of V₄ where fixed-point count = 6 is a trace identity
+! open: prove universality of transition thickness 2arctan(√(dim Im𝕆/M))
+ 
+---
+ 
+[MIR.08] R — THALES CIRCLE: PERIOD, THE PRIME 59, AND ARC RATIO
+← [F2.01], [F2.11], [MIR.07]
+ 
+∮ dr/β(r) = πi·140/59. Numerically confirmed.
+ 
+Three independent roles of 59:
+(1) β′(r₋) = −59/81, denom 81 = d^D = 3⁴
+(2) 59² ≡ −14 (mod 233), i.e. 59 = √(disc(K)/4) in F₂₃₃
+(3) 59 + 81 = 140 = M·dim G₂·Cat = 2·14·5 = period numerator
+ 
+Arc lengths on Thales circle through {r₊, z₀, r₋, −z₀}:
+arc(r₊→z₀) = arctan(√(dim G₂/M)) = arctan(√(7/2))
+arc(z₀→r₋) = arctan(M/√(dim G₂)) = arctan(2/√14)
+ 
+Second identity is exact: arctan(√(2/7)) = arctan(M/√(dim G₂)) — structural, not approximate. No closed form in rational multiples of π (verified to 50 digits).
+ 
+Arc ratio = arctan(√(dim G₂/M)) / arctan(M/√(dim G₂)) = 2.19994... ≈ (dim G₂−d)/Cat = 11/5, deviation 0.0026%. Near-miss, not exact — no algebraic identity connecting the ratio to 11/5 is known.
+ 
+Connection: arc ratio 11/5 and PMNS phase arctan(√(11/5)) involve the same fraction (dim G₂−d)/Cat.
+ 
+✓ anal. (period πi·140/59 numerically confirmed; β′(r₋) = −59/81 exact; 59²≡−14 mod 233 exact; 59+81=140 exact; arc identity arctan(√(2/7)) = arctan(M/√(dim G₂)) exact; arc ratio dev. 0.0026%)
+~ struct. (three roles of 59 not unified; arc ratio ≈ 11/5 not exact)
+! open: prove three appearances of 59 follow from one structural object
+! open: explain why arc ratio ≈ (dim G₂−d)/Cat to 0.003% — is there a deeper identity or is this a genuine near-miss?
+ 
+ 
+ 
+[MIR.09] R — N(4A, 4A, 4A → 1) = 672 = D · |PSL(2,7)|
+← [F2.07], [F2.08], [MIR.07]
+ 
+Hurwitz formula for PSL(2,7), class 4A (42 elements, order 4):
+ 
+N = (|4A|³/|PSL|) · Σ χ(4A)³/dim = (42³/168) · Σ = 441 · Σ
+ 
+Character sum across six irreps:
+dim=1: 1³/1 = 1; dim=3 (×2): (−1)³/3 = −1/3; dim=6: 2³/6 = 4/3; dim=7: (−1)³/7 = −1/7; dim=8: 0
+Σ = 1 − 2/3 + 4/3 − 1/7 = 32/21
+ 
+N = 441 · 32/21 = 672 = D · |PSL(2,7)| = 4 · 168
+N / |PSL| = 4 = D = M²
+ 
+Structural reading of 32/21 = 2⁵/(3·7) — formula in terms of {M, d, D, Cat, dim G₂} not established.
+ 
+Monodromy connection: monodromy around z₀ has order 4 in Cl(K) = ℤ/4 [MIR.12]. Class 4A = order-4 elements in PSL(2,7). N(4A,4A,4A→1) counts three-generation mixing configurations with trivial total monodromy.
+ 
+Moduli: PSL(2,7) acts on P¹(F₇) — the same space where CKM denominators live [MIR.03]. dim(moduli of flat PSL(2,7)-connections with order-4 monodromy) = 3 = CKM angle count without CP phase. Then N/|PSL| = D = total parameter count, dim(moduli) = D−1 = angle count — phase is separated automatically.
+ 
+✓ anal. (Σ = 32/21 exact; N = 672 exact; N/|PSL| = 4 = D exact)
+~ struct. (structural formula for 32/21 not found; dim(moduli) = 3 not proved)
+! open: find formula for 32/21 in terms of skeleton constants
+! open: prove dim(moduli of flat PSL(2,7)-connections with order-4 monodromy) = 3
+! open: formalize angles/phase separation via N/|PSL| = D vs dim(moduli) = D−1
+ 
+---
+ 
+[MIR.10] R — |z_lep|² = 11/16 = sin²δ_PMNS: LEPTONIC BRANCH POINT
+← [MIR.01], [MIR.05], [MIR.07], [F2.01]
+ 
+Quark sector: |z₀|² = d²/dim G₂ = 9/14; sin²δ_CKM = 7/9.
+Note: |z₀|² ≠ sin²δ_CKM — the identity |branch point|² = sin²δ does not hold exactly in the quark sector.
+ 
+Lepton sector (substitution 7→11, d→D):
+|z_lep|² = (dim G₂ − d)/D² = 11/16 = sin²δ_PMNS exactly.
+|z_lep| = sin δ_PMNS = √11/4 — exact identity.
+ 
+Logical status: z₀ is forced by Vieta of the β-function; z_lep is obtained by structural analogy — no explicit leptonic β-function constructed.
+ 
+Leptonic β-function (if parallelism is exact): r₊^lep · r₋^lep = z_lep² = −11/16 from Vieta; independent attractors, independent RG flow.
+ 
+Physical prediction: no GUT point. Quarks and leptons run on different β-functions with different attractors → Yukawa unification between sectors fails → standard SU(5)/SO(10) ruled out. Testable against precision Yukawa measurements.
+ 
+General theorem candidate: |z|² = sin²δ holds only in the sector with D² normalization, not d². Why — not derived.
+ 
+✓ anal. (|z_lep|² = 11/16 = sin²δ_PMNS exact; quark sector inequality verified)
+~ struct. (z_lep by analogy, not from Vieta; no-GUT prediction rests on unproved two-β-function assumption)
+! open: construct leptonic β-function, derive r₊^lep and r₋^lep from Vieta
+! open: explain asymmetry — why |z|² = sin²δ holds for leptons but not quarks
+! open: test no-GUT prediction against precision Yukawa data
+ 
+ 
+ 
+[MIR.11] T — TWO EPISTEMIC MODES: FORCED AND LANDING RESULTS
+← all blocks
+ 
+Distinction: "zero free parameters" conflates two logical statuses.
+ 
+Forced results — follow from axioms with zero degrees of freedom in principle:
+β-function form: forced by denominator structure of RG equation
+z₀² = r₊·r₋ = −9/14: forced by Vieta once r₊, r₋ fixed
+Cl(K) = ℤ/4: forced by genus theory chain [MIR.12]
+sign z₀² < 0: forced by IR/UV topology (r₊ > 0, r₋ < 0 → product < 0)
+ 
+Landing results — formula matches data exactly, zero parameters, but necessity not proved:
+CKM angles: sin θᵢⱼ = sin(π·N/D) exact to experimental precision, no derivation of necessity
+δ_CP = |Im T(z₀)|/2: factor 1/2 observed, not derived from monodromy
+η = 6.000·10⁻¹⁰: exact to 0.7%, mechanism not derived
+ 
+A forced result is immune to revision (changing it requires changing axioms). A landing result could be superseded by a different formula. Mixing them under one label hides which parts of the theory are secure.
+ 
+Four recurring ~ struct. gaps across all blocks:
+charges from F₂³ → RG variable r: connection not established
+chirality assignment L/R from F₂³ labeling: not derived
+L-functions → physical mechanism: L(1,χ) values match, process not identified
+Frobenius type → SM gauge group: consistent but not derived as theorem
+ 
+~ struct. (F/L classification not yet applied systematically to all blocks)
+! open: apply F/L labeling to every skeleton block; list all landing results as derivation targets
+! open: close the four ~ struct. gaps above
+ 
+---
+ 
+[MIR.12] R — exp(Cl(K)) = D: GENUS THEORY CHAIN
+← [F2.05], [MIR.01]
+ 
+Closes five simultaneous "! open" flags at F2.05, [10z.3a], [al.37.09], [G2.120], F2.16.
+ 
+Chain for K_quark = ℚ(√−14):
+Step 1: disc(K) = −56 = −M³·dim Im𝕆 [MIR.01]
+Step 2: ramified primes = prime divisors of |disc|/4 = 14 = {2, 7}; count t = 2 = M
+Step 3: genus theory → 2-rank of Cl(K) = t − 1 = M − 1 = 1
+Step 4: h = 4 = D, 2-rank = 1 → unique group ℤ/4 (not V₄ which has 2-rank 2)
+Step 5: exp(ℤ/4) = 4 = D = M² = M^M
+ 
+Chain for K_lep = ℚ(√−33): disc = −132 = −4·33, ramified primes = {3, 11}, t = 2 = M → same chain → exp(Cl(K_lep)) = D.
+ 
+Chain for K_ν = ℚ(√−3): disc = −3, ramified primes = {3}, t = 1 = M − 1 → 2-rank = 0 → h = 1, Cl(K_ν) = {1}, exp = 1. Neutrino field has trivial class group: M-fold ramification not realized, short by exactly one prime.
+ 
+Unified reading:
+K_quark, K_lep: t = M → exp(Cl) = D = M^M
+K_ν: t = M − 1 → exp(Cl) = 1
+ 
+This is a forced result [MIR.11]: once disc(K) = −M³·dim Im𝕆 is accepted, exp(Cl(K)) = D follows by genus theory alone. F2.05 should be updated to include this chain as a proof (V₄ claim there was wrong; ℤ/4 is forced).
+ 
+✓ anal. (all steps exact; standard genus theory throughout)
+~ struct. (structural reason for disc = −M³·dim Im𝕆 not derived from β-function first principles)
+! open: derive disc(K_quark) = −M³·dim Im𝕆 from β-function first principles — makes entire chain forced
+! open: update F2.05 with full genus theory proof
+! open: explain why K_ν has t = M − 1 — why neutrino field falls short by exactly one ramified prime
+ 
+ 
+[MIR.13] C — OPEN QUESTIONS REGISTER: mir1
+← all blocks
+ 
+CLOSED during mir1:
+exp(Cl(K)) = D = 4. Closed by genus chain [MIR.12]. Five flags closed simultaneously.
+ 
+OPEN, ordered by tractability:
+ 
+1. sin θ₂₃ PMNS atmospheric.
+sin(π·49/209) = 0.672 vs PDG 0.739, error 9%. Candidate: K_ν with j = 0, 6-fold symmetry → θ₂₃ = π/4 + Γ(1/3) correction from CM point τ = e^{2πi/3}, or θ₂₃ = π/6·k. Numbers available; structural formula missing.
+ 
+2. Representation for fixed-point count of V₄ = h(G₂).
+Count 3·2 = 6 confirmed [MIR.14]; representation where this is a trace identity not found. Two candidates ruled out.
+ 
+3. ω₁ exact expression.
+Exact formula established: ω₁ = 2·K(M/d²)·√(dim G₂)/d^(3/2) = 2·K(2/9)·√14/3^(3/2) = 2.40652...
+k² = M/d² = 2/9 exact; span = d³/dim G₂ = 27/14 exact.
+K'/K = 1.32224... — CM type of the Thales curve not identified. K(2/9) does not reduce to Γ(1/4) (that would require K'/K = 1, i.e. j = 1728). Earlier candidate ω₁ = ω_std·√(3/2) is wrong: ratio² = 0.842 ≠ 3/2.
+Near-misses from skeleton (now with correct ω₁ = 2.40652): ω₁²·π/Γ(1/4)⁴ = 0.10529, nearest 2/21 = 0.09524, deviation 10.5% — not a near-miss at all. Γ(1/4)⁴/ω₁² = 29.836, nearest 33 = d·11, deviation 9.6% — also not close.
+! open: identify CM field of Thales curve from K'/K = 1.32224...; express K(2/9) in terms of gamma values at that CM point.
+ 
+4. Leptonic β-function: derive δ_PMNS = |Im T_lep(z_lep)|/2.
+z_lep² = −11/16 postulated by analogy [MIR.10]; β-function not constructed.
+ 
+5. Anti-resonances of Im T(z₀) as fourth-generation prohibition.
+Three resonance peaks → three generations. Anti-resonances = forbidden states. No numbers yet.
+ 
+6. arctan(√(2/7)) — closed.
+Exact form: arctan(√(2/7)) = arctan(M/√(dim G₂)) = arctan(2/√14). Not a rational multiple of π. 5π/32 was a near-miss at 0.0018%, not exact [MIR.08 updated].
+ 
+7. dim(moduli of flat PSL(2,7)-connections with order-4 monodromy) = 3.
+Most mathematically tractable remaining question. Standard moduli theory sufficient.
+ 
+8. Gap 30 = M·d·Cat in den₁₂ = 263 = 233 + 30.
+No structural reading of 30 established. Candidates: |A₅|/M, representation dimension — none confirmed.
+ 
+✓ struct. (all open questions stated with explicit numbers; ω₁ formula and arctan identity now closed)
+ 
+ 
+[MIR.14] C — FIXED-POINT COUNT OF V₄ AND THE COXETER NUMBER h(G₂)
+← [MIR.07], [F2.05]
+ 
+Label "partial SUSY compensation" in earlier files is meaningless. Correct reading of Tr(M_CP) + Tr(M_T) + Tr(M_CT) = 2 + 0 + 0 = 2: sum of traces of non-trivial V₄ elements in the ℚ-vector space representation = M = rank G₂. Arithmetic statement, not SUSY.
+ 
+Four candidates for 6 = h(G₂) = Coxeter(G₂):
+ 
+Candidate 1: trace sum including id on ℚ(i,√14) as ℚ-vector space.
+Traces: id → 4, σ → 2, f → 2, fσ → 2. Sum = 10 ≠ 6. Ruled out.
+ 
+Candidate 2: trace sum on four Thales circle points {r₊, z₀, r₋, −z₀}.
+Traces: id → 4, σ → 2, f → 2, fσ → 0. Sum = 8 ≠ 6. Ruled out.
+(A confusion in mir1 computed 4+2+0+0 = 6 using wrong individual trace values — this is not a valid computation.)
+ 
+Candidate 3: trace sum of non-trivial elements only on ℚ(i,√14).
+2 + 2 + 2 = 6. Numerically matches but subtracting identity by hand is not a natural representation-theoretic object. Not a theorem.
+ 
+Candidate 4: fixed-point count of non-trivial elements in ℚ(i,√14).
+Each non-trivial element of V₄ fixes exactly 2 degree-2 subfields. Total pairs (g, x) with g ∈ V₄\{id} and g·x = x: 3·2 = 6 = h(G₂). Confirmed. This is the correct statement — about orbit structure, not characters.
+ 
+Theorem candidate: #{(g,x) : g ∈ V₄\{id}, g·x = x, x a degree-2 subfield of ℚ(i,√14)} = h(G₂) = Coxeter(G₂) = 6. Connects field arithmetic of K to Lie theory of G₂ through the same structural numbers that define the β-function.
+ 
+~ struct. (fixed-point count confirmed; proof not given)
+! open: prove the fixed-point count theorem
+! open: does the same identity hold for Gal(K_lep/ℚ) and Gal(K_ν/ℚ)?

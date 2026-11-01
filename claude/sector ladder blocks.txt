@@ -1,0 +1,213 @@
+THE SECTOR LADDER: ONE INTEGER GENERATES (p, q, s), AND WHY THERE ARE THREE
+Session 2026-09-24. Series LAD. Resolves the LN.28 flag; closes the central open input of the
+project (the origin of P(r) = 14r^2 - 15r - 9); supersedes the lepton column of
+cpp.132/134/90/94/96 and of FLW.05. Block numbers provisional.
+ 
+All statements symbolic or exact-rational unless marked otherwise.
+ 
+ 
+=== SERIES LAD ===
+ 
+[LAD.01] T — LN.28 FIXES p AND q TOGETHER; THE THIRD RUNG IS (3, 5, 11)
+LN.28: for s = 4k - 1 the quarter turn F has eigenvalue multiplicities (1, -1, i, -i) =
+(k, k, k, k-1), with p = mult(1) and q = 2p - 1 = dim of the odd part. Both readings are one
+statement, so p = k = (s+1)/D and q = 2k - 1 simultaneously. For s = 11 this is p = 3 and q = 5.
+LN.32 confirms q independently: the three CM curves are E_s^q with q = 1, 3, 5, the multiplicity
+of E in the Jacobian of the invariant variety of the odd half; at s = 11 the Klein cubic
+threefold has Jac = E^5 with E = 121b1, read off from point counts, not from a rule.
+Hence the flag "restrict LN.28 to s in {3,7} or recompute at q = 5" resolves as neither: p = 3
+and q = 5 both hold, and the corpus value q = 1 on the third rung is the error.
+  |z0|^2 = q^2/(ps) = 25/33,   gamma = 400 pi/363 = M^4 Cat^2 pi/(d (dG-d)^2).
+The earlier values 16 pi/99 and 16 pi/363 both used q = 1; the ratio to the corrected value is
+exactly q^2 = 25. The mirror-invariance argument that chose 363 over 99 stands, but it had to be
+applied at q = 5.
+The corpus triple (11, 1, 3) is not a ladder member at all: p = 11 would force s = 43.
+verified: exact rational.
+ 
+[LAD.02] T — THE WHOLE SECTOR ARITHMETIC IS THE PROGRESSION n k - 1 FOR n = 1..Cat
+With p = k, q = 2k - 1, s = 4k - 1 the chain is p -> q = 2p - 1 -> s = 2q + 1, and
+  n = 1:  k - 1  = 0, 1, 2   multiplicity of the eigenvalue -i of the quarter turn
+  n = M:  2k - 1 = 1, 3, 5   q, the odd half, the CM multiplicity of LN.32
+  n = d:  3k - 1 = 2, 5, 8   s - p, the factor entering gamma
+  n = D:  4k - 1 = 3, 7, 11  s
+  n = Cat:5k - 1 = 4, 9, 14  p + s
+and p = k itself. The coefficients are exactly 1, M, d, D, Cat. This places Cat = 5 for the
+first time: it is the top coefficient of the ladder, and p + s = Cat k - 1.
+verified: identities in k.
+ 
+[LAD.03] T — THE CP PARTITIONS ARE p + s = base, AND cpp.88 IS THE MIDDLE RUNG
+cos^2 delta = p/(p+s) = k/(5k-1), sin^2 delta = s/(p+s) = (4k-1)/(5k-1):
+  k = 1: D      = 1 + d,           cos^2 = 1/4,  sin^2 = 3/4,   delta = 60 deg exactly
+  k = 2: d^2    = M + dim ImO,     cos^2 = 2/9,  sin^2 = 7/9,   delta = 61.87449 deg
+  k = 3: dim G2 = d + (dG - d),    cos^2 = 3/14, sin^2 = 11/14, delta = 62.42495 deg
+The k = 2 row is cpp.88's delta_CKM verbatim, reproduced from the ladder with nothing put in.
+So cpp.88's "partition of a base into two letters" is literally p + s = base, and the CP-phase
+series and the beta-template series are one object.
+k = 1 is the only rung whose angle is a rational multiple of pi (arctan sqrt d = pi/3); by Niven
+the others are not. The bottom rung is therefore structurally distinguished, not just numerically.
+verified: exact.
+ 
+[LAD.04] T — ALL LADDER DIRAC ANGLES LIE IN [arctan sqrt d, arctan M); A KILLABLE PREDICTION
+delta_k = arctan sqrt(D - 1/k), monotone increasing in k, so
+  60.00000 deg <= delta_k < arctan M = 63.43495 deg
+for every k, with the ceiling approached but never attained. The whole admissible window is
+3.43 deg wide. The three realised values are 60.00000, 61.87449, 62.42495.
+Consequence: any measured Dirac CP phase above 63.43495 deg falsifies the ladder outright.
+MIR.04 records the PDG CKM phase as about 65.4 +- 3.3 deg against the corpus value 61.87 deg;
+the central value sits 0.60 sigma above the ceiling, and would sit 1.97 sigma above it if the
+error shrank to 1 deg at the same centre. This is the sharpest experimental exposure the
+construction has, and it needs no new experiment, only a tighter CKM phase.
+verified: monotonicity and limit.
+ 
+[LAD.05] T — THE LADDER STOPS AT k = 3, AND TWO INDEPENDENT COUNTS STOP IT AT THE SAME PLACE
+Lens count = s + 1 = 4k = D k.
+  (i) s = 4k - 1 must be prime for the lens group PSL(2, s) to exist. k = 4 gives 15 = d Cat.
+  (ii) 4k must stay below the first Cayley-Dickson dimension carrying zero divisors, which is
+       16 = D^2 = M^4. So 4k < D^2, that is k < D, that is k in {1, ..., D-1}.
+Condition (ii) is the sharp one and gives, with no further input,
+  number of sectors = D - 1 = d = 3.
+Lens counts are then 4 = dim H, 8 = dim O, and 12, which sits between the Hurwitz wall at 8 and
+the zero-divisor wall at 16. Condition (i) fails at exactly the same k, so the two counts agree
+on where the ladder ends; k = 5 (s = 19 prime) is excluded by (ii) alone.
+verified: primality, Cayley-Dickson dimensions.
+ 
+[LAD.06] T — THE MAJORANA PHASES ARE NOT ON THE LADDER
+cos^2 alpha_31 = 11/27 requires p + s = d^3 = 27 = 5k - 1, that is k = 28/5; alpha_21 with base
+Cat = 5 requires k = 6/5. Neither is an integer, and 16 is not an output of any ladder family
+(the outputs are 1,2,3 / 1,3,5 / 3,7,11 / 4,9,14). Differences, halves and complements of the
+ladder angles do not reproduce alpha_31 either. Dirac = ladder, Majorana = off-ladder.
+verified: exact and numeric.
+ 
+[LAD.07] T — DOWNSTREAM VALUES AFTER THE q CORRECTION
+gamma/2pi = q^2 (s - p)/(p s^2) = (2k-1)^2 (3k-1)/(k (4k-1)^2) = 2/9, 45/98, 200/363.
+The first two reproduce the corpus exactly (cpp.92 and cpp.132), the third is new.
+Common denominator 106722 = M d^2 dim ImO^2 (dG-d)^2; numerators
+  k=2 49005 = d^4 Cat (dG-d)^2,  k=1 23716 = D dim ImO^2 (dG-d)^2,
+  k=3 58800 = M^4 d Cat^2 dim ImO^2.
+Pairwise common factors: (dG-d)^2 = 121, D dim ImO^2 = 196, d Cat = 15. All three pairs now share
+a factor, so cpp.90's chain becomes a triangle. Note 15 = d Cat is exactly the value s would take
+at the forbidden k = 4. Discriminant of the cubic with these three roots: numerator
+(Cat * 19 * 179 * 653)^2.
+verified: exact rational.
+ 
+[LAD.08] T — THE BETA POLYNOMIAL IS A ONE-PARAMETER FAMILY; THE CENTRAL OPEN INPUT IS CLOSED
+  P_k(r) = p s r^2 + q(p - s) r - q^2 = (p r - q)(s r + q)
+         = k(4k-1) r^2 - (2k-1)(3k-1) r - (2k-1)^2
+  k = 1:  3 r^2 -  2 r -  1 = (r - 1)(3r + 1)
+  k = 2: 14 r^2 - 15 r -  9 = (2r - 3)(7r + 3)     <- the corpus polynomial, exactly
+  k = 3: 33 r^2 - 40 r - 25 = (3r - 5)(11r + 5)
+Two requirements the corpus states separately are identities of the family:
+  the sign bit r+ r- < 0 is forced by the constant term -q^2, so the branch point is imaginary
+  on every rung and the sign need not be postulated;
+  disc P_k = (2k-1)^2 (5k-1)^2 = (q (p+s))^2 is a perfect square identically in k, so both
+  attractors are rational for every k.
+The second kills the route proposed in the project description: rationality of the attractors
+does not select P at all, since it holds on the whole family. What closes the input instead is
+LN.28 (the family is the spectrum of the quarter turn), LAD.05 (k is bounded to {1,2,3} by the
+zero-divisor wall) and LN.30 (which rung carries which sector). Nothing is taken from the SU(2)
+graph theory. The single remaining choice in the theory is LN.30, which is marked struct.
+verified: symbolic.
+ 
+[LAD.09] T — THE LIMITS OF THE LADDER ARE ALPHABETIC; t_min IS THE ACCUMULATION POINT
+chi_k = (1/2) ln(D - 1/k) increases monotonically, so as k -> infinity
+  chi -> ln M = 0.693147 = t_min        (0.549306, 0.626381, 0.649641)
+  delta -> arctan M = 63.43495 deg
+  tanh chi -> d/Cat = 3/5, hence tanh^2 chi < (d/Cat)^2 = 0.36 on every rung
+  |z0|^2 -> 1.
+So the tick ln 2 is not an input: it is the supremum of the sector rapidities, approached from
+below and never attained.
+verified: exact.
+ 
+[LAD.10] T — GRAVITY IS THE RUNG k = 1/d
+Three conditions coincide at one point: p = s, |z0| = 1, gamma = 0, all at k = 1/3 = 1/d, where
+(p, q, s) = (1/3, -1/3, 1/3) is proportional to (1, -1, 1) and hence, up to r+ <-> -r-, to the
+Schwarzschild triple (1,1,1) of FLW.08. Gravity is the unique rung whose branch point sits on
+the unit circle, that is whose two fixed points are reciprocal. Its lens count 4k = 4/3 is not an
+integer, so gravity has no lens space at all; this is why it is not a gauge sector, rather than
+an assumption that it is not.
+|z0|^2 = 1 has exactly two solutions on the extended ladder, k = 1/d and k = infinity, so the
+unit circle is reached at both ends: gravity at the bottom, the tick at the top.
+Two clean forms, not previously in the corpus:
+  |z0|^2 = 1 - 1/p + 1/s,      gamma/2pi = (q^2/s)(1 - |z0|^2),      t = ln( r / P_k(r) ).
+verified: symbolic.
+ 
+[LAD.11] R — THE CROSS-RUNG BRIDGES ARE TWO, AND BOTH ARE ACCIDENTS
+Over the five ladder families gamma/2pi, cos^2 delta, sin^2 delta, |z0|^2, tanh^2 chi on three
+rungs (fifteen values), all coincidences were enumerated. There are exactly two:
+  cos^2 delta(k=2) = gamma/2pi(k=1) = 2/9   — this is cpp.92
+  cos^2 delta(k=1) = tanh^2 chi(k=1) = 1/4
+Both involve the bottom rung and neither repeats. cpp.92 is therefore right that its bridge is
+unique, and the uniqueness is the signature of an accident, not of a law: two different ladder
+functions agree once out of nine rung pairs.
+ 
+[LAD.12] O — THE SOLAR ANGLE SITS ON THE WRONG RUNG
+tanh^2 chi_k = ((3k-1)/(5k-1))^2 = 1/4, 25/81, 16/49 with ceiling (d/Cat)^2 = 0.36.
+Against sin^2 theta_12 = 0.3085 +- 0.0073 (LN.27): k=1 pulls -8.01 sigma, k=2 pulls +0.02 sigma,
+k=3 pulls +2.47 sigma. A leptonic mixing angle therefore lands on the quark rung under every
+sector assignment, while the Dirac phases land on their own rungs. Either tanh^2 chi is not a
+sector-indexed quantity, or the assignment of rungs to sectors is wrong. Recorded as an
+inconsistency, not as a result.
+ 
+ 
+=== THE delta_PMNS FORK, WHICH MUST BE DECIDED BEFORE PUBLICATION ===
+ 
+Three mutually exclusive readings, each with a stated cost:
+ 
+  56.01216 deg  needs (p, s) = (Cat, dG-d) = (5, 11). Contradicts LN.28 and LN.02, where
+                p = (s+1)/D = 3 is forced. Source is the substitution rule 7 -> 11, M -> Cat,
+                d -> D of MIR.05, which states that the leptonic beta function is not
+                constructed. By LAD.04 this value lies outside the admissible window entirely
+                and cannot be a ladder angle at any k.
+ 
+  62.42495 deg  needs the leptons on rung k = 3. Contradicts LN.30, which assigns s = 11 to the
+                fundamental of SU(5), that is to unification rather than to a flavour sector.
+ 
+  60 deg exact  needs the leptons on rung k = 1, which is what LN.30 says: at s = 3 the lens
+                space is a spinorial doublet plus a singlet with one Z3 charge, the shape of
+                L + e_R. Then there is no separate neutrino sector, which removes the present
+                oddity of two corpus triples sharing s = 3 with different p. By LAD.03 this rung
+                is also the only one whose angle is a rational multiple of pi.
+                Cost: by LAD.12 the solar angle then sits two rungs away from its own sector.
+ 
+The quark side is not in doubt: k = 2 gives delta_CKM = 61.87449 deg on every reading.
+ 
+ 
+=== CORRECTIONS REQUIRED IN THE CORPUS ===
+ 
+1. cpp.132, cpp.134: on the third rung |z0|^2 = 25/33 and gamma = 400 pi/363. The values 1/33
+with 16 pi/99 or 16 pi/363 used q = 1.
+ 
+2. cpp.90: the numerators of LAD.07; "quark and lepton share nothing" is false, they share d Cat.
+ 
+3. cpp.94: the discriminant numerator is (Cat * 19 * 179 * 653)^2. The prime 19 survives because
+it sits in the difference of the two lower rungs, 209/882 = (dG-d) * 19/882, which the third rung
+does not touch. The earlier reading e2 = 19^3/43659 belonged to a value wrong in two independent
+ways at once (the hbar rule and q), which strengthens the rule A.0 calibration.
+ 
+4. cpp.96: with the corrected value the only 4pi closure with |n| <= 40 is (9, 0), that is
+9 gamma(k=1) = 4 pi, a one-rung fact. The family (5 + 4t, 11 - 11t) does not survive.
+ 
+5. MIR.05 and the preprint: see the fork above. The published zero-parameter value 56.01 deg
+cannot stand in any reading of the ladder.
+ 
+6. cpp.88: the scheme "four phases on three bases d, M, Cat" does not survive; the bases are
+Cat k - 1 = 4, 9, 14. The delta_CKM row is confirmed, the rest needs rebuilding.
+ 
+7. FLW.05: the third-rung column becomes |z0|^2 = 25/33, gamma/2pi = 200/363. chi and delta are
+unchanged, since neither depends on q. FLW.07 is unaffected: ln 3, ln(7/2), ln(11/3) are still
+Q-linearly independent by unique factorisation.
+ 
+8. The project description's route to closing the central input ("the unique polynomial
+compatible with V4 and with rational attractors") is void by LAD.08: rationality holds on the
+whole family. Replace it with LN.28 + LAD.05 + LN.30.
+ 
+ 
+=== DEAD ===
+ 
+- gamma on the third rung as 16 pi/99 or 16 pi/363. Both used q = 1.
+- e2 = 19^3/43659 among the three Berry phases.
+- The exclusive two-rung 4pi resonance family of cpp.96.
+- "Quark and lepton share no prime" in cpp.90.
+- Rationality of the attractors as a selection principle for P(r).
+- A second ladder carrying the Majorana phases; alpha_31 is not reachable from ladder outputs.
+ 

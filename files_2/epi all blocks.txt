@@ -1,0 +1,295 @@
+SKELETON PATCH — AUDIT ROUND 1 (EW + COSMOLOGY)
+Instructions: blocks [EPI.00]–[EPI.06] are NEW, insert as a new EPI section.
+Blocks [Z.76ab], [Z.76ae], [Z.76ak], [Y.90], [Y.95 00], [Y.96 11], [Y.97 11], [Y.97b]
+are FULL REPLACEMENTS at the same IDs. Nothing deleted silently: deaths marked ✗ inside.
+ 
+=====================================================================
+ 
+[EPI.00] P — AUDIT PROTOCOL: TRIALS REGISTRY
+← A.0
+Every numerical claim carries a registry entry: formula; alphabet elements; grammar depth;
+family F of same-shape formulas; family step δF near target; experimental σ; raw deviation;
+documented alternatives T_doc; implicit family size T_fam; corrected significance p·(T_doc·T_fam);
+cross-role links with derivation status.
+Vacuity criterion: median δF < σ_obs ⟹ membership in F carries zero hitting information;
+claim demoted to "consistent, not evidence" regardless of raw σ.
+Evidence classes: A theorem (T=1 by construction); B mechanism fixed before comparison
+(timestamp required); C numerical match (registry mandatory); D definition/bookkeeping; X tombstone.
+Scheme/normalization declared before comparison; post-hoc declaration allowed once,
+with T penalty and permanent flag.
+Vacuous ≠ dead: a vacuous hit may carry a discrimination threshold — the future σ_obs
+at which the family splits and the claim becomes falsifiable against named rivals.
+✓ protocol active
+ 
+[EPI.01] R — EW SECTOR AUDIT: RESULTS
+← Z.76ab, Z.76ae, Z.76ak, EPI.00
+Data (MSbar, m_Z, GUT norm): ŝ² = 0.23122(3), α̂⁻¹ = 127.951(9)
+⟹ α₂⁻¹ = 29.5848(44), α₁⁻¹ = 59.0197(47).
+Deaths: ✗ α₂⁻¹ = 29 bare (29σ). ✗ α₁⁻¹ = 59 exact (4.2σ).
+✗ gap α₁⁻¹−α₂⁻¹ = 30 exact (obs 29.4349(65)). ✗ status "five exact gaps, zero parameters"
+(demoted to leading order).
+One-dimensionality: SM identity α⁻¹ = α₂⁻¹ + (5/3)α₁⁻¹ ⟹ sector has 2 dof;
+all tensions are ONE deviation: δŝ² = +2.54e−4 ≡ δα₁⁻¹ = +0.0197 ≡ δα₂⁻¹ = +0.032;
+consistency check d(α₂) = −(5/3)d(α₁): 0.0323 vs 0.0328 ✓.
+Identity-constrained reduction (T=1, no candidate selection):
+α₂⁻¹ = α⁻¹ − (5/3)·α₁⁻¹ = 29 + M/d − ln2/Cat(4) = 29.6172 — derived after failure,
+zero choices made; recorded as bookkeeping, not evidence.
+Null scan at real precision: distinct value-systems surviving 5σ window: 1
+(head 128, tail ln2/8; itself 4.2σ on two constants); 3σ: 0; 2σ: 0. Search space EMPTY.
+α_s⁻¹ = 135/16: anchor family n + a/b² has 37 members in 5σ window, step ≈ 0.018 < σ = 0.065
+⟹ vacuous by EPI.00.
+✓ num.; four tombstones; sector reduced to: one open problem [EPI.05] over empty search space
+ 
+[EPI.02] T — TAIL DENSITY: ln2/b FAMILY VACUOUS AT σ ≈ 0.009
+← EPI.00, Z.76ab
+Family step ln2/(b(b+1)); near b = 14: 0.0033–0.0038 < σ = 0.009.
+Any measured α⁻¹ near 128 is hit by some b within ~0.3σ.
+Consequence: 0.06σ agreement of 128 − ln2/14 carries no hitting information.
+Only possible content is the ROLE of Cat(4) = 14; role claims require derivation; T_role ≈ 3
+(b = 13, 14, 16 all within 1σ).
+Rule: tail candidates forbidden below precision step ln2/b² [extends A.0 to transcendental tails].
+✓ anal.
+ 
+[EPI.03] T — HEAD DENSITY: DEPTH-2 COVERS [120,136] COMPLETELY
+← EPI.00, A.0
+Depth-2 heads a·b ± c over the alphabet cover 17/17 integers in [120,136].
+✗ head-sparsity conjecture refuted by own scan.
+Consequence with EPI.02: α⁻¹ = 128 − ln2/14 has zero evidential weight from matching;
+survives only as ? conjecture 2^{dim Im𝕆} − ln2/Cat(4), derivation open.
+✓ num. coverage scan
+ 
+[EPI.04] D — SCHEME DECLARATION
+← EPI.00, Z.76ab
+All structural EW values live in MSbar at μ = m_Z, GUT-normalized α₁ (factor 5/3).
+Declared post hoc (scheme selected because α̂⁻¹ matches there); T = 3
+(MSbar / on-shell / effective) recorded permanently.
+All future comparisons bound to this scheme; re-selection forbidden.
+✓ declared; flag: post hoc
+ 
+[EPI.05] ? — OPEN PROBLEM: sin²θ_W FROM DYNAMICS
+← EPI.01, X.44, Y.70
+Single EW deviation: ŝ²_pred = 0.231474 vs 0.23122(3), miss +2.54e−4 (0.11%).
+Rules: NO alphabet candidates — vacuous at this precision by EPI.02/EPI.03
+(trap example: ln2/35 = 0.0198 ≈ δα₁⁻¹; forbidden).
+Only blind derivation from β-flow / T(½) projection counts;
+the target value 0.23122 must not enter the derivation.
+Win condition: derived ŝ² within 3σ lands in EMPTY search space [EPI.01] ⟹ unique, sector won.
+Otherwise sector = one bookkeeping identity + open problem.
+? open
+ 
+[EPI.06] R — NULL BATTERY PACK 1: COSMOLOGY [Y.90, Y.95, Y.96, Y.97, Y.97b]
+← EPI.00, Y.90, Y.95, Y.96, Y.97
+Method: full alphabet family per claim; vacuity criterion median step < σ_obs [EPI.00].
+Y.95 (1/12 = 0.0833 vs 0.0822(40)): 22 rivals in 5σ window, median step 0.0013. VACUOUS.
+  ✗ uniqueness claim: 21/16² (0.04σ), 4/7² (0.14σ), 14/13² (0.16σ) all beat 1/12 (0.28σ);
+  original test used family 1/n only — incomplete.
+Y.96 (amplitude 3/√14, H₀ err 0.80%): 14 rivals, step 0.003 < σ 0.0064; 4/5 at 0.34σ.
+  Exponent fractions 1/11 vs 1/12 shift 0.53% < obs err: not selected by data. Hit VACUOUS.
+  Survives: base-2/base-π tower separation (analytic, class B);
+  coarse fork Planck-vs-SH0ES (forward, LIVE).
+Y.97 (condition 3π/5, Planck σ 0.0056): 24 rival conditions, step 0.0019;
+  nearest 16π/27 → 0.6855 (0.6σ). Hit VACUOUS at current precision.
+  Discrimination threshold: σ(Ω_Λ) ≈ 0.0013 (CMB-S4 grade) splits 3π/5 from 16π/27:
+  recorded as deferred forward prediction with named rival and numeric threshold.
+  Survives: epoch problem (open); orbit-phase route via T(½) [Y.70] untested.
+T_doc registry: τ selection ×3; κ-ansatz ×2; 1/12 alternatives ×4+; N-formula ×2.
+Consequence for cosmology preprint (Zenodo): evidential language must be rewritten —
+predictions stand as consistent + falsifiable-at-threshold, not as confirmations.
+✓ battery complete; 3 vacuous, 1 tombstone, 2 structural survivors, 2 forward
+ 
+ 
+[EPI.07] R — NULL BATTERY PACK 2: QUARK SECTOR [Z.76k]
+← EPI.00, Z.76k
+K_up = 3π/2 (obs 4.7207(1407) via Δ²_up): 34 rivals in 5σ window, median step 0.038 < σ. VACUOUS. Nearest: 14/3 (0.38σ), 32π/21 (0.47σ).
+K_down = (4/3π)·e^{ln²2/14} (obs 0.43861(882)): with transcendental tails family has 889 members, median step 8e−5. VACUOUS. Rivals at 0.00σ exist (27/(23π)·e^{ln²2/3}). Tail step 0.27% < σ 2.0%: sector attribution of ln²2/14 degenerate, as block itself stated.
+Joint product test K_up·K_down = 2: 7518 of 30226 rival pairs pass within 4% (sum Δ² measured only ±0.226). Constraint toothless at current precision.
+Six-mass table "all within 0.6σ": two constraints on six masses; four masses are inputs; content identical to the two Δ² hits above. No independent evidence.
+FALSIFIER ANALYSIS (asymmetric status): death window m_s ∈ [92.10, 92.70] at FLAG-2027 (σ = 0.3 MeV) is LIVE — can kill. Unique confirmation impossible: nearest rivals within 0.03–0.08 MeV of claim; would need σ(m_s) ≲ 0.02 MeV. Record: falsifiable, not confirmable, at any foreseeable precision.
+Survives as structure: K_up·K_down = 2 exact in both parametrizations (algebra); K_lep/K_up = 8/3 = ⟨V_W⟩ cross-role link [Y.105a] — derivation status pending role graph; r*₊ = 3/2 input is class A [D.30].
+✓ battery complete; 2 vacuous, 0 tombstones, 1 live falsifier (asymmetric), 1 cross-role link queued
+ 
+ 
+ 
+[EPI.08] R — NULL BATTERY PACK 3: CP SECTOR + θ₂₃
+← EPI.00, cpp.60, cpp.62, cpp.88
+δ_CKM (obs 65.4(33)°, claim cos2δ = −5/9 → 61.87°, 1.07σ): loose family −p/q has 55 rivals in 5σ window, median step 0.35° < σ; −9/14 at 0.12σ beats claim. Hit VACUOUS in loose family.
+Own grammar rigid: chain rule fixes quadruple {−5/9, −3/8, −7/25, −5/27} with zero tunable numerators (denominators = Mihailescu ∪ Pillai pairs, numerators from ordering M<d<Cat<dim Im𝕆). Residual freedom: phase-assignment T ≤ 24; chosen assignment is the best available for the one measured phase. Assignment derivation status: ? — must be shown fixed before comparison or T penalty stands.
+θ₂₃ = 19/32 (NuFit +1.09σ): 253 rational rivals, step 4e−4. Hit VACUOUS. Content = octant fork [forward].
+FORWARD PACKAGE (the sector's real weight):
+δ_PMNS = 56.01°: sits near edge of NuFit 6.0 NO 3σ region (range ≈ 96°→422°, i.e. wraps to ≈62°; NO best fit ≈177°, CP-conserving within 1σ). NEAREST-TERM live falsifier of the whole theory: DUNE/HK resolve. ! pin exact NuFit 6.0 3σ edge before quoting.
+α_21 = 53.13°, α_31 = 50.34°: unmeasured, pure forward.
+|m_ββ|_NH = 9.5 meV: LEGEND-1000/nEXO 2032–2038; asymmetry analysis (confirmable vs only-falsifiable) pending, same method as EPI.07.
+Arithmetic core intact (class A/D): Mihailescu uniqueness (theorem), Pillai k=2 uniqueness (empirical scan ≤100), product identity, any-phase-generates-all [cpp.62].
+✓ battery complete; 2 hits vacuous; grammar rigidity real (T ≤ 24, ? derivation of assignment); forward package = sharpest asset of the theory
+ 
+ 
+[EPI.08a] R — CORRECTION TO EPI.08: δ_PMNS IS FOUR-BRANCHED; θ₂₃ STATUS RE-PINNED
+← EPI.08, cpp.60, EPI.10a
+✗ EPI.08 line "δ_PMNS = 56° sits near edge of 3σ, nearest-term falsifier" — misread. The prediction is cos(2δ_PMNS) = −3/8, one number, mapping to four δ branches {56°, 124°, 236°, 304°}. NuFit 6.0 NO: consistent with CP conservation within 1σ, preferred δ ≈ 1.08π; branch 236° at ~1.5σ from center; measured cos(2δ) effectively unconstrained today. Fork live but not at the edge; DUNE/HK test cos(2δ) = −0.375 directly as σ_δ shrinks.
+θ₂₃ RE-PINNED (NuFit 6.0 NO): sin²θ₂₃ = 0.561+0.012/−0.015, 3σ range 0.430 → 0.596. Prediction 19/32 = 0.59375: +2.4σ, INSIDE 3σ by 0.002. Status upgrade: sharpest near-term falsifier of the theory — modest error tightening decides. Octant note: NuFit best fit already upper octant, first octant allowed at 2.4σ; the theory's octant selection is currently favored.
+Lesson repeated [EPI.10a]: stale global-fit citations are audit failures; NuFit/PDG re-pin mandatory per batch.
+✓ corrected
+ 
+ 
+[EPI.09] R — NULL BATTERY PACK 4: MASS LOGARITHMS [Z.76ad]
+← EPI.00, Z.76ad
+Lepton mass ratios known to 1e−7 or better. log₂(m_μ/m_e) = dim Im𝕆 + ln2 misses by ~1.1e−3 = O(10⁴σ); log₂(m_τ/m_e) and log₂(m_τ/m_p) similar. Block's own admission "not exact; corrections order ln2/Cat(k) expected" stands.
+Verdict: not hits at any σ; promissory unwritten corrections = unfalsifiable [EPI.00]. Demoted to near-miss conjectures under the heuristic "near-miss = shadow of exact identity one level deeper" — heuristic itself carries no evidential weight until the deeper identity is written and passes its own battery.
+Rule: any tail-corrected version must be produced blind (target not consulted) — tail families dense [EPI.02].
+✓ battery trivial; 3 claims demoted to shadow-conjecture; 0 tombstones (block never claimed exactness)
+[EPI.10] R — NULL BATTERY PACK 5: WIDTH FORMULA [Z.79, Z.79f, Z.81, Z.81a] — FIRST SURVIVOR
+← EPI.00, Z.79f, Z.81, Z.81a
+Structure differs from all previous sectors: (p,q,n) DICTATED by quantum numbers (Class R/T by L; k = Cat + M(J−1) + (J+2)|S|; q = 3^k with floor rank(G₂); n = |S|), zero per-state numerical freedom. Family sparse: local grid spacing 3–17%, tolerance <2%.
+Two nulls recorded (both, so no games): loose null (any p,q allowed): grid covers 31% of range at 2% — vacuous, this is what a hostile audit computes; dictated null (one point per state, prior log-range ≈ 3.9): p_chance ≈ 1% per state, joint over 7 verified ≈ 1e−14, penalized by rule-space trials T ~ 1e4–1e6 and per-state judgment bits (ss̄ content): surviving significance ~ 1e−8..1e−6. FIRST SECTOR TO SURVIVE.
+Out-of-sample: f2'(1525) checked against new PDG after rule fixed: +1.6% where grid rivals miss by 50%/200%. p_chance ≈ 4%. Genuine.
+Forward: narrow I=0 2⁺⁺ ss̄ → Γ = M/20.56 (M ≈ 2010 → Γ ≈ 98 MeV); Ω_c states Γ ≈ 17.9–18.6 MeV (LHCb).
+! action: rebuild full 15-state table in one block with dictated (p,q,n), PDG errors, and explicit judgment-call flags per state; preregister all unmeasured-state predictions before next PDG update.
+! open: derive Δk = J+2 and k(strangeness) from algebra — promotes sector from evidence to mechanism.
+✓ battery complete; sector alive; significance 1e−8..1e−6 after penalties; 1 out-of-sample hit; 2 forward predictions live
+ 
+ 
+[EPI.10] R — NULL BATTERY PACK 5: WIDTH FORMULA [Z.79, Z.79f, Z.81, Z.81a] — FIRST SURVIVOR
+← EPI.00, Z.79f, Z.81, Z.81a
+Structure differs from all previous sectors: (p,q,n) DICTATED by quantum numbers (Class R/T by L; k = Cat + M(J−1) + (J+2)|S|; q = 3^k with floor rank(G₂); n = |S|), zero per-state numerical freedom. Family sparse: local grid spacing 3–17%, tolerance <2%.
+Two nulls recorded (both, so no games): loose null (any p,q allowed): grid covers 31% of range at 2% — vacuous, this is what a hostile audit computes; dictated null (one point per state, prior log-range ≈ 3.9): p_chance ≈ 1% per state, joint over 7 verified ≈ 1e−14, penalized by rule-space trials T ~ 1e4–1e6 and per-state judgment bits (ss̄ content): surviving significance ~ 1e−8..1e−6. FIRST SECTOR TO SURVIVE.
+Out-of-sample: f2'(1525) checked against new PDG after rule fixed: +1.6% where grid rivals miss by 50%/200%. p_chance ≈ 4%. Genuine.
+Forward: narrow I=0 2⁺⁺ ss̄ → Γ = M/20.56 (M ≈ 2010 → Γ ≈ 98 MeV); Ω_c states Γ ≈ 17.9–18.6 MeV (LHCb).
+! action: rebuild full 15-state table in one block with dictated (p,q,n), PDG errors, and explicit judgment-call flags per state; preregister all unmeasured-state predictions before next PDG update.
+! open: derive Δk = J+2 and k(strangeness) from algebra — promotes sector from evidence to mechanism.
+✓ battery complete; sector alive; significance 1e−8..1e−6 after penalties; 1 out-of-sample hit; 2 forward predictions live
+ 
+ 
+[EPI.10a] T — sin²θ₂₃ = 19/32 vs NuFit 6.0: VARIANT PINNED, LIVE TENSION
+← [EPI.05], [F2], [Y.90]
+Prediction: sin²θ₂₃ = 19/32 = 0.59375, cos(2θ₂₃) = −d/M⁴ = −3/16, upper octant forced.
+Variant pinning (official table nu-fit.org v60, fetched and verified). Два варианта NuFit 6.0 расходятся в октанте:
+IC19 w/o SK-atm, NO: bfp 0.561 +0.012/−0.015, 3σ: 0.430→0.596, θ₂₃ = 48.5° (upper octant).
+IC24 with SK-atm, NO (global best fit): bfp 0.470 +0.017/−0.013, 3σ: 0.435→0.585, θ₂₃ = 43.3° (first octant).
+Sigmas против IC19 (вариант прежнего EPI.10):
+(19/32 − 0.561)/0.012 = +2.73σ (гауссово, верхняя ошибка — правильная сторона)
+интерполяция негауссова профиля (1σ-край 0.573, 3σ-край 0.596): ≈2.8σ
+внутри 3σ с запасом 0.00225 (не 0.002).
+✗ tombstone: «+2.4σ» прежней версии — симметризация (0.012+0.015)/2 = 0.0135 асимметричных ошибок; для предсказания выше best fit некорректна.
+✗ tombstone [EPI.05]: «+1.09σ» — застарелый NuFit 5.x-инпут (bfp 0.573), stale.
+Против IC24 with SK-atm: 0.59375 вне 3σ-диапазона на 0.009 — номинально исключено в этом варианте. Pivot — χ²-таблица SK-atm, тянущая в нижний октант; вариант IC24 одновременно даёт глобальный best fit по ordering (NO при Δχ² = 6.1).
+Status: предсказание — sharpest falsifier под живым напряжением уже сейчас, вариант-зависимо: +2.7σ внутри (IC19) / вне 3σ (IC24). Независимое подтверждение SK-atm-тяги в нижний октант опровергает предсказание до DUNE; подтверждение верхнего октанта DUNE/HK (~2027–2030) решает окончательно. δ_CP попутно (та же таблица): ветви cos(2δ) = −3/8 → 124°/236°: против IC19 (177 +19/−20) — 2.7σ/3.1σ; против IC24 (212 +26/−41) ветвь 236° внутри 1σ (0.92σ) — не развито, зафиксировано для полноты.
+✓ таблица официальная, оба варианта закреплены с датой доступа; все σ пересчитаны; края точны
+! open: происхождение расхождения вариантов — октантное вырождение против SK-atm χ²; отслеживать NuFit 6.x-обновления (arXiv v2 от 2025-10-28 — проверить, не изменились ли таблицы)
+@nu-fit.org/v60.tbl-parameters.pdf
+ 
+ 
+[EPI.10a] R — CORRECTION TO EPI.10
+← EPI.10, Z.79f, Z.79q
+✗ EPI.10 line "out-of-sample: f₂'(1525) +1.6%, genuine" — based on stale PDG citation in the old block. Current PDG fit 86(5) SF=2.2; state reclassified from hit to LIVE FORK [Z.79q].
+Sector significance recomputed on 14 settled states: ~1e−7..1e−5 after penalties. Sector remains the sole surviving evidence sector, now without external out-of-sample support and carrying one open wound.
+Lesson (add to protocol): every experimental value in evidence-bearing blocks must be re-pinned against the current PDG listing at audit time; stale citations are a failure mode symmetric to stale theory values.
+✓ corrected
+ 
+ 
+ 
+[EPI.11] R — TAIL TRIAGE OF REMAINING C-CANDIDATES
+← EPI.00–EPI.10a
+Auto-triage of 150 numerical-comparison blocks not covered by packs 1–5. Buckets and blanket rules:
+DENSE (29 blocks: 10z.3a, D.59a, D.162a, D.180, F.96.11, P.10, Z.67, Z.73g, Z.75a, Z.76c.4, Z.76d, Z.76r, Z.76u, Z.76w, QU.50, G2.85, G2.88, Fano.H, al.37.10, G2.90, G2.93, G2.119, G2.121, F2.04, F2.08, F2.10, +3): claims are matches of tail/depth-2 formulas to observables. Blanket verdict by precedent [EPI.02, EPI.03, EPI.06, EPI.07]: hit VACUOUS whenever family step < σ_obs; presumption of vacuity, rebuttable only by demonstrating sparse family in an individual battery. Each block receives a one-line status edit in batch sessions.
+SPARSE (12 blocks: 10z.2, 20, AT.10, D.150, D.175, D.185, E.20, W.52.2, X.40, al.37.06, al.37.19, al.37b): families potentially sparse (norms, torsion, powers, orbits) — these are the only remaining candidates for evidence besides widths; individual batteries queued FIRST. Note al.37.19 already carries the β′-tombstone debt.
+SHADOW (6: 10z.7, L.43, O.20b, O.20b1, Z.76h.00, Z.86): near-miss with promised corrections → demote per [EPI.09], no battery needed.
+FWD (2: O.20, Z.79s): move claims to forward registry with timestamps.
+CHECK (101): manual classification required, ~20–25 per session, 4–5 sessions. No verdicts pre-assigned.
+Standing rule for all batches: every experimental number re-pinned against current PDG/NuFit/Planck at audit time [EPI.10a lesson].
+✓ triage complete; blanket rules active; SPARSE dozen = next battery targets
+ 
+ 
+[EPI.12] R — BATTERY: Z.83 EISENSTEIN NORMS; SPARSE DOZEN RECLASSIFIED
+← EPI.00, EPI.11, Z.83, al.37.06, 10z.2
+Z.83 recomputed with honest windows (widths are not integers; window = ±1σ):
+Ξ*(1530) 1 integer in window, P = 0.37; Σ*(1385) P = 0.37; Δ(1232) 7 integers, P = 0.92; Δ(1700) σ = 80, 161 integers, P = 1.000 (guaranteed); Λ(1520) — ✗ NOT decuplet (J^P = 3/2⁻ octet-excited), classification error.
+Honest joint P = 0.079 (≈1.4σ), not 0.0016 — factor-50 inflation from windows + misclassification + exact-integer reading. ✗ Z.83 as evidence. Octet control 0/9 invalid under honest windows (wide octet σ makes zero hits near-impossible ⟹ control used the same flawed exact-integer method).
+Norm identities (117 = 9·13 etc.) retained as class D dictionary entries only.
+SPARSE dozen reclassified: 10z.2, 20, AT.10, D.150, D.175, D.185, E.20, W.52.2, X.40, al.37.06 → class A/D (analytic/bookkeeping, queue for arithmetic verification, not batteries); al.37.19 tombstone verified standing; al.37b definition.
+Verified this session (exact): al.37.06 recurrence a₀..a₃ = 5, 31, 4639, 6079; v₂(aₙ+1) = n+3 for n = 2..5; mod-14 period (5,3); mod-5 fixed point. 10z.2 residues (+1, −1, −1, +1), Σ = 0.
+Consequence: evidence floor of the theory = width sector ALONE. No remaining C-candidates with sparse families outside it.
+✓ battery + verification complete; 1 major tombstone (Z.83 evidence claim); 2 A-blocks verified exact
+ 
+ 
+[EPI.13] R — CHECK BATCH 1: 24 BLOCKS (10z, 20-series, A.75, C, D)
+← EPI.00, EPI.11
+Class A confirmed (verified this session, exact): 10z.3 (dw/dt = −(w−15/14) derived line-by-line); D.58 (c₀ = 1525/1024, c′ = 985/256, c″ = 211/32, ω² = 64551/38809 all exact); D.162 (antiderivative V′ = −β to machine epsilon).
+Class A/D assigned (verification queue): 10z.3b, 20a, 22, 40, 85, 90, C.40, C.50, C.80, C.92, C.120, D.50, D.161, 170, 175, A.75.
+Class D taxonomy: D.55 (three κ objects; the (ln2)^{1/4} gap is an internal ratio, not an observable fit — belongs to O.20, not to batteries).
+Class B/internal-numeric: D.110 (convolution closure, fit err 1.2e−3 — internal consistency, not observable match).
+Open (?) standing: D.90 (Kerr analytic), D.135 (SU(N) generalization).
+Tombstone: ✗ 10z.5a conjecture "14·(2πΔE_vac − 3) = π/43 exactly" — both sides exactly computable, ratio 1.00166, equality REFUTED by direct computation. Rule illustrated: internal near-misses are decidable, decide them immediately instead of leaving ? hooks [extends EPI.09].
+Net: 24 blocks dispatched; 3 verified exact; 1 tombstone; 0 new evidence candidates; CHECK remaining ≈ 77.
+✓ batch complete
+ 
+ 
+[EPI.14] R — CHECK BATCH 2: 26 BLOCKS (F, H, W SERIES — GRAVITY CORE)
+← EPI.00, EPI.11, EPI.13
+Zero observable-fit claims in the batch: the series is analytic core, not matching.
+Class A confirmed (cross-checked this session): W.27 ↔ D.58 consistency exact (c′ = 985/256, c″ = 211/32 at j₀ = 5/4); norm relation NORM-C = NORM-A/2 exactly (77618 = 2·38809) — D.55 taxonomy simplifies: one norm, known factor; denominator structure 38809 = 197², inherited from c′² (c′ = 5·197/256).
+Class A assigned: F.10, F.20, F.30, F.80, F.90, F.96.11 (reclassified from DENSE — analytic, no fit), W.05, W.10, W.25, W.26, H.55.
+Class A partial (honest open orders): F.40 (n ≥ 5), F.50 (nonlinear PE).
+Class B argument: F.70, F.72 (Weinberg-Witten route — argued, not proven).
+Negative results properly recorded: H.40 (√2 withdrawn with error source), F.60 (composite graviton propagator insufficient — open).
+Class D bookkeeping with honest gaps: H.10, H.20, H.30, H.50, H.60 (kernel dimensional mismatch (r_h/l_P)² — standing open), H.70.
+Vacuity note: H.11 depth table — log₂ size coincidences (incl. N_S − N_space = 87) carry zero evidential weight, precedent Y.90 [EPI.06]; status = illustrative dictionary.
+Net: 26 dispatched; 0 tombstones; 0 evidence candidates; gravity core clean. CHECK remaining ≈ 51.
+✓ batch complete
+ 
+ 
+[EPI.15] R — CHECK BATCH 3: G2/Q/QU SERIES + {7,19,41} SCAN
+← EPI.00, EPI.11, EPI.13, blocks3
+Q.10–Q.50, QU.10–QU.55: analytic core, class A (numeric verifications err ≤ 1e−14 recorded in blocks); queue for arithmetic re-verification.
+G2 series: predominantly class A/D. Dictionary cluster G2.94–G2.117 (Fibonacci/Catalan/cyclotomic identities): exact integer facts, class D; role assertions ("structural, not coincidental") remain ? without derivations; G2.94 honesty flag (two readings of 197, open) is the model to follow.
+Decidable internals decided [EPI.13 rule]: ✗ QU.50 "S_BH = N·ln2 exact" — 0.31% ≠ 0, identity refuted as exact, stands as approximate observation, mechanism open. ✗ G2.NEW "π as closure attractor" — Ω_A = 3.1221 ≠ π (0.62%), shadow-conjecture per EPI.09. G2.95 gap ln2/K(e) = 1.02154 honestly open, no action.
+{7,19,41} AUDIT (blocks3): ✗ "two independent sources" — the quadratic F(i) = 5i²−3i+5 is FORCED by any triple at i = 1,2,3 (second differences ⟹ a = 5, b = −3, c = 5); alphabet-membership of coefficients vacuous [EPI.03]; source 2 = reparametrization of source 1, zero information. Source 1 (G₂ recipe + 29-rep uniqueness scan): arithmetic exact (7; 7+C₂ = 19; 49−1−7 = 41), scan establishes recipe-specificity, but recipe-slot trials T ~ 1e2–1e3 over 29 reps give chance ~ 0.1–1. Verdict: SUGGESTIVE — the only borderline case of the audit; promotion to class B requires a mechanism deriving SM β-numerators from G₂ representation theory, not a reading.
+Net: ~40 blocks dispatched; 3 decidable tombstones; 1 suggestive (unique in audit); 0 new evidence. CHECK remaining ≈ 15 (Z-remainders, al, F2, SI, cpp tails).
+✓ batch complete
+ 
+ 
+ 
+[EPI.16] R — CHECK FINAL BATCH: Z/F2/SI/cpp TAILS
+← EPI.00, EPI.11, EPI.15
+Vacuous by precedent: F2.05 (CKM angles as sin(π·p/q), loose rational family [EPI.08]); F2.08, F2.10, Z.76u, Z.76w (mass invariants — reparametrizations of Z.76k or quark products dominated by m_u error [EPI.07]); Z.76n (N_p depth match [H.11 precedent]); Z.76c.4/Z.76an T_GUT hits (cosmology-adjacent, dense).
+Verified exact this session (class A): F2.04 — L(1,χ₋₅₆) = 2π·4/(2√56) = 2π/√14 = 2π|z₀|/d by the class number formula, exact; F2.03 — Pell 15² − 14·4² = 1.
+Width sector addition: Z.79s Δ(1950) (J = 7/2, S = 0, q = 9 dictated by Z.79p rule, err 0.5%) — 16th verified state, append to [Z.79f] table.
+Honest negatives standing: Z.78 (6× discrepancy recorded), Z.79d (applicability boundary).
+Analytic core (class A/D, verification queue): Z.60–Z.77 spectral/entropy chain, al.37.01–al.37.20 arithmetic layer, F2.01–F2.09 structure blocks, Z.76af–Z.76ao GUT-structure chain (evidential status of any observable contact inherits EPI.01).
+✓ CHECK closed; audit of all 493 blocks complete
+ 
+ 
+[EPI.17] R — WIDTH SECTOR: SYSTEMATIZATION STEP
+← EPI.10, Z.81b
+The lookup rules of [Z.81, Z.81a] compress to one linear law [Z.81b], reducing rule-space trials retroactively: the effective description of 8 meson assignments is now 4 integer coefficients (D, M, M+J-coupling, −1) instead of ~9 discrete rule choices — sector significance estimate improves by ~1–2 orders toward 1e−8.
+Honest ledger: two blind probes outside the fixed domain missed or were inconclusive (ρ₃, h₁) and are recorded in [Z.81b]; the domain was written down before further tests; any future I = 0 or J = 3 assignment must be derived blind or the state is excluded from evidence.
+✓ recorded
+ 
+ 
+[EPI.18] R — WIDTH SECTOR: MECHANISM FRONT OPENED
+← EPI.17, Z.81c
+The sector now has three storeys of its own: evidence (16 states, dictated grids), law ([Z.81b], one line, 8/8), reading ([Z.81c], occupation inventory + I = 0 G₂ architecture). Remaining to full mechanism: derivation of D-per-L, M-per-J from A₁₁; blind I = 0 assignment rule; T/R class origin. When (if) closed, the width sector becomes the first complete storey of the theory: axiom → algebra → law → PDG at 0.7%.
+Standing discipline: every new assignment (h₁, ρ₃, charm, any I = 0 state) enters only via a rule fixed before comparison; each rule-first success upgrades the sector, each rule-first miss is a tombstone. No exceptions.
+✓ recorded
+ 
+ 
+[EPI.19] R — VALUE OF THE NEGATIVE: SECTOR BOUNDARY MAPPED
+← EPI.18, Z.81d
+Three probes (ρ₃, h₁(1170), h₁(1415)) mapped the width sector's boundary: multi-body channels, I = 0 without a structural assignment, near-threshold states — all outside. Inside the boundary the sector stands at 16/16 within 1.8%. A theory that knows where it ends is worth more than one that claims everything; the boundary itself is now a registered object: any future extension must move it by rule, not by state.
+✓ recorded
+ 
+ 
+ 
+ 
+[EPI.99] R — GRAND AUDIT SUMMARY
+← EPI.00–EPI.16
+SCOPE: 493 blocks, 5 sector batteries, 4 CHECK batches, ~120 numerical claims assessed, every experimental value re-pinned at audit time.
+FLOOR 1 — EVIDENCE: width sector alone. 16 states, dictated (p,q,n), mean |err| 0.7%, significance ~1e−7..1e−5 after rule-space penalties; wounded (f₂' fork) but standing. Borderline: {7,19,41} G₂ scan — suggestive (T ~ 1e2–1e3), promotion requires mechanism.
+FLOOR 2 — THEOREMS: unbroken. Every arithmetic verification passed exactly (10z.2/3, D.58, D.162, al.37.06, W.27, F2.03/04, residues, class number formula). Zero cracks across the audit.
+FLOOR 3 — FORWARD FORKS (registered, timestamped): δ_PMNS = 56° (edge of NuFit 3σ, DUNE/HK — nearest); f₂'(1525) consolidation; m_s FLAG-2027 window (asymmetric: killable, not confirmable); H₀ Planck-side (live); θ₂₃ octant (DUNE); |m_ββ| = 9.5 meV (LEGEND/nEXO); Ω_Λ threshold σ ≈ 0.0013 vs rival 16π/27 (CMB-S4); ss̄ tensor Γ ≈ 98 MeV; Ω(2012) q-fork.
+FLOOR 4 — DEMOLISHED: all coupling-constant hits, all cosmology hits, quark-multiplier hits, CP/θ₂₃ hits, mass-log shadows, Eisenstein norms, N-depth coincidences. Tombstones this audit: 12 major (α₂⁻¹ = 29, α₁⁻¹ = 59, gap-30, five-exact-gaps status, Y.95 uniqueness, head-sparsity, Z.83 evidence, π/43, QU.50-exact, G2.NEW-π, {7,19,41} second source, stale f₂' citation).
+STRATIFICATION LAW (empirical result of the audit): external matches died wherever families were dense; internal mathematics never cracked; the sole evidence sector is the sole sector with dictated sparse grids. This is the honest portrait for all future presentation.
+OPEN PROBLEMS RANKED: (1) sin²θ_W from dynamics, blind [EPI.05] — empty search space awaits; (2) epoch from z₀(t) orbit phase via T(½) [Y.97]; (3) mechanism for width rules Δk = J+2, baryon q; (4) mechanism for {7,19,41}; (5) k(charm) blind extension.
+EXTERNAL DEBTS: rewrite evidential language in both Zenodo preprints; pin NuFit 6.0 3σ edge for δ_PMNS; re-pin PDG values at every future audit.
+✓ audit complete; ledger final; protocol EPI.00 permanent for all future blocks
+ 
+ 

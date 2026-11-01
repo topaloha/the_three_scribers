@@ -1,0 +1,145 @@
+[F2.18j] T — SECTOR β-POLYNOMIAL DISCRIMINANT: CROSS-BRANCH PRIME RULE
+← [F2.18g], [Z.85b], [cpp.30], [cpp.76]
+ 
+Each of the three sectors carries a β-polynomial P_S(r) = ar² + br + c whose roots are the RG fixed points of that sector.
+ 
+  Quark:    P_q(r)  = 14r² − 15r − 9    (roots r₊ = 3/2, r₋ = −3/7 of the master β-function [F2.01])
+  Lepton:   P_ℓ(r)  = 16r² + 17r − 33   ([F2.18g])
+  Neutrino: P_ν(r) ≡ P_q(r)              (fixed points shared with quark by Vieta [MIR.06])
+ 
+Compute the polynomial discriminant b² − 4ac for each:
+ 
+  disc(P_q) = 15² + 4·14·9  = 729  = 3⁶  = d⁶
+  disc(P_ℓ) = 17² + 4·16·33 = 2401 = 7⁴  = imO⁴
+  disc(P_ν) = disc(P_q)     = 729  = d⁶
+ 
+Each discriminant is a squared power of a single prime. The extracted prime does NOT lie in ram(K_S) of the sector's own CM field. It lies in ram(K_{S'}) of a sector S' on the opposite branch of [cpp.76]:
+ 
+  quark prime 3    ∈ ram(K_ℓ) = {3,11} and ram(K_ν) = {3}   (octonion → ternary)
+  lepton prime 7   ∈ ram(K_q) = {2,7} and ram(K_gauge) = {7,13} (ternary → octonion)
+  neutrino prime 3 ∈ ram(K_ν) = {3}                             (self-loop: ν is terminal ternary node with h(K_ν) = 1)
+ 
+Selection statement. Among all integer b with |b| ≤ 60 such that b² − 4ac is a squared prime power p^(2k), the physical b is the unique value whose extracted prime lies in ram(K_{S'}) of some opposite-branch sector.
+ 
+Verification:
+  Quark, (a,c) = (14,−9): b² + 504 ∈ prime^{2k} for b = ±5 (23²), ±11 (5⁴), ±15 (3⁶). Only 3 lies in a partner ram set. Forces b = ±15.
+  Lepton, (a,c) = (16,−33): b² + 2112 ∈ prime^{2k} for b = ±17 (7⁴), ±37 (59²). Only 7 lies in a partner ram set. Forces b = ±17.
+ 
+Failure modes eliminated (both false):
+  (i) "disc = squared prime power alone forces b" — three b values pass this in the quark sector.
+  (ii) "extracted prime lies in ram of own field" — quark prime 3 ∉ ram(K_q) = {2,7}; lepton prime 7 ∉ ram(K_ℓ) = {3,11}.
+ 
+Exponents: quark 6 = M·d, lepton 4 = M² = D. Not derived.
+ 
+Closes [F2.18g] open question "b = dim G₂ + d argued, not derived": b = 17 is now forced by the cross-branch rule with disc = imO⁴.
+Explains [Z.85b] "D = 27² universal": the quark case with 27 = √(3⁶).
+ 
+✓ comp. (uniqueness verified in both non-degenerate sectors, all candidate b enumerated)
+~ struct. (cross-branch rule stated on observation; branch-assignment principle not derived from β-flow or from Fricke w_{14} equivariance)
+! open: derive the rule from Fricke involution exchanging branches.
+! open: exponent-branch correspondence 6 = M·d (ternary) vs 4 = M² (octonion).
+ 
+---
+ 
+[SI.108] T — TWO-BRANCH TERMINAL-NODE STRUCTURE OF THE SECTOR LATTICE
+← [F2.18j], [cpp.30], [cpp.76]
+ 
+The sector lattice of [cpp.76] partitions five CM sector fields into two disconnected components on the prime graph: octonion branch {q, gauge} through primes {M, imO, F7}, ternary branch {ν, ℓ, bridge} through primes {d, dG₂−d}. Each sector carries a structural object: either an r-polynomial P_S(r) or an i-form F_S(i).
+ 
+Each branch has exactly one terminal node and one non-terminal node:
+ 
+  Ternary branch:
+    ν non-null but terminal: h(K_ν) = 1 (minimal on branch), P_ν induced from P_q by Vieta, disc(P_ν) = d⁶ points to own ternary ram (self-loop).
+    ℓ non-terminal: independent P_ℓ = 16r² + 17r − 33, disc = imO⁴ points to octonion branch [F2.18j].
+ 
+  Octonion branch:
+    gauge terminal: no r-polynomial exists; realised as form F_gauge(i) = Cat·i² − d·i + Cat with values (b₃, b₂, b₁) = (7, 19, 41) at i = 1, 2, 3 [cpp.32]. Form discriminant b² − 4ac = 9 − 100 = −91 = −imO·F7 = own field discriminant of K_gauge = Q(√−91).
+    q non-terminal: independent P_q = 14r² − 15r − 9, disc = d⁶ points to ternary branch [F2.18j].
+ 
+Cycle on branch labels:
+  q (octonion, non-terminal)  →_d  ternary
+  ℓ (ternary, non-terminal)   →_7  octonion
+  ν (ternary, terminal)       →_d  ν       (self-loop)
+  gauge (octonion, terminal)  →_{−91}  gauge (self-loop)
+ 
+Terminal-node characterisation. A branch terminal has three properties: (i) minimal h(K) on the branch (h(K_ν) = 1, h(K_gauge) = 2), (ii) no independent r-polynomial (ν's is induced, gauge has only an i-form), (iii) disc-carrying object satisfies self-loop condition (extracts a prime or discriminant of the own field, not a partner's).
+ 
+Structural reading. The absence of a gauge β-polynomial P_gauge(r) is not a gap in the theory but the signature of gauge as terminal octonion node. The gauge sector is not realised through RG flow on a single r-coordinate but through a discrete i-labelled family whose three canonical values are the SM β-numerators [F2.08a].
+ 
+Pairwise gaps of F_gauge on i = 1, 2, 3:
+  b₂ − b₃ = 12 = M²·d
+  b₁ − b₂ = 22 = M·(dG₂ − d)
+  b₁ − b₃ = 34 = M·(dG₂ + d)
+Full cubic discriminant on (7, 19, 41): disc = M⁸ · d² · (dG₂−d)² · (dG₂+d)² = 80568576. All four prime bases alphabetic; exponents sum to 14 = dG₂.
+ 
+Bridge sector (K_bridge = Q(√−55), primes {Cat, dG₂−d}, [cpp.30]) is not placed in this scheme yet.
+ 
+✓ comp. (all discriminants and cycle assignments computed exact; terminal properties verified on ν and gauge)
+~ struct. (terminal-node rule stated on observation; not derived from Fricke involution)
+! open: place bridge sector in the two-branch cycle; does it carry a form or a polynomial.
+! open: prove h(K) minimum forces terminality (arithmetic derivation).
+ 
+---
+ 
+[F2.08a] T — G₂ TENSOR-SQUARE READING OF SM β-NUMERATORS
+← [F2.08], [cpp.32], [cpp.34], [cpp.72], [cpp.74]
+ 
+The SM β-function numerators (b₃, b₂, b₁) = (7, 19, 41) at one loop [Z.76ag, Z.76ah] arise as three readings of a single G₂ object: the tensor square of the fundamental 7-dimensional representation V_{(1,0)} = Im𝕆.
+ 
+Tensor decomposition (Sage WeylCharacterRing G₂, exact):
+  V_{(1,0)} ⊗ V_{(1,0)} = V_{(0,0)} ⊕ V_{(1,0)} ⊕ V_{(0,1)} ⊕ V_{(2,0)}
+  7 ⊗ 7                = 1        ⊕ 7          ⊕ 14         ⊕ 27       = 49 = imO²
+ 
+Assignments:
+  b₃ = 7  = dim V_{(1,0)}                                             (fundamental)
+  b₂ = 19 = dim V_{(1,0)} + C₂(V_{(1,0)}) = 7 + 12                    (fundamental plus own quadratic Casimir)
+  b₁ = 41 = dim(V ⊗ V) − dim V_{(0,0)} − dim V_{(1,0)} = 49 − 1 − 7
+         = dim V_{(0,1)} + dim V_{(2,0)} = 14 + 27                     (adjoint plus symmetric square)
+ 
+Casimir C₂(V_{(1,0)}) = 12 in Sage normalisation |long root|² = 6.
+ 
+Numerator gaps in G₂ terms:
+  Δ₂₃ = b₂ − b₃ = 12 = M²·d = h(G₂)·M = C₂(V_{(1,0)})
+  Δ₁₂ = b₁ − b₂ = 22 = M·(dG₂−d)     (no single G₂ invariant; = C₂(adj) − M)
+  Δ₁₃ = b₁ − b₃ = 34 = M·(dG₂+d) = 22 + 12
+ 
+Two independent sources of the triple (7, 19, 41):
+  (α) Values of the non-principal form Cat·x² + d·xy + Cat·y² of disc(−91) at (x,y) = (1,1), (1,2), (1,3) [cpp.32], [cpp.34].
+  (β) The G₂ tensor-square components above.
+ 
+Both sources sit on the octonion branch of [cpp.76]. Their coincidence is an intra-octonion resonance of representation theory and class field theory.
+ 
+Uniqueness across simple Lie algebras. The recipe "b₃ = dim(fund), b₂ = dim(fund) + C₂(fund), b₁ = |fund ⊗ fund| − 1 − dim(fund)" applied to 29 fundamental representations across {A₁, A₂, A₃, B₂, B₃, C₂, C₃, D₄, G₂, F₄, E₆, E₇} yields SM triple (7, 19, 41) uniquely for G₂ on V_{(1,0)}.
+ 
+Nearest neighbour SO(7) = B₃ on fund V_{(1,0,0)} (7-dim vector) gives (7, 13, 41): b₃ and b₁ match exactly, only b₂ differs. Reason: 7 ⊗ 7 in SO(7) decomposes as 1 ⊕ 7 ⊕ 21 ⊕ 20 (adj = 21, traceless sym = 20), sum 21 + 20 = 41 = b₁ same as G₂. The Casimir on the shared 7-dim space:
+  C₂(V_{(1,0)} G₂)     = 12
+  C₂(V_{(1,0,0)} B₃)   = 6
+  ratio                = M = 2 exact.
+The M = 2 double cover of SU(2) → SO(3) [F2.08] reappears here as the Casimir ratio between G₂ and SO(7) on the common 7-dim representation. Since G₂ ⊂ SO(7) is defined as stabiliser of the octonionic associative 3-form φ ∈ Λ³(ℝ⁷)*, the Casimir doubling is the arithmetic weight of φ.
+ 
+The shift Δ = 6 is not a Coxeter coincidence: h(G₂) = h(B₃) = 6, but the shift comes from C₂-ratio M, not Coxeter equality.
+ 
+Arithmetic scan (Sage, exact). Primes p ≤ 10000 satisfying both:
+  (α) p represented by 5x² + 3xy + 5y² (non-principal form of disc(−91))
+  (β) p ∈ {dim V, C₂(V), dim V + C₂(V), dim V + dim V' for V, V' irreducible G₂ reps with (a,b) ≤ (5,5)}
+give the 12-element set:
+  {5, 7, 19, 41, 293, 1021, 1489, 2477, 2953, 3989, 5323, 7741}.
+ 
+Sparse: 12 primes over range 10000 against ~310 non-principal norms and ~430 G₂ combinations separately.
+ 
+Triple uniqueness. Over all irreducible G₂ reps V with dim V ≤ 7741, the recipe (dim V, dim V + C₂(V), |V ⊗ V| − 1 − dim V) yields exactly one triple whose all three values lie in the common 12-element set: V = V_{(1,0)} → (7, 19, 41).
+ 
+Position of Cat in the G₂ picture. Cat = 5 is not a dim or Casimir of any G₂ rep. It enters through two additive relations to imO:
+  imO + Cat = 12 = C₂(V_{(1,0)}) = h(G₂)·M
+  imO − Cat = 2  = M
+  imO² − Cat² = 24 = C₂(V_{(0,1)})
+Cat is the additive complement of imO within G₂ arithmetic, refining [cpp.54] "Cat as non-field bridge".
+ 
+SM gauge group SU(3) × SU(2) × U(1) is NOT embedded as a subgroup of G₂. The link is representation-theoretic shadow, not group inclusion. G₂ is the parent object whose fundamental tensor square generates the SM one-loop β-numerators; the ordering b₃ < b₂ < b₁ mirrors the tensor decomposition layering above the trivial component.
+ 
+✓ comp. (tensor decomposition, arithmetic scan, 29-rep uniqueness, 10000-prime triple uniqueness, SO(7) comparison — all Sage-verified exact)
+✓ struct. (single-object origin 7 ⊗ 7 in G₂; uniqueness among simple algebras of rank ≤ 7; Casimir-ratio M = 2 reproduces the split-M structure of [F2.08])
+~ struct. (Δ₁₂ = 22 has no single G₂-invariant realisation; alphabetic only)
+! open: extend arithmetic scan above 10000.
+! open: nine higher common primes {293, 1021, 1489, 2477, 2953, 3989, 5323, 7741} — excited SM sectors, higher G₂ reps, or coincidences.
+! open: derive Casimir ratio C₂(G₂)/C₂(SO(7)) = M from the geometry of the 3-form φ directly.

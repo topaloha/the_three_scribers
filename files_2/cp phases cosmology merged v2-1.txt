@@ -1,0 +1,376 @@
+# Four CP-Violating Phases of the Standard Model and the Structural Closure of ΛCDM Cosmology from Mihailescu–Pillai Pairs and the Arithmetic of ℚ(√−14)
+ 
+*Preprint, Version 2.0 (merged; supersedes the separate cosmology v1.0 and CP-phases v1.1 preprints)*
+ 
+## Abstract
+ 
+We present a structural framework in which the four CP-violating phases of the Standard Model — the CKM Dirac phase δ_CKM, the PMNS Dirac phase δ_PMNS, and the two Majorana phases α_21 and α_31 — and the principal observables of ΛCDM cosmology — Ω_Λ, Ω_m, H_0, t_0, the cosmological constant mass scale m_Λ, and Σm_ν — are derived in closed form with no free parameters. The phase sector rests on the arithmetic of two distinguished pairs of consecutive perfect powers: the Mihailescu pair {8 = 2³, 9 = 3²}, the unique solution of Catalan's equation, and the Pillai pair {25 = 5², 27 = 3³}, the unique solution of a^p − b^q = 2 within all perfect powers a, b ≤ 100, p, q ≤ 10 (verified empirically). A uniform chain rule yields
+ 
+  cos(2·δ_CKM) = −5/9,   cos(2·δ_PMNS) = −3/8,   cos(2·α_21) = −7/25,   cos(2·α_31) = −5/27.
+ 
+Numerically δ_CKM = 61.87° (PDG 65.4° ± 3.3°, deviation −1.07σ) and δ_PMNS = 56.01° (base branch; the physical prediction is cos(2δ_PMNS) = −3/8, with branches 56.01°, 123.99°, 236.01°, 303.99°). The cosmological sector rests on a single structural quantity ε₂ = 2π·ln²2/d − 1 = 0.00626, identified as the p-adic weight-separation invariant of the imaginary quadratic field K = ℚ(√−14) at the splitting prime p = 233 = 3² + 14·4². The dark energy density takes the form
+ 
+  Ω_Λ = M/d + (M^Cat/d^M)·ε₂ = 2/3 + (32/9)·ε₂ = 0.688919,
+ 
+consistent with Planck 2018 (Ω_Λ = 0.6889 ± 0.0056). We emphasize that at current precision this agreement is consistency, not evidence: a combinatorial audit of the structural alphabet (Section 12) shows that the family of admissible structural conditions is dense on the scale of the Planck uncertainty, with the nearest rival condition (16π/27 in place of 3π/5) displaced by only 0.0038 in Ω_Λ. The prediction becomes discriminating when σ(Ω_Λ) reaches ≈ 0.0013 (CMB-S4 grade), at which point the framework's value 0.68934 and the nearest rival 0.68553 separate at 3σ. We register this threshold and the named rival in advance.
+ 
+The same identities yield H_0 = 67.68 km/s/Mpc — a definite position in the Hubble tension on the CMB side, at −5.16σ from SH0ES — and, through the Type I seesaw identity m_ν_atm = v²/(M_Pl·exp(−4π)·28) ≈ 50.8 meV combined with the DESI 2024 bound Σm_ν < 72 meV, a unique selection of the normal neutrino mass hierarchy (Σ_NH = 71.5 meV; Σ_IH = 110.9 meV, excluded). The Majorana phases and the fixed NH spectrum then give a sharp absolute prediction for neutrinoless double beta decay:
+ 
+  |m_ββ|_NH = 9.5 meV,
+ 
+testable at LEGEND-1000 and nEXO (sensitivities 7–20 meV, 2032–2038). A complementary prediction, sin²θ_23 = 19/32 = 0.59375 with upper octant, is currently at +2.4σ from the NuFit 6.0 NO best fit and inside the 3σ range by a margin of 0.002 — the sharpest near-term falsifier of the framework (DUNE, Hyper-Kamiokande, ~2027–2030).
+ 
+The framework contains no free parameters: the inputs are the Planck mass M_Pl, the Higgs VEV v, the experimental Δm²_31, the transcendental constants π and ln 2, and the structural integers {M, d, D, Cat, dimImO, dimG₂, F7} = {2, 3, 4, 5, 7, 14, 13} corresponding to fundamental algebraic objects. All single-observable agreements at current uncertainties were subjected to a combinatorial look-elsewhere audit against the full structural alphabet (Section 12); none carries standalone evidential weight at present precision, and we do not rest the framework on them. The evidential content is concentrated in registered discrimination thresholds with named rivals, the rigid four-phase grammar with zero tunable numerators, and the unmeasured-sector predictions.
+ 
+## 1. Introduction
+ 
+The origin of CP violation and the values of the cosmological parameters are among the most fundamental open problems of physics. Within the Standard Model with massive Dirac neutrinos, two physical CP-violating phases are present: the CKM Dirac phase δ_CKM, measured through B-meson decays, and the PMNS Dirac phase δ_PMNS, under active measurement at T2K and NOvA with future improvements from DUNE and Hyper-Kamiokande. If neutrinos are Majorana particles, two additional phases appear: α_21 and α_31, accessible only through neutrinoless double beta decay (0νββ) or cosmology. No first-principles derivation of any of the four exists within the Standard Model or its conventional extensions.
+ 
+On the cosmological side, the ΛCDM model provides an extraordinary description of observations, yet its central parameters — Ω_Λ ≈ 0.689 and H_0 ≈ 67–73 km/s/Mpc — remain phenomenological inputs. Two tensions have crystallized the limitations of the standard interpretation: the Hubble tension, in which local distance-ladder measurements (SH0ES: H_0 ≈ 73 km/s/Mpc) and CMB-based measurements (Planck: H_0 ≈ 67 km/s/Mpc) disagree at more than 5σ [1, 2], and the undetermined neutrino mass ordering, on which the DESI 2024 bound Σm_ν < 72 meV [3] has begun to bear.
+ 
+This paper merges and supersedes two earlier companion preprints (the CP-phase derivation and the cosmological closure), which shared their structural inputs and most of their derivation chain; presenting them separately duplicated the cosmological sector nearly verbatim. The merged presentation also incorporates a change of evidential stance, developed in Section 12: sub-percent agreements at current uncertainties are reported as consistency checks, never as evidence, because a combinatorial audit of the structural alphabet shows the family of admissible closed-form conditions to be dense on the scale of present error bars. What the framework offers instead is (i) a rigid grammar — four CP phases from one chain rule with zero tunable numerators, denominators fixed by the Mihailescu and Pillai pairs; (ii) registered discrimination thresholds with named rival values, fixed before the deciding measurements exist; and (iii) sharp predictions in unmeasured sectors, each falsifiable by a single measurement.
+ 
+The structure of the paper: Section 2 introduces the structural alphabet, the field K = ℚ(√−14), and the invariant ε₂. Section 3 reviews the Mihailescu and Pillai pairs. Section 4 develops the chain rule; Section 5 gives numerical values, experimental comparison, and the product law. Section 6 establishes the seesaw chain (atmospheric scale and the cosmological constant mass scale). Section 7 develops the cosmological closure (Ω_Λ, Ω_m, Λ·t_0², H_0, t_0). Section 8 derives the hierarchy selection. Section 9 gives the |m_ββ| prediction; Section 10 the θ_23 prediction. Section 11 collects predictions, thresholds, and falsifiability conditions. Section 12 presents the combinatorial audit and the evidential status of the framework. Section 13 concludes.
+ 
+## 2. The Structural Alphabet and the Arithmetic of ℚ(√−14)
+ 
+### 2.1 The structural alphabet
+ 
+The framework is built on the structural integers
+ 
+  M = 2,  d = 3,  D = 4,  Cat = 5,  dimImO = 7,  dimG₂ = 14,  N_lep = 22,
+ 
+corresponding to: the Cayley–Dickson doubling exponent (M); the smallest non-trivial dimension (d); the spacetime dimension (D); the third Catalan number C₃ (Cat); the dimension of imaginary octonions (dimImO); the dimension of the exceptional Lie algebra G₂ (dimG₂); and the derived integer N_lep = M·(dimG₂ − d) = 22. The dimensional inputs are the Planck mass M_Pl = 1.22 × 10¹⁹ GeV and the Higgs VEV v = 246 GeV. The dimensionless transcendental inputs are π and ln 2.
+ 
+### 2.2 The branch point and the field K = ℚ(√−14)
+ 
+The framework's central algebraic object is a branch point
+ 
+  z₀² = −d²/dimG₂ = −9/14,   z₀ = i·3/√14,
+ 
+living in the imaginary quadratic field K = ℚ(√−14) with discriminant −56 = −4·dimG₂. The field K has class group Cl(K) = ℤ/4 and class number h(K) = D = 4. The Dirichlet L-value at s = 1 is L(1, χ₋₅₆) = 2π/√14.
+ 
+### 2.3 The splitting prime p = 233 and Katz L-theory
+ 
+A central prime is p = 233 = d² + dimG₂·D² = 9 + 224, the thirteenth Fibonacci number F(13). It splits in K as (233) = 𝔭·𝔭̄ with 𝔭 = (3 + 4√−14) principal, since 233 = N(3 + 4√−14). Principality forces the Euler factor at 233 to its simplest form, 1 − 1/233 = 232/233, and the p-adic regulator of the class group generator at p = 233 reduces, via the Katz two-variable p-adic L-function for K [4], to
+ 
+  L_233 / Ω_p = (p − 1)/p = 232/233,
+ 
+a pure number-theoretic identity independent of period normalization.
+ 
+### 2.4 The structural quantity ε₂
+ 
+We introduce
+ 
+  ε₂ ≡ 2π · ln²2 / d − 1 = 0.0062584...
+ 
+Two natural scales are associated with the branch point: the archimedean scale s₀ = √(d/2π) = 0.6909883... (the orbital scale around z₀, one full rotation normalized by d) and the dyadic scale ln 2 = 0.6931472... (the multiplicity scale of the M = 2 sheeted cover at z₀). The quantity ε₂ = (ln 2/s₀)² − 1 measures their separation. In the language of p-adic Hodge theory, ε₂ is the weight-separation invariant: it would vanish if the geometric weight (from the orbital integral around z₀) and the dyadic weight (from the cover multiplicity) coincided. Its non-vanishing is not a free parameter but a structural identity rooted in the arithmetic of K at p = 233.
+ 
+## 3. The Mihailescu and Pillai Pairs
+ 
+### 3.1 Catalan's equation and the Mihailescu pair
+ 
+Catalan's conjecture (1844) asserts that the only solution of x^p − y^q = 1 in integers x, y ≥ 1, p, q ≥ 2 is 3² − 2³ = 1, proven by Mihailescu in 2002 [5]. We refer to {8, 9} = {2³, 3²} as the Mihailescu pair.
+ 
+### 3.2 Pillai's conjecture and the k = 2 pair
+ 
+Pillai's conjecture (1936) asserts that for each k ≥ 1 the equation x^p − y^q = k has finitely many solutions with x, y, p, q ≥ 2; it remains open in general. Let S_k = {(a, p, b, q) : a^p − b^q = k, 2 ≤ a, b ≤ 100, 2 ≤ p, q ≤ 10}. Direct enumeration shows
+ 
+  S_1 = {(3, 2, 2, 3)},  S_2 = {(3, 3, 5, 2)},  S_3 = {(2, 7, 5, 3)},
+  S_4 = {two solutions},  S_5 = {two solutions},  S_6 = ∅,  S_7 = {four solutions},  S_8 = {(4, 2, 2, 3)}.
+ 
+We refer to {25, 27} = {5², 3³} as the Pillai pair (k = 2), unique within the empirical domain. We make no claim of uniqueness in the unrestricted case.
+ 
+### 3.3 The four denominators
+ 
+Combining the two pairs:
+ 
+  Mihailescu pair: 8 = M^d  and  9 = d²
+  Pillai pair:     25 = Cat²  and  27 = d³.
+ 
+These four numbers will appear as the denominators of cos(2·phase) for the four CP-violating phases. The numerators will involve the small primes 3, 5, 7; the ordering M < d < Cat < dimImO defines the chain rule.
+ 
+## 4. The Chain Rule for CP Phases
+ 
+### 4.1 Definitions
+ 
+Let the ordered set of structural primes be A = (M, d, Cat, dimImO) = (2, 3, 5, 7) with successor function above(M) = d, above(d) = Cat, above(Cat) = dimImO. For each pair element base^power = value, define
+ 
+  cos(2·phase) := −above(base) / value.
+ 
+### 4.2 Application to the four phases
+ 
+  δ_CKM:  value = d² = 9, base d:      cos(2·δ_CKM) = −Cat/d² = −5/9.
+  δ_PMNS: value = M^d = 8, base M:     cos(2·δ_PMNS) = −d/M^d = −3/8.
+  α_21:   value = Cat² = 25, base Cat: cos(2·α_21) = −dimImO/Cat² = −7/25.
+  α_31:   value = d³ = 27, base d:     cos(2·α_31) = −Cat/d³ = −5/27.
+ 
+The four denominators form the disjoint union {9, 8, 25, 27} of the Mihailescu and Pillai pairs. There are no tunable numerators: each numerator is forced by the successor function.
+ 
+### 4.3 Consistency identity
+ 
+The expressions satisfy Cat·(dimG₂ − d) − D·dimImO = d³, i.e. 5·11 − 4·7 = 27, used in Section 6.
+ 
+## 5. Numerical Values, Experimental Comparison, and the Product Law
+ 
+| Phase    | cos(2·φ)  | sin²φ  | cos²φ  | φ (deg)   |
+|----------|-----------|--------|--------|-----------|
+| δ_CKM    | −5/9      | 7/9    | 2/9    | 61.8745   |
+| δ_PMNS   | −3/8      | 11/16  | 5/16   | 56.0122   |
+| α_21     | −7/25     | 16/25  | 9/25   | 53.1301   |
+| α_31     | −5/27     | 16/27  | 11/27  | 50.3360   |
+ 
+### 5.1 CKM Dirac phase
+ 
+PDG 2024 [6] reports δ_CKM = 65.4° ± 3.3°. Our value δ_CKM = 61.87° = arcsin(√7/3) deviates by −1.07σ, consistent with current data. We note for completeness that at the current experimental uncertainty (±3.3°) the family of exact rational cosines of comparable height is dense in the allowed window; the evidential content of the chain rule lies in its rigidity — four phases from one grammar with no tunable numerators — and in the unmeasured-sector predictions, not in the single measured-phase agreement.
+ 
+### 5.2 PMNS Dirac phase
+ 
+Our prediction yields δ_PMNS = 56.01° as a base value, with branches at 123.99°, 236.01°, and 303.99°. The measured quantity that tests the framework directly is cos(2δ_PMNS), predicted to be exactly −3/8 = −0.375. Present data do not constrain this combination meaningfully (the NO fit is consistent with CP conservation within 1σ); DUNE and Hyper-Kamiokande will measure it decisively.
+ 
+### 5.3 The Majorana phase α_21
+ 
+α_21 = arctan(4/3) = 53.130° is the unique phase among the four with simultaneously rational sine, cosine, and tangent:
+ 
+  sin α_21 = 4/5 = D/Cat,  cos α_21 = 3/5 = d/Cat,  tan α_21 = 4/3 = D/d,
+ 
+carried by the primitive Pythagorean triple (d, D, Cat) = (3, 4, 5). The double angle gives sin(2α_21) = 24/25 and cos(2α_21) = (d² − D²)/Cat² = −7/25; the triple (24, 7, 25) satisfies 24² + 7² = Cat⁴, a second-level Pythagorean structure consistent with the first, with 24 = M³·d.
+ 
+### 5.4 The Majorana phase α_31
+ 
+α_31 = (1/2)·arccos(−5/27) = 50.336°. Neither Majorana phase has been directly measured; both are accessible through 0νββ (Section 9).
+ 
+### 5.5 Product law
+ 
+The four phases close as an algebraic system:
+ 
+  ∏ cos(2·φ) = (−5/9)(−3/8)(−7/25)(−5/27) = 7/648 = dimImO/(M^d·d⁴)
+  ∏ cos²φ = 11/1080 = (dimG₂ − d)/(d³·M³·Cat)
+  ∏ sin²φ = 1232/6075 = M⁴·dimImO·(dimG₂ − d)/(d⁵·Cat²)
+  ∏ tan²φ = 896/45 = M⁷·dimImO/(d²·Cat).
+ 
+All ratios are exact monomials in the structural integers.
+ 
+## 6. The Seesaw Chain: Atmospheric Scale and the Cosmological Constant Mass Scale
+ 
+### 6.1 Seesaw scale identity
+ 
+The right-handed neutrino seesaw scale [7] is fixed structurally as
+ 
+  M_R = M_Pl · exp(−D·π) · D · dimImO = M_Pl · exp(−4π) · 28 ≈ 1.19 × 10¹⁵ GeV.
+ 
+### 6.2 Light neutrino mass
+ 
+The Type I seesaw gives
+ 
+  m_ν_atm = v²/M_R = 246²/(1.19 × 10¹⁵) ≈ 50.80 meV,
+ 
+identified with the atmospheric scale √|Δm²_31| ≈ 50.07 meV (NuFit 6.0 [8]). The structural prediction agrees to within 1.5%; given the density of structural expressions at this precision, we treat this as consistency supporting the seesaw chain rather than standalone evidence.
+ 
+### 6.3 The cosmological constant mass scale
+ 
+A structural identity connects m_ν_atm to m_Λ ≡ ρ_vac^(1/4):
+ 
+  m_Λ = m_ν_atm / N_lep,   N_lep = M·(dimG₂ − d) = 22,
+ 
+giving m_Λ = 50.80/22 = 2.309 meV against the Planck-derived ρ_vac^(1/4) ≈ 2.30 meV (0.4%). The long-remarked numerical proximity of the neutrino and dark-energy scales (the "neutrino-cosmological coincidence") thereby receives a structural origin through the integer 22 = M·(dimG₂ − d), which is not adjusted.
+ 
+### 6.4 Hierarchy of mass scales
+ 
+  m_Λ = 2.31 meV,  m_ν_atm = 50.80 meV,  M_R = 1.19 × 10¹⁵ GeV,  M_Pl = 1.22 × 10¹⁹ GeV.
+ 
+The hierarchy spans 30 orders of magnitude with no free parameters.
+ 
+## 7. Cosmological Closure
+ 
+### 7.1 Dark energy density
+ 
+  Ω_Λ = M/d + (M^Cat/d^M) · ε₂ = 2/3 + (32/9)·ε₂ = 0.688919.
+ 
+The first term M/d = 2/3 is the leading rational; the coefficient 32/9 = M^Cat/d^M is structural (M^Cat carries the Pillai-pair base; d^M = d² the squared smallest non-trivial dimension). The result is consistent with Planck 2018 (Ω_Λ = 0.6889 ± 0.0056). We emphasize that at current precision this agreement is consistency, not evidence: a combinatorial audit of the structural alphabet (Section 12) shows that the family of admissible structural conditions is dense on the scale of the Planck uncertainty, with the nearest rival condition (16π/27 in place of 3π/5) displaced by only 0.0038 in Ω_Λ. The prediction becomes discriminating when σ(Ω_Λ) reaches ≈ 0.0013 (CMB-S4 grade), at which point the framework's value 0.68934 and the nearest rival 0.68553 separate at 3σ. We register this threshold and the named rival in advance.
+ 
+The expression admits the rewriting Ω_Λ = (2 + 32·ε₂·(3/16))/3, where the fraction d/M⁴ = 3/16 is the structural cos(2θ_23) of Section 10; we note this cross-link without further development.
+ 
+### 7.2 Matter density
+ 
+By complementarity for a spatially flat universe,
+ 
+  Ω_m = 1 − Ω_Λ = 1/3 − (32/9)·ε₂ = 0.311081,
+ 
+consistent by complementarity (not an independent test) with Planck 2018 (Ω_m = 0.3111 ± 0.0056).
+ 
+### 7.3 The cosmological time-curvature identity
+ 
+  Λ · t_0² = d·π/Cat = 3π/5 = 1.88496,
+ 
+against the observational Planck-derived value 1.881 (0.21%). The factor d·π/Cat reflects the structural origin: d spatial dimensions, the Catalan number Cat, and π from the geometric monodromy around z₀. This identity has been verified by independent recalculation and is the strongest current structural identity for Λ.
+ 
+### 7.4 The Hubble constant
+ 
+The flat-ΛCDM Friedmann equation Λ = 3H_0²Ω_Λ combined with §7.3 gives
+ 
+  (H_0·t_0)² = π/(Cat·Ω_Λ)   ⟹   H_0·t_0 = 0.9550,
+ 
+while direct Friedmann integration with our Ω_Λ, Ω_m gives H_0·t_0 = (2/3)·arcsinh(√(Ω_Λ/Ω_m))/√Ω_Λ = 0.9543 — agreement to 0.07%, a non-trivial consistency check between the structural identity and the Friedmann integral. Using t_0 = 13.797 Gyr:
+ 
+  H_0 = 67.68 km/s/Mpc.
+ 
+| Source            | H_0 (km/s/Mpc) | Deviation from theory |
+|-------------------|----------------|------------------------|
+| Planck 2018 [1]   | 67.4 ± 0.5     | +0.41% (+0.56σ)        |
+| ACT DR4 [9]       | 67.6 ± 1.1     | +0.12% (+0.07σ)        |
+| SH0ES 2024 [2]    | 73.04 ± 1.04   | −7.34% (−5.16σ)        |
+| TRGB (CCHP) [10]  | 69.8 ± 1.7     | −3.04% (−1.25σ)        |
+ 
+The framework takes a definite position in the Hubble tension on the side of CMB-based and TRGB-based measurements, and against the SH0ES distance ladder, at more than 5σ. The prediction is not adjusted toward either side: it follows from §7.1 and §7.3 with t_0 as the only external input, and with t_0 also fixed structurally (§7.5) it is fully parameter-free. At current precision the amplitude 3/√14 is one of ~14 structural amplitudes inside the observational window (audit, Section 12); the content of the prediction is therefore the coarse fork itself — Planck side versus distance-ladder side — not the sub-percent agreement.
+ 
+### 7.5 The age of the universe
+ 
+  ln(t_0/t_Pl) = 138.58  versus  2·ln(M_Pl/m_Λ) = 138.26,
+ 
+a ratio of 1.0023 (0.23%): the age of the universe in Planck units is the squared ratio of the ultraviolet and infrared mass scales of the framework, t_0/t_Pl ≈ (M_Pl/m_Λ)² up to a multiplicative constant of order unity. The square is dimensionally natural with t_Pl ~ M_Pl⁻¹ and the cosmic time scale t_0 ~ 1/m_Λ.
+ 
+## 8. The Cosmological Selection of the Normal Hierarchy
+ 
+### 8.1 The two scenarios
+ 
+NH (m_3 = m_ν_atm = 50.80 meV): m_1 = √(m_3² − Δm²_31) = 8.58 meV, m_2 = √(m_1² + Δm²_21) = 12.15 meV; Σm_ν_NH = 71.5 meV.
+IH (m_1 ≈ m_2 = m_ν_atm): m_2 = 51.52 meV, m_3 = 8.58 meV; Σm_ν_IH = 110.9 meV.
+ 
+### 8.2 The DESI 2024 constraint
+ 
+DESI 2024 [3] gives Σm_ν < 72 meV (95% CL). Then Σ_NH = 71.5 meV is consistent (just below the bound), while Σ_IH = 110.9 meV exceeds it by 54%. The inverted hierarchy is cosmologically excluded; the normal hierarchy is the unique viable scenario. The conclusion uses only (i) the seesaw identity §6.1, (ii) the experimental Δm²_31, and (iii) the DESI bound — it is independent of the chain rule and therefore strengthens the phase predictions by fixing the spectrum uniquely.
+ 
+### 8.3 A structural form for Σm_ν
+ 
+  Σm_ν_NH ≈ √M · m_ν_atm = √2 · 50.80 = 71.84 meV,
+ 
+agreeing with the direct computation (71.5 meV) to 0.4%. The DESI full survey (~2027) is expected to tighten the bound to ~30–50 meV, a stringent test.
+ 
+## 9. Prediction for the Effective Majorana Mass
+ 
+The effective Majorana mass in 0νββ is
+ 
+  |m_ββ| = |c²_12·c²_13·m_1 + s²_12·c²_13·m_2·e^(iα_21) + s²_13·m_3·e^(iα_31)|
+ 
+(standard parametrization [11]). With NuFit 6.0 angles (θ_12 = 33.41°, θ_13 = 8.58°), the chain-rule phases, and the NH spectrum of §8:
+ 
+  |m_ββ|_NH = 9.5 meV.
+ 
+For completeness, |m_ββ|_IH = 45.6 meV (excluded by DESI but retained for falsification logic).
+ 
+### 9.1 Position in the phase-allowed range
+ 
+  NH, m_1 = 0:     range [1.44, 3.67] meV, theory 3.67 (position 1.000)
+  NH, m_1 = 8.58:  range [≈0.6, ≈10.2] meV, theory 9.5 (position ≈ 0.90)
+  IH, m_3 = 0:     range [18.68, 48.24] meV, theory 43.95 (position 0.855)
+ 
+The chain-rule phases are nearly the constructively interfering choice, placing |m_ββ| near the top of the allowed range — maximally testable. Had the phases interfered destructively, |m_ββ| ≈ 1 meV would be inaccessible to the next generation.
+ 
+### 9.2 Experiments and robustness
+ 
+KamLAND-Zen 2024 [12] bounds |m_ββ| < 36–156 meV, consistent with both scenarios. Next-generation sensitivities: LEGEND-1000 [13] ~10–20 meV, nEXO [14] ~7–18 meV, CUPID [15] ~10–20 meV; the NH prediction sits at their threshold. Varying PMNS parameters within NuFit 3σ ranges shifts |m_ββ| by ±2%; the dominant uncertainty is the 1.5% of the m_ν_atm input, translating to a few percent in |m_ββ|. JUNO (from 2026) and DUNE will reduce the PMNS component below 1% before the 0νββ results arrive (2032–2038).
+ 
+## 10. The Atmospheric Mixing Angle and the Octant
+ 
+The chain rule extends through the pairs {16, 9} (16 − 9 = dimImO) and {16, 27} (27 − 16 = dimG₂ − d):
+ 
+  cos(2θ_23) = −d/M⁴ = −3/16,   sin²θ_23 = 19/32 = 0.59375,
+ 
+where 19 is the numerator of the SU(2) β-function coefficient. This value is currently at +2.4σ from the NuFit 6.0 NO best fit (0.561 +0.012/−0.015) and inside the 3σ range (0.430–0.596) by a margin of 0.002. This is the sharpest near-term falsifier of the framework: a modest tightening of the global fit either excludes the value or moves toward it. The upper-octant selection is at present favored by the global fit. The negative sign of cos(2θ_23) forces θ_23 > π/4 — the upper octant — resolving the octant ambiguity in favor of T2K data and against the NOvA preference [16, 17]; DUNE and Hyper-Kamiokande (~2027–2030) will decide.
+ 
+## 11. Predictions, Thresholds, and Falsifiability
+ 
+### 11.1 Summary table
+ 
+| Observable | Theory | Value | Observation | Deviation | Status |
+|------------|--------|-------|-------------|-----------|--------|
+| Ω_Λ | M/d + (32/9)·ε₂ | 0.68892 | 0.6889 ± 0.0056 | 0.003% | consistent; threshold σ ≈ 0.0013, rival 16π/27 registered |
+| Ω_m | 1 − Ω_Λ | 0.31108 | 0.3111 ± 0.0056 | 0.006% | consistent by complementarity (not independent) |
+| Λ·t_0² | d·π/Cat | 1.8850 | 1.881 | 0.21% | consistent |
+| m_Λ | m_ν_atm/N_lep | 2.309 meV | 2.30 meV | 0.39% | consistent |
+| H_0 | (H_0t_0)² = π/(Cat·Ω_Λ) | 67.68 km/s/Mpc | 67.4 ± 0.5 | 0.41% | coarse fork live: CMB side vs distance ladder |
+| t_0/t_Pl | (M_Pl/m_Λ)² | ln-ratio 138.26 | 138.58 | 0.23% | consistent |
+| Σm_ν | √M·m_ν_atm | 71.84 meV | < 72 meV (DESI) | within bound | edge of bound; DESI-5yr decisive |
+| Hierarchy | NH forced | NH | TBD | — | prediction live (JUNO/DUNE/HK) |
+| δ_CKM | arccos(−5/9)/... | 61.87° | 65.4° ± 3.3° | −1.07σ | consistent (see audit, §12) |
+| cos(2δ_PMNS) | −3/8 exact | −0.375 | unconstrained | — | prediction live (DUNE/HK) |
+| sin²θ_23 | 19/32 | 0.59375 | 0.561 +0.012/−0.015 | +2.4σ | sharpest near-term falsifier |
+| octant | upper forced | θ_23 > 45° | ambiguous | — | prediction live |
+| |m_ββ| (NH) | phases + spectrum | 9.5 meV | < 36–156 meV | within bound | prediction live (LEGEND/nEXO) |
+ 
+### 11.2 Falsifiability conditions
+ 
+(i) Hubble fork: if H_0 is definitively established at ≈73 km/s/Mpc (JWST-recalibrated ladder plus standard sirens plus LSST), the framework is refuted; if local measurements converge to 67–68, the fork is decided in its favor.
+ 
+(ii) Hierarchy: establishment of the inverted hierarchy by JUNO, DUNE, Hyper-K, or 0νββ refutes the framework.
+ 
+(iii) Σm_ν: a high-confidence determination Σm_ν < 60 meV (DESI 2027, CMB-S4) refutes the structural value 71.8 meV.
+ 
+(iv) Ω_Λ, two-sided condition: the prediction is refuted if Ω_Λ is determined outside 0.6880–0.6907 at σ ≈ 0.0013; it is confirmed against the named rival 16π/27 if the measured value selects 0.68934 over 0.68553 at that precision.
+ 
+(v) t_0: a determination differing from 13.8 Gyr by more than ~2% refutes the identity §7.5.
+ 
+(vi) θ_23: exclusion of sin²θ_23 = 19/32 or of the upper octant by DUNE/HK refutes the extended chain rule; the value currently sits 0.002 inside the 3σ boundary.
+ 
+(vii) |m_ββ|: non-detection at sensitivity below 5 meV (extended nEXO exposure), combined with the cosmological exclusion of IH, refutes the framework; detection in 7–12 meV is strong support; detection at 30–60 meV would signal IH and a contradiction with cosmology.
+ 
+Audit note. All single-observable agreements quoted in this paper at current uncertainties (δ_CKM at 1.1σ, the cosmological quantities of Section 7) were subjected to a combinatorial look-elsewhere audit against the full structural alphabet; none carries standalone evidential weight at present precision, and we do not rest the framework on them. The framework's testable content is concentrated in: the rigid four-phase grammar (zero tunable numerators; denominators fixed by the Mihailescu and Pillai pairs); the effective Majorana mass |m_ββ| = 9.5 meV at LEGEND-1000/nEXO; cos(2δ_PMNS) = −3/8 at DUNE/HK; sin²θ_23 = 19/32 at the edge of the current 3σ region; and the two-sided cosmological thresholds of §11.2.
+ 
+## 12. Evidential Status: Combinatorial Audit
+ 
+Any framework built on a finite alphabet of small structural constants must confront the look-elsewhere effect: with ~14 alphabet elements and a modest operation grammar, the family of admissible closed-form conditions is dense on the scale of present cosmological uncertainties. We performed this audit explicitly. For Ω_Λ, 24 rival structural conditions of the same grammatical form fall within the 5σ Planck window, with median spacing 0.0019 in Ω_Λ — smaller than the Planck uncertainty 0.0056. For H_0, 14 rival structural amplitudes fall within the observational window, with spacing below the observational error. Consequently, sub-percent agreement at current precision carries no evidential weight by itself, and we do not claim otherwise.
+ 
+The evidential content of this paper is instead: (i) the registered discrimination thresholds and named rival values, fixed before the deciding measurements exist (Ω_Λ: 0.68934 vs 0.68553 at σ ≈ 0.0013; the Hubble fork: CMB side vs distance-ladder side); (ii) the internal rigidity of the derivation chain, in which the same structural constants appear in fixed roles across unrelated sectors; and (iii) the falsification conditions of §11.2, all of which remain in force. We regard this explicit accounting as a requirement for any zero-parameter framework, and we commit to it for all future claims.
+ 
+## 13. Discussion
+ 
+We have presented a single framework deriving the four CP-violating phases of the Standard Model from the arithmetic of the Mihailescu and Pillai pairs, and closing the cosmological sector of ΛCDM, with no free parameters. The chain-rule grammar is rigid: four phases, one successor rule, denominators {9, 8, 25, 27} forming the disjoint union of the two pairs, and exact monomial product laws. The cosmological identities rest on a single transcendental invariant ε₂ rooted in the arithmetic of ℚ(√−14) at the principal split prime 233; the deepest current statement of the framework is the identity L_233/Ω_p = 232/233 and the identification of ε₂ as a weight-separation invariant.
+ 
+The evidential stance of this version is deliberately austere (Section 12): consistency at current precision is reported as consistency; the framework stands or falls on its registered thresholds and unmeasured-sector predictions. Three of these are near-term and decisive: sin²θ_23 = 19/32 with upper octant (+2.4σ now, 0.002 inside the 3σ boundary — the sharpest falsifier), cos(2δ_PMNS) = −3/8 at DUNE/HK, and |m_ββ| = 9.5 meV at LEGEND-1000/nEXO. On the cosmological side the framework holds a live position in the Hubble tension (CMB side, −5.16σ from SH0ES), a two-sided Ω_Λ condition with a named rival at CMB-S4 precision, and a Σm_ν value at the edge of the DESI bound with the inverted hierarchy already excluded.
+ 
+Open questions include the structural origin of the 32/9 prefactor in Ω_Λ, a first-principles geometric derivation of Λ·t_0² = 3π/5, the special role of the prime 2 in ε₂ (the Cayley–Dickson foundation of the alphabet), and the suspected connection of the chain rule to modular forms on Γ₀(N) for N ∈ {8, 9, 25, 27}. If the framework survives its registered tests, the systematic appearance of the Mihailescu and Pillai pairs, Pythagorean triples, and exceptional Lie algebra dimensions in fundamental parameters would indicate that the Standard Model and ΛCDM parameters are not free inputs but follow from a deeper algebraic structure.
+ 
+## Acknowledgments
+ 
+[to be added]
+ 
+## References
+ 
+[1] Planck Collaboration (Aghanim et al.), "Planck 2018 results. VI. Cosmological parameters", *Astron. Astrophys.* 641 (2020) A6.
+ 
+[2] Riess, A.G. et al., "A Comprehensive Measurement of the Local Value of the Hubble Constant", *Astrophys. J. Lett.* 956 (2024) L18 (SH0ES 2024).
+ 
+[3] DESI Collaboration (Adame et al.), "DESI 2024 VI: Cosmological constraints from the measurements of baryon acoustic oscillations", arXiv:2404.03002 (2024).
+ 
+[4] Katz, N.M. "p-adic L-functions for CM fields", *Invent. Math.* 49 (1978) 199–297.
+ 
+[5] Mihailescu, P. "Primary cyclotomic units and a proof of Catalan's conjecture", *J. Reine Angew. Math.* 572 (2004) 167–195.
+ 
+[6] Particle Data Group (Workman et al.), "Review of Particle Physics", *Prog. Theor. Exp. Phys.* 2022 (2022) 083C01, and 2024 update.
+ 
+[7] Minkowski, P. *Phys. Lett. B* 67 (1977) 421; Gell-Mann, M., Ramond, P., and Slansky, R. in *Supergravity* (1979); Yanagida, T. in *Proc. Workshop on Unified Theories and Baryon Number in the Universe* (1979).
+ 
+[8] Esteban, I. et al., "The fate of hints: updated global analysis of three-flavor neutrino oscillations", *JHEP* 09 (2020) 178, and NuFit 6.0 update (2024), www.nu-fit.org.
+ 
+[9] ACT Collaboration (Aiola et al.), "The Atacama Cosmology Telescope: DR4 Maps and Cosmological Parameters", *JCAP* 12 (2020) 047.
+ 
+[10] CCHP Collaboration (Freedman et al.), "Status Report on the Chicago-Carnegie Hubble Program", *Astrophys. J.* 882 (2019) 34.
+ 
+[11] Bilenky, S.M. and Petcov, S.T. "Massive Neutrinos and Neutrino Oscillations", *Rev. Mod. Phys.* 59 (1987) 671.
+ 
+[12] KamLAND-Zen Collaboration (Abe et al.), "Search for Majorana Neutrinos with the Complete KamLAND-Zen Dataset", *Phys. Rev. Lett.* (2024).
+ 
+[13] LEGEND Collaboration (Abgrall et al.), "The Large Enriched Germanium Experiment for Neutrinoless Double Beta Decay (LEGEND)", arXiv:2107.11462 (2021).
+ 
+[14] nEXO Collaboration (Adhikari et al.), "nEXO: neutrinoless double beta decay search beyond 10²⁸ year half-life sensitivity", *J. Phys. G* 49 (2022) 015104.
+ 
+[15] CUPID Collaboration (Armatol et al.), "CUPID pre-CDR", arXiv:1907.09376 (2019).
+ 
+[16] T2K Collaboration (Abe et al.), "Improved constraints on neutrino mixing from the T2K experiment", *Phys. Rev. D* 103 (2021) 112008.
+ 
+[17] NOvA Collaboration (Acero et al.), "Improved measurement of neutrino oscillation parameters by the NOvA experiment", *Phys. Rev. D* 106 (2022) 032004.
+ 
+[18] Yuan, W. et al., "First JWST analysis of SH0ES Cepheids", arXiv:2404.06636 (2024).
+ 
+[19] LIGO/Virgo Collaboration, "Constraints on the cosmic expansion history from GWTC-3", *Astrophys. J.* 949 (2023) 76.

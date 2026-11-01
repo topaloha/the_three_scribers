@@ -1,0 +1,977 @@
+[F2.01] R — β-FUNCTION FACTORIZATION, VIETA, AND THE FIELD K
+← [10b 00], [10z], [G2.05], [al.37.02]
+β(r) = −r·(r − r₊)·(r − r₋)/(r² + |z₀|²)
+Fixed points: r₊ = d/M = 3/2 (IR attractor); r₋ = −d/dim Im𝕆 = −3/7 (UV repeller).
+Vieta product: r₊·r₋ = −d²/(M·dim Im𝕆) = −d²/dim G₂ = z₀² = −9/14. Error 0.
+Vieta sum: r₊ + r₋ = d(dim Im𝕆 − M)/(M·dim Im𝕆) = 15/14. Exact.
+Sign z₀² < 0 forced, not chosen: любой нетривиальный RG-поток с одним IR-аттрактором (r₊ > 0) и одним UV-репеллером (r₋ < 0) имеет r₊·r₋ < 0. 1-bit axiom = «нетривиальный поток существует», не выбор знака.
+Denominator r² + |z₀|² has roots ±z₀ = ±d·i/√dim G₂ на мнимой оси — точки ветвления монодромии, не вещественные полюсы.
+Rate product at poles: rate(r₊)/ω · rate(r₋)/ω = (7/9)·(2/9) = 14/81 = dim G₂/d⁴.
+Field of z₀: K = ℚ(z₀) = ℚ(√−14). Поскольку |z₀|² = d²/dim G₂, дискриминант удовлетворяет disc(K)/4 = −M·dim Im𝕆 = −14. Арифметика K закодирована в структуре знаменателя β — K есть выход RG-уравнений, не вход. Forward link [F2.05], [F2.06], [F2.16].
+dim G₂ = 14, four equivalent formulas, all forced by d = M+1:
+M · dim Im𝕆 = 2·7 (definitional, disc(K)/4 = −M·dim Im𝕆)
+M^d + M·d = 8+6 (G₂ orbit decomposition: dim SU(3) + dim S⁶)
+dim𝕆 · dim Im𝕆/M^M = 8·7/4 (combinatorial via h(K))
+C(dim𝕆, 2)/M = 28/2 (независимые структурные константы октонионов по модулю антисимметрии)
+Последняя формула читается: каждая неупорядоченная пара (eᵢ, eⱼ), i ≠ j в 𝕆, индексирует правило умножения eᵢeⱼ = fᵢⱼₖeₖ; таких пар C(8,2) = 28; антисимметрия fᵢⱼₖ = −fⱼᵢₖ уполовинивает независимый счёт до 14 = dim G₂. Число 14 буквально считает структурные константы октонионной алгебры.
+Все четыре формулы для dim G₂ одновременно согласованы только при d = M+1. При любом другом соотношении d и M четыре выражения дают разные значения и отождествление с G₂ ломается. Условие d = M+1 — единственная алгебраическая связь, стягивающая неподвижные точки β, структурные константы октонионов и число классов в одно число.
+✓ anal. (тождества Виета exact, error 0; четыре формулы dim G₂ эквивалентны)
+✓ struct. (знак вынужден IR/UV-топологией; поле K возникает из знаменателя)
+ 
+ 
+[F2.02] R — ELECTRIC CHARGE FROM F₂³, AND THE GENERAL ANOMALY THEOREM
+← [F2.01], [10z], [G2.05], [al.37.09]
+Q(k) = k · (−1)^k / d,  k = Hamming weight of F₂³ label.
+At d = 3:
+k=0: Q = 0     weight-0 node {000}, ν_L
+k=1: Q = −1/3  weight-1 nodes {001,010,100}, d-quarks
+k=2: Q = +2/3  weight-2 nodes {011,101,110}, u-quarks
+k=3: Q = −1    weight-3 node {111}, electron
+Color multiplicity at each level = C(d, k) = 1, 3, 3, 1. Three colors at k = 1, 2 follow from C(3, 1) = C(3, 2) = 3, not postulated.
+THEOREM 1 (SU(2) doublets, exact for d odd): For any odd d, Q(d−k) − Q(k) = (−1)^{k+1} = ±1.
+Proof: Q(d−k) − Q(k) = [(d−k)(−1)^{d−k} − k(−1)^k] / d. With d odd, (−1)^{d−k} = −(−1)^k, hence = [−(d−k)(−1)^k − k(−1)^k] / d = −d(−1)^k / d = (−1)^{k+1}. □
+At d = 3 the pairs (0, 3) and (1, 2) yield SU(2) doublets (ν_L, e_L) and (u_L, d_L) with ΔQ = 1 exactly. Doublet structure of SU(2) is a consequence of F₂^d at odd d, not a postulate.
+THEOREM 2 (binomial moments, exact for all n, d): For all n < d,
+Σ_{k=0}^{d} C(d, k) · (−1)^k · k^n = (x ∂_x)^n (1 − x)^d |_{x=1} = 0
+Proof: the polynomial (1 − x)^d has a zero of order d at x = 1. Applying the differential operator (x ∂_x)^n with n < d leaves the zero intact at x = 1. □
+At n = d the boundary case gives Σ_{k=0}^{d} C(d, k)·(−1)^k · k^d = (−1)^d · d!. For d = 3: (−1)³·6 = −6, non-zero — boundary case requires additional structure to cancel.
+Consequence for SM anomalies (all four conditions):
+[grav]² · U(1):   ΣQ = 0,           moment n = 1, zero by Theorem 2
+[SU(2)]² · U(1):  ΣY over doublets, moment n = 1, zero by Theorem 2 + Theorem 1
+[SU(3)]² · U(1):  ΣY over triplets, moment n = 1, zero by Theorem 2
+[U(1)]³:          ΣQ³ ≠ 0 naively,  boundary n = d = 3, requires Q(0) = 0
+The first three SM anomaly conditions are automatic algebraic consequences of binomial moments Theorem 2. The fourth condition ([U(1)]³) is the boundary case n = d; it cancels only because Q(0) = 0 — the weight-0 element e₀ (neutrino sector) carries zero electric charge.
+Verified explicitly for both 15-state (no ν_R) and 16-state (with ν_R) content per generation.
+Charge cancellation per generation:
+Σ_{k=0}^{d} C(d, k) · Q(k) = [0 − 3 + 6 − 3] / 3 = 0
+Follows from Theorem 2 at n = 1 (since Q(k) = k·(−1)^k/d, this is the n = 1 moment up to factor 1/d).
+✓ anal. (charge values exact; Theorem 1 proved; Theorem 2 proved; all four anomalies verified)
+~ struct. (identification k ↔ Hamming weight requires RG sector derivation; mechanism placing ν_L at the boundary k = 0 needs derivation)
+! open: derive directly from binomial structure why Q(0) = 0 is the unique boundary-saving condition — would unify all four anomaly conditions into a single algebraic statement about F₂^d at odd d
+ 
+---
+ 
+[F2.03] R — PELL EQUATION AND FERMION COUNT
+← [F2.02], [al.37.02], [al.37.05], [G2.05]
+ 
+Pell equation: x² − 14·y² = 1 at (x, y) = (15, 4).
+ 
+x = dim𝕆 + dim Im𝕆 = 8 + 7 = 15 = fermion states per generation (with color, no ν_R)
+y = M^M = 4 = h(K) = h(ℚ(√−14))
+ 
+Three equivalent forms:
+Form 1: (dim𝕆 + dim Im𝕆)² − dim G₂·h(K)² = 1
+Form 2: (dim𝕆 + dim Im𝕆)² = dim G₂·M^D + 1, i.e. 15² = 14·16 + 1
+Form 3: x = M^D − 1, y = M^M (Pell solution in powers of M)
+ 
+The "+1" on the RHS of Pell counts the scalar unit e₀ — the weight-0 element of F₂³, unique element of 𝕆 fixed by all of G₂. Same "+1" that gives dim𝕆 = dim Im𝕆 + 1. Forward link [F2.14].
+ 
+With ν_R: count closes to M^D = 16 = dim G₂·y + 1 exactly. The 16th state = right-handed neutrino completes the F₂^D structure.
+ 
+Structural prime: 233 = x² + dim𝕆 = 15² + 8 = 225 + 8. Equivalently:
+233 = dim G₂·M^D + d² = 14·16 + 9. Both exact. [al.37.02]
+233 is split in K (not inert): (−56/233) = +1.
+ 
+Composition with charge structure: x = 15 counts F₂³ states with color (1 + 3 + 3 + 3 + 3 + 1 + 1 = 15 over both chiralities, minus missing ν_R).
+ 
+✓ anal. (all Pell forms exact; 233 = dim G₂·M^D + d² exact)
+~ struct. (full chirality accounting for fermion count from F₂³ labeling — open)
+ 
+ 
+[F2.04] R — L-FUNCTIONS AS z₀ PROJECTIONS
+← [F2.01], [al.37.02], [al.37.03], [10z]
+ 
+Two arithmetic twins, same branch point z₀.
+ 
+L(1, χ₋₅₆) = 2π/√14 = 2π·|z₀|/d. Exact.
+L(1, χ₊₅₆) = R/√14 = R·|z₀|/d. Exact.
+ 
+Imaginary twin K⁻ = ℚ(√−14): h = 4, disc = −56, w = 2. Class number formula h = w·√|disc|·L(1,χ)/(2π) gives L(1,χ₋₅₆) = 2π/√14 directly.
+Real twin K⁺ = ℚ(√14): h = 1, disc = +56, R = ln(15 + 4√14). Class number formula h = √disc·L(1,χ)/(2R) gives L(1,χ₊₅₆) = R/√14.
+ 
+Both factor as (period)·|z₀|/d. Period = 2π for imaginary, R for real. The factor |z₀|/d is common; |z₀|² = d²/dim G₂ ⇒ |z₀|/d = 1/√14.
+ 
+Product: L(1,χ₋₅₆)·L(1,χ₊₅₆) = 2π·R·|z₀|²/d² = 2π·R/dim G₂ = π·R/dim Im𝕆. Exact, error 0.
+ 
+Role split:
+imaginary twin K⁻ — sees z₀ via phase (period 2π) → gauge structure, monodromy, class group
+real twin K⁺ — sees z₀ via modulus (period R = logarithmic) → Pell solution x = 15, fermion count
+ 
+Modular reading: z₀ = d²·w_d(τ) where τ = i√14 is the CM point of K — both projections (phase 2π, modulus R) live on the same modular curve X₀(d) [F2.16].
+ 
+Regulator approximation:
+R = ln(15 + 4√14) = 3.40008441...
+(dim G₂ + d)/Cat = 17/5 = 3.40000000
+δ_R = R − 17/5 = 8.44·10⁻⁵ (relative deviation 0.0025%)
+ 
+The Pell unit ε = 15 + 4√14 has integer part 15 = dim𝕆 + dim Im𝕆 (Pell x [F2.03]) and √14-coefficient 4 = M^M (Pell y). Regulator R = ln ε is the natural period of K⁺.
+ 
+Skeleton correction: an earlier line gave L(1,χ₋₅₆) = 2π/(d·√14), off by factor d. Correct value is 2π/√14 = 2π·|z₀|/d. Retracted.
+ 
+✓ anal. (both L-values exact; product π·R/7 exact)
+~ struct. (regulator approximation R ≈ 17/5 has no closed form for δ_R)
+! open: δ_R as period of mixed motive over ℤ[1/14] — see [F2.15]
+ 
+ 
+[F2.05] T — Cl(K) = ℤ/4 CYCLIC: CORRECTION OF V₄
+← [F2.01], [F2.04], [al.37.09], [al.37.20], [10z.3a], [G2.05]
+K = ℚ(√−14), disc = −56, h(K) = 4. Cl(K) ≅ ℤ/4 cyclic, NOT ℤ/2 × ℤ/2.
+Reduced forms of disc −56:
+(1, 0, 14) principal
+(2, 0, 7) ambiguous (b=0)
+(3, 2, 5) non-ambiguous (b≠0, a≠b, a≠c)
+(3, −2, 5) non-ambiguous
+Формы (3, ±2, 5) имеют порядок 4 в группе классов. Группа порядка 4, содержащая элемент порядка 4, есть ℤ/4. V₄ = ℤ/2 × ℤ/2 не имеет элемента порядка 4 — исключается без вычисления композиций.
+Generator [p₃], p₃ = (3, 1 + √−14), N(p₃) = d = 3.
+[1] order 1 (1, 0, 14) principal
+[p₃] order 4 (3, −2, 5) generator
+[p₃]² order 2 (2, 0, 7) genus class
+[p₃]³ order 4 (3, 2, 5) conjugate of generator
+Genus theory verification: ramified primes of disc −56 = {2, 7} = {M, dim Im𝕆}, t = 2. 2-ранг Cl(K) равен t − 1 = 1. Совместимо с ℤ/4 (2-ранг 1); несовместимо с V₄ (потребовался бы 2-ранг 2). Независимое подтверждение цикличности. Амбигуозных приведённых форм ровно две = 2^{t−1} — прямое подтверждение.
+Single non-principal ambiguous class: [p₃]² = (2, 0, 7) — genus class. Оба ветвящихся простых приземляются сюда: [p₂] = [p₇], поскольку (√−14) = p₂·p₇ главный (N = 14 = M·dim Im𝕆), значит p₂ и p₇ лежат в одном роде. Genus class — буквально ось √−14.
+Structural relations:
+exp(Cl(K)) = ord([p₃]) = 4 = D = M²
+N(p₃) = d = 3
+Два независимых появления D и d в группе классов: экспонента = размерность пространства-времени D, норма образующей = пространственная размерность d.
+M^M = h(K) = 4 has three independent structural readings:
+число классов h(K) (этот блок)
+экспонента exp(Cl(K)) = D = глубина башни: ровно D шагов, чтобы p₃ⁿ достигло главного класса
+индекс [SL₂(ℤ) : Γ₀(d)] = d·(1 + 1/d) = 4 = D на модулярной кривой X₀(d) [F2.16]
+Одно целое, три математические рамки — арифметическая, динамическая, модулярная.
+Retracted (F2_1 narrative, never entered skeleton):
+Cl(K) = V₄ — ложно, элементы порядка 4 существуют
+[U(1)] = [SU(3)]·[SU(2)] Klein product — ложно, у ℤ/4 лишь один класс порядка 2, нет двух независимых образующих ℤ/2
+F₂³ ≅ Cl(K) ⊕ ℤ/2 — ложно, exp(ℤ/2)³ = 2 ≠ exp(ℤ/4) = 4
+Distinct object — do not conflate: V₄ = Aut(ℙ¹, S) [10z.3a], S = {z₀, z̄₀, r₊, r₋, 0, ∞}, порождённая f: w ↦ z₀²/w и σ: w ↦ w̄. Эта V₄ верна и действует на проективной прямой, не на группе классов.
+✓ anal. (порядки форм exact; 2-ранг = 1 exact; [p₂] = [p₇] exact; индекс Γ₀(3) = 4 exact)
+! open: почему exp(Cl(K)) = D и N(p₃) = d — выводимо ли из той же структуры, что вынуждает D = 4 и d = 3 в других местах?
+! open: циклическая ℤ/4-градуировка как представление на пространстве ростков β при r₋ [al.37.20]
+! open: динамический смысл p₃⁴ = главный — почему ровно D = 4 шага до главности
+! open: exp(Cl(K)) = D = [SL₂(ℤ) : Γ₀(d)] — вывести равенство из модулярной структуры; сделало бы экспоненту группы классов следствием модулярной геометрии X₀(d)
+ 
+ 
+ 
+[F2.05a 11] C — CKM ANGLES: NUMERICAL COINCIDENCE, NO DERIVATION
+← [F2.01], [F2.02], [al.37.02], [G2.109], EPI.01
+sin θ₁₂ = sin(19π/263) = 0.225016 vs PDG 0.22500(67): 0.02σ
+sin θ₂₃ = sin(7π/525) = 0.041876 vs PDG 0.04182(82): 0.07σ
+sin θ₁₃ = sin(π/840) = 0.003740 vs PDG 0.003736(72): 0.06σ
+Numerators {19, 7, 1}: b₂-числитель (SU(2)), dim Im𝕆 (SU(3)), 1 (U(1)/gravity).
+Denominators: 263 = (M^D)² + dim Im𝕆 = 256+7, prime; 525 = d·Cat²·dim Im𝕆; 840 = M^d·d·Cat·dim Im𝕆. Ratio 840/525 = M^d/Cat = 8/5 exact.
+EPI status: значимость не оценима без предрегистрации. Плотность попаданий: среди дробей p ≤ 30, q ≤ 1000 в 1σ от sin θ₁₂ попадают 36 — совпадение в 1σ не редкое событие при свободном выборе (p, q). Знаменатели допускают много «структурно выглядящих» факторизаций.
+~ numerical, no derivation, weight ZERO as evidence until (a) вывод из PSL(2,7)-действия или (b) предрегистрация формы до сверки с данными
+! open: вывести из PSL(2,7) [F2.06]; связать числители с Taylor-коэффициентами β при r₊; аналог для PMNStors to Taylor coefficients of β at r₊.
+! open: analogous formulas for PMNS angles.
+ 
+[F2.06] R — CHARGE STABILIZER S₃ ⊂ PSL(2,7), INDEX 28
+← [F2.02], [F2.05]
+PSL(2,7) = GL(3,2) acts transitively on 7 Fano points = F₂³{0}. Order 168.
+Hamming weight (hence Q(k)) NOT invariant: 720/1176 (M,v) pairs change weight.
+Charge stabilizer H = {M : wt(Mv)=wt(v) ∀v} has order 6, H ≅ S₃ = permutations of 3 coordinate axes = W(SU(3)) (color Weyl group).
+(1,1,1) [wt 3, electron Q=−1] fixed; wt-1 triple {d-quarks} and wt-2 triple {u-quarks} permuted as S₃.
+Index [PSL(2,7):S₃] = 168/6 = 28 = D·dim Im𝕆.
+Structural meaning: charge/color = S₃-invariant data; generation mixing (CKM) = full PSL(2,7) data. The two differ by factor 28 = D·dim Im𝕆. Explains why CKM denominators carry {D, dim Im𝕆} but charges do not.
+✓ anal. (group orders exact, S₃ identification verified computationally)
+~ struct. (link S₃=W(SU(3)) to physical color needs the RG sector derivation of Q(k))
+ 
+[F2.06] R — CHARGE STABILIZER S₃ ⊂ PSL(2,7), INDEX 28
+← [F2.05]
+PSL(2,7)=GL(3,2) acts transitively on 7 Fano points = F₂³{0}, order 168.
+Hamming weight (hence Q(k)) NOT PSL(2,7)-invariant: 720/1176 (M,v) pairs change weight.
+Charge stabilizer H={M : wt(Mv)=wt(v) ∀v}, |H|=6, H≅S₃ = perms of 3 coordinate axes = W(SU(3)).
+(1,1,1) [electron, Q=−1] fixed; wt-1 triple {d-quarks} and wt-2 triple {u-quarks} each permuted as S₃.
+Index [PSL(2,7):S₃]=28=D·dim Im𝕆. Conjugate copies of S₃ in PSL(2,7): exactly 28 (verified by conjugation).
+28 = #triangles in Fano = #antiflags = dim Sym²V₇. Each S₃-copy fixes 1 point, lies in 1 triangle.
+✓ anal. (orders, count 28, S₃ identification computed)
+ 
+ 
+[F2.06a] R — THREE FROBENIUS TYPES: β-NUMERATORS {7, 19, 41} IN K
+← [F2.01], [F2.05], [F2.18], [al.37.19], [al.37.20], [G2.05]
+ 
+β-function numerators and their Frobenius type in K = ℚ(√−14), disc = −56:
+b₃ = −7       num 7  = dim Im𝕆               (−56/7)  = 0    ramified
+b₂ = −19/6    num 19 = dim G₂ + d + M         (−56/19) = +1   split
+b₁ = 41/10    num 41 = M·d·dim Im𝕆 − 1        (−56/41) = −1   inert
+Three β-numerators realize all three Frobenius types, exactly one each.
+Sum of numerators: 7 + 19 + 41 = 67 = d⁴ − dim G₂, itself inert in K — structural bridge to β-sum identity and mass invariant [F2.12, F2.18].
+ 
+Ideal decomposition:
+(7)  = p₇²              ramified, N(p₇) = 7
+(19) = p₁₉·p̄₁₉          split, N(p₁₉) = 19
+(41) = (41) prime ideal  inert, N((41)) = 41²
+ 
+Ideal class landing:
+p₇   → [p₃]²  order 2   genus class
+p₁₉  → [p₃]   order 4   generator
+(41) → [1]    order 1   principal
+ 
+Cyclic relation in ℤ/4:
+[SU(3)] = [p₃]² = [SU(2)]²
+[U(1)] = [1] trivial
+ 
+Ramification structure from β-function:
+disc(K)/4 = −M·dim Im𝕆 = −14 [F2.01]. Therefore disc(K) = −56 = −M³·dim Im𝕆. The ramified primes of K are exactly the prime divisors of |disc(K)| = 56: the set {2, 7} = {M, dim Im𝕆}. The ramification structure of K is not an independent input — it is forced by the same structural constants that determine z₀ and the β-function. The prime 7 ramifies because 7 | M³·dim Im𝕆.
+ 
+Physical correspondence (decomposition-type):
+SU(3) ↔ ramified: prime in branch locus, color cannot reach asymptotic states
+SU(2) ↔ split: (p) = p·p̄, two conjugate sheets = M = 2 double cover
+U(1) ↔ inert: does not factor, blind to CM field, abelian
+ 
+Structurally significant primes with formulas:
+29  = dim G₂·M + 1      inert;  29²−1 = 840 = θ₁₃ denominator [F2.09]
+41  = dim G₂·d − 1      inert;  b₁ numerator
+43  = dim G₂·d + 1      inert
+67  = d⁴ − dim G₂       inert;  Q_u/Q_d correction [F2.12]; sum of all β-numerators [F2.18]
+197 = dim G₂² + 1       inert
+Correction: primes {19, 71, 233} are split, not inert. The "six inert primes" list {19,43,67,71,197,233} from F2_4 draft is wrong on three entries. Correct structurally-named inert set: {29, 41, 43, 67, 197}.
+ 
+TWO LAWS OF Cl(K) FOR INTEGER THEORY OBJECTS
+Foundation: for any n ∈ ℤ, the class of the principal ideal (n) in Cl(K) = ℤ/4 satisfies:
+class((n)) = [p₃]^{2·(v₂(n) + v₇(n)) mod 2}
+where v_p = p-adic valuation. Only the two ramified primes {2, 7} = {M, dim Im𝕆} contribute — all split and inert prime factors give class [1]. Therefore exactly two classes are reachable from ℤ:
+[1]   when v₂(n) + v₇(n) ≡ 0 mod 2
+[p₃]² when v₂(n) + v₇(n) ≡ 1 mod 2
+The generator [p₃] and [p₃]³ are inaccessible from ℤ — they live in O_K \ ℤ.
+ 
+Law 1 — β-coefficients: class(|bᵢ numerator| · |bᵢ denominator|) = [p₃]² for all i.
+b₃: 7·1 = 7,     v₇ = 1,  v₂+v₇ = 1 (odd)  → [p₃]²
+b₂: 19·6 = 114,  v₂ = 1,  v₂+v₇ = 1 (odd)  → [p₃]²
+b₁: 41·10 = 410, v₂ = 1,  v₂+v₇ = 1 (odd)  → [p₃]²
+ 
+Law 2 — CKM angles: class(θᵢⱼ numerator · θᵢⱼ denominator) = [1] for all i,j.
+θ₁₂: 19·263 = 4997,  v₂ = 0, v₇ = 0, v₂+v₇ = 0 (even) → [1]
+θ₂₃: 7·525 = 3675,   v₂ = 0, v₇ = 2, v₂+v₇ = 2 (even) → [1]
+θ₁₃: 1·840 = 840,    v₂ = 3, v₇ = 1, v₂+v₇ = 4 (even) → [1]
+ 
+Arithmetic gap: Law 1 − Law 2 = [p₃]² = genus class = class of the M = 2 double cover. The shift from RG running (β) to generation mixing (CKM) is arithmetically exactly one genus step in Cl(K).
+Physical reading: β-coefficients are arithmetic objects of genus [p₃]² in O_K. CKM arguments are principal-class objects. The two dynamical layers of the theory — running couplings and flavor mixing — are separated in Cl(K) by exactly the structure that encodes M = 2.
+ 
+✓ anal. (Kronecker symbols, class landings, Law 1, Law 2 — all exact, verified)
+~ struct. (physical type ↔ gauge correspondence motivated, not derived from RG dynamics)
+! open: why three sectors land in classes of distinct orders {1, 2, 4}
+! open: Law 1 holds for one-loop β. Does it extend to two-loop b_ij?
+! open: derive [SU(3)] = [SU(2)]² as a consequence of RG equations, not just class-group bookkeeping
+ 
+ 
+[F2.06.1 11] R — GENERATION SYMMETRY BREAKING VIA SGN REP OF S₃
+← [F2.06]
+Overlap matrix M_ij = ⟨d_i|f_j⟩ = J − I, eigenvalues {2, −1, −1}. Вырождение (−1,−1) = стандартное 2-мерное неприводимое представление S₃ (стабилизатор заряда [F2.06]); ℤ/3 не может его расщепить (у ℤ/3 нет sgn-представления).
+Sgn-ковариантный антисимметричный оператор B = ε_{ijk}n_k, n = (1,1,1)/√3 (октонионная диагональ, wt-3 = электронная ось).
+H = M + iκB эрмитов: собственные значения {2, −1 ± κ}, расщепление Δλ = 2κ (проверено численно при κ = 0.1: {−1.1, −0.9, 2}). Вырождение снято через sgn-представление S₃. Прежняя запись Δλ = 2√3·κ ошибочна — множитель √3 сокращается нормировкой n.
+B антисимметричен ⟹ iB эрмитов мнимый ⟹ комплексные фазы в собственных векторах = CP-нарушение; фазы {−120°, 0°, +120°} = кубические корни из единицы (ℤ/3 ⊂ S₃).
+Decomposition: симметричное нарушение (std 2-мерное) → иерархия амплитуд; антисимметричное (sgn 1-мерное) → CP-фаза.
+✓ anal. (расщепление Δλ = 2κ проверено; фазы ±120° exact)
+~ κ не выведено из RG; B даёт CP-фазу, но не вольфенштейновскую иерархию — нужен симметричный член
+! resolves Block 6 impasse: иерархия отсутствует при ℤ/3, присутствует при полной S₃
+ 
+ 
+[F2.07] R — CKM DENOMINATORS = REP DIMENSIONS OF PSL(2,7)
+← [F2.06]
+Irreps of PSL(2,7): dims {1,3,3,6,7,8}, Σd²=168.
+V₇ = Fano points. V₇⊗V₇ = Λ²V₇ ⊕ Sym²V₇, 49 = 21+28 = (dim Im𝕆)².
+Λ²V₇ = χ₃⊕χ₃b⊕χ₇⊕χ₈ (21=flags). Sym²V₇ = χ₁⊕2χ₆⊕χ₇⊕χ₈ (28=triangles).
+Λ²(χ₃)=χ₃b (chirality = Λ² functor). χ₃⊗χ₃b=χ₁⊕χ₈ (8=dim𝕆). χ₃+χ₃b+χ₈=14=dim G₂.
+CKM: sinθ₂₃ denom 525=Cat²·21=Cat²·dim Λ²V₇. sinθ₁₃ denom 840=Cat·168=Cat·|PSL(2,7)|.
+sinθ₁₂ num 19=dim(χ₁⊕χ₃⊕χ₇⊕χ₈); denom 263=168+56+28+7+3+1 (sum of layers).
+✓ anal. (tensor decomps verified via character table)
+~ struct. (why specific num/denom pairs needs RG-monodromy derivation)
+ 
+ 
+[F2.07a] R — CHARGE STABILIZER S₃ ⊂ PSL(2,7), AND |PSL(2,7)| FROM STRUCTURAL CONSTANTS
+← [F2.02], [F2.05], [F2.06]
+PSL(2,7) = GL(3, 2), acts transitively on 7 Fano points = F₂³ \ {0}.
+Order from structural constants:
+|PSL(2,7)| = C(dim𝕆, 2) · M · d = 28 · 2 · 3 = 168
+Geometric reading of the factor 28:
+28 = unordered associative triples in 𝕆
+= (triples containing e₀: C(7, 2) = 21) + (Fano lines: 7 = dim Im𝕆)
+= 21 + 7
+Equivalently 28 = C(8, 2) — the number of unordered pairs in 𝕆, by a structural coincidence: each unordered associative triple in 𝕆 carries an "axis" element, giving the same count as unordered pairs.
+The factor M · d = 6 = 3! is the number of orderings of each unordered triple. Therefore:
+168 = (number of ordered associative triples in 𝕆)
+= (unordered) × 6
+= 28 × 6
+PSL(2,7) = Aut(Fano plane) = Aut(Im𝕆 multiplication table modulo signs). Its order assembles exactly from structural constants {dim𝕆, M, d}.
+Hamming weight is NOT PSL(2,7)-invariant: 720 of 1176 (M, v) pairs change weight (computed exhaustively). The full PSL(2,7) is too large for the electric charge Q(k) = k(−1)^k/d.
+Charge stabilizer:
+H = {M ∈ PSL(2,7) : wt(Mv) = wt(v) ∀v ∈ F₂³}
+|H| = 6,  H ≅ S₃ = permutations of three coordinate axes = W(SU(3))
+Action of S₃:
+(1, 1, 1) = wt-3 point (electron, Q = −1): fixed
+wt-1 triple {001, 010, 100} (d-quarks): permuted as S₃
+wt-2 triple {011, 101, 110} (u-quarks): permuted as S₃
+Index:
+[PSL(2,7) : S₃] = 168 / 6 = 28 = D · dim Im𝕆
+The 28 has three independent meanings in PSL(2,7):
+28 = number of triangles in Fano plane (triples not collinear) = C(7, 3) − 7 = 35 − 7
+28 = dim Sym²V₇ (symmetric square of natural representation)
+28 = number of conjugate copies of S₃ in PSL(2,7) (self-normalizing, |G|/|N(H)| = 168/6)
+Each S₃-conjugate fixes exactly one Fano point and stabilizes exactly one triangle. Bijection: {S₃-conjugates} ↔ {pointed triangles} ↔ {antiflags}.
+gap₁₂ from PSL(2,7) structure:
+gap₁₂ = M · d · Cat = 30 = C(dim𝕆, 2) + M = 28 + 2
+The RG gap between sectors 1 and 2 exceeds the unordered associative triple count by exactly M = 2. Equivalently, gap₁₂ is the number of unordered associative triples in 𝕆 plus the multiplicity of the binary cover. This relation enters the CKM denominators [F2.09].
+Structural reading:
+charge / color = S₃-invariant data (lives in the 28-dim symmetric square)
+generation mixing (CKM) = full PSL(2,7) data (lives in the larger 168-dim group)
+gap between them = factor 28 = D · dim Im𝕆 = (PSL(2,7) order) / (S₃ stabilizer)
+Triangle-pair structure: 42 = M · d · dim Im𝕆 = |PSL(2,7)| / M² unordered pairs of disjoint triangles (each uses 6 of 7 points + 1 leftover). The leftover is the wt-3 axis (1, 1, 1) for the canonical pair.
+Triangle-pair to cube ratio: 42 / d^d = 42/27 = 14/9 = dim G₂ / d². The count of disjoint triangle pairs in the Fano plane divided by the d-cube vertex count gives dim G₂/d² — the same ratio that appears in the RG rate product [F2.01] and the 168/27 identity [F2.17].
+✓ anal. (|PSL(2,7)| = C(dim𝕆,2)·M·d exact; count 28 from three independent structures; S₃ identification verified)
+~ struct. (link S₃ = W(SU(3)) to physical color needs RG sector derivation of Q(k); gap₁₂ = C(dim𝕆,2) + M as a structural derivation, not just numerical, is open)
+! open: does PSL(2,7) action on 42 disjoint-triangle-pairs have exactly 3 orbits? If yes → three generations from Fano combinatorics
+! open: derive gap₁₂ = 28 + M structurally from first principles — closes both F2.07 and F2.09 simultaneously
+! open: is the leftover point of triangle-pair always the wt-3 axis (1, 1, 1) regardless of pair?
+ 
+ 
+ 
+ 
+[F2.07.1] R — SUBGROUP TOWER S₃ ⊂ A₄ ⊂ S₄ ⊂ PSL(2,7): INDICES AS STRUCTURAL CONSTANTS
+← [F2.07], [F2.05], [F2.08], [F2.PMNS]
+Complete subgroup tower and indices in PSL(2,7):
+S₃ ⊂ A₄ ⊂ S₄ ⊂ PSL(2,7)
+[PSL : S₃] = 28 = D·dim Im𝕆 [F2.07] charge/color stabilizer
+[PSL : A₄] = 14 = dim G₂ TBM neutrino symmetry ↔ G₂
+[PSL : S₄] = 7 = dim Im𝕆 Fano point stabilizer
+Step indices: [A₄:S₃] = M, [S₄:A₄] = M, [PSL:S₄] = dim Im𝕆. Каждый шаг умножает на M = 2, пока последний не умножает на dim Im𝕆 = 7. Product identity: |S₃|·M·M·dim Im𝕆 = 6·2·2·7 = 168 = |PSL(2,7)| ✓
+Each subgroup acts on a number from {d, D, dim Im𝕆}:
+S₃ действует на d = 3 координатные оси (цвет)
+A₄ действует на D = 4 вершины тетраэдра
+S₄ стабилизирует точку из dim Im𝕆 = 7 точек Фано
+Tetrahedral coincidence: A₄ действует ровно на D = 4 = h(K) = M² = exp(Cl(K)) объектах — число вершин тетраэдра равно числу классов K, экспоненте Cl(K) = ℤ/4 и индексу [SL₂(ℤ) : Γ₀(d)] = 4 на X₀(d). Одно целое D = 4 управляет геометрией A₄, арифметикой K и модулярной геометрией X₀(d) одновременно.
+Index identity [PSL(2,7):A₄] = dim G₂:
+|PSL(2,7)|/|A₄| = 168/12 = 14 = dim G₂.
+Proof: |A₄| = 12 = d·D = 3·4, |PSL(2,7)| = 168 = dim G₂·d·h(K) = 14·3·4. 168/(d·D) = dim G₂·d·h(K)/(d·h(K)) = dim G₂ ✓
+Группа TBM-симметрии нейтрино A₄ имеет индекс dim G₂ в CKM-группе PSL(2,7). A₄ и G₂ связаны чисто счётным тождеством — без свободных параметров.
+Physical reading:
+S₃ = W(SU(3)): сектор заряд-цвет, индекс D·dim Im𝕆
+A₄ = TBM-симметрия: нейтринный сектор, индекс dim G₂
+S₄ = стабилизатор Фано: сектор разметки поколений, индекс dim Im𝕆
+✓ anal. ([PSL:A₄] = dim G₂ exact; индексы башни {28, 14, 7} exact; отождествление множеств действия exact)
+! open: вывести базис TBM {1/d, 1/M} из действия A₄ на D = 4 вершинах тетраэдра — связать индекс dim G₂ с углами
+! open: почему [A₄:S₃] = M — физический смысл шага M = 2 от цвета к TBM-симметрии нейтрино
+ 
+ 
+[F2.08] R — PSL(2,7) REPRESENTATIONS AND CKM DENOMINATORS
+← [F2.07]
+Irreps of PSL(2,7): dimensions {1, 3, 3̄, 6, 7, 8}, Σdᵢ² = 168.
+The two 3-dim irreps χ₃ and χ₃̄ are conjugate (complex), tied by Λ². The 8-dim irrep χ₈ matches dim𝕆.
+Natural representation V₇ = Fano points = F₂³ \ {0}. Tensor square:
+V₇ ⊗ V₇ = Λ²V₇ ⊕ Sym²V₇,  49 = 21 + 28 = (dim Im𝕆)²
+Decompositions into irreps:
+Λ²V₇ = χ₃ ⊕ χ₃̄ ⊕ χ₇ ⊕ χ₈,   21 = 3+3+7+8 = number of flags
+Sym²V₇ = χ₁ ⊕ 2χ₆ ⊕ χ₇ ⊕ χ₈,  28 = 1+12+7+8 = number of triangles
+Key tensor identities:
+Λ²(χ₃) = χ₃̄                   (chirality = exterior-square functor on the 3-rep)
+χ₃ ⊗ χ₃̄ = χ₁ ⊕ χ₈,   9 = 1+8 = dim𝕆+1
+χ₃ + χ₃̄ + χ₈ = 3+3+8 = 14 = dim G₂
+CKM denominators expressed via reps:
+525 = Cat² · dim Λ²V₇ = Cat² · 21        (θ₂₃ denominator)
+840 = Cat · |PSL(2,7)| = Cat · 168        (θ₁₃ denominator)
+263 = PSL(2,7) composition series         (θ₁₂ denominator, see below)
+Composition series of 263:
+263 = 168 + 56 + 28 + 7 + 3 + 1
+All six layers are identified:
+168 = |PSL(2,7)|                     full group
+56 = |3A| = C(dim𝕆, 3)             largest conjugacy class (order-3 elements)
+28 = [PSL : S₃] = C(dim𝕆, 2)       charge stabilizer index = number of triangles [F2.07]
+7 = |Fano points| = dim Im𝕆        gauge sector labels
+3 = dim χ₃ = d                     smallest non-trivial irrep
+1 = dim χ₁                         trivial irrep = Higgs direction [F2.14]
+The descent: full group → largest conjugacy class → geometric index → points → irreps → scalar. The θ₁₂ denominator is the sum of a complete PSL(2,7) structural chain.
+The number 56 has five independent readings:
+56 = dim𝕆 · dim Im𝕆 = 8·7               (octonionic product dimension)
+56 = M² · dim G₂ = 4·14 = h(K)·dim G₂    (class number times G₂)
+56 = C(dim𝕆, 3) = C(8,3)                 (3-subsets of 𝕆 basis)
+56 = |disc(K)| = |disc(ℚ(√−14))| = |disc(ℚ(√+14))|   (both arithmetic twins)
+56 = |3A|                                 (order-3 conjugacy class of PSL(2,7))
+The first three are independent of PSL(2,7). The fourth is arithmetic. The fifth is group-theoretic. All five give 56 — it is a structural node of the same rank as dim G₂ = 14.
+CKM numerator 19 expressed via reps:
+19 = dim(χ₁ ⊕ χ₃ ⊕ χ₇ ⊕ χ₈) = 1+3+7+8
+The four reps not appearing in χ₆ — equivalently, the reps in Λ²V₇ plus the trivial rep.
+Λ²-twist as CP-violation entry: Λ²(χ₃) = χ₃̄ means the exterior square over K = ℚ(√−14) introduces a twist tied to complex conjugation in K. This is the structural mechanism for δ_CP [F2.10].
+Class-group law for CKM denominators [F2.06, Law 2]:
+class(θᵢⱼ numerator · θᵢⱼ denominator) = [1] for all three angles.
+All three CKM arguments sin(π·k/n) have k·n in the principal class of Cl(K).
+✓ anal. (tensor decompositions, composition series, five readings of 56 — all exact)
+~ struct. (why these specific layer sums appear as CKM denominators — no RG derivation)
+✗ closed: 263 not reachable from RG-times — belongs to discrete PSL branch only [F2.11]
+! open: why C(dim𝕆,3) = |3A|? The equality 56 = C(8,3) = |3A| is exact but the combinatorial reason is not identified
+! open: explicit projectors onto χ₃ and χ₇ inside Λ²V₇ giving angle sin(π·7/525)
+! open: χ₆ as Yukawa mass space — six eigenvalues should give quark mass ratios
+! open: PMNS analogue — do neutrino mixing angles follow same PSL(2,7) pattern?
+ 
+ 
+[F2.09] R — RG-TIMES AT INTEGER POINTS, EXACT
+← [Z.76...] (RG time block)
+T(r)=ln r − ln(r−r₊) − ln(r−r₋), r₊=3/2, r₋=−3/7.
+T(1)=ln(dim Im𝕆/Cat)=ln(7/5). T(2)=ln(dim Sym²V₇/(dim Im𝕆+M·Cat))=ln(28/17). T(3)=ln(dim Im𝕆/(d(Cat−1)))=ln(7/12).
+exp(T(1)−T(3)) = 12/5 = 2.400 = θ₂₃ in degrees (exact to machine precision).
+exp(T(2)−T(3)) = 48/17, 48=M·d·dim𝕆, 17=dim Im𝕆+M·Cat.
+✓ anal. (exact rationals under log)
+! RG↔CKM bridge via 12/5; PSLQ check needed for transcendental independence
+ 
+ 
+ 
+[F2.09a] R — CKM MIXING ANGLES AND THREE-RESONANCE
+← [F2.06], [F2.07], [F2.08], [F2.02], [F2.11], [al.37.02], [G2.109], EPI.01
+CKM mixing angles, formulas vs PDG 2024:
+sin θ₁₂ = sin(π·19/263) = 0.225016 — PDG 0.22500 ± 0.00067, dev 0.023σ
+sin θ₂₃ = sin(π·7/525) = 0.041876 — PDG 0.04182 ± 0.00082, dev 0.068σ
+sin θ₁₃ = sin(π·1/840) = 0.003740 — PDG 0.003736 ± 0.000072, dev 0.055σ
+All within PDG 1σ. Internal ratio: 840/525 = 8/5 = M^d/Cat exact.
+Angles in degrees — exact rational values:
+θ₂₃ = 7·180/525 = 12/5 = d·(Cat−1)/Cat degrees; θ₁₃ = 180/840 = 3/14 = d/dim G₂ degrees; θ₁₂ = 19·180/263 = 13.0038° (not a simple rational).
+Structural proof of θ₁₃_deg = d/dim G₂: 14·180 = 3·840 = 2520 ✓. Подстановка 840 = Cat·|PSL(2,7)| и 180 = h(K)·d²·Cat даёт после сокращения d·Cat: dim G₂·h(K)·d = |PSL(2,7)| = 168 ✓.
+Structural proof of θ₂₃_deg = d·(Cat−1)/Cat: 7·180 = 3·4·5·21 = 1260 ✓; сводится к dim Im𝕆·h(K)·d = (Cat−1)·C(dim Im𝕆,2) = 84 ✓.
+Angle ratio: θ₂₃_deg/θ₁₃_deg = (12/5)/(3/14) = 56/5 = dim𝕆·dim Im𝕆/Cat = |disc(K)|/Cat exact.
+RG bridge [F2.11]: exp(T(1)−T(3)) = (7/5)·(12/7) = 12/5 = θ₂₃_deg — точное рациональное тождество.
+NB on degrees: рациональность градусов не является независимым подтверждением. 180 = h(K)·d²·Cat раскладывается по тому же алфавиту, поэтому π·p/q даёт рациональные градусы автоматически при подходящем q; «θ₁₃ = d/dim G₂ градусов» эквивалентно исходному выбору q = 840, переписанному. Градус — внешняя единица (1/360 оборота), не структурная; 360 = 2³·3²·5 богат теми же малыми простыми, что и алфавит. Эвиденциального веса градусные формы не добавляют.
+Three-resonance of numerators {19, 7, 1}:
+19 — четыре источника: b₂-числитель (−19/6, SU(2)); dim(χ₁⊕χ₃⊕χ₇⊕χ₈) = 1+3+7+8 [F2.08]; массовый инвариант Q_d/Q_e; структурно 19 = dim G₂+d+M = M·dim𝕆+d.
+7 — три источника: b₃-числитель = dim Im𝕆; dim V₇ = натуральное представление PSL(2,7); единственное ветвящееся простое в K, 7 | disc(K).
+1 — три источника: dim χ₁; правая часть Пелля 15²−14·4² = 1; тривиальный класс [1] в Cl(K).
+Три уровня — RG β-коэффициенты, представления PSL(2,7), арифметика K — сходятся на {19, 7, 1}.
+Denominator structure: 263 = 168+56+28+7+3+1 = |PSL(2,7)| + |disc(K)| + [G:S₃] + |Fano| + dim χ₃ + dim χ₁ [F2.08]; 56 имеет пять независимых прочтений. 840 = Cat·|PSL(2,7)| = 28·gap₁₂ = 29²−1, 29 = dim G₂·M+1 inert. 525 = Cat²·dim Λ²V₇ = Cat²·21. gap₁₂ = M·d·Cat = 30 = C(dim𝕆,2)+M входит в θ₁₂ и θ₁₃, но не в θ₂₃ (525/30 = 35/2).
+Additional: 263 = dim G₂·19 − d = 14·19−3; 840/525 = M^d/Cat.
+Class-group law (Law 2 [F2.06]): class(numerator·denominator) = [1] для всех трёх углов — следствие чётной суммарной валюации v₂+v₇.
+EPI status: три попадания в 1σ — не свидетельство. Значимость не оценима без предрегистрации: при свободном выборе (p, q) плотность структурно-выглядящих кандидатов в 1σ-окне высока [F2.05-old audit]. Вес нулевой, пока нет (a) вывода знаменателей из действия PSL(2,7) или (b) предрегистрации формы до сверки с данными.
+✓ anal. (θ₂₃_deg = 12/5, θ₁₃_deg = 3/14, ratio 56/5, RG-мост 12/5, Law 2 — все exact)
+~ struct. (три-резонанс числителей структурен; знаменатели не выведены)
+! open: derive 263, 525, 840 from PSL(2,7) action on flags/triangles/cosets
+! open: why gap₁₂ = 30 enters θ₁₂ and θ₁₃ but not θ₂₃
+! open: why C(dim𝕆,3) = |3A| = 56
+! open: PMNS analogue — same PSL(2,7) pattern for neutrinos?
+! open: three-resonance for δ_CP?
+ 
+ 
+[F2.10] C — GENERATION SYMMETRY BREAKING AND CP PHASE FROM S₃
+← [F2.07], [F2.08]
+Overlap matrix между двумя базисными тройками в 2-мерном стандартном неприводимом представлении S₃: M_ij = ⟨d_i|f_j⟩ = J − I, eigenvalues {2, −1, −1}.
+Двукратно вырожденное −1 несёт стандартное 2-мерное представление S₃. Подгруппа ℤ/3 ⊂ S₃ не может снять вырождение — у ℤ/3 нет sgn-представления, только тривиальное и комплексные кубические корни. Требуется полная S₃ с её sgn-неприводимым.
+Sgn-ковариантный антисимметричный оператор: B_ij = ε_ijk n_k, n = (1,1,1)/√3 (октонионная диагональ, ось веса 3 = электронное направление). B преобразуется в sgn-представлении S₃.
+Эрмитова деформация: H = (J − I) + iκB, κ ∈ ℝ.
+Eigenvalues of H: {2, −1 − κ, −1 + κ}. Splitting Δλ = 2κ (символьно точно; множитель √3 сокращается нормировкой n — прежняя запись Δλ = 2√3·κ ошибочна). Вырождение снято sgn-компонентой.
+CP phase from B: B антисимметричен ⟹ iB эрмитов мнимый ⟹ собственные векторы несут комплексные фазы ⟹ CP-нарушение возникает автоматически. Фазы {−120°, 0°, +120°} = кубические корни из единицы = структура ℤ/3 ⊂ S₃ на недиагональных массовых членах.
+Decomposition: симметричное нарушение (std 2-мерное) → иерархия амплитуд (вольфенштейновская λ-структура); антисимметричное (sgn 1-мерное) → CP-фаза.
+δ_CP candidate: δ_CP = arctan(√(dim Im𝕆/M)) = arctan(√(7/2)) = 61.87°; PDG δ_CP ≈ 66° ± 5°, отклонение 0.83σ. Кандидат, не теорема — источник √(7/2) тот же, что в [al.37a], но связь с фазой не выведена.
+Galois-twist candidate: Λ²(χ₃) = χ̄₃ [F2.08] — внешний квадрат над K = ℚ(√−14) вносит твист, связанный с комплексным сопряжением в K. δ_CP = фаза галуасова сопряжения, действующего на Λ²V₇; дискретные ℤ/3-фазы {−120°, 0°, +120°} возникают как три кубических корня, выбираемые sgn-действием S₃; галуасов твист K выбирает один из них.
+Connection to [F2.06]: split-простое 19 = b₂-числитель несёт SU(2)-сектор, где и живёт дублетная структура. Галуасово действие на арифметике K и S₃-действие на геометрии F₂³ — две стороны одной симметрии: то же поле K, та же структура веса Хэмминга.
+✓ anal. (расщепление Δλ = 2κ точно, символьно; фазы ±120° точно из S₃)
+~ struct. (κ не выведено из RG; B даёт CP-фазу, но не вольфенштейновскую иерархию)
+~ δ_CP 0.83σ от PDG — кандидат
+! open: вывести κ из RG-времён {T(1), T(2), T(3)} [F2.11]; первый кандидат κ = exp(T(1)−T(3)) = 12/5
+! open: вывести δ_CP из Λ²-твиста над K как галуасову фазу — сделало бы CP-нарушение теоремой
+! open: добавить симметричный член μ(n_i n_j − δ_ij/3) для иерархии амплитуд → полная CKM с нулём свободных параметров
+ 
+ 
+ 
+[F2.11] R — RG-TIMES AT INTEGER POINTS, EXACT RATIONAL LOGARITHMS
+← [F2.01], [F2.09]
+RG time:
+T(r) = ln r − ln|r − r₊| − ln|r − r₋|,   r₊ = 3/2,   r₋ = −3/7
+Values at integer arguments:
+T(1) = ln(7/5)  = ln(dim Im𝕆 / Cat)
+T(2) = ln(28/17) = ln(D·dim Im𝕆 / (dim Im𝕆 + M·Cat))
+T(3) = ln(7/12)  = ln(dim Im𝕆 / (d·(Cat − 1)))
+All three arguments rational, built from {d, M, D, Cat, dim Im𝕆}. All exact.
+Sum identity:
+T(1) + T(2) + T(3) = ln(343/255) = ln(dim Im𝕆^d / (M^dim𝕆 − 1))
+D cancels: 28 = D·dim Im𝕆 in T(2) numerator, 12 = d·D in T(3) denominator — D enters both and cancels exactly. Total three-point flow is D-independent.
+255 = d·Cat·(dim G₂+d) = 3·5·17 = M^dim𝕆 − 1 = 2^8 − 1 = |F_{256}^*|.
+RG↔CKM bridge — exact rational theorem:
+exp(T(1) − T(3)) = (7/5)/(7/12) = 12/5 = θ₂₃_deg
+Left: dim Im𝕆 cancels, leaving d·(Cat−1)/Cat = 3·4/5 = 12/5.
+Right: θ₂₃ = π·7/525 rad = 7·180/525 = 12/5 degrees, π cancels.
+Equality reduces to the arithmetic identity:
+dim Im𝕆 · h(K) · d = (Cat−1) · C(dim Im𝕆, 2)
+7 · 4 · 3 = 4 · 21 = 84. Exact. Proved.
+PDG deviation: theory 12/5 = 2.4000°, PDG central 2.3968°, deviation 0.068σ.
+Second bridge — θ₁₃:
+θ₁₃_deg = 3/14 = d/dim G₂ [F2.09]
+Proof: |PSL(2,7)| = h(K)·d·dim G₂ = 168 ⟹ 180/840 = d/dim G₂.
+exp(T(2) − T(3)) = 48/17 = M·d·dim𝕆/(dim G₂+d) — structural, not a CKM angle in degrees.
+Angle ratio:
+θ₂₃_deg / θ₁₃_deg = (12/5)/(3/14) = 56/5 = dim𝕆·dim Im𝕆/Cat = |disc(K)|/Cat. Exact.
+UV-side first point:
+T(−1) = ln(7/10) = ln(dim Im𝕆 / b₁_denom). First UV-side integer carries the U(1) denominator.
+The number 17 = dim G₂ + d appears three independent times:
+T(2) denominator: 17 = dim Im𝕆 + M·Cat = 7 + 10
+regulator approximation: R ≈ 17/5 [F2.04]
+255 factor: 3·5·17
+Geometric location:
+r = 1: IR domain start; r = 2: at 2r₊−1; r = 3: at 2r₊, doubling of IR attractor. All three IR-side integers span (0, 2r₊].
+✓ anal. (all T values exact rational logarithms; sum identity exact; exp(T1−T3) = θ₂₃_deg proved by reduction to identity 84=84; PDG 0.068σ; θ₁₃_deg = d/dim G₂ proved; ratio 56/5 exact)
+✗ closed: 263 is prime and does not divide any factor of exp(Q-linear T(n)) at structural n. θ₁₂ belongs to the PSL(2,7) discrete branch [F2.08], not the RG branch. No T-combination reaches it.
+! open: exp(T2−T3) = 48/17 — is this a ratio or combination of PMNS angles?
+! open: UV-side sum T(−1)+T(−2)+T(−3) — does it have a formula analogous to T(1)+T(2)+T(3) = ln(7^d/(M^dim𝕆−1))?
+! open: full CKM with zero free parameters requires deriving θ₁₂ from β-function or PSL structure — the last free angle
+ 
+ 
+[F2.14] C — HIGGS COUNT n_H = 1 FROM WEIGHT-0 ELEMENT e₀
+← [F2.02], [F2.03], [F2.06]
+Hamming weight partition of F₂³ over the octonion basis:
+weight 0: {e₀} — 1 element = C(3,0)
+weight 1: {e₁, e₂, e₄} — 3 = C(3,1) (d-quarks, Q = −1/3)
+weight 2: {e₃, e₅, e₆} — 3 = C(3,2) (u-quarks, Q = +2/3)
+weight 3: {e₇} — 1 = C(3,3) (electron, Q = −1)
+total: 8 = dim𝕆.
+Структурная единственность e₀: фиксируется всей G₂ = Aut(𝕆); фиксируется всей PSL(2,7) (та действует только на Im𝕆 = F₂³{0}); единственный элемент веса 0; фиксируется S₃ ⊂ PSL(2,7) [F2.07].
+Higgs as preferred direction: при спонтанном нарушении хиггсовское поле выбирает направление в 𝕆; e₀ — единственное направление, одновременно инвариантное относительно G₂, PSL(2,7) и S₃ — максимальный общий стабилизатор среди нетривиальных 𝕆-направлений. Result: n_H = 1, не выбрано, а вынуждено единственностью e₀.
+Triple connection to other "+1":
+Pell [F2.03]: 15² − 14·4² = 1 — «+1» справа считает e₀, скаляр, делающий dim𝕆 = dim Im𝕆 + 1.
+β-function b₁ [F2.06]: 41 = M·d·dim Im𝕆 − 1 = 42 − 1 — «−1» есть вычтенное e₀ из полного счёта мнимых состояний.
+Class group [F2.06]: главный класс [1] ↔ U(1)-сектор; e₀ имеет вес Хэмминга 0, главные идеалы имеют норму 1 — две тривиальности, возможно один объект в двух арифметических рамках.
+Closed 4-words in 𝕆 (exhaustive, verified): множества {a,b,c,d} ⊂ Im𝕆 с a⊕b⊕c⊕d = 0 — ровно 7, они суть дополнения линий Фано; упорядоченных слов 7·4! = 168 = |PSL(2,7)|. Каждое слово при всех Cat(d) = 5 расстановках скобок даёт один и тот же базисный элемент ±e_k, k ≠ 0 (по 24 слова на каждое из семи k) — инвариантен носитель, знак же меняется всегда: распределение по числу минусов среди пяти скобок равно {1: 42, 2: 42, 3: 42, 4: 42}, bracket-инвариантных слов нет. Произведение никогда не равно ±e₀: e₀-сектор в замкнутых 4-словах не появляется.
+Status: структурно мотивировано, не выведено. Утверждение «хиггсовское направление вынуждено быть единственным G₂-инвариантным» требует механизма SSB, которого теория пока не даёт.
+~ struct. (мотивация сильная; механизм не выведен)
+! open: вывести механизм SSB, выбирающий e₀, из RG-потока, а не из счёта стабилизаторов
+! open: связать n_H = 1 с главным классом [1] в Cl(K) = ℤ/4 явно
+! open: Cat(d) = M + d при d = 3 — искать M-часть в структуре 4-слов; прежняя гипотеза о bracket-invariant секторе снята прямым перебором (таких слов нет), носитель ±e_k инвариантен, а знаковая структура однородна {42,42,42,42}
+ 
+ 
+[F2.16] R — z₀ AS ATKIN-LEHNER IMAGE OF CM POINT ON X₀(3)
+← [F2.01], [F2.05]
+CM point of K = ℚ(√−14): τ = i√14, τ² = −14 = −M·dim Im𝕆 = disc(K)/4.
+Branch point of β: z₀ = 3i/√14 = d·i/√dim G₂.
+Exact identity: z₀·τ = (3i/√14)(i√14) = −3 = −d ⟹ z₀ = −d/τ.
+Atkin-Lehner involution on X₀(N): w_N(τ) = −1/(N·τ). При N = d = 3: w_d(τ) = i/(d√14) = z₀/d² ⟹ z₀ = d²·w_d(τ) exact.
+Точка ветвления RG не независимый вход теории — она есть модулярное преобразование на X₀(d) арифметического объекта, задающего K.
+Three independent determinations of z₀: аналитическая — z₀² = r₊·r₋ из Виета [F2.01]; арифметическая — z₀ порождает K, disc(K)/4 = −M·dim Im𝕆 [F2.01]; модулярная — z₀ = d²·w_d(τ) на X₀(d) (этот блок).
+Модулярное прочтение: X₀(3) несёт модули пар (E, C), E эллиптическая кривая, C ⊂ E циклическая подгруппа порядка 3. Инволюция w₃ меняет (E,C) ↔ (E/C, E[3]/C). CM-точка τ = i√14 отвечает кривой с комплексным умножением на порядок в K; её образ под w₃ — другая CM-кривая, связанная 3-изогенией. Множитель d² = 9 — детерминант изогении.
+Физически: d = 3 входит дважды — как порядок циклической изогении и как масштаб между τ и z₀; оба вхождения вынуждены модулярной геометрией.
+Connections: [F2.06] ветвящееся простое 7 = dim Im𝕆.
+[F2.05] exp(Cl(K)) = D = 4 = [SL₂(ℤ) : Γ₀(d)] = d(1 + 1/d): индекс Γ₀(3) в SL₂(ℤ), не число касп (у X₀(3) их две: 0 и ∞). Замечание: X₀(dim G₂) = X₀(14) имеет ровно D = 4 каспы — правильная кривая для касп-прочтения четвёрки
+✓ anal. (z₀·τ = −d exact; z₀ = d²·w_d(τ) exact)
+~ struct. (изогенная интерпретация мотивирована; формальная теорема о X₀(d) требует точной формулировки)
+! open: формализовать z₀ = d²·w_d(τ) как теорему о X₀(d) — вывела бы всю структуру z₀ из одного d
+! open: расширить на большие d — при каких d уравнение z₀ = d²·w_d(τ_d) замыкает теорию; тест уникальности d = 3
+Вырезано: строка «exp(Cl(K)) = D = 4 соответствует четырём каспам X₀(3)» — у X₀(3) ровно две каспы (0 и ∞; для простого p число касп X₀(p) равно 2); совпадение с 4 отсутствует. Вырезана ссылка на «d/(d+D) = 3/7 из F2.13» — то разбиение опровергнуто прямым перебором.
+ 
+ 
+[F2.17] R — d-CUBE PARTITION: 27 = 16 + 7 + 4
+← [F2.01], [F2.03], [F2.05], [F2.16]
+Exact identity at (d, M) = (3, 2):
+M^(d+1) + (M^d − 1) + M^M = d^d
+16 + 7 + 4 = 27
+Показатели M слева: {d+1, d, M} = {D, d, M} = {4, 3, 2}. Три последовательных целых. Каждое слагаемое имеет структурное прочтение:
+M^(d+1) = M^D = 16 = UV-сектор, фермионные состояния на поколение с ν_R [F2.03]
+M^d − 1 = dim Im𝕆 = 7 = SU(3)-сектор, образующие G₂ [F2.06]
+M^M = h(K) = 4 = IR-сектор, число классов K [F2.05]
+M^M = h(K) = 4 has three independent structural readings: число классов K [F2.05]; глубина башни D = exp(Cl(K)) — ровно D шагов, чтобы p₃ⁿ достигло главного класса [F2.05]; индекс [SL₂(ℤ) : Γ₀(d)] = d·(1 + 1/d) = 4 на X₀(d) [F2.16]. Все три дают 4. Кратность IR-сектора одновременно арифметический, динамический и модулярный инвариант.
+RHS d^d = 27 = число вершин d-мерного гиперкуба над алфавитом {1, …, d}. Три сектора разбивают эти 27 вершин на группы {16, 7, 4}.
+Uniqueness test: тождество M^(d+1) + (M^d − 1) + M^M = d^d проверено для всех целых пар (d, M) с d < 30, M < 20. Единственная пара, удовлетворяющая ему — (d, M) = (3, 2). Все прочие (d, M) дают LHS ≠ d^d, часто на порядок.
+Это сильнейшее известное условие уникальности пары (d, M) = (3, 2). Структурные константы не допускают параллельной реализации ни при какой другой (d, M) в проверенном диапазоне — тождество вынуждено, не выбрано.
+Three-sector reading: β-функция имеет три особые точки {r₊, r₋, ветвление}, отвечающие трём RG-секторам. Разбиение d-куба приписывает каждому сектору кратность:
+UV (ветвь r₊) ↔ M^D = 16 = счёт фермионов [F2.03]
+mid (SU(3), ветвящееся) ↔ dim Im𝕆 = 7 = мнимые образующие октонионов
+IR (ветвь r₋) ↔ M^M = 4 = число классов h(K) [F2.05]
+Probabilities under uniform measure on d-cube:
+p_UV = 16/27, p_mid = 7/27, p_IR = 4/27
+Сумма = 1, exact.
+Numerical identity connecting two scales:
+|PSL(2,7)| · d² = d^d · |disc(K)|
+168 · 9 = 27 · 56 = 1512 = 2³ · 3³ · 7
+Exact. Структурное это соотношение или арифметическое совпадение — открыто.
+✓ anal. (тождество exact; уникальность (d, M) при d < 30, M < 20 проверена перебором; тождество 1512 exact)
+~ struct. (приписывание слагаемых RG-секторам мотивировано [F2.01], [F2.05], [F2.06])
+! open: расширить проверку уникальности за пределы диапазона — глобально ли (3, 2) единственное решение?
+! open: вывести вероятности разбиения {16/27, 7/27, 4/27} прямо из динамики β-функции
+! open: вывести |PSL(2,7)| · d² = d^d · |disc(K)| структурно — возможное прочтение через счёт орбит на d-кубе
+ 
+ 
+[F2.18] R — β-FUNCTION SUM IDENTITIES AND THE PRIME 67
+← [F2.01], [F2.06], [F2.09], [F2.12]
+Standard Model β-coefficients: b₃ = −7, b₂ = −19/6, b₁ = 41/10.
+Numerator structure {7, 19, 41}: три типа Фробениуса в K [F2.06] — 7 ramified, 19 split, 41 inert.
+Denominator structure {1, 6, 10}: комбинаторная лестница.
+Sum identity: 7 + 19 + 41 = 67 = d⁴ − dim G₂ = 81 − 14. 67 inert в K: (−56|67) = −1 (проверено).
+Non-color sum: 19 + 41 = 60 = M·gap₁₂ = M·(M·d·Cat) = 1·6·10 — произведение всех трёх знаменателей.
+Difference: 41 − 19 = 22 = M·(dim Im𝕆 + h(K)) = 2·11, где 11 = dim Im𝕆 + M² = 7 + 4. Разность split- и inert-числителей есть M, умноженное на сумму ветвящейся компоненты и числа классов K.
+Denominators: 1 = C(d,d), 6 = C(d+1,2), 10 = C(d+2,2) — биномиальная лестница с индексами {d, d+1, d+2} = {3,4,5}. Параллель показателям разбиения куба {d+1, d, M} = {4,3,2} [F2.17]: у обеих троек d = 3 в середине.
+Three structural triples: {D,d,M} = {4,3,2} — показатели куба [F2.17]; {d,d+1,d+2} = {3,4,5} — биномиальная лестница знаменателей; {d−1,d,d+1} = {2,3,4} = {M,d,D}.
+67: сумма β-числителей; inert prime в K [F2.06]; знаменатель поправки в Q_u/Q_d [F2.12 — блок выброшен, ссылка сохранена как исторический контекст, не как опора]; d⁴ − dim G₂.
+19: числитель b₂, split prime в K; dim(χ₁⊕χ₃⊕χ₇⊕χ₈) = 1+3+7+8 [F2.08]; dim G₂ + d + M.
+Comparison: 19 (split, Frobenius +1) — структурное число down/lepton-сектора; 67 (inert, Frobenius −1) — up-сектора. Типы Фробениуса противоположны: два сектора межпоколенческой физики арифметически дуальны в K, каждый несёт один из двух неветвящихся классов Фробениуса.
+✓ anal. (все суммы exact; 67 inert проверен; биномиальная структура знаменателей exact; 22 = M·(dim Im𝕆+D) exact)
+~ struct. (резонансы 67 и 19 — структурное происхождение дуальности требует вывода)
+! open: доказать 19 + 41 = произведение трёх знаменателей из первых принципов
+! open: вывести дуальность 19 ↔ 67 как следствие расщепления IR/UV неподвижных точек
+! open: распространить на двухпетлевые b_ij — суммируются ли их числители в структурное целое
+ 
+ 
+[F2.18a] T — ASSOCIATOR DIRECTION FROM ANTI-FLAG
+← [F2.07], [G2.92]
+For T = {a,b,c} ⊂ Im𝕆 non-line: L_T := {e_a·e_b, e_b·e_c, e_c·e_a} — диагональная линия T. Проверено: L_T является линией Фано для всех 28 треугольников.
+[e_a, e_b, e_c] = 2·sgn(σ)·e_{p_T}, p_T = complement(L_T)\T, σ = чётность упорядочения.
+Verified exhaustively: все 28 треугольников имеют ассоциатор величины ровно 2; правило p_T = complement(L_T)\T даёт направление ассоциатора в 28 случаях из 28.
+Map T → (p_T, L_T) — биекция на 28 анти-флагов (точка вне линии).
+Stabilizer of anti-flag in PSL(2,7) = S₃, order M·d = 6.
+✓ anal. (28/28 прямым перебором; |assoc| = 2 ∀T; L_T ∈ Fano ∀T)
+ 
+ 
+[F2.18b] T — TORSOR LAW ON NON-ASSOCIATIVE TRIPLES
+← [F2.18a], [F2.07]
+168 упорядоченных не-линейных троек ≅ упорядоченные базисы F₂³. GL(3,F₂) = PSL(2,7) действует просто транзитивно ⟹ выбор базиса даёт явный групповой закон на множестве ассоциаторных отказов.
+Размеры классов сопряжённости 1 + 21 + 56 + 42 + 48 = 168 переносятся точно.
+Композиция ассоциаторных отказов определена корректно; отображение T → p_T НЕ является 1-коциклом (проверено). Этот остаток — октонионное содержание сверх Фано-комбинаторики PSL(2,7).
+✓ anal. (просто транзитивное действие; сумма классов 168 exact; не-коцикличность проверена)
+ 
+ 
+[F2.18c] T — DUAL TETRAHEDRA AT EACH FANO POINT
+← [F2.18a], [G2.87]
+Для каждой точки p ∈ Im𝕆: октаэдр O_p на {1..7}{p} с сопоставлением пар вершин = линии через p.
+8 граней расщепляются: T_p⁻ = 4 линии Фано, избегающие p; T_p⁺ = 4 треугольника с ассоциатором в направлении p (проверено: ровно 4 и 4 для каждой из семи точек).
+Global: 7 октаэдров; попарно |O_p ∩ O_q| = 2 (константа на всех 21 паре).
+C(7,3) = 35 = 7 линий + 28 треугольников = dim Im𝕆·Cat(d).
+Weighted count: 4·7 + 1·28 = 56.
+~ совпадение с dim W₅₆(E₇) отмечено; структурная связь открыта
+✓ anal. (расщепление 4+4 проверено для всех p; 35 = 7+28 exact)
+ 
+ 
+[F2.18d] T — KLEIN QUARTIC AS GEOMETRIC SUPPORT OF ANTI-FLAGS
+← [F2.18a], [F2.16]
+28 ассоциаторных анти-флагов несут транзитивное действие PSL(2,7) со стабилизатором S₃ (порядок 6).
+Единственность: в PSL(2,7) нет ℤ/6, только S₃ порядка 6 ⟹ 28-действие единственно с точностью до изоморфизма.
+Therefore: 28 анти-флагов ≅ 28 битангенс квартики Клейна X(7) как PSL(2,7)-множества.
+Modular content: X(7) — модулярная кривая уровня 7; теория работает на уровне 14 = M·7; X(7) = X(14)/⟨w₂⟩, w₂ — инволюция Аткина-Лернера при 2.
+! open: разложение характера перестановочного представления на 28 — арифметически 28 = 1+6+6+7+8, но требует двух копий 6-мерного неприводимого; проверить прямым счётом неподвижных точек по классам сопряжённости
+✓ anal. (транзитивность и стабилизатор S₃; единственность 28-действия)
+~ struct. (отождествление с битангенсами — по единственности PSL(2,7)-множества)
+ 
+ 
+[F2.18e] T — DOUBLE COVER M=2: TRIPLE ℤ/2 IDENTIFICATION
+← [F2.18d], [F2.16], [10z.3]
+56 = 28 × M поднимает множество анти-флагов до множества (−1)-кривых поверхности дель Пеццо dP₂.
+M = 2-накрытие отождествляет три инволюции ℤ/2:
+(a) гиперэллиптическая инволюция квартики Клейна X(7)
+(b) монодромия вокруг точки ветвления z₀² = r₊r₋ < 0 в RG-потоке [10z.3]
+(c) инерция при ветвящемся простом p = 7 в K = ℚ(√−14) [F2.06]
+Одна ℤ/2 в трёх лицах: геометрическом, динамическом, арифметическом.
+~ struct. (отождествление трёх инволюций мотивировано; формальное доказательство изоморфизма требует явного построения накрытия)
+! open: построить накрытие явно — сделало бы M = 2 следствием одной инволюции, а не входом
+ 
+ 
+[F2.18f] T — WEYL-E₇ ORDER FACTORIZATION
+← [F2.18c], [F2.18e], [F2.17]
+|W(E₇)| = |PSL(2,7)| · M^{dim Im𝕆} · d^d · Cat(d) = 168 · 128 · 27 · 5 = 2 903 040 (проверено точно; |W(E₇)| = 2¹⁰·3⁴·5·7).
+Каждый множитель — структурная константа теории: 168 = |PSL(2,7)| = автоморфизмы Фано = не-ассоциативные тройки октонионов; 128 = M^{dim Im𝕆} = выборы знаков на мнимых единицах; 27 = d^d = вершины d-куба [F2.17]; 5 = Cat(d) = расстановки скобок.
+PSL(2,7) ⊂ Sp(6,F₂) = W(E₇)/ℤ₂ через стабилизатор конфигурации квартики Клейна.
+✓ anal. (факторизация exact)
+! open: действие полной W(E₇) на объектах теории за пределами 56
+ 
+ 
+ 
+ 
+[F2.18k] T — TAYLOR TOWERS OF SECTOR β-FUNCTIONS: THREE THEOREMS
+← [F2.18g], [F2.18j], [SI.108], [al.37.19], [al.37.20], [10z.6]
+Canonical sector β. Для сектора с P(r) = ar² + br + c (корни r₊, r₋):
+β_sec(r) = −r·P(r)/(a·r² − c).
+Знаменатель форсирован гармоническим правилом [10z.6]: нули z² = c/a = r₊r₋ — точки ветвления. Quark: 14r²+9 ✓. Lepton: β_ℓ = −r·P_ℓ/(16r²+33), z² = −33/16 = z_mass² ✓. Neutrino: P_ν ≡ P_q [F2.18j] — башни индуцированы.
+Theorem 1 (β′ = −1, universal). В корне ρ: ρP′(ρ) = 2aρ²+bρ = aρ²−c, значит β′(ρ) = −1. Все аттракторы всех трёх секторов, из конструкции.
+Theorem 2 (disc-slope law, proven all k). cₖ = β^{(k)}(ρ)/k!. Для простого p, p ∤ 2a:
+v_p(cₖ) = −(k−1)·v_p(disc P)/2.
+Proof. P′(ρ) = 2aρ+b = ±√disc (quadratic). Substitute r = ρ+t:
+β(ρ+t) = −(ρ+t)·t·(P′(ρ)+at) / (s + 2aρt + at²),   s = ρP′(ρ) = ±ρ√disc.
+Geometric expansion 1/(s+…) = s⁻¹·Σ(−1)^m((2aρt+at²)/s)^m. Per-t valuations of the two chain steps:
+step(2aρt/s) = v_p(2aρ) − v_p(ρ) − v_p(disc)/2 = −v_p(disc)/2   (p ∤ 2a),
+step(at²/s) = (v_p(a) − v_p(ρ) − v_p(disc)/2)/2 > −v_p(disc)/2.
+Ультраметрическое строгое доминирование главной цепи ⟹ равенство, не оценка. □
+Quark: disc = d⁶, slope 3; lepton: disc = imO⁴, slope 2. Verified k ≤ 7 / k ≤ 6, теперь теорема для всех k.
+Theorem 3 (lattice arrows = ramification of tower prime). Простое башни p (= простое disc P): split в собственном поле K_S, RAMIFIED в обоих полях ветви-цели стрелки [SI.108]:
+quark, p=3: split in K_q(−14); ramified in K_ν(−3) and K_ℓ(−33)   [arrow → ternary]
+lepton, p=7: split in K_ℓ(−33); ramified in K_q(−14) and K_gauge(−91)   [arrow → octonion]
+neutrino, p=3: ramified in own K_ν   [self-loop, terminal node]
+Стрелки решётки секторов — не комбинаторика, а p-адические наклоны тейлоровских башен: чужое разветвлённое простое градуирует скорость собственного потока.
+Exponent closure. slope = v_p(disc)/2 = generator of target branch: quark 3 = d (ternary), lepton 2 = M (octonion). Значит disc-exponents: 6 = 2d, 4 = 2M — единообразная формула exp = 2·g(target). Закрывает ! open [F2.18j] «exponent-branch correspondence 6 = M·d vs 4 = M²»: прежние факторизации совпадали численно, закон — 2·g(target).
+Ramified grading (both sectors): числители башен несут разветвлённые простые собственного поля. Quark {2,7}: v₇ = k at r₋, ⌊(k−1)/2⌋ at r₊. Lepton {2,3,11}: v₁₁ = 1, v₃ ≥ 1 at r₊ = 1; {3,11} в знаменателях r₋ с растущим v₂ в числителях.
+Negative result. «Зеркальная башня = только split» — свойство кварковой ветви: лептонные спорадические смешаны в K_ℓ (17, 41, 71, 421 split; 5, 13, 83, 167, 1163, 1823 inert) и кросс-ветвево. Sporadics: r₊ {5, 17, 41·71}; r₋ {83, 17, 421}; mirror −r₊ {157, 41·71, 5·83, 13·29·167, 17·1823}; mirror −r₋ {1163, 421, 5·83, 184969}. Самореференция: 17 = b_ℓ и пара 41·71 в собственных башнях.
+✓ Th.1 one-line proof; Th.2 proven all k (ultrametric dominance), dominance verified 4/4 towers; Th.3 ramification computed 3/3 sectors; exponent law closed
+! open: sorting lepton sporadics by genus characters Cl(K_ℓ) = V₄
+✓ closed → [F2.18l]: disc(F_gauge) = −91 < 0, no real fixed points — terminality = negative discriminant». Строку «! open: sorting lepton sporadics by genus characters» заменить на «✓ closed → [F2.18l]: parity law (−132/p_k) = (−1)^k at mirror −r₋».
+@gener3
+ 
+ 
+[F2.18g] R — LEPTON β-POLYNOMIAL AND MASS Q-INVARIANT
+← Z.76aq, Z.76h, Z.76k, Z.76i, MIR.06, mir1, [Y.105a]
+P_lep(r) = D²r² + (dim G₂ + d)r − d(dim G₂ − d) = 16r² + 17r − 33.
+Coefficients: a = D² = 16, b = dim G₂ + d = 17, c = −d(dim G₂ − d) = −33.
+Roots: r₊ = 1 (из a+b+c = 0), r₋ = −33/16 = −d(dim G₂−d)/D².
+disc(P_lep) = 17² + 4·16·33 = 2401 = 49² = (dim Im𝕆)⁴.
+z_mass² = −33/16; ℚ(z_mass) = ℚ(√−33) = K_lep; h(K_lep) = 4 = D; Cl(K_lep) = V₄ (2-ранг 2: три ветвящихся простых {2, 3, 11}) — в отличие от Cl(K_q) = ℤ/4 [F2.05].
+K_lep = D·π·r₊ = 4π (a+b+c = 0 вынуждает r₊ = 1). K_lep/K_up = 4π/(3π/2) = 8/3 = ⟨V_W⟩_n [Y.105a] exact.
+Q_lep := m_μ²/(m_e·m_τ) = 4π·exp(−ln²M/N_lep), N_lep = 22.
+Числовая проверка: obs 12.29517, pred 12.29491, err 0.0021% = 0.31σ в m_τ — внутри экспериментальной неопределённости. Точность лептонного сектора превосходит кварковый (0.029%). Closes [Z.76aq].
+Three readings of N_lep = 22: b + Cat(d) = 17 + 5; dim G₂ + dim Im𝕆 + 1 = dim(G₂ ⋉ Im𝕆) ⊕ ℝ (аффинная октонионная структура + скаляр); M^Cat·|z_PMNS|² = 32·11/16.
+Structural parallel quark vs lepton: Q_quark = (3π/2)·exp(+ln²M/dim G₂) [Z.76k]; Q_lep = 4π·exp(−ln²M/22). Знак экспоненты противоположен: IR↔UV направление потока. Сдвиг знаменателя: кварки видят только G₂ (конфайнмент проецирует аффинное действие Im𝕆), лептоны — полную аффинную структуру со скаляром.
+Two lepton branch points: z_mass² = −33/16 (массовый сектор, K_lep = ℚ(√−33)); z_PMNS² = −11/16 = −(dim G₂−d)/D² (сектор смешивания, ℚ(√−11), h = 1). Relation: z_mass² = d·z_PMNS² — пространственная размерность связывает массу и смешивание.
+Zero free parameters: 4π = vol(S²), ln²2 = ln²M, 22 структурно.
+✓ comp. (0.0021%, 0.31σ); anal. (P_lep, disc = 7⁴, 8/3, z-relation — всё exact)
+~ struct. (N_lep = 22 аргументировано тремя прочтениями, не выведено из β-динамики сектора)
+! open: вывести N_lep = 22 из действия лептонного сектора как теорему
+! open: b = 17 = dim G₂ + d — равно ли R·Cat(d) точно? Закрыло бы δ_R [F2.15-контекст: R = 3.40008, R·5 = 17.0004]
+! open: расширить до индивидуальных m_e, m_μ, m_τ (формула массовой башни)
+[F2.18i] R — δ_PMNS AND PMNS ANGLES; θ₂₃ THREE-BRANCH FORK
+← mir1, MIR.06, [F2.18g], [F2.18h], EPI.00
+z_PMNS² = −(dim G₂−d)/D² = −11/16.
+sin δ_PMNS = √11/4 = 0.829, cos δ_PMNS = √Cat/4 = √5/4; sin²+cos² = (11+5)/16 = 1 exact.
+δ_PMNS = arctan(√(11/5)) = 56.0°; кандидаты 56°, 124°, 304°. NuFit 6.0 NH: δ ≈ 180°−260° (1σ); 124° на границе. Falsifiable: DUNE/JUNO.
+PMNS angles:
+sin θ₁₃ = sin(π·11/231), 231 = 11·21 = (dim G₂−d)·C(7,2).
+sin θ₁₂ = sin(π·49/264), 264 = 2·|disc K_lep|.
+sin²θ₂₃ = 1/M + 1/N_lep = 6/11 = 0.5455, где N_lep = 22 закреплён из Q_lep [F2.18g]. Identity: N_lep = |O_{K_ν}|·(dim G₂−d)/d = 6·11/3 = 22 — единицы ℚ(√−3) связывают Q_lep и θ₂₃ одним тождеством.
+! FORK REGISTRATION (θ₂₃, three branches): скелет несёт три структурных кандидата: Branch A: sin²θ₂₃ = 9/19 = 0.4737 (нижний октант); Branch B: 19/32 = 0.5938 (верхний октант, предрегистрирован); Branch C: 6/11 = 0.5455 (этот блок, связан с Q_lep). NuFit 6.0 без SK-atm (0.561⁺⁰·⁰¹²₋₀.₀₁₅): C на −1.0σ, B на +2.7σ, A исключён; с SK-atm (0.470): A на −0.3σ, C и B исключены. Ветви разделяются данными (DUNE ~10σ между октантами). Запрещено: выбор ветви задним числом. Ветвь C единственная связана тождеством с массовым инвариантом; ветви A/B несут свою структуру из θ₂₃-пакета. Разрешение — за экспериментом.
+! dataset pinning required: ошибки θ₁₃ (0.03%–0.6%) и θ₁₂ зависят от варианта NuFit (IC19/IC24, с/без SK-atm) — закрепить вариант до цитирования точности, как сделано для Λt₀² [Y.97c].
+~ struct. (z_PMNS² по аналогии с кварковым сектором, не из лептонной β)
+~ numeric (δ_PMNS внутри широкой текущей неопределённости)
+! open: вывести δ(sin²θ₂₃) = 1/N_lep из действия O_{K_ν} как теорему
+! open: θ₂₃-механизм около π/4 — общий для всех трёх ветвей вопрос
+ 
+ 
+ 
+[F2.18k] T — TAYLOR TOWERS OF SECTOR β-FUNCTIONS: THREE THEOREMS
+← [F2.18g], [F2.18j], [SI.108], [al.37.19], [al.37.20], [10z.6]
+ 
+Canonical sector β. Для сектора с P(r) = ar² + br + c (корни r₊, r₋):
+β_sec(r) = −r·P(r)/(a·r² − c).
+Знаменатель форсирован гармоническим правилом [10z.6]: нули z² = c/a = r₊r₋ — точки ветвления. Quark: 14r²+9 ✓. Lepton: β_ℓ = −r·P_ℓ/(16r²+33), z² = −33/16 = z_mass² ✓. Neutrino: P_ν ≡ P_q [F2.18j] — башни индуцированы.
+ 
+Theorem 1 (β′ = −1, universal). В корне ρ: ρP′(ρ) = 2aρ²+bρ = aρ²−c, значит β′(ρ) = −1. Все аттракторы всех трёх секторов, из конструкции.
+ 
+Theorem 2 (disc-slope law, proven all k). cₖ = β^{(k)}(ρ)/k!. Для простого p, p ∤ 2a:
+v_p(cₖ) = −(k−1)·v_p(disc P)/2.
+Proof. P′(ρ) = 2aρ+b = ±√disc (quadratic). Substitute r = ρ+t:
+β(ρ+t) = −(ρ+t)·t·(P′(ρ)+at) / (s + 2aρt + at²),   s = ρP′(ρ) = ±ρ√disc.
+Geometric expansion 1/(s+…) = s⁻¹·Σ(−1)^m((2aρt+at²)/s)^m. Per-t valuations of the two chain steps:
+step(2aρt/s) = v_p(2aρ) − v_p(ρ) − v_p(disc)/2 = −v_p(disc)/2   (p ∤ 2a),
+step(at²/s) = (v_p(a) − v_p(ρ) − v_p(disc)/2)/2 > −v_p(disc)/2.
+Ультраметрическое строгое доминирование главной цепи ⟹ равенство, не оценка. □
+Quark: disc = d⁶, slope 3; lepton: disc = imO⁴, slope 2. Verified k ≤ 7 / k ≤ 6, теперь теорема для всех k.
+ 
+Theorem 3 (lattice arrows = ramification of tower prime). Простое башни p (= простое disc P): split в собственном поле K_S, RAMIFIED в обоих полях ветви-цели стрелки [SI.108]:
+quark, p=3: split in K_q(−14); ramified in K_ν(−3) and K_ℓ(−33)   [arrow → ternary]
+lepton, p=7: split in K_ℓ(−33); ramified in K_q(−14) and K_gauge(−91)   [arrow → octonion]
+neutrino, p=3: ramified in own K_ν   [self-loop, terminal node]
+Стрелки решётки секторов — не комбинаторика, а p-адические наклоны тейлоровских башен: чужое разветвлённое простое градуирует скорость собственного потока.
+ 
+Exponent closure. slope = v_p(disc)/2 = generator of target branch: quark 3 = d (ternary), lepton 2 = M (octonion). Значит disc-exponents: 6 = 2d, 4 = 2M — единообразная формула exp = 2·g(target). Закрывает 
+✓ closed → [F2.18k]: exponents = 2·g(target branch), slopes of Taylor towers
+ 
+Ramified grading (both sectors): числители башен несут разветвлённые простые собственного поля. Quark {2,7}: v₇ = k at r₋, ⌊(k−1)/2⌋ at r₊. Lepton {2,3,11}: v₁₁ = 1, v₃ ≥ 1 at r₊ = 1; {3,11} в знаменателях r₋ с растущим v₂ в числителях.
+ 
+Negative result. «Зеркальная башня = только split» — свойство кварковой ветви: лептонные спорадические смешаны в K_ℓ (17, 41, 71, 421 split; 5, 13, 83, 167, 1163, 1823 inert) и кросс-ветвево. Sporadics: r₊ {5, 17, 41·71}; r₋ {83, 17, 421}; mirror −r₊ {157, 41·71, 5·83, 13·29·167, 17·1823}; mirror −r₋ {1163, 421, 5·83, 184969}. Самореференция: 17 = b_ℓ и пара 41·71 в собственных башнях.
+ 
+✓ Th.1 one-line proof; Th.2 proven all k (ultrametric dominance), dominance verified 4/4 towers; Th.3 ramification computed 3/3 sectors; exponent law closed
+✓ closed → [F2.18l]: parity law (−132/p_k) = (−1)^k at mirror −r₋.
+✓ closed → [F2.18l]: disc(F_gauge) = −91 < 0, no real fixed points — terminality = negative discriminant
+@gener3
+ 
+ 
+[F2.18l] T — MIRROR-TOWER PARITY LAW IN THE CLASS-FIELD HIERARCHY
+← [F2.18k], [al.37.20], [F2.18h], [SI.108]
+Setup. Спорадические кофакторы p_k тейлоровских башен в зеркальной точке −r₋ (вторая f-орбита [al.37.19]) и в аттракторе r₋.
+Law (both sectors, exact at computed depth). Канонический ℤ/2-инвариант кофактора чередуется с чётностью порядка k:
+Quark (K_q, Cl = ℤ/4; все кофакторы split, полевой характер ≡ +1): genus character
+(2/p_k) = (−1)^k:  59(−), 71(+), 19(−), 113(+) at mirror k=1..4; extends to attractor r₋: 5(−) k=5, 71(+) k=6, 19(−) k=7.
+Equivalent: class order alternates 4,2,4,2 (non-principal genus = order-4 classes).
+Lepton (K_ℓ, Cl = V₄; genus quotient = full group): field character
+(−132/p_k) = (−1)^k:  1163(−), 421(+), {5,83}(both −), 184969(+) at mirror k=1..4. Composite levels: all prime factors share the value.
+Level shift: кварковый сигнал на один уровень глубже лептонного (genus vs splitting) — глубина сигнала растёт с глубиной 2-части Cl. Towers r₊ and −r₊ carry no parity law in either sector — закон привязан к орбите r₋.
+Gauge degeneracy (closes ! open [F2.18k] on i-form analogue). disc(P_q) = 729 > 0, disc(P_ℓ) = 2401 > 0: вещественные аттракторы, башни, slope law. disc(F_gauge) = −91 < 0: вещественных неподвижных точек нет — нет потока, нет башни, нет slope. Знак дискриминанта = аналитический критерий терминальности узла [SI.108].
+Numerator laws are cancellation laws. Ультраметрическое доминирование [F2.18k Th.2] даёт v₇(cₖ) ≥ k−1 в quark r₋; измерено v₇ = k. Минимальные члены разложения систематически сокращаются mod 7 на ровно один уровень. Знаменательный закон — доминирование без сокращений; числительный — точное сокращение. Structural identities hide one level deeper — здесь буквально.
+✓ parity law verified: quark k=1..7 (7 points), lepton k=1..4 (5 primes incl. composite level); gauge degeneracy exact; cancellation diagnostic exact
+ 
+Breach at k=5 (both sectors, computed): quark mirror k=5 gets first inert cofactor 31 = a₁ [al.37.06], k=6 gets hard-cut prime 127, k=7 gets 71·109; lepton mirror k=5,6 mixed. Law exact k ≤ 4, breach order 5 = Cat in both sectors (observation). Migration: точный и вечный закон чётности живёт в башне aₙ [al.37.06 character theorem]; зеркальные башни — его тень глубины 4.
+@gener3
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Правка в F2.18j: строку «! open: exponent-branch correspondence 6 = M·d (ternary) vs 4 = M² (octonion)» заменить на «✓ closed → [F2.18k]: exponents = 2·g(target branch), slopes of Taylor towers». Fricke-вопрос остаётся открытым.
+ 
+ 
+ 
+ 
+ 
+ 
+[F2.18l] T — MIRROR-TOWER PARITY LAW IN THE CLASS-FIELD HIERARCHY
+← [F2.18k], [al.37.20], [F2.18h], [SI.108]
+Setup. Спорадические кофакторы p_k тейлоровских башен в зеркальной точке −r₋ (вторая f-орбита [al.37.19]) и в аттракторе r₋.
+Law (both sectors, exact at computed depth). Канонический ℤ/2-инвариант кофактора чередуется с чётностью порядка k:
+Quark (K_q, Cl = ℤ/4; все кофакторы split, полевой характер ≡ +1): genus character
+(2/p_k) = (−1)^k:  59(−), 71(+), 19(−), 113(+) at mirror k=1..4; extends to attractor r₋: 5(−) k=5, 71(+) k=6, 19(−) k=7.
+Equivalent: class order alternates 4,2,4,2 (non-principal genus = order-4 classes).
+Lepton (K_ℓ, Cl = V₄; genus quotient = full group): field character
+(−132/p_k) = (−1)^k:  1163(−), 421(+), {5,83}(both −), 184969(+) at mirror k=1..4. Composite levels: all prime factors share the value.
+Level shift: кварковый сигнал на один уровень глубже лептонного (genus vs splitting) — глубина сигнала растёт с глубиной 2-части Cl. Towers r₊ and −r₊ carry no parity law in either sector — закон привязан к орбите r₋.
+Gauge degeneracy (closes ! open [F2.18k] on i-form analogue). disc(P_q) = 729 > 0, disc(P_ℓ) = 2401 > 0: вещественные аттракторы, башни, slope law. disc(F_gauge) = −91 < 0: вещественных неподвижных точек нет — нет потока, нет башни, нет slope. Знак дискриминанта = аналитический критерий терминальности узла [SI.108].
+Numerator laws are cancellation laws. Ультраметрическое доминирование [F2.18k Th.2] даёт v₇(cₖ) ≥ k−1 в quark r₋; измерено v₇ = k. Минимальные члены разложения систематически сокращаются mod 7 на ровно один уровень. Знаменательный закон — доминирование без сокращений; числительный — точное сокращение. Structural identities hide one level deeper — здесь буквально.
+✓ parity law verified: quark k=1..7 (7 points), lepton k=1..4 (5 primes incl. composite level); gauge degeneracy exact; cancellation diagnostic exact
+Breach at k=5 (both sectors, computed): quark mirror k=5 gets first inert cofactor 31 = a₁ [al.37.06], k=6 gets hard-cut prime 127, k=7 gets 71·109; lepton mirror k=5,6 mixed. Law exact k ≤ 4, breach order 5 = Cat in both sectors (observation). Migration: точный и вечный закон чётности живёт в башне aₙ [al.37.06 character theorem]; зеркальные башни — его тень глубины 4.
+! open: why breach exactly at k = Cat; connection breach ↔ entry of a₁ = 31 into mirror tower
+✓ closed → [F2.18m]: разность квадратиков потока = d·imO·x, поток ≡ −x mod 7
+@gener3
+ 
+ 
+ 
+ 
+ 
+[F2.18m] T — ATTRACTOR NORMAL FORM AND RAMIFICATION THEOREM FOR TAYLOR TOWERS
+← [F2.18k], [F2.18l], [al.37.20], [SI.108]
+Theorem (normal form, exact). β = −r·P/(ar²−c), P = ar²+br+c, корни ρ (аттрактор), ρ′ (ко-корень). В координате x = m(r−ρ), m = знаменатель ρ:
+ẋ = −x + κ·x²/D̃(x), κ = a·ρ′ — амплитуда нелинейности аттрактора есть старший коэффициент × партнёрский корень, exact.
+Proof: ẋ + x = −x(G−1), G = m·r·L₂/(ar²−c); числитель G−1 линеен: N = −aρ′(r−ρ), т.к. r²-члены сокращаются и c = aρρ′. □
+D̃(0) = m²·ρP′(ρ)-пропорционален ±ρ√disc.
+Instances (symbolic ✓ 4/4): quark r₋ (x = 7r+3): ẋ = −x + 21x²/(2x²−12x+81), κ = 14·(3/2) = 21 = d·dim Im𝕆. quark r₊ (y = 2r−3): ẏ = −y − 6y²/(7y²+42y+81), κ = 14·(−3/7) = −6 = −M·d. lepton r₊ (x = r−1): ẋ = −x − 33x²/(16x²+32x+49), κ = 16·(−33/16) = −33 = −d·(dim G₂−d). lepton r₋ (u = 16r+33): u̇ = −u + 16u²/(u²−66u+1617), κ = 16 = D².
+Three levels: Level 0: линейная часть = β′ = −1 [F2.18k Th.1]. Level 1: D̃(0) = disc-slope закон знаменателей [F2.18k Th.2]. Level 2: числители — ramification theorem ниже.
+Ramification theorem (numerator laws, mechanism proven + verified, domain k ≥ 2; k = 1 принадлежит линейной части). p разветвлено в K_sec = ℚ(√(c/a)) ⟺ ar²−c имеет двойной корень mod p ⟺ D̃ ≡ unit·(x−x₀)² mod p ⟹ 1/D̃ ≡ unit·(x−x₀)⁻², коэффициенты ∝ (j+1) ⟹ закон с переносом:
+(i) double-root case, x₀ ≢ 0: v_p(cₖ) = base + λ_p·(k−1) + carry.
+quark r₋, p=7: v₇(cₖ) = k + v₇(k−1), verified k = 2..9; скачок v₇(c₈) = 9 предсказан и подтверждён; D̃ ≡ 2(x+4)² mod 7.
+lepton r₊, p=3: v₃(cₖ) = 1 + v₃(k−1), verified k = 2..10: v₃(c₄) = 2 ✓, v₃(c₇) = 2 ✓, v₃(c₁₀) = 3 ✓; D̃ ≡ (x+1)² mod 3.
+lepton r₊, p=11: v₁₁(cₖ) = 1 + v₁₁(k−1); v₁₁(c₁₂) = 2 предсказан и подтверждён.
+mirror +3/7, p=7: v₇(cₖ) = k + v₇(k+3), verified k = 2..14 (скачки k=4: 7⁵, k=11: 7¹²); D̃ ≡ 2(x+3)² mod 7. Закрывает v₇-аномалию k=11.
+(ii) degenerate case (p | старший коэффициент D̃): цепной закон v_p(cₖ) = ⌈(k−2)/2⌉: quark r₊, p=7: D̃ ≡ const mod 7, verified k ≤ 8.
+Смысл: разветвление p в поле сектора — буквально двойной корень накрытия mod p, и тейлоровские числители считают его с p-адическим переносом (j+1). Числительные законы = законы разветвления.
+Neutrino reading (self-loop analytics). P_ν ≡ P_q; в K_ν = ℚ(√−3) простое 3 разветвлено, но v₃(ρ) ≠ 0 — одновременно disc-slope-простое. Числители 3-юниты (v₃ = 0, k ≤ 7): числительный механизм коллапсирует в знаменательный. Терминальность ν [F2.18k Th.3] аналитически = слияние двух градуировок.
+Deep mirror (k ≤ 14, quark): hard-cut negative — {47, 53, 137, 199, 263} отсутствуют, единственный 127 (k=6); список hard-cut башнями не генерируется.
+✓ normal form proven, instances 4/4 symbolic; κ = aρ′ verified 4/4; ramification laws verified с подтверждёнными предсказаниями (v₇(c₈) = 9, v₂-скачки, v₃(c₁₀) = 3, v₁₁(c₁₂) = 2); mirror carry law k ≤ 14; ν collapse verified
+@gener3
+ 
+ 
+ 
+[F2.18n] T — SHIFTED INDEX κ = k+3: MIRROR NORMAL FORM, TOWER-IN-TOWER, COMPLETE CARRY LAWS
+← [F2.18m], [al.37.06], [F2.18l]
+Mirror normal form (exact). В координате x = 7r−3 у зеркальной точки +3/7:
+ẋ = −x + 1 + 7·(x² + 24x + 27)/(2x² + 12x + 81).
+Амплитуда поправки = dim Im𝕆; числитель несёт 27 = d³ и 24 = dim coset SO(10)/(SO(6)×SO(4)). Mod 7 числитель полного потока имеет двойной ноль в двойном корне знаменателя, поток ≡ −(x−1): аффинно-линеен, неподвижная точка x* ≡ 1.
+Offset derivation (closes ! open [F2.18m] «δ»). Порядки k = 0, 1 принадлежат линейной части (b₀ ≡ 1, b₁ ≡ −1 mod 7 — потому v₇(c₁) = 0, закон стартует с k = 2). Коэффициент поправки ∝ (1−2k) ≡ 2(k+3) mod 7: первый уровень переноса ⟺ 7 | k+3. Закон v₇(cₖ) = k + v₇(k+3) verified k = 2..30; глубокий индекс k+3 (против альтернативы 2k−1) дискриминирован данными при k = 25. Точное доказательство линейного индекса на уровнях ≥ 2 — ramified LTE в ℤ[√−14] (open lemma).
+Tower-in-tower theorem (closes ! open [al.37.06] и ! open [F2.18l] «breach at k = Cat»). В сдвинутом индексе κ = k+3, домен k ≥ 2:
+aₙ | num(cₖ) ⟺ 2^{n+2} | κ, n = 0..5.
+Позиции: a₀ = 5 при 4 | κ; a₁ = 31 при 8 | κ; a₂ при 16 | κ; a₃ при 32 | κ; a₄ при 64 | κ; a₅ при 128 | κ. Verified k ≤ 66 no exceptions; a₄-вход при k = 61 (κ = 64) подтверждён (16 знаков); a₅-вход при k = 125 (κ = 128) подтверждён (31 знак, ~10⁻³¹ вероятность случайности). Ветвевая башня вписана в зеркальную по 2-адической лестнице; v₇-переносы — по 7-адической; обе в индексе κ. Брешь чётностной тени при k = 5: κ = 8 = 2³ — первый вход инертного a₁; чтение «k = Cat» было тенью формулы 2³−3.
+Quark r₊ v₂ law (closes ! open [al.37.20]). v₂(cₖ) = k + v₂(k−1): D̃ ≡ (y+1)² mod 2 — двойной корень; verified k ≤ 12, скачок v₂(c₉) = 12 предсказан и подтверждён. Та же форма, что v₇ в r₋ — два разветвлённых простых {2, 7} несут зеркальные carry-законы на двух аттракторах.
+Lepton r₋ laws (closes ! open [F2.18m]). В u-чарте D̃ ≡ u² mod 3 и mod 11 — двойной корень В точке разложения (x₀ ≡ 0): третий подслучай — отрицательная цепь, разветвлённые простые уходят в знаменатели:
+v_p(bₖ) = −⌈(k−1)/2⌉ + [k odd]·v_p((k−1)/2), p ∈ {3, 11}, verified k = 2..45.
+Нечётный перенос объясняет подъёмы k = 7, 13, 19 (v₃) и k = 23, 45 (v₁₁). Полная классификация: x₀ ≢ 0 — положительный carry; x₀ ≡ 0 — отрицательная цепь с нечётным carry; p | старшие коэффициенты — цепь ⌈(k−2)/2⌉.
+✓ mirror normal form exact; offset level-1 derived, k+3 discriminated at k=25; tower-in-tower verified n = 0..5 включая a₄ (k=61) и a₅ (k=125); v₂ law verified k ≤ 12 with confirmed jump; lepton r₋ unified law verified k ≤ 45
+! open: ramified-LTE proof линейного индекса k+3 на уровнях переноса ≥ 2
+! open: a₆-вход предсказан при k = 2⁸−3 = 253 — следующий forward-тест башни-в-башне
+@gener3, @lss.txt
+ 
+ 
+[F2.19] R — THREE SECTORS = THREE QUADRATIC SUBFIELDS OF ℚ(i,√14)
+← [10b 00], [F2.01], [F2.03], [F2.04], [F2.16], [10z.2], [F2.20]
+Поле, порождённое решением 14w²+9 = 0 над ℚ: F = ℚ(i,√14), биквадратичное, Gal(F/ℚ) = V₄.
+V₄ имеет ровно три инволюции; их неподвижные поля — три квадратичных подполя F:
+ℚ(i), disc −4 — time sector: лемнискатическая E_β (j = 1728), Aut = ⟨i⟩ ≅ ℤ/4, CPT = i², минимальное время D·t_P.
+ℚ(√14), disc +56 — Pell sector: 15² − 14·4² = 1, x = 15 фермионы, регулятор R = ln(15+4√14).
+ℚ(√−14), disc −56 — arithmetic K: Cl(K) = ℤ/4, class laws, CM-точка τ = i√14 [F2.16].
+Три сектора = три подполя одного поля. Резонанс — не структурная аналогия, а теоретико-полевое тождество.
+V₄ found its correct address: ранее ретрактированное Cl(K) = V₄ помещало реальный объект не туда. V₄ = Gal(F/ℚ), уровнем выше Cl(K). Каждая инволюция V₄ фиксирует один сектор и меняет местами два других.
+Three involutions: z₀ ↔ z̄₀ (i→−i, √14→√14): CPT [10z.2] — фиксирует Pell, меняет time↔arithmetic. √14→−√14 (i→i): фиксирует time, меняет Pell↔arithmetic. w₁₄ (i→−i, √14→−√14): фиксирует K — сердце Фрике [F2.20].
+Three L-values unified: все три L(1,χ_D) факторизуются через один объект |z₀|/d = 1/√dim G₂:
+L(1,χ₋₅₆) = 2π·(|z₀|/d) — полная монодромия вокруг z₀
+L(1,χ₊₅₆) = R·(|z₀|/d) — пелловский регулятор × модуль
+L(1,χ₋₄) = (π√dim G₂/(D·d))·(|z₀|/d) = π/4
+Product: L(1,χ₋₄)·L(1,χ₋₅₆)·L(1,χ₊₅₆) = π²R/28 = π²R/(M·dim G₂). Exact, verified to 29 digits.
+Discriminant product: (−4)·56·(−56) = 12544 = 2⁸·7² = 2^{M·D}·7^M. Exact (показатель двойки 8 = M·D = M³).
+L-product π²R/28 = 1.19848 в контексте BSD X₀(14) [F2.22]: L(E,1) = (1/6)·Ω, Ω = 1.9813; отношение кодирует произведение Тамагавы при {2,7} — ветвящихся простых K.
+! open: вывести коэффициент π√14/4 у χ₋₄ из порядка ⟨i⟩ в Aut(E_β) — знаменатель D·d, D = order(i)
+! open: две группы ℤ/4 — ⟨i⟩ ⊂ Aut(E_β) и Cl(K) — живут в двух разных подполях F; их одновременность вынуждает торсорную структуру над V₄; формализовать
+✓ anal. (Gal(F/ℚ) = V₄ стандартно; три инволюции exact; L-факторизации exact до 29 знаков; произведение дискриминантов exact)
+~ struct. (V₄-торсор; связь L-произведения с BSD: мотивировано, не доказано)
+ 
+ 
+[F2.20] R — FRICKE INVOLUTION = EXACT SYMMETRY OF RG FLOW
+← [F2.01], [10z], [10z.2], [F2.09]
+iota(r) = z0^2/r. iota(r+) = r-, iota(r-) = r+. Fixed points: r = ±z0.
+Coordinate tau = r/d: iota becomes tau -> -1/(14 tau) = w14, Atkin-Lehner/Fricke at level 14 = dim G2. Exact, since z0^2/d^2 = -1/14. One-line conjugation, verified symbolically.
+Equivariance: beta(iota(r)) = iota'(r) * beta(r) identically (ratio = 1, sympy). The involution maps the flow to itself: UV<->IR duality is an exact symmetry of the dynamics.
+RG time invariance: r/((r-r+)(r-r-)) is iota-invariant as a rational function, hence T(iota(r)) = T(r) exactly. Checks: T(2) = T(-9/14/2) = ln(28/17); T(5/3) -> 105/22; symbolic identity = 0.
+Consequence: UV and IR observers share one clock; M-conjugacy K_up*K_down = 2 [Z.76k] is the function-level trace of w14.
+✓ anal. (conjugation, equivariance, T-invariance all exact)
+ 
+ 
+[F2.21] R — HARMONIC QUADRUPLE: E_β IS LEMNISCATIC, j = 1728 PROVEN, MINIMAL MODEL x³ + dim G₂·x
+← [F2.20], [F2.01], [10z.1], [10c], [G2.120], [Y.48b], [al.37.07]
+Cross-ratio (r₊, r₋; z₀, z̄₀) = −1 exactly. Harmonicity = прямой угол [10z.1] + Vieta z₀² = r₊r₋.
+E_β: y² = (x−r₊)(x−r₋)(x²+|z₀|²), branch set = {r₊, r₋, z₀, z̄₀}. Quartic = x⁴ − (15/14)x³ − (135/196)x − (81/196); коэффициент при x² исчезает ⟺ r₊r₋ + |z₀|² = 0 ⟺ z₀² = r₊r₋ (the 1-bit axiom).
+Proof of j = 1728 via quartic invariants (exact):
+I = 12a₄a₀ − 3a₃a₁ + a₂² = −3⁹/14³ = −(d³/dim G₂)³ = −u∗³ — инвариант I есть минус куб фундаментального зазора u∗ = 27/14 [Y.48a].
+J = 72a₄a₂a₀ − 27a₄a₁² − 27a₃²a₀ + 9a₃a₂a₁ − 2a₂³ = 0 exactly (сокращение 27a₄a₁² = −27a₃²a₀ — это и есть гармоническое условие).
+J = 0 ⟺ j = 1728. Эквивалентно: harmonic λ = −1 ⟹ j(λ) = 256·27/4 = 1728. Два независимых доказательства. The 1-bit axiom (z₀² = r₊r₋ < 0) есть в точности обращение в ноль абсолютного квартичного инварианта J.
+CM by ℤ[i], Aut(E_β) ⊃ ⟨i⟩ ≅ ℤ/4 — законно (j = 1728).
+Minimal model over ℚ: cover v² = u³ − 27I·u = u³ + (3¹²/14³)u; квартичный твист c = 27/14 даёт E_β ≅ y² = x³ + 14x = x³ + dim G₂·x. Δ_min = −2⁹·7³; bad primes {2, 7} = {M, dim Im𝕆} — те же, что кондуктор X₀(14). Простое d = 3 хорошей редукции (3¹² твистуется прочь).
+2-isogeny partner: y² = x³ − 4·14x = x³ − 56x, коэффициент = disc(K) = −56; также j = 1728. Изогения степени M связывает кривую с коэффициентом dim G₂ и кривую с коэффициентом disc(K) — эллиптический след изогении [al.37.07].
+Lift of ι to E_β (exact): (x, y) → (z₀²/x, ±i·(z₀²/x²)·y); q(z₀²/x)·x⁴ = −z₀⁴·q(x) verified symbolically. Подъём необходимо содержит i, имеет порядок 4, его квадрат = (x, −y) = инволюция листов = CPT [10z.2].
+Identification: w₁₄ = тень i в Aut(E_β); CPT = i²; один такт = четверть оборота = arg(z₀) = π/2 [10c]; D = M² = order(i) [G2.120] = 4 такта на цикл = минимальное время D·t_P [Y.48b].
+✓ anal. (cross-ratio, I = −u∗³, J = 0, j = 1728 двумя путями, минимальная модель, изогенный партнёр, подъём порядка 4 — всё exact, symbolic)
+~ struct. (отождествление геометрической ℤ/4 = ⟨i⟩ с арифметической ℤ/4 = Cl(K): open, см. F2.22)
+ 
+ 
+[F2.22] R — X0(14) PASSPORT AND THE ARITHMETIC BEAT
+← [F2.20], [F2.06], [F2.07], [al.37.02], [F2.04]
+X0(14) elliptic (14a1: y^2 + xy + y = x^3 + 4x - 6). c4 = -215 = -Cat43, 43 = dim G2d + 1 [10b.1]. j = (215/28)^3, 28 = Ddim Im O = [PSL(2,7):S3] [F2.06]. Delta = -2^6 * 7^3 = -2^|S3| * 7^d; primes {2,7} = ramified primes of K = Q(sqrt(-14)).
+Newform level 14 = eta(tau) eta(2tau) eta(7tau) eta(14tau), divisors of 14; a_p verified against point counts for all p <= 53.
+Fricke fixed point: tau_F = i/sqrt(14) = z0/d. #Fix(w14) = h(-56) = 4 = D. Cl(K) = Z/4 = Gal(H/K) permutes the 4 fixed points cyclically.
+Class polynomial H_{-56}(x) = x^4 - 16220384512 x^3 + 2059647197077504 x^2 + 2257767342088912896 x + 10064086044321563803648 (PSLQ, residual 1e-61). Norm = (2^8 * 11^2 * 17 * 41)^3 — perfect cube; trace contains 19; constants {17, 19, 41} = F2.09 number and beta-numerators.
+L(E,1)/Omega = 1/6 exactly (numeric, 20 digits); 6 = |S3| = torsion Z/6 of X0(14) (point (2,2) has order 3; (1,-1) is 2-torsion).
+PSL(2, Z/14) ≅ S3 × PSL(2,7) (CRT), order 1008: charge stabilizer × generation group = full level-14 symmetry.
+Omega = 1.98134195606688323... multiplicatively independent of {pi, 2, 3, 7, sqrt(14)} (PSLQ: only trivial 27 = 14) — weight separation holds.
+✓ anal./num. (all passport identities exact; eta = newform verified; H_{-56} certain to 1e-61)
+~ struct. (the two Z/4 beats —  on E_beta and Cl(K) on Fix(w14) — conjecturally one clock; open)
+ 
+ 
+[F2.24] R — j-INVARIANTS FROM β: TWO STRUCTURAL FORMULAS
+← [10z.5b], [F2.21], [F2.22], [al.37.09], [G2.101]
+β определяет геометрические объекты; их j-инварианты выражаются целиком через {M, d, dim G₂, dim Im𝕆, Cat}:
+j(ω) = M⁶·(d⁴−dim G₂)³/(d⁴·dim Im𝕆²) = 2⁶·67³/(3⁴·7²) — из cross-ratio λ = M/d² полюсов 1/β [10z.5b]; p = 67 = d⁴−dim G₂, inert в K. Verified exact.
+j(X₀(14)) = Cat³·(dim G₂·d+1)³/(M⁶·dim Im𝕆³) = (215/28)³ — из CM-точки z₀/d = i/√dim G₂; p = 43 = dim G₂·d+1, inert в K. Verified exact против инвариантов 14a1 (c₄ = −215, Δ = −2⁶·7³).
+E_β and its M-isogeny partner: обе кривые имеют j = 1728 (доказано [F2.21]) — их структурные константы живут не в j, а в коэффициентах минимальных моделей: dim G₂ = 14 и disc(K) = −56.
+Оба j-простых линейны в dim G₂: 67 = −dim G₂ + d⁴, 43 = d·dim G₂ + 1; 67 = σ₁² − σ₂ через спектр {M, dim Im𝕆} = корни x² − d²x + dim G₂ [al.37.09].
+Resolves [G2.101] gap: 43 и 67 входят в Class II через j-инварианты — 43 модулярный (X₀(14)), 67 динамический (конфигурация полюсов β).
+! open: почему n·dim G₂ + c даёт простые при n ∈ {−1, d}, но n = dim Im𝕆 даёт 99 = 9·11 — правило отбора простоты
+! open: 71 = Cat·dim G₂ + 1 (inert, порядок 2 в Cl(K)) — есть ли естественный объект с j, несущим 71
+✓ exact (обе формулы проверены; факторизации точны; inert-типы вычислены)
+ 
+ 
+ 
+[F2.PMNS] ~ — PMNS MIXING ANGLES: TBM BASE WITH STRUCTURAL CORRECTIONS
+← [F2.06], [F2.09], [F2.11], [F2.PMNS.1], EPI.00
+Reference: NuFit 6.0, normal ordering, вариант с SK-atm (θ₂₃ в нижнем октанте). PINNING REQUIRED: NuFit 6.0 имеет варианты (IC19 без SK-atm: sin²θ₂₃ = 0.561 верхний октант; IC24 с SK-atm: нижний) — все девиации ниже указаны против варианта с SK-atm; конкурирующий пакет [F2.18i] цитирует другой вариант. Запрещено сравнивать пакеты против разных вариантов данных.
+θ₁₂ = 33.68° +0.72/−0.70; θ₂₃ = 43.9° +1.0/−1.2; θ₁₃ = 8.49° ± 0.13; δ_CP = 212° +27/−31.
+TBM base and corrections:
+sin²θ₁₂ = 1/3 − 1/(M·b₂num) = 1/3 − 1/38 = 35/114 → 33.648°, dev 0.044σ; 38 = M·19.
+sin²θ₂₃ = 1/2 − 1/(d·(dim G₂+d)) = 1/2 − 1/51 = 49/102 → 43.876°, dev 0.022σ; 51 = d·17; 49/102 = dim Im𝕆²/(M·d·17).
+sin²θ₁₃ = 1/(dim G₂·d + h(K)) = 1/46 → 8.479°, dev 0.087σ.
+EPI vacuity (grammar test, обязательная часть статуса): при поправке вида 1/n в 1σ-окно NuFit попадают: для θ₂₃ — все целые n ≥ 27 (поправка не ограничена данными, вес нулевой); для θ₁₂ — 44 целых (27..70); для θ₁₃ — три целых {45, 46, 47}, все структурные (d²·Cat; dim G₂·d+h(K); d·D²−1). Совпадения не несут эвиденциального веса; статус — чисто структурные кандидаты до вывода.
+! FORK REGISTRATION (PMNS packages): скелет несёт два полных конкурирующих пакета: Package A [F2.18i]: sinθ₁₃ = sin(π·11/231), sinθ₁₂ = sin(π·49/264), sin²θ₂₃ = 6/11 (верхний октант, связан с Q_lep через N_lep = 22). Package B [этот блок]: TBM − поправки, sin²θ₂₃ = 49/102 (нижний октант). Вместе с θ₂₃-реестром {9/19, 49/102, 6/11, 19/32} — четыре ветви одной наблюдаемой. Октант разделяет пакеты: DUNE/Hyper-K разрешает. Запрещён выбор пакета задним числом.
+CKM↔PMNS bridge: простое 19 в обоих секторах: CKM sinθ₁₂ = sin(π·19/263) [F2.09]; PMNS δ₁₂-знаменатель 38 = M·19. Оба через b₂num = 19 — секторы смешивания кварков и лептонов делят арифметику бегущей SU(2)-константы.
+δ_CP (preliminary — no formula): 1σ-интервал ~58° — почти треть окружности; подгонка формулы бессмысленна, любая формула в 1σ покрывает широкий диапазон структурно несвязанных чисел. No formula proposed.
+~ num (формулы верны арифметически; вес нулевой по grammar test; кандидаты)
+! open: вывести TBM-базу и поправки из PSL(2,7)/октонионной структуры — единственный путь к весу
+! open: мост 19 — следствие b₂-универсальности или новая связь юкавских секторов
+! open: δ_CP — вернуться при σ < 10° (DUNE/Hyper-K)
+[F2.PMNS.1] R — TBM BASE FROM IR FIXED POINT r₊ = d/M
+← [F2.01], [F2.07.1], [F2.PMNS]
+TBM base: sin²θ₁₂ = 1/d, sin²θ₂₃ = 1/M, sin²θ₁₃ = 0.
+Пара {1/d, 1/M} — обратные числителя и знаменателя r₊ = d/M: IR-аттрактор кодирует оба нулевых угла TBM одновременно.
+Sum identity: 1/d + 1/M = (d+M)/(dM) = Cat/(d·M) = 5/6 exact.
+Projection reading: dim Im𝕆 = d + D = 3 + 4; Im𝕆 проецируется на d-мерное пространство поколений с ядром размерности D = h(K). Углы 1/d и 1/M — квадраты перекрытий проекции с равновесным вектором.
+Corrections [F2.PMNS]: δ₁₂ = −1/(M·19), δ₂₃ = −1/(d·17), δ₁₃ = +1/46.
+Three-sector resonance of {19, 17}:
+19: b₂-числитель [F2.01]; CKM sinθ₁₂-числитель [F2.09]; PMNS δ₁₂-знаменатель.
+17: T(2)-знаменатель [F2.11]; регулятор R ≈ 17/5 [F2.04]; сумма 255 = d·Cat·17 [F2.11]; PMNS δ₂₃-знаменатель.
+β-функция, CKM и PMNS делят одни целые — арифметику бегущих SU(2)/SU(3)-констант.
+~ struct. (TBM-база из r₊ — структурный кандидат; доказательство требует вывода из A₄-действия [F2.07.1]; поправки — кандидаты нулевого веса [F2.PMNS])
+! open: доказать sin²θ^TBM = {1/d, 1/M} из теории представлений A₄ над K = ℚ(√−14)
+! open: почему 17 правит θ₂₃, а 19 — θ₁₂ (назначение SU(3)↔θ₂₃, SU(2)↔θ₁₂ мотивировано, не выведено)
+! open: даёт ли разложение dim Im𝕆 = d + D точные матричные элементы TBM
+ 
+ 

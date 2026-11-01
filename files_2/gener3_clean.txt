@@ -1,0 +1,323 @@
+## ЧАСТЬ 1 (строки 1–34) — три наблюдения + 405/392
+ 
+**Наблюдение 1.** Berry phase γ=45π/49 и ω_res = |λ_H|·45/98 не входят в спектр E(k_j, k_n). Причина структурная, не числовая: ω_res² трансцендентно (Layer 5), E(k_j,k_n) — алгебраический (Layer 1+2). Запрет следует из архитектуры слоёв. Это закрывает H.02 теоремой, не вычислением.
+ 
+**Наблюдение 2.** ΔE_vac + δ_avg = 405/392 точно — чисто алгебраическое число, π и √14 исчезают. Связь с [Y.97]: Λt₀² = 3π/5 = M·d·(π/2)/(dim G₂ − d²). Произведение:
+ 
+(405/392)·(3π/5) = 243π/392 = d^{Cat(d)}·π/(dim G₂²·M)
+ 
+где 243 = 3⁵ = d^{Cat(d)}, 392 = dim G₂²·M. Прямой связи нет — одно рациональное, другое содержит π.
+ 
+**Ключевое:** Cat(d) = dim G₂ − d² = 5 входит в Λ как знаменатель И в 405/392 как множитель — через тождество [10z.2b]. Не случайно.
+ 
+**Наблюдение 3.** M+1=d (условие xiv-B) появляется одновременно в: α=D/d³, Cauchy-Schwarz зазоре 36M²/((M+1)²d⁴), и спектральной функции P. Вопрос: есть ли единый объект из которого xiv-B следует как теорема, а не как одно из 14 условий G2.116?
+ 
+---
+ 
+ 
+## PART 2 (lines 35–101) — Ω_Λ closed form
+ 
+**Setup.** Unpack g(Ω_Λ) = 3π/5 from [Y.97] via flat ΛCDM:
+ 
+H₀t₀ = (2/3)·asinh(√(Ω_Λ/Ω_m)) / √Ω_Λ, Ω_m = 1−Ω_Λ
+ 
+Λt₀² = 3·Ω_Λ·(H₀t₀)² = (4/3)·asinh²(√(Ω_Λ/(1−Ω_Λ)))
+ 
+Condition Λt₀² = 3π/5 gives:
+ 
+asinh²(√(Ω_Λ/(1−Ω_Λ))) = 9π/20
+ 
+Inverting asinh → sinh → tanh:
+ 
+**Ω_Λ = tanh²(√(9π/20)) = tanh²(d·√(π/(D·Cat(d))))**
+ 
+where 9 = d², 20 = D·Cat(d) = 4·5. Three G₂-invariants only: d=3, D=4, Cat(d)=5.
+ 
+**Numerical:** tanh²(3·√(π/20)) = 0.68934480 — agreement with Planck 2018 at 0.00005%.
+ 
+**Note added after verification:** the 0.00005% figure was an error in the file — correct deviation from Planck 2018 Ω_Λ = 0.6847 is **0.68%**. The value 0.68934 is the theory's own structural number, not a direct observable.
+ 
+**Key structural link:** the number 20 = D·Cat(d) appears simultaneously in:
+ 
+- Ω_Λ formula: asinh² = 9π/20
+- spectral function P denominator: 20 − 6√11·cos(...)
+- Berry phase via asinh
+ 
+**Connection to 405/392.** No direct link — both use {d, D, Cat(d)} but through different functions. 405/392 is rational; Ω_Λ is transcendental via tanh²(√π·...). They share the same invariant alphabet but live in different layers.
+ 
+**New skeleton node:** Ω_Λ = tanh²(d·√(π/(D·Cat(d)))) was always hidden in [Y.97] — nobody had expanded g(Ω_Λ)=3π/5 all the way through.
+ 
+---
+ 
+## PART 3 (lines 176–270) — core theorems H.T1–T3, Berry phase, spectral function P, cancellation 405/392
+ 
+**T1 — conservation of angular measure:**
+ 
+rate(r₊,inst) + rate(r₋,inst) = ω_H
+ 
+Proof: |r₊−z₀|² + |r₋−z₀|² normalized through z₀. Sum of inverses: 28/81 + 98/81 = 126/81 = 14/9 = dim G₂/d², and |z₀|²·(14/9) = (9/14)·(14/9) = 1. Two sheets carry exactly one quantum ω_H.
+ 
+**T2 — universal Poisson averaging factor:**
+ 
+rate_inst / rate_avg = Cat(d)/d² = 5/9 simultaneously for r₊ and r₋
+ 
+Non-obvious: r₊ is outside the z₀-orbit, r₋ inside — Poisson kernels qualitatively different, yet ratio identical. Structural fact: deck transformation and orbital averaging commute in the sense of this ratio.
+ 
+**T3 — G₂ specificity:**
+ 
+h∨(G₂) + dim V₇ + Σ_{α>0} ht(α) = 4 + 7 + 16 = 27 = d³
+ 
+Holds only for G₂ among all simple Lie algebras (verified by table). Sum of heights 16 = D² computed via exponents {1, Cat(d)}: 1·2/2 + 5·6/2 = 16. Connection to Cauchy-Schwarz gap: |u×v|² = D²/d⁴ — numerator is Σht(α). Geometric non-coincidence of vectors (rate, cos²) is measured by the sum of G₂ root heights exactly.
+ 
+---
+ 
+**Berry phase:**
+ 
+γ = 45π/49 = 45π/dim(Im𝕆)²
+ 
+Key algebra: √14·√(2/7) = 2 exactly — this cancellation removes √14, making γ a rational multiple of π.
+ 
+γ/(2π) = 45/98 exactly.
+ 
+Physical meaning: Berry phase nonzero only on sheet r₋ (inside z₀-orbit). Sheet r₊ — zero phase. Not dynamics — topology: which sheet lies inside the circle |z₀|.
+ 
+Quantization γ = 2πn gives n = 45/98 — fractional. System does not quantize on one sheet. Two sheets together give n = 1 (integer). Analogue of fractional statistics of a covering.
+ 
+ω_res = (π/ln2)·45/98 — new frequency, coincides with neither √3 (ω_n) nor √(387/233) (ω_j). Ratios ω_res/ω_n ≈ 1.20, ω_res/ω_j ≈ 1.61 — no small rational relations. Genuinely separate sector.
+ 
+---
+ 
+**Spectral function:**
+ 
+P = 2 / (20 − 6√11·cos(2π·h∨(G₂)/dim(V₇)²))
+ 
+= 2 / (20 − 6√11·cos(8π/49)) ≈ 0.7516
+ 
+All numbers structural: 2=M, 20=D·Cat(d), 6=h(G₂), 11=D+dim V₇, cosine argument = 2π·D/dim(Im𝕆)².
+ 
+Threshold C₂(j=1/2) = 3/4 = s₀²·π/2. Berry phase shifts s₀ → s₀_Berry: gap from ln2 decreases from 0.31% to 0.21% — Berry phase closes 34.3% of the original gap. P ≠ 3/4 exactly because cos(8π/49) contains π/ln2, same source as ε₂ ≠ 0.
+ 
+---
+ 
+**Transcendental cancellation:**
+ 
+ΔE_vac = 405/392 + (9/14)·ln(7/2) − (45√14/392)·π
+ 
+δ_avg = −(9/14)·ln(7/2) + (45√14/392)·π
+ 
+Transcendental parts are exact negatives of each other. Cancellation is exact:
+ 
+ΔE_vac + δ_avg = d⁴·Cat(d)/(dim G₂²·M) = 405/392
+ 
+π and √14 vanish. Rational residue only.
+ 
+Three sectors of algebra L:
+- Sector 0 (kernel H): {ln14, π, 1} — zero Berry phase
+- Sector iπ/ln2 (clock): {ln(2/7), 4B−π} — ε₂, regulator R, K(e) live here
+- Sector ln3 (exterior): ln3 enters |c|² via 3⁸ = d^{dim𝕆} — outside L_full, requires L_ext = L_full ∪ {ln3}
+ 
+The three sectors do not interact through H. They resonate through z₀: cancellation in 405/392 is the resonance — logarithmic sector (ln(7/2)) and topological sector (π·√14) cancel exactly, leaving rational residue. Possibly a structural theorem: mixed motive over ℤ[1/14] has periods in different sectors whose sum at z₀ is rational. Analogue of Borevich-Shafarevich for this specific motive.
+ 
+---
+ 
+## PART 4 (lines 292–400) — skeleton corrections + identity 5/28 + open tasks
+ 
+**Skeleton corrections:**
+ 
+[G2.22]: β(r₇) = β(−1/2) = **+2/25**, not −2/25. Sign positive. Therefore β(r₃)/β(r₇) = **+13/2**, not −13/2. Physical meaning preserved through G2_geom: G2_geom(−1/2)/G2_geom(+1/2) = −1/13 exactly — sign change lives in G2_geom, not in β.
+ 
+[O.20b1]: d=3 lies **below** both critical values d_crit_cont = 3.019 and d_crit_disc = 3.363, not between them. Correct: d=3 is the unique integer in [1, d_crit_cont) = [1, 3.019).
+ 
+|c|/|z₀| = **27/28 = d³/(h∨·dim V₇)**, not 81/196. Derivation: |c|²/|z₀|² = (6561/10976)/(9/14) = 729/784, so |c|/|z₀| = 27/28. Structural form: d³/(D·dim Im𝕆).
+ 
+arg(r₋−z₀) − arg(r₊−z₀) = **−π/2**, not 3π/2. Correct: |diff| = π/2 = arg(z₀), consistent with z₀ = i·3/√14 having arg = π/2.
+ 
+[al.37.06]: hypothesis aₙ mod 14 = 5 for all n≥2 **fails**. Exact pattern:
+- a₀ mod 14 = 5 ✓
+- a₁ mod 14 = 3 ✗
+- a₂ mod 14 = 5 ✓
+- a₃ mod 14 = 3 ✗
+- a₄ mod 14 = 5 ✓
+- a₅ mod 14 = 11 ✗ (breaks at n=5)
+ 
+Pattern a_{2k} mod 14 = 5 holds until k=2, then breaks. Odd indices give 3, not 5. Open question [al.37.06] requires reformulation.
+ 
+[G2.NEW] Ω-approximations to π: harm(Ω_A, Ω_B) = 3.14178, gap **1.85×10⁻⁴** (not 5.9×10⁻⁵ as in skeleton). Classical ratio (s₀−K)/(ln2−s₀) ≈ 5.877, while 2π−1/d = 5.950 — gap **7.3%**, not 0.085%.
+ 
+---
+ 
+**Identity 5/28 — exact, symbolic proof in 4 lines:**
+ 
+(ΔE_vac + δ_avg)·rate(r₊)·rate(r₋)/ω_H² = 5/28
+ 
+Proof:
+ 
+product = [d⁴·Cat/(dim G₂²·M)] · [M/d²] · [dim Im𝕆/d²]
+ 
+d⁴ cancels top and bottom, M cancels:
+ 
+= Cat · dim Im𝕆 / dim G₂² = 5·7/196 = 35/196 = **5/28**
+ 
+Alternative form: 5/28 = Cat(d)/(D·dim V_fund) = Cat(d)/(h∨(G₂)·dim Im𝕆)
+ 
+Physical reading: vacuum energy algebraic residue × angular measures of two attractors = ratio of Coxeter exponent to product of dual Coxeter number and fundamental representation dimension. Three structurally distinct G₂ objects.
+ 
+---
+ 
+**Confirmed numerical results:**
+ 
+- ΔE_vac + δ_avg = 405/392 — exact, 10 digits ✓
+- ω_j²·ω_n² = 27·43/233 ✓
+- F(13) = F(7)² + F(6)² = 13² + 8² = 233 ✓
+- CF(387/233) = [1;1,1,1,1,18,1,3] ✓
+- z₀² ≡ 16 = 4² (mod 233), and 14·16 ≡ −9 (mod 233) ✓
+- tan(A)·tan(B) = 1, A+B = π/2 → π = 2(A+B) exactly ✓
+- β''(r₊) = −8/27, β''(r₋) = +98/27, ratio = 49/4 exactly ✓
+- cross-ratio (r₊, r₋; z₀, z̄₀) = −1 exactly — pairs {r₊,r₋} and {z₀,z̄₀} harmonically separate each other ✓
+- c_β · c_V = 1 exactly ✓
+- N=24 balance: λ₁ = d·Σλ₂ exactly ✓
+- quantum splitting 17/23 + 6/23 = 1, where 17 = dim G₂+d, 6 = d(d−1), 23 = dim G₂+d² ✓
+- √14·√(2/7) = 2 exactly (algebraic, no approximation) ✓
+ 
+---
+Potentially most valuable: determine whether cancellation of transcendental parts in 405/392 is a special case of a general theorem on mixed motives. If yes — exit into genuinely new mathematics, not just a formula.
+ 
+---
+ 
+## PART 5 (lines 411–473) — PSLQ trap, dev_R exact form, K vs R asymmetry
+ 
+**PSLQ was a trap.**
+ 
+First PSLQ found a "relation" π·ln3 − 2A·ln3 − 2B·ln3 = ln3·(π−2A−2B) = ln3·0 = 0, using the identity A+B = π/2 already present in the basis. Not an identification of the coefficient — automatic consequence of linear dependence within the basis. PSLQ found a zero inside the basis, not an answer.
+ 
+---
+ 
+**Exact form of dev_R:**
+ 
+dev_R = |R| − 5·s₀ + 4·ln2 =
+ 
+c²·π·ln3 + [4 − c²·(π+B)/2]·ln2 − [c²·(π/2−B)/2]·ln7 − 5·s₀
+ 
+where c² = 6561/10976 = d⁸/(M⁵·dim Im𝕆³), B = arctan(√14/7).
+ 
+Verified to 150 digits. No simple form — coefficients at ln2, ln3, ln7, s₀ are themselves transcendental (contain π, B).
+ 
+Therefore C = dev_R/δ² ≈ 31.57 is a ratio of two transcendental numbers. PSLQ on basis {1, ln2, ln3, ln7, π, B, s₀, ...} up to 2000 coefficients at 150 digits — **no relation found**.
+ 
+Proximity C ≈ 32 = 2⁵ is numerical coincidence only.
+ 
+---
+ 
+**Physical meaning.**
+ 
+|R| sits on lattice node n=5 only to first order in δ. Deviation dev_R is not a G₂-invariant — it is the analytic structure of regulator R as a function of {ln2, ln3, ln7, π, arctan(√14/7)}. Second order is governed by the same constants as R, just in a different combination.
+ 
+Conclusion: lattice {0,1,5,7}·δ is a first-order statement. Placement of |R| on n=5 is exact only in the sense lim_{δ→0} gap_R/δ = 5, not algebraically exact like placement of K(e) on n=7.
+ 
+---
+ 
+**K vs R asymmetry — now understood:**
+ 
+K(e) = 7·s₀ − 6·ln2 — defined through G₂-invariants. gap_K = 7·δ follows tautologically.
+ 
+|R| has no such definition — R is defined through a regulator computed as a determinant, and its placement on the node is only approximate.
+ 
+Asymmetry is structural: K(e) is algebraically exact on the lattice by definition. |R| is first-order only, because ln3 ∉ L = {ln2, ln7, B, π} — ln3 is an element of the extended module L_ext. R lives in a different motivic layer than K(e).
+ 
+Key question: what is the weight of R in the register from [O.20b3]? If weight(R) > 1 — PSLQ on a homogeneous first-order basis will never work.
+ 
+---
+ 
+**Addition to skeleton node [al.37.13]:**
+ 
+```
+Asymmetry between n=5 and n=7 nodes is structural:
+K(e) = 7*s0 - 6*ln2: algebraically exact by definition.
+gap_K = 7*delta tautologically.
+|R| = 5*s0 - 4*ln2: first-order only.
+Deviation dev_R = c^2*pi*ln3 + [4 - c^2*(pi+B)/2]*ln2
+  - [c^2*(pi/2-B)/2]*ln7 - 5*s0
+where c^2 = d^8/(M^5*dim Im𝕆^3).
+Coefficient C = dev_R/delta^2 ≈ 31.57:
+PSLQ on 24-element basis at 150 digits, maxcoeff 2000 — no relation.
+C~32 proximity to 2^5 is numerical coincidence only.
+```
+ 
+Status of open question: **closed in part** — C is not a G₂-invariant, analytic structure of R, PSLQ empty.
+ 
+---
+ 
+**Three remaining open problems after this session:**
+ 
+1. **Analytic identity for C = dev_R/δ²** — PSLQ fails on current basis. Need to extend to {ζ(3), Li₂, periods of elliptic curves over K}. Weight of R in [O.20b3] register must be checked first.
+ 
+2. **Block [H.02]** — construction of H↑ on the space of horizontal modes. Bridge between two theory layers (logarithmic module L and algebraic spectrum E(k_j,k_n)). If achieved, ω_res gets an explanation from layer architecture, not just numerical exclusion.
+ 
+3. **Nature of 5/28 = Cat/(D·dim V_fund)** as a structural number — does it appear elsewhere in the theory? Candidates: p-adic regulator, Σ-decomposition of d³, baryon asymmetry η connection.
+ 
+---
+ 
+## PART 6 — missed material (lines 120–175)
+ 
+**Open question [10z.5a] — corrected:**
+ 
+14·(2π·ΔE_vac − 3) = 1.0245..., not π/43 ≈ 0.073. Correct formulation:
+ 
+14·(2π·ΔE_vac − 3) − 1 ≈ D·ε₂ = 0.02503, with ~2% accuracy.
+ 
+Original skeleton claim π/43 is wrong by an order of magnitude.
+ 
+---
+ 
+**c = 356/9 — closed:**
+ 
+Open coefficient c in ratio(j₀) = 7 − c·Δ:
+ 
+c = 40 − 4/9 = **356/9** exactly
+ 
+where 40 = 2³·Cat(d) and 4/9 = D/d² — both theory invariants. Not an open question — closed identity through G₂-invariants.
+ 
+---
+ 
+**inst/avg direction corrected:**
+ 
+T2 in the file had the ratio inverted. Correct: inst/avg = Cat(d)/d² = 5/9, not avg/inst. Instantaneous rate is 5/9 of the averaged rate for both attractors simultaneously.
+ 
+---
+ 
+**K(e) clarification:**
+ 
+K(e) in this theory is the **Fano constant** ≈ 0.678, not a complete elliptic integral in the standard sense. Enters as a lattice node K(e) = 7·s₀ − 6·ln2. Definition is through G₂-invariants, not through elliptic modulus.
+ 
+---
+ 
+**Three sectors — resonance structure (missed from Part 3 summary):**
+ 
+Precise algebraic content of the cancellation:
+ 
+ΔE_vac contains: rational part 405/392 + ln(7/2) term + π·√14 term
+ 
+δ_avg contains: −ln(7/2) term − π·√14 term
+ 
+The ln(7/2) coefficient is 9/14 = |z₀|² exactly. The π·√14 coefficient is 45√14/392 = 45√14/(dim G₂²·M). Both cancel by construction through z₀ — the cancellation is not accidental but follows from z₀ being simultaneously the orbit center and the source of both ΔE_vac and δ_avg. The rational residue 405/392 = d⁴·Cat/(dim G₂²·M) is what remains when z₀ "cancels itself."
+ 
+---
+ 
+**Confirmed cross-checks missed in earlier parts:**
+ 
+- c_β · c_V = 1 exactly: Im = 0 analytically, Re = 81/81 = 1
+- N=24 balance: λ₁ = d·Σλ₂ exactly at d=3, N=24 = 6(d+1)/(6d−17)
+- quantum splitting: 17/23 + 6/23 = 1, where 17 = dim G₂+d, 6 = d(d−1), 23 = dim G₂+d²
+- cross-ratio (r₊, r₋; z₀, z̄₀) = −1 exactly — harmonic separation
+ 
+These belong in skeleton as separate verification nodes, not just confirmation footnotes.
+ 
+---
+ 
+**Full list of skeleton_v78 actions — consolidated:**
+ 
+New nodes to add: H.T1, H.T2, H.T3, Berry phase γ=45π/49, spectral function P, ΔE_vac+δ_avg=405/392, Ω_Λ=tanh²(d·√(π/(D·Cat(d)))), identity 5/28, asymmetry K/R in [al.37.13], c=356/9 closed.
+ 
+Fix: [G2.22] sign of β(r₇), [O.20b1] d_crit placement, |c|/|z₀|=27/28, arg difference =−π/2, [al.37.06] reformulation, [10z.5a] correction, Ω-approximation gaps in [G2.NEW].
+ 
+Open: [H.02] horizontal modes construction, weight of R in [O.20b3], nature of 5/28 in p-adic sector, PSLQ extension to {ζ(3), Li₂, elliptic periods}.

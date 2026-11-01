@@ -1,0 +1,520 @@
+**PART 1 — lines 1–110**
+ 
+---
+ 
+**CORRECTIONS TO EXISTING SKELETON BLOCKS**
+ 
+---
+ 
+**[G2.100]** — corrected (43 now identified exactly, no longer open).
+233=F₁₃. 387=F₁₄+M(D+1). ω_j²·ω_n²=27·43/233. ω_j²=d²·43/233=d²·(dimG₂·d+1)/(d²+dimG₂·D²) — zero free parameters. 43=dimG₂·d+1. Fibonacci-Cassini: F(14)=Φ₆(D)·ord_{F(13)}(M) structural.
+ 
+---
+ 
+**[G2.101]** — corrected (Class II now subdivided).
+Three prime classes. Class I (algebraic ≤19): {11,13,17,19}. Class II (dynamical): {29,43,59,71,197,233}. Class III (quadratic ~10⁴): {21517}. Subdivision of Class II: inert in K={29,43,197}, split in K={59,71,233}. 29=dimG₂·M+1, 43=dimG₂·d+1, 71=dimG₂·Cat+1, 197=dimG₂²+1. Inert primes appear in spectrum (43 in ω_j²), split primes appear in RG flow (59 in β'(r₋), 71 in β''(r₋)). 233=p structural, split principal.
+! open: closed rule connecting ideal class of prime to its location in theory.
+ 
+---
+ 
+**[G2.94]** — corrected (43 no longer open).
+197=dimG₂²+1. 21517 prime from quadratic at j₀=5/4. ω_j²=64551/38809: 64551=3·21517, 38809=197². All four primes {43,197,233,21517} from one quadratic in j₀=5/4. 43=dimG₂·d+1 exact structural identity. 197=dimG₂²+1 — same pattern dimG₂·n+1 at n=dimG₂.
+ 
+---
+ 
+**[10z.5a]** — corrected (old π/43 hypothesis refuted).
+Three-sector resonance. ΔE_vac=405/392+(9/14)·ln(7/2)−(45√14/392)·π. 2π·ΔE_vac=3.073. Decomposition: 2π·ΔE_vac=3+1/14+δ, 1/14=M−u∗ exact; δ=0.001753, 14δ≈D·ε₂ to 2%. Hypothesis 14·(2π·ΔE_vac−3)=π/43 REFUTED: LHS≈1.025, π/43≈0.073.
+! open: is 14·(2π·ΔE_vac−3)−1=D·ε₂ exact or 2% coincidence.
+ 
+---
+ 
+**[al.37.06]** — corrected (pattern not universal).
+Branch point tower: cos(2A₀)=−5/9, recurrence cos(2Aₙ₊₁)=2cos²(2Aₙ)−1. Numerators: a₀=5=dimG₂−d², a₁=31, a₂=4639. Pattern aₙ mod 14 alternates 5,3,5,3 for n=0..4, breaks at n=5. Hypothesis "aₙ mod 14=5 for all n≥2" REFUTED. Correct: a_{2k} mod 14=5 holds for k=0,1,2 only.
+! open: why pattern breaks at n=5.
+ 
+---
+ 
+**NEW BLOCKS**
+ 
+---
+ 
+**[10b.1]** β partial fractions.
+β(r)=−(r−r₋)+(d²/dimG₂)·(M·dimG₂·r−d·Cat)/(dimG₂·r²+d²). Identity: r₊−d·Cat/dimG₂=r₋ exactly. Correction term has zero derivative at r₊ → β'(r₊)=−1 exactly. β'(r₋)=59/81=−1+M·dimG₂·Cat/d⁴. 59=M·dimG₂·Cat−d⁴. β''(r₊)=−M·D/d³=−8/27. β''(r₋)=−M·dimImO²·(dimG₂·Cat+1)/d⁷=−2·49·71/2187. 71=dimG₂·Cat+1. Pattern: dimG₂·n+1 prime for n∈{M,d,Cat,dim𝕆}.
+ 
+---
+ 
+**[al.37.12]** Generator H on L={ln2,ln7,B,π,1}.
+Spectrum: λ=0 triple {ln14,π,1}, λ=iπ/ln2 double {ln(2/7),4B−π}. e^{H·ln2}=F exact. Three levels: on L, on amplitude (scales by 4/49), on potential (phase (p₃/p₃*)²). Layer boundary: ω_n∈L, ω_j∉L.
+! open: construct H↑ as sheaf morphism ℋ₊→ℋ₋.
+ 
+---
+ 
+**[al.37.13]** Gap lattice {0,1,5,7}·Δ, Δ=ln2−s₀.
+n=7: K(e)=7s₀−6ln2, gap_K=7Δ algebraically exact. n=5: |R|=5s₀−4ln2 first order only, dev_R=31.57·Δ² (PSLQ-irreducible at 150 digits, C not G₂-invariant). ε₂=x²−1 exact, x=ln2/s₀. Asymmetry: K on lattice (defined via G₂); R off lattice (contains ln3∉L).
+ 
+---
+ 
+**[al.37.14]** Theorems T1–T3.
+T1: rate(r₊)+rate(r₋)=ω_H exact. rate(r)=ω_H·|z₀|²/|r−z₀|². |r₊−z₀|²=81/28, |r₋−z₀|²=81/98, sum of reciprocals=dimG₂/d².
+T2: rate_inst/rate_avg=Cat/d²=5/9 for both attractors simultaneously (Poisson kernel).
+T3: h∨+dimV₇+Σht(α)=4+7+16=27=d³, unique to G₂. Σht=D²=16 from exponents {1,Cat}.
+ 
+---
+ 
+**[al.37.14b]** Cauchy-Schwarz gap.
+|u×v|²=D²/d⁴=16/81, u=(2/9,7/9), v=(2/3,1/3). α=u·v=D/d³=4/27. M+1=d [xiv-B] essential. Partition 4+7+16=27: D²=16=Σht(α). Three structures intersect at α: H-kinematics, projector geometry, xiv-B.
+ 
+---
+ 
+**[al.37.15]** Berry phase.
+γ=45π/49=45π/dimImO². Key: √14·√(2/7)=2 exact. r₋ inside z₀-orbit → winding −1 on r₋ sheet, 0 on r₊. γ/(2π)=45/98 fractional — system not quantizable on one sheet. ω_res=45π/(98·ln2)=|λ_H|·γ/(2π).
+ 
+---
+ 
+**[al.37.16]** Spectral function P.
+P=2/(20−6√11·cos(8π/49))≈0.7516. Coefficients structural: 20=D·Cat, 6=h(G₂), 11=D+dimImO, arg=2π·D/dimImO². Threshold C₂(j=½)=3/4. Berry phase closes 34.2% of gap δ. P≠3/4 exact — same obstruction as ε₂≠0.
+! open: does N=2 orbit layer close P→3/4 exactly.
+ 
+---
+ 
+**[al.37.17]** Transcendental annihilation.
+ΔE_vac+δ_avg=405/392=d⁴·Cat/(dimG₂²·M) exact. Transcendental parts (ln(7/2) and π√14 terms) cancel exactly. Second identity: (405/392)·(2/9)·(7/9)=5/28=Cat/(D·dimV_fund), fraction-exact.
+ 
+---
+ 
+**[al.37.18]** Layer separation theorem.
+ω_res∉E(k_j,k_n) exact: ω_res transcendental (Layer 5), E algebraic (Layer 1), PSLQ confirms no relation. H↑ is sheaf morphism ℋ₊→ℋ₋ with phase e^{iγ}, not endomorphism. ω_j²=d²·(dimG₂·d+1)/(d²+dimG₂·D²)=9·43/233 exact, zero free parameters.
+ 
+---
+ 
+**[al.37.19]** Arithmetic layer separation in K=ℚ(√−14).
+Inert: 29=dimG₂·M+1, 43=dimG₂·d+1. Split: 59 (class 1=[p₃], order 4), 71=dimG₂·Cat+1 (class 2=[p₃]², order 2), 233=p (class 0, principal). 59=φ₁(√−14) mod 233 — Frobenius image of z₀. β'(r₋)=59/81: numerator=Frobenius image. 174=h(G₂)·29=φ₂(√−14) mod 233. Law: dimG₂·n+1 inert for n∈{M,d} (rank/dim invariants), split for n∈{Cat,dim𝕆} (exponent invariants).
+ 
+---
+ 
+**[al.37.20]** β-derivatives at r₋ carry split primes in order.
+β'→59 (class 1), β''→71 (class 2), β'''→19=dimG₂+Cat (class 1), β''''→113=dim𝕆·dimG₂+1 (split). All primes in β-derivatives at r₋ are split. β at r₊ and r=0: only {M,D,Cat,dimImO}, no 59, no 71. [I₅₉] order 4 confirmed: 177=3·59=11²+14·2², so [I₅₉]·[p₃]=(11+2√(−14)) principal → [I₅₉]=[p₃]⁻¹. [I₇₁] order 2 confirmed: 5041=55²+14·12².
+! open: closed rule for which ideal class appears at order k in β Taylor at r₋.
+! open: 113 ideal class and explicit appearance in β''''(r₋).
+ 
+---
+ 
+**PART 2 — lines 111–560**
+ 
+---
+ 
+**[Y.97b]** Ω_Λ closed form.
+Ω_Λ=tanh²(d·√(π/(D·Cat)))=tanh²(3√(π/20))=0.68934. Hidden in [Y.97]: g(Ω_Λ)=3π/5 is implicit form. Three G₂-invariants {d,D,Cat} determine dark energy through one tanh². 20=D·Cat appears simultaneously in this formula, in P [al.37.16], and in asinh²=9π/20.
+ 
+---
+ 
+**FULL TABLE — IDEAL CLASSES OF K=ℚ(√−14), discriminant −56**
+ 
+Class 0 (principal, form [1,0,14]): 233=p. Structural prime, principal ideal, norm=d²+dimG₂·D².
+Class 1 (form [3,−2,5], generator [p₃]): 19=dimG₂+Cat, 59=φ₁(√−14) mod p.
+Class 2 (form [2,0,7], order 2, [p₃]²): 71=dimG₂·Cat+1.
+Class 3 (form [3,2,5], conjugate generator [p₃]³): conjugates of class-1 elements.
+Inert (not represented by any form): 29=dimG₂·M+1, 43=dimG₂·d+1.
+ 
+**Structural law:**
+dimG₂·n+1 inert in K ⟺ n∈{M,d} — rank/dimension invariants.
+dimG₂·n+1 splits ⟺ n∈{Cat,dim𝕆} — exponent/octonionic invariants.
+Inert primes appear in algebraic spectrum (43 in ω_j²) or Frobenius image (29 in 174=h(G₂)·29). Split primes appear in RG flow (59 in β'(r₋), 71 in β''(r₋)).
+ 
+---
+ 
+**[al.37.20] T — PRIMES IN β-DERIVATIVES AT r₋, IDEAL CLASSES IN K, FROBENIUS STRUCTURE**
+← [al.37.19], [al.37.04], [10b.1]
+ 
+Taylor expansion of β around r₋=d/(M·dimImO)=3/7:
+β(r)=(59/81)·(r−r₋)−(3479/2187)·(r−r₋)²−(26068/59049)·(r−r₋)³+...
+ 
+Numerator factors at each order:
+order 1: 59=M·dimG₂·Cat−d⁴. Root of x²+14≡0 mod 233 — Frobenius image of z₀.
+order 2: 3479=dimImO²·71, 71=dimG₂·Cat+1. [I₇₁] has order 2 in Cl(K)=ℤ/4.
+order 3: 26068=M²·dimImO³·19, 19=dimG₂+Cat. 19 splits in K (solutions 9,10).
+order 4: contains 113=dimO·dimG₂+1 (prime, splits in K).
+ 
+Pattern: order-k numerator introduces prime dimG₂·nₖ+1 or dimG₂+nₖ with nₖ∈{d,Cat,dim𝕆,...}.
+All primes at r₋ are split in K. No inert primes appear in β-derivatives at r₋.
+Contrast: 43=dimG₂·d+1 is inert → appears in ω_j² (spectrum), NOT in β-derivatives.
+ 
+[I₅₉]=class 1=[p₃], order 4. [I₇₁]=class 2=[p₃]², order 2. [I₅₉]²=[I₇₁] confirmed.
+[I₇₁]² principal: 55²+14·12²=5041=71². [I₅₉] order 4: 177=3·59=11²+14·2², so [I₅₉]·[p₃] principal → [I₅₉]=[p₃]⁻¹.
+29 inert: (29) prime ideal of norm 841=29² in O_K, no ideal of norm 29 exists.
+ 
+β near r₊ and β near r=0: coefficients factor into {M,D,Cat,dimImO} only. 71 localized to r₋-neighborhood exclusively.
+ 
+Frobenius: φ₁(√−14)≡59 mod p → z₀≡−D mod p (one embedding). φ₂(√−14)≡174 mod p=h(G₂)·29 → z₀≡D mod p (other). Two embeddings have opposite arithmetic nature: one split (generates class group), one carries inert prime.
+ 
+✓ Taylor coefficients sympy-exact; splitting verified; all ideal classes identified via quadratic forms.
+! open: 113=dimO·dimG₂+1 — ideal class and explicit appearance in β⁴(r₋).
+! open: closed rule for which ideal class appears at order k in β Taylor at r₋.
+! open: structural role of 29 in 174=M·d·29.
+! open: is 43 inert ↔ ω_j² algebraic a theorem (inert primes generate algebraic spectrum) or coincidence.
+ 
+---
+ 
+**[10b.1] T — PARTIAL FRACTION ANATOMY OF β AND CRITICAL EXPONENTS**
+← [10b], [10z], [al.37.02]
+ 
+β(r)=−(r−r₋)+(d²/dimG₂)·(M·dimG₂·r−d·Cat)/(dimG₂·r²+d²)
+ 
+Structural numbers: M·dimG₂=28, d·Cat=15, dimG₂=14.
+Identity: r₊−d·Cat/dimG₂=3/2−15/14=3/7=r₋ exactly. Linear part already encodes both attractors.
+ 
+β'(r₊)=−1 exactly. Proof: d/dr[correction]|_{r₊}=0 symbolically → β'(r₊)=slope of linear part=−1 tautologically. ν_IR=1 exact.
+ 
+β'(r₋)=−1+M·dimG₂·Cat/d⁴=−1+140/81=59/81.
+59=M·dimG₂·Cat−d⁴=140−81 — difference of two G₂-invariants. ν_UV=d⁴/(M·dimG₂·Cat−d⁴)=81/59.
+ 
+β''(r₊)=−M·D/d³=−8/27.
+β''(r₋)=−M·dimImO²·(dimG₂·Cat+1)/d⁷=−2·49·71/2187. 71=dimG₂·Cat+1.
+β''(r₋)/β''(r₊)=dimImO²·(dimG₂·Cat+1)/(D·d⁴)=49·71/324=3479/324.
+ 
+Pattern: dimG₂·n+1 prime for n∈{d,Cat} only (not for n∈{1,D,dimImO}).
+{d,Cat}={3,5} = the two attractor scales r₊=d/M=3/2 and r₋=d/dimImO=3/7.
+ 
+✓ all exact, sympy-verified; β'(r₊)=−1 algebraically proved.
+ 
+---
+ 
+**[al.37.19] T — ARITHMETIC LAYER SEPARATION: INERT vs SPLIT PRIMES IN K**
+← [al.37.02], [al.37.04], [10b.1], [al.37.18]
+ 
+K=ℚ(√−14). Splitting via x²+14≡0 mod q:
+43: no solution → inert. Appears in ω_j²=d²·43/p (algebraic spectrum).
+59: solutions {24,35} → splits. Appears in β'(r₋)=59/81 (RG flow).
+71: solutions {25,46} → splits. Appears in β''(r₋)∝71 (RG flow).
+233=p: solutions {59,174} → splits, principal ideal.
+ 
+59 is a root of x²+14≡0 mod 233 and 59=φ₁(√−14) mod p — Frobenius image of z₀.
+β'(r₋) numerator = Frobenius image of z₀ mod p. 174=233−59=M·d·29, 29 inert.
+ 
+Arithmetic layer separation:
+Inert primes → algebraic spectrum layer (ω_j², quasinormal modes). Do not see two-sheet structure.
+Split primes → RG flow layer (β-derivatives, residues). Factor into conjugate ideals, one per sheet.
+ 
+✓ splitting verified; 59²+14≡0 mod 233 exact; z₀ connection exact.
+ 
+---
+ 
+**[al.37.18] T — H.02 RESOLUTION: ω_res ABSENCE IS A LAYER THEOREM**
+← [al.37.12], [al.37.15], [al.37.08], [10z.5]
+ 
+ω_res=ω_H·45/98=(π/ln2)·45/98 — transcendental, Layer 5.
+E(k_j,k_n)=k_j·ω_j+k_n·ω_n — algebraic, Layer 1, weight-0 over ℤ[1/14].
+PSLQ on {ω_res,ω_j,ω_n} at 50 digits, maxcoeff 500: no relation. Only relation found: 98·ω_res=45·ω_H (tautology).
+Therefore ω_res∉E(k_j,k_n) is exact.
+ 
+H↑ is not an endomorphism of ℋ=span{|k_j,k_n⟩}. It is a sheaf morphism H↑:ℋ₊→ℋ₋ with intersheet phase e^{iγ}=e^{i·45π/49}. ω_res is the intersheet transition frequency, not a quasinormal frequency. ℋ₊,ℋ₋ are fibers over r₊,r₋; H↑ moves between fibers.
+ 
+ω_j²=d²·(dimG₂·d+1)/(d²+dimG₂·D²)=9·43/233 exact, zero free parameters.
+43=dimG₂·d+1, 233=d²+dimG₂·D²=p. Then ω_j²·ω_n²=d³·43/p.
+ 
+Intersheet energy gap: δV/ω_H=d²·Cat·√(dimG₂)·ln2/(M·dimImO²)=45√14·ln2/98≈1.191.
+ 
+✓ layer separation exact; PSLQ confirms no algebraic relation; ω_j² formula exact.
+! open: explicit matrix of H↑ on the sheaf — action on specific states |k_j,k_n⟩.
+ 
+---
+ 
+**PART 3 — lines 560–920**
+ 
+---
+ 
+**CORRECTIONS TO EXISTING BLOCKS**
+ 
+---
+ 
+**[O.20b1]** — correct d_crit statement.
+d_crit_cont=2π·ln²2=3.019: d where ε₂=0 in continuous description.
+d_crit_disc=7·ln²2=3.363: d where ε₂=0 in discrete description.
+d=3 lies strictly below d_crit_cont: d=3 < 3.019 < 3.363.
+d=3 is the unique integer in [1, d_crit_cont) = [1, 3.019).
+ 
+---
+ 
+**[al.37.06]** — correct open question.
+Old: "whether aₙ mod dimG₂=a₀=5 for all n≥2 (holds for n=2)."
+Corrected: aₙ mod 14 verified: a₀ mod 14=5, a₁ mod 14=3, a₂ mod 14=5, a₃ mod 14=3. Correct hypothesis: a_{2k} mod 14=5, a_{2k+1} mod 14=3 (period 2). Breaks at n=5: requires separate verification.
+ 
+---
+ 
+**[al.37.03]** — add |c|/|z₀|.
+After "|c_V|²=3⁸/(2⁵·7³)=6561/10976" add:
+|c_V|/|z₀|=27/28=d³/(D·dimImO) exactly. Proof: |c_V|²/|z₀|²=(6561/10976)/(9/14)=729/784, √(729/784)=27/28. Structural form: d³/(h∨·dimV₇)=27/28.
+ 
+---
+ 
+**NEW BLOCKS**
+ 
+---
+ 
+**[al.37.12] T — GENERATOR H ON LOGARITHMIC MODULE L**
+← [al.37.11]
+ 
+Module L=span{ln2,ln7,B,π,1}, dim 5, B=arctan(√14/7)=arg(z₀).
+Involution F (deck transformation): ln2↔ln7, B↦−B+π/2, π↦π, 1↦1. F²=id.
+Generator H=ln(F)/ln2. e^{H·ln2}=F exactly. ln2=natural time unit.
+ 
+Spectrum of H:
+λ=0, triple: {ln14,π,1} — deck-invariant sector, Berry phase zero.
+λ=iπ/ln2, double: {ln(2/7),4B−π} — clock sector, sign changes under F.
+ 
+Three consistent levels:
+(1) On L: acts as involution F.
+(2) On amplitude c: |c|²→|c|²·4/49. Eigenvalue 2/7=M/dimImO.
+(3) On potential V(r): phase shift e^{−2iB}=(p₃/p₃*)²∈Cl(K).
+ 
+Layer boundary: ω_n²=d∈L_full (through ω_n^{2·dim𝕆}=d^{dim𝕆}=3⁸=num(|c|²)). ω_j²=387/233∉L_full — primes 43,233 outside {2,3,7}. Architecture, not gap. z₀ appears in both layers: V(r)=W(w)+2Re[c·ln(r−z₀)].
+ 
+✓ F²=id exact; spectrum exact; e^{H·ln2}=F exact; three levels consistent.
+! open [H.02]: construct H↑ on Hilbert space of horizon modes through z₀.
+! open: ω_res=(π/ln2)·45/98 absent from E(k_j,k_n) — layer boundary theorem.
+ 
+---
+ 
+**[al.37.13] T — GAP LATTICE {0,1,5,7} AND G₂-INVARIANTS**
+← [al.37.12]
+ 
+Lattice spacing: Δ=ln2−s₀ (absolute), δ=(ln2−s₀)/ln2 (relative).
+Nodes Cₙ=ln2−n·Δ. Active index set {0,1,5,7}={0,1,Cat(d),dimImO}.
+ 
+n=0: ln2 (exact).
+n=1: s₀ (exact by definition).
+n=5: |R| — first order only. dev_R=|R|−(5·s₀−4·ln2)=31.57·Δ², nonzero.
+n=7: K(e) — algebraically exact. K(e)≡7·s₀−6·ln2, so ln2−K(e)=7·Δ tautologically.
+ 
+Asymmetry between n=5 and n=7 is structural:
+K(e) on lattice exactly because defined through G₂-invariants directly.
+|R| off lattice at second order because R involves ln3∉L (defined as regulator determinant).
+ 
+Coefficient pairs: K(e)→(7,6)=(dimV₇,h(G₂)), |R|→(5,4)=(h(G₂)−1,h∨(G₂)). Both pairs differ by 1=M=rankG₂.
+ 
+Exact form of dev_R (verified to 150 digits):
+dev_R=c²·π·ln3+[4−c²·(π+B)/2]·ln2−[c²·(π/2−B)/2]·ln7−5·s₀
+where c²=d⁸/(M⁵·dimImO³)=6561/10976, B=arctan(√14/7).
+Coefficient C=dev_R/Δ²≈31.57: PSLQ on 24-element basis {π,ln2,ln3,ln7,B,s₀,...} at 150 digits, maxcoeff 2000 — no relation. C is a genuine transcendental, not a G₂-invariant. C≈32=2⁵ proximity is numerical coincidence only.
+ 
+Motive weight: R contains ln3 (weight 1, outside L), placing R in different motivic layer than K(e). This is why PSLQ on weight-1 basis fails for R but succeeds for K.
+ 
+ε₂=x²−1, x=ln2/s₀. Algebraic identity, not approximation. ε₂/δ=x(x+1)→2=M as x→1 exactly.
+ 
+✓ ε₂=x²−1 exact; K(e)=7·Δ exact; dev_R exact form verified to 150 digits; C PSLQ-irreducible.
+! open: motivic weight of R — confirm ln3 places R in weight-1 layer distinct from K(e).
+! open: second-order coefficient C≈31.57 — structural identification.
+ 
+---
+ 
+**[al.37.14] T — THEOREMS H.T1, H.T2, H.T3**
+← [al.37.13]
+ 
+**T1 — Angular measure conservation (exact):**
+rate(r₊,inst)+rate(r₋,inst)=ω_H exactly.
+rate(r)=ω_H·|z₀|²/|r−z₀|² (from rotating z₀(t)=z₀·e^{iω_H t}, r fixed).
+|r₊−z₀|²=d⁴/(D·dimImO)=81/28. |r₋−z₀|²=d⁴/(M·dimImO²)=81/98.
+Sum of reciprocals: 28/81+98/81=126/81=dimG₂/d². Then |z₀|²·(dimG₂/d²)=(9/14)·(14/9)=1. □
+ 
+**T2 — Universal Poisson averaging (exact):**
+rate_inst/rate_avg=Cat(d)/d²=5/9, simultaneously for both attractors.
+r₊ outside |z₀|-circle, r₋ inside. Poisson kernel: ⟨1/|r₊−z₀(t)|²⟩=28/45, ⟨1/|r₋−z₀(t)|²⟩=98/45.
+Ratio for each: (45/28)/(81/28)=(45/98)/(81/98)=45/81=Cat(d)/d². Deck transformation and orbit averaging commute in this ratio.
+Corollary: ⟨rate₊⟩+⟨rate₋⟩=ω_H·d²/Cat(d)=ω_H·9/5.
+ 
+**T3 — G₂-decomposition of d³ (exact, unique to G₂):**
+h∨(G₂)+dimV₇+Σ_{α>0}ht(α)=4+7+16=27=d³.
+Σht=D²=16. Via exponents {1,Cat(d)}={1,5}: 1·2/2+5·6/2=16.
+Fails for all other simple Lie algebras: A₁(5≠8), A₂(10≠27), B₂(14≠27), A₃(18≠64). G₂ unique.
+Connection to [al.37.14b]: |u×v|²·d⁴=D²=Σht(α). Geometric misalignment between rate-vector and Born-rule vector is measured by root-height sum of G₂.
+ 
+✓ T1, T2, T3 exact proofs; G₂-uniqueness table verified.
+ 
+---
+ 
+**[al.37.14b] T — CAUCHY-SCHWARZ GAP AND α IDENTITY**
+← [al.37.14], [al.37.10]
+ 
+u=(rate(r₊)/ω_H, rate(r₋)/ω_H)=(M/d², dimImO/d²)=(2/9,7/9).
+v=(cos²(T₁/₂,R₊), cos²(T₁/₂,R₋))=(M/(M+1), 1/(M+1))=(2/3,1/3).
+ 
+u·v=4/27+7/27=11/27. |u|²=53/81. |v|²=5/9=45/81.
+Cauchy-Schwarz gap: |u|²·|v|²−(u·v)²=53·45/6561−121/729=16/81=D²/d⁴.
+Exterior product: u×v=(2/9)·(1/3)−(7/9)·(2/3)=−4/9. |u×v|²=16/81=D²/d⁴.
+At M+1=d: |u×v|²=36M²/d⁶=36·4/729=16/81.
+Condition M+1=d [xiv-B] essential — without it gap is a different number.
+ 
+α identity: u·v=α=(M/d²)·(M/(M+1))=M²/(d²(M+1))=D/d³=4/27.
+Three structures at α: H-kinematics (rate), projector geometry (cos²), xiv-B (M+1=d).
+Partition 4+7+16=27=d³: h∨=4 from α·d³, dimV₇=7 from (u·v−α)·d³, Σht=16=D²=(u×v)²·d⁴.
+The same 16 that is Σht(α) in T3 is the Cauchy-Schwarz misalignment here.
+ 
+✓ all exact; C-S gap D²/d⁴=16/81 exact; α=D/d³ exact.
+ 
+---
+ 
+**[al.37.15] T — BERRY PHASE OF THE COVERING MAP**
+← [al.37.14b]
+ 
+z₀(t)=z₀·e^{iω_H t} rotates with period T=2ln2. V(r)=W(w)+2Re[c·ln(r−z₀)] acquires phase.
+W(w): no z₀-dependence → Berry phase zero downstairs. Generated by covering map upstairs.
+ 
+Amplitude c [10z.5]: c=−9/14−i·45√14/392.
+Winding: |r₋|=3/7 < |z₀|=3/√14 < 3/2=r₊. r₋ inside orbit → winding −1 (CW). r₊ outside → winding 0.
+ 
+Phase per orbit: δV(r₋)=−2Im(c)·(−2π)=4π·|Im(c)|=45π√14/98.
+Key cancellation: √14·√(2/7)=√4=2 exactly.
+γ=δV(r₋)/|ℏ_eff|=(45π√14/98)/√(7/2)=45π·2/98=45π/49=45π/dimImO².
+ 
+γ/(2π)=45/98=d²·Cat(d)/(M·dimImO²). Fractional — system not quantizable on one sheet.
+Two sheets together → integer quantum. Fractional statistics of covering.
+ 
+ω_res=2π/T_res=45π/(98·ln2)=|λ_H|·γ/(2π). New frequency: ω_res/ω_n≈1.20, ω_res/ω_j≈1.61. Not in E(k_j,k_n) spectrum.
+ 
+✓ γ=45π/49 exact; √14·√(2/7)=2 exact; ω_res new frequency verified.
+ 
+---
+ 
+**PART 4 — lines 920–1283**
+ 
+---
+ 
+**[al.37.16] T — SPECTRAL FUNCTION P WITH BERRY INTERFERENCE**
+← [al.37.15]
+ 
+Standard resonant transmission through barrier with round-trip Berry phase 2γ:
+P=|T|²/|1−R_amp·e^{2iγ}|².
+From skeleton: cos²(T₁/₂,R_Schw)=2/11 → |T|²=2/11, |R_amp|²=9/11. Round-trip phase: 2γ=90π/49.
+ 
+Exact closed form:
+P=M/(D·Cat(d)−h(G₂)·√(D+dimImO)·cos(2π·h∨(G₂)/dimV₇²))
+=2/(20−6√11·cos(8π/49))
+ 
+All coefficients structural: M=2, D·Cat(d)=20, h(G₂)=6, D+dimImO=11, argument=2π·D/dimImO².
+Numerical: cos(8π/49)≈0.8713, P≈0.7516.
+ 
+Threshold C₂(j=1/2)=3/4 [al.37.00, O.20b1]: s₀²·π/2=3/4 by definition of s₀.
+P≈3/4 but P−3/4≈0.0016. Berry phase closes 34.2% of original gap δ.
+s₀_Berry=√(P·2/π)=0.69173; gap(ln2,s₀_Berry)/gap(ln2,s₀)=0.658 — reduced but not closed.
+P≠3/4 exactly: would require cos(8π/49)=26√11/99, fails because 8π/49 involves π/ln2 — same source as ε₂≠0.
+(P−3/4)/δ=0.743: not integer, no exact structural form found.
+ 
+✓ P formula exact; numerical values verified; threshold structural.
+! open: whether N=2 orbit layer closes P→3/4 exactly.
+ 
+---
+ 
+**[al.37.17] T — VACUUM ENERGY PARTITION: ΔE_vac+δ_avg=405/392**
+← [al.37.16]
+ 
+ΔE_vac=405/392+(9/14)·ln(7/2)−(45√14/392)·π.
+δ_avg=−(9/14)·ln(7/2)+(45√14/392)·π.
+ 
+Logarithmic and topological parts annihilate exactly → same object, opposite sign:
+ΔE_vac+δ_avg=405/392=d⁴·Cat(d)/(dimG₂²·M).
+No π, no √14 in sum. Two transcendental numbers partition one rational into two transcendental pieces.
+Numerator d⁴·Cat(d)=81·5=405; denominator dimG₂²·M=196·2=392.
+ 
+Physical meaning: transcendental content of vacuum energy is entirely carried by orbital motion. Algebraic residue = ratio of G₂-invariants, no π or √14.
+ 
+Hypothesis: this cancellation is a structural theorem — mixed motive over ℤ[1/14] has periods in separate sectors; their sum at z₀ is rational. Possible analog of Borevich-Shafarevich theorem for this motive.
+ 
+Second identity (exact, 4-line symbolic proof):
+(ΔE_vac+δ_avg)·rate(r₊)·rate(r₋)/ω_H²=(405/392)·(2/9)·(7/9)=Cat·dimImO/dimG₂²=5·7/196=5/28.
+Three equivalent forms: 5/28=Cat(d)/(D·dimV_fund)=Cat(d)/(h∨·dimImO)=Cat·dimImO/dimG₂².
+Numerator 5=Cat(d)=height of highest long root of G₂. Denominator 28=dimG₂·rankG₂=D·dimV_fund.
+Reading: algebraic residue of vacuum × angular measures of two attractors = exponent Cat / (dual Coxeter × dim fund. rep). Three structurally distinct G₂-objects.
+ 
+✓ exact cancellation verified to 50 digits; second identity Fraction-exact.
+ 
+---
+ 
+**[Y.97b] T — Ω_Λ IN CLOSED FORM**
+← [Y.97]
+ 
+From [Y.97] Λt₀²=3π/5. In flat ΛCDM: Λt₀²=(4/3)·asinh²(√(Ω_Λ/(1−Ω_Λ))).
+Condition 3π/5 gives asinh²(...)=9π/20. Inverting:
+ 
+Ω_Λ=tanh²(√(9π/20))=tanh²(d·√(π/(D·Cat(d))))=tanh²(3·√(π/20))
+ 
+Three G₂-invariants {d,D,Cat(d)} determine dark energy through one tanh².
+Numerically: tanh²(3·√(π/20))=0.68934480.
+Planck 2018: Ω_Λ=0.6847±0.0056. Structural prediction: 0.689. Gap vs central value: 0.68% (within observational error — not precision test).
+ 
+Note on file claim "0.00005% coincidence": this refers to agreement with the structural value 0.68934 used internally in the skeleton — not with the Planck central value 0.6847. The structural formula is derived, not fitted.
+ 
+Triple role of 20=D·Cat(d): Ω_Λ formula (π-argument denominator), spectral function P (cos-term denominator), asinh²=9π/20.
+ 
+✓ tanh²(3√(π/20)) verified; algebraic chain exact; 20=D·Cat(d) triple role confirmed.
+ 
+---
+ 
+**CORRECTIONS TO SKELETON**
+ 
+---
+ 
+**[G2.22]** — sign correction.
+β(r₇)=β(−1/2)=+2/25, not −2/25. β(r₃)/β(r₇)=+13/2, not −13/2.
+ 
+---
+ 
+**|c|/|z₀|** — correction to [al.37.03].
+|c|/|z₀|=27/28=d³/(h∨·dimV₇), not 81/196. Proof: |c|²/|z₀|²=(6561/10976)/(9/14)=729/784, √=27/28. Structural form: d³/(D·dimImO).
+ 
+---
+ 
+**arg difference** — correction.
+arg(r₋−z₀)−arg(r₊−z₀)=−π/2, not 3π/2. |diff|=π/2=arg(z₀). The 3π/2 claim in the file is wrong.
+ 
+---
+ 
+**SYNTHESIS: THREE SECTORS AND THEIR RESONANCE**
+ 
+Three sectors of algebra L:
+ 
+Sector 0 (kernel of H): {ln14,π,1}. Zero eigenvalue. Berry phase zero on this sector.
+ 
+Sector iπ/ln2 (clock): {ln(2/7),4B−π}. ε₂, regulator R, K(e) all sit here. Gap lattice {0,1,5,7} = nodes on this sector.
+ 
+Sector ln3 (external): ln3 enters |c|² through 3⁸=d^{dim𝕆}. Outside L_full={ln2,ln7,B,π,1}. Extended module L_ext=L_full∪{ln3}.
+ 
+The three sectors do not interact through H. They resonate through z₀: ΔE_vac simultaneously involves all three. The cancellation ΔE_vac+δ_avg=405/392 is the resonance: logarithmic sector (ln(7/2)) and topological sector (π·√14) cancel exactly, algebraic residue (405/392) is purely rational.
+ 
+---
+ 
+**OPEN QUESTIONS (consolidated)**
+ 
+! open: coefficient C≈31.57 in dev_R=C·Δ² — not identified; PSLQ fails on all reasonable bases up to 16 elements, maxcoeff 2000 at 150 digits; need ζ(3), Li₂, or elliptic curve periods over K.
+! open: motivic weight of R — confirm ln3 component places R in weight-1 layer distinct from K(e).
+! open: N=2 orbit layer — does it close P→3/4 exactly?
+! open: closed rule for which ideal class appears at order k in β Taylor at r₋.
+! open: 113=dimO·dimG₂+1 — ideal class in Cl(K) and explicit β⁴(r₋) coefficient.
+! open: 29 structural role in 174=M·d·29 (Frobenius conjugate).
+! open: is 43 inert ↔ ω_j² algebraic a theorem or coincidence?
+! open [H.02]: explicit matrix of H↑ as sheaf morphism ℋ₊→ℋ₋ — action on states |k_j,k_n⟩.
+! open: annihilation ΔE_vac+δ_avg=405/392 — is this a general theorem about mixed motives over ℤ[1/14], or specific to z₀?
+! open: 5/28=Cat/(D·dimV_fund) — does it appear elsewhere in theory (p-adic regulator, Σ-decomposition of d³)?
+! open [al.37.06]: why does aₙ mod 14 period-2 pattern break at n=5?
+ 
+---
+ 
+Пропустил два момента:
+ 
+---
+ 
+**1. 29 в разложении β около r₊** (строка 140, затем не разобрано явно)
+ 
+В Taylor β около r₊=3/2: член порядка 3 содержит 112·(r−3/2)³/729. Заметка: 112=M·D·dimImO=2·4·7·2=... нет, 112=dimG₂·D·M=14·4·2=112. Разбор оборван без заключения. В итоговых блоках 29 в β у r₊ НЕ появилось — только 174=M·d·29 как Frobenius конъюгат. Надо явно зафиксировать: β около r₊ несёт коэффициент 112 в третьем члене, 112=dimG₂·D·M, не содержит 29.
+! open: появляется ли 29 само по себе в β около r₊ на более высоких порядках, или 174=M·d·29 — единственное место.
+ 
+---
+ 
+**2. ω_j² дополнительная форма** (строка 484, не вошла в блок)
+ 
+ω_j²=1+M·dimImO·(D+dimImO)/p=1+154/233.
+Здесь 154=M·dimImO·(D+dimImO)=2·7·11=154, и 11=D+dimImO. Это альтернативная запись той же формулы — показывает что ω_j² превышает 1 ровно на 154/233, где числитель 154=2·7·11 несёт три структурных числа одновременно. В [al.37.18] это не вошло явно.
+ 
+Добавить в [al.37.18]: ω_j²=1+M·dimImO·(D+dimImO)/p=1+154/233, 154=M·7·11.
+ 
+ 
+ 

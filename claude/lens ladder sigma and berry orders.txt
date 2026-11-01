@@ -1,0 +1,404 @@
+# Lens ladder, sigma-twisting, sector selection, and the invariant Berry phase
+ 
+Blocks LN.01-LN.08. Everything verified by computation; analytic and computational
+routes cross-checked independently where possible. Dead material is outside the
+blocks, at the end.
+ 
+---
+ 
+## [LN.01] T — SIGMA ON MUB LENSES: TWISTING <=> p = 3 (mod 4)
+ 
+<- [F2.18e], [F2.18o]
+ 
+Lenses for d = p prime are the mutually unbiased bases psi_{m,k}(x) = omega^{m x^2 + k x}/sqrt(p),
+omega = e^{2 pi i/p}, with m in F_p indexing the basis, plus the computational basis m = infinity.
+The full set of p+1 bases is indexed by P^1(F_p); the Clifford group permutes them through SL(2,F_p).
+ 
+Complex conjugation acts on the basis index directly:
+ 
+  sigma(psi_{m,k}) = omega^{-m x^2 - k x}/sqrt(p) = psi_{-m,-k},  i.e. m -> -m, infinity -> infinity
+ 
+Fixed lenses: m = 0 and m = infinity (for odd p, 2m = 0 gives m = 0 only). The remaining p-1
+values split into (p-1)/2 transpositions. Cycle type:
+ 
+  sigma on p+1 lenses:  1 + 1 + 2^{(p-1)/2}
+ 
+Parity = (p-1)/2 mod 2. Independently, det sigma = -1, and sigma lies in PGL minus PSL iff -1 is a
+non-residue mod p iff p = 3 (mod 4). Two counts give one condition:
+ 
+  sigma odd on lenses  <=>  sigma in PGL(2,p) \ PSL(2,p)  <=>  p = 3 (mod 4)
+ 
+Verified by explicit MUB construction and cycle-type count for p = 3, 5, 7, 11, 13, 17, 19, 23:
+type, parity and position relative to PSL agree with the prediction in all cases.
+ 
+At p = 7 the type 1+1+2+2+2 agrees with the type obtained independently from the geometry of the
+Klein quartic through Sylow 7-subgroups [LN.03]. Two different constructions of lenses give one
+permutation.
+ 
+anal. (action of sigma on the chirp, cycle type, residue criterion)
+comp. (explicit MUBs and unbiasedness check for 8 primes; cycle type)
+ 
+---
+ 
+## [LN.02] T — SECTOR SELECTION: ALPHABET PRIME WITH OUTER CONJUGATION
+ 
+<- [LN.01], [SI.38], [SI.40]
+ 
+Two filters acting on s alone select the three sectors, with no fourth solution.
+ 
+Filter 1, alphabeticity of the lens group order. Since s divides |PSL(2,s)| = s(s^2-1)/2, an
+alphabetic order forces s itself to be an alphabet prime; s^2-1 is then alphabetic automatically.
+Scanning all primes below 200:
+ 
+  s in {2, 3, 5, 7, 13} strictly,  plus 11 = dim G2 - d admitted as an alphabet word
+ 
+Filter 2, outer conjugation [LN.01]: s = 3 (mod 4), equivalently D divides the lens count s+1.
+Of the list above this leaves
+ 
+  s in {3, 7, 11}
+ 
+and nothing else. The number 2 is even, 5 and 13 have -1 a square. There is no fourth sector
+inside the alphabet.
+ 
+The ladder is a consequence, not an input: D | (s+1) means s+1 = D k with k = 1, 2, 3, hence
+ 
+  s_k = D k - 1,  p = k = (s+1)/D,  lens count = D k,  level N = p s = k(D k - 1)
+ 
+The sector index is the inverse of D in the lens field: D k = 1 (mod s), so k = D^{-1} in F_s,
+and 4^{-1} = 1, 2, 3 mod 3, 7, 11 respectively.
+ 
+Alphabetic content of the ladder:
+ 
+  s + 1 = D {1, M, d}   -> 4, 8, 12   (lens count)
+  s - 1 = M {1, d, Cat} -> 2, 6, 10
+  |PSL(2,s_k)| = D s_k (2k-1) k -> 12 = D d, 168 = M^3 d imO, 660 = D d Cat (dim G2 - d)
+ 
+Frobenius types are a property of the field, not the selection rule. In K_q = Q(sqrt-14),
+disc = -56, the three sectors realise the three types once each: Kronecker(-56, 3) = +1 split,
+Kronecker(-56, 7) = 0 ramified, Kronecker(-56, 11) = -1 inert. The same triple {3,7,11} also
+realises three distinct types in K_nu = Q(sqrt-3), with the roles permuted. It does not in
+K_lep = Q(sqrt-33), where 3 and 11 are both ramified. Null model: among the 611 fundamental
+discriminants with |disc| < 2000, 89 (14.6 percent) give three distinct types on (3,7,11).
+Minimality does not select either: {3,7,11} is also the minimal type-triple of Q(sqrt-7),
+Q(sqrt-11) and Q(sqrt-3).
+ 
+Closes [SI.38]. The named candidate outside the Standard Model, (3,1,13), fails twice: 13 = 1
+(mod 4), so conjugation is inner and the orientation Z/2 is absent; and p = 3 is not (13+1)/D.
+ 
+comp. (alphabeticity scan over primes < 200; Kronecker symbols; null model over 611 fundamental
+      discriminants; minimal type-triples of seven fields)
+anal. (s | |PSL(2,s)| forces s alphabetic; D | s+1 <=> s = 3 mod 4)
+struct. lens counts 4 and 8 are dim H and dim O, 12 is past the Hurwitz wall; connection not derived
+ 
+---
+ 
+## [LN.03] T — SIGMA IS TWISTED ON ALL 28 BITANGENTS
+ 
+<- [F2.18d], [F2.18e], [LN.01]
+ 
+Klein quartic C: x^3 y + y^3 z + z^3 x = 0, Aut(C) = PSL(2,7) built explicitly
+(g = diag(zeta7^4, zeta7^2, zeta7), h the cyclic permutation, S = (2/sqrt7)[[s1,s2,s4],[s2,s4,s1],
+[s4,s1,s2]] with s_k = sin 2 pi k/7), order 168, classes 1/21/56/42/48.
+ 
+Objects: 24 flexes = fixed points of order-7 elements on C; 56 contact points = fixed points of
+order-3 elements on C; 8 lenses = Sylow 7-subgroups, each matched to a triple of flexes;
+28 bitangents = pairs of contact points glued by an order-3 element.
+ 
+Bijection of bitangents and lens pairs: each bitangent gives exactly 2 lenses, through the C3
+normalising two Sylow 7-subgroups, and the 28 bitangents match the 28 unordered pairs of the
+8 lenses; all 28 pairs are distinct.
+ 
+An equivariant identification of the 56 contact points with the 56 ordered lens pairs exists: both
+sets are transitive under PSL(2,7) with stabiliser C3 (168/3 = 56), and all C3 are conjugate as
+Sylow subgroups. The number of such identifications is |N(C3)/C3| = |S3/C3| = 2, differing by
+tau: (a,b) -> (b,a).
+ 
+The question is invariant. tau commutes with sigma_ordered, since sigma_o tau (a,b) = (sigma b,
+sigma a) = tau sigma_o (a,b), so tau sigma_o tau = sigma_o and the transport of sigma_contact does
+not depend on the identification. Whether sigma_c = sigma_o or sigma_c = sigma_o tau is a measured
+quantity, not a convention.
+ 
+The identification is built explicitly by orbit transport from one seed bitangent: all 56 points
+covered without contradiction, a bijection, 400 random equivariance checks phi(g P) = (g a, g b)
+with 0 violations.
+ 
+Result:
+ 
+  sigma_contact = sigma_ordered o tau  on all 28 bitangents  (plain = 0, twisted = 28)
+ 
+The twisting is universal and independent of the bitangent type: the same on the bitangent whose
+two lenses are both sigma-fixed, on the three bitangents whose lens pair is a sigma 2-cycle, and
+on the remaining 24.
+ 
+Fixed-point control: sigma_o predicts 2 fixed contact points (both lenses fixed, a not equal b),
+sigma_o tau predicts 6 (three sigma 2-cycles times two orderings). Measured 6.
+ 
+sigma on 8 lenses: permutation [0,5,2,6,7,1,3,4], fixed {0,2}, 2-cycles (1,5), (3,6), (4,7),
+type 1+1+2+2+2, agreeing with the MUB formula [LN.01] at p = 7.
+ 
+comp. (group of order 168 explicitly; 24/56/8/28 objects; bitangent-to-lens-pair bijection;
+      equivariant identification with controls; pointwise on all 28 bitangents)
+anal. (isomorphism of the two 56-sets through conjugacy of Sylow C3; invariance of the question
+      through [tau, sigma_o] = 0)
+ 
+---
+ 
+## [LN.04] T — THE SCALE PARAMETER q AND THE INVARIANT BERRY PHASE
+ 
+<- [F2.18o], [SI.42], [SI.48], [cpp.132]
+ 
+In the template beta(r; p,q,s) = -r(p r - q)(s r + q)/(p s r^2 + q^2) the parameter q is a change
+of variable, not structure. Exact identity, verified symbolically:
+ 
+  beta(q u; p, q, s) = q beta(u; p, 1, s)
+ 
+so with r = q u the flow in u is the q = 1 flow at the same time t. This is the content of the
+positional lever r+ p = |r-| s = q of [SI.42]: it fixes the scale of r.
+ 
+Consequently every dimensionless quantity is q-free. Invariant: r+/|r-| = s/p, beta'(r+) =
+beta'(r-) = -1, |z0|^2/(r+ |r-|) = 1, hbar_eff = r+/|z0| = sqrt(s/p), tan^2 delta = s/p.
+Carrying units: |z0|^2 = q^2/(p s), r+ = q/p, res beta(z0) proportional to q^2, the period
+Im of the contour integral of beta dr = 4 pi |z0|^2.
+ 
+The phase must be dimensionless, while delta V = 4 pi Im c has dimension r^2. The natural area is
+the disc of the branch-point orbit, giving
+ 
+  gamma^/2 pi = (|z0|^2 - r_in^2)/|z0|^2 = 1 - p/s = (s-p)/s
+ 
+the fraction of the orbit disc not covered by the disc of the inner fixed point. The q-laden values
+factor exactly as gamma_corpus = |z0|^2 gamma^: (9/14)(5/7) = 45/98, (1/3)(2/3) = 2/9,
+(1/33)(8/11) = 8/363.
+ 
+Invariant phases 2/3, 5/7, 8/11: denominator s, numerator s-p, hence
+ 
+  e^{i gamma^} = zeta_s^{-p},  ord(e^{i gamma^}) = s
+ 
+a primitive s-th root of unity, one per sector. The relevant ring is Z/s.
+ 
+Uniform law. Since D k = 1 (mod s) and p = k,
+ 
+  e^{i D gamma^} = zeta_s^{-1}
+ 
+verified: D gamma^/2 pi mod 1 = 2/3, 6/7, 10/11 = -1/s. The D-th power of the Berry phase is the
+canonical generator of mu_s in every sector, and gamma^ is the unique D-th root of zeta_s^{-1}
+in mu_s since gcd(D, s) = 1. The phase therefore carries no information beyond s.
+ 
+Class of the exponent in F_s^*/(F_s^*)^2. Since D = M^2 is a perfect square,
+(-D^{-1}/s) = (-1/s) = -1 whenever s = 3 (mod 4). The Berry-phase exponent is a non-square in all
+three sectors, and this is an identity, not a coincidence on three examples: the exponent is
+orientation-odd because the ladder step is a square. sigma-twisting [LN.01], orientation-oddness
+and the class of the Berry phase are one condition written three ways.
+ 
+Spinor parity at half monodromy. With 2 pi instead of 4 pi the phase is (s-p)/2s, of order 2s
+exactly when s-p is odd, i.e. p even, i.e. p = M. Only the quark sector, where 2s = 14 = M imO
+equals the level N.
+ 
+symbolic (scale identity; factorisation gamma_corpus = |z0|^2 gamma^; uniform law; Legendre class)
+ 
+---
+ 
+## [LN.05] T — ONE-INTEGER FAMILY OF SECTOR FLOWS
+ 
+<- [LN.02], [LN.04], [SI.40]
+ 
+Substituting s = D k - 1, p = k and removing the scale q gives a one-parameter family:
+ 
+  beta_k(u) = -u (k u - 1)((D k - 1) u + 1) / (k (D k - 1) u^2 + 1)
+ 
+Verified symbolically: beta(q u; p,q,s)/q = beta_k(u) identically in all three sectors. Reduced
+polynomials:
+ 
+  k = 1:  3 u^2 - 2 u - 1  = (u - 1)(3 u + 1)
+  k = 2: 14 u^2 - 5 u - 1  = (2 u - 1)(7 u + 1)
+  k = 3: 33 u^2 - 8 u - 1  = (3 u - 1)(11 u + 1)
+ 
+The quark polynomial 14 r^2 - 15 r - 9 is the q = 3 presentation of 14 u^2 - 5 u - 1. Its invariant
+content is the pair (p s, s - p) = (dim G2, Cat) = (14, 5); the coefficient 9 = q^2 and the split of
+15 = q(s-p) belong to the choice of units.
+ 
+Branch point in invariant units: z0^2 = -1/N with N = p s the level, so z0 is the square root of
+minus the level. Levels 3, 14, 33 and fields Q(sqrt-3), Q(sqrt-14), Q(sqrt-33) are unchanged.
+ 
+Three ladders with steps d, D, Cat:
+ 
+  s - p = d k - 1   -> 2, 5, 8
+  s     = D k - 1   -> 3, 7, 11
+  s + p = Cat k - 1 -> 4, 9, 14
+ 
+The universal triangle with legs (s-p, 2 sqrt(p s)) and hypotenuse (s+p) is therefore
+(2, 2 sqrt3, 4), (5, 2 sqrt14, 9), (8, 2 sqrt33, 14). Its sides are linear in k with slopes
+d, D, Cat, and d^2 + D^2 = Cat^2 [Z.83b]: the right angle of the universal triangle is
+asymptotically the Pythagorean triple of the alphabet.
+ 
+Everything sector-dependent is a function of k alone: s, lens count, level, sin^2 delta =
+(D k - 1)/(Cat k - 1), gamma^/2 pi = (d k - 1)/(D k - 1), z0^2 = -1/(k(D k - 1)).
+ 
+symbolic (family identity in all three sectors; reduced polynomials; triangle)
+ 
+---
+ 
+## [LN.06] T — THE LIMIT OBJECT k -> INFINITY
+ 
+<- [LN.05], [Z.83a], [Z.83b], [SI.56]
+ 
+With u = v/k and beta -> k beta the family has a limit:
+ 
+  beta_inf(v) = -v (v - 1)(D v + 1)/(D v^2 + 1)
+ 
+which is the template (p, q, s) = (1, 1, D), with s = D exactly rather than D k - 1.
+ 
+Its data: level N = D = 4; field K = Q(sqrt-4) = Q(i); lens count s + 1 = Cat = 5, legitimate since
+s = 4 is a prime power and dimension 4 carries five mutually unbiased bases; lens group
+SL(2,F_4) = A_5 of order 60, the icosahedral group; gamma^/2 pi = d/D = 3/4, so e^{i gamma^} = -i,
+the quarter turn of the Fourier lens with F^4 = 1; and
+ 
+  delta_inf = arctan M = arccos(1/sqrt Cat) = 63.4349 degrees
+ 
+the polar angle of the icosahedron. The prime Cat = 5, excluded from the sectors by the filter
+s = 3 (mod 4) [LN.02], returns as the lens count and as the icosahedral symmetry of the limit.
+ 
+The angle theta_full = arctan(2 sqrt(p s)/(s - p)) = pi - 2 delta decreases along the ladder:
+60.0000, 56.2510, 55.1501, and converges to arctan(D/d) = 53.1301 degrees. That is exactly the
+Majorana phase alpha_21 of [Z.83b], with cos alpha_21 = d/Cat and sin alpha_21 = D/Cat. Hence
+ 
+  alpha_21 = pi - 2 delta_inf,  verified exactly
+ 
+so alpha_21 is not a sector quantity but the accumulation point of the sector ladder. This explains
+why the sector phases delta are provably irrational by Niven [SI.56] while alpha_21 is exactly
+Pythagorean-rational: rationality lives only in the limit, where the triangle becomes (3,4,5).
+ 
+Rule: an exactly Pythagorean-rational angle of the theory belongs to k = infinity, not to a sector.
+ 
+symbolic (limit of the family; identity alpha_21 = pi - 2 delta_inf)
+comp. (ladder of theta_full; lens count and group of the limit)
+ 
+---
+ 
+## [LN.07] R — UNIVERSAL TRIANGLE AND THE MIXING ANGLES
+ 
+<- [LN.05], [LN.06], [Z.83a], [F2.18i]
+ 
+In the universal triangle the angle opposite the short leg is
+ 
+  sin A_k = (s - p)/(s + p) = (d k - 1)/(Cat k - 1)
+ 
+  A_1 = 30.0000, A_2 = 33.7490, A_3 = 34.8499, A_inf = 36.8699 degrees
+ 
+The formula theta_12 = arctan(Cat/(M sqrt(dim G2))) of [Z.83a] is A_2, that is
+ 
+  sin theta_12 = Cat/d^2 = 5/9,  sin^2 theta_12 = 25/81 = 0.308642
+ 
+The solar angle sits on the quark triangle, k = 2, not on the lepton one.
+ 
+Against NuFIT 6.0, normal ordering:
+ 
+  sin^2 theta_12 = 0.308 (+0.012/-0.011) with SK, 0.307 without SK
+  25/81 = 0.308642 -> +0.05 sigma with SK, +0.14 sigma without SK
+  16/49 = 0.326531 (lepton triangle, k = 3) -> +1.54 sigma
+ 
+Grammar density [A.0]: the family step at k = 2 -> 3 is 0.0179 in sin^2 against sigma = 0.012,
+ratio 1.49, non-vacuous but thin. With the JUNO target sigma of about 0.0016 the ratio is 11.
+Registered fork: sin^2 theta_12 = 25/81 against 16/49, decided by JUNO.
+ 
+theta_23 two-branch fork against NuFIT 6.0, normal ordering. The octant depends entirely on whether
+SK atmospheric data is included: with SK sin^2 theta_23 = 0.470 (+0.017/-0.013), lower octant;
+without SK 0.561 (+0.012/-0.015), upper octant.
+ 
+  Branch A  9/19 = 0.473684: +0.22 sigma with SK, -5.82 sigma without SK
+  Branch B 19/32 = 0.593750: +7.28 sigma with SK, +2.73 sigma without SK
+  [Z.83a] 25/51 = 0.490196:  +1.19 sigma with SK, -4.72 sigma without SK
+ 
+delta_CP of PMNS. Of the four branches only one survives: pi + arctan sqrt(11/3) = 242.425 degrees
+against NuFIT with SK 212 (+26/-41), that is +1.17 sigma. The other three are at -3.65, -2.30 and
++3.29 sigma.
+ 
+Joint statement: the two surviving predictions, theta_23 Branch A and delta_CP = pi + delta,
+require the same experimental solution, the one including SK atmospheric data: lower octant
+theta_23 about 43.3 degrees and delta_CP about 212 degrees. Without SK both fail. Two independent
+quantities point to one side of the experimental fork. DUNE decides.
+ 
+theta_13 of [Z.83a], sin^2 = 1/46 = 0.021739: -0.71 sigma with SK, -0.36 sigma without. It is not a
+triangle angle, since legs (1, d sqrt Cat) give hypotenuse sqrt 46, not an integer s + p.
+ 
+delta_CKM = arcsin sqrt(7/9) = 61.8745 degrees against PDG gamma = 65.4 +- 3.3: -1.07 sigma.
+ 
+comp. (all deviations from the NuFIT 6.0 parameter table, both with and without SK)
+struct. the solar angle takes k = 2 while the sector is leptonic; hypothesis, untested: a mixing
+       angle sits at the mean index of the two mixed sectors, (k_nu + k_lep)/2 = 2
+ 
+---
+ 
+## [LN.08] T — MODULAR HOME OF THE PHASE, AND AN ALPHABET-FREE STOPPING BOUND
+ 
+<- [LN.02], [LN.04], [LN.05]
+ 
+Cusp reading of the invariant phase. For squarefree N = p s the cusps of Gamma_0(N) are indexed by
+the divisors of N with widths {1, p, s, N}; the cusp at divisor d = p has width N/p = s. Since
+ 
+  e^{i gamma^} = zeta_s^{-p}
+ 
+the invariant Berry phase is the local monodromy of the width-s cusp, taken to the power -p, and
+ 
+  ord(e^{i gamma^}) = s = the cusp width
+ 
+Verified per sector: zeta_3^{-1} with the width-3 cusp of Gamma_0(3); zeta_7^{-2} with the width-7
+cusp of Gamma_0(14); zeta_11^{-3} with the width-11 cusp of Gamma_0(33). The exponent is
+p = D^{-1} mod s. The phase is therefore the local uniformiser q^{1/s} at that cusp, raised to
+D^{-1}, and carries no data beyond s.
+ 
+Elliptic points. On the whole ladder nu_2(X_0(N_k)) = 0, because s = 3 (mod 4) gives (-1|s) = -1.
+This is the same condition as sigma being outer [LN.01]:
+ 
+  orientation twist  <=>  no elliptic points of order 2 on X_0(N)
+ 
+Genus law. For k and s = D k - 1 both prime, with nu_2 = nu_3 = 0 and 4 cusps, the index is
+mu = (k+1)(4k) = D k (k+1) and
+ 
+  g(X_0(N_k)) = mu/12 - 1 = k(k+1)/3 - 1
+ 
+giving g = 1 at k = 2 and g = 3 at k = 3; the neutrino level N = 3 is prime and degenerate, with
+mu = 4, nu_3 = 1 and g = 0.
+ 
+Stopping bound, with no reference to the alphabet:
+ 
+  g(X_0(N_k)) <= d = 3   <=>   k(k+1) <= D d = 12   <=>   k <= 3
+ 
+and k = 3 saturates it exactly, 3 times 4 = 12. Since 3 is the genus of the Klein quartic X(7),
+the rule reads: the ladder runs while the sector curve stays within the genus of X(7), and the
+lepton sector saturates it. Computed genera for k up to 20 are 0, 1, 3, 7, 9, 21, 19, 29, 41, 77,
+43, 91, 81, 137, 117, 169, 101, 209, 189, 235, so the bound cuts exactly at k = 3.
+ 
+This is a second, independent route to the three sectors: [LN.02] selects them by alphabeticity
+plus orientation, this block by the genus bound plus orientation. Alphabeticity is weak evidence
+under the saturation rule; the genus bound is not made of alphabet letters.
+ 
+comp. (genus, index, cusps and elliptic points for k up to 20; cusp widths)
+anal. (nu_2 = 0 from s = 3 mod 4; genus law from the index formula; bound k(k+1) <= D d)
+ 
+---
+ 
+## Dead, outside blocks
+ 
+- ord(e^{i gamma}) = p s^2 = N s, and the whole arithmetic built on it: phi(9) = 6, phi(98) = 42,
+  phi(363) = 220, the multiplicative orders ord_{s^2}(M) = 6, 21, 110, the index phi(s^2)/ord,
+  the Wieferich test, and the reading 525 = Cat^2 ord_{49}(M). All of these are computed from the
+  q-laden phase; the invariant phase has order s and lives in Z/s, not Z/s^2.
+- gamma_lepton = 16 pi/99, and the reading 99 = d^2 (dim G2 - d). The value came from dividing by
+  the sheet without winding.
+- Two sheets together giving an integer quantum. The second sheet carries zero.
+- Three sectors because there are three Frobenius types, as a selection principle. It is a property
+  of K_q and K_nu, fails in K_lep, and has a 14.6 percent null rate over fundamental discriminants.
+- Structure read from the coefficients 15 and 9 of 14 r^2 - 15 r - 9. Both carry the scale q.
+- Class groups as the source of Berry orders. h = 1, 4, 4 against orders 9, 98, 363.
+- Wieferich primes. None of s = 3, 7, 11 is Wieferich to base M = 2.
+- k = 5 as a fourth sector, s = 19. Excluded by the alphabet filter.
+- (3, 1, 13) as a sector candidate. 13 = 1 (mod 4), conjugation inner, and p is not (s+1)/D.
+- g(X_0(N_k)) = C(k,2) as a law. The genus law is k(k+1)/3 - 1; equating it to k(k-1)/2 gives
+  (k-2)(k-3) = 0, so the match holds at exactly the two non-degenerate sectors and is not a pattern.
+- Hyperelliptic involution of the Klein quartic in [F2.18e]; the correct one is the Geiser
+  involution on dP2.
+- X(7) = X(14)/w2. Genus of X(14) is 49 and the covering degree is 6.
+- Geometric minus one on a bitangent as a carrier of quark spinor parity. On the bitangent
+  x + y + z = 0 the quartic restricts to a square, both branches are single valued, and there is
+  no monodromy around a contact point.
+ 

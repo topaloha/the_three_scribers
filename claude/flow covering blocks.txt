@@ -1,0 +1,220 @@
+THE RG FLOW AS A DOUBLE COVER: RAPIDITY, GUDERMANNIAN, AND THE GRAVITATIONAL MEMBER
+Session 2026-09-23. Series FLW. Block numbers provisional; not grepped against the full
+corpus. Connects series ORB and OM, which so far share the four radii but not the flow.
+ 
+All statements below are symbolic or exact-rational unless marked otherwise.
+ 
+ 
+=== SERIES FLW — THE FLOW AND ITS COVERING ===
+ 
+[FLW.01] T — RG TIME OF THE TEMPLATE IS ELEMENTARY FOR EVERY SECTOR
+For beta = -r(pr-q)(sr+q)/(ps r^2 + q^2) and dr/dt = beta, partial fractions give
+  1/beta = 1/r - p/(pr-q) - s/(sr+q)
+identically in (p,q,s), hence
+  t(r) = ln[ r / ((pr-q)(sr+q)) ]
+in elementary functions, with no special cases. Equivalently e^{-t} = (pr-q)(sr+q)/r.
+verified: symbolic.
+ 
+[FLW.02] T — THE COVER IDENTITY IS THE JOUKOWSKI MAP; MINKOWSKI SIGNATURE IS NOT AN EXTRA POSTULATE
+With z0^2 = -q^2/(ps) define the Joukowski pair
+  w = r + z0^2/r   (even),      u = r - z0^2/r   (odd).
+Then, identically in (p,q,s),
+  u^2 - w^2 = -4 z0^2,          e^{-t} = ps*w + q(p-s).
+The first is the cover identity of the theory; the second says the RG time is the even
+Joukowski coordinate up to an affine normalisation. The Minkowski signature therefore
+arrives with the definition of RG time and is not an independent assumption.
+The sign condition r+ r- < 0 is exactly z0^2 < 0, i.e. the branch points are imaginary,
+i.e. the conjugate hyperbola is timelike. Without that sign the cover is real and there
+is no monodromy.
+Sector constants -4z0^2 = 4q^2/(ps): gravity 4 = D; quark 18/7 = M d^2/dim ImO;
+neutrino 4/3 = D/d; lepton 4/33 = D/(d (dG-d)).
+verified: symbolic.
+ 
+[FLW.03] T — f IS THE DECK TRANSFORMATION; THE BRANCH POINTS ARE +-z0
+The map f: r -> z0^2/r fixes w, negates u, exchanges r+ = q/p with r- = -q/s (which is the
+Vieta relation r+ r- = z0^2), and fixes r = +-z0. Hence f of V4 is the deck transformation
+of the double cover r -> w, and +-z0 are its branch points. One full turn around a branch
+point is a half turn in r, because the square root halves the angle: the cost of one full
+mixing of the two sheets is pi.
+This supersedes the separate postulates V4, cover identity, pi-as-mixing-cost and
+arg z0 = pi/2: all four are properties of one covering.
+verified: symbolic.
+ 
+[FLW.04] T — RAPIDITY PARAMETRISATION: ONE HYPERBOLIC ANGLE PER SECTOR
+Parametrise the hyperbola u^2 - w^2 = 4|z0|^2 by u = 2|z0| cosh chi, w = 2|z0| sinh chi. Then
+  r_out = |z0| e^{+chi},   r_in = |z0| e^{-chi},   chi = (1/2) ln(max(p,s)/min(p,s)).
+The two fixed points are one point |z0| boosted by +-chi. The logarithmic module
+{ln r+, ln r-, ln|z0|, arg z0} equals {ln|z0|+chi, ln|z0|-chi, ln|z0|, pi/2}: three
+generators, not four. For the quark sector ln r+ = ln d - ln M and ln|r-| = ln d - ln dim ImO,
+so f exchanges ln M and ln dim ImO and chi = (1/2) ln(dim ImO/M).
+The fixed points sit on the hyperbola at (u, w) = (+-(r_in + r_out), r_out - r_in); both have
+the same w, as deck partners must. Their common w equals r_out - r_in, the quantity that
+appears in the residue c = |z0|^2 + i |z0| (r_out - r_in)/2.
+  hbar_eff = r_out/|z0| = e^{chi}.
+The name "sqrt(dim V_{j0})" in al.37.15 is wrong, since 7/2 is not a dimension; the object
+is the boost factor of the covering.
+verified: symbolic.
+ 
+[FLW.05] T — THE CP ANGLE IS THE GUDERMANNIAN OF THE RAPIDITY
+  delta = arctan(e^{chi}) = pi/4 + gd(chi)/2,   gd(chi) = arctan(sinh chi).
+Checked to all printed digits on four sectors:
+  gravity chi = 0             delta = 45.00000 deg
+  neutrino chi = 0.549306     delta = 60.00000 deg
+  quark   chi = 0.626381      delta = 61.87449 deg
+  lepton  chi = 0.649641      delta = 62.42495 deg
+The Gudermannian is the canonical map from hyperbolic to circular angle with no
+transcendental additions, so the CP phase is the circular image of the covering's rapidity.
+Consequences: delta >= pi/4 for every sector with equality iff p = s; the corpus rule
+"s > p <=> delta > pi/4" becomes an identity. The lepton value is 62.42495 deg in the
+invariant labelling; the value 27.57505 deg produced by the literal (11,1,3) substitution
+is its complement to 90 deg and is the mirror artefact.
+  gamma/2pi = |z0|^2 (1 - e^{-2 chi}).
+Checked against the exact fractions: quark 45/98, neutrino 2/9, lepton 8/363, gravity 0.
+Both degeneracies, gamma = 0 and delta = pi/4, have one source: zero rapidity.
+verified: symbolic plus 20-digit numerics.
+ 
+[FLW.06] T — arg z0 = pi/2 IS THE IMAGINARY RAPIDITY OF THE BRANCH POINT
+The branch point has u = 0, which on the parametrisation requires cosh chi = 0, that is
+chi = i pi/2, and then w = 2 i |z0| = 2 z0. So arg z0 = pi/2 is not an observation about a
+particular z0: it is the unique imaginary rapidity at which the spacelike hyperbola crosses
+into its timelike conjugate. Real rapidity is a boost and labels the sector; imaginary
+rapidity is a rotation and reaches the branch point; the two are related by Wick rotation
+through exactly a quarter turn. delta = arctan(e^{chi}) has a pole at chi = i pi/2, so the
+branch point is also the singularity of the CP angle.
+verified: symbolic.
+ 
+[FLW.07] T — THE THREE FLAVOUR RAPIDITIES ARE Q-LINEARLY INDEPENDENT
+e^{2 chi} = max(p,s)/min(p,s) takes the values 1, 3, 7/2, 11/3 on gravity, neutrino, quark,
+lepton. An integer relation a ln3 + b ln(7/2) + c ln(11/3) = 0 is equivalent to
+3^{a-c} 7^{b} 2^{-b} 11^{c} = 1, and unique factorisation forces b = 0 from the prime dim ImO,
+then c = 0 from the prime dG - d, then a = 0. This is a proof, not a numerical search;
+PSLQ at 40 digits with maxcoeff 10^6 returns nothing, on the three logarithms and on the
+three together with 1.
+Hence no sector is a composition of the others and the sectors do not lie on a common boost
+orbit. Each flavour sector introduces exactly one new prime into the rapidity: neutrino d,
+quark dim ImO, lepton dG - d; gravity introduces none. This is the exact sense in which the
+three sectors are different in nature rather than related by a symmetry.
+verified: proof plus PSLQ.
+ 
+ 
+=== SERIES FLW — THE GRAVITATIONAL MEMBER ===
+ 
+[FLW.08] T — SCHWARZSCHILD IS THE TEMPLATE AT (p,q,s) = (1,1,1)
+Let x = kappa/Omega for circular equatorial orbits, x^2 = 1 - 2 M d r_g/R with r_g = GM/c^2,
+M = 2, d = 3, so 2 M d r_g = r_ISCO. Then dx/d ln R = (1 - x^2)/(2x), with fixed points x = +-1
+and a pole at x = 0. Requiring the template form forces the zeros {0, q/p, -q/s} to be
+{0, 1, -1}, hence p = q = s, uniquely and independently of the overall scale:
+  beta(x) = x(1 - x^2)/(1 + x^2),   (p,q,s) = (1,1,1).
+The required reparametrisation is dt/d ln R = (1 + x^2)/(2x^2) = (R-3)/(R-6), integrating to
+  t = (1/2) ln( R (R - r_ISCO) ) = (1/2) ln[ (R - r_ph)^2 - r_ph^2 ]
+up to the additive constant ln(M d). The branch point is x^2 = -1, that is R = d r_g: the
+photon sphere. |z0| = 1, arg z0 = pi/2, and Vieta gives r+ r- = -1 = z0^2.
+By FLW.05 the gravitational member has chi = 0, hence gamma = 0 and delta = pi/4 exactly.
+The condition gamma = 0 <=> p = s <=> delta = pi/4 was previously an empty boundary of the
+family; its occupant is the vacuum. Flavour sectors are deformations away from it.
+verified: symbolic.
+ 
+[FLW.09] T — THE MOBIUS PROPERTY SELECTS THE VACUUM
+The degree of the map R -> (kappa/Omega)^2 is
+  Schwarzschild 1,  Reissner-Nordstrom 3,  Kerr 4 (in v = R^{-1/2}).
+Only in vacuum is the map Mobius, hence only there is R a rational function of x and only
+there does the flow take the rational template form. For Kerr,
+x^2 = 1 - 6v^2 + 8 a v^3 - 3 a^2 v^4 is never a perfect square: the coefficient system
+2b = 0, b^2 + 2c = -6, 2bc = 8a, c^2 = -3a^2 is inconsistent for a =/= 0.
+So the rational shape of beta is not an ansatz; it characterises the Schwarzschild vacuum
+among static and stationary metrics. The group behind it is PGL(2), the same group that
+permutes the eight lenses in the PSL(2,7) branch.
+verified: symbolic.
+ 
+[FLW.10] T — THE FOUR RADII ON ONE HYPERBOLA, AND THE SHEET INVOLUTION
+In areal radius R, units r_g:
+  u = 2(R - 3)/sqrt(R(R-6)),   w = -6/sqrt(R(R-6)),   u^2 - w^2 = 4 = D = M^2,
+  u/w = -(R - r_ph)/r_ph.
+Three canonical places of one hyperbola: R -> infinity is the vertex (u = 2, w = 0), flat
+space; R -> r_ISCO is the asymptote u/w -> -1, the light cone; R = r_ph gives u = 0 and
+w = +-2i, the conjugate vertex, the branch point.
+The sheet involution is R -> r_ISCO - R, which fixes t = (1/2)ln(R(R-6)) because R(R-6) is
+invariant, has its only critical point at R = r_ph, and acts on the four radii as
+  horizon M <-> marginally bound D,   ISCO M d <-> singularity 0,   photon sphere d fixed.
+The branch point of RG time is t0 = (1/2) ln(-9) = ln d + i pi/2. Re t equals (3/2) ln M at
+both the horizon and the marginally bound orbit, and ln d at the photon sphere; Im t = pi/2
+throughout the interior, 0 outside the ISCO, so crossing the ISCO rotates RG time by exactly
+a quarter turn.
+The monodromy around the photon sphere is the generating act of the theory with a concrete
+address: it exchanges the horizon with the marginally bound orbit and the ISCO with the
+singularity.
+verified: symbolic.
+ 
+[FLW.11] R — THE FOUR RADII ARE THE CRYSTALLOGRAPHIC INTEGERS
+{2, 3, 4, 6} = {n >= 2 : phi(n) <= 2}, the orders of the nontrivial rotations compatible
+with a lattice, equivalently the n for which Q(zeta_n) is at most imaginary quadratic;
+5, 7, 8 are excluded because phi = 4, 6, 4. The list is complete with no misses and no
+extras. Reading by field: n = 2 gives Q; n = 4 gives Q(i), which is the field ORB.07 shows
+the gravitational sector carries; n = 3 and n = 6 give the Eisenstein field, which ORB.02
+shows is unreachable for gravitational orbits since g2 > 0 forbids j = 0.
+The set {2,3,4,6} is cheap on its own by rule A.0. What is not cheap is the completeness of
+the list together with the fact that phi(n) <= 2 is the definition of the CM orders rather
+than a fitted criterion. Recorded as a direction.
+ 
+[FLW.12] O — KERR DEGENERACY MIRRORS THE ISCO DEGENERACY
+For Kerr equatorial prograde orbits d(x^2)/dv = -12 v (a v - 1)^2, a perfect square with a
+double root at v = 1/a, that is R = a^2. At the extremal value a = 1 the invariant itself
+degenerates to a triple root, x^2 = (1 - v)^3 (1 + 3v). ORB.02 records the ISCO as the triple
+root of the orbit cubic, the cuspidal fibre of the family. Whether extremal Kerr and the ISCO
+are one degeneration or two is open; the discriminants of the orbital family at a -> 1 and at
+r_peri -> 6M should be compared directly.
+ 
+ 
+=== CORRECTIONS REQUIRED IN THE CORPUS ===
+ 
+1. al.37.15 calls the divisor sqrt(dim V_{j0}) with dim V_{j0} = 7/2. That is not a dimension.
+The object is hbar_eff = r_out/|z0| = e^{chi}, the boost factor of the covering (FLW.04).
+ 
+2. The lepton CP angle has two incompatible readings, 27.57505 and 62.42495 degrees, which
+are complementary. The invariant one, independent of the mirror r -> -r, is 62.42495 deg
+(FLW.05). The labelling (11,1,3) versus (3,1,11) must be fixed once for the whole corpus.
+ 
+3. Step 3 of the project plan asks for eps2 as the norm ||Id - f.sigma|| on the logarithmic
+module. Computed: f sends chi -> -chi and fixes ln|z0|; sigma negates both; so f.sigma fixes
+chi and negates ln|z0|, and Id - f.sigma is zero on the chi axis and 2 ln|z0| on the other.
+  ||Id - f.sigma|| = ln(1/|z0|^2) = ln(ps/q^2):  quark ln(dim G2/d^2) = 0.44183275,
+  neutrino ln d = 1.09861229, lepton ln(d(dG-d)) = 3.49650756.
+All three are alphabetic, and none is eps2 = 0.00625843928. Step 3 has a definite answer and
+that answer is not eps2. This is consistent with eps2 having been closed as an object by
+rule A.0 in the previous session. The step should be restated in terms of ln(ps/q^2).
+ 
+4. Mercury's perihelion advance, quantitative check of the standard objection. First-order
+secular theory with Laplace coefficients, computed from scratch: Venus 286.3, Earth 96.6,
+Mars 2.42, Jupiter 160.3, Saturn 7.74, Uranus 0.145, Neptune 0.044, sum 553.5, against
+Newcomb 277.9, 90.0, 2.54, 153.6, 7.30, 0.141, 0.042, sum 531.5. The 4 percent gap is the
+size of the neglected O(e^2) terms at e = 0.2056, not of the anomaly. Sensitivity: one
+percent in the mass of Venus moves the total by 2.78 arcsec/cy, so faking 43 arcsec through
+Venus needs a 15.5 percent mass error. The often-quoted 10 percent uncertainty is assumed,
+not derived, and the masses are not free parameters: they are fixed by perturbations on other
+planets and by satellites.
+The Venus objection, that the predicted 8.62 arcsec/cy excess is not seen, fails on
+resolution: the uncertainty of a perihelion direction scales as 1/e, and e_Venus/e_Mercury
+= 0.00677/0.20563 gives a factor 30.4, while the signal is 5 times smaller, so Venus is
+worse than Mercury by a factor 152 in signal to noise. At the Mercury-era accuracy of about
+5 arcsec that is an error bar of order 700 arcsec on the Venus residual.
+ 
+ 
+=== DEAD ===
+ 
+- (p,q,s) = (1, M, D) as the gravitational triple. Obtained by mapping |x| values at special
+  radii to r+ and r-; but r+ and r- are zeros of beta, that is fixed points of the flow, not
+  values at points. The correct triple is (1,1,1) by FLW.08.
+ 
+- gamma/2pi = 3/4 = C2(j=1/2) as a gravitational Berry phase. It followed from the wrong
+  triple above. The gravitational Berry phase is zero.
+ 
+- Charge or spin as the deformation carrying (1,1,1) to the flavour triples. Both destroy
+  the Mobius property (FLW.09), so the flavour deformation is not a metric deformation in
+  the variable kappa/Omega.
+ 
+- A common boost orbit for the three flavour sectors. Excluded by unique factorisation
+  (FLW.07), not merely unfound.
+ 
+- The gap ln d - (3/2) ln M = (1/2) ln(d^2/M^3) = 0.058892 between the photon sphere and the
+  horizon pair in RG time. Recorded only as a number; no connection to eps2 = 0.006258 was
+  found and none is claimed.

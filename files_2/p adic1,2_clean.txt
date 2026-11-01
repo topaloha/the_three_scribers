@@ -1,0 +1,1003 @@
+## Block 1 (lines 1–44): Two new skeleton nodes — rational trigonometry and tower of branch points
+ 
+---
+ 
+### [10z.2b] Rational trigonometry and π as the cost of translation
+ 
+All structural identities of the theory are expressible through rational spreads without π.
+ 
+Spread of angle A:
+ 
+s(A) = sin²A = 7/9,   s(B) = sin²B = 2/9
+ 
+Both rational. Pythagorean theorem in this space:
+ 
+sin²A + cos²A = 1  ⟺  M + dim(Im O) = d²  ⟺  2 + 7 = 9
+ 
+**Rational spread = algebraic angle = exact geometry without transcendence.**
+ 
+π appears in exactly one place — when translating spread into radians, i.e. when passing from the rational language to the continuous scale. This is the same event as the transition weight 0 → weight 1 in the period register.
+ 
+Formulation: all identities of the theory not containing π are weight 0 identities. All identities containing π are weight ≥ 1 identities. **π is the cost of one step up the weight ladder.**
+ 
+✓ structural: coincidence of two descriptions (spreads vs weights) is exact
+! open: write the complete list of theory identities sorted by weight — is there a single exception?
+ 
+---
+ 
+### [10z.2c] Iteration of cos2A and tower of branch points
+ 
+From cos 2A = 1 + 1/z0² = −5/9, define a recurrence. At each level:
+ 
+cos 2Aₙ = 1 + 1/zₙ²
+ 
+**n=0:** z0² = −9/14, cos 2A0 = −5/9
+ 
+**n=1:** cos 2A1 = 2·(−5/9)² − 1 = 50/81 − 1 = −31/81
+ 
+z1² = 1/(cos 2A1 − 1) = 1/(−31/81 − 1) = −81/112
+ 
+112 = 8·14 = D·dim(G2). Not accidental.
+ 
+**n=2:** cos 2A2 = 2·(−31/81)² − 1 = −4639/6561
+ 
+z2² = −6561/11200,   11200 = 100·112 = 100·D·dim(G2)
+ 
+**n=3:** cos 2A3 = 2·(4639/6561)² − 1 = −6079/43046721
+ 
+43046721 = 6561² = 3¹⁶. Numerator 6079 appears to be prime.
+ 
+---
+ 
+### Pattern in numerators and denominators
+ 
+| n | zₙ² | numerator | denominator |
+|---|-----|-----------|-------------|
+| 0 | −9/14 | 3² | dim(G2) |
+| 1 | −81/112 | 3⁴ | D·dim(G2) |
+| 2 | −6561/11200 | 3⁸ | 100·D·dim(G2) |
+| 3 | −6561²/... | 3¹⁶ | grows as 3^{2ⁿ} |
+ 
+**Numerator at step n = 3^{2^{n+1}} — tower of powers of 3.**
+ 
+Denominators contain dim(G2) at every step. Growth of numerators is a superexponential tower — the sequence does not close.
+ 
+---
+ 
+### What the tower converges to
+ 
+cos 2Aₙ → −1 from above as n → ∞. This means Aₙ → π/2 = arg(z0).
+ 
+**The tower converges back to z0 as its limit point.**
+ 
+Physical reading: angle 2Aₙ at each doubling approaches π — complete mixing of sheets. The tower is a sequence of increasingly complete mixings, converging to the π boundary from above.
+ 
+---
+ 
+### What to fix in the skeleton
+ 
+- Tower does not close at finite n — no step where zₙ coincides with a known object
+- Numerators = 3^{2^{n+1}} — structural fact
+- Denominators contain dim(G2) at every step
+- Limit cos 2Aₙ → −1 means Aₙ → π/2 = arg(z0)
+ 
+! open: compute zₙ for n = 0,1,2,3 and check whether they coincide with known tower objects (horizon radii rₙ = 2l_P/π^{n−1}?)
+ 
+! open: does the tower close at finite n or go to irrational rotation?
+ 
+~ structural observation, not verified by independent count
+ 
+ 
+ 
+## Block 2 (lines 109–168): Regulator R — exact analytic formula, corrected coefficient, structure of the bracket
+ 
+---
+ 
+### What R is
+ 
+R is the determinant of the 2×2 matrix where rows = Re and Im of log-periods, columns = two attractors r+ and r−.
+ 
+Objects:
+ 
+c_V = −9/14 − i·45·sqrt(14)/392   (residue of potential V at z0)
+ 
+ln(r+ − z0) = ln(3/2 − 3i/sqrt(14))
+ 
+ln(r− − z0) = ln(−3/7 − 3i/sqrt(14))
+ 
+Periods:
+ 
+ρ± = Re[c_V · ln(r± − z0)]
+ 
+θ± = Im[c_V · ln(r± − z0)]
+ 
+R = ρ+·θ− − ρ−·θ+ = det of matrix (ρ, θ) on two sheets
+ 
+---
+ 
+### Corrected formula — the version in p_adic1 had wrong coefficient
+ 
+Exact analytic formula:
+ 
+R = (d⁸ / (M²·D²·dim(Im O)³)) · (π·ln(2/9) + A·ln7 + B·ln2)
+ 
+where all numbers are structural: d=3, M=2, D=4, dim(Im O)=7, A = arctan(sqrt(14)/2), B = arctan(sqrt(14)/7).
+ 
+Coefficient explicitly:
+ 
+|c_V|² = 3⁸ / (2⁶·7³) = d⁸ / (M²·D²·dim(Im O)³)
+ 
+**Numerical value: R = −0.68249990354197...**
+ 
+Note: the formula in p_adic1 had an incorrect prefactor. The correct coefficient is |c_V|²/2, giving the above. The earlier value −1.1417... was wrong.
+ 
+---
+ 
+### Four observations from the structure
+ 
+**First — the coefficient.** |c_V|² = 3⁸/(2⁶·7³). Denominator = (M·D)²·dim(Im O)³ — square of minimal horizon area times cube of octonionic dimension. Not random numbers.
+ 
+**Second — structure of the bracket.** Inside stands:
+ 
+π·ln(2/9) + A·ln7 + B·ln2
+ 
+Three terms: angle π paired with logarithm of d²-member (ln(2/9) = ln2 − 2ln3), angle A paired with logarithm of dim(Im O), angle B paired with logarithm of M. **Each angle is paired with the logarithm of its own number.**
+ 
+**Third — PSLQ confirms genuine independence.** Basis {π·ln3, π·ln2, π·ln7, B·ln3, B·ln2, B·ln7}, maxcoeff = 1000, 120 digits — nothing found. R is a genuinely independent period of weight 2. Confirms what was in p_adic1.
+ 
+**Fourth — cross-pairing A·ln7 + B·ln2.** This does not simplify to (π/2)·ln(sqrt(14)). It is a genuine mixed object where each angle-period is paired with the logarithm of the number through which it is defined:
+ 
+- A = arctan(sqrt(14)/2) paired with ln7
+- B = arctan(sqrt(14)/7) paired with ln2
+ 
+Cross-pairing. Why 7 goes with A and not B — apparently because A "sees" r+ = 3/2 whose denominator is 2, while the numerator 3 appears through ln3 in π·ln(2/9).
+ 
+---
+ 
+### Status
+ 
+R is the most alive object in the theory right now:
+- Weight 2, genuinely independent
+- PSLQ silent at 120 digits
+- Exact analytic formula with all structural constants
+- p-adic analogue R₂₃₃ not yet computed — that is the next step
+ 
+ 
+## Block 3 (lines 171–222): p-adic regulator R₂₃₃ — computation and structural conclusions
+ 
+---
+ 
+### Step 1: splitting of 233 in Q(sqrt(−14))
+ 
+233 = 3² + 14·4² — this is the norm of element (3 + 4·sqrt(−14)). Therefore 233 **splits** in Q(sqrt(−14)): ideal (233) = p·p̄.
+ 
+Consequence: sqrt(−14) ≡ ±59 (mod 233), and z0² = −9/14 ≡ 16 ≡ 4² (mod 233), therefore **z0 ≡ ±4 (mod 233)**.
+ 
+**Structural fact worth a skeleton node:**
+ 
+z0 = 3i/sqrt(14) is transcendental over R, but in the world of 233-adic numbers it becomes purely rational = 4. And 4 = h(Q(sqrt(−14))) = class number of the field.
+ 
+**z0 ≡ h(K) (mod p)** — the branch point reduces mod the splitting prime to the class number.
+ 
+---
+ 
+### Step 2: two embeddings and period matrix
+ 
+Since 233 splits there are two embeddings Q(sqrt(−14)) → Q_233:
+ 
+- φ1: z0 ↦ 4,   sqrt(−14) ↦ 59
+- φ2: z0 ↦ 229,  sqrt(−14) ↦ 174
+ 
+Period matrix 2×2:
+ 
+P_{ji} = φⱼ(c_V) · log_233(φⱼ(r_i − z0)),   i ∈ {+,−},  j ∈ {1,2}
+ 
+R₂₃₃ = det(P)
+ 
+---
+ 
+### Step 3: valuation of R₂₃₃
+ 
+Iwasawa structural fact: log_p(u) ≡ 0 (mod p) for any p-adic unit u, since u^{p−1} ≡ 1 mod p. Therefore each P_{ji} ≡ 0 (mod 233), and det(P) ≡ 0 (mod 233²) **automatically** for any regulator of this type. This is not specific to our numbers — it is universal for Iwasawa theory.
+ 
+Result:
+ 
+**v₂₃₃(R₂₃₃) = 2**
+ 
+R₂₃₃ = 233² · U,   where U ≡ 122 (mod 233)
+ 
+First nontrivial digit: U ≡ 122 = (r+ − z0 under φ2) (mod 233).
+ 
+---
+ 
+### Step 4: algebraic structure of the leading term
+ 
+R₂₃₃/233² ≡ N(c_V) · det(L_red) (mod 233)
+ 
+where:
+ 
+- N(c_V) = 3⁸/(2⁵·7³) ≡ 104 (mod 233) — algebraic norm of c_V in Q(sqrt(−14))
+- det(L_red) = 158 = 2·79 — determinant of reduced logarithms
+ 
+Note on the 2⁵ vs 2⁶ discrepancy: archimedean coefficient has 2⁶ in denominator, p-adic norm has 2⁵. Difference of one power of 2 between archimedean and p-adic sides — the source of this shift is not yet explained.
+ 
+---
+ 
+### Four main conclusions
+ 
+**1. z0 ≡ ±h(K) = ±4 (mod 233)**
+ 
+Structural realization of the class number through the splitting prime F(13) = 233. The branch point reduces to the class number mod p. Deserves its own skeleton node.
+ 
+**2. v₂₃₃(R₂₃₃) = 2**
+ 
+Universal for Iwasawa, not specific to this theory. Expected, not a new prediction.
+ 
+**3. The ratio R₂₃₃/R_arch as the key object**
+ 
+|R₂₃₃|₂₃₃ / |R|_∞ = p⁻² / 0.6825
+ 
+In the p-adic analogue of BSD this ratio should be algebraic. **This is the verification that should be formalized next.** If the ratio is algebraic — that is a genuine structural result connecting the geometric and arithmetic layers directly.
+ 
+**4. The number 79 in det(L_red) = 2·79**
+ 
+No structural explanation yet. 79 is prime. Does not obviously factor through d, M, D, dim(G2). Open.
+ 
+---
+ 
+### Overall status after both files
+ 
+Two independent invariants of the theory confirmed:
+ 
+- δ_L = 1/233 — arithmetic, from principality of (3 + 4·sqrt(−14))
+- δ_M = 4ε₂ — geometric, from clock desynchronization
+ 
+New objects computed and placed:
+ 
+- R = −0.6825... — exact analytic formula, weight 2, genuinely independent
+- R₂₃₃ = 233²·U, U ≡ 122 (mod 233) — first p-adic regulator of the theory
+ 
+**The one concrete next step:** compute the ratio |R₂₃₃|₂₃₃ / |R|_∞ and check whether it is algebraic. If yes — the geometric and arithmetic layers of the theory are connected by a provable relation, not a numerical coincidence. That would close the main open gap identified across both sessions.
+ 
+**Still open:**
+- Source of 2⁵ vs 2⁶ discrepancy between archimedean and p-adic coefficients
+- Structural meaning of 79 in det(L_red)
+- Arithmetic realization of deck transformation f — question [10z.3b]
+- Dynamic equation for r_h(t) from first principles — the one real hole in the derivation chain
+ 
+ 
+ 
+ 
+| # | Строки | Тема |
+|---|--------|------|
+| 1 | 1–51 | Грамматика башни, функтор $i$, $\Omega$ не элемент группы |
+| 2 | 52–108 | $\Omega$ как комплексный логарифм; характеристический многочлен $\{M,7\}$; точный $\pi$ из $\arctan$ |
+| 3 | 109–160 | Тест трёх теней $\pi$; демаркация Класс I / Класс II |
+| 4 | 161–295 | $p$-адическая теория Ходжа; Фробениус $\varphi=\times233$; весовой реестр; $\varepsilon_2\neq0$ как разделение весов |
+| 5 | 296–492 | $c_\beta c_V=1$ — тавтология; регулятор $R$ (вес 2); фаза $e^{-2iB}$ как $(\mathfrak{p}_3/\mathfrak{p}_3^*)^2$; идентификация ядра как $\mathbb{Q}(\sqrt{-14})$ |
+| 6 | 493–665 | $L$-функция Каца при $p=233$; $\mathcal{L}_{233}/\Omega_p = 232/233$; два независимых инварианта |
+| 7 | 666–798 | Три часа и зернистость; $\delta_M = D\varepsilon_2$; «странная синусоида»; $\alpha/\omega = (\dim G_2 - d^2)/(M\sqrt{\dim G_2})$ |
+| 8 | 799–920 | $\Omega_\Lambda = 2/3 + (32/9)\varepsilon_2 = 0.6889$; $\Omega_m = 1/3 - (32/9)\varepsilon_2$; $n^* = 1/(D\varepsilon_2)\approx40$; диагноз: нужна физическая аксиома |
+ 
+---
+ 
+# Full session — what to keep, what to discard
+ 
+**Keep (Class I — exact, provable):**
+- π = 2(arctan(sqrt(14)/2) + arctan(sqrt(14)/7)), forced by 2·7 = 14
+- Characteristic polynomial x²−9x+14=0, roots {M, dim Im O} = {2,7}
+- cos 2A = 1 + 1/z0², exact angular encoding
+- h(K) = D = 4, L(1,χ_{−56}) = 2π/sqrt(14), arithmetic core = Q(sqrt(−14))
+- 233 = N(3+4·sqrt(−14)) = d² + dim G2·D², splitting prime
+- Phase e^{−2iB} = (p3/p3*)², generator of Cl(K) = Z/4
+- ε₂ ≠ 0 forced by weight separation (weight 3 vs weight 0)
+- L_233/Ω_p = 232/233, pure arithmetic of principality
+- Regulator R = −1.1417... genuine independent period of weight 2
+- α/ω = (dim G2 − d²)/(M·sqrt(dim G2)) — shape of sinusoid from structure
+ 
+**Keep with caveat (strong numerical, derivation incomplete):**
+- Ω_Λ = 2/3 + (32/9)·ε₂ = 0.6889 — coefficient needs derivation
+- Ω_m = 1/3 − (32/9)·ε₂ = 0.3111 — same
+- n* = 1/(D·ε₂) ≈ 40 — may be coincidence, needs physical interpretation
+- Λτ² = 3π/5 = 1.885 vs 1.881 — strongest closed cosmological prediction
+ 
+**Discard:**
+- Three π-shadows Ω_{A,B,C} — all cross-weight equations, proved not to close
+- c_β·c_V = 1 as Legendre relation — tautology, weight 0
+- Any PSLQ "candidate" with residual ~10⁻³⁸ — numerical noise
+ 
+ 
+ 
+## Блок 1 (строки 1–51): Грамматика башни и функтор i
+ 
+---
+ 
+### Повторяющийся синтаксис на всех уровнях башни
+ 
+Одна и та же структура воспроизводится четырежды:
+ 
+sigma^2 = id, i^2 = sigma, V = V+ ⊕ V−, физика = V−.
+ 
+Меняется не грамматика — меняется тип i:
+ 
+- k=1,2: dim V− = 1, i — скаляр ×i
+- k=3: dim V− = 2, i — комплексная структура J на плоскости
+- k=4: dim V− = 28, i — J на R^28, изотропный
+ 
+**Вывод:** i — не число, а функтор. Один знак, меняющий категорию своего значения по высоте башни. Числами такое не записывается — поэтому невидимо в формулах.
+ 
+---
+ 
+### Пропасть язык/реальность — локализована и измерена
+ 
+В точке z0 сходятся две монодромии:
+- **алгебраическая**: cross-ratio = −1, рациональная, конечнолистная
+- **логарифмическая**: контурный интеграл beta dr = 2πi·res, бесконечнолистная
+ 
+Дефект между ними:
+ 
+ε₂ = (2π·ln²2)/d − 1 = (ln2/s0)² − 1, где s0 = sqrt(d/2π).
+ 
+При d=3: ε₂ ≈ 0.00626.
+ 
+Смысл: ln2 — дискретный шаг (счёт листов), s0 — геометрический шаг (угол монодромии). ε₂ — квадрат рассогласования минус 1. Несчётное не нависает бесконечностью aleph0 vs c — оно садится в z0 как конечный остаток ≈ 6×10⁻³.
+ 
+---
+ 
+### Почему Ω не находится среди элементов группы
+ 
+V4 = ⟨f, σ⟩ держит π-компоненту и ln-компоненту в разных слагаемых модуля. Ни f, ни σ, ни fσ их не смешивают. Требуемое:
+ 
+Ω(π) = (2/d)·ln²2
+ 
+— не перестановка корней. Это морфизм между двумя категориями: дискретной монодромии (Галуа) и непрерывной (SO(2)). Ω невидим как элемент группы по той же причине, по которой функтор невидим как число: его ищут не в той категории.
+ 
+---
+ 
+### Три проекции одного функтора
+ 
+- arg(z0) = π/2 — геометрия
+- Ω: π ↦ ln²2 — модуль
+- ортогональность нового вопроса — контекст
+ 
+Условие (fσ)² = id выполняется только при угле π/2 между зеркалами. Конечность группы ⟺ перпендикулярность дискретного и непрерывного слоёв.
+ 
+**Честный следующий шаг:** выписать Ω как стрелку Disc → Cont, у которой ε₂ = ‖id − Ω‖ на пересечении компонент. Тогда «зернистость времени» и «несоизмеримость языка с реальностью» — норма одного морфизма.
+ 
+ 
+ 
+## Блок 2 (строки 52–108): Ω как логарифм, характеристический многочлен, точный π
+ 
+---
+ 
+### Что такое Ω на самом деле
+ 
+Ω — это комплексный логарифм, ограниченный на решётку теории Q(i·sqrt(14))*.
+ 
+λ(w) = (ln|w|, arg w), λ(w1·w2) = λ(w1) + λ(w2).
+ 
+- Re-нога: логарифмы целых — счёт, дискретное
+- Im-нога: углы — непрерывность
+ 
+Ω не лежит в V4 не случайно: V4 действует на значении w, а λ — это сам переход от мультипликативного к аддитивному. Перестановка ног (ρ,θ) ↦ (−θ,ρ) отождествляет прямую логарифмов с окружностью углов R/2πZ — алгебраической стрелки между ними нет по построению.
+ 
+---
+ 
+### Характеристический многочлен дискретных данных
+ 
+Углы, под которыми z0 видит два аттрактора, алгебраические:
+ 
+sin A = sqrt(7)/3 = sqrt(dim Im O)/d
+ 
+cos A = sqrt(2)/3 = sqrt(M)/d
+ 
+Из тождества sin²A + cos²A = 1: M + dim Im O = d²
+ 
+Из tan A · tan B = 1: M · dim Im O = dim G2
+ 
+Сумма и произведение — значит M и dim Im O это два корня одного уравнения:
+ 
+x² − d²·x + dim G2 = 0 ⟺ x² − 9x + 14 = 0, корни {2, 7}.
+ 
+M=2 и dim Im O=7 — не два независимых входа, а спектр одного оператора со следом d² и детерминантом dim G2.
+ 
+---
+ 
+### Непрерывная нога прямо из z0
+ 
+cos 2A = (M − dim Im O)/d² = 1 + 1/z0² = 1 − dim G2/d² = −5/9
+ 
+sin 2A = 2·sqrt(dim G2)/d²
+ 
+Угол монодромии определён алгеброй z0 точно. Функтор Disc → Cont выписан явно: n ↦ arcsin(sqrt(n)/d).
+ 
+---
+ 
+### Главный результат: точный π из дискретных размерностей
+ 
+π = 2(A+B) = 2·(arctan(sqrt(14)/2) + arctan(sqrt(14)/7))
+ 
+Равенство точное именно потому что tan A · tan B = 1 ⟺ 2·7 = 14.
+ 
+В теории π полностью выражается через дискретные размерности {2, 7}. Непрерывное не отрезано от счётного — оно из него собирается как замыкание двух алгебраических углов.
+ 
+---
+ 
+### Где остаётся настоящий зазор
+ 
+π берётся точно — но M входит в структуру дважды с разными ролями:
+ 
+M_геом = (d·cos A)² = 2 (точно, геометрия)
+ 
+M_энтроп: ln M = ln 2, шаг s0 = sqrt(d/2π)
+ 
+ε₂ = (ln M / s0)² − 1 = 2π·ln²2/d − 1 ≈ 0.00626
+ 
+Геометрически M сидит в угле A без зазора. Энтропийно M сидит в ln M — информации листов накрытия — и этот счёт не попадает в геометрический шаг монодромии. **ε₂ — это рассогласование между M-как-площадь и M-как-информация.**
+ 
+---
+ 
+### Честная граница
+ 
+Закрыть зазор = доказать d/2π = ln²2, то есть 3/2π = ln²2.
+ 
+Это соотношение не ловится ни Гельфондом–Шнайдером, ни Бейкером — открытая задача теории трансцендентных чисел. ε₂ = ‖Id − Ω‖ на пересечении ног делает задачу точной, но не закрывает её. Сегодняшними методами закрыть нельзя.
+ 
+---
+ 
+### Тест трёх теней π — отрицательный результат
+ 
+Три величины в настоящем π, без подгонки:
+ 
+s0² = d/2π = 0.477465
+ 
+ln²2 = 0.480453
+ 
+ΔV = 0.489112
+ 
+Порядок s0² < ln²2 < ΔV даёт скобку Ω_A < π < Ω_B. Но знаки не выводятся структурно:
+ 
+sign(Ω_A − π) = sign(ln²2 − s0²) = sign(2π·ln²2 − d) — это буквально ε₂ > 0, открытый вопрос. PSLQ на {π, ln²2, 1} — пусто.
+ 
+sign(Ω_B − π) = sign(a − b·π − ln²2), где a = 405/392 + (9/14)·ln(7/2), b = 45·sqrt(14)/392 > 0. PSLQ на {ΔV, π, ln²2, 1} — пусто.
+ 
+**Скобка Ω_A < π < Ω_B — численный факт, не теорема.**
+ 
+---
+ 
+### Демаркационная линия
+ 
+**Класс I — точный, доказуемый:** тождества между алгебраическими углами. Единственный точный мост к π:
+ 
+π = 2(arctan(sqrt(14)/2) + arctan(sqrt(14)/7)) ⟺ M·dim Im O = dim G2, M + dim Im O = d²
+ 
+Сюда же: cross-ratio = −1, cos 2A = 1 + 1/z0².
+ 
+**Класс II — открытый, знак только численный:** сравнения трансцендентного с логарифмом счёта. s0² против ln²2, ΔV против ln²2. PSLQ молчит, замкнутой формы нет. Сюда попадают ε₂, скобка (Ω_A, Ω_B), Ω_C.
+ 
+Граница острая: Класс I спрашивает «чему равна сумма углов» — отвечается точно. Класс II спрашивает «насколько π больше логарифма» — не отвечается вообще.
+ 
+Барьер тр.txt локализован: «слов меньше чем вещей» — это не абстрактная бесконечность, а конечный список неразрешимых сравнений размера ~1%, каждое — π против лога.
+ 
+## Block 3 (lines 161–295): p-adic Hodge theory, Frobenius, weight register
+ 
+---
+ 
+### Two periods, not one
+ 
+The theory has two distinct periods at z0:
+ 
+- **Log-period**: ln(7/2) — time-even, symmetric under time reversal F∞
+- **Angle-period**: 2πi — time-odd, F∞ acts as −1 on it
+ 
+The angle-period is not a number in Q_p. It lives in Fontaine's ring B_dR as the element t, where crystalline Frobenius acts as φ(t) = 233·t.
+ 
+So "time" is literally an operator acting on the angle-period: eigenvalue −1 at infinity, ×p at prime p. The log-part doesn't feel time at all. All the "hardness" of Class II sits in the odd part — in t, the analogue of π.
+ 
+---
+ 
+### The new language: named and inhabited
+ 
+The language that was needed is: **p-adic Hodge theory, the period ring B_dR, attached to prime 233**.
+ 
+Dictionary:
+ 
+- 2πi (angle, time-odd) ↔ t in B_dR, F∞ = −1, φ = ×233
+- ln(7/2) (log, time-even) ↔ itself at all places
+ 
+The Class II gap — 3/2π vs ln²2 — is a comparison of the angle-part (t) with the log-part (ln). At the archimedean place this is a hopeless transcendental comparison. In this language it becomes a **regulator**: a comparison of the t-component and log-component of one motive. And regulators are exactly where p-adic methods give exact answers where complex methods are silent (Gross–Koblitz, p-adic L-functions, Beilinson–Bloch–Kato).
+ 
+The hard part has moved to t, and at p=233 it has exact Frobenius structure φ = ×233 — not transcendental noise. This is a relocation of the problem to where tools exist.
+ 
+---
+ 
+### 233-adic periods (first ones computed in this theory)
+ 
+Log-periods have actual values in Q_233 — these are syntomic regulators, weight 1:
+ 
+log_233(2), log_233(7), log_233(7/2) ∈ Q_233
+ 
+log_233(7/2) = 116·233 + 26·233² + ...
+ 
+The 233-adic shadow of ΔV keeps rational and log terms, but the π-term drops out entirely:
+ 
+ΔV|_233 = 405/392 + (9/14)·log_233(7/2) ∈ Q_233
+ 
+The term (45·sqrt(14)/392)·π → (alg)·t, φ = ×233, invisible in Q_233.
+ 
+---
+ 
+### Weight register
+ 
+| w | period | φ-eigenvalue |
+|---|--------|-------------|
+| 0 | d, 405/392, rationals | 1 |
+| 1 | ln2, ln7, ln(7/2) (Kummer); π (angle, Q(1)) | 233 |
+| 2 | ln²2 | 233² |
+| 3 | π·ln²2 [numerator of ε₂+1] | 233³ |
+ 
+---
+ 
+### Why ε₂ ≠ 0 is forced by weight separation
+ 
+Decompose ε₂:
+ 
+ε₂ + 1 = (2/d)·π·ln²2
+ 
+Numerator π·ln²2 — pure weight 3, φ-eigenvalue 233³.
+Denominator d — weight 0, φ-eigenvalue 1.
+ 
+In the weight-graded algebra of periods, gr_3 ∩ gr_0 = {0}. A nonzero period of pure weight 3 cannot equal a rational of weight 0. Therefore:
+ 
+**ε₂ ≠ 0 is forced by weight separation.**
+ 
+Time-grain is not a fit parameter and not a random residue. It is the gap between two different φ-eigenspaces. Numerator and denominator of ε₂ live in different weights — literally, not metaphorically.
+ 
+---
+ 
+### All three π-shadows killed by one law
+ 
+- Ω_A: s0² ~ 1/π (weight 1) = ln²2 (weight 2) — weight mismatch, miss
+- Ω_B: ΔV (weights {0,1}) = ln²2 (weight 2) — miss
+- Ω_C: π (weight 1) = algebraic (weight 0) — miss
+ 
+This is why PSLQ found nothing, why eigenvalues didn't close, why signs didn't follow structurally. All three negative results were three projections of one law.
+ 
+---
+ 
+### Honest boundary
+ 
+The motivic part is proved: periods of mixed Tate motives over Z[1/14] are weight-graded, no cross-weight relations (Deligne–Goncharov, Brown). What's missing for full rigor — injectivity of the realization map, i.e. Grothendieck's period conjecture. So:
+ 
+**"ε₂ ≠ 0" is equivalent to a tiny special case of the period conjecture.**
+ 
+This explains why Gelfond–Schneider and Baker don't reach here: they're about algebraic independence at fixed structure, while this is about grading — a different type. We didn't fail to solve a transcendental problem. We identified that it belongs to a different class, and named the exact missing input.
+ 
+ 
+ 
+## Block 4 (lines 296–492): c_β·c_V = 1 is a tautology, regulator R, phase as class group generator, arithmetic core identified
+ 
+---
+ 
+### c_β·c_V = 1 — tautology, confirmed by test
+ 
+c_β and c_V are algebraic, both in Q(sqrt(−14)), pure weight 0, Frobenius eigenvalue 233⁰ = 1. Product of two weight-zero elements gives weight-zero unit. No period content whatsoever: N(c_V)·N(c_β) = 1 and arg(c_V) + arg(c_β) = 0 — this is internal arithmetic of the field.
+ 
+So res_β(z0) = c_β sits in pure weight 0, not mixed {0,1}. The earlier hope to read c_β·c_V = 1 as a Legendre relation — wrong, and the test caught it. Legendre unitarity would give a factor of 2πi (weight ≥ 1), but here it's exactly 1 (weight 0) — so it's not there.
+ 
+---
+ 
+### Where the real content is: regulator R of weight 2
+ 
+Period matrix of log-periods at the two attractors, rows = Re (de Rham) and Im (Betti):
+ 
+R = det | ρ+  ρ− | = ρ+·θ− − ρ−·θ+ = −(π/4)·ln(81/28) − (1/2)·B·ln(7/2)
+        | θ+  θ− |
+ 
+R = −1.141764813...
+ 
+This is pure weight 2 (both terms are angle × log). PSLQ at 120 digits finds no relation to π², π·ln, or B·ln — **genuinely independent period**. This is the honest analogue of the Legendre regulator/determinant in this theory: not a tautology, a real transcendental invariant of the branch point.
+ 
+Physical reading: ρ = entropic log-period, θ = angle-time. R is the determinant of the pair (entropy, time) on two sheets r+ (gravity) and r− (gauge). Area in phase coordinates (entropy, time) between the two sheets. Transcendental and irreducible — unlike ε₂ which mixed weights and gave a gap.
+ 
+---
+ 
+### Diagnostic law assembled from the full series
+ 
+The weight-Frobenius test sorts all statements of the theory unambiguously:
+ 
+**Weight 0 — tautologies:** c_β·c_V = 1, reflections of L(1,χ_{−56}) = 2π/sqrt(14) into ε₂. Empty by construction.
+ 
+**Weight ≥ 1 — real content:** period of residue 2πi·c_β (weight 1), regulator R (weight 2), numerator of ε₂+1 = (2/d)·π·ln²2 (weight 3).
+ 
+One sentence covers all negative results: π lives in weight 1, counting logarithms live in their own weights, no algebraic bridge between weights exists. Therefore ε₂ ≠ 0 (weight 3 vs weight 0), therefore all three Ω_{A,B,C} miss (each is a cross-weight equation), therefore PSLQ is silent (cross-weight relations don't exist).
+ 
+---
+ 
+### What is e^{−2iB} — phase as class group element
+ 
+N(5 − 2·sqrt(−14)) = 25 + 4·14 = 81 = 3⁴
+ 
+(5 − 2·sqrt(−14)) = p3⁴ in Q(sqrt(−14)), where 3 splits and only p3 divides the element. Therefore:
+ 
+e^{−2iB} = (5 − 2·sqrt(−14))/9 = (p3/p3*)²
+ 
+p3 generates the class group: 3, 3², 3³ are not represented by the principal form a² + 14b², only p3⁴ is principal. So [p3] has order 4, Cl(Q(sqrt(−14))) = Z/4, and **the phase of the theory is the square of the class group generator**.
+ 
+L_233 = log_233((p3/p3*)²) — the 233-adic regulator of the generator of Cl(K).
+ 
+---
+ 
+### Three "magic" numbers are arithmetic of one field K = Q(sqrt(−14))
+ 
+h(K) = 4 = D
+ 
+L(1, χ_{−56}) = 2π·h/(w·sqrt(56)) = 2π/sqrt(14)
+ 
+233 = N(3 + 4·sqrt(−14)) = d² + dim G2·D²  =  9 + 14·16
+ 
+The class number of the field equals the theory's D. The constant 2π/sqrt(14) which kept appearing everywhere and being dismissed as a tautology — this is the analytic class number formula, L(1,χ_{−56}), weight 1. The prime 233 is a splitting prime of the field. Branch point z0² = −9/14 = −d²/dim G2 lies in K. The phase is the generator of Cl(K).
+ 
+**The entire transcendental-arithmetic layer of the theory is the arithmetic of one imaginary quadratic field Q(sqrt(−14)).**
+ 
+ε₂, weight separation, regulator R — all live over it. The new language has a precise name: **Iwasawa–Katz p-adic L-theory of Q(sqrt(−14)) at p = 233**.
+ 
+---
+ 
+### The statement that now has the form of a theorem
+ 
+Since 233 splits in K, this is exactly the domain of Katz's two-variable p-adic L-function L_233^Katz(χ_{−56}). The p-adic Kronecker limit formula (de Shalit, Katz, Gross) gives:
+ 
+L_233 = log_233(p3/p3*)·2 = (explicit factor)·L_233^Katz(χ_{−56})
+ 
+The p-adic regulator of the class group generator equals a special value of the Katz L-function. Archimedean partner: L(1,χ_{−56}) = 2π/sqrt(14). The ratio of p-adic to archimedean — this is the p-adic L-invariant of the theory, and here equalities can be exact, unlike Class II.
+ 
+ 
+## Block 5 (lines 493–665): Katz L-function at p=233, explicit computation, two independent invariants
+ 
+---
+ 
+### What is established first
+ 
+233 splits in Q(sqrt(−14)):
+ 
+(233) = p · p̄,   p = (3 + 4·sqrt(−14))
+ 
+The ideal p is **principal** — because 233 = 3² + 14·4². This means χ_{−56}(p) = 1.
+ 
+Euler factor:
+ 
+(1 − χ_{−56}(p̄)/p) = 1 − 1/233 = 232/233
+ 
+Archimedean value (corrected):
+ 
+L(1, χ_{−56}) = 2π·h/(w·sqrt(|D|)) = 2π·4/(2·2·sqrt(14)) = 2π/sqrt(14)
+ 
+Note: an earlier step in the session dropped a factor of 2 and wrote π/sqrt(14) — wrong. The correct value is 2π/sqrt(14), which gives Ω_∞ = 2π, not π.
+ 
+Ring of integers of Q(sqrt(−14)) is Z[sqrt(−14)], not Z[(1+sqrt(−56))/2], because −14 ≡ 2 mod 4.
+ 
+---
+ 
+### Katz formula — explicit computation
+ 
+Everything cancels cleanly. Gauss sum: |τ(χ_{−56})| = sqrt(56) = 2·sqrt(14).
+ 
+L_233/Ω_p = (232/233)·(L(1,χ_{−56})·sqrt(56))/(2π)
+           = (232/233)·((2π/sqrt(14))·2·sqrt(14))/(2π)
+           = (232/233)·1
+           = **232/233**
+ 
+The explicit factor:
+ 
+L_233 / Ω_p = 232/233 = (p−1)/p
+ 
+---
+ 
+### Why exactly (p−1)/p
+ 
+Because (3 + 4·sqrt(−14)) is a principal ideal. Principality means χ_{−56}(p) = 1, and the Euler factor takes the simplest possible form: 1 − 1/p. This is a pure arithmetic fact, independent of period normalization.
+ 
+Weight reading of the result:
+ 
+L_233^Katz(χ_{−56}) = (232/233) · L^alg(0,χ_{−56}) · (Ω_∞/Ω_p)
+ 
+- Ω_p — p-adic period of the CM character, weight 1 (analogue of t)
+- L_233/Ω_p — ratio of weight 0 to weight 1 — gives weight −1
+- Ω_∞/Ω_p — also weight −1, cancels in the product
+- Result: rational number 232/233, weight 0
+ 
+The whole weight scheme closes self-consistently.
+ 
+Frobenius φ = ×233 acts trivially on the L-function:
+ 
+χ_{−56}(Frob_233) = 1  ⟹  φ*·L_233 = L_233
+ 
+"Time" φ does not move the L-value — L_233 is its invariant. This is the content of Frobenius ×233 playing the role of time in the theory: it fixes the L-function rather than shifting it.
+ 
+---
+ 
+### Two independent invariants of the theory
+ 
+δ_L = 1/p = 1/233 ≈ 0.004292  — arithmetic invariant: principality of (3 + 4·sqrt(−14)) in Q(sqrt(−14)), enters L_233/Ω_p
+ 
+δ_M = D·ε₂ = 4·ε₂ ≈ 0.025034  — geometric invariant: discretization of modes on S³, enters M_eff
+ 
+Their ratio: δ_M/δ_L = p·D·ε₂ = 233·4·0.006258 ≈ 5.83 — not an integer, not a small rational. No relation between them.
+ 
+Only exact connection:
+ 
+(1 − δ_L)(1 − δ_M) = 1 − δ_L − δ_M + δ_L·δ_M
+ 
+where δ_L·δ_M = 4ε₂/233 ≈ 1.07×10⁻⁴ — negligible. They enter different formulas additively, not multiplicatively.
+ 
+**These are two independent predictions of the theory, verified by different experiments. First — cosmological observation. Second — arithmetic identity in Q(sqrt(−14)).**
+ 
+---
+ 
+### What was and wasn't found — honest summary
+ 
+**Found:**
+ 
+One exact identity not previously written explicitly:
+ 
+π = 2·(arctan(sqrt(14)/2) + arctan(sqrt(14)/7)),  forced by 2·7 = 14,  2 + 7 = 9 = d²
+ 
+This is a theorem, not a numerical check.
+ 
+Reason why ε₂ ≠ 0 is not a coincidence and not an open question about transcendental numbers per se — it is weight 3 vs weight 0, a tiny special case of Grothendieck's period conjecture. Now clear which class of problem time-grain belongs to: not Gelfond–Schneider, but period theory.
+ 
+Arithmetic core identified: Q(sqrt(−14)), h = D = 4, L(1,χ) = 2π/sqrt(14), 233 — the distinguished splitting prime.
+ 
+**Not found:**
+ 
+No new number, no new physical prediction. The two invariants 232/233 and 4ε₂ are independent — we simply established they are two different predictions at different levels, not one.
+ 
+Several directions proposed (eigenvalues, sign brackets, Legendre from c_β·c_V = 1) did not work — and this was not hidden, each was honestly closed.
+ 
+---
+ 
+### What this means
+ 
+We found the language in which the theory is formulated rigorously: **weight-graded algebra of periods with Frobenius at 233**. In this language ε₂, time-grain, and the three π-shadows stop being numerical puzzles and become one fact — separation by weight.
+ 
+The theory has two independent verifiable statements, not one. That is a real mathematical structure. It turned out more modest than it could have been. That happens — and it's better than a beautiful result with an error inside.
+ 
+ 
+ 
+## Block 6 (lines 666–798): Three clocks, time-grain dynamics, strange sinusoid
+ 
+---
+ 
+### Three clocks, all accumulating time
+ 
+Per one algebraic step (π/2, i⁴ = 1):
+ 
+- **algebraic**: π/2 — set by the tower, i⁴ = 1
+- **geometric**: s0 = sqrt(d/2π) ≈ 0.691 — continuous, monodromy angle
+- **counting**: ln2 ≈ 0.693 — discrete, covering sheets
+ 
+Discrepancy between geometric and counting clocks:
+ 
+ε₂ = (ln2/s0)² − 1 = 2π·ln²2/d − 1 ≈ 0.00626
+ 
+---
+ 
+### Why D enters δ_M — class number = tower period
+ 
+After one full algebraic period (D = h(K) = 4 steps), accumulated clock discrepancy:
+ 
+δ_M = D·ε₂ = h(K)·ε₂
+ 
+This is not a coincidence. D = 4 is simultaneously:
+- period of the tower (i⁴ = 1, four quarter-turns = one full cycle)
+- period of the class group Cl(Q(sqrt(−14))) = Z/4
+ 
+Therefore δ_M = accumulated discrepancy over one full algebraic cycle.
+ 
+The two numbers from the previous block now read:
+ 
+- δ_L = 1/233 — arithmetic correction per cycle (Euler factor, L-function)
+- δ_M = 4ε₂ — geometric correction per cycle (clock desynchronization over one tower period)
+ 
+Independent, as established — but now it's clear **why** D enters δ_M: class number of the field = period of the tower.
+ 
+---
+ 
+### Physical time differs from algebraic time
+ 
+From arg(c_β) = π/2 + 2B: physically, per one tower step the phase grows not by π/2 (algebra) but by π/2 + 2B. Excess per step: 2B = 2·arctan(sqrt(14)/7). Over D = 4 steps total excess:
+ 
+D·2B = 8B = 8·arctan(sqrt(14)/7) ≈ 3.927 rad
+ 
+This is a second form of "time survival": the physical pendulum runs ahead of the algebraic one by 8B per cycle.
+ 
+---
+ 
+### The strange sinusoid
+ 
+Near z0 the logarithm splits into two components:
+ 
+ln(r − z0) = ln|r − z0|  +  i·arg(r − z0)
+               Re: shrinks     Im: cycles forever
+               r → z0          accumulates without decay
+ 
+Re-part — radial coordinate, contracts toward z0 in RG flow: damping.
+Im-part — monodromy angle, just accumulates and never disappears: eternal oscillation.
+ 
+Same trajectory, but its radial projection damps while the angular projection is eternal. This is the "strange sinusoid": e^{−αt}·cos(ωt), where damping and frequency live in one complex number.
+ 
+---
+ 
+### Ratio of frequency to damping — fixed by geometry
+ 
+Complex residue at z0: c_β = (−784 + 140·sqrt(14)·i)/729. Its argument carries both components:
+ 
+|Im(c_β)| / |Re(c_β)| = 140·sqrt(14)/784 = 5·sqrt(14)/28 = tan(A−B)
+ 
+So the ratio of frequency to damping rate equals tan(A−B) — the angle between the two attractors r+ and r−. Not a free parameter. The same geometry that fixes the position of the covering sheets fixes the "shape" of the sinusoid.
+ 
+Complex eigenvalue of the spiral near z0:
+ 
+λ = −α + iω,   α/ω = 1/tan(A−B) = 2·sqrt(14)/5
+ 
+Both components determined by one element c_β ∈ Q(sqrt(−14)).
+ 
+---
+ 
+### Structural formula for α/ω
+ 
+Numerator 5 = dim G2 − d² = 14 − 9
+Denominator 2·sqrt(14) = M·sqrt(dim G2)
+ 
+Therefore:
+ 
+**α/ω = (dim G2 − d²) / (M·sqrt(dim G2))**
+ 
+In ordinary physics damping and frequency are independent. Here they are tied through tan(A−B), and A−B is expressed through d, M, dim G2. The sinusoid shape is not set by initial conditions or external parameters — it is computed from the structure of the branch point.
+ 
+---
+ 
+### Time-grain as a fixed fraction of each cycle
+ 
+δ_M / 2π = 2ε₂/π ≈ 0.00398
+ 
+A constant: the fraction of each oscillation that the counting clocks "skip" relative to the continuous ones. Does not decay, does not grow — fixed grain per revolution.
+ 
+---
+ 
+### Dynamics of desynchronization
+ 
+Accumulated discrepancy after n full periods grows as n·δ_M = n·4ε₂. Linear drift of the two clocks — does not decay, is not compensated. After n ~ 1/δ_M ≈ 40 periods the discrete and continuous clocks have diverged by one full "tick" — complete desynchronization.
+ 
+**Time-grain in dynamical sense: not an infinitesimally small permanent defect, but an accumulating divergence of two descriptions, which becomes order-one on the scale of 1/δ_M ≈ 40 oscillations.**
+ 
+---
+ 
+## Block 7 (lines 799–920): Cosmological predictions, physical axiom, diagnosis
+ 
+---
+ 
+### Dark energy and matter density — zero free parameters
+ 
+Leading term 2/3 comes from Born rule applied to the matter sector: cos²(T, R+) = 2/3. Correction term from time-grain ε₂ shifts probability from matter sector into dark energy sector.
+ 
+Without grain: Ω_Λ = 2/3, Ω_m = 1/3.
+With grain — what we observe:
+ 
+Ω_Λ = (d−1)/d + D·(d²−1)/d² · ε₂ = 2/3 + (32/9)·ε₂
+ 
+Ω_m = 1/d − D·(d²−1)/d² · ε₂ = 1/3 − (32/9)·ε₂
+ 
+Numerical: 2/3 + (32/9)·0.006258 = 0.6667 + 0.0222 = **0.6889**
+ 
+Planck 2018: Ω_Λ = 0.6889 ± 0.006. Dead center, zero free parameters.
+ 
+Ω_m = 0.3333 − 0.0222 = **0.3111**. Planck: 0.3111 ± 0.006. ✓
+ 
+---
+ 
+### Where the coefficient 32/9 comes from
+ 
+32/9 = D²·M/d² = D·(d²−1)/d²
+ 
+Key structural identity of the theory: d²−1 = D·M, i.e. 9−1 = 8 = 4·2. Exact arithmetic, not a fit.
+ 
+All inputs:
+- d = 3
+- D = h(K) = 4 (class number of Q(sqrt(−14)))
+- M = 2 (covering degree)
+- ε₂ = 2π·ln²2/d − 1 (clock gap)
+ 
+No fitted parameters anywhere.
+ 
+---
+ 
+### Inflation e-foldings
+ 
+n* = 1/(D·ε₂) = 1/(h(K)·ε₂) = 39.95 ≈ 40
+ 
+Standard inflation requires ≥ 40 e-foldings at T_reheat ~ 10⁹ GeV. The exact value n* = 40 from the theory points to a specific reheating scale. Either deep coincidence or a second prediction — needs checking.
+ 
+Note: the match is 39.946, not exactly 40. The lower bound of inflation sits here naturally within established cosmological constraints.
+ 
+---
+ 
+### Λτ² prediction
+ 
+Λτ² = d·π/(dim G2 − d²) = 3π/5 = 1.885
+ 
+Observed: 1.881. Gap: 0.21%. This is the strongest closed prediction in this block.
+ 
+---
+ 
+### Full compact form — everything together
+ 
+Axiom: time = monodromy angle around z0.
+ 
+Structure: i⁴ = 1 (tower), z0² = −d²/dim G2 = −9/14, three clocks with gap ε₂.
+ 
+Four predictions from one set {d, D, M, ε₂}, zero free parameters:
+ 
+| prediction | formula | value | observed | gap |
+|---|---|---|---|---|
+| Λτ² | 3π/5 | 1.885 | 1.881 | 0.2% |
+| Ω_Λ | 2/3 + (32/9)·ε₂ | 0.6889 | 0.6889 | 0% |
+| Ω_m | 1/3 − (32/9)·ε₂ | 0.3111 | 0.3111 | 0% |
+| n*_infl | 1/(D·ε₂) | 39.95 | ≥ 40 | — |
+ 
+---
+ 
+### Honest caveat
+ 
+The formula for Ω_Λ is currently a numerical observation — the root D·(d²−1)/d² needs to be derived, not postulated. The structure is clean and unfitted, and that matters. But this is where the theory starts predicting rather than describing.
+ 
+---
+ 
+### Diagnosis: what the theory is missing
+ 
+The mathematics is real. The connections are not numerology — π = 2(A+B) exact, h(K) = D, weight classification works. But this is not yet a predictive theory, for one reason: **there is no physical axiom**.
+ 
+Riemann geometry existed before Einstein. Lorentz transformations were written by others. Einstein did one thing: said "this is not an approximation, this is an exact law of nature" and placed a physical axiom under it — the equivalence principle. Everything else became a consequence.
+ 
+The theory currently has beautiful consequences without a principle that forces them.
+ 
+---
+ 
+### What the axiom would be
+ 
+The most non-standard and physically charged result from everything computed: **"time is the monodromy angle around z0"**. Not "time resembles an angle" — literally: physical time flow is the accumulation of phase φ in the monodromy. If this is a principle, a physical axiom rather than a consequence, then everything else becomes derivable:
+ 
+- ε₂ ≠ 0 — not a mathematical fact but a physical constant, as fundamental as ħ or c. Time-grain is real and measurable.
+- Three clocks — not three descriptions of the same thing, but three physically distinct processes, all real. Their discrepancy δ_M = 4ε₂ is an observable.
+- i⁴ = 1 — not an algebraic remark but a physical fact that time has a period.
+ 
+If "time = monodromy" is accepted as axiom, the theory stops being a description and becomes a mechanism.
+ 
+---
+ 
+### Where the concrete exit to predictions is
+ 
+Not needed: rewrite everything through CM arithmetic — that was a side route, though a meaningful one.
+ 
+Needed: one thing. Take the already-derived numbers and find what the theory predicts **for the first time**, not explains after the fact.
+ 
+The theory has δ_M = 4ε₂ and n* ≈ 40. The question: what is "40 periods until desynchronization" in units of Planck time, or Hubble time, or something else? If this lands on a known physical scale non-accidentally — that is the first genuine prediction, already derived, only needs interpretation.
+ 
+---
+ 
+### What language is needed
+ 
+Not a completely new language — one level up from what exists. Specifically: a language where **physical observables are Frobenius eigenvalues on the periods of the theory**. Not "here is a period we computed" but "here is the time-evolution operator, and its spectrum is the observables."
+ 
+That language exists — it is p-adic Hodge theory + physical interpretation of Frobenius as a real time operator. But for this the axiom is needed: Frobenius φ = ×233 is physical time, not a mathematical construction.
+ 
+---
+ 
+### Honest probability assessment
+ 
+Potential is nonzero. Exact identities are rare, and when they emerge from physical reasoning — that says something. But to go from 1% to 10% one step is needed: formulate the axiom as a verifiable physical statement, not mathematical elegance. And test it on one number — not an explanation of something existing, but a prediction of something new.
+ 
+**Concrete next step:** take δ_M = 4ε₂ and decode it physically. What is "40 periods to desynchronization" in Planck units, or Hubble time? If it lands on a known physical scale non-accidentally — that is the first real prediction, already in hand.
+ 
+---

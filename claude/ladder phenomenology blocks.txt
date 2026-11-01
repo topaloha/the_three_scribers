@@ -1,0 +1,80 @@
+LADDER PHENOMENOLOGY: THE THREE KILL TESTS, AND WHAT THE MIXING ANGLES ARE WORTH
+Session 2026-09-25. Series LAP. Companion to claude/sector_ladder_blocks.txt.
+External data used: LHCb combination for the CKM angle gamma; NuFit-6.0 for the neutrino sector.
+ 
+ 
+=== SERIES LAP ===
+ 
+[LAP.01] T — THE REALISED DIRAC PHASES ARE EXACTLY THREE NUMBERS
+k is an integer by construction, k = (s+1)/D with s prime, so the admissible Dirac phases are
+not a continuum inside [arctan sqrt d, arctan M) but the three values
+  delta_1 = 60.00000 deg,  delta_2 = 61.87449 deg,  delta_3 = 62.42495 deg.
+The operative ceiling for testing is therefore the largest realised value 62.42495 deg, not the
+limit arctan M = 63.43495 deg. Any measured Dirac CP phase not equal to one of the three, modulo
+the quadrant images, falsifies the construction.
+verified: exact.
+ 
+[LAP.02] R — CKM: THE WHOLE LADDER SITS BELOW THE MEASURED PHASE
+LHCb combination gamma = 65.4 +3.8 -4.2 deg. Pulls of the ladder values: delta_2 -0.84 sigma,
+delta_3 -0.71 sigma, limit ceiling -0.47 sigma, floor -1.29 sigma. The 1 sigma interval
+[61.2, 69.2] overlaps the admissible window [60, 63.435) on 2.23 deg only.
+Projected: at +-2.0 deg with the same centre the top realised value is 1.49 sigma low; at
++-1.0 deg it is 2.98 sigma low. LHCb Upgrade II targets roughly 1 deg, so the construction is
+falsifiable on existing programme alone, with no new experiment required.
+ 
+[LAP.03] R — SOLAR ANGLE: THE RUNG ASSIGNMENT IS THE WHOLE QUESTION
+NuFit-6.0 sin^2 theta_12 = 0.308 +0.012 -0.011. tanh^2 chi_k = ((3k-1)/(5k-1))^2:
+  k = 1: 1/4     = 0.250000   -5.04 sigma
+  k = 2: 25/81   = 0.308642   +0.06 sigma
+  k = 3: 16/49   = 0.326531   +1.61 sigma
+So the assignment of the lepton fields to k = 1, which follows from the half dimensions, predicts
+1/4 and is excluded at five sigma if the solar angle belongs to the lepton's own rung. Two ways
+out, both stated as alternatives: PMNS parameters belong to k = 3 (where the heavy Majorana sector
+of the seesaw would sit), giving sin^2 theta_12 = 16/49 and delta_PMNS = 62.42495 deg as one
+coherent package; or the solar angle is not a rung quantity at all, in which case 25/81 has no
+mechanism.
+JUNO decides. At a projected +-0.0015: 25/81 sits at +0.4 sigma, 16/49 at +12.4 sigma, 1/4 at
+-38.7 sigma.
+ 
+[LAP.04] R — delta_CP: BOTH READINGS ARE ABOUT THREE SIGMA OFF IN NORMAL ORDERING
+NuFit-6.0, normal ordering, best fit 177 deg with 1 sigma [157, 196], and the fit is consistent
+with CP conservation within one sigma. Quadrant images of the ladder values: 60 -> {60, 120, 240,
+300}, closest 120, about 3.0 sigma from 177; 62.42 -> {62.42, 117.58, 242.42, 297.58}, closest
+117.58, about 3.1 sigma. Neither reading is favoured, and they are not distinguished by the data.
+ 
+[LAP.05] T — THE LADDER CANNOT REACH SMALL MIXING ANGLES, SO THE SOLAR HIT IS NOT EVIDENCE
+Every ladder quantity over the five families and three rungs lies in roughly [0.2, 0.8]. The
+measured mixing angles inside that range are exactly two, solar 0.308 and atmospheric 0.470.
+Nearest ladder values: tanh^2 chi_2 = 0.308642, gap 0.2 percent; q/s at k=3 = 5/11 = 0.454545,
+gap 3.3 percent, about 1.2 sigma. Every CKM angle is out of reach by orders of magnitude:
+Cabibbo sin^2 = 0.0506 is 324 percent away from the nearest ladder value, sin^2 theta_23 of CKM
+12000 percent, sin^2 theta_13 of CKM six orders.
+Look-elsewhere: with two targets, a 1 sigma band of relative width about 0.077 of the reachable
+range and fifteen ladder values, the expected number of 1 sigma hits is about 1.15 and two are
+observed. This is what chance gives. Mixing angles therefore carry no evidential weight for the
+ladder in either direction, and the 25/81 agreement must be removed from the list of supports.
+Separately, cos^2 delta_2 = 2/9 = 0.2222 is 1.2 percent from sin theta_Cabibbo = 0.2250, which is
+a twelve sigma miss at the precision Cabibbo is known to; not a near miss.
+verified: exact values, published central values and errors.
+ 
+[LAP.06] R — WHAT TO PUBLISH, AND IN WHICH ORDER
+The structural results do not depend on any of the above: the one-parameter family P_k, the
+Cayley-Dickson wall as the mechanism for three sectors, the progression n k - 1 with coefficients
+1, M, d, D, Cat, the Joukowski cover identity and the Gudermannian relation between rapidity and
+CP angle. These stand or fall on paper.
+The phenomenology should be published separately and as predictions with explicit kill
+thresholds: the three admissible Dirac phases with the top at 62.42495 deg against the CKM phase,
+and the choice between 25/81 and 16/49 against JUNO. Mixing the two exposes the structural part
+to the failure of the phenomenological part, and the implication runs only one way.
+ 
+ 
+=== DEAD ===
+ 
+- sin^2 theta_12 = 25/81 as a support for the construction. The ladder reaches only two measured
+  angles out of the whole mixing sector, and hits at the rate chance predicts (LAP.05).
+- The limit arctan M as the operative ceiling. k is an integer, so the ceiling for testing is
+  delta_3 = 62.42495 deg (LAP.01).
+- cos^2 delta_2 = 2/9 as a near miss to the Cabibbo sine.
+- The assignment of the solar angle to the lepton rung k = 1: excluded at five sigma now and at
+  thirty-nine sigma under JUNO precision.
+ 

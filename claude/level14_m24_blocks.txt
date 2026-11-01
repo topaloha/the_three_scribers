@@ -1,0 +1,108 @@
+LEVEL 14 INSIDE M24, ONE CONDITION FOR COLOUR, BOTH ANGLES AT z0; PREPRINTS v3 AND STRUCTURAL v1
+Session 2026-09-25, third part. Continues FLW, LAD. Block numbers provisional: FLW.21-FLW.22,
+LAD.21-LAD.25. Computations: GAP 4.16.1 (passagemath libgap), PARI/GP 2.17.4, sympy, numpy.
+Hypotheses are marked T? and struct.
+ 
+ 
+=== SERIES FLW ===
+ 
+[FLW.21] T — THE ATTRACTORS ARE HARMONIC CONJUGATES OF THE BRANCH POINTS; j = 1728 ON EVERY MEMBER
+<- [FLW.02], [FLW.03], [LAD.18]
+r+ r- = z0^2 is the condition for (r+, r-; z0, -z0) = -1. Hence the quartic
+  y^2 = (r - r+)(r - r-)(r^2 - z0^2)
+has j = 256(l^2 - l + 1)^3/(l^2 (l - 1)^2) at l = -1, that is j = 1728, for every (p, q, s).
+The Moebius map of order four r+ -> z0 -> r- -> -z0 exists because the quadruple is harmonic.
+Of the three pairings of the roots, {r+, r- | z0, -z0} is fixed by this map and by complex
+conjugation; the other two are exchanged by both (the P^1(F_2) reading of LAD.18).
+symbolic.
+ 
+[FLW.22] T — BOTH FLOW ANGLES ARE READ AT z0
+<- [RES.01], [FLW.20]
+  theta = gd chi = arg res_{z0} beta,   delta = pi/4 + theta/2 = -(1/2) Im t(z0),
+  res_{z0} beta = |z0|^2 (1 + i sinh chi),   t(+-z0) = -ln(q(p+s)) -+ 2 i delta.
+With R1-R2 of preprint v3: theta_12 is the argument of the residue of the flow at the branch point,
+gamma is half the imaginary RG time to the exceptional point. One point, two readings.
+symbolic.
+ 
+ 
+=== SERIES LAD ===
+ 
+[LAD.21] T — COLOUR TORUS AND FIXED LENSES OF ST ARE ONE CONDITION
+<- [LAD.13], [LAD.14]
+For s > 3: a class-preserving element of order 3 exists iff 3 | s - 1 iff (-3/s) = 1 iff s splits in
+Q(sqrt-3) iff ST fixes two lenses. At s = 7 the multipliers of the torus x -> lambda x,
+lambda in {2, 4}, are exactly the two lenses fixed by ST (the roots of x^2 + x + 1).
+LAD.13 and LAD.14 are one statement: colour exists where rho reduces to two lenses.
+proof; comp. (0, 2, 0 class-preserving elements at s = 3, 7, 11).
+ 
+[LAD.22] T — THE LEVEL-14 UNIQUENESS OF LAD.17 HAS A HAND PROOF
+<- [LAD.16], [LAD.17]
+Over F_2, F_2^{P^1(F_2)} = 1 + E, E the natural module of GL(2,2) = S3, absolutely irreducible. So
+  F_2^24 = (1 x W) + (E x W),   W = F_2^8 the lens module of PSL(2,7).
+Submodules of E x W are E x Y; the two summands share no composition factor; every submodule is
+(1 x X) + (E x Y). W has exactly 6 submodules (0, <1>, H, Hbar, H + Hbar, W; dims 0,1,4,4,7,8), hence
+36 = 6 x 6. dim X + 2 dim Y = 12 forces dim X = dim Y = 4:
+  (1 x X) + (E x Y) = {(x + a, x + b, x + a + b)},  X = Y gives X^3, X = Hbar, Y = H gives Golay.
+MeatAxe confirms 36, four of dimension 12, all self-dual; weights of G: 1, 759, 2576, 759, 1.
+proof; comp.
+ 
+[LAD.23] T — THE LEVEL-14 MODULAR GROUP IS THE NORMALISER OF THE LENS GROUP IN M24
+<- [LAD.17], [LAD.18]
+M24 = Aut G generated in P^1(Z/14) coordinates by the image of SL(2,Z) and one automorphism moving the
+trio (found by octad propagation from 5 points); order 244823040. In Aut G:
+  C(L) = F = PSL(2, F_2) = S3,   N(L) = F x L = image of SL(2,Z),   L = diagonal PSL(2,7);
+  trio stabiliser 2^6:(S3 x PSL(2,7)), order 64512; its 2^6 = triples of T_H translations with
+  product 1 (exactly the 64 translation triples preserving G); no nontrivial T_Hbar triple preserves G.
+Octads against the trio: (8,0,0) x 3, (4,4,0) x 84, (4,2,2) x 672.
+Given G, the level-14 group is not an input: it is the normaliser of the lens group in Aut G.
+comp. (GAP).
+ 
+[LAD.24] T — LEVEL 33 BY THE SAME DECOMPOSITION
+<- [LAD.20]
+F_3^4 = 1 + V (3 does not divide 4), F_3^12 = C_QR + C_NQR (commutant dim 2): four pairwise
+non-isomorphic absolutely irreducible summands of dims 6, 6, 18, 18, so 16 submodules, four of
+dimension 24, all self-dual (MeatAxe). Turyn gluings [48, 24, 12]_3, d = 12 by two disjoint
+information sets; not extremal (bound 15). Glued distance = 2 x component on both levels.
+proof; comp.
+ 
+ 
+[LAD.25] T — THE COLOUR TORUS IS 3A IN M24; LEPTON + COLOUR TRIPLET QUARTETS ARE A SEXTET
+<- [LAD.14], [LAD.21], [LAD.23]
+t: x -> 2x on every copy. t in Aut G, fixes the 6 lepton points (u, inf), (u, 0): class 3A.
+  C(t) = 3.A6 (1080), acting as A6 on the 6 lepton points and on the 6 colour triplets, EQUIVALENTLY;
+  the equivariant bijection pairs (u, inf) <-> (u, R), (u, 0) <-> (u, N): same copy, same isospin;
+  the 6 quartets {nu, u, u, u}, {e, d, d, d} x 3 copies form a SEXTET of G (all 15 unions are octads);
+  sextet stabiliser 2^6:3.S6 (138240) acts on the tetrads as S6; kernel 2^6:3 acts on each tetrad
+  as A4 = AGL(1, F4), t fixing the lepton point;
+  set stabiliser of the lepton hexad = N(<t>) = 3.S6 (2160); no octad contains the lepton hexad.
+Hexacode reading: each tetrad is F4, lepton = 0, colour triplet = F4^x, t = multiplication by omega.
+MOG parity: for every c in G, parity of c on each tetrad = parity of c on the lepton hexad (4096/4096;
+a random quark transversal fails on 2048). The lepton hexad is a top row of the MOG: the parity bit of
+the code lives on the leptons. G splits 2048 + 2048 by lepton parity.
+G^sigma pairs crosswise (inf <-> N), by transport of structure (sigma commutes with t): choosing G
+over G^sigma = pairing each lepton with the triplet of its own isospin.
+struct. reading: Pati-Salam lepton number as the fourth colour, with the four colours = F4 and the
+discrete colour group = F4^x. Lepton parity epsilon = indicator of 0 in each tetrad; invariant under
+3.S6, broken by the 2^6 translations. This does not produce the pi of R3; R3 stays a rule.
+comp. (GAP: centraliser, equivalence of actions via conjugacy of point stabilisers, sextet check).
+ 
+ 
+=== PUBLICATION STATE ===
+ 
+claude/four_CP_phases_preprint_v3.md: "One Rapidity, Three Observables". R1 gamma = delta_2,
+R2 theta_12 = theta_2, R3 delta_PMNS = pi + delta_2 by lepton parity; relations 2 gamma - theta_12 =
+pi/2, delta_PMNS - gamma = pi, delta_PMNS = 5 pi/4 + theta_12/2; UT consequences alpha = 95.51,
+xi = 1.191, |V_ub/V_cb| = 0.0893; data 2026; F1-F5. Supersedes v2.
+claude/cm_flows_structural_preprint_v1.md: the structural part (LAP.06), no measured input.
+ 
+ 
+=== DEAD ===
+ 
+- M24 colour sextet as a source of pi in R3: the lepton/quark split is the 0 / F4^x split of each
+  tetrad; it gives a Z2 (epsilon) but no phase.
+- The central Weil sign W(-I) as the source of pi in delta_PMNS (the LAD.15 mechanism). W(-I) = -P acts
+  alike on all eight lenses: -1 on each distinguished vector, a 4/3 split on every basis. The pi of R3
+  comes only from the lepton-parity rule.
+- "Transitive on s points as on the affine line F_s": PSL(2, F_s) does not act on F_s. The Galois
+  condition is a transitive action of degree s (Fano points at s = 7, biplane points at s = 11).
+- CKMfitter indirect gamma 66.29 deg: not verifiable (site shows 2018 values); removed from v3.
