@@ -159,16 +159,18 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - F is the triple point of the UV axis, the IR geodesic and the Fricke circle. From F the line R∞ also subtends α.
   - The exit's unit horocycle (Im τ = 1, on which τ ↦ τ + 1 has length 1) is seen from F under the half-angle θ_h with sin θ_h = Im F = 1/√14. So sin θ₁₃ = sin θ₁₂·sin θ_h: the 13 modulus is the 12 modulus times the aperture of the exit as seen from F.
   - From Q₃ the same aperture is 1/(3√14). So the factor 1/√14 is F's aperture, or equivalently the wall c (1/(2 sinh c)); it is not Q₃'s aperture.
-- **The room's tone heard in the listener channels (T for the values; S/H ~70% for the reading; `checks/bod31_tone_channels.py`).** Take the room's own newform E = 14a1 (X₀(14) itself) and the class-group characters of K. The central values of L(E/K ⊗ χ, s) (degree 4, conductor 2⁷·7³, root numbers +1) are:
+- **The room's tone heard in the listener channels (T; `checks/bod31_tone_channels.py`, `checks/bod31_gross_points.py`).** Take the room's own newform E = 14a1 (X₀(14) itself) and the class-group characters of K. The central values of L(E/K ⊗ χ, s) (degree 4, conductor 2⁷·7³, root numbers +1) are:
   - χ₀ (trivial): 0.2339650707… = L(E, 1)·L(E ⊗ χ₋₅₆, 1);
   - χ₂ (genus: amplitude listeners against phase listeners): 2.1056856367… = L(E ⊗ χ₋₇, 1)·L(E ⊗ χ₈, 1);
   - χ₄ (quartic: the UV/IR channel): 2.1056856367…, equal to χ₂ although the two L-functions differ (at s = 1.3 they are 1.788 and 1.770).
 
   So χ₀ : χ₂ : χ₄ = 1 : 9 : 9 exactly.
-  - **(S/H) The reading, by Gross's formula** |P_χ|²/⟨φ, φ⟩ over a definite class set:
+  - **(T) The reading, by Gross's formula** |P_χ|²/⟨φ, φ⟩ over a definite class set. The Gross points were computed explicitly, as the Eichler class of the edge (O, xOx⁻¹) inverted by each embedding x, along the 𝔭₃-cycle:
     - The trivial and genus channels are heard in the flavour algebra B_{7,∞}. Its level-2 Eichler orders form two classes: unit index 2 (the class containing i, the second focus) and unit index 1. So φ(14a) = (−2, 1). The listeners split by genus, which gives |P₂/P₀| = 3.
     - The quartic channel flips χ at 𝔭₂ and 𝔭₇ together, so it is heard in the gravity algebra B_{2,∞}. Its level-7 Eichler orders form two classes with Z/3 units (the Eisenstein units at height 1/√3, OBS.01). So φ = (1, −1), and the listeners split into tick-adjacent pairs, which gives |P₄|² = 8.
-    - Together this is 4/3 : 12 : 12 = 1 : 9 : 9, as computed. Flavour hears the genus contrast (the quark/lepton roots of FLV.17); gravity hears the UV/IR contrast.
+    - Computed splits: in flavour the class alternates along the cycle (0, 1, 0, 1), with edge-orbit sizes 1 and 2. In gravity it is constant on consecutive pairs (0, 0, 1, 1), with orbit sizes 4 and 4.
+    - Together this is 4/3 : 12 : 12 = 1 : 9 : 9, as computed.
+    - **What each sky distinguishes.** In flavour the two classes are swapped by 𝔭₃ and kept by 𝔭₃², so they are the two genera (the quark/lepton roots of FLV.17). In gravity they are swapped by 𝔭₃² = [𝔭₂] = [𝔭₇], which is the W₂ action on the listeners (UV ↔ IR, u ↦ −i/u). So gravity's two classes are the two UV/IR orientations. Flavour hears the genus contrast; gravity hears the UV/IR contrast.
   - **(T) The four observers are the four avatars of the one tone.** 14a is Steinberg at 2 and 7, so Jacquet–Langlands transfers it to every quaternion algebra ramified in a subset of {2, 7, ∞}. These are exactly the four observers of OBS.01:
     - X₀(14) itself (M₂(Q));
     - the Shimura curve X¹⁴ (B_{2,7}, genus 1);
