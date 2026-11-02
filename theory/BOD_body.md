@@ -169,6 +169,13 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
     - The trivial and genus channels are heard in the flavour algebra B_{7,∞}. Its level-2 Eichler orders form two classes: unit index 2 (the class containing i, the second focus) and unit index 1. So φ(14a) = (−2, 1). The listeners split by genus, which gives |P₂/P₀| = 3.
     - The quartic channel flips χ at 𝔭₂ and 𝔭₇ together, so it is heard in the gravity algebra B_{2,∞}. Its level-7 Eichler orders form two classes with Z/3 units (the Eisenstein units at height 1/√3, OBS.01). So φ = (1, −1), and the listeners split into tick-adjacent pairs, which gives |P₄|² = 8.
     - Together this is 4/3 : 12 : 12 = 1 : 9 : 9, as computed. Flavour hears the genus contrast (the quark/lepton roots of FLV.17); gravity hears the UV/IR contrast.
+  - **(T) The four observers are the four avatars of the one tone.** 14a is Steinberg at 2 and 7, so Jacquet–Langlands transfers it to every quaternion algebra ramified in a subset of {2, 7, ∞}. These are exactly the four observers of OBS.01:
+    - X₀(14) itself (M₂(Q));
+    - the Shimura curve X¹⁴ (B_{2,7}, genus 1);
+    - the two-class sets of B_{7,∞} (flavour, level 2) and of B_{2,∞} (gravity, level 7), each with 1 + dim S₂(14) = 2 classes.
+
+    The indefinite avatars carry the listeners as CM points; the definite ones carry their channel values.
+  - **(T modulo the standard edge argument) The flavour split is the type split of OBS.31.** A ramified embedding of Z₂[√−14] fixes a unique edge at 2. The type I image ±j ± k lies in O ∩ (1 + i)⁻¹O(1 + i), the Eichler order of the i-stable edge. The type II image (±7i ± k)/2 does not. So the four listeners split 2 + 2 by type, i.e. by genus, and the ratio 9 = ((2 + 1)/(2 − 1))² follows. Which genus is type I stays the gauge bit of OBS.31.
   - **Not a law (preregistered, DEAD 11-02).** At (2, 5, 23) the ratios are 9 : 1 : 5. The 9 at level 14 is the unit-index arithmetic (2 + 1)/(2 − 1) of the two flavour classes, not q².
 - **Dead (preregistered).** The period lattice of X₀(14) does not see α. Both diagonals are real: {0, ∞} ↦ −1/6 and {−1/7, 1/2} ↦ −5/6 in units of the real period, and the minus parts vanish. The 5 is 6 − 1 (the cuspidal group Z/6 and the Fricke sign), not s − p (DEAD 11-02).
 - (S) This makes the room of BOD.30 concrete: an exit at the centre, three walls that return the UV–IR distinction as a magnitude, two walls that return it as a phase, and four listeners at the branch points. Who reads the dictionary is FLV.17. [calc 11-02]
