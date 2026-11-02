@@ -1,0 +1,101 @@
+# NEXT — directions and next moves
+
+Theory of Distinction · **v12, 2026-11-02** · replaces the open part of `next sessions plan v11` (archived). English.
+These are **directions, not results**. Nothing here is cited as support anywhere else. Every item says what quantity would ground it. Estimates (H) are priors.
+Grounding rule (the lightning rod): a direction counts only once it is a computable quantity that predicts something not put in, tested against a null model of the same grammar, reduced to (p, q, s) — and, since v12, to s/p (homogeneity, STP.29).
+
+---
+
+## The vector of v12 in three lines
+
+1. All the corpus's coincidences are one configuration: four cusps, two interlacing distinctions, their crossing F, one cross-ratio fixed by arithmetic (`THEORY.md` §1).
+2. The open problem is no longer "find more coincidences". It is: **why does an observer at the crossing measure what we call mixing and CP?** That is, derive the dictionary.
+3. The data will decide the dictionary within ~10 years (JUNO θ₁₂, γ, α, the θ₂₃ octant). The mathematics stands either way.
+
+---
+
+## N1. Derive the dictionary from the quadrilateral (main move; H ~15%)
+
+- **Postulate to test.** The observables of a sector are the angles of the configuration — cusps, diagonals, the D = −56 and D = −7 centres, the second focus i — read from the crossing point *inside that sector's algebra* (body: distances; definite sectors: angles; OBS.31).
+- **Quantity.** The full table: the CM points {−56, −7, −4, −8, −28} × the four sectors × the embedding types I/II, with every pairwise angle or distance (the wide view's move 2; the empty cells of its table).
+- **Test.** Fix a selection rule before looking, e.g. "the angles rational at the sector's own corner of K", or "the minimal-norm pairings". Ask whether the rule outputs exactly D1–D6, with no choice left except the gauge bit.
+- **Null.** The same rule applied to the other 12 reflective levels must output nothing physical: no stable pattern of the same quality.
+- **Kill.** The rule needs a free choice per observable. Then the dictionary stays H.
+
+## N2. The physical system as phase locking (H ~5–10%)
+
+- **What is known (T).** On the circle of angles the flow is the Adler equation dφ/dt = (sin θ₁₂ − sin φ)/cos θ₁₂ with locked phase θ₁₂ (STP.28). In the Kramers metric it is a two-level avoided crossing (STP.03).
+- **Question.** In which physical locked system is the detuning/coupling ratio fixed by an arithmetic lift (s/p = 7/2) rather than tuned? Candidates: an RSJ Josephson junction (the Adler limit); injection locking; the Bloch/Riccati form of a two-level system driven through an avoided crossing (Landau–Zener with the Dykhne phase π|r₋|).
+- **Quantity.** A system parameter equal to (s − p)/(s + p) by a symmetry — not by a fit — and a second, independent observable of the same system predicted from it.
+- **Kill.** The class leaves the ratio free (it does in general), so the burden is to find the constraint.
+
+## N3. The second focus τ = i (H ~10–20%)
+
+- **What is known.**
+  - In the level-7 modular model (FLV.15) τ = F is dead, but τ = i is a good point: χ² ≈ 1.2–1.4 at g₂/g₁ = 0.164·e^{i·120°} (or e^{i·202°}).
+  - d(i, F) = ½ ln 14.
+  - H28: sin θ₁₃ = sin θ₁₂·e^{−d(i,F)}.
+- **Move.** Preregister (hash) a prediction of |g₂/g₁| and its phase from the two-foci geometry before refitting. Candidates: e^{−d(i,F)} = 1/√14 = 0.267; the phase 2π/3 as colour. Then refit with the latest NuFIT and count the look-elsewhere factor over the candidates.
+- **Kill.** No candidate within the fit's 1σ ellipse; or the fit degrades with new data.
+
+## N4. CPT as the deck of the step (H ~5–10%)
+
+- **What is known (T).** R_γ = d∘g. One step cannot tell time reversal from the CP tick; the forgotten bit per tick (ln 2) is the d-orbit (`THEORY.md` §1.5).
+- **Quantity.**
+  - In the Ising transfer-matrix form (STP.09, STP.31), write the operator of d and of g. Check whether their product is the CP tick on the chain.
+  - Check whether the step's entropy ln 2 equals the entropy of the d-orbits on the invariant measure.
+- **Prediction to extract.** Any observable that is a function of the stepped coupling is d-invariant — "CPT-even". Find one corpus quantity that would violate this if the reading were wrong.
+- **Kill.** d acts trivially on every observable of the dictionary. Then the reading is empty.
+
+## N5. Masses on the time layer (H ~10%)
+
+- **Known.** δ_K = 2/9 = cos²γ is a probability that the Koide formula uses as a time (Lindemann, §1.6).
+- **H2 (wide view).** δ_K is the dynamical phase over one e-fold of RG time for a state of Born weight cos²γ, and the residual −7.88·10⁻⁷ is its geometric (Berry) part.
+- **Move.** Write the candidate formulas for the residual *before* computing; deferred until m_τ improves 10–100×.
+- **Other moves:**
+  - frozen KMS readers at β > ln 2 (a spectrum of depths);
+  - the Maass spectrum of Γ₀(14)⁺ with the signs of w₂;
+  - spin 1 of the flow sphere: M_ν as dyads ⟹ m₁ = 0, Σ = 58.8 meV (FLV.13) against DESI/KATRIN.
+
+## N6. CKM moduli (H, low prior)
+
+- **The Cabibbo cell (FLV.16):** 20.70° (type II) and θ₁₂ − 20.70° = 13.04°, sin = 0.2257 against λ = 0.2250 ± 0.0007.
+- **Move.** Freeze the rule with a hash (prereg) and say which quarks take type II and why. Then compare, with a look-elsewhere factor over the cells of the N1 table.
+- **Current tension.** α direct is +3.1σ against HFLAV. If it persists at σ ≈ 1° (Belle II), the CKM side of the dictionary fails first.
+
+## N7. Gravity
+
+- **The measure against the conformal mode.** Write how the path-count measure depends on the conformal mode, and compare its sign and coefficient with the conformal-mode coefficient of E1 (H ~15%: the measure cancels the mode, so the contour is derived, not chosen).
+- **CDT, point by point (GRV.16).** If it is CDT, say so; if not, name the difference exactly.
+- **T2** via the Chirco–Rovelli–Ruggiero formalism.
+- **O1.** Compute the second moment of the retarded correlator in the written channel: is it finite, and is it non-zero?
+- **Uncovered masts** (the rolling sphere):
+  - C1 — the Regge kernel in neutral signature, where an edge with curvature and zero area contributes nothing;
+  - O5 — the normalization of the kinetic and potential parts, i.e. Newton's constant;
+  - the selector k = 3.
+  New numbers can still come from these places; each needs its own mast.
+
+## N8. Publication
+
+- **Paper 1, pure mathematics:** "The RG step is squaring: one quadrilateral of level 14".
+  - Blocks: STP.02–04, STP.08, STP.28–30; BOD.01, BOD.23, BOD.25, BOD.27–28; OBS.30–31.
+  - Start from `papers/rg_step_squaring_outline_v6.md` and `THEORY.md` §1.1.
+  - Do a literature search for each "new" claim first (`MAP.md` §7).
+- **Paper 2, physics as preregistration:** the dictionary, the registry of forks and the kill tests (FLV.05, FLV.14), dated, with the A.0 null model.
+- **Public explanation:** the YouTube series document (`MAP.md` §8). Its "one bit and a room of area π" now has a sharper core: two distinctions, their crossing, one angle.
+
+## N9. Mechanical (for a cheaper model)
+
+- Port the owed part3 checks into `checks/` (`MAP.md` §5).
+- Translate the Russian archive only on demand. Its living content is already in the IDs.
+- Every audit: recheck the data in FLV.05 and FLV.14 (JUNO, LHCb, HFLAV, Belle II, NuFIT, T2K + NOvA, DESI).
+
+---
+
+## What to ask next (suggested prompts)
+
+1. "Build the N1 table — all angles of the quadrilateral in the four sectors — and freeze a selection rule before comparing with D1–D6."
+2. "Make the CPT reading quantitative (N4): the operator of d on the Ising chain, and one observable that tests it."
+3. "Draft paper 1 from `THEORY.md` §1 and the T blocks, with a literature check."
+4. "Preregister the two-foci prediction for g₂/g₁ at τ = i and refit (N3)."
+5. "Find a physical locked system whose ratio is fixed by a lift (N2)."

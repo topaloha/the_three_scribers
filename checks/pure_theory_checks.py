@@ -1,6 +1,9 @@
 # pure_theory_checks.py — v11 (2026-10-26). Reproduces the T-claims of the pure-theory set (claude/pure_theory.txt and the domain files
 # pure_step, pure_lens, pure_body, pure_observers, pure_flavour, pure_gravity). Sections are labelled by block ID.
 # Plain Python 3 with sympy, mpmath, numpy (CPU only, ~1 min). Usage: python3 pure_theory_checks.py
+# v12 note (2026-11-02): the theory set now lives in theory/ (English; IDs unchanged), the v11 Russian set in archive/pure_v11_ru/.
+# Run from the repository root: python3 checks/pure_theory_checks.py — 245 checks, 0 failed with scipy and cypari2 installed.
+# The v12 additions are checked by checks/v12_identities.py.
 import itertools, math
 import numpy as np
 import sympy as sp

@@ -1,0 +1,237 @@
+# MAP — where everything is and where it came from
+
+Theory of Distinction · **v12, 2026-11-02** · replaces `pure_map` v11 (kept at `archive/pure_v11_ru/pure_map.txt`). English.
+
+---
+
+## 0. IDs
+
+- **v10 numbers → v11 IDs:** the table in `archive/pure_v11_ru/pure_map.txt` §0. It is unchanged, because IDs are stable.
+- **v11 → v12:** every v11 ID keeps its meaning and number. New IDs are in §1. Additions inside old blocks are marked *(v12, …)* in the domain files: STP.04 (closed Lucas form; R_γ²(0) = r*) and STP.10 (robustness of the Catalan route).
+- **Labels of the corpus** that the domain files cite: series codes such as GNS, LAD, LN, FLW, BST, OM, Z, F2, SI, AS, EPI, W, D, Y; picture entries 2Ω.NNN and 2x.NN (`archive/claude_sep_nov/rg_squaring_picture_v37(7).txt`); part3 iterations "part3 it.NN" (`archive/chats/04_…_part3.txt`). Where each series lives: `archive/pure_v11_ru/pure_map.txt` §1–2.
+
+---
+
+## 1. New blocks of v12 and their sources
+
+| ID | title | source |
+|---|---|---|
+| STP.28 | Full symmetry of the flow; angular and phase-locking (Adler) forms | part3 it.54 T3, it.75–77; identities g = R_γ(−r), R_γ = d∘g and the Adler form by hand in v12 |
+| STP.29 | Exact solution, homogeneity, Julia circle, two tori | part3 it.65 T7, it.66 T9, it.72 T1–T4, it.80 |
+| STP.30 | Genus 1: generators over dynamical points, 2-descent, clock curve, BSD | part3 it.79–80 |
+| STP.31 | Two self-dualities of the Ising chain | picture 2Ω.125 |
+| LNS.15 | The ladder from the clocks (anisotropic torus, Weil representation, Im𝕆) | part3 it.75–79; Gurevich–Hadani–Sochen arXiv:0808.3281, 0808.1417 |
+| LNS.16 | Three rung phases on three arithmetic levels | part3 it.74 |
+| BOD.23 | Flows are hyperbolic elements | part3 it.56–59 |
+| BOD.24 | The resonance identity of the three sides | part3 it.59–61 |
+| BOD.25 | The native flow; why P(r) | part3 it.60–64 (proof file s63/proof_cover63.txt — not in the repository) |
+| BOD.26 | CM structure of the vertices; the camera's data | part3 it.54–55, it.64 |
+| BOD.27 | The view from F: cusps as arrows, aberration, the IR billiard | picture 2Ω.132a–b; part3 it.54–55 |
+| BOD.28 | The tick family at the Atkin–Lehner centres; Gray code; corners and genera | part3 it.54–55b |
+| BOD.29 | The CFT of the Klein quartic is M(2, 7) | picture 2Ω.129–2Ω.130 |
+| BOD.30 | Rhythm, notes and echo | picture 2Ω.126–2Ω.128, 2Ω.132c |
+| OBS.30 | The class field tower of K is angle halving | part3 it.66–71 (GNS.01–02 and picture 2k.20–21 already had Galois, capitulation and u + 1/u = 1 + √2; new: H = K(u(τ_F)), the half-angle formula, the tower law) |
+| OBS.31 | Embedding types, the gauge bit, vision and hearing | `wide view v1` §3–4 (2026-11-01, picture 2Ω.133); part3 it.54 preamble |
+| OBS.32 | Sector addresses of the fixed points (a label) | part3, first message |
+| OBS.33 | Packaging identities at F | part3 it.54–55 |
+| FLV.14 | The registry of forks with A.0 steps and future precision | part3 it.55b–60; picture 2Ω.132e |
+| FLV.15 | The level-7 modular model with the dictionary vacuum; two foci | picture 2Ω.131, 2Ω.132ж; plan v11 2l (25), (27) |
+| FLV.16 | Quarks as embedding type II; the Cabibbo cell (H) | wide view H1; part3 it.54–55b |
+
+`THEORY.md` §1 (the one-quadrilateral synthesis) is new in v12. It rests on the blocks above and on BOD.01, BOD.05, OBS.14 and OBS.26.
+
+---
+
+## 2. Integration ledger: where part3, the picture and the wide view went
+
+The chat "04 Iterative approach to problem solving", part 3 (iterations 54–80, up to 2026-11-01), is now `archive/chats/04_Итеративный_подход_к_решению_задач_part3.txt`.
+
+| source | went to |
+|---|---|
+| it.54 (preamble, T1–T5) | STP.28 (T3), BOD.26–28, OBS.31, OBS.33, FLV.16; DEAD §1 OBS (eleven entries), FLV (Q₃ walls) |
+| it.55, 55b | BOD.26–28, FLV.14; DEAD §1 FLV (θ₂₃ = 7/16, empty forks), OBS (Majorana, tick slot t = 14) |
+| it.56–59 | BOD.23; DEAD §1 BOD (Hecke/2-isogeny link, foci with D = −16 … −32, fourth tick, tan²γ = D/8, Hecke angles) |
+| it.59–61 | BOD.24; DEAD §1 BOD (PSLQ, Stark units, (3, √14, 11)) |
+| it.60–64 | BOD.25; DEAD §1 BOD (s | 14, mirrors, resonance as evidence, Ω-diagonals, chamber-side axis, area πw²/4, tail for composite s, d/e sectors) |
+| it.62–63 | DEAD §1 STP (monodromy ≠ c-translation; ε₂ grammar), BOD (N(c) pattern) |
+| it.64–68 | the frozen audit of 54 corpus claims → DEAD §0, §2 (errata); OBS.30 (start) |
+| it.65 | STP.04 (closed Lucas form, shift law), STP.29 (T7); errata (+3/7, d = 3, ε₂, 233, r₄ω_j, digits, mod-56) |
+| it.66–71 | OBS.30; DEAD §1 OBS (unit-sum selector, Q(√−95) sector, "t unit ⟺ …", N(ε) = −1, H′ sign) |
+| it.72–73 | STP.10 (v12 addition), STP.29 (homogeneity); DEAD §1 STP (Catalan as new, dynamical selection of q), OBS (lepton twin (5, 4, 11), 55 = F₁₀) |
+| it.74 | LNS.16; DEAD §1 LNS (priors) |
+| it.75–78 | STP.28 (it.75–77), LNS.15; DEAD §1 LNS (split torus, Fourier normalization) |
+| it.76 | errata (mir0 "Aut = V₄") |
+| it.79–80 | STP.29 (Julia circle, two tori), STP.30; DEAD §1 STP (endomorphism lift, G₂ role, G₁ as new, Joukowski source of p, |Ш| = 2) |
+| picture 2Ω.125 | STP.31; DEAD (F as an RG fixed point with c = ½) |
+| picture 2Ω.126–128, 2Ω.132c | BOD.30 |
+| picture 2Ω.129–130 | BOD.29 |
+| picture 2Ω.131, 2Ω.132ж | FLV.15; DEAD (τ = F as the level-7 vacuum) |
+| picture 2Ω.132a–b | BOD.27 |
+| picture 2Ω.132e | FLV.14 |
+| wide view v1 (2Ω.133) | OBS.31, FLV.16, `THEORY.md` §1.3, §1.6, §1.7; DEAD §1 FLV (wide-view dead items) |
+| plan v11 2k–2m | `NEXT.md` (open items kept, done items dropped); the YouTube document of 2k → §8 below |
+
+Rediscoveries in part3 were labelled in place and not counted as new: Catalan = F0.1/AS.01–03; the Weil bridge = cm_flows v2 §3; θ₁₂ = arg Res = cm_flows (2.7); Galois and capitulation = GNS.01–02; the 233 correction (already in pure_dead); 2k.20–21; four_CP v3 §2.3.
+
+---
+
+## 3. Repository layout (v12) and the moves
+
+```
+README.md                     entry
+theory/                       THEORY (master), six domain files, DEAD, MAP, NEXT — English, v12
+checks/                       scripts (python3): pure_theory_checks.py (v11), v12_identities.py, beast_checks_v1.py, sigma_lab_v1.py, zerkalo_v1.py
+papers/                       English preprints and notes
+archive/pure_v11_ru/          the Russian v11 pure set (pure_*.txt)
+archive/claude_sep_nov/       the September–November working layer (blocks, notes, picture journal, plan, radar, maps)
+archive/root_may_jul/         the May–July layer (former files_2/)
+archive/skeletons/            skeletons of April–May (former older_skeletons/)
+archive/chats/                chat transcripts (part3)
+```
+
+All moves were made with `git mv` (history is kept; nothing was deleted or edited in the archive). Rules:
+- `claude/X` → `archive/claude_sep_nov/X`, except the cases below;
+- `claude/pure X.txt` → `archive/pure_v11_ru/pure_X.txt`;
+- `files_2/X` → `archive/root_may_jul/X`, `older_skeletons/X` → `archive/skeletons/X`;
+- `04_Итеративный_подход_к_решению_задач_part3.txt` → `archive/chats/`.
+
+Exceptions (renamed into active folders):
+
+| old path | new path |
+|---|---|
+| `claude/rg step squaring paper outline v6.txt` | `papers/rg_step_squaring_outline_v6.md` |
+| `claude/cm flows structural preprint v2.txt` | `papers/cm_flows_structural_preprint_v2.md` |
+| `claude/four CP phases preprint v3.txt` | `papers/four_CP_phases_preprint_v3.md` |
+| `claude/flavour kaleidoscope note v3.txt` | `papers/flavour_kaleidoscope_note_v3.md` |
+| `claude/reflective forms note v1.txt` | `papers/reflective_forms_note_v1.md` |
+| `claude/three tones couplings note v1.txt` | `papers/three_tones_couplings_note_v1.md` |
+| `files_2/taylor towers preprint v1_1.md` | `papers/taylor_towers_preprint_v1_1.md` |
+| `claude/pure theory checks.txt` | `checks/pure_theory_checks.py` |
+| `claude/beast checks v1.txt` | `checks/beast_checks_v1.py` |
+| `claude/sigma lab v1.txt` | `checks/sigma_lab_v1.py` |
+| `claude/zerkalo v1.py` | `checks/zerkalo_v1.py` |
+
+**Duplicates and superseded files:**
+- The v11 Russian set `pure_*` is superseded by `theory/`.
+- The orientation texts `theory core v7`, `theory map v1`, `vision dna v1`, `wide view v1`, `beast note v5` and `corpus map ladder v1` are superseded by `THEORY.md` §0–2. Their living content is in the IDs.
+- `next sessions plan v11` is superseded by `NEXT.md`.
+- `four CP phases preprint v1_1`, `cosmology preprint v1` and `cp phases cosmology merged v2-1` are superseded by `papers/four_CP_phases_preprint_v3.md`; their cosmology is dead (DEAD §3 FLV).
+- The old-layer files of May–July are history. Their living content was carried into the IDs in v11 (`pure_map` §2b lists them).
+- `archive/root_may_jul/skeleton v88.txt` is empty (0 bytes). The GRV blocks that cite skeleton v88 rely on copies from earlier sessions; the full skeleton text is not in this repository.
+
+**Errata to papers:** `papers/cm_flows_structural_preprint_v2.md` carries a v12 erratum line at the top (§4.4: the bare e^{iδ/2} ∉ H is true, but √(3ε)·e^{iδ/2} ∈ H — the pattern does not stop, OBS.30). The other papers were checked against the DEAD §2 list and need no erratum.
+
+---
+
+## 4. The old layer: status of the project-description formulas
+
+The project description on claude.ai summarizes the May–June layer (beginning_*, symmetry_first*, gappp*, hyper_core_v6). The status of each formula against the core:
+
+- "The only generative act is the loop around z₀; z₀ is forced by r₊r₋ < 0" — **alive**. It is the loop around the exceptional point of A(w) (STP.03); z₀² = r₊r₋ < 0 ⟺ fσ is the antipodal map, with no real points (STP.03). "Time is an angle" in exact form: Im T(z₀) = −2γ (STP.04). In v12 the same sign is the interlacing of the two distinctions (`THEORY.md` §1.3).
+- "c ln(r − z₀) is the only generator of the transcendental layer" — **alive**: β = −(r − w*) + c/(r − z₀) + c̄/(r + z₀), V = ½(r − w*)² − 2Re[c ln(r − z₀)], ∫_{r₋}^{r₊}β dr = ½(r₊² − r₋²) + 2|z₀|²(χ − (π/2) sinh χ) (STP.04).
+- "π is the cost of mixing two sheets and is born from the sign of r₊r₋" — **alive** in the form: π/2 is the right angle of the triangle (r₋, z₀, r₊), and ln((r₊ − z₀)/(r₋ − z₀)) = χ + iπ/2 (STP.04). In v12: the chamber of one cusp and four right angles has area exactly π (BOD.25). The sum arctan(√14/2) + arctan(√14/7) = π/2 is a tautology (tan·tan = 1).
+- "Why P(r) = 14r² − 15r − 9" — **closed**, by the uniqueness of β from the step and three zeros (STP.02) and the ladder rung k = 2 (LNS.03). v12 adds the native reflective flow (BOD.25).
+- ε₂ + 1 = π ln²M/(2d) — **wrong** (the factor h = 4 is missing): ε₂ = hπ ln²M/(2d) − 1 = 2π ln²2/3 − 1 = 0.00625843928. As an object ε₂ is empty (DEAD).
+- d = 3 "the only integer between 2π ln²2 = 3.019 and 7 ln²2 = 3.363" — **wrong**: there is no integer between them; 3 = ⌊2π ln²2⌋. The correct form is d² − 2^d = 1 (Mihailescu, STP.10).
+- ln 2 = "the measure of the 2-isogeny E(τ₂) → E(τ₁₄)" — **dead**; ln 2 = h_top = the tick (STP.01).
+- 233 "twice": ω_j² = 387/233 belongs to the removed j₀ layer; "233 | N(j(i√14))" is false (DEAD §2). **Alive:** 233 = N(3 + 4√−14) = N(x(EP)) (BOD.20); 233 splits completely in H.
+- "The Hurwitz wall: time goes on, space stopped (T = 8, angle 4π)" — S: STP.19 (directions frozen, bits added); Cayley–Dickson = periods of the step (STP.17). Deriving Hurwitz from "binary and new" is not a proof.
+- "The Minkowski metric from u² − w² = −4z₀²" — only the sign carries content (BOD.06).
+- The towers r_n = 2/π^{n−1}, R_k = k|z₀|/2, T(k) = 2 log_π(r₁/r_n), r_n = 2/dim_n^{log₂π}, l_min = 2l_P "in five descriptions", 1/r₂ = π/2 = arg z₀ — **definitional** (dim_n = 2^{n−1}; l_min = q/r₊ = p).
+- V₄ = {id, f, σ, fσ} "on the log-modulus over Q(√14)", ε₂ = ‖Id − fσ‖ — **dead** (‖Id − fσ‖ = ln(ps/q²), not ε₂). The V₄ that lives: Gal(Q(√2, √−7)/Q) (OBS.21, OBS.30); the Klein group of the flow (STP.03); in v12 the full symmetry {1, f, g, fg} with time reversal g (STP.28); {1, f, σ, fσ} on the sphere with fσ antipodal (STP.03).
+- Step 4: "the regulator of Q(√−14) through ln 2, ln 7" — an imaginary field has regulator 1; the right object is Reg Q(√14) = ln(15 + 4√14) = 2 ln(√7 + √8) (BOD.05).
+- Step 5: "one CM point over Q(√−14)" — the point is τ₇, with CM field Q(√−7) (STP.08, BOD.19). (The CM point of K is F; BOD.26.)
+- N_min = πr_h² = 14.934, 1/r₄ = π³/2 = 15.503, dim G₂ = 14 — a cluster without mechanism (the j₀ layer).
+- r₄ω_j ≈ 1/12 "within 0.015–0.03%" — actually −0.24% (r₄/ω_j ≈ 1/20: +0.10%; r₄|z₀|² ≈ 1/24: −0.48%).
+- l_min = t_min, the tower crossing at n ≈ 1.86, l_sync = 3/√14·l_P, "z₀ is the point of synchronization" — **definitional** (the crossing of two chosen towers). |z₀| = q/√(ps) is the dimensionless scale of the branch point; its link to l_P needs the normalization O5 (GRV, open). In v12 "synchronization" has an exact form: the lattice theta of x² + 14y² is self-dual at τ = F (BOD.30) — at F, not at z₀ = 3F.
+- s₀ = √(d/(2π)) — the corpus has two different s₀ (√(3/(2π)) and ln 2/ln π), both outside the core.
+
+---
+
+## 5. Checks: what exists and what is owed
+
+**Exists (run on 2026-11-02 in this repository):**
+- `checks/pure_theory_checks.py` (v11, sections by ID): **245 checks, 0 failed** with cypari2 2.2.4 (pip wheel). Without PARI: 207 run, 0 failed, PARI blocks skipped. Requirements: `pip install sympy mpmath numpy scipy cypari2`.
+- `checks/v12_identities.py` (new): 31 checks, all passing. It covers:
+  - STP.28: the symmetry group, T vs CP, R_γ = d∘g, the angular and Adler forms;
+  - STP.29: the exact solution, homogeneity, the Julia circle;
+  - STP.30: G₁ over r*, the 2-descent, E₁₄(F_s) ≅ T₁ ⟺ s inert;
+  - LNS.15: the closure |T₁| = 8;
+  - BOD.27–28: the crossing at F, cos α = 5/9, the Gray code;
+  - OBS.30: u(F), u + 1/u = 1 + √2, e^{iγ/2} to 45 digits.
+- `checks/beast_checks_v1.py` (BST series), `checks/sigma_lab_v1.py`, `checks/zerkalo_v1.py` (σ lab, mirror).
+
+**Owed (computed in part3, scripts not exported).** The part3 scripts s54–s80 and the preregistration files prereg_sNN.txt lived in the scratchpad of the claude.ai chat; they are not in this repository. Blocks resting on them, with the tool needed:
+- STP.30: BSD and |Ш| = 1 (PARI ellanalyticrank and ellbsd; note that L″(1) needs halving);
+- BOD.23–BOD.26 and BOD.28: Ford domains of the 13 reflective levels; arrows and diagonal pairs (PARI, 200 digits); the tail theorem (42 primes plus a proof by circle types; s63/proof_cover63.txt);
+- OBS.30: bnrclassfield and the tower law (12/12, 9/9) (PARI);
+- OBS.31: embeddings into the maximal order of B_{7,∞} and the action of 𝔭₃ on the four classes (part3; wide view s50/wide.py);
+- LNS.15: the Weil-representation characters for s = 7…47 and Res_{Q₈}ω = Im𝕆 ⊗ C (sympy);
+- LNS.16: the Chebotarev count 141/141 (PARI);
+- BOD.29: the M(2, 7) characters on the Klein quartic to q⁸⁰;
+- FLV.15: the level-7 model fit (χ² scan in τ);
+- FLV.14: the registry pulls (data tables).
+Porting these into `checks/` is a mechanical task (`NEXT.md` N9).
+
+---
+
+## 6. Calibration of a new session (radar U1–U5, ~15 calls)
+
+- **U1** Hasse over F₂ ⟹ (2, 3, 7).
+- **U2** Θ = ∫√(dx₁dx₂)/|x₁ − x₂| over x₁x₂ = W gives 61.8745°; the pencil through i√(7/2) turns by 2γ = 123.749°.
+- **U3** x(EP) on X₀(14) are the roots of x⁴ − 36x³ − 18x² − 116x + 233 (mod 3: x⁴ + x + 2); the trace of the CM curves over F₈₁ is ±10; 10/18 = 5/9.
+- **U4** The Cauchy formula: for (−7/2, −1) ∪ (0, 1) ∪ (7/2, ∞), |U|² = (1/196)[[81, 90, 25], [25, 90, 81], [90, 16, 90]].
+- **U5** In B_{7,∞} the maximal order: H_d ≡ (x + 1)^h (mod 7) for d = −4, −8, −7, −28, −56; embedding numbers 2, 2, 1, 1, 4; elements of norm 3 have traces ±2, ±1.
+- Plus: `python3 checks/v12_identities.py` (seconds) and `python3 checks/pure_theory_checks.py` (minutes).
+
+---
+
+## 7. Literature status
+
+As of 2026-09-29…10-20, the following were **not found** in the literature (INSPIRE/arXiv):
+- mixing angles as Frobenius angles or as viewing angles of a Heegner point; sin²θ₁₂ = 25/81; γ = arctan√(7/2);
+- level 14, Fricke and τ = i/√14 in flavour; β as a field on the boundary of X₀(14);
+- the explicit Cauchy matrix of the full modular rotation; boosts of w₂ as the source of phases;
+- Γ₀(14)⁺* as a reflection group with uniqueness of 14; the two cusp tori of B̂i(14) twisted by γ;
+- the uniqueness of β from the step; Taylor coefficients as harmonics of γ; the three k = 3 selectors as one;
+- P₇ reading the cusps by ticks of Frob₂; θ₁₂ as a direct reading of the V₄ pair;
+- Frobenius over F₂ as the Ising transfer matrix (p = 2 ⟺ K = K*); CP impossible for a real fermion;
+- O3; the channel via Schur; C1 = free W⁺ ⊕ W⁻; a closed phase of a member = supersingularity.
+From the beast: the μτ reflection was not found arithmetically (one search), and Shimura curves as p-adic BTZ were not found (one search).
+
+Nearest work:
+- Γ₇ patterns (de Adelhart Toorop–Feruglio–Hagedorn 2012);
+- flux vacua at CM points (DeWolfe et al. 2005; Furuta et al. 2026);
+- RG and the cosmic Galois group (Connes–Marcolli 2004);
+- KMS of the step (Kajiwara–Watatani 2005); the EFRS flow (2020);
+- Brandt/Eichler with zonal harmonics;
+- Gubser et al. 2017 (curvature on trees); Heydeman–Marcolli–Saberi–Stoica 2016 (p-adic BTZ);
+- Gutzwiller 1983 (scattering on SL₂(Z)).
+
+**v12 additions:**
+- the Weil representation on the anisotropic torus — Gurevich–Hadani–Sochen (LNS.15, a known theorem used);
+- the Adler equation (classical; the identification with the RG flow is new);
+- M(2, 7) characters as points of the Klein quartic (BOD.29) — probably classical (Klein, Ramanujan); literature not yet checked;
+- the level-7 modular flavour model arXiv:2004.12662 (FLV.15);
+- Shimura reciprocity for the η-quotient u(τ) (OBS.30, standard).
+The one-quadrilateral synthesis (`THEORY.md` §1) was not searched for; that is a task for the publication step.
+
+---
+
+## 8. Chat sources and external artifacts
+
+- "Theory and calculations" (claude.ai/chat/1150bd60…, 10-12…10-20):
+  - a recheck of 67 v10 claims; the beast (in files);
+  - the channel G and the layer at 7 (chat only → GRV.10–11);
+  - the wide sweep of 10-18 (Klein, g₂, Ramanujan–Nagell, Levi-Civita, F₂₁, Δ(96) → STP.13, 14, 16, 20);
+  - four sectors v1 (Prasad, Tunnell–Saito → OBS.15);
+  - beast v4 (Hecke table, level 49, Majorana degrees → OBS.03, 06, 11, 17).
+  - Scripts: scratchpad gj/*.py (the user's archives scripts_2026-10-18_G_all.zip, scripts_2026-10-18_wide.zip).
+- "04 Iterative approach…" (claude.ai/chat/2a8a44ce…): wrote directly into the picture (2Ω.*); part 3 (iterations 54–80, to 11-01) is integrated here (§2).
+- Claude Code session 10-25…10-26 (assembly of pure_*): computations in `checks/pure_theory_checks.py`. The spin-1 and period-polynomial working scripts were local (scratchpad s1/*.py) and were not exported.
+- Claude Code session 11-02 (this restructure, v12): `checks/v12_identities.py`.
+- "01 Video analysis and theory" (c8f6cc76…): series ORB, OM (`archive/claude_sep_nov/orb om blocks.txt`).
+- "AI approach for theory exploration" (2b207ab7…, 10-12): the mirror and the σ lab (`unpredictability tower v1`, `checks/sigma_lab_v1.py`).
+- **External:**
+  - the YouTube series document — Claude Docs "One bit and a room of area π — scripts of the series" (https://claude.ai/artifact/AHVPD1tdaT6GYLFHXLGf3o: the series design, a plan of 12 episodes with a map, scripts 0–2, toys, a glossary, a checklist);
+  - the toy "Arithmetic with fingerprints" with an "echo" mode (https://claude.ai/artifact/XBb6jyKJcPjV79UPwRvNH4).

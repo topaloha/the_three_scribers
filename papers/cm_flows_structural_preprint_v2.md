@@ -3,6 +3,8 @@
 Diana Yatskova
  
 Preprint, version 2, September 2026
+
+> **Erratum (v12, 2026-11-02; see `theory/OBS_observers.md`, OBS.30).** §4.4 says "the pattern stops at the next step: e^{iδ/2} lies neither in the Hilbert class field …". This is true for the bare phase only. With the fundamental unit ε = 1 + √2 of Q(√2), √(3ε)·e^{iδ/2} lies in H = K(u(τ_F)), u = η(τ)η(14τ)/(η(2τ)η(7τ)). So the class field tower of K is the halving of the angle all the way up to H.
  
 ## Abstract
  

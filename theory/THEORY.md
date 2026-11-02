@@ -1,0 +1,407 @@
+# The Theory of Distinction — master file
+
+**v12 · 2026-11-02** · replaces `pure_theory` v11 (2026-10-25) · English.
+This file is rewritten in place; superseded versions go to `archive/`. Read it first.
+The set: this file + six domain files (`STP_step.md`, `LNS_lens.md`, `BOD_body.md`, `OBS_observers.md`, `FLV_flavour.md`, `GRV_gravity.md`) + `DEAD.md` + `MAP.md` + `NEXT.md` + `../checks/`.
+Labels: **T** proved, or computed with a check · **S** structural reading · **H** hypothesis (estimate in %). Dead material lives only in `DEAD.md`; directions (not results) live only in `NEXT.md`.
+IDs are stable: STP (step, selection, tower), LNS (lenses, ladder, codes), BOD (body), OBS (observers and reading), FLV (flavour, masses, data), GRV (gravity). Here one line per claim; full text in the domain file; ★ marks blocks new in v12.
+Conventions: √−14 = √2·√−7; (p, q, s) = (2, 3, 7); K = Q(√−14), Cl(K) = Z/4 = ⟨𝔭₃⟩; F = i/√14; z₀ = qF = 3i/√14; W = −s/p = −7/2; γ = arctan√(7/2) = 61.8745°; α = arccos(5/9) = 180° − 2γ; θ₁₂ = 2γ − 90° = 33.749°; ϖ = √2 + √−7 = 3e^{iγ}; G = Q(√2, √−7) (genus field of K); H = Hilbert class field of K; M = Q(i, √2, √7).
+
+---
+
+## 0. In one sentence, and in one paragraph
+
+**One sentence (T up to the last clause).** A binary distinction — the step z ↦ z², Frobenius at 2 — lifts canonically only on an ordinary curve, and over F₂ there is one ordinary class; its Frobenius fixes one cross-ratio W = −7/2; the four zeros of the resulting RG flow are the four cusps of X₀(14); their two pairs interlace, and the two diagonals cross at the CM point F = i/√14 under the angle α = arccos(5/9); *physics is what an observer at F sees* — angles (mixing, CP) on the algebraic layer, times (masses) on the transcendental layer (H: the dictionary).
+
+**One paragraph.** The binary step z ↦ z², required to be the Euler step of an RG flow on a line with a saddle and two attractors of opposite sign, gives a unique β(r) = −r(pr − q)(sr + q)/(psr² + q²) (STP.02). Requiring the step to be the canonical lift of Frobenius fixes s/p = 7/2 (STP.08); the Ising face of the same step forces q² = p + s (STP.09–10): (2, 3, 7) and level 14. In τ = r/3 the four zeros of β are the cusps 0, 1/2, ∞, −1/7 of X₀(14) (BOD.01): the UV pair {0, ∞} and the IR pair {1/2, −1/7} interlace exactly because r₊r₋ < 0 — the one sign bit of the theory — and their geodesics cross at the Fricke point F under α (BOD.27–28). The flow is the boundary trace of a hyperbolic element (det p, half-trace q, discriminant 4s; BOD.23); its full symmetry is V₄ = {1, f, g, fg} — sheet exchange, time reversal and their product — which acts on the cusps as the Atkin–Lehner group; time reversal and the CP tick 2 − √−14 differ only by the deck involution of the step (STP.28). Every scale-free invariant depends on s/p = tan²γ alone (STP.29): there is one angle γ, and it appears (as γ, 2γ, α = π − 2γ or θ₁₂ = 2γ − π/2) at once as the crossing angle at F, the argument arg ψ(𝔭₃) of the Hecke character at the generator of Cl(K), the phase of Frobenius at 3 (e^{t(F)} = 5 + 2√−14 = 9e^{iα}), the locked phase of the flow written on the circle (an Adler equation with locked phase θ₁₂), and the angle whose successive halvings generate the class field tower K ⊂ G ⊂ H = K(u(F)) (OBS.30). Over this sits one automorphic structure — level 14 with 14a1 at its centre — and exactly four observers, the quaternion algebras B_b (body M₂(Q), flavour B_{7,∞}, gravity B_{2,∞}, X¹⁴ B_{2,7}), blind where they ramify, with a common time tree T₄ (OBS.01–03); Jacquet–Langlands rigidity between flavour and gravity forces cos²γ = 2/9 and q = 3 again (OBS.14); which sector takes the root e^{iγ} and which −e^{iγ} is a gauge bit — only their difference π is physical (OBS.31). Read through the dictionary (H): sin²θ₁₂ = 25/81, γ_CKM = 61.87°, δ_PMNS = γ + π = 241.87°, sin²θ₁₃ = 25/1134, θ₂₃ = 45°, Koide (A, δ) = (√2, 2/9). The gravity branch (scribes su(2) = Hamilton quaternions over Q) gives λ_DeWitt = 1, curvature from a three-point order defect, and the conformal mode = 14a1 with a gap of one bit per tick (GRV). Open seams: the physical system in which the dictionary becomes a derivation, and the masses (the time side).
+
+---
+
+## 1. What stands behind it: one quadrilateral seen from its centre
+
+This section is the v12 synthesis. Each item is a pointer to T blocks; S marks a reading, H a hypothesis.
+
+### 1.1 The master statement (T)
+
+Let the binary step z ↦ z² (a) be the Euler step of an RG flow with three zeros of mixed sign (saddle 0, attractors r₊ > 0 > r₋), (b) be a canonical lift of Frobenius at 2, and (c) be critical as an Ising decimation. Then:
+
+1. the flow is unique: β = −r(2r − 3)(7r + 3)/(14r² + 9), P(r) = 14r² − 15r − 9 (STP.02, STP.08–10);
+2. in τ = r/q its four zeros are the four cusps of X₀(14), and β is the unique Fricke-invariant field on the boundary (BOD.01);
+3. the UV pair {0, ∞} and the IR pair {1/2, −1/7} interlace; the diagonals cross at F = i/√14, the fixed point of w₁₄, at cos α = 5/9; the IR axis makes the angle θ₁₂ with the Fricke mirror (BOD.27–28, OBS.31);
+4. the flow's full holomorphic symmetry is V₄ = {1, f, g, fg}, the three matchings of the four cusps, inducing the Atkin–Lehner permutations; f is Fricke (sheet exchange), g is time reversal (STP.28);
+5. every scale-free invariant of the flow and of the step is a function of s/p = tan²γ alone (STP.29);
+6. the same γ is the argument of the CM Hecke character at the generator of Cl(K): ψ(𝔭₃) = √p + √−s = ϖ (OBS.26), and the class field tower of K is the halving of this angle (OBS.30).
+
+### 1.2 One angle, many faces (T; read with STP.29)
+
+| face | exact form | ID |
+|---|---|---|
+| flow | CR(0, ∞; r₊, r₋) = W = −tan²γ; cos 2γ = −w*/u* = −5/9 | STP.03, BOD.28 |
+| geometry | the diagonals cross at F under α = π − 2γ | BOD.27 |
+| residue | arg Res_{z₀}β = θ₁₂ = 2γ − π/2; Res_F τ̇ = (9/(28√14))e^{iθ₁₂} | STP.04 |
+| Frobenius at 3 | e^{t(F)} = 5 + 2√−14 = 9e^{iα}, the generator of 𝔭̄₃⁴ | BOD.05, STP.24 |
+| Hecke character | ψ(𝔭₃) = √2 + √−7 = 3e^{iγ}; Taylor numerators are Lehmer numbers of ϖ | OBS.26, STP.04 |
+| class field | K ∋ e^{2iγ}, G ∋ e^{iγ}, H ∋ √(3ε)·e^{iγ/2}, H = K(u(F)) | OBS.30 |
+| dynamics on the circle | dθ/dt ∝ −sin 2θ·sin(2θ − 2γ); Adler form dφ/dt = (sin θ₁₂ − sin φ)/cos θ₁₂, locked phase θ₁₂ | STP.28 |
+| Bloch sphere | P(0 → r₊) = cos²γ = 2/9; the rates split cos²γ : sin²γ; Pancharatnam phases γ, γ − 90° | STP.03–04 |
+| observers | JL on spin 1: (9c − 2)(c − 1) = 0 ⟹ cos²γ = 2/9; all 576 cross ticks give 𝔭̄₃⁴ | OBS.07, OBS.14 |
+| Ising | the fixed points of the sheet exchange in x = e^{2K} are e^{±2iγ}, K = ±iγ | STP.09, STP.31 |
+
+Homogeneity (STP.29) says these are one number, not ten confirmations. What is not automatic is that this number is fixed by arithmetic (the canonical lift, I3) and that it is at the same time the argument of a small-norm CM element of the level's own field — so the angle lives in the class field of the level.
+
+### 1.3 The bit (T)
+
+One sign, r₊r₋ < 0, is equivalent to each of:
+- the UV and IR pairs interlace; their axes cross; an observer point F exists (BOD.27, OBS.31);
+- the circle of cusps 0 – 1/2 – ∞ – −1/7 carries the divisors 1, 2, 14, 7 as a Gray code — a Hamiltonian cycle of the isogeny square E, E/C₂, E/C₁₄, E/C₇ (BOD.28);
+- the branch points ±z₀ are imaginary: the cover has monodromy, the EP sits at imaginary trace, fσ is antipodal (Kramers Θ² = −1) (STP.03);
+- the Minkowski signature (1, 3) of the body P = B̂i(14) (BOD.06);
+- the Gauss sum g_s is imaginary (s ≡ 3 mod 4; STP.11).
+(S) Without the bit there is no crossing, hence no observer and no angle: *an observer is the crossing of two distinctions.*
+
+### 1.4 Three primes, three roles (S on T)
+
+- **2 — distinction**: the bit, the degree of the step, the isogeny P₇–R between the w₇ vertices, the denominator of r₊, the ramified prime of gravity B_{2,∞}.
+- **3 — time**: the tick 𝔭₃ (generator of Cl(K) = Z/4), Frobenius at 3, the isogeny F–Q₃ between the w₁₄ vertices, the shortest Hecke loop with a phase (length 3), the common tree T₄ at 3, the scale q.
+- **7 — space**: the Hasse/Klein skeleton (PSL(2, 7), Fano, Im𝕆), the lenses, the denominator of r₋, the ramified prime of flavour B_{7,∞}.
+- **Closure 3² = 2 + 7** (Catalan): the Ising face, the principal 𝔭₃⁴ = (γ_e), γ_e = −5 + 2√−14 = ϖ², with 3⁴ = 5² + 14·2² (OBS.30), the clock closure |T₁| = 8 (LNS.15).
+(BOD.26: the vertices are linked by isogenies of degree 3 = q (F–Q₃) and 2 = p (P₇–R).)
+
+### 1.5 Time reversal, CP and the forgotten bit (T; S; H)
+
+- (T) g(r) = R_γ(−r); in the step coordinate z, R_γ = d∘g with d: z ↦ −z, the deck involution of z ↦ z². Hence F∘R_γ = F∘g: **one step cannot tell time reversal from the CP tick**; g is not in Γ₀(14)⁺* (det −18 = −2·3²: one bit and two ticks, like 2 − √−14) (STP.28).
+- (T) In the quarter-angle θ, g is the reflection about θ = γ/2 — the direction whose phase e^{iγ/2} (times √(3ε)) generates the Hilbert class field (OBS.30). The axis of time reversal is the top of the class field tower.
+- (S) The tick ln 2 = h_top is the one bit the step forgets per iteration; that bit is the d-orbit, and d = R_γ∘g = "CP after T".
+- (H ~5–10%, new in v12) This is the arithmetic face of CPT: observables of the step are functions on the quotient by CP∘T. A falsifiable form is still missing — see `NEXT.md`.
+
+### 1.6 Two layers (T; S)
+
+Lindemann: a non-zero angle is never both "angular" (e^{iθ} ∈ Q̄) and "temporal" (θ ∈ Q̄). All mixing angles and CP phases of the dictionary are angular (e^{iγ}, e^{iθ₁₂}, e^{iθ₁₃}, e^{iπ/4} algebraic); the Koide phase δ_K = 2/9 rad is temporal. The bridge is δ_K = cos²γ — a probability (STP.03) that becomes a time. (S) Masses are the only sector on the transcendental layer, generated by c·ln(r − z₀) (STP.04, FLV.08; principle P6).
+
+### 1.7 Observers and the gauge bit (T)
+
+- Four observers B_b, b ∈ {1, −1, −3, 3}: body M₂(Q), flavour B_{7,∞}, gravity B_{2,∞}, X¹⁴ = B_{2,7} (OBS.01).
+- Distinctions live only in the body: axes with rational ends need square-discriminant forms, impossible in a division algebra; definite sectors see points only (OBS.31).
+- In flavour Z[√−14] embeds in two types, switched by the tick 𝔭₃: type I (∠(F, φ) = 45°), type II (∠(F, i) = 20.70°); the type is the genus character χ(𝔭₃) = (3/7) = −1 (OBS.31).
+- Which genus is type I depends on the choice of 7-adic place (the sign of √2 in Z₇): **a gauge bit**. The assignment "leptons take γ + π, quarks take γ" (R3) is therefore not derivable from CM data; only the difference π is (OBS.31; this closes GNS.04 as a non-derivability theorem).
+
+### 1.8 The roads to (2, 3, 7), collected (T)
+
+Canonical Frobenius lift over F₂ (STP.08) · Ising criticality q² = p + s (STP.09) · Catalan/Mihailescu: with s = 2^q − 1, q² − 2^q = 1 (STP.10) · binary isospin N = 2q + 1 (STP.10) · (2, 3, 7) = (|F₂|, |P¹(F₂)|, |P²(F₂)|) (STP.10) · the ladder k = 2 and its 16 equivalent conditions (STP.11, LNS.03) · isotropic scribes → Hamilton → Hurwitz → quartets at 7 (OBS.02) · JL rigidity (OBS.14) · the clocks |T₁| = 8 (LNS.15) · the only native flow in a reflective chamber, N = 14 (BOD.25) · area exactly π among the 13 reflective levels (BOD.25) · Golay code, Weyl vector, Mazur–Kenku (STP.11).
+(S) By homogeneity these are independent arithmetic characterizations of one point of a one-parameter family. Their number says the point is canonical, not that the dictionary is right.
+
+### 1.9 What v12 changed
+
+New blocks: STP.28–31, LNS.15–16, BOD.23–30, OBS.30–33, FLV.14–16; additions to STP.04 (closed Lucas form, R_γ²(0) = r*) and STP.10 (Catalan robustness). New by-hand identities: g = R_γ(−r) = d∘R_γ; R_γ²(0) = r*; the Adler form. 14 of 54 corpus arithmetic claims failed a frozen audit (DEAD §0, §2). Rediscoveries were labelled as such. GRV: nothing new. Source map: `MAP.md` §1–2.
+
+---
+
+## 2. The derivation chain
+
+Inputs (everything else is derived or computed):
+- **I1.** Distinction is binary: the step is z ↦ z² (Frobenius at 2), tick = ln 2. [STP.01]
+- **I2.** The step is the Euler step of an RG flow on a line with three zeros: saddle 0, attractors of opposite sign (r₊r₋ < 0). [STP.02]
+- **I3.** The step is the canonical lift of Frobenius (Serre–Tate): the curve is ordinary. [STP.08]
+- **I4.** (gravity branch) the scribes are su(2), three equivalent axes, κ ∈ iR. [GRV.01, OBS.02]
+- **D.** The dictionary "angle ↔ observable" (D1–D6, Koide) — H, not derived. [FLV.01]
+
+Arrows (T unless marked):
+- I1 + I2 → unique β; cover branched at ±z₀; V₄ = {1, f, g, fg}; Taylor = harmonics of γ — STP.02–04, STP.28
+- I1 + I2 → exact solution; homogeneity (one parameter s/p); Julia circle; Adler form — STP.29, STP.28 ★
+- I3 → over F₂ a = ±1, π = τ₇, W = −7/2 (and only over F₂) — STP.08
+- W + Ising face (p = 2 ⟺ K = K_c) → q² = p + s → q = 3; Catalan — STP.09, STP.10
+- (2, 3, 7) → N = 14 = #E(F₈), 9 = #P¹(F₈); three ticks: Φ₃(τ₇) = √−7 — STP.11, STP.12
+- ladder (k, 2k − 1, 4k − 1): s ∈ {3, 7, 11} by Galois/orientation/genus; k = 2 is the only rung with q² = p + s, a colour torus and a full generation; ln 2 = sup of rapidities — LNS.02–05
+- clocks T₁ → the ladder as Weil-representation dimensions; closure ⟺ s = 7; Im𝕆 ⊗ C = Res_{Q₈}ω — LNS.15 ★
+- flows = hyperbolic elements (det, half-trace, disc/4) → q² = p + s automatically; native ∧ reflective → N = 14 — BOD.23, BOD.25 ★
+- I4 → Hamilton (−1, −1) → Hurwitz, A₄ → first failure of transitivity at q = 7 → quartets → 14a1 — OBS.02, OBS.06 (second independent road to (2, 7); gluing on X₀(14) — S)
+- N = 14 → field on ∂X₀(14), kaleidoscope K (the unique right-angled pentagon), body P, Golay, Weyl vector — BOD.01–11
+- K, the four cusps → one quadrilateral: Gray code, V₄ = matchings, crossing at F, the view from F — BOD.27–28 ★
+- 14a1 + K → four observers B_b (complete list), common time T₄ — OBS.01, OBS.03
+- gravity observer at the tick ℓ = 3 → rigid tick, the whole spectrum from cos²γ — OBS.08
+- Jacquet–Langlands (flavour spectrum = gravity spectrum) → (9c − 2)(c − 1) = 0 → cos²γ = 2/9; spin 0 → q = 3; the rotation element → 2 ± √−14 = 𝔭₂𝔭₃² — OBS.14
+- K → class field tower = angle halving; embedding types; gauge bit — OBS.30, OBS.31 ★
+- genus 1: generators over dynamical points; the step = 2-descent; the flow curve mod s = the clock curve; BSD with Ш = 1 — STP.30 ★
+- readers (Heegner points, cusps, faces) → angles γ, θ₁₂, 45°, TBM axes, phase γ on the angle side — OBS.18–26
+- flow Bloch sphere, spin 1 → leading PMNS (two frames of one octahedron), μτ reflection = Θ, Koide = Z₃ about the saddle axis (S on T) — FLV.12, FLV.13
+- D → flavour physics — FLV.01–07, FLV.14–16 (H)
+
+Result: (2, 3, 7) is derived twice independently (arithmetic of the bit; isotropy of the scribes) and closed by a third condition (JL between sectors); v12 adds the clocks (LNS.15) and the native reflective flow (BOD.25). Input I2 (the sign r₊r₋ < 0) is the single "signature bit"; it also gives (1, 3) in BOD.06 and the Gray code in BOD.28.
+Closed: input → (2, 3, 7) → body → one quadrilateral → observers → angles. Open: the dictionary (why these angles are these observables), the masses, the CKM moduli, θ₁₃ and the Θ-breaking shift of the 13-block by mechanism (the place is known, FLV.12), the value of the gravity channel.
+
+---
+
+## 3. Catalogue (one line per claim; full text in the domain file)
+
+### STP_step.md — the step, selection, tower
+- **STP.01** T z ↦ z²: periods {0, 1, ∞}, μ₃, μ₇; F₈ = {0} ∪ μ₇; Ising, Bost–Connes, KMS at β = ln 2 = h_top; tick = ln 2.
+- **STP.02** T Uniqueness of β from three zeros and the step; z₀ = iq/√(ps), z₀² = r₊r₋; P(r) = 14r² − 15r − 9.
+- **STP.03** T The flow dz/dt, e^t, residues ±1; the quotient w = r + z₀²/r is linear; V₄ = {1, −z, W/z, −W/z}, lift Q₈; sphere: fσ antipodal (z₀² < 0), r± antipodes at latitude gd χ, six points = octahedron tilted by arg c; the torus K^× rotates about the f-axis, 2 − √−14 carries {0, ∞} to {r₊, r₋}; Bloch sphere: fσ = Kramers Θ, P(0 → r₊) = cos²γ = 2/9, P(±z₀, R) = ½; H = [[0, |z₀|], [|z₀|, w]] — avoided crossing, Dykhne phase π|r₋|; inverse sheet = Gegenbauer; denominator of β = Lie bracket [r∂, P∂]; e^{−T} = P/r = ratio of axis amplitudes; 2γ = Killing angle (r, P).
+- **STP.28** ★ T/S Full symmetry V₄ = {1, f, g, fg} (with σ: (Z/2)³); g = R_γ(−r), R_γ = d∘g — one step cannot tell T from the CP tick; on H, g and fg are reflections in the Q(√2)- and Q(√7)-bisectors at F; V₄ = Atkin–Lehner on cusps; angular form; Adler form with locked phase θ₁₂.
+- **STP.29** ★ T Exact solution u(r − r₊)(r − r₋) = r; homogeneity: all scale-free invariants depend on s/p (choosing the triple = predicting γ); Julia circle through 0 and r* = −6/5 = R_γ²(0); two tori (clocks T₁ ∋ R_θ, f; attractor torus G_m ∋ step).
+- **STP.04** T β⁽ⁿ⁾(r±) = harmonics of γ; Res_{z₀}β with arg θ₁₂; β = −(r − w*) + c/(r − z₀) + c̄/(r + z₀); Thales triangle and ∫β; e^{−T(z₀)} = qα² (Im T(z₀) = −2γ); numerators = Lehmer numbers of ϖ; ★ closed Lucas form (roots 2 ± √−14, 7 ± √−14) and shift law; orbits R_γⁿ(0), ★ R_γ²(0) = r*; dual step D; tower = D-orbit of r₊; parity clock.
+- **STP.05** T The step on the family: W ↦ W(W + 4), Chebyshev on the Hasse boundary; two angles γ, φ; closed phase ⟺ supersingular; both ⟺ W ∈ {−1, −3}; CP on the ordinary side, gravity on the supersingular side.
+- **STP.06** T (1, 1, 1) = Schwarzschild circular orbits: ISCO = saddle, photon sphere = EP, R ↦ 6 − R = sheet exchange; F doubles the rapidity of stable orbits, D of unstable ones; S: Ω and λ sides of eikonal QNMs.
+- **STP.07** T Radius ρ = r/β: the same five special points for all members; branching ρ = ±cos θ₁₂.
+- **STP.23** T Log coordinate (phase of W = 0.1₂, EP = 0.01₂), heights ĥ(W) = ln 7, the τ map (z = q), two regimes of time; negative W only at tick n = 0.
+- **STP.24** T EP = w_g(û), the gravity coordinate of the Frobenius point; e^{t(EP)} = (√s + i√p)² = 5 + 2√−14 (𝔭₃⁴); table of t(EP).
+- **STP.08** T Canonical Frobenius lift only for an ordinary curve: over F₂ a = ±1, π = τ₇, W = −7/2; p = 2 is the only prime with one ordinary class; φ₂ = gd(R/2).
+- **STP.09** T Frobenius = Ising transfer matrix; p = 2 ⟺ K = K_c; 2K_c = b; a = 0 the Lee–Yang point; Z_N = a_N; W ↔ e^{2K} = −5/9, EP ↔ K = ±iγ.
+- **STP.31** ★ T/S Two self-dualities of the Ising chain: the sheet exchange f (fixed points e^{±2iγ}) and Kramers–Wannier (sinh 2K = 1, the bit); KW∘f has infinite order; F is fixed by duality, not by the flow.
+- **STP.10** T Hasse (s = 7), step orbits (q = 3), Ising (q² = p + s): pairwise Catalan 3² − 2³ = 1; the bit ⟹ p = 2; three places ∞, 2, 7 (W is a {2, 7}-unit); ★ robustness of the Catalan route (neighbours miss by one).
+- **STP.11** T Roads to 14 (Mazur–Kenku, K, P, Golay, Weyl, ladder, native flow); the old alphabet = cells of the ladder table; the vertex road.
+- **STP.12** T #E(F_{2ⁿ}) = N(1 − τ₇ⁿ); Φ₃(τ₇) = √−7; 14 = #E(F₈), 9 = #P¹(F₈); sin θ₁₂ = (#E − #P¹)/#P¹; sin²θ₁₃ = (25/81)/#E(F₈) (data n = 3).
+- **STP.13** T Klein quartic: L = L(E)L(E⊗χ)L(E⊗χ̄); Frob on H¹ = Ising ⊗ colour shift; Tr Fᴺ = 3a_N[3 | N].
+- **STP.14** T Ramanujan–Nagell: Z[τ₇ᵐ] = O_K ⟺ m ∈ {1, 2, 3, 5, 13}; three layers in a row ⟺ k = 2; S ~10%: Hurwitz wall = loss of the ring at m = 4.
+- **STP.15** S/T Wave and digit (Pontryagin; three samples fix an angle; Bloch wall = Gudermannian); Stern–Brocot √2, √7, √14 = boosts k = 2, 3, 4.
+- **STP.16** H ~10–15% A physical system for the step: Levi-Civita/KS (only R, C, H, O); windings 4π/3 and −14π/3 add to q = 3.
+- **STP.21** T Curves of the flow: all curves are cubics on subsets of {0, r±, ±z₀}; E_β rank 1 (generator at r = −1/2); the gravity curve is the only CM one; genus 2 with Z[i] on the Jacobian; E₁₄: y² = x³ + 14x, rank 2, G₁ = (2, 6), G₂ = (18, 78), 4-torsion field M.
+- **STP.30** ★ T G₁ lies over r* (T(r*) = 0), [i]G₁ over the repeller; the step reaches the curve as a 2-descent n² = pm⁴ + s (m = 1 → G₁, m = q → G₂), not as an endomorphism; the flow curve at its own prime is the clock curve y² = u³ + u; E₁₄(F_s) ≅ T₁ ⟺ s inert in K; BSD with |Ш| = 1.
+- **STP.22** T Flow sphere = X₁(7) (Kubert); fibres mod 2 over the periodic points — three types; X(7) = μ₇-cover; X(F₆₄) = 24 cusps + 14 supersingular points.
+- **STP.25** T/S Generation axis: theta of the lenses = Hasse lift, zeros e^{±iπ/3}; triples v ∈ {1, g₇, g₇², −g₇}; x² − x + k at k = 1, 2, 7.
+- **STP.26** T/S Types of 2 on μ₃, μ₇, μ₄, μ₈; the quaternionic layer (Aut = 2T); colour = monodromy ζ, ζ², ζ⁴.
+- **STP.27** T/H Buium's δ-ring at 2: δ(η_u) = −η_d (isospin = action of δ); H ~10%: RG as an arithmetic differential equation.
+- **STP.17** T Cayley–Dickson = periods of the step; three layer types at 2 (End ranks 1, 2, 4); 8 forbidden (Deuring).
+- **STP.18** T σ² ∈ {1} ∪ [2, ∞); magic square σ²(K ⊗ L) = min; 168 upper events; manifold of maxima of dimension 14.
+- **STP.19** S Space stopped (directions frozen), time goes on (bits).
+- **STP.20** T Octonions: 1344, PSL(2, 7); F₂₁ = ⟨shift, doubling⟩ = image of Γ₀(14); Fix(step) = associative 3-plane; Δ(96) transitive.
+
+### LNS_lens.md — lenses, the sector ladder, codes, charges
+- **LNS.01** T σ on lenses is odd ⟺ p ≡ 3 (mod 4) (outer automorphism); twisted on all 28 bitangents of the Klein quartic.
+- **LNS.02** T s ∈ {3, 7, 11}: Galois + orientation, sign of the Gauss sum, genus ≤ 3, Cayley–Dickson wall; stabilizers V₄, S₄, A₅; lenses = tetrahedron, cube, icosahedron.
+- **LNS.03** T (p, q, s) = (k, 2k − 1, 4k − 1) = spectrum of the quarter turn; q² = p + s ⟺ k = 2; Hurwitz ⟺ k = 2.
+- **LNS.04** T A rung is one angle φ = arg τ_s: e^χ = 2 sin φ; ln 2 = sup χ_k; gravity is the rung k = 1/3 (φ = 30°).
+- **LNS.05** T Rungs = splitting types in Q(√−3); a colour torus with one u- and one d-triplet only at s = 7: a generation lives on k = 2.
+- **LNS.15** ★ T/S The ladder from the clocks: T₁ (|T₁| = 4k) stabilizes ±z₀; the flow cover is a T₁-torsor; ω ⊕ θ_quad ≅ Reg(T₁); vacuum = 1_{Q⁺} − 1_{Q⁻}; (p, q, s) = (|T₁|/4, |T₁|/2 − 1, |T₁| − 1); closure ⟺ s = 7; at s = 7 Res_{Q₈}ω = Im𝕆 ⊗ C (Q₈ ⊂ G₂); time reversal mod s = Wigner K.
+- **LNS.16** ★ T Three rung phases on three arithmetic levels: e^{iπ/3} ∈ Q(√−3) (root of unity), e^{iγ} ∈ G ⊂ H (Hilbert class field), the lepton phase in the ring class field of conductor 28 (Chebotarev 141/141).
+- **LNS.06** T Lens space = Weil representation (SU(4) + SU(3) at s = 7); tr F = i; Klein quartic/cubic in the odd halves; CM triad = Jacobians.
+- **LNS.07** T Cube of charges Q(m) = 1/6 + ½(m/7); colour = torus Z₃; isospin = Legendre symbol; shadow S(U(3) × U(2)); the lepton doublet is spinorial under S.
+- **LNS.08** H ~15% Z₆ = PSL(2, Z)^ab as the global form of the SM; colour = linear half; lifts Q₈, 2O, 2I; McKay D₄, E₇, E₈.
+- **LNS.09** T Invariant Berry phase γ̂/2π = (s − p)/s, e^{iγ̂} = ζ_s^{−p}; discrete Fresnel; two classes of angles (fractions of a turn / arctangents of algebraic numbers).
+- **LNS.10** T Perfect QR codes: Hamming [7,4,3]₂ (k = 2), ternary Golay [11,6,5]₃ (k = 3); T² = −I only for the lepton; Golay [24,12,8] on P¹(Z/14).
+- **LNS.11** T/H P¹(Z/14) = P¹(F₂) × P¹(F₇): three copies of a generation; H ~25%: generations = P¹(F₂), the residual Z₂ = μτ reflection.
+- **LNS.12** T σ = conjugation on the CM lattice; the vertex of the parabola = branch point of the discrete cover; roots of β mod s.
+- **LNS.13** T/S A generation = chiral half of H*(E_t) ⊗ H*(X): 16 = Λ^even C⁵ of SO(10); colour U(3) on H^{1,0}(X), SU(2)_L = SL(H¹(E_t)), SU(2)_R Lefschetz; N_gen = 1 + p; H ~20%: θ̄ = 0.
+- **LNS.14** T/S Fermion labels on X(7) mod 2 (μ₇, μ₂₁, μ₄₉; Sylow 1 + 1 + 3 + 3); the corpus tetrahedron = AG(2, F₂) = imaginary subfields of M; generations = P(E[2]), 1 (F) + 2 (V).
+
+### BOD_body.md — curves, kaleidoscopes, sound, light
+- **BOD.01** T β at r = 3τ is the unique Fricke-invariant field on ∂X₀(14): zeros = cusps, poles = ±i/√14; the loop around z₀ = half-turn w₁₄.
+- **BOD.02** T 14a1 = X₀(14), E(Q) = Z/6; w₂, w₇, w₁₄; 14a2 = X₀(14)/w₂ = Jac X¹⁴; I₆/I₃ at 2 and 7 crosswise.
+- **BOD.20** T/S The curve of generations as a pencil through (1, 7); generation sizes {8, τ₇³, τ̄₇³}; rigidity of level ps; 233 = N(x(EP)).
+- **BOD.21** T/S/H The quaternionic twin X¹⁴: unramified cover of X₀(14); Cherednik–Drinfeld; JL flip (ε₂, ε₇, ε₁₄); H ~15%: R3 = the JL sign.
+- **BOD.03** T The kaleidoscope K: vertices ∞, F, P₇, Q₃, R; sides sinh = √7, 1, √(7/2); gd = bit, 45°, γ; ln 7 = ln 2 + ln(7/2); Reg = 4abc.
+- **BOD.04** T Area π only at 11, 14, 15; reflections only at 14; the list of kaleidoscopes; the step enters as a mirror ⟺ s ≡ 7 (8).
+- **BOD.23** ★ T Flows are hyperbolic elements: (p, q, s) = (det, half-trace, disc/4), so q² = p + s automatically; cosh e = q/√p, sinh e = tan γ; the vacuum geodesic crosses the imaginary axis at F_N under α.
+- **BOD.24** ★ T/S The resonance of the three sides: 4 + √2 = (2 + √2)(3 − √2) in Z[√2]; sinh²a = cosh²b·sinh²c; tan(γ_a/2)tan(γ_c/2) = tan(π/8); an S-unit factorization.
+- **BOD.25** ★ T/H The native flow: z₀ is a half-turn of the group ⟺ ps = N; among the 13 reflective levels only N = 14 (2, 3, 7); Γ₀(14)⁺ = (Z/2)^{∗4} of vertex half-turns with Q₃·R = (2, 3, 7) the only native product; area (π/6)ψ(N)/2^{ω(N)} = π only at 14; the tail theorem.
+- **BOD.26** ★ T/S CM structure of the vertices: F, Q₃ (D = −56, principal and generator), P₇, R (D = −7); vertices linked by isogenies of degree 3 = q and 2 = p; Ω = Q(i, √14)·G.
+- **BOD.27** ★ T/S The view from F: cusps as arrows c + a√−14 (norms 1, 14, 18, 63); the four cusps are exactly the arrows with ≤ 3 ticks; the sky of the focus = squares of arrows (Hilbert 90); aberration; the IR billiard.
+- **BOD.28** ★ T The cusp circle is a Gray code (⟺ r₊r₋ < 0); V₄ = three matchings; diagonal pairs (m_UV, m_IR) = (3^{d(k,0)}, 3^{d(k,2)}) at the four D = −56 points; reality = CP; the tick family cos α_t = (7 − t)/(7 + t), t | 14, as Frobenius traces.
+- **BOD.05** T Hauptmodul; 14a2 over the vertices; Cl = ⟨𝔭₃⟩; 2 + √−14 = 𝔭₂𝔭₃², 5 + 2√−14 = 𝔭̄₃⁴, 28 + 5√−14 = 𝔭₂𝔭₇𝔭₃⁴; e^{t(F)} = 5 + 2√−14.
+- **BOD.06** T P = B̂i(14): 9 walls, volume 2.543918, signature (1, 3) from r₊r₋ < 0; two cusps, tori twisted by γ; faces R = PGL₂(Z), r₉ = Γ₀(2)⁺.
+- **BOD.22** T/S/H The plane X¹⁴ in P; the twin Y of the focus (d(F, Y) = ½ ln 3); Frobenius ladder Δ = 1, 2, 3 (60°, bit, arctan√11); vertex groups Z₂², D₃, D₄.
+- **BOD.07** T Fano plane of the fields of M; Wick = twist χ₋₈; M = 4-torsion field of y² = x³ + 14x; H_M = M(e^{a/2}).
+- **BOD.08** T Level 14 in M₂₄: the Golay code from the lens module; normalizer = image of SL(2, Z); frames 1·2·7·14 = 14a1, 1³7³ — (p, q, s).
+- **BOD.09** T Weyl vector exactly for N ∈ {1, 2, 3, 5, 6, 10, 14}; K has the unique ρ = (2, 3, ½), CM Q(√−35); P has none.
+- **BOD.10** T Reflective forms of K: conditions = Weyl conditions; cone of vacua; Φ₂₂ = Φ₁₂Φ₅²; Φ₅ = Gritsenko lift ↔ 14.8.a.b.
+- **BOD.11** T Forms of the body are exactly lifts of forms of the face; Weyl vectors of the body on |z + 1|² + t² = 3; S: the focus is not a vacuum.
+- **BOD.12** T Tones a, b, c = CM Maass forms of K(i), K(√2), K(√7); b singlet (λ = 13.7051), a, c triplets.
+- **BOD.13** T O_h = B̂i(14) mod 4; generations = frequency classes ((1,1) empty by genus); Koide × Klein = TBM.
+- **BOD.14** T Triple couplings = central L-values (Ichino): ε_bac = −0.0497; light does not enter the couplings.
+- **BOD.15** T Silence: b on 3-lines (λ_b(𝔭₃) = 0), a, c on Gaussian axes; λ_b(𝔞) = 0 ⟺ η(𝔞) = −1: silence = echo.
+- **BOD.19** T/S Three curves × three primes (ordinary / supersingular / multiplicative); S: the ordinary gives the angle, the supersingular the geometry; the second focus at 7.
+- **BOD.29** ★ T/S The CFT of the Klein quartic is M(2, 7): its characters lie on the quartic; modular S = the PSL(2, 7) matrix of the corpus; values at τ = F.
+- **BOD.16** T Scattering between two cusps: channels ζ_K and L(χ₋₇)L(χ₈); threshold Φ(0) = −σ_x; delay = Lorentzians at zeros.
+- **BOD.17** T Light and matter: the exchange channel sees Z/4 (Cox's criterion for x² + 14y²); dark lines at r = 2γ.
+- **BOD.18** T On X₀(14): S = φ·M₂ ⊗ M₇, ⟨P_p⟩ = 2/(p + 1); zeros of ζ — common delay; S: two qubits (step ⊗ lenses).
+- **BOD.30** ★ T/S Rhythm, notes, echo: Θ_L self-dual at τ = F ("synchronization" made exact); TBM = rhythm without a note, the note with the phase appears at the third tick; echo of the room.
+
+### OBS_observers.md — observers and reading
+- **OBS.01** T Four algebras B_b (body, flavour B_{7,∞}, gravity B_{2,∞}, X¹⁴ B_{2,7}); 2, 7 = norms of bridge elements; classes = orientation and tick.
+- **OBS.02** T Scribes over Q = Hamilton (−1, −1), uniquely; Hurwitz; q = 7 is the first level with two Eichler classes (quartets); null model 13, 19.
+- **OBS.03** T Γ_S on trees; T₄ common; an element of norm ℓ = edge + rotation of stars: time is angles; gravity irreducible in PGL₂(Q₃) × PGL₂(Q₇).
+- **OBS.04** T W² = −1 everywhere; bridge elements = e^{θW} (θ = α, −γ, π/2 − γ, θ₁₂); phases Zγ + Zπ/2.
+- **OBS.05** T/S/H Why 2, 3, 7 for the beast; angles are S-units; H ~30%: no primes outside {2, 3, 7} in angles and Dirac phases (the Majorana α₂₁, α₃₁ carry 5 and 11).
+- **OBS.06** T Lens = colour × isospin; quartets = 2 supersingular points of X₀(7)/F̄₂; Brandt → 14a1; Hamming code; N_c = 3.
+- **OBS.07** T All 576 cross ticks give y = 5 + 2w′ ↔ 𝔭̄₃⁴: angle 2γ, cos 2γ = −5/9; P(keep the axis) = cos²γ = 2/9.
+- **OBS.08** T The rigid tick G on all spins and characters (PARI to weight 14); Legendre at all ℓ; towers of spins.
+- **OBS.09** T Helicity along the colour axis mod 3 = nebentypus; fermions only where 7 splits; Dirac spin ½ = 7.3.b.a in the body.
+- **OBS.10** T Reduction graphs I₆/I₃ of the two curves = gravity and flavour sectors (Ribet's permutation); S: horizons.
+- **OBS.11** T CP of flavour = μτ reflection (the only order symmetry); the modes of the tick are the TBM columns; H ~10%: degrees of the Majorana phases.
+- **OBS.12** S CP in each sector: body — reflection; flavour — free (norm 1); gravity — one tick (norm 3); X¹⁴ — antiholomorphic 3-tick.
+- **OBS.13** T In flavour the tick carries the e-pole to v± = cos γ·b̂ ± sin γ·ĵ; the rotation v₋ → v₊ is 2 − √−14, the same as in gravity.
+- **OBS.14** T JL on spin 1: (9c − 2)(c − 1) = 0 ⟹ cos²γ = 2/9; on spin 0 ⟹ q = 3; the rotation element ⟹ 2 ± √−14.
+- **OBS.15** T/H Prasad: which triple of modes lives in which sector; Tunnell–Saito: which CM field each observer sees; ladder 3, 7, 11 → gravity, flavour, X¹⁴.
+- **OBS.16** S ~10% JL as a Wick rotation without choice; L = 0 without a partner — an analogue of the conformal mode (candidate for O2).
+- **OBS.17** T sin θ₁₂, cos²γ, θ₁₃/θ₁₂ as combinations of a_p of newforms of level 14.
+- **OBS.30** ★ T The class field tower of K is angle halving: (γ_e) = 𝔮⁴ for the whole family (4 | h ⟺ neither p nor s a square); G = K(ϖ), H = G(√(εϖ)) = K(u(F)), e^{iγ/2} = ρ₀/(√(3ε)(1/u − u)); Galois V₄ on ϖ; the tower law (12/12).
+- **OBS.31** ★ T/S Embedding types: distinctions only in the body; in flavour two types switched by 𝔭₃ (type = genus character); the gauge bit (choice of 7-adic place) makes R3 non-derivable; gravity sees F as the vector (1, 2, 3)/√14.
+- **OBS.32** ★ S Sector addresses of the fixed points: r = 0 ↔ M₂(Q), ∞ ↔ B_{2,7}, r₊ ↔ B_{2,∞}, r₋ ↔ B_{7,∞}; the denominator of an attractor is the ramified prime of its sector (a label).
+- **OBS.33** ★ S Packaging identity at F: the IR velocity is δ_K + i·sin θ₁₃, so δ_K² + sin²θ₁₃ = 1/14; not a group invariant.
+- **OBS.18** T Theorem 22: the viewing angle of a cusp from a Heegner point; F sees γ, θ₁₂, α; P₇ reads the cusps by ticks of Frob₂ (1, 2, 4).
+- **OBS.19** T Theorem 12: the modular rotation = orthogonal Cauchy matrix of the ends; n = 2: cos²Θ = 2/9; octet atlas; θ₁₃ is not read; CP only for Dirac.
+- **OBS.20** T w₂ is the only timelike involution; boosts k = 2, 3, 4 → 45°, γ, bit; phases are holonomies.
+- **OBS.21** T e^{iγ} = (√2 + √−7)/3 ∈ G; inertia at 2 and 7; capitulation of 𝔭₃/𝔭̄₃; isospin = genus character.
+- **OBS.22** S The focus: the loop around z₀ = half-turn w₁₄; log-modulus = saddle geodesic; observables are angles at F and Q₃.
+- **OBS.28** T/S/H Geometry of reading: the focus √W turns the geodesic by 2γ; the V₄ triple = spin 1 with cos β = p/s; Z_n = spin (n − 1)/2; w₇ reads the bit; time from a state (Connes–Rovelli, Bisognano–Wichmann); H ~15%: +π in R3 = J.
+- **OBS.29** T/S At p = 2 the CP tick R_γ is the rotational part of the null rotation of the cusp ∞ in the rest frame of F; spin ½ — the CKM γ; spin 1 — the leading PMNS.
+- **OBS.23** T Triplets read only the faces R (Z₃ axis) and r₉ (Z₄ axis); periods = L-values; axis overlap 1/3 = TBM.
+- **OBS.24** T Hecke loops: the first phase off the axes at L = 3 (𝔭₂𝔭₃², γ), exactly when Cl = Z/4; the shortest loop with a phase visits the second reader.
+- **OBS.25** T/S Generations: the silent wave √−14 (s ≡ 7 mod 8 ⟹ triplets deaf to 7); the first audible α = 2 + √−14 (three ticks, γ); θ₁₃ = the modulus of the silent one.
+- **OBS.26** T/S CM forms of weight 3, level 56: f₁ (Q(√2)), f₂ (Q(√7)); θ₃(f₁) = γ, (a₃/6)² = 2/9; ψ(𝔭₃) = √p + √−s.
+- **OBS.27** T/S/H Brane dictionary: cusps = branes on the torus F; sin θ₁₂ = I_ab/I_a*b; e^{iγ} = phase of the charge (1, 7); vacuum E_F³ (not the SM).
+
+### FLV_flavour.md — flavour, masses, data
+- **FLV.01** H The dictionary D1–D6 + Koide (table); carriers OBS.17, OBS.23–26.
+- **FLV.02** T One number δ_K = 2/9: θ₁₂, γ, θ₁₃, A through it; the unitarity triangle is a function of θ₁₂.
+- **FLV.03** S/H PMNS = R₂₃(45°)R₁₂(θ₁₂); sin²θ₁₂ − ⅓ = ⅔P₂(cos α) = −2/81; H ~10–15%: ε = (2 − √−14)/(6√7), |ε| = 1/√14, arg = −γ.
+- **FLV.04** T Three readings of R1 (A/B/C); the data prefer (A) sin²θ₁₂ = 25/81.
+- **FLV.04a** T/S The θ₂₃ fork: the same arithmetic gives sin θ₂₃ = 3/4 and, at the w₇ centre, 9/16; with δ = 241.87° the data prefer π/4.
+- **FLV.12** T/S Spin 1 of the flow sphere: leading PMNS = two frames of one octahedron; V₄ = {1, μτ permutation f, CP σ, μτ reflection Θ}; its breaking is one κ (|κ| = tan θ₁₃); the 13-block = e^{−iΔS_y²}R_x(θ₁₃)e^{iΔS_y²}.
+- **FLV.13** S/H/T Spin 1: Koide = Z₃ about the saddle axis; quarks = spinor halves of the rotations; period polynomials of level 14 = states on the Kramers equator; H ~10%: M_ν = dyads of special axes ⟹ m₁ = 0, Σ = 58.8 meV.
+- **FLV.05** — Data and kill thresholds (refreshed 2026-11-01).
+- **FLV.06** T Significance ~3σ for the fixed dictionary; A.0: with a free formula θ₁₂, θ₁₃, γ are empty (except Koide); with the fixed one only (2, 3, 7) of 638 members.
+- **FLV.14** ★ T The registry of forks with A.0 steps and future precision: JUNO 6 yr separates 25/81 from TM1 at 6.2σ; θ₂₃ octant at DUNE ~11σ; γ at 5–7σ; coincidences with phase-lattice points carry no weight.
+- **FLV.07** T m_ββ as a curve in Σm_ν at the dictionary's angles and phases.
+- **FLV.08** T/S Koide: A = √2 ⟺ √m lightlike; A and δ cannot both be exact; δ_K a probability/time (Lindemann); obstruction at 3 on Q(ζ₇)⁺; ε open; the −7.88·10⁻⁷ target deferred.
+- **FLV.09** T/S Q = m_c²m_s²/(m_u m_d m_b m_t) = 2.058 ± 2.4%; S: = 2 = det Frob₂.
+- **FLV.10** — Open in masses and CKM.
+- **FLV.15** ★ T/H The level-7 modular model with Y = η⁴χ of M(2, 7): τ = F is dead as a vacuum (χ² ≈ 84), τ = i is the only good point (χ² ≈ 1.2–1.4) — two foci.
+- **FLV.16** ★ H (low) Quarks as embedding type II; the Cabibbo cell 20.70° (rule to be preregistered).
+- **FLV.11** — Status: hadron widths removed as evidence; cosmology = ΛCDM with constant Λ; the SM from F₂³.
+
+### GRV_gravity.md — the gravity branch
+- **GRV.01** T su(2), E1/E2, Gram det 108; scribes over Q = B_{2,∞}.
+- **GRV.02** T Two-point = pure E1, three-point = E2 (order defect of the last two steps); any channel is seen on {E1, E2} only by its trace.
+- **GRV.03** T λ_DeWitt = 1 exactly; E2 on symmetric = 0; the conformal mode is one negative direction.
+- **GRV.04** T √h R = −¼I1 + ¼I2 + ½I3 − ½I4 (three ways); Regge reproduces it, the edge action only I1.
+- **GRV.05** T Simplicity: 4-simplex = 16 = 10 lengths + 6 rotations; curvature = obstruction to a common frame.
+- **GRV.06** T/S z = axis/plane ratio of the second spin moment; M ↦ M² is z ↦ z²; E2 ⟺ j = ½ ⟺ fixed point of the step.
+- **GRV.07** T/S/H Three scribes: simplicity = decorrelation; one — unsatisfiable, two — exhausted, three — closed; [C_ab, C_bc] = −iV: T1 reduces to the sign of the volume.
+- **GRV.08** T/S O4: yes — E2 × wedge of two frames (curvature to second order) = √g R with (−¼, ¼, ½, −½) in d = 3, 4; 4D: with E2 Holst ≡ 0, with ⋆ Palatini; embedding 3 into 4 = O2.
+- **GRV.09** T O3 closed: the connection must be Palatini.
+- **GRV.15** T Tensor layer: R_Schw = A·E2 + B·W, B/A = −3/2 ⟺ vacuum (Birkhoff); Petrov O/D/N; Rindler z = cosh(aΔτ).
+- **GRV.10** T The channel: G(n) = G^{|n|}, G₀, G₂ finite, sign G₂ = sign G; the corpus channel G(θ) = (1 + 2cos θ)/3 with an arbitrary letter angle.
+- **GRV.11** T/H The arithmetic channel of the layer at 7: G = −1/6 = a₂/6 of the level-7 form, rank L ↔ weight 2L + 2, step ↔ T₂; H ~5–12%.
+- **GRV.12** T/S The conformal mode = 14a1 = the isospin flow; G = −½ (gap: one bit per tick); Ollivier = 0 ⟺ q = 3 ⟺ phase 2π/3 ⟺ q² = p + s.
+- **GRV.13** T C1 closed: the curvature invisible to the action is a free W⁺ ⊕ W⁻.
+- **GRV.14** — Open: the value of the channel (O1, O2, O5), T1; the bridge to the body is z and the observer B_{2,∞}.
+- **GRV.16** S Scribes vs CDT: shared — order, combinatorial measure, Regge, Wick rotation per configuration; different — su(2) operators, a derived action, the Hecke channel, a gapped conformal mode.
+
+---
+
+## 4. Numbers, predictions, thresholds, data
+
+**Numbers (T as arithmetic).** sin θ₁₂ = 5/9; cos²γ = 2/9; tan²γ = 7/2; cos 2γ = −5/9; α = arccos(5/9) = 90° − θ₁₂; sin²θ₁₃ = 25/1134; z₀ = 3i/√14; |EP|² = 7/2; Reg = 4abc; λ_b = 13.7051; vol P = 2.543918; ρ_Weyl(K) = (2, 3, ½); ε_bac = −0.0497; G_tick: (1, −½), (⅔, −⅙), (2/9, 5/18); r* = −6/5; G₁ = (2, 6), G₂ = (18, 78), |Ш(E₁₄)| = 1; u(F) = 0.531010056459569…, u + 1/u = 1 + √2.
+
+**Predictions (H, through the dictionary).** sin²θ₁₂ = 0.30864; γ = 61.8745°; δ_PMNS = 241.87°; sin²θ₁₃ = 0.022046; θ₂₃ = 45°; sin 2β = 0.70711; α = 95.63°; J = −0.0296; m_τ = 1776.969 MeV (A = √2); Q_quark = 2; |V_ub/V_cb| = 0.0893; ξ (lattice) = 1.191; m_ββ(Σ) — FLV.07; (H ~30%) only the primes 2, 3, 7 in angles and Dirac phases.
+
+**Kill thresholds.** JUNO 6 years outside 0.3006–0.3166 (5σ); γ above 65° at σ = 0.8–1.3° (LHCb Run 3/4); direct α below 93° at σ ≈ 1° (Belle II); (π/4, 241.87°) against DUNE/HK. Preprint failure conditions F1–F5: FLV.05.
+
+**Data (2026-11-01; no new primary θ₁₂ or γ results after 10-25).**
+- θ₁₂: 25/81 at +0.79σ (JUNO 207 days, 0.3036 ± 0.0064); TM1 +2.33σ, TBM +4.65σ.
+- γ: −0.36σ (LHCb 62.8 ± 2.6), −1.62σ (HFLAV 66.4), −1.89σ (BESIII + LHCb 71.3 ± 5.0).
+- θ₁₃: +0.47σ (Daya Bay final); sin²θ₁₂/14 from data alone −0.1σ.
+- δ_PMNS: 241.87° at +1.15σ (NuFIT with SK), +3.41σ (without SK), inside the T2K + NOvA 3σ window.
+- θ₂₃ = 45°: the octant split dominates — +1.8σ (with SK), −4.1σ (without SK, Gaussian approximation), −1.2σ (T2K + NOvA); jointly (θ₂₃, δ) Δχ² = 5.9/5.0.
+- α direct: **+3.1σ against HFLAV** (UTfit +0.15σ, Belle II ρρ +0.67σ). This is the current tension on the CKM side.
+- Significance: ~3σ for the fixed dictionary (A.0, FLV.06). Single numbers without the dictionary carry no weight, except Koide.
+- Decisive tests within ~10 years: θ₁₂ (JUNO, 11σ step), θ₂₃ octant (DUNE/HK), γ (5–7σ), α (Belle II, 0.6°).
+
+---
+
+## 5. Holes, by weight
+
+1. **The physical system.** The dictionary D1–D6 is not derived. For leptons it is partly geometrized by spin 1 of the flow sphere and by the Wigner rotation of the cusp (FLV.12, OBS.29). The member (1, 1, 1) has a system (Schwarzschild, STP.06); (2, 3, 7) has none. Candidates:
+   - phase locking: the flow on the angle circle *is* an Adler equation with locked phase θ₁₂ (STP.28, H ~5%; the class leaves the ratio free);
+   - the two-level system H(w) (STP.03, H ~10%);
+   - Levi-Civita/KS with orientation (STP.16, H ~10–15%);
+   - the level-7 modular model with its vacuum at the second focus τ = i (FLV.15 — alive; F is dead there);
+   - the Ising chain → Majorana → reading (H ~10%).
+   The observers (OBS) give a language — one structure, four views — but not a Lagrangian. Moves: `NEXT.md` N1–N3.
+2. **Masses — the time side.** What sets ε = π/12 − 2/9; the scale; quarks; neutrinos. The tick data give no hierarchy. The time-side candidate is the dual step D (STP.04, STP.06). H2 of the wide view: δ_K is the dynamical phase per e-fold, and the Koide residual −7.88·10⁻⁷ is geometric (deferred until m_τ is 10–100× more precise). Spin 1 (FLV.13), H ~10%: M_ν = dyads of axes ⟹ m₁ = 0, Σ = 58.8 meV.
+3. **θ₁₃ and δ by mechanism.** Three readings of one 1/√14: the modulus of the silent wave (OBS.25), ε (FLV.03), three ticks (STP.12). v12 adds sin θ₁₃ = sin θ₁₂·e^{−d(i,F)} — the second focus i, with d(i, F) = ½ ln 14 (H28; FLV.15). The packaging identity δ_K² + sin²θ₁₃ = 1/14 (OBS.33) is not a mechanism. The place is known (FLV.12): the 13-block is a rotation about the crossing axis ±|z₀| conjugated by the Ising phase. Dead attempts: `DEAD.md`.
+4. **CKM moduli (λ, A).** Not found in K. The Q₃ wall angles failed under the preregistered rule (DEAD). The Cabibbo cell 20.70° (FLV.16) has a low prior; its rule must be frozen before any comparison.
+5. **Gravity.** O4 is closed in the 3 + 1 reading (GRV.08). Open: the value of the channel (GRV.10–11), O2 (the contour), T1. No action on K has been built.
+6. **Sound.** The dictionary "particle ↔ harmonic" (hierarchy |g| ≈ g₀e^{−(π/2)E}).
+7. **Significance.** A.0 is done; the registry of forks is FLV.14. The only external test so far is JUNO at 207 days (+0.79σ, Bayes factor 1.4). Weight from now on comes only from registered predictions.
+8. **Publication.** Separate the T part from the dictionary. Candidates, all with checks: STP.02–04, STP.08, STP.21–22, STP.28–30; BOD.01–07, BOD.23, BOD.25, BOD.28; OBS.08, OBS.13–14, OBS.19, OBS.28, OBS.30–31; LNS.15; GRV.04, GRV.08. A natural first paper: "The RG step is squaring: one quadrilateral of level 14" (`papers/rg_step_squaring_outline_v6.md` + §1 of this file).
+9. **Closed in v12.** R3 ("which sector takes which root") is now a non-derivability theorem (gauge bit, OBS.31). "Why P(r)" has a second answer: the native reflective flow (BOD.25).
+10. **Reproducibility debt.** The part3 scripts s54–s80 were not exported; their claims are T by the transcript, but checks are owed (`MAP.md` §5).
+
+---
+
+## 6. Principles (S/H — readings that hold the structure)
+
+- **P1 (S)** Reading creates time: RG time is the modular flow of a state (Connes–Rovelli); tick ln 2 = β_c = h_top.
+- **P2 (S on T)** Physics is an observer's view of the boundary. The observers are Heegner points and cusps; the observables are angles (aberration). These angles are arguments of small-norm CM elements and Pancharatnam phases of triangles with a vertex at the focus of the flow's Bloch sphere. "Physics lives at the focus", but the focus is not a vacuum (BOD.11).
+- **P3 (S on T)** Mixing is the modular rotation of reading (OBS.19); the arithmetic of the ends is the arithmetic of mixing; CP needs a pair of readers. In spin 1 of the flow sphere (FLV.12): mixing = two frames of the octahedron; the flow's V₄ = {1, μτ permutation, CP, μτ reflection}; the phase needs one EP. Leptons read the rotations in spin 1, quarks their spinor halves (FLV.13).
+- **P4 (S on T)** Time = angle through the Gudermannian: the rapidities of w₂ are Wick-rotated into phases; the Wick rotation is the twist χ₋₈ (through Q(√−2)).
+- **P5 (S on T)** Quarks and leptons are Galois conjugates (γ ↦ γ + π by the genus character); CP compares two readers. v12: which is which is a gauge bit (OBS.31).
+- **P6 (H ~20%)** Masses live on the time side: 2/9 rad is not the argument of an algebraic number — it is a time or a probability. Angles are S-units, masses are L-values.
+- **P7 (S)** Three primes, three readings: 2 — distinction (bit), 3 — time (tick, T₄), 7 — space (skeleton); 3² = 2 + 7 (§1.4).
+- **P8 (S/H)** Forward/backward: T₂ ≡ F + V mod 2; generations 1 + 2, the pair is separated by orientation.
+- **P9 (H ~10%)** Chirality is a choice of embedding on cooling through β = 1; the physical world is a low-temperature reading of arithmetic.
+- **P10 (T/S)** One structure, four observers (OBS.01): physics = the invariants of a change of observer plus the signs that distinguish observers (Prasad, Tunnell–Saito); an observer is blind where its algebra ramifies; common to all are time T₄ and the spectra (JL).
+- **P11 (S on T, v12)** One configuration: an observer is the crossing of two distinctions. The four cusps, two interlacing diagonals and their crossing F are the whole kinematics; time reversal is the reflection in a bisector at F, CP is the rotation about F, and the step forgets their composition (§1.3, §1.5).
+- **P12 (S on T, v12)** Locking: on the circle of angles the flow is an overdamped phase-locked oscillator; observable angles are locked phases (θ₁₂) and their halvings climb the class field tower (§1.2).
+- **P13 (T/S, v12)** Gauge bits: when Galois conjugates are assigned to sectors, the absolute assignment is a choice of place and only differences are physical (OBS.31).
+
+---
+
+## 7. Method (the lightning rod)
+
+- The arbiter is computation. An intuition counts only once it is a quantity that predicts something not put in.
+- Test against a null model of the same grammar, not against random numbers. Reduce both sides to (p, q, s) and cancel. **v12: reduce to s/p first** — by homogeneity (STP.29), any relation among scale-free invariants of one member is automatic. Structural similarity is not a connection.
+- A near-miss is the shadow of an exact identity one level deeper: look deeper, do not fit. The genuine case: Taylor numerators = Lehmer numbers of ϖ (STP.04). MX.22 and MX.25 are automatic (DEAD MTH). An internal near-miss is solvable — solve it at once.
+- Emptiness criterion (EPI.00): if the median step of a family of formulas of the same form near the target is smaller than σ_obs, a hit carries no information. Classes: A theorem, B mechanism fixed before comparison, C numerical coincidence (with the family registry), D definition. Recheck every experimental number against current PDG/NuFIT/HFLAV at each audit.
+- **v12 audit lessons:**
+  - every "structural fact" passes a machine check before the next layer is built on it (14 of 54 corpus claims failed);
+  - freeze priors with a hash before computing (`prereg_sNN.txt`);
+  - check a "new" result against the corpus before calling it new (part3 rediscovered six corpus results);
+  - compare minimal polynomials in the same variable.
+- Stratification law (July audit): external coincidences died where families are dense; the internal mathematics never cracked.
+- Abelian varieties from structural roots: check in Sage/PARI before writing.
+- Audit of the dead: `DEAD.md` §0.
+- Files grow by addition. Each cycle must bring something external (computation, literature, data); otherwise the output→input loop dies from the tails.
+- Domain files hold only grounded material; directions go to `NEXT.md`; the dead go to `DEAD.md`.
+- Rolling sphere (where there are no masts yet): O5 (G_N), the selector k = 3 as a physical mechanism, ε in Koide, the CKM moduli.
+- Radar signals: `archive/claude_sep_nov/radar v4.txt` (С0–С30) and v11 additions С31–С34. One line each:
+  - С31 the observer algebra: first ask which B_b sees the object and where it is blind;
+  - С32 three ticks: a phase off the axes appears at loop length 3;
+  - С33 spin j ↔ weight 2j + 2;
+  - С34 V₄ = μτ: ask which of f, σ, Θ a quantity breaks;
+  - v12: С35 matchings — ask which of the three matchings of the four cusps a quantity respects;
+  - v12: С36 the halving — ask on which floor of K ⊂ G ⊂ H an angle lives.
+- Calibration of a new session (~15 calls): see `MAP.md` §6 (U1–U5) and run `python3 checks/pure_theory_checks.py`.
+
+---
+
+## 8. Files
+
+- `README.md` — entry point and reading order.
+- `theory/THEORY.md` — this master.
+- `theory/STP_step.md` — STP: the step, selection, ticks, Klein, the tower.
+- `theory/LNS_lens.md` — LNS: lenses, the sector ladder, the Weil representation and clocks, charges and colour, codes, generations.
+- `theory/BOD_body.md` — BOD: curves, kaleidoscopes K and P, the quadrilateral and the view from F, Weyl vectors, reflective forms, tones, couplings, silence, light, M(2, 7).
+- `theory/OBS_observers.md` — OBS: the beast (four algebras, tick, CP, JL), the class field tower, embedding types, reading, cusp readers, loops, CM forms.
+- `theory/FLV_flavour.md` — FLV: dictionary, PMNS, data, significance, the fork registry, m_ββ, Koide, quarks, the level-7 test.
+- `theory/GRV_gravity.md` — GRV: scribes, E1/E2, Regge, channel, conformal mode, C1.
+- `theory/DEAD.md` — the dead, by domain, with the errata to the corpus.
+- `theory/MAP.md` — where everything came from: ID tables, sources of v12, old path → new path, the project-description formulas, owed checks.
+- `theory/NEXT.md` — directions and the next moves (not results).
+- `checks/` — `pure_theory_checks.py` (v11: 245 checks, all T blocks of v11, 0 failed on 2026-11-02; python3 with sympy, mpmath, numpy, scipy, cypari2), `v12_identities.py` (31 checks of the v12 identities, 0 failed), plus `beast_checks_v1.py`, `sigma_lab_v1.py`, `zerkalo_v1.py`.
+- `papers/` — the English preprints and notes (outline v6, cm flows v2, four CP phases v3, flavour kaleidoscope v3, reflective forms, three tones, Taylor towers).
+- `archive/` — everything superseded or historical, unchanged (index: `archive/README.md`).
+
+Working order of a session: master → domain file → corpus by the map (details only) → computation → entry in the domain file (+ a line here) → dead and errata to `DEAD.md`, directions to `NEXT.md`.
+
+---
+
+## 9. Assessment
+
+- **The solid part (T)** is a coherent piece of mathematics, publishable without the physics: "an RG step equal to squaring" singles out one flow; its zeros are the cusps of X₀(14); one quadrilateral, one angle, the class field tower as angle halving, four quaternionic observers, a reflective kaleidoscope with a unique native flow. Its internal arithmetic has never cracked in any audit; what failed were transcribed decimals and readings.
+- **The bet (H)** is the dictionary: that the angles seen from F are the mixing angles and CP phases of the Standard Model. With the dictionary fixed, the significance is ~3σ. That level is the honest one: not discovery, not noise.
+- **What would make it a discovery:** (i) JUNO's 6-year θ₁₂ at 25/81, which separates it from TM1 at 6.2σ; (ii) γ converging to 61.87° at σ ≈ 1°; (iii) α direct moving from 84° toward 95.6°; (iv) the θ₂₃ octant at 45° and δ ≈ 242° at DUNE/HK; (v) a physical system in which the dictionary is derived rather than declared. Item (v) is the theoretical one.
+- **What would kill the bet** is listed in §4 (kill thresholds) and FLV.05 (F1–F5); the mathematics survives either way.
+- **The strongest single idea of v12:** a distinction is a pair of points, an observer is the crossing of two distinctions, and all physical angles are the angles of one quadrilateral seen from its crossing (P11). It turns the corpus's many coincidences into one configuration with one parameter, fixed by arithmetic.
