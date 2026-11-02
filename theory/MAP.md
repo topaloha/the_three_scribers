@@ -171,6 +171,17 @@ The project description on claude.ai summarizes the May–June layer (beginning_
   - OBS.30: u(F), u + 1/u = 1 + √2, e^{iγ/2} to 45 digits.
 - `checks/beast_checks_v1.py` (BST series), `checks/sigma_lab_v1.py`, `checks/zerkalo_v1.py` (σ lab, mirror).
 
+**Ported on 11-02:**
+- `checks/stp36_half_angle_twist.py`: the sign law, now a theorem; it replaces the blind test.
+- `checks/stp35_zi_locus_quartic.py`: Frobenius of J_u and the cyclic quartic twist.
+- `checks/obs31_table.py`: embeddings into B_{7,∞} and the Hurwitz order, and the body pairings.
+- `checks/obs31_x14.py`: the X¹⁴ cells.
+- `checks/stp34_cover_factors.py`: the five factors of the cover.
+- `checks/stp28_deck_is_ir_mirror.py`: the deck of the step as the IR mirror.
+- `checks/flv14_packages.py`: the three 13-block packages.
+- `checks/owed_ports_v1.py` (10 checks): OBS.30 (bnrclassfield H = K(u(F)) = G(√(εϖ)), Cl(G) = Z/2, h(H) = 1) and STP.30 (E₁₄ rank 2, G₁, G₂ saturated, BSD |Ш| = 1 with L″(1) halved).
+- Still owed from the list below: BOD.23–26/28 (Ford domains), LNS.15–16, BOD.29, FLV.15, the 𝔭₃ action on the OBS.31 classes, and STP.33's local heights.
+
 **Owed (computed in part3, scripts not exported).** The part3 scripts s54–s85 and the preregistration files prereg_sNN.txt lived in the scratchpad of the claude.ai chat; they are not in this repository. Blocks resting on them, with the tool needed:
 - STP.33–STP.36 (the elliptic layer, PARI throughout):
   - ellpointtoz, elllocalheight and ellglobalred for the components and heights;
