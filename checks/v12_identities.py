@@ -1,5 +1,6 @@
 # v12_identities.py — checks for the T claims added in v12 (2026-11-02) that need only sympy/mpmath.
-# Blocks: STP.28, STP.29, STP.30 (parts), LNS.15 (closure), BOD.27-28 (quadrilateral), OBS.30 (u(F), e^{i gamma/2}).
+# Blocks: STP.28, STP.29, STP.30 (parts), STP.32 (lemniscate clock), STP.34 (V4 lifts, X0(2) family),
+# LNS.15 (closure), BOD.27-28 (quadrilateral), OBS.30 (u(F), e^{i gamma/2}).
 # Usage: python3 checks/v12_identities.py   (a few seconds; the v11 set is checks/pure_theory_checks.py)
 import sympy as sp
 import mpmath as mp
@@ -112,6 +113,42 @@ order = [(-R(1, 7), 7), (0, 1), (R(1, 2), 2), (sp.oo, 14)]
 gray = all(len(sp.primefactors(sp.lcm(a[1], b[1])//sp.gcd(a[1], b[1]))) == 1
            for a, b in zip(order, order[1:] + order[:1]))
 check("cusp circle -1/7, 0, 1/2, oo carries divisors 7, 1, 2, 14 as a Gray code", gray)
+
+print("== STP.32 the lemniscate clock (on E14: y^2 = x^3 + 14x, G1 = (2, 6)) ==")
+Phi = lambda psi: mp.quad(lambda t: 1/mp.sqrt(mp.sin(2*t)), [0, psi])
+lem = Phi(mp.pi/2)
+A14 = 14
+zG1 = mp.quad(lambda x0: 1/(2*mp.sqrt(x0**3 + A14*x0)), [2, 10, mp.inf])
+om1 = mp.quad(lambda x0: 1/mp.sqrt(x0**3 + A14*x0), [0, 1, mp.inf])
+gam0 = mp.atan(mp.sqrt(mp.mpf(7)/2))
+check("lemniscate constant Phi(pi/2) = Gamma(1/4)^2/(2 sqrt(2 pi)) = 2.62205755...",
+      abs(lem - mp.gamma(mp.mpf(1)/4)**2/(2*mp.sqrt(2*mp.pi))) < mp.mpf(10)**-30)
+check("elliptic log z(G1) = 14^(-1/4) Phi(gamma)/sqrt 2 (tan psi = sqrt(14)/2 => psi = gamma)",
+      abs(zG1 - A14**(-mp.mpf(1)/4)*Phi(gam0)/mp.sqrt(2)) < mp.mpf(10)**-30)
+check("real period omega1 = sqrt2 * lem * 14^(-1/4) = 1.91701366719322697... (the BSD period)",
+      abs(om1 - mp.sqrt(2)*lem*A14**(-mp.mpf(1)/4)) < mp.mpf(10)**-30 and abs(om1 - mp.mpf('1.917013667193226974')) < 1e-17)
+check("elliptic time a(G1) = Phi(gamma)/(2 lem) = 0.307892...; basin density Phi(gamma)/lem = 0.61578...",
+      abs(zG1/om1 - Phi(gam0)/(2*lem)) < mp.mpf(10)**-30 and abs(Phi(gam0)/lem - mp.mpf('0.61578494')) < 1e-7)
+
+print("== STP.34 the genus-5 cover: V4 lifts and the X0(2) family ==")
+m_inv = q*(s*r + q)/(s*(p*r - q))
+check("part3's m(r) = q(sr+q)/(s(pr-q)) is f o g (so fm = g): the V4 of the six points is {1, f, g, fg}",
+      sp.simplify(f.subs(r, g) - m_inv) == 0 and sp.simplify(f.subs(r, m_inv) - g) == 0)
+w_ = sp.symbols('w')
+j_fg = 64*(w_ + 4)**3/w_**2
+j_g = 64*(4*w_ + 1)**3/w_
+Xs, Ys = sp.symbols('Xs Ys')
+Phi2 = (Xs**3 + Ys**3 - Xs**2*Ys**2 + 1488*(Xs**2*Ys + Xs*Ys**2) - 162000*(Xs**2 + Ys**2)
+        + 40773375*Xs*Ys + 8748000000*(Xs + Ys) - 157464000000000)
+check("Phi_2(j_fg(w), j_g(w)) = 0 identically: the two factors are j(tau), j(2 tau) on X0(2)",
+      sp.simplify(sp.together(Phi2.subs({Xs: j_fg, Ys: j_g}))) == 0)
+check("p <-> s (w -> 1/w) swaps the factors: Fricke W2", sp.simplify(j_fg.subs(w_, 1/w_) - j_g) == 0)
+check("Fricke fixed point w = 1 (gravity (1,1,1)) has j = 8000 (CM by Z[sqrt-2])", j_fg.subs(w_, 1) == 8000)
+check("quark w = 2/7: j_fg = 432000/7, j_g = 108000/49",
+      j_fg.subs(w_, R(2, 7)) == R(432000, 7) and j_g.subs(w_, R(2, 7)) == R(108000, 49))
+check("j_fg - 1728 = 64 (w + 1)(w - 8)^2 / w^2", sp.simplify(j_fg - 1728 - 64*(w_ + 1)*(w_ - 8)**2/w_**2) == 0)
+check("structure B: j_B(w) = 64 (4 - w^2)^3 / w^4 = j_fg(-w^2)",
+      sp.simplify(64*(4 - w_**2)**3/w_**4 - j_fg.subs(w_, -w_**2)) == 0)
 
 print("== OBS.30 the class field tower as angle halving ==")
 tauF = mp.mpc(0, 1)/mp.sqrt(14)

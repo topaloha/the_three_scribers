@@ -23,6 +23,7 @@ Everything scale-free about the flow is a function of one angle, γ = arctan√(
 - the crossing angle at F;
 - the argument of the Hecke character at the generator of the class group of Q(√−14) (ψ(𝔭₃) = √2 + √−7 = 3e^{iγ});
 - the phase of Frobenius at 3;
+- the elliptic logarithm of the generator of y² = x³ + 14x, which is a lemniscatic integral of γ;
 - the locked phase of the flow written as a phase-locking (Adler) equation;
 - the angle whose successive halvings generate the class field tower of Q(√−14).
 
@@ -46,7 +47,7 @@ With the dictionary fixed in advance, the combined significance is about 3σ —
 
 ## Read
 
-1. `theory/THEORY.md` — the master: the one-paragraph theory, the synthesis (§1), the derivation chain, a one-line catalogue of all 143 claims by ID (21 new in v12), numbers and predictions, holes, principles, method, and an honest assessment.
+1. `theory/THEORY.md` — the master: the one-paragraph theory, the synthesis (§1), the derivation chain, a one-line catalogue of all 148 claims by ID (26 new in v12), numbers and predictions, holes, principles, method, and an honest assessment.
 2. The domain files, as needed:
    - `theory/STP_step.md` — the step;
    - `theory/LNS_lens.md` — lenses and the ladder;
@@ -64,7 +65,7 @@ Labels throughout: **T** proved or computed with a check · **S** structural rea
 
 ```
 pip install sympy mpmath numpy scipy cypari2
-python3 checks/v12_identities.py        # 31 checks, seconds
+python3 checks/v12_identities.py        # 42 checks, under a minute
 python3 checks/pure_theory_checks.py    # 245 checks, a few minutes
 ```
 

@@ -84,6 +84,24 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 - **Paper 2, physics as preregistration:** the dictionary, the registry of forks and the kill tests (FLV.05, FLV.14), dated, with the A.0 null model.
 - **Public explanation:** the YouTube series document (`MAP.md` §8). Its "one bit and a room of area π" now has a sharper core: two distinctions, their crossing, one angle.
 
+## N10. The elliptic layer (STP.32–STP.36)
+
+- **Finish the blind test of the sign law** (STP.36): 5 of the 8 frozen triples remain.
+  - If it holds, the Galois representation of the genus-2 Jacobian reads e^{iγ/2}, the top of the class field tower (OBS.30).
+  - Then attempt a proof from CM theory and the Weil restriction J ~ Res E (STP.34).
+  - Kill: one exception on the frozen formula.
+- **A function on X₀(2)** (H ~10%). Find one function F(w) that is exact at the CM members w = 1/8, 1, 8 (through Chowla–Selberg periods) and is then evaluated, with no fitting, at w = 1/3, 2/7, 3/11 (ν, quark, lepton). Freeze the threshold before any comparison with data.
+- **The physical basin measure.** The Weyl test says rational points see the real Haar density Φ(δ)/ϖ_lem (0.61578 to r₊ for the quark).
+  - Ask which independent ratio of the theory this could be, before computing.
+  - The obvious candidates — sin²θ₁₂, 1/4 — are dead near-misses (DEAD).
+- **Explicit η.** Is η the quartic residue symbol (ℓ/(a + ib))₄ up to a quadratic character (STP.35, H)?
+- **Hilbert forms.** For ps ≠ □, is the object a weight-2 Hilbert form over Q(√3), Q(√14), Q(√33) with coefficients in Q(i) (STP.35, H)? Then explain why the fields of e^χ are exactly these.
+- **The remaining arithmetic.**
+  - L(J_{1/2}, 1), the rank and BSD for the level-80 limit member;
+  - the law of the 2-part of the conductor;
+  - the lepton L-function (it needs more memory than PARI had).
+- **Paper.** "Arithmetic of rational flows" — the X₀(2) family, the Z[i]-locus with its level law, the level-4 curve, the CM triple and the conductor law. This is the provable core of part3 it.82–85, independent of any physical reading (N8).
+
 ## N9. Mechanical (for a cheaper model)
 
 - Port the owed part3 checks into `checks/` (`MAP.md` §5).
@@ -99,3 +117,5 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 3. "Draft paper 1 from `THEORY.md` §1 and the T blocks, with a literature check."
 4. "Preregister the two-foci prediction for g₂/g₁ at τ = i and refit (N3)."
 5. "Find a physical locked system whose ratio is fixed by a lift (N2)."
+6. "Finish the blind test of the quartic sign law and try to prove it (N10)."
+7. "Which function on X₀(2) is exact at w = 1/8, 1, 8, and what does it give at the three rungs? (N10)"

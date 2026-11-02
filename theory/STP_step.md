@@ -1,7 +1,7 @@
 # STP — The step, the selection, the tower
 
 Theory of Distinction · domain file · **v12, 2026-11-02** (replaces `pure_step` v11 of 2026-10-25; English, part3 integrated).
-Read after `THEORY.md`. Labels: **T** proved or computed with a check · **S** structural reading · **H** hypothesis (estimate in %). Dead material lives only in `DEAD.md`. IDs are stable; new in v12: STP.28–STP.31 and the marked additions to STP.04, STP.10, STP.21.
+Read after `THEORY.md`. Labels: **T** proved or computed with a check · **S** structural reading · **H** hypothesis (estimate in %). Dead material lives only in `DEAD.md`. IDs are stable; new in v12: STP.28–STP.36 (STP.32–STP.36: the elliptic layer, part3 it.81–85) and the marked additions to STP.04, STP.10, STP.21.
 Brackets give sources: v10 core number, corpus block, chat, `calc MM-DD` (session computation), `part3 it.NN` (chat "04 Iterative approach", part 3, iteration NN), `picture 2Ω.NNN`.
 Conventions: √−14 = √2·√−7; (p, q, s) = (2, 3, 7); K = Q(√−14); F = i/√14; W = −s/p = −7/2; γ = arctan√(7/2); r₊ = q/p, r₋ = −q/s, z₀ = iq/√(ps) = qF.
 
@@ -132,6 +132,127 @@ The denominator ps r² + q² is forced by the zeros and the step; its roots are 
 - **The step on the curve is a 2-descent, not an endomorphism.** T has degree 2 (not 4): T(r) = qr(2q + (s − p)r)/(psr² + q²); with X = −p·z the step is X ↦ −X²/p — squaring on the attractor torus G_m (fixed points r₊, r₋), i.e. the quotient of the X-line by [i]: X ↦ −X; it is not conjugate to the x-map of [1 ± i] (critical points ±√(ps) not fixed). The pull-back T*E is the 2-descent homogeneous space of class −p: (·)² = −K(pm⁴ + s), K ~ (p + s)³ (no real points on the family); its [i]-twist n² = (p + s)(pm⁴ + s), on the family **n² = pm⁴ + s**, carries both generators: **m = 1 gives G₁ (its existence is p + s = q²), m = q gives G₂** (2·3⁴ + 7 = 13²). For (2, 3, 7) the solutions of N² = 2A⁴ + 7B⁴ (A, B < 60): (1, 1, 3) → G₁, (3, 1, 13) → G₂, (9, 7, 173) → −2G₁ − G₂; the class is {aG₁ + bG₂ : a + b odd}. (Not a selection: (11, 5, 14) also has 11·5⁴ + 14 = 83².) Criterion: x(P) ∈ pQ*² ⟺ [i]P lies over the step-image of a rational z. [part3 it.80 T1–T5]
 - **The flow curve at its own prime is the clock curve.** The normalized quartic twisted by t = √(s/p), Y² = (u − t)(tu + 1)(u² + 1), reduces modulo a prime over s (t² = s/p ≡ 0) to **Y² = u³ + u = E₁** for every flow. At s the six special points merge in pairs into its 2-torsion: {r₊, 0} → (0, 0), {r₋, ∞} → O, ±z₀ → (±i, 0); the rational 2-torsion carries the pairs "attractor + trivial zero", the irrational one the branch points. E₁₄ itself has additive reduction at 7; good reduction appears over Q((s/p)^{1/4}) (one level deeper than the conic, which needed √(ps)). For E₁₄: y² = x³ + 14x and s ≡ 3 (4), s = 11…83: #E(F_s) = s + 1; **E(F_s) ≅ Z/(s + 1) ≅ T₁ (the clocks, LNS.15) exactly when (−14/s) = −1**, i.e. s inert in K; otherwise Z/2 × Z/((s + 1)/2). E₁ always gives Z/(s + 1) (its 2-torsion field Q(i) is the clock field). The double cover D: w² = v⁴ + 1 of the clock conic branched over the four points above {0, ∞} has Jac y² = x³ − 4x, 2-isogenous to E₁. (S) At s the rapidity is s-adically infinite (tan A ≡ 0) and the boost presses the attractors onto the trivial zeros: the flow curve at its prime is the clock curve, the attractors are its zero and its unique point of order 2. [part3 it.79 T1–T3, T5]
 - **BSD for E₁₄** (PARI): c₂ = c₇ = 2 (type III), torsion Z/2; Ω = 1.917013667193226974, Reg = 2.967456798443183901, L″(1)/2! = Ω·Reg, |Ш|_an = 1.0000000000000000000; ĥ(G₁) = 1.24824, ĥ(G₂) = 2.64507, ⟨G₁, G₂⟩ = −0.57812. Period law Ω(y² = x³ + ax) = √2·ϖ·a^{−1/4} (a = 1, 3, 14, 33 to 30 digits), ϖ = Γ(1/4)²/(2√(2π)) the lemniscate constant: **Ω(E₁₄) = ϖ·(2/7)^{1/4} = ϖ·e^{−χ/2}** (because p = 2; in general Ω = ϖ·(4/ps)^{1/4}). PSLQ (38 digits, coefficients ≤ 2000): ĥ(G₁), ĥ(G₂), ⟨G₁, G₂⟩, Reg, Ω are not expressible through ln 2, ln 3, ln 7, ln(15 + 4√14), ln(1 + √2), π. (S) BSD in flow language: L″(E₁₄, 1)/2 = ϖ·e^{−χ/2}·Reg(G₁, G₂) — the lemniscate (the gravity point of ORB) times half the rapidity. [part3 it.80 T6–T8]
+
+**STP.32 (T; S; H) The lemniscate clock; basins on the curve and on the torus.** *(new in v12; part3 it.81–84)*
+- **The clock (T).** Let Φ(ψ) = ∫₀^ψ dt/√(sin 2t) and ϖ_lem = Φ(π/2) = 2.62205755429… (the lemniscate constant; not the ϖ = √2 + √−7 of this file). On y² = x³ + Ax (A > 0), a real point with x > 0 has elliptic logarithm z(P) = A^{−1/4}Φ(ψ)/√2, tan ψ = √A/x(P); so z(P)/ω₁ = Φ(ψ)/(2ϖ_lem), with ω₁ = √2·ϖ_lem·A^{−1/4}.
+  - On the rung curve E_{p,s}: y² = x³ + ps(p + s)²x, the generator G₁ = (p(p + s), p(p + s)²) has tan ψ = √(s/p) = e^χ, i.e. ψ = δ, the flow angle. **The elliptic time of G₁ is a(G₁) = Φ(δ)/(2ϖ_lem).**
+  - Values (46 digits): 0.301122 (ν, δ = 60°), 0.307892 (quark, δ = γ = 61.8745°), 0.309908 (lepton, 62.4250°).
+  - On E₁₄ (A = 14, G₁ = (2, 6)): z(G₁) = 0.5902340723520604650, and ω₁ = 1.9170136671932269741 = the BSD period of STP.30 (`checks/v12_identities.py`).
+  - (S) "Time = angle" acquires an elliptic form: the elliptic logarithm of the generator is the lemniscatic integral of the CP angle, so the BSD period and the CKM angle meet in one number.
+- **Real basins (T numbers, S meaning).** With x = −pz the Julia circle |z| = 1 is |x| = p. Real points of E(Q) have x ≥ 0: those with |x| < p flow to r₋, those with |x| > p to r₊. In the coordinate a the basin of r₊ is |a| < Φ(δ)/(2ϖ_lem). Multiples of the generators are equidistributed, so the fraction of rational points flowing to r₊ is Φ(δ)/ϖ_lem: 0.61578 (quark), 0.60224 (ν), 0.61982 (lepton).
+  - Direct count: 721 points mG₁ + nG₂ + εT (|m|, |n| ≤ 9) give 0.61581.
+  - Weyl test (it.84): among 2740 points nG₁ + mG₂ with ĥ ≤ 1500, the UV fraction (x < 2) is 0.3832, against 1 − Φ(γ)/ϖ_lem = 0.384215 (σ = 0.009). **Rational points see the real Haar measure**; the area measure (0.2453) is rejected.
+  - UV fractions, by real density / by area: ν 0.3978/0.2653; quark 0.3842/0.2453; lepton 0.3802/0.2395; k = 4 0.3782/0.2368; k = 5 0.3771/0.2352; k → ∞ 0.3727/0.2292; Schwarzschild exactly ½/½.
+- **Basins on the torus (T).** In the model y² = x³ + ps·x the UV cell is |x| < p (|z| < 1).
+  - Area fraction: α_C(w) = (2/ϖ_lem²)∫₀^√w K(σ²)dσ = (π/ϖ_lem²)√w·₃F₂(½, ½, ¼; 1, 5/4; w²), w = p/s, using ∫₀¹K(σ²)dσ = ϖ_lem²/4 = Γ(1/4)⁴/(32π) (60 digits). At w = 1 it is exactly ½. The circle |x| = √(ps) (f-symmetric, |z| = e^χ) halves the area (25 digits).
+  - Image of the Julia circle: z − z(T) = −Λ_w(ξ)/√s, with ξ = e^{iθ/2} and Λ_w(ξ) = ∫₀^ξ dζ/√(1 + wζ⁴). It closes after 4π (after 2π it reaches −P). The UV cell is the conformal image of the unit disc: a rounded square around T with [i]-symmetry; its Green area is α_C·ϖ_lem²/√(ps) (70 digits).
+  - At w = 1 the cell is an exact square of half the torus (a UV/IR checkerboard), with vertices at the irrational 2-torsion points ±i√(ps). For p < s these points lie in the IR cell.
+  - On the UV cell x = pξ² and du = dξ/(√s√(1 + wξ⁴)); the step lifts as ξ ↦ iξ². The Julia curve has Haar length L(w) = (4/√s)K(m), m = (1 − √(1 − w²))/2 (36 digits), and L(1) = 2ω₁.
+  - Real fraction: UV_R = 1 − Φ(δ)/ϖ_lem = √2·w^{1/4}Λ_w(1)/ϖ_lem. α_C and UV_R are unrelated (lindep at 70 digits); as w → 0, α_C ≈ (π/2)UV_R².
+  - A basin carries no dynamical measure (the invariant dt is infinite). The doubling has many ergodic measures and one absolutely continuous one.
+- **The clock on the isogenous curve (T).** On E′: y² = x³ − 4ps·x, φ(G₁) has x′ = p + s, so cos ψ′ = 2√(ps)/(p + s) = sech χ exactly: ψ′ = gd χ = 2δ − π/2 (= θ₁₂ on the quark rung).
+  - The clock reads the complementary angle: z′(φG₁) = |A′|^{−1/4}Φ(π/2 − δ) = z(T) − z(G₁) = z(G₁′), where G₁′ = −G₁ − T is the p ↔ s partner; φ*(dx′/2y′) = −dx/2y.
+  - (S) The isogeny acts on the clock as χ → −χ (Φ(π/2 − ψ) = ϖ_lem − Φ(ψ)).
+- **(H, open)** Which basin measure corresponds to an observable split, if any, is not derived: the real Haar density Φ(δ)/ϖ_lem, the area α_C, or the symmetric ½. None is used as evidence (`NEXT.md` N10). [part3 it.81 §1–2, it.82 §3–4, it.83 §4, it.84]
+
+**STP.33 (T) Néron components are the special points; local heights; descent; the three rungs.** *(new in v12; part3 it.81 §3–4)*
+- **Components.** For E₁₄ the component group is Φ₂ × Φ₇ = (Z/2)² (c₂ = c₇ = 2), with O ↦ (0, 0), T ↦ (1, 1), G₁, G₂ ↦ (1, 0), G₁ + T ↦ (0, 1). The image of the 2-descent, α = 2^{c₂}·7^{c₇}, is this group. Under X = s(r − r₋)/(r − r₊) (STP.21, STP.30): r₊ ↦ O, r₋ ↦ T, r* ↦ G₁, r = ∞ ↦ −G₁ + T. **The four special real points r₊, r₋, r*, ∞ of the flow are the four component classes of the Néron model.**
+- **Local heights** (BSD normalization): Λ̃₂(G₁) = Λ̃₂(G₂) = −½ ln 2, Λ̃₇ = 0, Λ̃₇(G₁ + T) = −½ ln 7. Adding the archimedean part −2 ln|e^{−zη/2}σ(z)| gives ĥ to 76 digits.
+- **V₄ on E₁₄/±1.** z ↦ −z is x ↦ −x ([i]); z ↦ W/z is x ↦ −ps/x ([i] followed by a shift); z ↦ −W/z is x ↦ ps/x, the translation by the rational 2-torsion point T.
+- **Descent.** The images {1, 2, 7, 14} and {1, 2, −7, −14} equal the Selmer groups, so Ш[φ] = Ш[φ̂] = 0. φ̂(−7, 7) = −G₁ − G₂ exactly; it sits at r = −1/2, the point of the generator (7, 14) of E_β (STP.21).
+- **The three rungs.** E_{p,s} is the Jacobian of the flow quartic, and G₁ lies over r* on all three.
+
+  | rung | curve | conductor | rank | generators |
+  |---|---|---|---|---|
+  | ν (1, 1, 3) | y² = x³ + 3x | 288 | 1 | G₁ = (1, 2), ĥ = 0.501182 |
+  | quark (2, 3, 7) | E₁₄ | 12544 | 2 | G₁, G₂; Reg = 2.967457 |
+  | lepton (3, 5, 11) | y² = x³ + 6468x | 2⁵·3²·7²·11² | 1 | G₁ = (42, 588), ĥ = 0.947718 |
+
+  The generators are saturated (checked to 50), and |Ш|_an = 1 on all three. G₁ has infinite order for p ≠ s; at p = s (χ = 0, Schwarzschild) 2G₁ = T. The ranks are not a selector (DEAD). For the second generator tan ψ₂ = e^χ/(p + s); no role in the flow has been found. [part3 it.81 §3–4]
+
+**STP.34 (T; S; H) The genus-5 cover of the six special points and the X₀(2) family.** *(new in v12; part3 it.81 §5, it.82 §1–2, it.83 §2)*
+- **The cover.** The atoms a = −r, b = (2r − 3)(7r + 3), c = 14r² + 9 define a (Z/2)³-cover X of genus 5, branched exactly at the six special points {0, ∞, r₊, r₋, ±z₀}. Its Jacobian splits as Jac X ~ E_β × E₁₄ × E₁₄^{(3)} × J(abc):
+  - ab gives E_β (N = 2016, rank 1);
+  - bc gives exactly E₁₄;
+  - ac gives the twist by 3 (y² = x³ + 126x, N = 112896, rank 1, generator (7, 35));
+  - J(abc) is the Jacobian of the genus-2 curve y² = abc (STP.21).
+- **The V₄ lifts and their fields (T, symbolic in (p, q, s)).** The stabilizer of the six points is the V₄ = {1, f, g, fg} of STP.28; part3's m(r) = q(sr + q)/(s(pr − q)) is f∘g (checked). Its lifts to the genus-2 curve are defined over Q(√ρ), with ρ_f ≡ ps, ρ_{fg} ≡ s(p + s), ρ_g ≡ p(p + s). At (2, 3, 7) these are Q(√14), Q(√7), Q(√2), the three quadratic subfields of Q(√2, √7). So **the sheet exchange lifts over Q(√14), time reversal over Q(√2), and their product over Q(√7)** — the fields of the bisector geodesics of STP.28.
+  - f̃ has order 4 (f fixes ±z₀), and f̃² is the hyperelliptic involution.
+  - The point r = −1/2 (a ≡ b ≡ c ≡ 2 mod squares) is rational on E_β, E₁₄ and E₁₄^{(3)}, and gives a point of X over Q(√2).
+- **Splitting law (T: k = 1…6, ℓ < 400, no violations).** J(abc) ~ Res_{K/Q}E with K = Q(√(p(p + s))) and E^σ = E^{(s(p+s))}.
+  - For ℓ split in K: P_ℓ = (x² − ax + ℓ)(x² − (s(p+s)/ℓ)·ax + ℓ).
+  - a_ℓ = 0 if ℓ is inert in one of the Q(√ρ) (nine rungs, 0 violations): non-zero traces occur only at primes splitting completely in the biquadratic field. This is OM.13 extended to all rungs.
+  - Over Q only ν splits: J_ν ~ E1 × E1^{(3)}, E1 = [0, −1, 0, −2, 0] (N = 96, torsion (Z/2)², rank 0), the twist [0, 0, 0, −21, −20] (N = 288, rank 1), common j = 21952/9 (Frobenius on 76 primes). Over Q(√3), J ~ E1².
+  - The quark, the lepton and k = 4, 5, 6 are simple over Q: End_Q ⊗ Q = Q, since the three ρ are not squares. Lepton: K = Q(√42), E^σ = E^{(154)} = E^{(33)}.
+- **The universal elliptic factor lives on X₀(2) (T).** For the factors of the lifts fg and g (part3's m, fm): j(E_{fg}) = 64(w + 4)³/w² and j(E_g) = 64(4w + 1)³/w, with w = p/s. This holds symbolically, and 8/8 in number fields on ν, quark, lepton and k = 4.
+  - These are j(τ) and j(2τ) for 64w = t = (η(τ)/η(2τ))²⁴, i.e. (t + 256)³/t² and (t + 16)³/t. Φ₂(j_{fg}, j_g) = 0 identically.
+  - **p ↔ s is the Fricke involution W₂ of X₀(2)** (w → 1/w, t → 4096/t). It swaps the two factors; on the curves it is the twist by −1, F_{s,q,p}(−r) = −F_{p,q,s}(r) (246 pairs of primes).
+  - The fixed points of W₂ are w = 1 (τ = i/√2, j = 8000, CM by Z[√−2]) — **the gravity member (1, 1, 1), whose curve is the Bolza curve y² = x⁵ − x** — and w = −1 (j = 1728, a degenerate curve).
+  - j − 1728 = 64(w + 1)(w − 8)²/w², so p + s enters to the first power. Primes dividing p + s give potentially good reduction with e = 4; hence the 7² in the lepton conductor (p + s = 14).
+  - The corpus's E over Q(√2) is E_g of the quark (j = 108000/49). E_{fg} (j = 432000/7 = 2⁷3³5³/7, j − 1728 = 648²/7, not CM) is 2-isogenous to it. Both have minimal twist of conductor 896 = 2⁷·7 (y² = x³ − 40x − 96, rank 1, Z/2).
+  - Minimal conductors: ν 96, quark 896, lepton 413952 = 2⁸·3·7²·11, k = 4 21660. The rungs sit at τ_k = i·y_k on X₀(2): y = 0.58508 (ν), 0.57026 (quark), 0.56590 (lepton), 0.56381 (k = 4); the Fricke point is at 0.70711.
+- (S 9/10 as structure, H 3/10 as physics — part3's rating) The prime 2 of X₀(2) comes from the (Z/2)³ cover, not from the flow. The ladder's UV ↔ IR mirror p ↔ s is a Fricke involution one level below w₁₄, and gravity is its self-dual point. [part3 it.81 §5, it.82 §1–2, it.83 §2]
+
+**STP.35 (T; S; H) CM members, the Schwarzschild Jacobian, the Z[i]-locus and the level-4 curve; the conductor law.** *(new in v12; part3 it.83 §1, §3; it.84; it.85)*
+- **Schwarzschild (1, 1, 1): y² = r − r⁵ ≅ y² = x⁵ − x, solved completely (T).**
+  - J ~ A_f with f ∈ S₂^new(Γ₀(64), χ₈), Hecke field Q(i), CM by Q(√−2). It is the only match among levels 2^k ≤ 1024.
+  - a_ℓ = 2x′·(1, i, 0, 0) for ℓ ≡ 1, 3, 5, 7 (mod 8), where ℓ = x′² + 2y² and x′ ≡ 1 (4) (429 primes < 3000).
+  - f = θ(ψ), with ψ((α)) = ε(α)α on Z[√−2] and ε of order 4. Equivalently f = g ⊗ η, with g the form of E₋₈ = [0, 4, 0, 2, 0] (N = 256) and η quartic mod 16 (η(3) = −i). cond J = 2¹².
+  - Z[i] ⊂ End_Q(J), because the lift of f (f̃² = ι) is defined over Q(√ps), which is Q at p = s.
+  - Analytic rank 0, J(Q) = (Z/2)³. The flow curve y² = x³ + 4x has rank 0 and E(Q) = Z/4.
+  - L(J, 1) = Ω⁻²/4 with Ω⁻ = Γ(1/8)Γ(3/8)/(4√(2π)) (38 digits). Not independently rechecked, so not used.
+- **CM points on the X₀(2) line (T).**
+  - Rational w with a CM factor (from the 13 CM j): −64, −4, −1, −1/4, −1/64, 1/8, 1, 8.
+  - With p, s > 0 only **w = 1** (D = −8, Schwarzschild) and the Fricke pair **w = 8, 1/8** (D = −4, −16) remain. At w = 1/8, E_g is y² = x³ − x (32a), J ~ E_32a × E_64a, and L(J, 1) = ϖ_lem²/(8√2) = 0.6076863.
+  - A second structure B (the Legendre curve of the Julia length, m = k²) has j_B(w) = 64(4 − w²)³/w⁴ = j_{fg}(−w²) (λ(1 − λ) = w²/4). It has CM at w = ±1/8, ±1/2, ±1, ±2, ±8:
+    - at w = 1/8 the field is Q(√−7), with K(k₇) = Γ(1/7)Γ(2/7)Γ(4/7)/(4π·7^{1/4}) and Julia length 2.2236242;
+    - at w = 1, j_B = 1728, with Julia length Γ(1/4)²/√π = 7.4162987.
+  - Among members with p, s > 0 only Schwarzschild is CM in both structures. ν, the quark and the lepton (w = 1/3, 2/7, 3/11) are CM in neither.
+- **Geometry (T).** Normalized to |z₀| = 1, the six branch points form three antipodal pairs {0, ∞}, {r₊, r₋}, {±i}. The axis A₂ = (i, −i) is perpendicular to both A₁ = (0, ∞) and A₃ = (r₊, r₋), and ∠(A₁, A₃) = π − 2δ:
+  - 56.251° for the quark — the crossing angle α of BOD.27;
+  - 60° for ν, 55.150° for the lepton, 53.130° in the limit;
+  - 38.942° at w = 1/8, 70.529° at w = 1/2;
+  - 90° at w = 1, where the six points are a regular octahedron (24 rotations, Aut = 48): the Bolza curve.
+- **The Z[i]-locus ps = □ (T).**
+  - Write p = a², s = b², u = a/b, w = u². This is the case e^χ = b/a ∈ Q: a rational Doppler factor, with e^{2iδ} = (a + ib)²/(a² + b²) ∈ Q(i).
+  - Then Z[i] ⊂ End_Q(J_u), J_u is simple, and J_u ~ A_f with f ∈ S₂^new(Γ₀(N_u), χ_D), D = disc Q(√(a² + b²)).
+  - a_ℓ(f) = η(ℓ)a_ℓ(E_u), where E_u has j = j(2τ) = 64(4u² + 1)³/u², and η(ℓ) ∈ {±1} when χ_D(ℓ) = 1, {±i} when χ_D(ℓ) = −1. The Frobenius polynomial is (T² − tT + ℓ)² or (T² − ℓ)² + a_ℓ(E_u)²T² accordingly.
+  - **Level formula:** N_u = 2^e·∏_{odd ℓ | ab}ℓ·∏_{odd ℓ, v_ℓ(a²+b²) odd}ℓ, with e = 4 (b even), 3 (a even), 6 (both odd); cond J_u = N_u².
+  - The level was found for 16 values of u. It was **written down before computing and then confirmed** for 2/7 → 2968, 4/5 → 1640, 2/9 → 2040, 1/9 → 7872 (122 primes to 700). Independent point counts: 102/102.
+  - Pythagorean u (a² + b² = c²): J ~ E² over Q.
+- **The u-line is a modular curve of level 4 (T).**
+  - u ↦ j(2τ) = 64(4u² + 1)³/u² has degree 6 and genus 0, with ramification (2, 4) over ∞, (1, 1, 2, 2) over 1728 and (3, 3) over 0.
+  - T⁴ acts trivially, so the cover factors through PSL₂(Z/4) ≅ S₄, with a non-normal Klein four as stabilizer. The curve is X_Γ′ with Γ′ ⊃ Γ(4) of index 6: cusp widths 2 and 4, elliptic points u = ±i, u = (η(τ)/η(2τ))¹²/8. It is neither Γ₀(4) nor Γ(2).
+  - The ladder w_k = k/(4k − 1) tends to w = 1/4, i.e. u = 1/2, a rational point of this curve. This is the limit member (1, 1, 4) — the 3-4-5 triangle — with a form of level 80 = 2⁴·5 and Hecke field Q(i).
+- **Z[i] over F = Q(e^χ) = Q(√ps) (T, on Frobenius polynomials).** For ν, the quark, the lepton and four more members, the Frobenius polynomial at primes split in F is a norm from Z[i] (for inert primes the same holds for Frob²): 525 primes, no violations. So Z[i] ⊂ End_F(J) ⟺ e^χ ∈ F.
+- **Unified conductor law (T for k = 2…12, confirmed to k = 512 in it.85; as a law, an observation).** For odd ℓ, the exponent of ℓ in cond J_{pqs} is:
+  - 2 if v_ℓ(p + s) is odd (type III/III* for ℓ > 3: j_g − 1728 = 64(w + 1)(8w − 1)²/w);
+  - otherwise 4 if v_ℓ(q) is odd;
+  - otherwise 3 if v_ℓ(ps) is odd;
+  - otherwise 2 if ℓ | ps.
+
+  On the Z[i]-locus the same law gives N_u². The 2-part (13, 12, 8, 11, 13, 12, 11, 10, 13, 12, 6 for k = 2…12) follows no law yet.
+- **The rung Jacobians.**
+  - Quark: J ~ Res_{Q(√2)/Q}E with E: y² = x³ − (1350z + 1935)x − (15066z + 21330), z² = 2, j = 108000/49; cond J = 2¹³·3⁴·7³. L(J, s) satisfies the functional equation (to 2⁻⁶⁰), sign −1, L′(J, 1) = 13.0275047282072: analytic rank 1. The point (r, y) = (−12, 7290) has infinite order (r = −12 lies in the P + V₄ orbit of E_β, D(−12) = 45²).
+  - Lepton: J ~ Res_{Q(√42)/Q}E, j = 778688/363, cond 2¹²·3³·5⁴·7²·11³ ≈ 4.5·10¹². The L-function is out of reach (memory), and there are no non-Weierstrass points up to height 3·10⁴.
+  - ν: J = E1 × E2, and BSD holds exactly (Ш = 1).
+  - The conductor is regular in k: **there is no stop at k = 3 in the arithmetic of J_k** (DEAD).
+- (S) e^χ ∈ Q ⟺ a rational point of the level-4 curve. The corpus operator i (i² = f) acts on the Jacobian as α with α² = ι, defined over Q(e^χ).
+- (H) η(ℓ) is the quartic residue symbol (ℓ/(a + ib))₄ up to a quadratic character.
+- (H) For ps ≠ □ the same object is a Hilbert modular form of weight 2 over F = Q(√3), Q(√14), Q(√33), with coefficients in Q(i). [part3 it.83 §1–3, it.84, it.85]
+
+**STP.36 (T, partial) Frobenius of the genus-2 Jacobian by V₄ class; the quartic character of the CP phase.** *(new in v12; part3 it.85 — the transcript ends during the blind test)*
+- **Three forms (T).** For 9 triples (ν, quark, lepton, k = 4, 5 and controls), the Frobenius polynomial of J_{pqs} at every prime < 1500 has exactly one of three forms, according to the V₄ class of ℓ (the values of the two quadratic characters):
+  - class (1, 1): (T² − tT + ℓ)²;
+  - class (1, −1): (T² − ℓ)² + a²T²;
+  - classes (−1, ±1): (T² + ℓ)² − a²T²;
+
+  where a = a_ℓ of y² = x(x² − 4(p + s)x + 4s(p + s)). There are no exceptions, so V_J = V_E ⊗ W and the Sato–Tate group is of type J(E₂).
+- **The sign law (T on 12 triples; blind test incomplete).** In the class (1, 1), t = ε(ℓ)·a with **ε(ℓ) = (q/ℓ)·χ₄(e^{2iδ} mod ℓ)**. Here e^{2iδ} = (p − s + 2i√(ps))/(p + s) lies in the norm-1 torus T(F_ℓ), and χ₄(x) = x^{|T(F_ℓ)|/4}.
+  - 1052 of 1052 rows on 12 triples, for both classes of ℓ mod 4.
+  - A blind test with the formula frozen in advance (sha b6534d4b0a9c6d64) on 8 new triples had passed 3 of 8 without exception (510/510 sign rows, 1639/1639 forms) when the transcript ends.
+  - Also in it.85: η is a Dirichlet character for 7 values of u; L(f, 1) ≠ 0 (rank 0) for all 7, checked independently by modular symbols; the Sato–Tate moments for u = 1/2, 1/3 agree within 1σ.
+- (S) The Galois representation of the Jacobian sees the fourth root of the CP phase: the quartic character of e^{2iδ} detects e^{iδ/2}, the top floor of the angle-halving tower of OBS.30 (K ∋ e^{2iγ}, G ∋ e^{iγ}, H ∋ √(3ε)e^{iγ/2}). If the blind test completes, this is the third appearance of the half-angle γ/2, after the class field (OBS.30) and the axis of time reversal (STP.28). [part3 it.85]
 
 **STP.22 (T) The flow sphere is X₁(7); the Klein quartic is its μ₇-cover.** Kubert form E_t, Δ(t) = t⁷(t − 1)⁷(t³ − 8t² + 5t + 1); the rational cusps 0, 1, ∞ are the fixed points of the step. Mod 2, the fibres over periodic points of t ↦ t²: period 1 — cusps; period 2 (t = ω, ω²) — supersingular, #E(F₄) = 7, Frob₄ = 2ω^{±1}; period 3 — roots of t³ + t + 1 are cusps, roots of t³ + t² + 1 carry the ordinary curve with #E(F₈) = 14, Frob₂ = τ₇ (three F₂-points of the j-line: j = ∞, 0, 1). The canonical lifts of the three curves over F₂ are the roots of Φ₂(j, j) = −(j − 1728)(j − 8000)(j + 3375)². In characteristic 2 every supersingular point of X₁(7) gives the different exponent 14. X(7): y⁷ = t(t − 1)² is a μ₇-cover of the sphere branched at 0, 1, ∞ (exponents 1, 2, 4); #X(F_{2ⁿ}) = 3, 5, 24, 17, 33, 38; L(T) = 1 + 5T³ + 8T⁶ = (1 − T + 2T²)(1 + T − T² + 2T³ + 4T⁴); Frobenius eigenvalues on H¹ are ω^kτ₇, ω^kτ̄₇; for q | 64 the F_q-points are only the 24 cusps and 14 supersingular points (cusps ⟺ y ∈ μ₇, supersingular ⟺ y ∈ μ₂₁ ∖ μ₇, ordinary CM over the d-roots ⟺ y ∈ μ₄₉ ∖ μ₇). PSL(2, 7) mod 2: the Klein model over F₈; 8 Sylow 7-subgroups with 3 fixed points each exhaust X(F₈); Frobenius permutes them in orbits 1 + 1 + 3 + 3; the stabilizer of a supersingular point is AGL(1, F₄) ≅ A₄, its normalizer AΓL(1, F₄) ≅ S₄; the 14 points form 7 pairs (orbits 1 + 3 + 3). Tetrahedra: the 56 elliptic points of order 3 and 84 of order 2 of X(7) reduce onto the 14 supersingular points (4 and 6 each); A₄ acts as on the vertices and edges of a tetrahedron, S₄ of the pair as cube rotations; fixed points of PSL(2, 7) on X(7) mod 2: 2, 2, 0, 3 for elements of orders 2, 3, 4, 7. [paper_outline_v6 theorems 2–5, 8]
 

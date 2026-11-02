@@ -37,6 +37,11 @@ Theory of Distinction · **v12, 2026-11-02** · replaces `pure_map` v11 (kept at
 | FLV.14 | The registry of forks with A.0 steps and future precision | part3 it.55b–60; picture 2Ω.132e |
 | FLV.15 | The level-7 modular model with the dictionary vacuum; two foci | picture 2Ω.131, 2Ω.132ж; plan v11 2l (25), (27) |
 | FLV.16 | Quarks as embedding type II; the Cabibbo cell (H) | wide view H1; part3 it.54–55b |
+| STP.32 | The lemniscate clock; basins on the curve and on the torus | part3 it.81 §1–2, it.82 §3–4, it.83 §4, it.84 (Weyl test) |
+| STP.33 | Néron components are the special points; local heights; descent; the three rungs | part3 it.81 §3–4 |
+| STP.34 | The genus-5 cover of the six special points and the X₀(2) family | part3 it.81 §5, it.82 §1–2, it.83 §2 |
+| STP.35 | CM members, the Schwarzschild Jacobian, the Z[i]-locus, the level-4 curve, the conductor law | part3 it.83 §1, §3; it.84; it.85 |
+| STP.36 | Frobenius by V₄ class; the quartic character of the CP phase (partial) | part3 it.85 (transcript ends during the blind test) |
 
 `THEORY.md` §1 (the one-quadrilateral synthesis) is new in v12. It rests on the blocks above and on BOD.01, BOD.05, OBS.14 and OBS.26.
 
@@ -44,7 +49,7 @@ Theory of Distinction · **v12, 2026-11-02** · replaces `pure_map` v11 (kept at
 
 ## 2. Integration ledger: where part3, the picture and the wide view went
 
-The chat "04 Iterative approach to problem solving", part 3 (iterations 54–80, up to 2026-11-01), is now `archive/chats/04_Итеративный_подход_к_решению_задач_part3.txt`.
+The chat "04 Iterative approach to problem solving", part 3, is now `archive/chats/04_Итеративный_подход_к_решению_задач_part3.txt`. It covers iterations 54–85, up to 2026-11-01. Iterations 81–85 arrived as a later update of the file on `main` and were merged into this branch; iteration 85 ends mid-run.
 
 | source | went to |
 |---|---|
@@ -62,6 +67,11 @@ The chat "04 Iterative approach to problem solving", part 3 (iterations 54–80,
 | it.75–78 | STP.28 (it.75–77), LNS.15; DEAD §1 LNS (split torus, Fourier normalization) |
 | it.76 | errata (mir0 "Aut = V₄") |
 | it.79–80 | STP.29 (Julia circle, two tori), STP.30; DEAD §1 STP (endomorphism lift, G₂ role, G₁ as new, Joukowski source of p, |Ш| = 2) |
+| it.81 (prereg sha 129f5574…, P1–P7 all held) | STP.32 (clock, basins), STP.33 (components, heights, descent, rungs), STP.34 (genus-5 cover); DEAD §1 STP (ranks, near-misses), MTH (PSLQ basis of it.79–80) |
+| it.82 (prereg 69fcc26d…) | STP.34 (splitting law, X₀(2) family, Fricke = p ↔ s), STP.32 (torus basins, E′ clock); DEAD (k = 2 non-split, α_C ≈ ¼, E± and E″ claims) |
+| it.83 (prereg d9292851…) | STP.35 (Schwarzschild Jacobian, CM members, quark L-function), STP.34 (X₀(2) line), STP.32 (Julia length, measures); DEAD (priors, w = −1, no stop at k ≤ 3) |
+| it.84 (prereg 3cf93ecd…, 12/14 held) | STP.35 (Z[i]-locus, level law, level-4 curve, conductor law, CM double structure, geometry), STP.32 (Weyl test); DEAD (Z[i]-locus generalizations, area measure) |
+| it.85 (incomplete; prereg of the sign law b6534d4b…) | STP.36 (Frobenius forms, sign law, blind test 3/8), STP.35 (conductor law to k = 512); DEAD (P4), MTH (PARI pitfalls) |
 | picture 2Ω.125 | STP.31; DEAD (F as an RG fixed point with c = ½) |
 | picture 2Ω.126–128, 2Ω.132c | BOD.30 |
 | picture 2Ω.129–130 | BOD.29 |
@@ -152,7 +162,7 @@ The project description on claude.ai summarizes the May–June layer (beginning_
 
 **Exists (run on 2026-11-02 in this repository):**
 - `checks/pure_theory_checks.py` (v11, sections by ID): **245 checks, 0 failed** with cypari2 2.2.4 (pip wheel). Without PARI: 207 run, 0 failed, PARI blocks skipped. Requirements: `pip install sympy mpmath numpy scipy cypari2`.
-- `checks/v12_identities.py` (new): 31 checks, all passing. It covers:
+- `checks/v12_identities.py` (new): 42 checks, all passing. Besides the items below it covers STP.32 (the lemniscate clock on E₁₄ to 30 digits) and STP.34 (m = f∘g, and the X₀(2) j-identities: Φ₂ = 0, Fricke = p ↔ s, w = 1 ↦ 8000, j_B = j_fg(−w²)). It covers:
   - STP.28: the symmetry group, T vs CP, R_γ = d∘g, the angular and Adler forms;
   - STP.29: the exact solution, homogeneity, the Julia circle;
   - STP.30: G₁ over r*, the 2-descent, E₁₄(F_s) ≅ T₁ ⟺ s inert;
@@ -161,7 +171,14 @@ The project description on claude.ai summarizes the May–June layer (beginning_
   - OBS.30: u(F), u + 1/u = 1 + √2, e^{iγ/2} to 45 digits.
 - `checks/beast_checks_v1.py` (BST series), `checks/sigma_lab_v1.py`, `checks/zerkalo_v1.py` (σ lab, mirror).
 
-**Owed (computed in part3, scripts not exported).** The part3 scripts s54–s80 and the preregistration files prereg_sNN.txt lived in the scratchpad of the claude.ai chat; they are not in this repository. Blocks resting on them, with the tool needed:
+**Owed (computed in part3, scripts not exported).** The part3 scripts s54–s85 and the preregistration files prereg_sNN.txt lived in the scratchpad of the claude.ai chat; they are not in this repository. Blocks resting on them, with the tool needed:
+- STP.33–STP.36 (the elliptic layer, PARI throughout):
+  - ellpointtoz, elllocalheight and ellglobalred for the components and heights;
+  - hyperellcharpoly for the Frobenius of J(abc) and J_u;
+  - lfun for L(J, s);
+  - mfinit/mfsearch for the levels of f_u;
+  - the blind test of the sign law (the 5 remaining triples).
+  The clock identity and the X₀(2) j-identities of STP.32 and STP.34 are already in `checks/v12_identities.py`.
 - STP.30: BSD and |Ш| = 1 (PARI ellanalyticrank and ellbsd; note that L″(1) needs halving);
 - BOD.23–BOD.26 and BOD.28: Ford domains of the 13 reflective levels; arrows and diagonal pairs (PARI, 200 digits); the tail theorem (42 primes plus a proof by circle types; s63/proof_cover63.txt);
 - OBS.30: bnrclassfield and the tower law (12/12, 9/9) (PARI);
@@ -227,7 +244,7 @@ The one-quadrilateral synthesis (`THEORY.md` §1) was not searched for; that is 
   - four sectors v1 (Prasad, Tunnell–Saito → OBS.15);
   - beast v4 (Hecke table, level 49, Majorana degrees → OBS.03, 06, 11, 17).
   - Scripts: scratchpad gj/*.py (the user's archives scripts_2026-10-18_G_all.zip, scripts_2026-10-18_wide.zip).
-- "04 Iterative approach…" (claude.ai/chat/2a8a44ce…): wrote directly into the picture (2Ω.*); part 3 (iterations 54–80, to 11-01) is integrated here (§2).
+- "04 Iterative approach…" (claude.ai/chat/2a8a44ce…): wrote directly into the picture (2Ω.*); part 3 (iterations 54–85, to 11-01) is integrated here (§2).
 - Claude Code session 10-25…10-26 (assembly of pure_*): computations in `checks/pure_theory_checks.py`. The spin-1 and period-polynomial working scripts were local (scratchpad s1/*.py) and were not exported.
 - Claude Code session 11-02 (this restructure, v12): `checks/v12_identities.py`.
 - "01 Video analysis and theory" (c8f6cc76…): series ORB, OM (`archive/claude_sep_nov/orb om blocks.txt`).

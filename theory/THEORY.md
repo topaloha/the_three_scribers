@@ -46,6 +46,8 @@ Let the binary step z ↦ z² (a) be the Euler step of an RG flow with three zer
 | Bloch sphere | P(0 → r₊) = cos²γ = 2/9; the rates split cos²γ : sin²γ; Pancharatnam phases γ, γ − 90° | STP.03–04 |
 | observers | JL on spin 1: (9c − 2)(c − 1) = 0 ⟹ cos²γ = 2/9; all 576 cross ticks give 𝔭̄₃⁴ | OBS.07, OBS.14 |
 | Ising | the fixed points of the sheet exchange in x = e^{2K} are e^{±2iγ}, K = ±iγ | STP.09, STP.31 |
+| elliptic time | the elliptic logarithm of the generator G₁ = (2, 6) of y² = x³ + 14x is a(G₁) = Φ(γ)/(2ϖ_lem), with Φ(ψ) = ∫₀^ψ dt/√(sin 2t) (a lemniscatic integral of the CP angle) | STP.32 |
+| Galois of the genus-2 Jacobian | the Frobenius signs are the quartic character of e^{2iγ}, which reads e^{iγ/2} (T on 12 triples; blind test incomplete) | STP.36 |
 
 Homogeneity (STP.29) says these are one number, not ten confirmations. What is not automatic is that this number is fixed by arithmetic (the canonical lift, I3) and that it is at the same time the argument of a small-norm CM element of the level's own field — so the angle lives in the class field of the level.
 
@@ -90,9 +92,21 @@ Lindemann: a non-zero angle is never both "angular" (e^{iθ} ∈ Q̄) and "tempo
 Canonical Frobenius lift over F₂ (STP.08) · Ising criticality q² = p + s (STP.09) · Catalan/Mihailescu: with s = 2^q − 1, q² − 2^q = 1 (STP.10) · binary isospin N = 2q + 1 (STP.10) · (2, 3, 7) = (|F₂|, |P¹(F₂)|, |P²(F₂)|) (STP.10) · the ladder k = 2 and its 16 equivalent conditions (STP.11, LNS.03) · isotropic scribes → Hamilton → Hurwitz → quartets at 7 (OBS.02) · JL rigidity (OBS.14) · the clocks |T₁| = 8 (LNS.15) · the only native flow in a reflective chamber, N = 14 (BOD.25) · area exactly π among the 13 reflective levels (BOD.25) · Golay code, Weyl vector, Mazur–Kenku (STP.11).
 (S) By homogeneity these are independent arithmetic characterizations of one point of a one-parameter family. Their number says the point is canonical, not that the dictionary is right.
 
-### 1.9 What v12 changed
+### 1.9 The elliptic layer (T; S) — part3 it.81–85
 
-New blocks: STP.28–31, LNS.15–16, BOD.23–30, OBS.30–33, FLV.14–16; additions to STP.04 (closed Lucas form, R_γ²(0) = r*) and STP.10 (Catalan robustness). New by-hand identities: g = R_γ(−r) = d∘R_γ; R_γ²(0) = r*; the Adler form. 14 of 54 corpus arithmetic claims failed a frozen audit (DEAD §0, §2). Rediscoveries were labelled as such. GRV: nothing new. Source map: `MAP.md` §1–2.
+The six special points {0, ∞, r₊, r₋, ±z₀} carry more than a sphere.
+- **Clock.** The elliptic time of the generator G₁ of each rung curve is the lemniscatic integral of the flow angle (STP.32).
+- **Basins.** Rational points split between the two basins with the real Haar density Φ(δ)/ϖ_lem: 0.61578 to r₊ for the quark rung, confirmed by a Weyl test on 2740 points (STP.32).
+- **Néron components.** The four special real points r₊, r₋, r*, ∞ are the four component classes of the Néron model of E₁₄ (STP.33).
+- **The genus-5 cover.** The (Z/2)³-cover branched at the six points has genus 5. It splits into the flow curves and a genus-2 factor. The V₄ lifts are defined over Q(√14) (sheet exchange), Q(√2) (time reversal) and Q(√7) (their product) — the fields of the bisectors at F (STP.34).
+- **The X₀(2) family.** The genus-2 factor's elliptic curve lives on X₀(2), with w = p/s and 64w = (η(τ)/η(2τ))²⁴. **The ladder's mirror p ↔ s is the Fricke involution W₂**, and its fixed point w = 1 is the gravity member (1, 1, 1): the Bolza curve, a CM form of level 64, solved completely (STP.34–35).
+- **The Z[i]-locus.** ps = □, i.e. a rational Doppler factor e^χ ∈ Q. It is classified, with a level formula written down before computing and then confirmed. The u-line is a modular curve of level 4, and the ladder's limit u = 1/2 is a rational point of it, of level 80 (STP.35).
+- **Conductors and Frobenius.** One conductor law holds for all rungs; there is no stop at k = 3 (DEAD). The Frobenius signs read the quartic character of the CP phase (STP.36, blind test incomplete).
+- (S) This is a second provable core, independent of the dictionary: "the arithmetic of rational flows". The half-angle γ/2 appears three times — in the class field (OBS.30), in the axis of time reversal (STP.28) and in the Frobenius signs (STP.36, pending).
+
+### 1.10 What v12 changed
+
+New blocks: STP.28–36, LNS.15–16, BOD.23–30, OBS.30–33, FLV.14–16. Additions to STP.04 (closed Lucas form, R_γ²(0) = r*) and STP.10 (Catalan robustness). New by-hand identities: g = R_γ(−r) = d∘R_γ; R_γ²(0) = r*; the Adler form. 14 of 54 corpus arithmetic claims failed a frozen audit (DEAD §0, §2). Rediscoveries were labelled as such. GRV: nothing new. Source map: `MAP.md` §1–2.
 
 ---
 
@@ -122,6 +136,7 @@ Arrows (T unless marked):
 - Jacquet–Langlands (flavour spectrum = gravity spectrum) → (9c − 2)(c − 1) = 0 → cos²γ = 2/9; spin 0 → q = 3; the rotation element → 2 ± √−14 = 𝔭₂𝔭₃² — OBS.14
 - K → class field tower = angle halving; embedding types; gauge bit — OBS.30, OBS.31 ★
 - genus 1: generators over dynamical points; the step = 2-descent; the flow curve mod s = the clock curve; BSD with Ш = 1 — STP.30 ★
+- six special points → lemniscate clock and basins; Néron components; (Z/2)³ genus-5 cover → the X₀(2) family with p ↔ s = Fricke W₂ and gravity as its fixed point; the Z[i]-locus and the level-4 curve; one conductor law — STP.32–36 ★
 - readers (Heegner points, cusps, faces) → angles γ, θ₁₂, 45°, TBM axes, phase γ on the angle side — OBS.18–26
 - flow Bloch sphere, spin 1 → leading PMNS (two frames of one octahedron), μτ reflection = Θ, Koide = Z₃ about the saddle axis (S on T) — FLV.12, FLV.13
 - D → flavour physics — FLV.01–07, FLV.14–16 (H)
@@ -157,6 +172,11 @@ Closed: input → (2, 3, 7) → body → one quadrilateral → observers → ang
 - **STP.16** H ~10–15% A physical system for the step: Levi-Civita/KS (only R, C, H, O); windings 4π/3 and −14π/3 add to q = 3.
 - **STP.21** T Curves of the flow: all curves are cubics on subsets of {0, r±, ±z₀}; E_β rank 1 (generator at r = −1/2); the gravity curve is the only CM one; genus 2 with Z[i] on the Jacobian; E₁₄: y² = x³ + 14x, rank 2, G₁ = (2, 6), G₂ = (18, 78), 4-torsion field M.
 - **STP.30** ★ T G₁ lies over r* (T(r*) = 0), [i]G₁ over the repeller; the step reaches the curve as a 2-descent n² = pm⁴ + s (m = 1 → G₁, m = q → G₂), not as an endomorphism; the flow curve at its own prime is the clock curve y² = u³ + u; E₁₄(F_s) ≅ T₁ ⟺ s inert in K; BSD with |Ш| = 1.
+- **STP.32** ★ T/S/H The lemniscate clock: a(G₁) = Φ(δ)/(2ϖ_lem) on every rung; rational points flow to r₊ with density Φ(δ)/ϖ_lem (Weyl test: they see the real Haar measure); area fraction α_C(w) via ₃F₂; the image of the Julia circle Λ_w and its length; the clock on E′ reads π/2 − δ (χ → −χ); which measure is physical is open.
+- **STP.33** ★ T The four special real points r₊, r₋, r*, ∞ = the four Néron component classes of E₁₄; local heights; Selmer = image, Ш[φ] = Ш[φ̂] = 0; the rungs ν, quark, lepton: ranks 1, 2, 1, |Ш| = 1.
+- **STP.34** ★ T/S/H The (Z/2)³ genus-5 cover of the six points: Jac ~ E_β × E₁₄ × E₁₄^{(3)} × J(abc); the lifts of f, g, fg are defined over Q(√14), Q(√2), Q(√7); J(abc) ~ Res E over Q(√(p(p + s))) on all rungs; its elliptic factor lives on X₀(2) (j = 64(w + 4)³/w², w = p/s) with p ↔ s = Fricke W₂, fixed point = gravity (1, 1, 1).
+- **STP.35** ★ T/S/H CM members w = 1/8, 1, 8; Schwarzschild = the Bolza curve, a CM form of level 64 (Q(i), Q(√−2)); the Z[i]-locus ps = □ classified, with a level law confirmed out of sample; the u-line is a level-4 modular curve, and the ladder limit u = 1/2 has level 80; Z[i] ⊂ End_F(J) ⟺ e^χ ∈ F; one conductor law for all k; quark L′(J, 1) = 13.0275, rank 1.
+- **STP.36** ★ T (partial) Frobenius of J_{pqs} takes three forms by V₄ class (Sato–Tate J(E₂)); its sign is (q/ℓ)·χ₄(e^{2iδ}), the quartic character of the CP phase (1052/1052 on 12 triples; blind test 3/8 when the transcript ends).
 - **STP.22** T Flow sphere = X₁(7) (Kubert); fibres mod 2 over the periodic points — three types; X(7) = μ₇-cover; X(F₆₄) = 24 cusps + 14 supersingular points.
 - **STP.25** T/S Generation axis: theta of the lenses = Hasse lift, zeros e^{±iπ/3}; triples v ∈ {1, g₇, g₇², −g₇}; x² − x + k at k = 1, 2, 7.
 - **STP.26** T/S Types of 2 on μ₃, μ₇, μ₄, μ₈; the quaternionic layer (Aut = 2T); colour = monodromy ζ, ζ², ζ⁴.
@@ -292,7 +312,7 @@ Closed: input → (2, 3, 7) → body → one quadrilateral → observers → ang
 
 ## 4. Numbers, predictions, thresholds, data
 
-**Numbers (T as arithmetic).** sin θ₁₂ = 5/9; cos²γ = 2/9; tan²γ = 7/2; cos 2γ = −5/9; α = arccos(5/9) = 90° − θ₁₂; sin²θ₁₃ = 25/1134; z₀ = 3i/√14; |EP|² = 7/2; Reg = 4abc; λ_b = 13.7051; vol P = 2.543918; ρ_Weyl(K) = (2, 3, ½); ε_bac = −0.0497; G_tick: (1, −½), (⅔, −⅙), (2/9, 5/18); r* = −6/5; G₁ = (2, 6), G₂ = (18, 78), |Ш(E₁₄)| = 1; u(F) = 0.531010056459569…, u + 1/u = 1 + √2.
+**Numbers (T as arithmetic).** sin θ₁₂ = 5/9; cos²γ = 2/9; tan²γ = 7/2; cos 2γ = −5/9; α = arccos(5/9) = 90° − θ₁₂; sin²θ₁₃ = 25/1134; z₀ = 3i/√14; |EP|² = 7/2; Reg = 4abc; λ_b = 13.7051; vol P = 2.543918; ρ_Weyl(K) = (2, 3, ½); ε_bac = −0.0497; G_tick: (1, −½), (⅔, −⅙), (2/9, 5/18); r* = −6/5; G₁ = (2, 6), G₂ = (18, 78), |Ш(E₁₄)| = 1; u(F) = 0.531010056459569…, u + 1/u = 1 + √2; elliptic time a(G₁) = Φ(γ)/(2ϖ_lem) = 0.3078925 (z(G₁) = 0.5902341, ω₁ = 1.9170137); basin density Φ(γ)/ϖ_lem = 0.615785; j(E_{fg}) = 432000/7, j(E_g) = 108000/49; quark L′(J, 1) = 13.0275047.
 
 **Predictions (H, through the dictionary).** sin²θ₁₂ = 0.30864; γ = 61.8745°; δ_PMNS = 241.87°; sin²θ₁₃ = 0.022046; θ₂₃ = 45°; sin 2β = 0.70711; α = 95.63°; J = −0.0296; m_τ = 1776.969 MeV (A = √2); Q_quark = 2; |V_ub/V_cb| = 0.0893; ξ (lattice) = 1.191; m_ββ(Σ) — FLV.07; (H ~30%) only the primes 2, 3, 7 in angles and Dirac phases.
 
@@ -327,7 +347,8 @@ Closed: input → (2, 3, 7) → body → one quadrilateral → observers → ang
 7. **Significance.** A.0 is done; the registry of forks is FLV.14. The only external test so far is JUNO at 207 days (+0.79σ, Bayes factor 1.4). Weight from now on comes only from registered predictions.
 8. **Publication.** Separate the T part from the dictionary. Candidates, all with checks: STP.02–04, STP.08, STP.21–22, STP.28–30; BOD.01–07, BOD.23, BOD.25, BOD.28; OBS.08, OBS.13–14, OBS.19, OBS.28, OBS.30–31; LNS.15; GRV.04, GRV.08. A natural first paper: "The RG step is squaring: one quadrilateral of level 14" (`papers/rg_step_squaring_outline_v6.md` + §1 of this file).
 9. **Closed in v12.** R3 ("which sector takes which root") is now a non-derivability theorem (gauge bit, OBS.31). "Why P(r)" has a second answer: the native reflective flow (BOD.25).
-10. **Reproducibility debt.** The part3 scripts s54–s80 were not exported; their claims are T by the transcript, but checks are owed (`MAP.md` §5).
+10. **Reproducibility debt.** The part3 scripts s54–s85 were not exported; their claims are T by the transcript, but checks are owed (`MAP.md` §5). Iteration 85 ends mid-run: the blind test of the sign law (STP.36) had passed 3 of 8 triples.
+11. **The elliptic layer has no observable yet.** Which basin measure (if any) is physical; a function F(w) on X₀(2) that is exact at the CM points and testable at w = 1/3, 2/7, 3/11; why the fields of e^χ are Q(√3), Q(√14), Q(√33) (STP.32–35; `NEXT.md` N10).
 
 ---
 
@@ -390,7 +411,7 @@ Closed: input → (2, 3, 7) → body → one quadrilateral → observers → ang
 - `theory/DEAD.md` — the dead, by domain, with the errata to the corpus.
 - `theory/MAP.md` — where everything came from: ID tables, sources of v12, old path → new path, the project-description formulas, owed checks.
 - `theory/NEXT.md` — directions and the next moves (not results).
-- `checks/` — `pure_theory_checks.py` (v11: 245 checks, all T blocks of v11, 0 failed on 2026-11-02; python3 with sympy, mpmath, numpy, scipy, cypari2), `v12_identities.py` (31 checks of the v12 identities, 0 failed), plus `beast_checks_v1.py`, `sigma_lab_v1.py`, `zerkalo_v1.py`.
+- `checks/` — `pure_theory_checks.py` (v11: 245 checks, all T blocks of v11, 0 failed on 2026-11-02; python3 with sympy, mpmath, numpy, scipy, cypari2), `v12_identities.py` (42 checks of the v12 identities, 0 failed), plus `beast_checks_v1.py`, `sigma_lab_v1.py`, `zerkalo_v1.py`.
 - `papers/` — the English preprints and notes (outline v6, cm flows v2, four CP phases v3, flavour kaleidoscope v3, reflective forms, three tones, Taylor towers).
 - `archive/` — everything superseded or historical, unchanged (index: `archive/README.md`).
 
@@ -401,6 +422,11 @@ Working order of a session: master → domain file → corpus by the map (detail
 ## 9. Assessment
 
 - **The solid part (T)** is a coherent piece of mathematics, publishable without the physics: "an RG step equal to squaring" singles out one flow; its zeros are the cusps of X₀(14); one quadrilateral, one angle, the class field tower as angle halving, four quaternionic observers, a reflective kaleidoscope with a unique native flow. Its internal arithmetic has never cracked in any audit; what failed were transcribed decimals and readings.
+- **A second provable core (T, part3 it.81–85)** is the arithmetic of the rational flows themselves:
+  - the X₀(2) family with p ↔ s = Fricke;
+  - the Z[i]-locus, whose level law was confirmed out of sample;
+  - the level-4 curve, the CM triple and one conductor law.
+  It is a natural second paper, and it is also independent of the physics.
 - **The bet (H)** is the dictionary: that the angles seen from F are the mixing angles and CP phases of the Standard Model. With the dictionary fixed, the significance is ~3σ. That level is the honest one: not discovery, not noise.
 - **What would make it a discovery:** (i) JUNO's 6-year θ₁₂ at 25/81, which separates it from TM1 at 6.2σ; (ii) γ converging to 61.87° at σ ≈ 1°; (iii) α direct moving from 84° toward 95.6°; (iv) the θ₂₃ octant at 45° and δ ≈ 242° at DUNE/HK; (v) a physical system in which the dictionary is derived rather than declared. Item (v) is the theoretical one.
 - **What would kill the bet** is listed in §4 (kill thresholds) and FLV.05 (F1–F5); the mathematics survives either way.

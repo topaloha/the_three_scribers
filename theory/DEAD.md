@@ -28,6 +28,29 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
 - "F is an RG fixed point with c = ½" — F is fixed by the duality, not by the flow; the CFT of the central object is M(2, 7), not Ising. [picture 2Ω.125, 2Ω.129]
 - First BSD estimate |Ш| = 2 — a normalization error (ellanalyticrank returns L″(1), not L″(1)/2!); |Ш| = 1. [part3 it.80]
 
+*The elliptic layer (it.81–85; STP.32–STP.36):*
+- "k = 2 is the only rung on which J(abc) does not split" (H of it.81) — false. Over Q only k = 1 splits; k = 2…6 are all simple. More generally, the arithmetic of J_k has no stop at k ≤ 3: the conductor law is regular in k (checked to k = 512). [part3 it.82–83, it.85]
+- The ranks (1, 2, 1) of the rung curves as a selector — among 277 coprime (p, s) with s ≤ 30, ranks 1/2/3 occur 121/138/18 times, and rank 0 never occurs (G₁ always exists). [part3 it.81]
+- Near-misses without mechanism:
+  - a(−G₁) = 0.307892 vs sin²θ₁₂ = 25/81 = 0.308642 (7.5·10⁻⁴);
+  - the area fraction 0.24527 vs 1/4 — "α_C ≈ ¼" also fails across the rungs (0.2453 quark, 0.2292 limit).
+  [part3 it.81–82]
+- The area measure α_C as the density of rational points — rejected by the Weyl test (0.3832, against 0.3842 for the real density and 0.2453 for the area). A relation between α_C and UV_R — none (lindep at 70 digits). [part3 it.82, it.84]
+- "E± has j = 1728"; "E″ ≅ E geometrically" (they are 2-isogenous, with different j); "the clock on E′ reads ψ′ = δ" (it reads π/2 − δ, with ψ′ = gd χ); "J(abc) splits over Q for the fm-lift in general" (only ν splits). [part3 it.82]
+- Priors that failed:
+  - the level of the Schwarzschild form, 256 at 45% — it is 64;
+  - "the invariant measures of the step are only the atom and Lebesgue" — the doubling has many ergodic measures, one of them absolutely continuous;
+  - "E₋₈ has rank 0" — it has rank 1 (L′ = 1.2094, P = (−2, 2), Ш = 1).
+  [part3 it.83]
+- w = −1 as the Gauss point LAD.19 — no: there q = 0 at w = 1/2. The discriminants −4, −8, −7 of the roots of Φ₂(j, j) sit at the members ππ̄ = 2 (w = 1/2, 1/4, 2/7) and at the CM points of X₀(2) (w = −1, 1, a complex pair), but these are different points: w = 2/7 is not CM. [part3 it.83]
+- Wrong generalizations on the Z[i]-locus:
+  - J_u ~ E × E′ on the whole locus — no: J_u is simple, and splits (J ~ E²) only for Pythagorean u;
+  - a 3-cycle of CM fields at the complex point w₇ = (−47 + 45√−7)/128 (j_m = j_fm = −3375) — j_B(w₇) is not CM;
+  - the coincidence of the CM fields of structures A and B on one member as a law — no (Q(√−2), Q(i) at w = 1; Q(i), Q(√−7) at w = 1/8, 8);
+  - an algebraic relation between the Julia length and the Jacobian periods at the CM members — no grounds (different fields; j_B = j_m(−w²) is a quadratic substitution, not a Hecke correspondence).
+  [part3 it.84]
+- Prereg P4 of it.85 ("N(α_ℓ) …") is false in that form: N(α_ℓ) is always a square. [part3 it.85]
+
 **LNS — lenses, ladder**
 - The direct bridge "reduce the flow cover mod s" — degenerates (at s | ps the special points merge, f becomes a rank-1 matrix); the bridge exists only in u = r/|z₀|. [part3 it.76]
 - The split torus ⟨u ↦ a²u, S⟩ as the basis of the clock bridge — it does not preserve Q; the right group is the anisotropic T₁. "W₊ ≅ Fun(Q)" (it.77) holds only in the Fourier normalization; canonically W₋ ⊕ θ_quad ≅ Fun(Q). [part3 it.77–78]
@@ -90,6 +113,11 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
 
 **MTH — method**
 - A first pass compared minimal polynomials in different variables (x vs y) and reported "vertex ≠ H" — after the fix 3/3. A preregistered quantity was ill-posed (defect defined only mod 4 in one linearization). Lesson: freeze priors with a hash before computing (prereg_sNN.txt), and check rediscoveries against the corpus before calling a result new — part3 rediscovered GNS.01–02, 2k.20–21, F0.1, cm_flows v2 §3 and (2.7), four_CP v3 §2.3. [part3 it.67, it.71, it.73, it.76, it.78]
+- PSLQ on a degenerate basis, again. part3 it.79–80 used δ and θ together, but θ = arcsin(5/9) = 2δ − π/2 (96 digits). Redone in it.81 on {1, π, δ, ln 2, ln 3, ln 7, ln(1 + √2), ln(15 + 4√14)} at 90 digits: no relations for a(G_i), Λ̃_∞, ĥ or Reg (coefficients ≥ 3·10⁶). [part3 it.81]
+- PARI pitfalls:
+  - lfunorderzero returned a false order 1 with the warning "insufficient initialization", while L(f, 1) ≠ 0 directly;
+  - a wrong twist of the model (bad reduction at 3) hid the character η.
+  Read the warnings and use minimal models before reading off an analytic rank or a character. [part3 it.85]
 
 ---
 
