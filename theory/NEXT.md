@@ -125,6 +125,9 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
   - **Next tone.** The weight-3 CM form f₁ (level 56, the carrier of γ). Its channel values would tie the CP root to a specific sky.
 - **Move 3 (H ~5–10%).** Quark moduli on the amplitude wall. The Q₃ wall angles failed for λ and A (DEAD), and the only quark-modulus candidate, the Cabibbo cell 20.70° = 90° − gd a (FLV.16), involves a. Test with a frozen rule: "leptons hear the phase walls, quark moduli the amplitude wall a". Use a null over the readings of a of the same grammar.
 - **Move 1, status (11-02).** The transport F → Q₃ is a boost of rapidity arccosh 4 = 2.06 (tanh²(d/2) = 3/5). As a tilt of ν₃ it is O(1), so the 13 modulus is not a transport between the listeners. The modulus is read at F (the exit's aperture, sin θ_h = Im F) or on the wall c (1/(2 sinh c)), and only the phase needs Q₃. What remains of Move 1 is the operator that multiplies F's boost-type tilt −i tan θ₁₃ by the Q₃ root −e^{iγ}.
+  - **Candidate operator (11-02): the tick on the flavour avatar.** On the two-class set of B_{7,∞} at level 2 (unit indices 2 and 1, BOD.31), detailed balance, row sums σ(3) = 4 and trace 4 + a₃(14a) = 2 force the Brandt matrix B(3) = [[0, 4], [2, 2]], with eigenvalues 4 and −2.
+  - There is no self-loop at the i-class: every tick from it lands in the other class, which is OBS.31's alternation of types.
+  - **Test.** Does the lepton 13-block arise as the complex amplitude of one tick, B(3) dressed with the Frobenius root, between the two classes? Freeze the rule before computing.
 - **Move 5 (registered 11-02; H ~5%, post hoc).** The neutrino mass ratio is m₂/m₃ = ε⁻² = (√2 − 1)², at m₁ = 0 (FLV.13).
   - **Readings.**
     - ε = exp L′(0, χ₂), the genus echo at F (BOD.31); χ₂ separates the amplitude listeners from the phase listeners.
