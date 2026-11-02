@@ -121,6 +121,16 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 - **Move 2.** What the listeners hear at s ≠ 0 (BOD.30, Waldspurger). Split the tones of K over the four listeners into the amplitude part (χ₀, χ₂) and the phase part (χ₄). Ask whether the phase part vanishes at F and is maximal at Q₃ for every tone.
   - **Quantity:** the ratio of the χ₄- and χ₂-parts of L(½, f)L(½, f ⊗ χ₋₅₆) for the first Maass tones.
 - **Move 3 (H ~5–10%).** Quark moduli on the amplitude wall. The Q₃ wall angles failed for λ and A (DEAD), and the only quark-modulus candidate, the Cabibbo cell 20.70° = 90° − gd a (FLV.16), involves a. Test with a frozen rule: "leptons hear the phase walls, quark moduli the amplitude wall a". Use a null over the readings of a of the same grammar.
+- **Move 1, status (11-02).** The transport F → Q₃ is a boost of rapidity arccosh 4 = 2.06 (tanh²(d/2) = 3/5). As a tilt of ν₃ it is O(1), so the 13 modulus is not a transport between the listeners. The modulus is read at F (the exit's aperture, sin θ_h = Im F) or on the wall c (1/(2 sinh c)), and only the phase needs Q₃. What remains of Move 1 is the operator that multiplies F's boost-type tilt −i tan θ₁₃ by the Q₃ root −e^{iγ}.
+- **Move 5 (registered 11-02; H ~5%, post hoc).** The neutrino mass ratio is m₂/m₃ = ε⁻² = (√2 − 1)², at m₁ = 0 (FLV.13).
+  - **Readings.**
+    - ε = exp L′(0, χ₂), the genus echo at F (BOD.31); χ₂ separates the amplitude listeners from the phase listeners.
+    - It equals tan²(θ₂₃/2) = tan²β_CKM.
+    - It is the inverse multiplier of the b-flow (2, 2, 2).
+  - **Data.** +0.10σ with JUNO's Δm²₂₁ = 7.388 ± 0.078 and NuFIT 6.0's Δm²₃₁ = 2.513 ± 0.020; −0.19σ with NuFIT 6.0 alone.
+  - **Caution.** The corpus's earlier candidate 14/81 (DEAD) sat at +0.1σ before JUNO and is at +1.2σ now. The grammar has the same density (~1/3 chance per candidate), so this one carries no weight yet.
+  - **Frozen value.** Δm²₂₁/Δm²₃₁ = 17 − 12√2 = 0.029437. JUNO at six years (σ_r ≈ 0.4%) separates it from (14/81)² = 0.029873 at ~3.7σ.
+  - **Kill.** The measured ratio is more than 3σ from 0.029437, or cosmology fixes Σ above 60 meV (then m₁ ≠ 0).
 - **Move 4 (H ~3%).** The time layer as the room's resonances. Take the Laplace spectrum of K with one boundary condition on the amplitude walls and the other on the phase walls (the Atkin–Lehner signs). Compare the lowest ratios with the mass layer only after freezing which condition goes where.
 
 ## N9. Mechanical (for a cheaper model)

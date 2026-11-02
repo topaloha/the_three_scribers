@@ -131,13 +131,20 @@ at the constructive edge of the allowed band (at Σ = 65: [0.01, 7.31]; at 80: [
   The only corner incident to both b and c is Q₃. The corpus's readings through the amplitude wall a are exactly its disfavoured alternatives:
   - γ = gd a = 69.30°, at +2.5σ against LHCb (FLV.05);
   - θ₂₃ = 2 gd a − 90° = 48.59°, the octant branch, at Δχ² 9.7/8.4 against 5.9/5.0 (FLV.04a).
-- (H ~20%) **The flavour observer is the phase corner Q₃, not the crossing F.**
-  - The mixing angles are visible from both corners: cos α = 1 − 2 sech²c = (s − p)/(s + p).
-  - F is real in two independent ways. Every arithmetic value there is real (BOD.31), and every geometric construction there is a real rotation (N3b). So F alone gives only the μτ-reflection branch δ = 270° (FLV.14).
-  - Q₃ hears the tick-conjugated phase Frob₃(e^{iγ}) = −e^{iγ}, which is the registered δ = γ + π.
-  - So the δ fork is the question "which corner listens": Q₃ gives cos δ = −√2/3, F gives cos δ = 0.
-  - In this reading the registered 13-element is a modulus that both corners can read, |U_e3| = sin θ₁₂·Im F (with 2 sinh c·Im F = 1), times a phase that only Q₃ hears. This is why no construction at F produced the complex 13-block: it cannot.
-- **Kill.** DUNE/HK find cos δ ≈ 0 with sin δ ≈ −1: the observer is F and this reading is dead. Or θ₂₃ = 48.59° is found: the wall rule is dead.
+- (H ~20%) **The lepton phase is heard at the phase corner Q₃, the quark phase at the amplitude corner F.** *(corrected 11-02: F does carry a phase, the untwisted root)*
+  - The mixing moduli are visible from both corners: cos α = 1 − 2 sech²c = (s − p)/(s + p). The visual angles of BOD.31 give θ₂₃ and θ₁₂ from Q₃, and the factor 1/√14 of θ₁₃ from F's aperture.
+  - The Frobenius phase reaches each listener through its Artin symbol (Shimura reciprocity).
+    - The principal-genus listeners (F and its W₂ partner) get e^{iγ}. This is the measured CKM γ = 61.87° (LHCb 62.8 ± 2.6).
+    - The 𝔭₃-genus listeners (Q₃ and its conjugate) get Frob₃(e^{iγ}) = −e^{iγ}. This is the registered δ = γ + π.
+    - These are the two roots ±e^{iγ} of R3/GNS.04, now placed: the quark root at the amplitude corners, the lepton root at the phase corners. The gauge bit of OBS.31 is the choice of which genus is which; the measured γ fixes it.
+  - F's modular values are real (BOD.31), and its geometric constructions are real rotations (N3b). So a lepton 13-block built from F's geometry gives the μτ-reflection branch δ = 270° (FLV.14). This is why no construction at F produced the complex lepton 13-block.
+  - For leptons the δ fork therefore has three values:
+    - cos δ = −√2/3: the Q₃ root, registered.
+    - cos δ = +√2/3: F's root, δ = 298.13°. This is the Galois conjugate package under √2 ↦ −√2, with |U_μ1|² = 2125/13122 ∓ 50√2/2187 and the same J.
+    - cos δ = 0: the geometry, δ = 270°, with rational moduli.
+  - In this reading the registered 13-element is a modulus read at F (|U_e3| = sin θ₁₂·Im F, with 2 sinh c·Im F = 1) times a phase that only Q₃ hears.
+  - (S) Leptons read the phase walls, whose angles are O(1). Quarks sit at the amplitude corner, so their moduli should be amplitude quantities, i.e. suppressed. This is the qualitative CKM/PMNS contrast; a quantitative rule is open (`NEXT.md` N11 move 3).
+- **Kill.** DUNE/HK find cos δ ≈ 0 (the geometry, no listener) or cos δ ≈ +√2/3 (the F root for leptons): this reading is dead. Or θ₂₃ = 48.59° is found: the wall rule is dead.
 - **Null.** A single-corner rule has four versions (F: {a}; P₇: {a, b}; Q₃: {b, c}; R: {c}), and only Q₃'s covers the dictionary. The rule was stated after the γ and octant readings were compared with data, so it adds no weight to them. Its live content is the joint prediction (θ₂₃ = 45°, cos δ = −√2/3). [calc 11-02]
 
 **FLV.16 (H, low prior) Quarks as embedding type II; the Cabibbo cell.** *(new in v12; wide view H1, part3 it.54–55)* Leptons are type I, quarks type II (OBS.31), the difference one tick. Consequence: for quarks ∠(F, φ) = 90° ⟹ θ₂₃^q = 0 at leading order (|V_cb| small). The free cell 20.70°: numerically θ₁₂ − 20.70° = 13.04°, sin = 0.2257 against λ = 0.2250 ± 0.0007 (+1σ). The rule "difference" is not derived and its prior is low: write the rule down before any comparison (plan (29), (32)). (H-a) Each sector takes the angles rational at its own corner of K: leptons (F, type I) take θ₁₂ = 90° − α, quarks (Q₃, type II) take γ = 90° − α/2; then R3 is the question which angle is rational at the sector's corner; the check — a Cabibbo angle of Q₃ without new parameters — failed under the preregistered rule (0 hits, DEAD). (H) The Galois-twisted orientation (√2 → −√2 swaps the ends of the γ-geodesic, γ → γ + π) for leptons, the rational one (D3 at Q₃) for quarks. (H) A second CP-odd focus φ/φ′ (t = 1) carries γ₇ = 69.295°, cos 2γ₇ = −3/4; no observable slot. (H) The bit F ↔ Z (the square of the class 𝔭₃²) is invisible in phases and visible only in the orientation sign — a candidate for a second binary number (e.g. the mass ordering), no data. [wide_view H1; part3 it.54–55b]

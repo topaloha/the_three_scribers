@@ -146,5 +146,33 @@ for sgn in (1, -1):
 check('periods: UV = -1/6, IR = -5/6 (real), minus parts 0 -> the room does not see alpha (DEAD)', vals[1] == (P('-1/6'), P('-5/6')) and vals[-1] == (0, 0))
 check('IR = -1 - UV: the 5 is 6 - 1 (cuspidal group Z/6, Fricke sign), not s - p', vals[1][1] == -1 - vals[1][0])
 
+# 8. what the corners see (visual angles = 2 * angle of parallelism of the distance to a line)
+def vis(z, e1, e2):
+    x, y = float(P.real(z)), float(P.imag(z))
+    if e2 is None:
+        d = math.asinh(abs(x - e1)/y)
+    else:
+        cc, rr = (e1 + e2)/2, abs(e1 - e2)/2
+        d = math.asinh(abs((x - cc)**2 + y*y - rr*rr)/(2*rr*y))
+    return math.degrees(4*math.atan(math.exp(-d)))
+
+
+alpha_deg = 180 - 2*math.degrees(math.atan(math.sqrt(3.5)))
+check('from Q3 the line of a (Fricke circle) subtends 90 deg = 2 theta23', abs(vis(C['Q3'], -1/math.sqrt(14), 1/math.sqrt(14)) - 90) < 1e-9)
+check('from Q3 and from F the line R-oo subtends alpha (theta12 = 90 - alpha)', abs(vis(C['Q3'], -0.5, None) - alpha_deg) < 1e-9 and abs(vis(C['F'], -0.5, None) - alpha_deg) < 1e-9)
+check('F lies on the UV axis, the IR geodesic and the Fricke circle (triple point)', abs(float(P.real(C['F']))) < 1e-15 and abs(float(P.abs(C['F'] - P('5/28'))) - 9/28) < 1e-15 and abs(float(P.abs(C['F'])) - 1/math.sqrt(14)) < 1e-15)
+check('aperture of the exit (horocycle Im = 1) from F: sin = Im F = 1/sqrt14; from Q3: 1/(3 sqrt14)', close(P.imag(C['F']), 1/P.sqrt(14)) and close(P.imag(C['Q3']), 1/(3*P.sqrt(14))))
+
+# 9. the two Frobenius roots: the gamma + pi and -gamma packages are Galois conjugates (sqrt2 -> -sqrt2)
+def Umu1sq(cosd):
+    s12, s13 = P('5/9'), 5/(9*P.sqrt(14))
+    c12 = P.sqrt(1 - s12**2)
+    return (s12**2 + c12**2*s13**2)/2 + s12*c12*s13*cosd
+
+
+rt2 = P.sqrt(2)
+check('|U_mu1|^2 = 2125/13122 -+ 50 sqrt2/2187 at cos delta = -+ sqrt2/3; rational at cos delta = 0',
+      close(Umu1sq(-rt2/3), P('2125/13122') - 50*rt2/2187) and close(Umu1sq(rt2/3), P('2125/13122') + 50*rt2/2187) and close(Umu1sq(0), P('2125/13122')))
+
 print('\n%d/%d passed' % (sum(ok), len(ok)))
 assert all(ok)

@@ -118,8 +118,11 @@ The six special points {0, ∞, r₊, r₋, ±z₀} carry more than a sphere.
   - The cusp scattering factor of each prime is a Fresnel step (p − 1)/(p + 1) at its quarter-wave frequency.
 - **Who reads the dictionary (FLV.17, S/H ~20%).**
   - All registered entries are functions of b and c, the walls at Q₃. The corpus's a-readings (γ = 69.30°, θ₂₃ = 48.59°) are the disfavoured ones.
-  - The CP phase of the registered package is the phase heard at Q₃ (Frob₃ e^{iγ} = −e^{iγ}). F hears only real values (arithmetic, BOD.31) and sees only real rotations (geometry, N3b), which is why every construction at F gave δ = 270°.
-  - The δ fork becomes "which corner listens": Q₃ gives cos δ = −√2/3, F gives 0.
+  - The two Frobenius roots ±e^{iγ} reach the listeners through their Artin symbols. The principal-genus listeners (F) get e^{iγ}, the measured CKM γ. The 𝔭₃-genus listeners (Q₃) get −e^{iγ}, the registered δ = γ + π. So the quark phase is heard at the amplitude corner and the lepton phase at the phase corner.
+  - F's modular values are real (arithmetic, BOD.31) and its constructions are real rotations (geometry, N3b). That is why every lepton construction at F gave δ = 270°.
+  - The lepton δ fork is three-valued: cos δ = −√2/3 (Q₃, registered), +√2/3 (F's root, the Galois conjugate), 0 (geometry).
+  - The visual angles of the room give θ₂₃ and θ₁₂ from Q₃. They give θ₁₃'s factor 1/√14 as the aperture of the exit seen from F.
+- **Registered (NEXT N11 move 5, H ~5%, post hoc).** m₂/m₃ = ε⁻² = (√2 − 1)² at m₁ = 0: +0.1σ now. The earlier 14/81 drifted to +1.2σ, so this carries no weight; the frozen value is Δm²₂₁/Δm²₃₁ = 17 − 12√2, to be tested by JUNO at six years.
 - **Dead (DEAD 11-02, preregistered).** The periods of X₀(14) do not see α: both diagonals are real periods.
 
 ### 1.11 Added on 11-02 (the night run)
@@ -266,7 +269,7 @@ Closed: input → (2, 3, 7) → body → one quadrilateral → observers → ang
 - **BOD.17** T Light and matter: the exchange channel sees Z/4 (Cox's criterion for x² + 14y²); dark lines at r = 2γ.
 - **BOD.18** T On X₀(14): S = φ·M₂ ⊗ M₇, ⟨P_p⟩ = 2/(p + 1); zeros of ζ — common delay; S: two qubits (step ⊗ lenses).
 - **BOD.30** ★ T/S Rhythm, notes, echo: Θ_L self-dual at τ = F ("synchronization" made exact); TBM = rhythm without a note, the note with the phase appears at the third tick; echo of the room.
-- **BOD.31** ★ T/S What the corners hear: in g = u⁴ the room is a half-disk with amplitude walls (∞F, a, R∞) and phase walls (b, c); X₀(14) = 14a1 branched at the four D = −56 listeners; Kronecker L′(0, χ₄) = −ln u(F), L′(0, χ₂) = ln ε; F hears only real values, Q₃ a pure phase; primes as Fresnel steps; the periods do not see α (dead).
+- **BOD.31** ★ T/S What the corners hear: in g = u⁴ the room is a half-disk with amplitude walls (∞F, a, R∞) and phase walls (b, c); X₀(14) = 14a1 branched at the four D = −56 listeners; Kronecker L′(0, χ₄) = −ln u(F), L′(0, χ₂) = ln ε; F hears only real values, Q₃ a pure phase; primes as Fresnel steps; visual angles (θ₂₃, θ₁₂ from Q₃; sin θ₁₃ = sin θ₁₂·aperture of the exit from F); the periods do not see α (dead).
 
 ### OBS_observers.md — observers and reading
 - **OBS.01** T Four algebras B_b (body, flavour B_{7,∞}, gravity B_{2,∞}, X¹⁴ B_{2,7}); 2, 7 = norms of bridge elements; classes = orientation and tick.
@@ -320,7 +323,7 @@ Closed: input → (2, 3, 7) → body → one quadrilateral → observers → ang
 - **FLV.10** — Open in masses and CKM.
 - **FLV.15** ★ T/H The level-7 modular model with Y = η⁴χ of M(2, 7): τ = F is dead as a vacuum (χ² ≈ 84), τ = i is the only good point (χ² ≈ 1.2–1.4) — two foci.
 - **FLV.16** ★ H (low) Quarks as embedding type II; the Cabibbo cell 20.70° — no weight: the completed OBS.31 table gives 1.18 expected 1σ hits per random target, λ none (11-02).
-- **FLV.17** ★ S/H (~20%) The registered dictionary is a function of the phase walls b, c only (the corner Q₃); the a-readings are the disfavoured ones; the observer of the CP phase is Q₃ (Frob₃), not F (real only); the δ fork = which corner listens (cos δ = −√2/3 vs 0).
+- **FLV.17** ★ S/H (~20%) The registered dictionary is a function of the phase walls b, c only (the corner Q₃); the a-readings are the disfavoured ones; the roots ±e^{iγ} are heard at the two genera of listeners (quark γ at F, measured; lepton γ + π at Q₃, registered); lepton δ fork cos δ ∈ {−√2/3, +√2/3, 0}.
 - **FLV.11** — Status: hadron widths removed as evidence; cosmology = ΛCDM with constant Λ; the SM from F₂³.
 
 ### GRV_gravity.md — the gravity branch

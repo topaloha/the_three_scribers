@@ -181,7 +181,7 @@ The project description on claude.ai summarizes the May–June layer (beginning_
 - `checks/flv14_packages.py`: the three 13-block packages.
 - `checks/owed_ports_v1.py` (10 checks): OBS.30 (bnrclassfield H = K(u(F)) = G(√(εϖ)), Cl(G) = Z/2, h(H) = 1) and STP.30 (E₁₄ rank 2, G₁, G₂ saturated, BSD |Ш| = 1 with L″(1) halved).
 - `checks/bod25_halfturns.py` (12 checks): the half-turn structure of Γ₀(14)⁺ at the pentagon's vertices, H_F·H_P7·H_Q3·H_R = translation, the six pairwise products as (det, half-trace, disc/4), only Q₃·R native.
-- `checks/bod31_room_heard.py` (35 checks, 11-02): BOD.31 and the FLV.17 premises: the quarter-wave Fresnel factors, the half-disk with its amplitude and phase walls, X₀(14) = 14a1 branched at the D = −56 listeners, the Kronecker identities at F, cosh d(F, Q₃) = 4, the native flow on c, and the dead period test.
+- `checks/bod31_room_heard.py` (40 checks, 11-02): BOD.31 and the FLV.17 premises: the quarter-wave Fresnel factors, the half-disk with its amplitude and phase walls, X₀(14) = 14a1 branched at the D = −56 listeners, the Kronecker identities at F, cosh d(F, Q₃) = 4, the native flow on c, and the dead period test.
 - Still owed from the list below: BOD.23–26/28 (Ford domains of the other 12 reflective levels, the area table, the tail and covering laws), LNS.15–16, BOD.29, FLV.15, the 𝔭₃ action on the OBS.31 classes, and STP.33's local heights.
 
 **Owed (computed in part3, scripts not exported).** The part3 scripts s54–s85 and the preregistration files prereg_sNN.txt lived in the scratchpad of the claude.ai chat; they are not in this repository. Blocks resting on them, with the tool needed:

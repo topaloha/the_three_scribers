@@ -79,6 +79,7 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
   - Both modular symbols are real: {0, ∞} ↦ −1/6 and {−1/7, 1/2} ↦ −5/6 in units of the real period, and both minus parts are 0. The room's periods see the two distinctions as parallel.
   - IR = −1 − UV (the cuspidal group Z/6 and the Fricke sign), so the ratio 5 is 6 − 1, not s − p.
   - α is local to F; it is not a period of the room (BOD.31). [calc 11-02]
+- *(11-02, near-miss)* Twice the phase heard at Q₃, 2|arg g(Q₃)| = 95.6228° (2 cos arg g(Q₃) = 7 − 4√2), against the corpus's α_CKM = 180° − 22.5° − γ = 95.6255°. There is no identity (Δ = 0.0027°); it is a near-miss of the dense angle grammar, and α_CKM itself is in tension with data (FLV.05). [calc 11-02]
 - Open (not dead): equal side lengths on N = 34 (cosh² 18 = 18, 17 = 17) and N = 39 (13 = 13) — not explained by Ford pairings or polygon symmetry.
 
 **OBS — observers, reading, CP**
