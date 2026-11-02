@@ -85,6 +85,10 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
   - The 9 at level 14 is the unit-index arithmetic of the two flavour Eichler classes, not q² (BOD.31). [calc 11-02]
 - *(11-02, preregistered)* "The CP roots are selected by the CP tone". In the four gauges ψ(𝔭₃) = ±ϖ, ±iϖ of the weight-3 CM forms of level 56, every root number is +1 and every central and critical value is nonzero (BOD.31). [calc 11-02]
 - *(11-02, preregistered)* "L(lepton)/L(quark) = ε(q − √p)/(q + √p) is a family law" (exact at level 14 as ε·tan²(γ/2)). At (2, 5, 23), level 184, the ratio is (505√2 − 41)/713 = −ε(13 − 21√2)/(13 + 21√2), which involves 23·31. This is the second family test of 11-02 to fail the same way: the exact identities at 14 are level-14 arithmetic (cf. BOD.04). [calc 11-02]
+- *(11-02, preregistered, hash e08d0c27e16a7660)* "The genus contrast of the CP tone is ε⁻ᵏ in weight k".
+  - Motivation (post hoc). At weight 3, L(lepton)/L(quark) = (5√2 − 1)/7 = (ε³ − 1)/(ε³ + 1) = tanh(3 ln ε/2). So the partial values over the two genera differ by ε⁻³. At weight 1, Kronecker gives ε⁻¹ (L′(0, χ₂) = ln ε).
+  - Test. In weight 5 the gauges ψ(𝔭₃) = ±ϖ² are two rational CM forms, with a₃ = ∓10. Their ratio is exactly 5√2/6 at s = 1, 4 and 21√2/22 at s = 2, 3. The prediction was tanh(5 ln ε/2) = 0.9759, and no critical point gives it.
+  - Verdict: dead. The tanh form at weight 3 is the level-14 coincidence Tr ε³ = 14 = ps. [calc 11-02]
 - *(11-02, preregistered)* "The lepton 13-block is the interference of the two skies" (N11 move 1, two-sky form). The flavour and gravity JL vectors are orthogonal on the listeners, so the overlap is 0. The gravity periods have phases 45° + k·90°, and none of them is the registered γ + π (BOD.31). [calc 11-02]
 - *(11-02, preregistered)* "Quark moduli are amplitude quantities at F" (N11 move 3).
   - Grammar: u(F)^a (√2 − 1)^b (1/√14)^c with 1 ≤ a + b + c ≤ 4, which is 34 values.
