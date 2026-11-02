@@ -179,6 +179,17 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
     The indefinite avatars carry the listeners as CM points; the definite ones carry their channel values.
   - **(T modulo the standard edge argument) The flavour split is the type split of OBS.31.** A ramified embedding of Z₂[√−14] fixes a unique edge at 2. The type I image ±j ± k lies in O ∩ (1 + i)⁻¹O(1 + i), the Eichler order of the i-stable edge. The type II image (±7i ± k)/2 does not. So the four listeners split 2 + 2 by type, i.e. by genus, and the ratio 9 = ((2 + 1)/(2 − 1))² follows. Which genus is type I stays the gauge bit of OBS.31.
   - **Not a law (preregistered, DEAD 11-02).** At (2, 5, 23) the ratios are 9 : 1 : 5. The 9 at level 14 is the unit-index arithmetic (2 + 1)/(2 − 1) of the two flavour classes, not q².
+- **Overtones and the sky rule (T; `checks/bod31_overtones.py`).** These are the rational newforms of level 14 in weights 2–8.
+  - **The rule.** The χ-channel of a tone f is heard on the definite algebra ramified at ∞ and at those p ∈ {2, 7} with sign(a_p(f))·χ(𝔭_p) = +1. The root number is +1 exactly when there is one such p. This reproduces all 21 computed root numbers.
+  - **Silent tones.** A tone with equal signs at 2 and 7 (Fricke sign w₁₄ = +1) is silent at the listeners in every channel; the listeners are the Fricke fixed points.
+  - **Channel ratios** χ₀ : χ₂ : χ₄:
+    - weight 2 (14a, signs (−, +)): 1 : 9 : 9, with the genus channel heard by flavour;
+    - weight 6, same signs: 81 : 1 : 43;
+    - weight 6, opposite signs (+, −): the skies swap, so gravity hears the genus channel; χ₂ = 0 and χ₄/χ₀ = 7/11;
+    - weight 8, signs (+, −): χ₀ = 0 and χ₄/χ₂ = 1/62;
+    - weight 4 and the other weight-8 form: silent.
+  - (S) Which sky hears which distinction is decided by the tone's Atkin–Lehner signs. For the room's own tone, flavour hears the quark/lepton genus and gravity hears the UV/IR orientation.
+  - The preregistered odd-spin test was inapplicable. It said that at weights ≡ 0 mod 4 the type I listeners (⟂ i) fall silent in flavour, so χ₂/χ₀ = 1. But no rational odd-spin form puts χ₀ and χ₂ in the flavour sky with root number +1.
 - **The CP tone: the weight-3 CM forms of level 56 (T; `checks/bod31_cp_tone.py`).** The new part of S₃(56, χ₋₅₆) has four Galois orbits:
   - f₁ over Q(√2), CM by K, a₃ = ±2√2: the gauges ψ(𝔭₃) = ±ϖ, i.e. the quark root γ and the lepton root γ + π. This orbit carries the dictionary (OBS.26).
   - f₂ over Q(√7), CM by K, a₃ = ±2√7: the gauges ±iϖ, with phases γ ± 90°.

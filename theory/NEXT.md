@@ -122,7 +122,12 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
   - **Quantity:** the ratio of the χ₄- and χ₂-parts of L(½, f)L(½, f ⊗ χ₋₅₆) for the first Maass tones.
 - **Move 2, status (11-02).** Done at weight 2 for the room's own tone 14a: χ₀ : χ₂ : χ₄ = 1 : 9 : 9 (BOD.31). The reading (H ~70%) is that the genus channel is heard in the flavour algebra and the UV/IR channel in the gravity algebra.
   - **Upgraded to T (11-02, `checks/bod31_gross_points.py`).** The Gross points split by genus in flavour and into W₂-pairs in gravity, exactly as the L-values required.
-  - **Next tone.** The weight-3 CM form f₁ (level 56, the carrier of γ). Its channel values would tie the CP root to a specific sky.
+  - **Done 11-02.**
+    - The CP tone (BOD.31): every gauge is heard, and L(lepton)/L(quark) = ε·tan²(γ/2) at level 14 only.
+    - The overtones (weights 2–8): the sky rule.
+  - **Open.**
+    - The non-rational overtones (weight 8, field of degree 2).
+    - Whether the overtone ratios (81 : 1 : 43, 7/11, 1/62) carry anything physical. The default is no: they are class-set arithmetic.
 - **Move 3 (H ~5–10%).** Quark moduli on the amplitude wall. The Q₃ wall angles failed for λ and A (DEAD), and the only quark-modulus candidate, the Cabibbo cell 20.70° = 90° − gd a (FLV.16), involves a. Test with a frozen rule: "leptons hear the phase walls, quark moduli the amplitude wall a". Use a null over the readings of a of the same grammar.
 - **Move 1, status (11-02).** The transport F → Q₃ is a boost of rapidity arccosh 4 = 2.06 (tanh²(d/2) = 3/5). As a tilt of ν₃ it is O(1), so the 13 modulus is not a transport between the listeners. The modulus is read at F (the exit's aperture, sin θ_h = Im F) or on the wall c (1/(2 sinh c)), and only the phase needs Q₃. What remains of Move 1 is the operator that multiplies F's boost-type tilt −i tan θ₁₃ by the Q₃ root −e^{iγ}.
   - **Candidate operator (11-02): the tick on the flavour avatar.** On the two-class set of B_{7,∞} at level 2 (unit indices 2 and 1, BOD.31), detailed balance, row sums σ(3) = 4 and trace 4 + a₃(14a) = 2 force the Brandt matrix B(3) = [[0, 4], [2, 2]], with eigenvalues 4 and −2.
