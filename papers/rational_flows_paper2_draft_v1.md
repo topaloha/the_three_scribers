@@ -15,6 +15,21 @@ Consequences:
 
 E₀ lies on the modular curve X₀(2) at w = p/s, and the exchange p ↔ s is its Fricke involution, with fixed point the member (1, 1, 1), whose genus-two curve is the Bolza curve.
 
+## Notation
+
+| symbol | meaning |
+|---|---|
+| p, q, s | positive integers; the flow β(r) = −r(pr − q)(sr + q)/(psr² + q²) |
+| r₊ = q/p, r₋ = −q/s, z₀ = iq/√(ps) | attractors and poles; z₀² = r₊r₋ |
+| m = p + s, ρ = √(pm), K = Q(ρ) | the field of definition of the time-reversal lift |
+| w = p/s | the coordinate on X₀(2); j(E₀) = 64(4w + 1)³/w |
+| tan²δ = s/p, cos δ = √(p/m) ∈ K | the angle of the member; δ = γ = arctan√(7/2) for (2, 3, 7) |
+| f, g, d, σ | sheet exchange z₀²/r, time reversal, the deck of the step, complex conjugation |
+| E₀ | y² = x(x² − 4mx + 4sm) |
+| C, J | the genus-two curve y² = −r(pr − q)(sr + q)(psr² + q²) and its Jacobian |
+| μ | 2qs(m + ρ), the twist class of Theorem A |
+| F = Q(√ps) | the field fixed by the cyclic subgroup in Theorem B2 (not the point F = i/√14 of paper 1) |
+
 ## 1. The family
 
 **1.1 Definition.** Fix positive integers p, q, s. The Möbius map z(r) = (sr + q)/(q − pr) sends r₋ ↦ 0, r₊ ↦ ∞, 0 ↦ 1. Requiring that the Euler step r ↦ r + β(r) be z ↦ z² in this coordinate determines
@@ -125,3 +140,23 @@ Call a prime ℓ of class (1, 1) if (p(p + s)/ℓ) = (s(p + s)/ℓ) = 1. Let T(F
 - Theorem B: STP.35; check `checks/stp35_zi_locus_quartic.py`.
 - Proposition D: STP.28; check `checks/stp28_deck_is_ir_mirror.py`.
 - The family, the cover and the X₀(2) facts: STP.02–03, STP.28–29, STP.34–35; the CM and level data come from the part 3 transcript and are listed as owed checks in `theory/MAP.md` §5.
+
+## Appendix: verification counts (2026-11-02)
+
+| statement | test | result |
+|---|---|---|
+| Theorem A | charpoly(Frob_ℓ \| J) = (T² − e₁aT + ℓ)(T² − e₂aT + ℓ), all ℓ < 1200 split in K, 23 triples | 2101/2101 |
+| Corollary C | quartic-character form = half-angle form = observed sign, class (1, 1), 23 triples | 1593/1593 |
+| Theorem B1 | Gal(L) = C₄ and both Frobenius forms, 8 cases (a, b, q), ℓ < 900 | all rows |
+| §2.1 factors | j(E_ab) = j(−s/p); quartic classes of E_bc, E_ac | 9/9 triples |
+| Proposition D | d fixes r±, d(z₀) = z̄₀, det < 0, d∘g = R_γ (sympy, symbolic in p, q, s) | identities |
+| (2, 3, 7) | E₀ has j = 108000/49; the corpus model of E over Q(√2) is E₀^{(5+3√2)} ≡ E₀^{(3−√2)} = E₀^{(μ)} | by hand and PARI |
+
+## References (to verify before submission)
+
+- J.-P. Serre, J. Tate: canonical lifts of ordinary elliptic curves (Lubin–Serre–Tate).
+- J. W. S. Cassels, E. V. Flynn, *Prolegomena to a Middlebrow Arithmetic of Curves of Genus 2* (quotients of genus-two curves by involutions, Richelot).
+- K. S. Williams, R. H. Hardy and others: explicit cyclic quartic fields Q(√(A(D + B√D))).
+- B. H. Gross, D. Zagier; D. A. Cox, *Primes of the Form x² + ny²* (class fields of Q(√−14)).
+- J. Quer; E. González: Q-curves and abelian varieties of GL₂-type (for Theorem B).
+- The PARI/GP Development Group, PARI/GP 2.15+ (hyperellcharpoly, bnrclassfield, alginit).
