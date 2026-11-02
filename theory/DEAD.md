@@ -83,6 +83,8 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
   - The rule was frozen after level 14 gave 1 : 9 : 9 and before any other level was computed.
   - At (2, 5, 23), level 46, Cl(Q(√−46)) = Z/4 = ⟨𝔭₅⟩, and the newform 46a gives χ₀ : χ₂ : χ₄ = 9 : 1 : 5 (exact).
   - The 9 at level 14 is the unit-index arithmetic of the two flavour Eichler classes, not q² (BOD.31). [calc 11-02]
+- *(11-02, preregistered)* "The CP roots are selected by the CP tone". In the four gauges ψ(𝔭₃) = ±ϖ, ±iϖ of the weight-3 CM forms of level 56, every root number is +1 and every central and critical value is nonzero (BOD.31). [calc 11-02]
+- *(11-02, preregistered)* "L(lepton)/L(quark) = ε(q − √p)/(q + √p) is a family law" (exact at level 14 as ε·tan²(γ/2)). At (2, 5, 23), level 184, the ratio is (505√2 − 41)/713 = −ε(13 − 21√2)/(13 + 21√2), which involves 23·31. This is the second family test of 11-02 to fail the same way: the exact identities at 14 are level-14 arithmetic (cf. BOD.04). [calc 11-02]
 - *(11-02, near-miss)* Twice the phase heard at Q₃, 2|arg g(Q₃)| = 95.6228° (2 cos arg g(Q₃) = 7 − 4√2), against the corpus's α_CKM = 180° − 22.5° − γ = 95.6255°. There is no identity (Δ = 0.0027°); it is a near-miss of the dense angle grammar, and α_CKM itself is in tension with data (FLV.05). [calc 11-02]
 - Open (not dead): equal side lengths on N = 34 (cosh² 18 = 18, 17 = 17) and N = 39 (13 = 13) — not explained by Ford pairings or polygon symmetry.
 

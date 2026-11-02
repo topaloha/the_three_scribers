@@ -184,6 +184,7 @@ The project description on claude.ai summarizes the May–June layer (beginning_
 - `checks/bod31_room_heard.py` (40 checks, 11-02): BOD.31 and the FLV.17 premises: the quarter-wave Fresnel factors, the half-disk with its amplitude and phase walls, X₀(14) = 14a1 branched at the D = −56 listeners, the Kronecker identities at F, cosh d(F, Q₃) = 4, the native flow on c, and the dead period test.
 - `checks/bod31_tone_channels.py` (7 checks, ~1 min, 11-02): the channel values L(14a/K ⊗ χ, 1) = 1 : 9 : 9 with both abelian cross-checks, and the dead family law at level 46 (9 : 1 : 5).
 - `checks/bod31_gross_points.py` (6 checks, ~1 min, 11-02): the Gross points of D = −56 in the flavour and gravity orders. The flavour class alternates along the 𝔭₃-cycle and the gravity class is constant on consecutive pairs; unit indices are (2, 1) and (3, 3).
+- `checks/bod31_cp_tone.py` (9 checks, 11-02): the CP tone (weight-3 CM forms of level 56) in four gauges, the exact ratios at s = 2, the Q(√−7) root number (τ̄₇/√2)⁶, and the dead family law at level 184.
 - Still owed from the list below: BOD.23–26/28 (Ford domains of the other 12 reflective levels, the area table, the tail and covering laws), LNS.15–16, BOD.29, FLV.15, the 𝔭₃ action on the OBS.31 classes, and STP.33's local heights.
 
 **Owed (computed in part3, scripts not exported).** The part3 scripts s54–s85 and the preregistration files prereg_sNN.txt lived in the scratchpad of the claude.ai chat; they are not in this repository. Blocks resting on them, with the tool needed:

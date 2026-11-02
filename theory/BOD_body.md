@@ -179,5 +179,20 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
     The indefinite avatars carry the listeners as CM points; the definite ones carry their channel values.
   - **(T modulo the standard edge argument) The flavour split is the type split of OBS.31.** A ramified embedding of Z₂[√−14] fixes a unique edge at 2. The type I image ±j ± k lies in O ∩ (1 + i)⁻¹O(1 + i), the Eichler order of the i-stable edge. The type II image (±7i ± k)/2 does not. So the four listeners split 2 + 2 by type, i.e. by genus, and the ratio 9 = ((2 + 1)/(2 − 1))² follows. Which genus is type I stays the gauge bit of OBS.31.
   - **Not a law (preregistered, DEAD 11-02).** At (2, 5, 23) the ratios are 9 : 1 : 5. The 9 at level 14 is the unit-index arithmetic (2 + 1)/(2 − 1) of the two flavour classes, not q².
+- **The CP tone: the weight-3 CM forms of level 56 (T; `checks/bod31_cp_tone.py`).** The new part of S₃(56, χ₋₅₆) has four Galois orbits:
+  - f₁ over Q(√2), CM by K, a₃ = ±2√2: the gauges ψ(𝔭₃) = ±ϖ, i.e. the quark root γ and the lepton root γ + π. This orbit carries the dictionary (OBS.26).
+  - f₂ over Q(√7), CM by K, a₃ = ±2√7: the gauges ±iϖ, with phases γ ± 90°.
+  - An orbit with CM by Q(√−7), whose root number is (9 ∓ 5√−7)/16 = (τ̄₇/√2)⁶, with τ₇ the Frobenius of the step over F₂ (STP.08).
+  - A non-CM orbit of degree 8.
+
+  Results:
+  - All four K-gauges have root number +1 and nonzero values, so the CP roots are not selected by vanishing (preregistered; DEAD 11-02).
+  - Exact relations at the critical point s = 2 (to 96 digits):
+    - L(lepton)/L(quark) = (5√2 − 1)/7 = ε·(3 − √2)/(3 + √2) = ε·tan²(γ/2);
+    - L(γ + 90°)·L(γ − 90°)/(L(quark)·L(lepton)) = 1/(3√2);
+    - L(γ + 90°)/L(γ − 90°) = √2(5 − √7)/6.
+
+    The dictionary orbit is the louder one; this is a weak fact (p ≈ 1/2).
+  - Not a family law (preregistered; DEAD 11-02): at (2, 5, 23), level 184, the quark/lepton ratio is (505√2 − 41)/713, which involves 23·31, not ε(5 − √2)/(5 + √2).
 - **Dead (preregistered).** The period lattice of X₀(14) does not see α. Both diagonals are real: {0, ∞} ↦ −1/6 and {−1/7, 1/2} ↦ −5/6 in units of the real period, and the minus parts vanish. The 5 is 6 − 1 (the cuspidal group Z/6 and the Fricke sign), not s − p (DEAD 11-02).
 - (S) This makes the room of BOD.30 concrete: an exit at the centre, three walls that return the UV–IR distinction as a magnitude, two walls that return it as a phase, and four listeners at the branch points. Who reads the dictionary is FLV.17. [calc 11-02]
