@@ -89,14 +89,14 @@ The ladder s ∈ {3, 7, 11} lands on gravity, flavour, space (matching the assig
 |---|---|---|---|---|
 | F itself | α, γ, θ₁₂ (Frobenius at 3, residue) | — | — | ? |
 | (F, φ) | d = ½ log(15 + 4√14), gd = arctan√7 | 45° (I) / 90° (II) | φ not seen | φ not seen |
-| (F, i) | d = ½ ln 14 | 90° (I) / 20.70° (II) | cos = (1, 2, 3)/√14 | ? |
+| (F, i) | d = ½ ln 14 | 90° (I) / 20.70° (II) | cos = (1, 2, 3)/√14 | cosh d = √14/2 = tan γ |
 | (φ, i) | min x = 6 at [10, 6, 1]: cosh d = 3/√7, e^d = (3 + √2)/√7, gd = 90° − γ | 90° | φ not seen | φ not seen |
-| (F, −8) | x = 32 at i/√2: d = ½ ln 7, gd = arcsin(3/4) = 48.59° | cos² ∈ {0, 7/16}: 90°, 48.59° (both types) | cos² ∈ {1, 4, 9, 16, 25}/28 | ? |
+| (F, −8) | x = 32 at i/√2: d = ½ ln 7, gd = arcsin(3/4) = 48.59° | cos² ∈ {0, 7/16}: 90°, 48.59° (both types) | cos² ∈ {1, 4, 9, 16, 25}/28 | cosh d = √7/2 |
 | (F, −28) | x = 42 at i/√7: d = ½ ln 2, gd = arcsin(1/3) = 19.47° | 45° (I) / 69.30° (II) | not seen | not seen |
-| (F, −3) | — | not seen | cos² ∈ {0, 2/21, 8/21, 6/7} | ? |
+| (F, −3) | — | not seen | cos² ∈ {0, 2/21, 8/21, 6/7} | not seen |
 | (φ, −8), (φ, −28) | x = 8: e^d = (4 + √2)/√14, gd = 20.70°; x = 18: e^d = (1 + 2√2)²/7, gd = 2 arcsin(1/3) | — | not seen | not seen |
 
-  *(T, calc 11-02, `checks/obs31_table.py`; the X¹⁴ cells still need an indefinite enumeration.)*
+  *(T, calc 11-02, `checks/obs31_table.py`, `checks/obs31_x14.py`.)* X¹⁴ is B = (−14, 3) with a PARI maximal order (disc 14²·…, ramified at 2 and 7). Minimal pairings over a box of radius 8 are stable from radius 4: (F, i) has cosh d = √14/2 = tan γ = √(s/p); (F, −8) has cosh d = √7/2. Two distinct F-points on X¹⁴ have cosh d = 3/2, i.e. e^d = φ² (golden ratio — the prime 5, outside the alphabet; an arithmetic fact, no reading). Q(√−3) and Q(√−7) do not embed (0 elements of norm 3 or 7), as predicted.
   - Along the UV axis the CM points i/√7, i/√2, i (D = −28, −8, −4) lie at d = ½ ln p, ½ ln s, ½ ln ps from F. These are the body points whose sky algebras are flavour (OBS.01).
   - The minimal hearing distances from φ all have e^d in Q(√2)·{√7, √14}. Their Gudermannians are 90° − γ, the type-II angle 20.70°, and 2 arcsin(1/3).
   - The only coincidence between vision and hearing is (F, −8), where gd(½ ln 7) = arcsin(3/4) equals the flavour angle.
