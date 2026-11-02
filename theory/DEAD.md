@@ -109,6 +109,9 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
 - τ = F as the vacuum of the level-7 modular model (χ² ≈ 84; z₀: 2320; i√2: 1297; i√7: 372). [picture 2Ω.131]
 - From the wide view: 45° for (F, φ) and cos² = 7/8 for (F, i) in flavour as simultaneous readings (they are two embedding types linked by a tick); the Doppler 1/√14 as a Jacquet–Langlands pair body ↔ gravity (x = 30 vs x = 4); the IR axis as an element of a definite sector (no square-discriminant elements in a division algebra). [wide_view_v1 §7]
 
+- *(11-02)* θ₁₃ and δ from a charged-lepton correction, U = R₁₂(θ_e, φ)†·R₂₃(45°)·R₁₂(θ₁₂^ν). Fixing s₁₂² = 25/81 and s₁₃² = 25/1134 forces sin θ_e = sin θ₁₂/√7 and s₂₃² = 0.4887 (not 45°). For every natural neutrino angle the phase misses γ + π = 241.87°: TBM gives 263.27°, θ₁₂ itself 273.61°, the golden ratio 287.34°, hexagonal 299.37°, 90° − γ or α/2 313.87°, γ/2 292.72°, arctan(1/2) 328.77°, arccos(3/√14) 253.10° (or the mirror 360° − δ). Hitting 241.87° needs θ₁₂^ν = 38.170° (sin² = 0.38192), which is not an angle of the theory. [calc 11-02]
+- *(11-02)* "θ₁₃ = the tilt of the IR distinction seen from the second focus i": at i the chord {1/2, −1/7} is far from a diameter; its weight on i's focus axis is 169/419 = 0.40, not a small tilt. Moving the observer along the UV axis (F → i) tilts the focus axis toward the crossing axis only, so it gives no U_e3. Any second observer close enough to F to give |κ| ≈ 0.15 (hyperbolic distance ≲ 0.3) would have to be a special point near F, and there is none: the nearest vertices of K are ≥ 0.88 away. [calc 11-02]
+
 **GRV** — nothing new.
 
 **MTH — method**
