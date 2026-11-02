@@ -77,8 +77,14 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
   - the selector k = 3.
   New numbers can still come from these places; each needs its own mast.
 
+## N3b. Why θ₁₃ = 0 at leading order, and where a real θ₁₃ must come from (S, 11-02)
+
+- Every element of PSL₂(R), seen from F, is a rotation about the focus axis times a boost along a tangent direction. On the Bloch sphere a boost is an *imaginary* tilt of the focus axis. So no construction built from Γ₀(14)⁺*, the cusps, the bisectors or the Fricke mirror can tilt ν₃ by a real angle. This explains θ₁₃ = 0 at leading order (FLV.12) and kills every planar candidate.
+- A real θ₁₃ needs a genuine 3D rotation, i.e. the stabilizer SU(2) of a point of H³ under the Bianchi group of K. The natural place is the body B̂i(14) (BOD.06). The next test: transport the leading-order frame between two body vertices with a preregistered pair, and freeze the rule before computing. The old "q35 → v₆" attempt (DEAD) gave |U_e3|² = 0.006.
+
 ## N8. Publication
 
+- **Paper 2 drafted (11-02):** `papers/rational_flows_paper2_draft_v1.md` — Theorems A (half-angle twist), B1/B2 (cyclic quartic / Hilbert over Q(√ps)), Corollary C (sign law), Proposition D (deck = IR mirror).
 - **Paper 1, pure mathematics:** "The RG step is squaring: one quadrilateral of level 14".
   - Blocks: STP.02–04, STP.08, STP.28–30; BOD.01, BOD.23, BOD.25, BOD.27–28; OBS.30–31.
   - Start from `papers/rg_step_squaring_outline_v6.md` and `THEORY.md` §1.1.
