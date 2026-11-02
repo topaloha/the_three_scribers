@@ -180,7 +180,8 @@ The project description on claude.ai summarizes the May–June layer (beginning_
 - `checks/stp28_deck_is_ir_mirror.py`: the deck of the step as the IR mirror.
 - `checks/flv14_packages.py`: the three 13-block packages.
 - `checks/owed_ports_v1.py` (10 checks): OBS.30 (bnrclassfield H = K(u(F)) = G(√(εϖ)), Cl(G) = Z/2, h(H) = 1) and STP.30 (E₁₄ rank 2, G₁, G₂ saturated, BSD |Ш| = 1 with L″(1) halved).
-- Still owed from the list below: BOD.23–26/28 (Ford domains), LNS.15–16, BOD.29, FLV.15, the 𝔭₃ action on the OBS.31 classes, and STP.33's local heights.
+- `checks/bod25_halfturns.py` (12 checks): the half-turn structure of Γ₀(14)⁺ at the pentagon's vertices, H_F·H_P7·H_Q3·H_R = translation, the six pairwise products as (det, half-trace, disc/4), only Q₃·R native.
+- Still owed from the list below: BOD.23–26/28 (Ford domains of the other 12 reflective levels, the area table, the tail and covering laws), LNS.15–16, BOD.29, FLV.15, the 𝔭₃ action on the OBS.31 classes, and STP.33's local heights.
 
 **Owed (computed in part3, scripts not exported).** The part3 scripts s54–s85 and the preregistration files prereg_sNN.txt lived in the scratchpad of the claude.ai chat; they are not in this repository. Blocks resting on them, with the tool needed:
 - STP.33–STP.36 (the elliptic layer, PARI throughout):
