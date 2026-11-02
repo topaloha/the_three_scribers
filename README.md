@@ -29,6 +29,13 @@ Everything scale-free about the flow is a function of one angle, γ = arctan√(
 
 The flow's symmetries — sheet exchange, time reversal and their product — are the three matchings of the four cusps, that is, the Atkin–Lehner group. Time reversal and the CP tick differ only by the one bit that each squaring step forgets. Four quaternion algebras are the four "observers" of this structure, sharing one time tree at the prime 3.
 
+**Heard from inside** (2026-11-02, `theory/BOD_body.md` BOD.31):
+- The four observers are the four Jacquet–Langlands avatars of X₀(14)'s own newform 14a.
+- In the coordinate g = u⁴ the room is a half-disk. Three walls return the UV/IR distinction as a magnitude and two return it as a phase.
+- The listeners are the four Heegner points of discriminant −56.
+- The flavour sky (B_{7,∞}) hears their genus, which is the quark root γ against the lepton root γ + π. The gravity sky (B_{2,∞}) hears their UV/IR orientation.
+- The room's tone is heard in the three listener channels in the exact ratio 1 : 9 : 9.
+
 **The bet (a hypothesis).** The observer at F sees the mixing angles and CP phases of the Standard Model:
 
 | quantity | theory | data (2026-11) | pull | decisive test |
@@ -40,6 +47,8 @@ The flow's symmetries — sheet exchange, time reversal and their product — ar
 | θ₂₃ | 45° | data sets split on the octant | +1.8σ … −4.1σ | DUNE / Hyper-K |
 | α (CKM) | 95.63° | HFLAV 84.1 (+3.7/−3.0) | **+3.1σ** | Belle II (0.6°) |
 | Koide (A, δ) | (√2, 2/9) | m_τ = 1776.969 predicted vs 1776.93 ± 0.09 MeV | +0.4σ | m_τ precision |
+
+The lepton phase is the root heard at the phase corner Q₃. The δ fork is three-valued: cos δ = −√2/3 (registered), +√2/3 (the quark-side root) or 0 (pure geometry); see `theory/FLV_flavour.md` FLV.17.
 
 With the dictionary fixed in advance, the combined significance is about 3σ — enough to take seriously, not a discovery. The mathematics (T) stands independently of the data. The dictionary (H) will be decided within about ten years. The kill thresholds are listed in `theory/THEORY.md` §4.
 
@@ -69,7 +78,7 @@ python3 checks/v12_identities.py        # 42 checks, under a minute
 python3 checks/pure_theory_checks.py    # 245 checks, a few minutes
 ```
 
-Both pass in full as of 2026-11-02.
+Both pass in full as of 2026-11-02. The 2026-11-02 results have their own scripts: `checks/bod31_*.py`, `checks/grv17_step_channels.py`, `checks/stp3[4-6]_*.py` and others, listed in `theory/MAP.md` §5.
 
 ## Layout
 

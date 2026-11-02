@@ -133,6 +133,7 @@ Call a prime ℓ of class (1, 1) if (p(p + s)/ℓ) = (s(p + s)/ℓ) = 1. Let T(F
 1. The 2-part of the conductor of J has no law yet (exponents 13, 12, 8, 11, 13, 12, 11, 10, 13, 12, 6 along the ladder (k, 2k − 1, 4k − 1), k = 2…12).
 2. BSD for J at the rung (3, 5, 11): the L-function was out of reach.
 3. Is there a modular parametrization of the whole (Z/2)³-cover — the six special points as a level structure — that explains why the three quadratic subfields of the biquadratic field Q(√p, √s) carry the three lifts of V₄?
+4. *(Remark, 2026-11-02; `checks/bod31_cp_tone.py`.)* The half-angle pair of Corollary A′ has a modular shadow. The two Galois-conjugate weight-3 CM newforms of level 56 over Q(√2) carry the quark phase γ (a₃ = 2√2) and the lepton phase γ + π (a₃ = −2√2). At (2, 3, 7) their critical values satisfy L(lepton, 2)/L(quark, 2) = (5√2 − 1)/7 = ε·tan²(γ/2) exactly, with ε = 1 + √2. The analogue at (2, 5, 23) (level 184) is (505√2 − 41)/713 = −ε(13 − 21√2)/(13 + 21√2), not ε·tan²(γ/2) of that member. So the identity is level-specific, and how it relates to the twist 2qs(m + √(pm)) of Theorem A is open.
 
 ## Sources in the repository
 
