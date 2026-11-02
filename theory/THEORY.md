@@ -413,7 +413,7 @@ Closed: input → (2, 3, 7) → body → one quadrilateral → observers → ang
 - `theory/DEAD.md` — the dead, by domain, with the errata to the corpus.
 - `theory/MAP.md` — where everything came from: ID tables, sources of v12, old path → new path, the project-description formulas, owed checks.
 - `theory/NEXT.md` — directions and the next moves (not results).
-- `checks/` — `pure_theory_checks.py` (v11: 245 checks, all T blocks of v11, 0 failed on 2026-11-02; python3 with sympy, mpmath, numpy, scipy, cypari2), `v12_identities.py` (42 checks of the v12 identities, 0 failed), plus `beast_checks_v1.py`, `sigma_lab_v1.py`, `zerkalo_v1.py`.
+- `checks/` — `pure_theory_checks.py` (v11: 245 checks, all T blocks of v11, 0 failed on 2026-11-02; python3 with sympy, mpmath, numpy, scipy, cypari2), `v12_identities.py` (42 checks of the v12 identities, 0 failed), `stp36_half_angle_twist.py` (the STP.36 theorem: 742 split primes and 447 sign-law rows on 13 triples, ~1 min), plus `beast_checks_v1.py`, `sigma_lab_v1.py`, `zerkalo_v1.py`.
 - `papers/` — the English preprints and notes (outline v6, cm flows v2, four CP phases v3, flavour kaleidoscope v3, reflective forms, three tones, Taylor towers).
 - `archive/` — everything superseded or historical, unchanged (index: `archive/README.md`).
 
