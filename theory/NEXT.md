@@ -38,7 +38,9 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 - **Move.** Preregister (hash) a prediction of |g₂/g₁| and its phase from the two-foci geometry before refitting. Candidates: e^{−d(i,F)} = 1/√14 = 0.267; the phase 2π/3 as colour. Then refit with the latest NuFIT and count the look-elsewhere factor over the candidates.
 - **Kill.** No candidate within the fit's 1σ ellipse; or the fit degrades with new data.
 
-## N4. CPT as the deck of the step (H ~5–10%)
+## N4. CPT as the deck of the step (H ~5–10%; operator found 11-02)
+
+- **Done (T, STP.28):** σ∘d is the mirror in the IR axis and R_γ = d∘g is the product of the IR mirror and the Q(√2)-bisector mirror. One step reads cos α but not the orientation (the sign of the CP phase). Remaining: an observable that would differ if the forgotten bit were a different mirror.
 
 - **What is known (T).** R_γ = d∘g. One step cannot tell time reversal from the CP tick; the forgotten bit per tick (ln 2) is the d-orbit (`THEORY.md` §1.5).
 - **Quantity.**
