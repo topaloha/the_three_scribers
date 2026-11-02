@@ -50,6 +50,18 @@ the letter angle θ was chosen arbitrarily in the corpus. (S) O5 = G₂ times th
 
 **GRV.12 (T; S) The conformal mode is the isospin flow.** 14a1 on the lenses is +1 on one quartet and −1 on the other; on T₈ the sum over the 8 edges at each vertex is 4 − 4 = 0 (a harmonic Steinberg cochain); on the Čerednik–Drinfeld graph of X¹⁴ at 7 — H¹, a circulation around the cycle. Tick: G = (1 − 3)/4 = −½ (the trace is negative, the gravitons G = ¼ ∓ 1/36 positive — the DeWitt sign pattern). Without the loop it would be G = −1: the colour axis holds a gap, **|G| = ½ — one bit per tick**; in the unitary (Szegedy) version the quasi-energy is arccos(−½) = 2π/3. Ollivier / Lin–Lu–Yau curvature of the (q + 1)-regular tree with couplings J = 1 + j (Gubser et al. 1612.09580): κ₀ = 2(1 − q)/(1 + q), δκ = ((q − 3)/(2(q + 1)²))□j — zero exactly at q = 3 (the tree of time); T₃: −1/18, T₈: +1/32. G_conf(q) = (1 − q)/(1 + q): κ₀ = 2G_conf, 1 + 2G_conf = (3 − q)/(q + 1) — the Ollivier zero and the phase 2π/3 are one condition; on T₈ δκ/j = (3 − s)/(s + 1) = −½ ⟺ s = 2q + 1 ⟺ (p = 2) q² = p + s. (S/H ~5%) The price of existence: keeping a form costs ln 2 per tick (Landauer). [BST.06; vision_dna §5]
 
+
+**GRV.17 (T; S) The channel of the step in the two skies.** *(new 11-02; the sky rule of BOD.31; `checks/grv17_step_channels.py`)* This is the channel of GRV.10 (the mean of Ad over the norm-2 elements of an order), computed in both definite avatars of 14a.
+- **Flavour, B_{7,∞}.** In the maximal order the channel is −(1/6)P_i, as in GRV.11. In the level-2 Eichler order of the i-class, the step is the ±90° rotation about i and the mean is P_i.
+- **Gravity, B_{2,∞}.**
+  - In the Hurwitz order the 24 norm-2 elements average to 0. This fits S₄(Γ₀(2)) = 0: there is no spin-1 tone at level 2.
+  - The level-7 Eichler orders of the gravity avatar contain no norm-2 element at all (checked exhaustively). So the step carries one gravity class to the other: it is the UV/IR exchange W₂ of BOD.31, a pure bit flip whose diagonal channel is 0 (G₀ = 1, G₂ = 0).
+  - The tick (norm 3) averages to the projection onto the class's Z/3 axis.
+- **(S) Reading.** The sky rule assigns the UV/IR distinction, and with it the RG step, to gravity. Read there, the step is an exact exchange of the two UV/IR orientations, not a damped channel. The damping G = −1/6 of GRV.11 belongs to the flavour sky.
+  - So GRV.10's identification "O1, O2, O4, O5 are one channel" mixes the two skies.
+  - Within gravity the step has no diagonal second moment. A kinetic coefficient would have to come from the two-step exchange or from the tick.
+  - (H, low) O5 is to be read off the gravity tick P_ω, not off −1/6.
+- This answers GRV.14's "next: the layers at 2 (Hurwitz)": the diagonal channel is zero and the step is an exchange.
 ---
 
 ## 3. The core of the action and what is open

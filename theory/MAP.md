@@ -186,6 +186,7 @@ The project description on claude.ai summarizes the May–June layer (beginning_
 - `checks/bod31_gross_points.py` (6 checks, ~1 min, 11-02): the Gross points of D = −56 in the flavour and gravity orders. The flavour class alternates along the 𝔭₃-cycle and the gravity class is constant on consecutive pairs; unit indices are (2, 1) and (3, 3).
 - `checks/bod31_cp_tone.py` (9 checks, 11-02): the CP tone (weight-3 CM forms of level 56) in four gauges, the exact ratios at s = 2, the Q(√−7) root number (τ̄₇/√2)⁶, and the dead family law at level 184.
 - `checks/bod31_overtones.py` (6 checks, a few minutes, 11-02): the sky rule for all 21 channels of the rational level-14 newforms in weights 2–8, the exact overtone ratios (81 : 1 : 43, 7/11, 1/62), and the silent tones.
+- `checks/grv17_step_channels.py` (7 checks, 11-02): the step's channel in the flavour orders (−1/6 P_i; P_i in the Eichler order) and in the gravity orders (0 in Hurwitz; no step element in the level-7 Eichler orders; the tick projects onto the Z/3 axis).
 - Still owed from the list below: BOD.23–26/28 (Ford domains of the other 12 reflective levels, the area table, the tail and covering laws), LNS.15–16, BOD.29, FLV.15, the 𝔭₃ action on the OBS.31 classes, and STP.33's local heights.
 
 **Owed (computed in part3, scripts not exported).** The part3 scripts s54–s85 and the preregistration files prereg_sNN.txt lived in the scratchpad of the claude.ai chat; they are not in this repository. Blocks resting on them, with the tool needed:
