@@ -90,8 +90,17 @@ The ladder s ∈ {3, 7, 11} lands on gravity, flavour, space (matching the assig
 | F itself | α, γ, θ₁₂ (Frobenius at 3, residue) | — | — | ? |
 | (F, φ) | d = ½ log(15 + 4√14), gd = arctan√7 | 45° (I) / 90° (II) | φ not seen | φ not seen |
 | (F, i) | d = ½ ln 14 | 90° (I) / 20.70° (II) | cos = (1, 2, 3)/√14 | ? |
-| (φ, i) | ? (minimal distance) | 90° | φ not seen | φ not seen |
-| (F, −8), (F, −28) | ? | ? | ? | ? |
+| (φ, i) | min x = 6 at [10, 6, 1]: cosh d = 3/√7, e^d = (3 + √2)/√7, gd = 90° − γ | 90° | φ not seen | φ not seen |
+| (F, −8) | x = 32 at i/√2: d = ½ ln 7, gd = arcsin(3/4) = 48.59° | cos² ∈ {0, 7/16}: 90°, 48.59° (both types) | cos² ∈ {1, 4, 9, 16, 25}/28 | ? |
+| (F, −28) | x = 42 at i/√7: d = ½ ln 2, gd = arcsin(1/3) = 19.47° | 45° (I) / 69.30° (II) | not seen | not seen |
+| (F, −3) | — | not seen | cos² ∈ {0, 2/21, 8/21, 6/7} | ? |
+| (φ, −8), (φ, −28) | x = 8: e^d = (4 + √2)/√14, gd = 20.70°; x = 18: e^d = (1 + 2√2)²/7, gd = 2 arcsin(1/3) | — | not seen | not seen |
+
+  *(T, calc 11-02, `checks/obs31_table.py`; the X¹⁴ cells still need an indefinite enumeration.)*
+  - Along the UV axis the CM points i/√7, i/√2, i (D = −28, −8, −4) lie at d = ½ ln p, ½ ln s, ½ ln ps from F. These are the body points whose sky algebras are flavour (OBS.01).
+  - The minimal hearing distances from φ all have e^d in Q(√2)·{√7, √14}. Their Gudermannians are 90° − γ, the type-II angle 20.70°, and 2 arcsin(1/3).
+  - The only coincidence between vision and hearing is (F, −8), where gd(½ ln 7) = arcsin(3/4) equals the flavour angle.
+  - Look-elsewhere for the CKM moduli (R3): the 24 distinct angles of the completed table, with their sums, differences and halves, give 885 values. A random target in [5°, 25°] has on average 1.18 of them within 1σ of λ's angle (13.003 ± 0.039°), and λ itself has none. The nearest is the Cabibbo cell θ₁₂ − 20.70° at +1.04σ (FLV.16). **The table carries no weight for λ without a derived rule.**
 
 [wide_view_v1 §3–4; part3 it.54 preamble]
 
