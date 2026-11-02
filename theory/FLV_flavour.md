@@ -81,7 +81,19 @@ Read after `THEORY.md`. Labels T/S/H(%). Dead: `DEAD.md`.
 - γ: 61.874° → −0.36σ (LHCb), −1.62σ (HFLAV), −1.89σ (BESIII+LHCb); 69.295° (the side a) → +2.50, +1.07, −0.40; 70.53° (b²) → +3.0 (LHCb), +1.5 (HFLAV), −0.15 (BESIII+LHCb); step 7.4°, i.e. 2.7–2.9σ now. Future: Belle II ~1–2° on UT angles at 50 ab⁻¹ (arXiv:2401.08250, Physics Book) → 3.7–7.4σ between γ₂ and γ₁; LHCb Upgrade I 1.5° → 5σ, Upgrade II 0.3° → 25σ (these two LHCb numbers are from the corpus, not rechecked); 69.30° vs 70.53° needs σ ≲ 0.4° (Upgrade II → 4σ). If the centre stays at 66.4° with σ = 1°, the candidates sit at 4.5σ and 2.9σ. Look-elsewhere for "γ is one of the family angles": factor 3 (BOD.23); the phase lattice θ(m, n) = 2 arctan[(√2 − 1)^m((3 − √2)/√7)^n], |m|, |n| ≤ 3, covers 49%, 79%, 100% of (0°, 180°) with ±2σ windows at σ = 0.5°, 1°, 2.7° (null 42%, 67%, 95%): **coincidences of angles with lattice points carry no weight.**
 - β = 22.5°: −0.30σ (HFLAV 22.63); sin 2β = 0.7071 vs 0.710 ± 0.011: −0.26σ; nearest family member 17.63° at 10.8σ.
 - α = 180° − β − γ: 95.63° → +3.12σ (HFLAV 84.1), +0.15σ (UTfit), +0.67σ (Belle II ρρ); for γ₁, 88.2° → +1.11, −1.42, −0.94. Belle II promises φ₂ to 0.6° at 50 ab⁻¹ (arXiv:2503.24155).
-- Δm²₂₁/Δm²₃₁ (neutrino Koide, FLV.08): +2.0σ. (S) The tests that are outside the lattice and decide: α (now +3.1σ against HFLAV) and the JUNO θ₁₂; the three independent decisive tests within ~10 years: θ₁₂ (JUNO, 11σ), θ₂₃ octant (DUNE ~11σ), γ (5–7σ). [part3 it.55b–60; picture 2Ω.132e]
+- Δm²₂₁/Δm²₃₁ (neutrino Koide, FLV.08): +2.0σ.
+- **(T as matrices, 11-02; `checks/flv14_packages.py`) The three coherent packages of the 13-block.** All share sin²θ₁₃ = 25/1134 and θ₂₃ = 45°:
+
+| package | 13-block | sin²θ₁₂ | δ | J |
+|---|---|---|---|---|
+| A-real | real rotation about the crossing axis, sin = 5/(9√14) | 25/81 = 0.3086 | 270° | −0.0335 |
+| A-complex (registered, R3) | the same plus the quadrupole phase Δ = γ − π/2 | 25/81 | 241.87° | −0.0296 |
+| C-real | real rotation about the vacuum axis, sin = (s − p)/(2ps) = 5/28 | 350/1109 = 0.3156 | 270° | −0.0337 |
+
+  - A real rotation of F's sky (the only kind the body geometry supplies, OBS.01, `NEXT.md` N3b) forces μτ reflection, so θ₂₃ = 45° and |sin δ| = 1. Only the registered package needs the unexplained complex phase.
+  - JUNO at six years separates A from C at 4.3σ (σ = 0.0016). DUNE/HK separate 241.87° from 270°.
+  - So the two experiments read the 13-block jointly. If θ₁₂ comes out at 0.3156, δ must be 270°. If it comes out at 25/81, δ decides between the real and the complex mechanism.
+  - Today: JUNO 207 d gives A +0.8σ, C +1.9σ. (S) The tests that are outside the lattice and decide: α (now +3.1σ against HFLAV) and the JUNO θ₁₂; the three independent decisive tests within ~10 years: θ₁₂ (JUNO, 11σ), θ₂₃ octant (DUNE ~11σ), γ (5–7σ). [part3 it.55b–60; picture 2Ω.132e]
 
 **FLV.07 (T) 0νββ as a function of Σm_ν.** The scale is not predicted (EPI.20). At sin²θ₁₂ = 25/81, sin²θ₁₃ = 25/1134, δ = γ + π, Majorana α₂₁ = arctan(4/3), α₃₁ = ½arccos(−5/27), Δm²₂₁ = 7.49·10⁻⁵, Δm²₃₁ = 2.513·10⁻³ eV² (NH):
 

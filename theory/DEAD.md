@@ -115,6 +115,8 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
 - *(11-02)* PMNS from the canonical gravity frame at F. Gravity sees F as u_F = (1, 2, 3)/√14; the only norm-3 colour axis orthogonal to it is (1, 1, −1)/√3, and their product is (−5, 4, −1)/√42. Against the scribe axes i, j, k this gives |U|² rows (1, 4, 9)/14, (1, 1, 1)/3 (trimaximal) and (25, 16, 1)/42. The best assignment puts the smallest entry at U_e3: sin²θ₁₃ = 1/42 (+3.3σ), with sin²θ₁₂ = 16/41 or 14/41 (≥ 6σ). No fit. [calc 11-02]
 - *(11-02)* θ₁₃ as a real arithmetic tilt of F's sky (OBS.01: the order O_K + O_K·j in (−14, −14)). For u = x + y√−14 + (z + w√−14)j of norm N = x² + 14y² + 14z² + 196w², the focus axis acquires UV component U_e3 = 28(yz − xw)/N. Norms built from {2, 3, 7} give U_e3 ∈ {0, 1, 28/32, …}. The value 0.148 needs N ≈ 189–197 (nearest 28/197, −2.8σ, with the prime 197). No natural element. [calc 11-02]
 
+- *(11-02)* θ₁₃ from distinctions through F that end at Bianchi cusps c√−14 (geodesics in H³ through F with ends in K). These tilt the focus axis toward UV by sin = (y² − 1)/(y² + 1), y = 14c: 3/5 for c = 1/7 (the 𝔭₇-class), 24/25 for c = 1/2 (𝔭₂). No natural c gives a small tilt, and all such tilts are real (the δ = 270° branch). [calc 11-02]
+
 **GRV** — nothing new.
 
 **MTH — method**
