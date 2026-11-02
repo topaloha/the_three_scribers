@@ -85,6 +85,12 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
   - The 9 at level 14 is the unit-index arithmetic of the two flavour Eichler classes, not q² (BOD.31). [calc 11-02]
 - *(11-02, preregistered)* "The CP roots are selected by the CP tone". In the four gauges ψ(𝔭₃) = ±ϖ, ±iϖ of the weight-3 CM forms of level 56, every root number is +1 and every central and critical value is nonzero (BOD.31). [calc 11-02]
 - *(11-02, preregistered)* "L(lepton)/L(quark) = ε(q − √p)/(q + √p) is a family law" (exact at level 14 as ε·tan²(γ/2)). At (2, 5, 23), level 184, the ratio is (505√2 − 41)/713 = −ε(13 − 21√2)/(13 + 21√2), which involves 23·31. This is the second family test of 11-02 to fail the same way: the exact identities at 14 are level-14 arithmetic (cf. BOD.04). [calc 11-02]
+- *(11-02, preregistered)* "The lepton 13-block is the interference of the two skies" (N11 move 1, two-sky form). The flavour and gravity JL vectors are orthogonal on the listeners, so the overlap is 0. The gravity periods have phases 45° + k·90°, and none of them is the registered γ + π (BOD.31). [calc 11-02]
+- *(11-02, preregistered)* "Quark moduli are amplitude quantities at F" (N11 move 3).
+  - Grammar: u(F)^a (√2 − 1)^b (1/√14)^c with 1 ≤ a + b + c ≤ 4, which is 34 values.
+  - 1σ hits: λ 0; |V_cb| 1 (u(F)³/√14 = 0.0400 against 0.0411 ± 0.0012); |V_ub| lies outside the range.
+  - Expected: 0.47 from the log-density, 0.79 from the shuffle null, with P(≥ 1) = 0.56.
+  - No weight. [calc 11-02]
 - *(11-02, near-miss)* Twice the phase heard at Q₃, 2|arg g(Q₃)| = 95.6228° (2 cos arg g(Q₃) = 7 − 4√2), against the corpus's α_CKM = 180° − 22.5° − γ = 95.6255°. There is no identity (Δ = 0.0027°); it is a near-miss of the dense angle grammar, and α_CKM itself is in tension with data (FLV.05). [calc 11-02]
 - Open (not dead): equal side lengths on N = 34 (cosh² 18 = 18, 17 = 17) and N = 39 (13 = 13) — not explained by Ford pairings or polygon symmetry.
 

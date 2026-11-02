@@ -179,6 +179,12 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
     The indefinite avatars carry the listeners as CM points; the definite ones carry their channel values.
   - **(T modulo the standard edge argument) The flavour split is the type split of OBS.31.** A ramified embedding of Z₂[√−14] fixes a unique edge at 2. The type I image ±j ± k lies in O ∩ (1 + i)⁻¹O(1 + i), the Eichler order of the i-stable edge. The type II image (±7i ± k)/2 does not. So the four listeners split 2 + 2 by type, i.e. by genus, and the ratio 9 = ((2 + 1)/(2 − 1))² follows. Which genus is type I stays the gauge bit of OBS.31.
   - **Not a law (preregistered, DEAD 11-02).** At (2, 5, 23) the ratios are 9 : 1 : 5. The 9 at level 14 is the unit-index arithmetic (2 + 1)/(2 − 1) of the two flavour classes, not q².
+- **The two skies are orthogonal at the listeners (T, 11-02).** Pull the two JL vectors back to the four listeners. Flavour's is −2 on the i-class and 1 on the other, split by genus; gravity's is ±1 on the W₂-pairs.
+  - The two pulled-back vectors are orthogonal, and they hear disjoint channels.
+  - Flavour has nonzero periods only for χ₀ (−2) and χ₂ (±6).
+  - Gravity has nonzero periods only for χ₄ and χ̄₄ (2 ± 2i). Their phases are ≡ 45° mod 90° for every choice of base point.
+  - So the real (genus) part of the listener space belongs to flavour, and the complex (quartic) part belongs to gravity.
+  - The preregistered "13-block as two-sky interference" gives modulus 0, so it is dead (DEAD 11-02).
 - **Overtones and the sky rule (T; `checks/bod31_overtones.py`).** These are the rational newforms of level 14 in weights 2–8.
   - **The rule.** The χ-channel of a tone f is heard on the definite algebra ramified at ∞ and at those p ∈ {2, 7} with sign(a_p(f))·χ(𝔭_p) = +1. The root number is +1 exactly when there is one such p. This reproduces all 21 computed root numbers.
   - **Silent tones.** A tone with equal signs at 2 and 7 (Fricke sign w₁₄ = +1) is silent at the listeners in every channel; the listeners are the Fricke fixed points.
