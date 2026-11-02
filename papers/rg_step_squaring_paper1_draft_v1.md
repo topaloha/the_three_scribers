@@ -1,0 +1,144 @@
+# The RG step is squaring: one quadrilateral of level 14
+
+*Draft v1, 2026-11-02. Theory of Distinction, paper 1. It replaces `rg_step_squaring_outline_v6.md` as the working draft; the outline stays as an archive of sections. Sections 1–6 are mathematics, with every claim proved here or verified by a named script in `checks/`. Section 7 is the physical reading, labelled as hypothesis.*
+
+## Abstract
+
+We ask which renormalization-group flows on the projective line have the squaring map z ↦ z² as their Euler step, a saddle at 0 and two attractors of opposite sign. They form one family
+
+  β(r) = −r(pr − q)(sr + q)/(psr² + q²),  (p, q, s) ∈ Z³₊.
+
+Two further requirements select a single member:
+- the step is the canonical (Serre–Tate) lift of Frobenius over F₂, which fixes the cross-ratio W = −s/p = −7/2;
+- the step, read as a decimation of the Ising chain, is critical, which forces q² = p + s.
+
+Together they give (p, q, s) = (2, 3, 7).
+
+In the coordinate τ = r/3, the four zeros of this flow are the four cusps of X₀(14). The two pairs of zeros — the ultraviolet pair {0, ∞} and the infrared pair {1/2, −1/7} — interlace. Their geodesics cross at the CM point F = i/√14 at the angle α, with cos α = 5/9.
+
+The single parameter of the configuration, γ = arctan√(7/2), is at the same time:
+- the argument of the Hecke character of Q(√−14) at the generator of its class group;
+- the phase of Frobenius at 3;
+- the angle whose successive halvings generate the class field tower.
+
+The flow's symmetries are the Atkin–Lehner group of X₀(14). The involution forgotten by one squaring step is, on the upper half-plane, the mirror in the infrared axis composed with complex conjugation.
+
+## 1. The family and its selection
+
+**1.1 The Euler step (STP.02).** Put z(r) = (sr + q)/(q − pr), so that r₋ = −q/s ↦ 0, r₊ = q/p ↦ ∞, 0 ↦ 1. The unique flow with zeros 0, r₊, r₋ whose Euler step r ↦ r + β(r) is z ↦ z² is the β above. Its poles are ±z₀ with z₀ = iq/√(ps), z₀² = r₊r₋. In z, dz/dt = z(z − 1)(pz + s)/(pz² + s), with zeros {0, 1, ∞, W}, W = −s/p.
+
+**1.2 Selection by the canonical lift (STP.08).** A canonical Frobenius lift exists only on an ordinary curve. Over F₂ the ordinary curves have trace ±1 and Frobenius τ₇ = (1 + √−7)/2. The flow's cross-ratio is then fixed:
+
+  CR(0, ∞; r₊, r₋) = W = (π − π̄)²/(ππ̄) = −7/2.
+
+The prime 2 is the only prime with a single ordinary isogeny class, which makes it the natural home of a binary step.
+
+**1.3 Selection by criticality (STP.09–10).** The step is the decimation tanh K′ = tanh²K of the Ising chain. Matching the step's Ising face to the flow forces q² = p + s; with s/p = 7/2 this gives (2, 3, 7).
+
+Three independent readings meet at the same triple:
+- Hasse: s = 7 = #P²(F₂);
+- the period-three orbit of the step: q = 3;
+- Catalan's identity 3² − 2³ = 1.
+
+**1.4 Homogeneity (STP.29).** The exact solution is u(r − r₊)(r − r₋) = r. Every scale-free invariant of the flow depends on s/p alone. We write tan²γ = s/p.
+
+## 2. Symmetry
+
+**2.1 (STP.28)** The Möbius stabilizer of the six special points {0, ∞, r₊, r₋, ±z₀} is V₄ = {1, f, g, fg}:
+- f(r) = z₀²/r preserves β (sheet exchange);
+- g(r) = −q(pr − q)/(p(sr + q)) reverses it (time reversal), swapping 0 ↔ r₊ and ∞ ↔ r₋.
+
+With complex conjugation σ the group is (Z/2)³.
+
+**2.2 The forgotten bit (Proposition, STP.28; `checks/stp28_deck_is_ir_mirror.py`).** In r the deck involution z ↦ −z of the step is
+
+  d(r) = −q(pr − 2q − sr)/(pq + 2psr − qs).
+
+It fixes r₊ and r₋, sends z₀ to z̄₀, and reverses orientation. Hence σ∘d is the reflection of the upper half-plane in the infrared geodesic.
+
+The rotation R_γ = d∘g about z₀, by the angle 2γ, is the composite of two mirrors: the infrared axis and the Q(√2)-bisector of the two axes at F. In τ, R_γ is the action of the element 2 − √−14 of norm 18 = 2·3².
+
+## 3. The quadrilateral
+
+**3.1 (BOD.01)** In τ = r/q the zeros of β at (2, 3, 7) are 0, ∞, 1/2, −1/7: the four cusps of X₀(14). β is the unique Fricke-invariant field on the boundary with these zeros, and its poles ±i/√14 are the fixed points of the Fricke involution w₁₄.
+
+**3.2 Interlacing (BOD.27–28).** The pairs {0, ∞} and {1/2, −1/7} interlace if and only if r₊r₋ < 0. Their geodesics then cross at F = i/√14, with
+
+  cos α = (s − p)/(s + p) = 5/9,  α = π − 2γ.
+
+Around the boundary, the four cusps carry the divisors 1, 2, 14, 7 of 14 in a Gray-code order. The three non-trivial elements of V₄ are the three matchings of the four cusps, i.e. the Atkin–Lehner group {w₂, w₇, w₁₄} acting on the cusps; only f = w₁₄ is itself Atkin–Lehner.
+
+**3.3 The covering curve (STP.34, STP.36; paper 2).** The (Z/2)³-cover of P¹ branched at the six special points has genus 5. Its Jacobian splits into:
+- the Legendre curve of λ = W, which records α;
+- two curves with j = 1728 — the second focus τ = i — coming from the two harmonic quadruples UV ∪ {±z₀} and IR ∪ {±z₀};
+- a genus-two Jacobian J ~ E₁ × E₁^σ, whose two factors are twisted by the half-angle fields Q(√2)(cos γ/2) and Q(√2)(sin γ/2).
+
+## 4. The arithmetic at the crossing
+
+Let K = Q(√−14). Its class group is Z/4, generated by a prime 𝔭₃ above 3. Write G = Q(√2, √−7) for the genus field, H for the Hilbert class field, and ϖ = √2 + √−7.
+
+**4.1 One angle (OBS.26, BOD.05, STP.24).**
+- The Hecke character of weight 3 of K satisfies ψ(𝔭₃) = ϖ = 3e^{iγ}.
+- The generator of 𝔭̄₃⁴ is 5 + 2√−14 = 9e^{iα}, which is e^{t(F)} for the flow time t.
+- The residue of β at z₀ has argument θ₁₂ := 2γ − π/2.
+
+**4.2 The tower is angle halving (OBS.30; `checks/owed_ports_v1.py`).**
+- (ϖ²) = (−5 + 2√−14) = 𝔭₃⁴ in K, and G = K(ϖ).
+- Let ε = 1 + √2. Then H = G(√(εϖ)) = K(u(F)), with u = η(τ)η(14τ)/(η(2τ)η(7τ)) and u(F) + 1/u(F) = 1 + √2.
+- Cl(G) = Z/2 and h(H) = 1.
+- At the three floors, K ∋ e^{2iγ}, G ∋ e^{iγ} and H ∋ √(3ε)·e^{iγ/2}, where e^{iγ/2} = ρ₀/(√(3ε)(1/u − u)) with ρ₀ = 1 + (3√2 + √−14)/2.
+
+**4.3 The family theorem (OBS.30).** For p + s = q² with q an odd prime not dividing p, and K = Q(√−ps), the element (p − s) + 2√−ps generates 𝔮⁴. The class [𝔮] has order 4 exactly when neither p nor s is a square, and then 4 | h(K). At q = 3 the only square-free member is (2, 3, 7), and Cl(K) = ⟨𝔮⟩.
+
+## 5. Observers
+
+**5.1 (OBS.01)** The quaternion algebras over Q split by K are B_b = K + Kj, j² = b, and they are exactly the algebras ramified in even subsets of {2, 7, ∞}:
+- M₂(Q);
+- B_{7,∞} (flavour);
+- B_{2,∞} (gravity, the Hamilton quaternions);
+- B_{2,7} (the Shimura curve X¹⁴).
+
+**5.2 Sky algebras (OBS.01).** For b < 0, B_b is the algebra of arithmetic rotations of the sky of the point (0, 1/√|b|) of hyperbolic 3-space under M₂(Z[√−14]). By Hilbert symbols:
+- the crossing point F and the point i both have sky algebra B_{7,∞};
+- the point at height 1/√3 has sky algebra B_{2,∞}.
+
+**5.3 The gauge bit (OBS.31).** In the maximal order of B_{7,∞}, Z[√−14] embeds in four classes of two types. The tick 𝔭₃ permutes the classes cyclically. Which type the principal genus takes depends on the sign of √2 in Z₇, so it cannot be computed from CM data.
+
+## 6. The kaleidoscope
+
+**(BOD.03–04, BOD.25; Ford-domain computations from part 3, check owed.)** Γ₀(14)⁺* is the reflection group of the right-angled pentagon K with vertices ∞, F, P₇, Q₃, R. Its side lengths have sinh = √7, 1 and √(7/2), and the Gudermannians of these lengths are the angles of the configuration.
+
+Among the 13 reflective levels, N = 14 is the only one whose group contains a native flow — a hyperbolic element with (det, half-trace, disc/4) = (p, q, s) whose fixed points are cusps and whose axis passes through a half-turn centre. Its area is exactly π.
+
+## 7. The physical reading (hypothesis; not used above)
+
+The theory of distinction reads the configuration of sections 3–5 as the source of the flavour parameters of the Standard Model. The dictionary was frozen before the latest data:
+
+| quantity | dictionary | data, 2026-11 |
+|---|---|---|
+| sin²θ₁₂ | cos²α = 25/81 | JUNO 207 d: 0.3036 ± 0.0064 (+0.8σ) |
+| CKM γ | arctan√(7/2) = 61.87° | LHCb 62.8 ± 2.6° |
+| sin²θ₁₃ | 25/1134 | 0.02175 ± 0.00063 (+0.5σ) |
+| θ₂₃ | 45° | the octant is open |
+
+The 13-block admits three coherent packages:
+- A-real: 25/81, δ = 270°;
+- A-complex (registered): 25/81, δ = 241.87°;
+- C-real: 350/1109, δ = 270°.
+
+The geometry of section 5 supplies real rotations only, which favour δ = 270°. JUNO's six-year θ₁₂ and the δ measured at DUNE and Hyper-K decide among them. None of this enters the theorems above.
+
+## Checks
+
+The following scripts reproduce sections 1–5:
+- `checks/pure_theory_checks.py` (245 checks);
+- `checks/v12_identities.py` (42);
+- `checks/stp28_deck_is_ir_mirror.py`, `checks/stp34_cover_factors.py`, `checks/stp36_half_angle_twist.py`;
+- `checks/owed_ports_v1.py` (OBS.30 and STP.30);
+- `checks/obs31_table.py` and `checks/obs31_x14.py`.
+
+Section 6 rests on part 3 Ford-domain computations that still need porting (`theory/MAP.md` §5).
+
+## References (to verify before submission)
+
+Serre–Tate canonical lifts; Shimura reciprocity and the Weber-type function u; Cox, *Primes of the form x² + ny²* (the Hilbert class field of Q(√−14)); Atkin–Lehner; Vignéras (quaternion algebras, Eichler orders); Kubert (X₁(7)); Elkies (the Klein quartic); Izumi–Kajiwara–Watatani (the KMS state of the squaring map).

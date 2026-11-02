@@ -85,6 +85,7 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 ## N8. Publication
 
 - **Paper 2 drafted (11-02):** `papers/rational_flows_paper2_draft_v1.md` — Theorems A (half-angle twist), B1/B2 (cyclic quartic / Hilbert over Q(√ps)), Corollary C (sign law), Proposition D (deck = IR mirror).
+- **Paper 1 drafted (11-02):** `papers/rg_step_squaring_paper1_draft_v1.md` — the one-quadrilateral version; the v6 outline stays as the archive of sections.
 - **Paper 1, pure mathematics:** "The RG step is squaring: one quadrilateral of level 14".
   - Blocks: STP.02–04, STP.08, STP.28–30; BOD.01, BOD.23, BOD.25, BOD.27–28; OBS.30–31.
   - Start from `papers/rg_step_squaring_outline_v6.md` and `THEORY.md` §1.1.
