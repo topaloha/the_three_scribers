@@ -118,7 +118,7 @@ The six special points {0, ∞, r₊, r₋, ±z₀} carry more than a sphere.
   - The cusp scattering factor of each prime is a Fresnel step (p − 1)/(p + 1) at its quarter-wave frequency.
 - **Who reads the dictionary (FLV.17, S/H ~20%).**
   - All registered entries are functions of b and c, the walls at Q₃. The corpus's a-readings (γ = 69.30°, θ₂₃ = 48.59°) are the disfavoured ones.
-  - The CP phase of the registered package is the phase heard at Q₃ (Frob₃ e^{iγ} = −e^{iγ}). F can hear only real values, which is why every construction at F gave δ = 270°.
+  - The CP phase of the registered package is the phase heard at Q₃ (Frob₃ e^{iγ} = −e^{iγ}). F hears only real values (arithmetic, BOD.31) and sees only real rotations (geometry, N3b), which is why every construction at F gave δ = 270°.
   - The δ fork becomes "which corner listens": Q₃ gives cos δ = −√2/3, F gives 0.
 - **Dead (DEAD 11-02, preregistered).** The periods of X₀(14) do not see α: both diagonals are real periods.
 

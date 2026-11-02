@@ -133,7 +133,7 @@ at the constructive edge of the allowed band (at Σ = 65: [0.01, 7.31]; at 80: [
   - θ₂₃ = 2 gd a − 90° = 48.59°, the octant branch, at Δχ² 9.7/8.4 against 5.9/5.0 (FLV.04a).
 - (H ~20%) **The flavour observer is the phase corner Q₃, not the crossing F.**
   - The mixing angles are visible from both corners: cos α = 1 − 2 sech²c = (s − p)/(s + p).
-  - Every value at F is real (BOD.31). A construction at F can therefore give only real rotations, i.e. the μτ-reflection branch δ = 270° (N3b, FLV.14).
+  - F is real in two independent ways. Every arithmetic value there is real (BOD.31), and every geometric construction there is a real rotation (N3b). So F alone gives only the μτ-reflection branch δ = 270° (FLV.14).
   - Q₃ hears the tick-conjugated phase Frob₃(e^{iγ}) = −e^{iγ}, which is the registered δ = γ + π.
   - So the δ fork is the question "which corner listens": Q₃ gives cos δ = −√2/3, F gives cos δ = 0.
   - In this reading the registered 13-element is a modulus that both corners can read, |U_e3| = sin θ₁₂·Im F (with 2 sinh c·Im F = 1), times a phase that only Q₃ hears. This is why no construction at F produced the complex 13-block: it cannot.
