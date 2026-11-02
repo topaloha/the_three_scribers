@@ -83,6 +83,7 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
   - Do a literature search for each "new" claim first (`MAP.md` §7).
 - **Paper 2, physics as preregistration:** the dictionary, the registry of forks and the kill tests (FLV.05, FLV.14), dated, with the A.0 null model.
 - **Public explanation:** the YouTube series document (`MAP.md` §8). Its "one bit and a room of area π" now has a sharper core: two distinctions, their crossing, one angle.
+- **Explainer page (done 2026-11-02).** One page with the quadrilateral drawn to scale, an s/p slider (homogeneity made visible; presets (1, 1, 1), (1, 1, 3), (2, 3, 7), (3, 5, 11)), the chain, the faces of γ, the four observers, the bet and the kill tests. Private claude.ai artifact: https://claude.ai/artifact/TPVjnMpoRD6xSErCejiYLW. Share it from its Share menu; republish it there when the theory changes.
 
 ## N10. The elliptic layer (STP.32–STP.36)
 
