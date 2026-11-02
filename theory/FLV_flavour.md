@@ -123,6 +123,23 @@ at the constructive edge of the allowed band (at Σ = 65: [0.01, 7.31]; at 80: [
 - (S) In an independent level-7 construction θ₂₃ ≈ 45° and δ ≈ 238° come from the point i — the same place from which the corpus takes θ₂₃ = π/4 (H29: "θ₂₃ from 7; θ₁₂, θ₁₃, δ from 3"); the solar angle of the level-7 model (0.321) is rejected by the data more strongly than 25/81.
 - **(H, the two-foci hypothesis)** PMNS is assembled from two views — from i (θ₂₃, δ) and from F (θ₁₂). i and F lie on one geodesic [0, ∞], d(i, F) = ½ ln 14, and the Doppler factor between them is e^{−d(i,F)} = 1/√14 = sin θ₁₃/sin θ₁₂ (H28): the element U_e3, passing from one focus to the other, gets exactly this factor. In the gravity observer the same 1/√14 is a cosine (OBS.31). Test (plan (25)): a model with two moduli where τ₁ = i and τ₂ = F are forced by fixedness under S and Fricke (T₁² × T₂², or fluxes p = 2, s = 7 on two tori), all four angles without fitting; the natural "one object with two foci" is the Shimura curve X¹⁴ (w₂ fixes the type-i points Z[i], Z[√−2], w₁₄ the type-F points Z[√−14]; BOD.21): do modular forms on X¹⁴ (via JL) give θ₂₃ and δ at one type and θ₁₂ at the other? **This is the main testable move toward the physical system.** [picture 2Ω.131, 2Ω.132ж; plan 2l (25), (27)]
 
+**FLV.17 (S; H ~20%) The dictionary is read on the phase walls: which corner listens.** *(new 11-02; BOD.31)*
+- (S) **Every registered entry of FLV.01 is a function of the two phase walls alone.**
+  - Through c: sin θ₁₂ = 1 − 2 sech²c, γ = gd c, δ = gd c + π, sin θ₁₃ = sin θ₁₂/(2 sinh c), δ_K = sech²c.
+  - Through b: θ₂₃ = 2β = gd b, A = coth b.
+
+  The only corner incident to both b and c is Q₃. The corpus's readings through the amplitude wall a are exactly its disfavoured alternatives:
+  - γ = gd a = 69.30°, at +2.5σ against LHCb (FLV.05);
+  - θ₂₃ = 2 gd a − 90° = 48.59°, the octant branch, at Δχ² 9.7/8.4 against 5.9/5.0 (FLV.04a).
+- (H ~20%) **The flavour observer is the phase corner Q₃, not the crossing F.**
+  - The mixing angles are visible from both corners: cos α = 1 − 2 sech²c = (s − p)/(s + p).
+  - Every value at F is real (BOD.31). A construction at F can therefore give only real rotations, i.e. the μτ-reflection branch δ = 270° (N3b, FLV.14).
+  - Q₃ hears the tick-conjugated phase Frob₃(e^{iγ}) = −e^{iγ}, which is the registered δ = γ + π.
+  - So the δ fork is the question "which corner listens": Q₃ gives cos δ = −√2/3, F gives cos δ = 0.
+  - In this reading the registered 13-element is a modulus that both corners can read, |U_e3| = sin θ₁₂·Im F (with 2 sinh c·Im F = 1), times a phase that only Q₃ hears. This is why no construction at F produced the complex 13-block: it cannot.
+- **Kill.** DUNE/HK find cos δ ≈ 0 with sin δ ≈ −1: the observer is F and this reading is dead. Or θ₂₃ = 48.59° is found: the wall rule is dead.
+- **Null.** A single-corner rule has four versions (F: {a}; P₇: {a, b}; Q₃: {b, c}; R: {c}), and only Q₃'s covers the dictionary. The rule was stated after the γ and octant readings were compared with data, so it adds no weight to them. Its live content is the joint prediction (θ₂₃ = 45°, cos δ = −√2/3). [calc 11-02]
+
 **FLV.16 (H, low prior) Quarks as embedding type II; the Cabibbo cell.** *(new in v12; wide view H1, part3 it.54–55)* Leptons are type I, quarks type II (OBS.31), the difference one tick. Consequence: for quarks ∠(F, φ) = 90° ⟹ θ₂₃^q = 0 at leading order (|V_cb| small). The free cell 20.70°: numerically θ₁₂ − 20.70° = 13.04°, sin = 0.2257 against λ = 0.2250 ± 0.0007 (+1σ). The rule "difference" is not derived and its prior is low: write the rule down before any comparison (plan (29), (32)). (H-a) Each sector takes the angles rational at its own corner of K: leptons (F, type I) take θ₁₂ = 90° − α, quarks (Q₃, type II) take γ = 90° − α/2; then R3 is the question which angle is rational at the sector's corner; the check — a Cabibbo angle of Q₃ without new parameters — failed under the preregistered rule (0 hits, DEAD). (H) The Galois-twisted orientation (√2 → −√2 swaps the ends of the γ-geodesic, γ → γ + π) for leptons, the rational one (D3 at Q₃) for quarks. (H) A second CP-odd focus φ/φ′ (t = 1) carries γ₇ = 69.295°, cos 2γ₇ = −3/4; no observable slot. (H) The bit F ↔ Z (the square of the class 𝔭₃²) is invisible in phases and visible only in the orientation sign — a candidate for a second binary number (e.g. the mass ordering), no data. [wide_view H1; part3 it.54–55b]
 
 ---

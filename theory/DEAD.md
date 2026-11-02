@@ -75,6 +75,10 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
 - Hecke angles cos²θ_p = 1/8 and 1/2 in weight-3 spaces (levels 4–56, p ≤ 300) — not found; 2/9 only in S₃(56, χ₋₅₆) at p = 3. [part3 it.59]
 - Stark units for d₂(a), d₂(c), L-values of conductor 56 — no link; the angular law is multiplicative in tan(γ/2), not additive. [part3 it.60]
 - The flow (3, √14, 11) on level 33 — not realizable. [part3 it.60]
+- *(11-02, preregistered)* "The room measures the crossing angle". The rule was frozen before computing: the angle between the two diagonals, measured by their periods on X₀(14), equals α.
+  - Both modular symbols are real: {0, ∞} ↦ −1/6 and {−1/7, 1/2} ↦ −5/6 in units of the real period, and both minus parts are 0. The room's periods see the two distinctions as parallel.
+  - IR = −1 − UV (the cuspidal group Z/6 and the Fricke sign), so the ratio 5 is 6 − 1, not s − p.
+  - α is local to F; it is not a period of the room (BOD.31). [calc 11-02]
 - Open (not dead): equal side lengths on N = 34 (cosh² 18 = 18, 17 = 17) and N = 39 (13 = 13) — not explained by Ford pairings or polygon symmetry.
 
 **OBS — observers, reading, CP**

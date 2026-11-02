@@ -109,6 +109,20 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
   - the lepton L-function (it needs more memory than PARI had).
 - **Paper.** "Arithmetic of rational flows" — the X₀(2) family, the Z[i]-locus with its level law, the level-4 curve, the CM triple and the conductor law. This is the provable core of part3 it.82–85, independent of any physical reading (N8).
 
+## N11. The phase corner (echolocation, 11-02; BOD.31, FLV.17)
+
+- **Known (T).**
+  - In the UV/IR coordinate g = u⁴, the room K is a half-disk.
+  - F sits between amplitude walls and hears only real values.
+  - Q₃ sits between the phase walls b and c and hears the same unit as a pure phase.
+  - The registered dictionary uses only b and c, and the native flow runs along c.
+- **Move 1 (H ~20%).** Make "the observer is Q₃" quantitative. Write the frame at Q₃: its half-turn H_Q₃ and the directions of b, c and the exit. Preregister one rule for U_e3: modulus from the walls, phase from Frob₃. Check that it reproduces the registered package with no choice left except the gauge bit, and that the same rule at F, P₇ and R gives nothing complex.
+  - **Kill:** the rule needs a free angle.
+- **Move 2.** What the listeners hear at s ≠ 0 (BOD.30, Waldspurger). Split the tones of K over the four listeners into the amplitude part (χ₀, χ₂) and the phase part (χ₄). Ask whether the phase part vanishes at F and is maximal at Q₃ for every tone.
+  - **Quantity:** the ratio of the χ₄- and χ₂-parts of L(½, f)L(½, f ⊗ χ₋₅₆) for the first Maass tones.
+- **Move 3 (H ~5–10%).** Quark moduli on the amplitude wall. The Q₃ wall angles failed for λ and A (DEAD), and the only quark-modulus candidate, the Cabibbo cell 20.70° = 90° − gd a (FLV.16), involves a. Test with a frozen rule: "leptons hear the phase walls, quark moduli the amplitude wall a". Use a null over the readings of a of the same grammar.
+- **Move 4 (H ~3%).** The time layer as the room's resonances. Take the Laplace spectrum of K with one boundary condition on the amplitude walls and the other on the phase walls (the Atkin–Lehner signs). Compare the lowest ratios with the mass layer only after freezing which condition goes where.
+
 ## N9. Mechanical (for a cheaper model)
 
 - Port the owed part3 checks into `checks/` (`MAP.md` §5).
