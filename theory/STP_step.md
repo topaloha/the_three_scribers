@@ -182,6 +182,11 @@ The denominator ps r² + q² is forced by the zeros and the step; its roots are 
 - **The V₄ lifts and their fields (T, symbolic in (p, q, s)).** The stabilizer of the six points is the V₄ = {1, f, g, fg} of STP.28; part3's m(r) = q(sr + q)/(s(pr − q)) is f∘g (checked). Its lifts to the genus-2 curve are defined over Q(√ρ), with ρ_f ≡ ps, ρ_{fg} ≡ s(p + s), ρ_g ≡ p(p + s). At (2, 3, 7) these are Q(√14), Q(√7), Q(√2), the three quadratic subfields of Q(√2, √7). So **the sheet exchange lifts over Q(√14), time reversal over Q(√2), and their product over Q(√7)** — the fields of the bisector geodesics of STP.28.
   - f̃ has order 4 (f fixes ±z₀), and f̃² is the hyperelliptic involution.
   - The point r = −1/2 (a ≡ b ≡ c ≡ 2 mod squares) is rational on E_β, E₁₄ and E₁₄^{(3)}, and gives a point of X over Q(√2).
+- **All five factors explicit (T, PARI on 9 triples incl. off-family, 2026-11-02, `checks/stp34_cover_factors.py`).**
+  - E_ab is the Legendre curve with λ = −s/p = W, so its j-invariant encodes the crossing angle α of the two distinctions (j(E_ab) = j(λ = W) on all 9 triples).
+  - E_bc: y² = x³ + ps(p + s)²x and E_ac: y² = x³ + psq²x (classes mod fourth powers), both with j = 1728. The quadruples {r₊, r₋, ±z₀} and {0, ∞, ±z₀} are harmonic because the IR and UV axes are each perpendicular to the focus axis at F. For q² = p + s, E_bc = E_ps: y² = x³ + ps·x and E_ac is its twist by q (for (2, 3, 7): x³ + 14x and x³ + 126x).
+  - J(abc) ~ E₁ × E₁^σ, with the half-angle twists of STP.36.
+  - (S) Each pair of perpendicular distinctions at F gives a curve at the second focus τ = i (j = 1728). The non-perpendicular pair (UV, IR) gives the curve of the angle α, and the full six-point curve gives the X₀(2) pair twisted by the half CP angles. Both foci of FLV.15 are present in the cover: F as the common centre, i as the j-invariant of the squares.
 - **Splitting law (T: k = 1…6, ℓ < 400, no violations).** J(abc) ~ Res_{K/Q}E with K = Q(√(p(p + s))) and E^σ = E^{(s(p+s))}.
   - For ℓ split in K: P_ℓ = (x² − ax + ℓ)(x² − (s(p+s)/ℓ)·ax + ℓ).
   - a_ℓ = 0 if ℓ is inert in one of the Q(√ρ) (nine rungs, 0 violations): non-zero traces occur only at primes splitting completely in the biquadratic field. This is OM.13 extended to all rungs.
