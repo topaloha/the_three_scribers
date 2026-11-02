@@ -87,10 +87,7 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 
 ## N10. The elliptic layer (STP.32–STP.36)
 
-- **Finish the blind test of the sign law** (STP.36): 5 of the 8 frozen triples remain.
-  - If it holds, the Galois representation of the genus-2 Jacobian reads e^{iγ/2}, the top of the class field tower (OBS.30).
-  - Then attempt a proof from CM theory and the Weil restriction J ~ Res E (STP.34).
-  - Kill: one exception on the frozen formula.
+- **Done 2026-11-02: the sign law is a theorem** (STP.36). The time-reversal quotient is E₀ twisted by the half-angle field K(cos δ/2); its conjugate carries K(sin δ/2). Open follow-up: is there an observable of this twist? The two factors E₁, E₁^σ have different minimal conductors only through the twist. Compare their L-values or heights, and ask whether a quark/lepton asymmetry is the ratio (H, low).
 - **A function on X₀(2)** (H ~10%). Find one function F(w) that is exact at the CM members w = 1/8, 1, 8 (through Chowla–Selberg periods) and is then evaluated, with no fitting, at w = 1/3, 2/7, 3/11 (ν, quark, lepton). Freeze the threshold before any comparison with data.
 - **The physical basin measure.** The Weyl test says rational points see the real Haar density Φ(δ)/ϖ_lem (0.61578 to r₊ for the quark).
   - Ask which independent ratio of the theory this could be, before computing.

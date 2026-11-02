@@ -47,7 +47,7 @@ Let the binary step z ↦ z² (a) be the Euler step of an RG flow with three zer
 | observers | JL on spin 1: (9c − 2)(c − 1) = 0 ⟹ cos²γ = 2/9; all 576 cross ticks give 𝔭̄₃⁴ | OBS.07, OBS.14 |
 | Ising | the fixed points of the sheet exchange in x = e^{2K} are e^{±2iγ}, K = ±iγ | STP.09, STP.31 |
 | elliptic time | the elliptic logarithm of the generator G₁ = (2, 6) of y² = x³ + 14x is a(G₁) = Φ(γ)/(2ϖ_lem), with Φ(ψ) = ∫₀^ψ dt/√(sin 2t) (a lemniscatic integral of the CP angle) | STP.32 |
-| Galois of the genus-2 Jacobian | the Frobenius signs are the quartic character of e^{2iγ}, which reads e^{iγ/2} (T on 12 triples; blind test incomplete) | STP.36 |
+| Galois of the genus-2 Jacobian | the time-reversal quotient is E₀ twisted by the half-angle field K(cos γ/2), its Galois conjugate by K(sin γ/2): the quark phase γ and the lepton phase γ + π, swapped by √2 ↦ −√2 (T, proved) | STP.36 |
 
 Homogeneity (STP.29) says these are one number, not ten confirmations. What is not automatic is that this number is fixed by arithmetic (the canonical lift, I3) and that it is at the same time the argument of a small-norm CM element of the level's own field — so the angle lives in the class field of the level.
 
@@ -102,8 +102,9 @@ The six special points {0, ∞, r₊, r₋, ±z₀} carry more than a sphere.
 - **The X₀(2) family.** The genus-2 factor's elliptic curve lives on X₀(2), with w = p/s and 64w = (η(τ)/η(2τ))²⁴. **The ladder's mirror p ↔ s is the Fricke involution W₂**, and its fixed point w = 1 is the gravity member (1, 1, 1): the Bolza curve, a CM form of level 64, solved completely (STP.34–35).
 - **The same mirror in the quadrilateral (T, elementary; S reading; v12).** Normalize ps fixed, so that the crossing stays at i/√(ps). Then p ↔ s is the reflection τ ↦ −τ̄ in the UV axis: the IR pair (−1/s, 1/p) goes to (−1/p, 1/s) and α goes to π − α. At its fixed point p = s the IR distinction lies on the Fricke mirror |τ| = 1/√(ps), and θ₁₂ = 0. (S) So sin θ₁₂ = (s − p)/(s + p) measures how far the two primes of the level are from the p ↔ s symmetry, and the gravity member is the symmetric point. One involution acts on both cores.
 - **The Z[i]-locus.** ps = □, i.e. a rational Doppler factor e^χ ∈ Q. It is classified, with a level formula written down before computing and then confirmed. The u-line is a modular curve of level 4, and the ladder's limit u = 1/2 is a rational point of it, of level 80 (STP.35).
-- **Conductors and Frobenius.** One conductor law holds for all rungs; there is no stop at k = 3 (DEAD). The Frobenius signs read the quartic character of the CP phase (STP.36, blind test incomplete).
-- (S) This is a second provable core, independent of the dictionary: "the arithmetic of rational flows". The half-angle γ/2 appears three times — in the class field (OBS.30), in the axis of time reversal (STP.28) and in the Frobenius signs (STP.36, pending).
+- **Conductors and Frobenius.** One conductor law holds for all rungs; there is no stop at k = 3 (DEAD).
+- **Both CP phases in one Jacobian (T, proved 2026-11-02).** The quotient of the genus-2 curve by time reversal is E₀^{(2qs(p+s+√(p(p+s))))}. Since 2(m + ρ) = m(2cos(δ/2))², this factor is twisted by the half-angle field K(cos δ/2) and its Galois conjugate by K(sin δ/2). For (2, 3, 7) these carry the quark phase γ and the lepton phase γ + π, and the conjugation that swaps them is √2 ↦ −√2 — the gauge bit of OBS.31 (STP.36). Part3's "quartic character of the CP phase" is this twist read through Hilbert 90.
+- (S) This is a second provable core, independent of the dictionary: "the arithmetic of rational flows". The half-angle γ/2 appears three times — in the class field (OBS.30), in the axis of time reversal (STP.28) and in the twist of the Jacobian (STP.36).
 
 ### 1.10 What v12 changed
 
@@ -177,7 +178,7 @@ Closed: input → (2, 3, 7) → body → one quadrilateral → observers → ang
 - **STP.33** ★ T The four special real points r₊, r₋, r*, ∞ = the four Néron component classes of E₁₄; local heights; Selmer = image, Ш[φ] = Ш[φ̂] = 0; the rungs ν, quark, lepton: ranks 1, 2, 1, |Ш| = 1.
 - **STP.34** ★ T/S/H The (Z/2)³ genus-5 cover of the six points: Jac ~ E_β × E₁₄ × E₁₄^{(3)} × J(abc); the lifts of f, g, fg are defined over Q(√14), Q(√2), Q(√7); J(abc) ~ Res E over Q(√(p(p + s))) on all rungs; its elliptic factor lives on X₀(2) (j = 64(w + 4)³/w², w = p/s) with p ↔ s = Fricke W₂, fixed point = gravity (1, 1, 1).
 - **STP.35** ★ T/S/H CM members w = 1/8, 1, 8; Schwarzschild = the Bolza curve, a CM form of level 64 (Q(i), Q(√−2)); the Z[i]-locus ps = □ classified, with a level law confirmed out of sample; the u-line is a level-4 modular curve, and the ladder limit u = 1/2 has level 80; Z[i] ⊂ End_F(J) ⟺ e^χ ∈ F; one conductor law for all k; quark L′(J, 1) = 13.0275, rank 1.
-- **STP.36** ★ T (partial) Frobenius of J_{pqs} takes three forms by V₄ class (Sato–Tate J(E₂)); its sign is (q/ℓ)·χ₄(e^{2iδ}), the quartic character of the CP phase (1052/1052 on 12 triples; blind test 3/8 when the transcript ends).
+- **STP.36** ★ T Frobenius of J_{pqs} takes three forms by V₄ class (Sato–Tate J(E₂)); theorem: J ~ E₁ × E₁^σ, E₁ = E₀^{(2qs(m+√(pm)))} = E₀^{(qsm)} twisted by K(cos δ/2), E₁^σ by K(sin δ/2) — the quark and lepton phases, swapped by the gauge bit; part3's sign law (q/ℓ)χ₄(e^{2iδ}) is its corollary via Hilbert 90 (2101/2101 split primes, 23 triples).
 - **STP.22** T Flow sphere = X₁(7) (Kubert); fibres mod 2 over the periodic points — three types; X(7) = μ₇-cover; X(F₆₄) = 24 cusps + 14 supersingular points.
 - **STP.25** T/S Generation axis: theta of the lenses = Hasse lift, zeros e^{±iπ/3}; triples v ∈ {1, g₇, g₇², −g₇}; x² − x + k at k = 1, 2, 7.
 - **STP.26** T/S Types of 2 on μ₃, μ₇, μ₄, μ₈; the quaternionic layer (Aut = 2T); colour = monodromy ζ, ζ², ζ⁴.
@@ -348,7 +349,7 @@ Closed: input → (2, 3, 7) → body → one quadrilateral → observers → ang
 7. **Significance.** A.0 is done; the registry of forks is FLV.14. The only external test so far is JUNO at 207 days (+0.79σ, Bayes factor 1.4). Weight from now on comes only from registered predictions.
 8. **Publication.** Separate the T part from the dictionary. Candidates, all with checks: STP.02–04, STP.08, STP.21–22, STP.28–30; BOD.01–07, BOD.23, BOD.25, BOD.28; OBS.08, OBS.13–14, OBS.19, OBS.28, OBS.30–31; LNS.15; GRV.04, GRV.08. A natural first paper: "The RG step is squaring: one quadrilateral of level 14" (`papers/rg_step_squaring_outline_v6.md` + §1 of this file).
 9. **Closed in v12.** R3 ("which sector takes which root") is now a non-derivability theorem (gauge bit, OBS.31). "Why P(r)" has a second answer: the native reflective flow (BOD.25).
-10. **Reproducibility debt.** The part3 scripts s54–s85 were not exported; their claims are T by the transcript, but checks are owed (`MAP.md` §5). Iteration 85 ends mid-run: the blind test of the sign law (STP.36) had passed 3 of 8 triples.
+10. **Reproducibility debt.** The part3 scripts s54–s85 were not exported; their claims are T by the transcript, but checks are owed (`MAP.md` §5). The sign law of STP.36, left mid-test by iteration 85, is now proved, with a check script.
 11. **The elliptic layer has no observable yet.** Which basin measure (if any) is physical; a function F(w) on X₀(2) that is exact at the CM points and testable at w = 1/3, 2/7, 3/11; why the fields of e^χ are Q(√3), Q(√14), Q(√33) (STP.32–35; `NEXT.md` N10).
 
 ---
