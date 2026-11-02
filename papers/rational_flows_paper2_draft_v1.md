@@ -43,6 +43,10 @@ Let a = −r, b = (pr − q)(sr + q), c = psr² + q². The curve X defined by y_
 
 For (p, q, s) = (2, 3, 7), E_bc ≅ y² = x³ + 14x (rank 2) and E_ab has conductor 2016 and rank 1. The lifts of f, g, fg are defined over Q(√ps), Q(√(p(p + s))) and Q(√(s(p + s))) respectively.
 
+**2.1 The elliptic factors (Computation, 9 triples; `checks/stp34_cover_factors.py`).**
+- E_ab is the Legendre curve with λ = −s/p, branched at the four cusps {0, ∞, r₊, r₋}.
+- E_bc ≅ y² = x³ + ps(p + s)²x and E_ac ≅ y² = x³ + psq²x, as quartic-twist classes. Both have j = 1728, because {r₊, r₋, ±z₀} and {0, ∞, ±z₀} are harmonic quadruples: the UV and IR axes are each perpendicular to the axis of the poles.
+
 ## 3. Theorem A: the time-reversal quotient
 
 **Theorem A.** Assume pm is not a square, and let ρ = √(pm), K = Q(ρ), and E₀: y² = x(x² − 4mx + 4sm). The quotient of C by the lift of g is an elliptic curve E₁ over K with

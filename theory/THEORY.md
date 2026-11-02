@@ -106,6 +106,19 @@ The six special points {0, ∞, r₊, r₋, ±z₀} carry more than a sphere.
 - **Both CP phases in one Jacobian (T, proved 2026-11-02).** The quotient of the genus-2 curve by time reversal is E₀^{(2qs(p+s+√(p(p+s))))}. Since 2(m + ρ) = m(2cos(δ/2))², this factor is twisted by the half-angle field K(cos δ/2) and its Galois conjugate by K(sin δ/2). For (2, 3, 7) these carry the quark phase γ and the lepton phase γ + π, and the conjugation that swaps them is √2 ↦ −√2 — the gauge bit of OBS.31 (STP.36). Part3's "quartic character of the CP phase" is this twist read through Hilbert 90.
 - (S) This is a second provable core, independent of the dictionary: "the arithmetic of rational flows". The half-angle γ/2 appears three times — in the class field (OBS.30), in the axis of time reversal (STP.28) and in the twist of the Jacobian (STP.36).
 
+### 1.11 Added on 11-02 (the night run)
+
+- **Theorems (T).**
+  - STP.36: the time-reversal quotient of the six-point genus-2 curve is E₀ twisted by 2qs(p + s + √(p(p + s))). Its two conjugate factors carry the half-angle fields of the quark and the lepton CP phase, and they are swapped by the gauge bit.
+  - STP.35: on the Z[i]-locus η is the character of an explicit cyclic quartic field; otherwise L(J) is a Hilbert form over Q(√ps).
+  - STP.34: all five factors of the cover are explicit. One carries the angle α (λ = W), two sit at the second focus τ = i (harmonic quadruples), and the genus-2 pair carries the half CP angles.
+  - STP.28: the bit a step forgets is CP composed with the mirror in the IR axis.
+  - OBS.01: the definite observers are the sky algebras of points of the body; F and i see through B_{7,∞}.
+  - OBS.31: the four-observer table is filled.
+- **The 13-block (FLV.14).** Three coherent packages: A-real (25/81, 270°), A-complex (25/81, 241.87°, registered), C-real (350/1109, 270°). Every construction the geometry supplies is a real rotation, so it gives δ = 270°. The complex phase of the registered package has no generator yet (`NEXT.md` N3b). JUNO's θ₁₂ and DUNE/HK's δ read the packages jointly.
+- **Dead (DEAD.md, 11-02).** The charged-lepton correction; the two-foci tilt; the canonical gravity frame; real arithmetic tilts; Bianchi-cusp tilts; λ from the filled table (1.18 expected hits, 0 observed).
+- Paper 2 draft: `papers/rational_flows_paper2_draft_v1.md`.
+
 ### 1.10 What v12 changed
 
 New blocks: STP.28–36, LNS.15–16, BOD.23–30, OBS.30–33, FLV.14–16. Additions to STP.04 (closed Lucas form, R_γ²(0) = r*) and STP.10 (Catalan robustness). New by-hand identities: g = R_γ(−r) = d∘R_γ; R_γ²(0) = r*; the Adler form. 14 of 54 corpus arithmetic claims failed a frozen audit (DEAD §0, §2). Rediscoveries were labelled as such. GRV: nothing new. Source map: `MAP.md` §1–2.
@@ -432,4 +445,5 @@ Working order of a session: master → domain file → corpus by the map (detail
 - **The bet (H)** is the dictionary: that the angles seen from F are the mixing angles and CP phases of the Standard Model. With the dictionary fixed, the significance is ~3σ. That level is the honest one: not discovery, not noise.
 - **What would make it a discovery:** (i) JUNO's 6-year θ₁₂ at 25/81, which separates it from TM1 at 6.2σ; (ii) γ converging to 61.87° at σ ≈ 1°; (iii) α direct moving from 84° toward 95.6°; (iv) the θ₂₃ octant at 45° and δ ≈ 242° at DUNE/HK; (v) a physical system in which the dictionary is derived rather than declared. Item (v) is the theoretical one.
 - **What would kill the bet** is listed in §4 (kill thresholds) and FLV.05 (F1–F5); the mathematics survives either way.
+- **11-02 update.** The provable core gained three theorems. The bet sharpened into three packages that two experiments read jointly. My estimate that the registered complex package (δ = γ + π) survives is now ~15% (H), lower than for the real packages, because no natural generator of its phase exists.
 - **The strongest single idea of v12:** a distinction is a pair of points, an observer is the crossing of two distinctions, and all physical angles are the angles of one quadrilateral seen from its crossing (P11). It turns the corpus's many coincidences into one configuration with one parameter, fixed by arithmetic.
