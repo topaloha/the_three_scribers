@@ -159,5 +159,16 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - F is the triple point of the UV axis, the IR geodesic and the Fricke circle. From F the line R∞ also subtends α.
   - The exit's unit horocycle (Im τ = 1, on which τ ↦ τ + 1 has length 1) is seen from F under the half-angle θ_h with sin θ_h = Im F = 1/√14. So sin θ₁₃ = sin θ₁₂·sin θ_h: the 13 modulus is the 12 modulus times the aperture of the exit as seen from F.
   - From Q₃ the same aperture is 1/(3√14). So the factor 1/√14 is F's aperture, or equivalently the wall c (1/(2 sinh c)); it is not Q₃'s aperture.
+- **The room's tone heard in the listener channels (T for the values; S/H ~70% for the reading; `checks/bod31_tone_channels.py`).** Take the room's own newform E = 14a1 (X₀(14) itself) and the class-group characters of K. The central values of L(E/K ⊗ χ, s) (degree 4, conductor 2⁷·7³, root numbers +1) are:
+  - χ₀ (trivial): 0.2339650707… = L(E, 1)·L(E ⊗ χ₋₅₆, 1);
+  - χ₂ (genus: amplitude listeners against phase listeners): 2.1056856367… = L(E ⊗ χ₋₇, 1)·L(E ⊗ χ₈, 1);
+  - χ₄ (quartic: the UV/IR channel): 2.1056856367…, equal to χ₂ although the two L-functions differ (at s = 1.3 they are 1.788 and 1.770).
+
+  So χ₀ : χ₂ : χ₄ = 1 : 9 : 9 exactly.
+  - **(S/H) The reading, by Gross's formula** |P_χ|²/⟨φ, φ⟩ over a definite class set:
+    - The trivial and genus channels are heard in the flavour algebra B_{7,∞}. Its level-2 Eichler orders form two classes: unit index 2 (the class containing i, the second focus) and unit index 1. So φ(14a) = (−2, 1). The listeners split by genus, which gives |P₂/P₀| = 3.
+    - The quartic channel flips χ at 𝔭₂ and 𝔭₇ together, so it is heard in the gravity algebra B_{2,∞}. Its level-7 Eichler orders form two classes with Z/3 units (the Eisenstein units at height 1/√3, OBS.01). So φ = (1, −1), and the listeners split into tick-adjacent pairs, which gives |P₄|² = 8.
+    - Together this is 4/3 : 12 : 12 = 1 : 9 : 9, as computed. Flavour hears the genus contrast (the quark/lepton roots of FLV.17); gravity hears the UV/IR contrast.
+  - **Not a law (preregistered, DEAD 11-02).** At (2, 5, 23) the ratios are 9 : 1 : 5. The 9 at level 14 is the unit-index arithmetic (2 + 1)/(2 − 1) of the two flavour classes, not q².
 - **Dead (preregistered).** The period lattice of X₀(14) does not see α. Both diagonals are real: {0, ∞} ↦ −1/6 and {−1/7, 1/2} ↦ −5/6 in units of the real period, and the minus parts vanish. The 5 is 6 − 1 (the cuspidal group Z/6 and the Fricke sign), not s − p (DEAD 11-02).
 - (S) This makes the room of BOD.30 concrete: an exit at the centre, three walls that return the UV–IR distinction as a magnitude, two walls that return it as a phase, and four listeners at the branch points. Who reads the dictionary is FLV.17. [calc 11-02]

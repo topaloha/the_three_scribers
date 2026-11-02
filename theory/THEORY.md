@@ -122,6 +122,7 @@ The six special points {0, ∞, r₊, r₋, ±z₀} carry more than a sphere.
   - F's modular values are real (arithmetic, BOD.31) and its constructions are real rotations (geometry, N3b). That is why every lepton construction at F gave δ = 270°.
   - The lepton δ fork is three-valued: cos δ = −√2/3 (Q₃, registered), +√2/3 (F's root, the Galois conjugate), 0 (geometry).
   - The visual angles of the room give θ₂₃ and θ₁₂ from Q₃. They give θ₁₃'s factor 1/√14 as the aperture of the exit seen from F.
+- **The room's tone in the listener channels (BOD.31; T, reading H ~70%).** L(14a/K ⊗ χ, 1) for χ₀, χ₂, χ₄ are exactly 1 : 9 : 9. By Gross's formula the trivial and genus channels are read in the flavour sky B_{7,∞}: two Eichler classes, of unit index 2 (containing the second focus i) and 1. The quartic UV/IR channel is read in the gravity sky B_{2,∞}: two classes with Z/3 units. The same ratio law fails at level 46 (9 : 1 : 5), so this is level-14 arithmetic, not a family law.
 - **Registered (NEXT N11 move 5, H ~5%, post hoc).** m₂/m₃ = ε⁻² = (√2 − 1)² at m₁ = 0: +0.1σ now. The earlier 14/81 drifted to +1.2σ, so this carries no weight; the frozen value is Δm²₂₁/Δm²₃₁ = 17 − 12√2, to be tested by JUNO at six years.
 - **Dead (DEAD 11-02, preregistered).** The periods of X₀(14) do not see α: both diagonals are real periods.
 
@@ -269,7 +270,7 @@ Closed: input → (2, 3, 7) → body → one quadrilateral → observers → ang
 - **BOD.17** T Light and matter: the exchange channel sees Z/4 (Cox's criterion for x² + 14y²); dark lines at r = 2γ.
 - **BOD.18** T On X₀(14): S = φ·M₂ ⊗ M₇, ⟨P_p⟩ = 2/(p + 1); zeros of ζ — common delay; S: two qubits (step ⊗ lenses).
 - **BOD.30** ★ T/S Rhythm, notes, echo: Θ_L self-dual at τ = F ("synchronization" made exact); TBM = rhythm without a note, the note with the phase appears at the third tick; echo of the room.
-- **BOD.31** ★ T/S What the corners hear: in g = u⁴ the room is a half-disk with amplitude walls (∞F, a, R∞) and phase walls (b, c); X₀(14) = 14a1 branched at the four D = −56 listeners; Kronecker L′(0, χ₄) = −ln u(F), L′(0, χ₂) = ln ε; F hears only real values, Q₃ a pure phase; primes as Fresnel steps; visual angles (θ₂₃, θ₁₂ from Q₃; sin θ₁₃ = sin θ₁₂·aperture of the exit from F); the periods do not see α (dead).
+- **BOD.31** ★ T/S What the corners hear: in g = u⁴ the room is a half-disk with amplitude walls (∞F, a, R∞) and phase walls (b, c); X₀(14) = 14a1 branched at the four D = −56 listeners; Kronecker L′(0, χ₄) = −ln u(F), L′(0, χ₂) = ln ε; F hears only real values, Q₃ a pure phase; primes as Fresnel steps; visual angles (θ₂₃, θ₁₂ from Q₃; sin θ₁₃ = sin θ₁₂·aperture of the exit from F); tone channels χ₀ : χ₂ : χ₄ = 1 : 9 : 9 (genus heard by flavour, UV/IR by gravity; not a family law); the periods do not see α (dead).
 
 ### OBS_observers.md — observers and reading
 - **OBS.01** T Four algebras B_b (body, flavour B_{7,∞}, gravity B_{2,∞}, X¹⁴ B_{2,7}); 2, 7 = norms of bridge elements; classes = orientation and tick.
