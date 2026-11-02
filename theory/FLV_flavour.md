@@ -102,6 +102,7 @@ Read after `THEORY.md`. Labels T/S/H(%). Dead: `DEAD.md`.
 | m_ββ [meV] | 2.27 | 2.86 | 3.96 | 5.49 | 7.82 | 9.99 | 12.07 | 16.06 | 19.88 | 27.18 |
 
 at the constructive edge of the allowed band (at Σ = 65: [0.01, 7.31]; at 80: [2.85, 14.46]). A joint Σ (cosmology) and m_ββ tests the phases, not the scale. [BST.13]
+- (T, 11-02) The corpus Majorana phases are not geometric. The spin-½ Pancharatnam phases of all 32 non-degenerate triangles of the special points {0, ∞, r±, ±z₀, ±|z₀|} are exactly {0, γ − 45°, 90° − γ, 45°, γ, 135° − γ, 180°}, i.e. the lattice Zγ + Z·45°. α₂₁ = arctan(4/3) = 53.13° lies 2.5° off it and α₃₁ = ½ arccos(−5/27) = 50.34° lies 0.29° off. Both carry primes (5, 11) that no triangle of the flow can produce (OBS.05). If Majorana phases are geometric, they must lie in this lattice. No rule picks the entry yet, so the m_ββ curve above should be read as a parametrization, not a prediction.
 
 ---
 
