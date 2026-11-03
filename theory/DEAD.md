@@ -89,6 +89,9 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
   - Motivation (post hoc). At weight 3, L(lepton)/L(quark) = (5√2 − 1)/7 = (ε³ − 1)/(ε³ + 1) = tanh(3 ln ε/2). So the partial values over the two genera differ by ε⁻³. At weight 1, Kronecker gives ε⁻¹ (L′(0, χ₂) = ln ε).
   - Test. In weight 5 the gauges ψ(𝔭₃) = ±ϖ² are two rational CM forms, with a₃ = ∓10. Their ratio is exactly 5√2/6 at s = 1, 4 and 21√2/22 at s = 2, 3. The prediction was tanh(5 ln ε/2) = 0.9759, and no critical point gives it.
   - Verdict: dead. The tanh form at weight 3 is the level-14 coincidence Tr ε³ = 14 = ps. [calc 11-02]
+- *(11-03, observation, no weight)* "Rooms against tones give TBM". In each definite avatar take the class basis (the rooms) and the Hecke eigenbasis (the bulk Eisenstein vector and the tone, BOD.31) and measure their overlap in the mass inner product Σ fᵢgᵢ/wᵢ. The squared overlap of a room with the bulk is the room's mass fraction: 1/3 and 2/3 in flavour (unit indices 2 and 1), which is the TBM solar value sin²θ = 1/3, and 1/2 in gravity, which is maximal mixing.
+  - No weight. The values are unit-index arithmetic, and 1/2, 1/3, 2/3 are the densest values of that grammar (unit indices 1, 2, 3).
+  - The flavour classes are the quark/lepton genera, not generations, so the 1/3 has no PMNS slot. TBM's 1/3 is also +2σ off the measured θ₁₂. [calc 11-03]
 - *(11-03, post hoc)* "The complex 13-block is the CP tone heard at the phase listener" (the echolocation reading of NEXT N12; `checks/n12_door_wave.py`).
   - The partial value of the CP tone over the class 𝔭₃ (the Q₃ listener, gauge ψ(𝔭₃) = ϖ) is ℓ₁ = ¼[L(ψ) − L(ψχ₂) − iL(ψχ₄) + iL(ψχ̄₄)].
   - Its phase is 63.8390° at both critical points, which is ±26.161° modulo the 90° gauge. The target was γ = 61.8745° (±28.126°).
