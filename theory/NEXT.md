@@ -145,6 +145,37 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
   - **Kill.** The measured ratio is more than 3σ from 0.029437, or cosmology fixes Σ above 60 meV (then m₁ ≠ 0).
 - **Move 4 (H ~3%).** The time layer as the room's resonances. Take the Laplace spectrum of K with one boundary condition on the amplitude walls and the other on the phase walls (the Atkin–Lehner signs). Compare the lowest ratios with the mass layer only after freezing which condition goes where.
 
+## N12. The echolocation reading and a listener model (directions, 11-03)
+
+- **What is exact in the analogy (literature).**
+  - Each Euler factor (1 − p^{−s})^{−1} = Σₖ p^{−ks} is one cavity with round trip ln p. The explicit formula is the duality between arrival times (ln N𝔭) and resonances (zeros). So the primes are the delays and the zeros are the resonances, not the other way round.
+  - The Riemann zeros are the scattering resonances of the modular surface (Faddeev–Pavlov 1972, Lax–Phillips 1976): the cusp's scattering coefficient is ξ(2s − 1)/ξ(2s). For Γ₀(14) the walls 2 and 7 add the local factors N_p(s) of BOD.31.
+  - One echo does not determine the room.
+    - Arithmetically equivalent number fields share ζ (Gassmann, Perlis); the smallest case is GL(3, 2) acting on the points and lines of the Fano plane.
+    - Isospectral drums share their spectrum (Sunada; Gordon–Webb–Wolpert).
+    - Vignéras built isospectral, non-isometric surfaces from quaternion orders.
+  - The four observers of OBS.01 are such isospectral rooms: one tone (14a) in four rooms (JL). Read this way, the sky rule says that loudness is global (Waldspurger, Gross) and audibility is local, decided wall by wall (Tunnell–Saito). So "who measures" is a local question at 2, 7 and ∞, and "how loud" is spectral.
+- **Principle (H ~25%): a physical reading is a loudness, not a shape.** A physical reading should have a spectral form (Frobenius data, Hecke eigenvalues, L-values, norms) shared by every avatar that hears it. A reading that exists only as the geometry of one avatar is "seen", not "heard".
+  - **Audit.** Classify every registered reading.
+    - Expected: γ, α, θ₁₂ and δ have spectral forms.
+    - θ₁₃'s factor 1/√14 appears as geometry in two avatars: the exit's aperture in X₀(14) and a cosine in gravity. Spectrally it appears only as N^{−1/2} of the conductor (H ~10%).
+  - **Kill:** the audit sorts nothing, i.e. every reading has a spectral form. Then the principle has no weight.
+- **The door (H ~10%).** Only X₀(14) has a cusp, i.e. an asymptotic region where an S-matrix exists. X¹⁴ and the definite avatars are closed rooms with bound states only. If a measurement needs asymptotic states, the measuring observer is the modular avatar, and readings that use the exit (the aperture in θ₁₃) are measurement effects.
+  - The door's wave at the listeners is partly known: at s = 1 its leading term at F is Im F = 1/√14, and its finite part is Kronecker's (BOD.31).
+  - Its CP version, the CP tone heard at the phase listener, is dead as the 13-block phase: 63.84° against γ (DEAD 11-03).
+- **A listener model (protocol).** H ~25% that it finds a family-level regularity not yet seen; H ~5% that this bears on a physical reading.
+  - **Data.** Computed echoes from many rooms: levels N = ps, the family p + s = q² (about 1500 square-free members at q ≤ 31, OBS family theorem), and controls outside the family. The echoes are a_p, root numbers, χ(𝔭), channel L-values, Brandt matrices and Gross points. Never the corpus text: a model trained on its own output loses the tails (mast 4).
+  - **Models, in this order.** Linear models and PCA first; the murmurations of He–Lee–Oliver–Pozdnyakov (2022) were seen this way. Then a small MLP, and a transformer only if needed.
+  - **Communication by design, not by self-report.**
+    - Readable weights and attribution (Davies et al. 2021).
+    - Symbolic regression or program search (FunSearch 2023), with a PARI verifier in the loop.
+    - Probing of internal features. Small networks trained on group arithmetic represent the group by its characters (Nanda et al. 2023; Chughtai et al. 2023), i.e. by the same probes as here.
+  - **Calibration first.** The model must rediscover the sky rule and OBS's family theorem (ord[𝔮] = 4) from raw data. If it cannot rediscover known laws, nothing it says is evidence.
+  - **Aim.**
+    - Family statistics, which pointwise exact tests cannot see. Every exact family law tested on 11-02 died, and a murmuration-type law can exist where no exact law does.
+    - Anomaly detection: what is atypical about 14 within the family.
+  - **Caution.** On the physics side, an automated formula search is the look-elsewhere engine at scale, so every hit is scored against the null of the same grammar.
+
 ## N9. Mechanical (for a cheaper model)
 
 - Port the owed part3 checks into `checks/` (`MAP.md` §5).
@@ -162,3 +193,5 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 5. "Find a physical locked system whose ratio is fixed by a lift (N2)."
 6. "Finish the blind test of the quartic sign law and try to prove it (N10)."
 7. "Which function on X₀(2) is exact at w = 1/8, 1, 8, and what does it give at the three rungs? (N10)"
+8. "Run the calibration of the listener model (N12): rediscover the sky rule and the family theorem from raw echoes."
+9. "Do the heard/seen audit of the registered readings (N12)."

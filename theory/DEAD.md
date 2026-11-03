@@ -89,6 +89,10 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
   - Motivation (post hoc). At weight 3, L(lepton)/L(quark) = (5√2 − 1)/7 = (ε³ − 1)/(ε³ + 1) = tanh(3 ln ε/2). So the partial values over the two genera differ by ε⁻³. At weight 1, Kronecker gives ε⁻¹ (L′(0, χ₂) = ln ε).
   - Test. In weight 5 the gauges ψ(𝔭₃) = ±ϖ² are two rational CM forms, with a₃ = ∓10. Their ratio is exactly 5√2/6 at s = 1, 4 and 21√2/22 at s = 2, 3. The prediction was tanh(5 ln ε/2) = 0.9759, and no critical point gives it.
   - Verdict: dead. The tanh form at weight 3 is the level-14 coincidence Tr ε³ = 14 = ps. [calc 11-02]
+- *(11-03, post hoc)* "The complex 13-block is the CP tone heard at the phase listener" (the echolocation reading of NEXT N12; `checks/n12_door_wave.py`).
+  - The partial value of the CP tone over the class 𝔭₃ (the Q₃ listener, gauge ψ(𝔭₃) = ϖ) is ℓ₁ = ¼[L(ψ) − L(ψχ₂) − iL(ψχ₄) + iL(ψχ̄₄)].
+  - Its phase is 63.8390° at both critical points, which is ±26.161° modulo the 90° gauge. The target was γ = 61.8745° (±28.126°).
+  - There is no identity: tan² of the phase is a cubic irrationality, not 7/2. |ℓ₁|/ℓ₀ = 0.1071 is not a 13 modulus either. [calc 11-03]
 - *(11-02, preregistered)* "The lepton 13-block is the interference of the two skies" (N11 move 1, two-sky form). The flavour and gravity JL vectors are orthogonal on the listeners, so the overlap is 0. The gravity periods have phases 45° + k·90°, and none of them is the registered γ + π (BOD.31). [calc 11-02]
 - *(11-02, preregistered)* "Quark moduli are amplitude quantities at F" (N11 move 3).
   - Grammar: u(F)^a (√2 − 1)^b (1/√14)^c with 1 ≤ a + b + c ≤ 4, which is 34 values.
