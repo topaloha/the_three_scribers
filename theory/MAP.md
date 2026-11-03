@@ -189,11 +189,13 @@ The project description on claude.ai summarizes the May–June layer (beginning_
 - `checks/bod31_cp_weight_law.py 5` (a few minutes, 11-02): the dead weight law of the CP tone. At weight 5 the lepton/quark ratio is 5√2/6 or 21√2/22, not tanh(5 ln ε/2) (DEAD 11-02).
 - `checks/n12_door_wave.py` (2 checks, about a minute, 11-03): the CP tone heard at the phase listener. The partial value over the class 𝔭₃ has phase 63.839°, not γ (DEAD 11-03).
 - `literature/vigneras.md` (11-03): Vignéras's results against the corpus (used, new, not relevant). `neural_listener/` is a parked side track: do not read unless needed.
+- `checks/n1_reflective_chambers.py` (4 checks, about a minute, 11-03; preregistered): BOD.33. The chambers of all squarefree N ≤ 100, the 13 reflective levels, K(14), K(21), K(6), and the N1 null of the dictionary.
+- `checks/bod32_real_tori_rule.py` (3 checks, a few minutes, 11-03; preregistered): the sky rule for real tori on X₀(14), covering the parity part, the necessary direction, and the recorded failure of the converse.
 - `checks/n13_geodesic_periods.py` (8 checks, seconds, 11-03; preregistered): BOD.32, the periods of 14a along the closed geodesics of D = 8, 28, 56, the native flow's axis, the vanishing real parts at the rank-1 twists, the exact Gross–Kohnen–Zagier ratio, and the equal loudness of the twists by −4, −7, −8.
 - `checks/bod31_class_echoes.py` (7 checks, seconds, 11-03): the theta series of the Eichler classes in both definite avatars. In flavour θ(E₁) − θ(E₂) = 2f₁₄ₐ. In gravity all eight level-7 Eichler orders share one theta series, their two orbits are swapped by 1 + i, and r(n) = 3(σ(n) + aₙ).
 - `checks/bod31_overtones.py` (6 checks, a few minutes, 11-02): the sky rule for all 21 channels of the rational level-14 newforms in weights 2–8, the exact overtone ratios (81 : 1 : 43, 7/11, 1/62), and the silent tones.
 - `checks/grv17_step_channels.py` (7 checks, 11-02): the step's channel in the flavour orders (−1/6 P_i; P_i in the Eichler order) and in the gravity orders (0 in Hurwitz; no step element in the level-7 Eichler orders; the tick projects onto the Z/3 axis).
-- Still owed from the list below: BOD.23–26/28 (Ford domains of the other 12 reflective levels, the area table, the tail and covering laws), LNS.15–16, BOD.29, FLV.15, the 𝔭₃ action on the OBS.31 classes, and STP.33's local heights.
+- Still owed from the list below: BOD.23–26/28 (the chambers of the 13 reflective levels are now done, BOD.33; still owed: the area table, the tail and covering laws), LNS.15–16, BOD.29, FLV.15, the 𝔭₃ action on the OBS.31 classes, and STP.33's local heights.
 
 **Owed (computed in part3, scripts not exported).** The part3 scripts s54–s85 and the preregistration files prereg_sNN.txt lived in the scratchpad of the claude.ai chat; they are not in this repository. Blocks resting on them, with the tool needed:
 - STP.33–STP.36 (the elliptic layer, PARI throughout):

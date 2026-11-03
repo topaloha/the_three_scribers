@@ -235,9 +235,52 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - Preregistered ratio: (r₂₈/r₅₆)² = √28·L(f ⊗ χ₋₄)L(f ⊗ χ₋₇)/(√56·L(f ⊗ χ₋₇)L(f ⊗ χ₋₈)) = 1, exactly as observed.
   - Behind this, the three negative twists are equally loud: L(f ⊗ χ_d, 1)·√|d| = 2|Im ω₂| for d = −4, −7, −8 (and 4|Im ω₂| for d = −56).
 - **The failed part.** The preregistration also said the 45° geodesic is silent. That was wrong: a unit of norm −1 makes the period real, not zero (DEAD 11-03).
+- **(T, 11-03; preregistered, hash c0a686f6b46446d0; `checks/bod32_real_tori_rule.py`) The sky rule for real tori.** Real probes have their own sky rule, by Tunnell–Saito with the Steinberg signs of 14a (a₂ = −1, a₇ = +1). Take a genus character of Q(√D), D = D₀D₁, and look at p ∈ {2, 7}:
+  - if p splits, the local algebra is M₂;
+  - if p is inert, it is the division algebra;
+  - if p ramifies, it is the division algebra iff (D_i/p) = a_p, for the D_i prime to p.
+
+  If both places are split, the channel is heard by X₀(14). If both are division, it is heard by the twin X¹⁴. If there is one of each, the channel is silent (root number −1).
+  - The parity part holds in every silent channel for D ≤ 700 (about 60 of them): L(f ⊗ χ_{D₀})L(f ⊗ χ_{D₁}) = 0 each time.
+  - The necessary direction holds in all 69 genus-only D ≤ 700: when no channel heard by X₀(14) has L ≠ 0, every X₀(14) cycle integral of discriminant D vanishes. The sharpest case is D = 168 (Q(√42)): both of its nonzero channels, (−3, −56) and (8, 21), belong to X¹⁴, and all X₀(14) periods are 0.
+  - The converse fails in 14 of the 69 D (e.g. 57, 60, 105). There a channel that the rule gives to X₀(14), with L ≠ 0, has zero newform periods, so a level-14 condition (test vector or orientation) is missing (DEAD 11-03).
+  - (T by the rule) Every real torus in which 2 and 7 both stay inert, such as Q(√5), the golden field behind OBS.31's φ², is heard only by X¹⁴. The twin hears real probes that the modular room cannot.
 - (S) **The two skies meet along the native flow.**
   - For a form with real coefficients, the reflection σ (CP of FLV.45) sends a geodesic to one with the conjugate period. So the γ and bit geodesics are σ-odd (imaginary echoes) and the 45° geodesic is σ-even (a real echo).
   - The native flow's closed orbit is σ-odd, and its echo is the product of the gravity twist Q(i) and the flavour twist Q(√−7).
   - At the listeners the two skies are orthogonal (BOD.31); along the native flow they multiply. This is the first place where a σ-odd quantity uses both skies.
   - Half an orbit (one W₂ step, z₀ → Nz₀) carries half the period, 1.3255i = i·L(f ⊗ χ₋₄, 1). Modulo the lattice this is the rational 2-torsion point, the W₂ translation of BOD.21.
   - Weight: the identities are Gross–Kohnen–Zagier and BSD arithmetic of 14a and its twists. No physical number is read off yet (H ~5% that the complex 13-block is this echo; NEXT N13).
+
+**BOD.33 (T; S) The thirteen reflective chambers; the dictionary belongs to 14 alone.** *(new 11-03; the owed Ford-domain check of BOD.23–26; NEXT N1 null, preregistered, hash 0fa9e7b4f9b27efb; `checks/n1_reflective_chambers.py`)*
+- **The chamber** is the half Ford domain of Γ₀(N)⁺ ⋊ ⟨z ↦ −z̄⟩ on Re z ∈ [−½, 0].
+  - It is cut out by the isometric circles of the Atkin–Lehner elements [[ea, b], [Nc, ed]], each with centre −d/((N/e)c) and radius √e/(Nc).
+  - An arc is a mirror iff (N/e)c divides ed² − 1.
+  - The chamber is reflective iff every angle is π/k and every arc is a mirror.
+- **Exactly 13 reflective levels.** Among squarefree N ≤ 349 the reflective levels are 1, 2, 3, 5, 6, 7, 10, 13, 14, 21, 30, 34 and 39, as in BOD.25. Their finite sides, from Re z = −½ to the Fricke arc, are:
+
+| N | arcs (e, c, d) | sinh² of the sides | angles (°) |
+|---|---|---|---|
+| 1 | (1,1,0) | 1/3 | 60, 90 |
+| 2 | (2,1,0) | 1 | 45, 90 |
+| 3 | (3,1,0) | 3 | 30, 90 |
+| 5 | (5,2,1), (5,1,0) | 1/4, 4 | 90, 90, 90 |
+| 6 | (3,1,1), (6,1,0) | 1/2, 2 | 90, 90, 90 |
+| 7 | (7,2,1), (7,1,0) | 4/3, 25/3 | 90, 60, 90 |
+| 10 | (5,1,1), (10,1,0) | 4, 9 | 90, 45, 90 |
+| 13 | (13,2,1), (13,3,1), (13,1,0) | 9/4, 13/3, 49/3 | 90, 90, 60, 90 |
+| 14 | (7,1,1), (2,1,2), (14,1,0) | 7/2, 1, 7 | 90, 90, 90, 90 |
+| 21 | (21,2,1), (7,1,1), (21,1,0) | 3/4, 63, 27 | 90, 90, 30, 90 |
+| 30 | (15,1,1), (10,1,1), (6,1,1), (30,1,0) | 3/2, 9, 2, 5 | 90, 90, 90, 90, 90 |
+| 34 | (17,1,1), (34,3,1), (17,2,1), (2,1,3), (34,1,0) | 16, 17, 16, 1, 17 | 90, 45, 90, 90, 90, 90 |
+| 39 | (39,2,1), (13,1,1), (3,1,3), (13,2,1), (39,1,0) | 12, 324, 3, 9/4, 12 | 90, 30, 90, 90, 90, 90 |
+
+- **In K(14)** the sides are c (e = 7 = s, sinh² = s/p), b (e = 2 = p, sinh² = 1) and the Fricke arc a (sinh² = s). The dictionary of FLV.01 reads b and c, the two arcs whose Atkin–Lehner indices are the primes.
+- **The null test of N1 (preregistered).** Apply the side form of the dictionary to every ordered pair of sides of every reflective chamber: 2β = gd ℓ_X, γ = gd ℓ_Y, sin θ₁₂ = 1 − 2 sech²ℓ_Y, and sin θ₁₃ = sin θ₁₂/(2 sinh ℓ_Y) (or sin θ₁₂/√N).
+  - Against JUNO θ₁₂, Daya Bay θ₁₃ and HFLAV γ, β, the best χ² is 3.54 at N = 14 and at least 228 elsewhere. The next levels are 39 (228), 13 (338) and 5 (512).
+  - With the Atkin–Lehner labels (X the arc of the smaller prime, Y that of the larger), only 14 and 34 qualify, and 34 gives 5750.
+  - So the null of N1 passes: no other reflective chamber outputs anything physical in this grammar.
+- (S) **Weight.** The formulas were read off at 14, so this is a uniqueness statement, not a derivation: the pair of sides (sinh² = 1, sinh² = 7/2) occurs only in K(14). Why the dictionary reads gd of these two sides is the open part of N1.
+- (S, observation) **The first failure of the native family.** In N = 2(q² − 2), the first non-reflective member is N = 46 (q = 5, s = 23).
+  - After the right-angled tail of BOD.25 its chamber has two pairs of supplementary angles, with cos = ±√2/4 (69.2952°, the bit arctan √7) and cos = ±√2/3 (61.8745°, i.e. γ). Both are exact.
+  - So the (2, 5, 23) chamber fails to close exactly at the angles of (2, 3, 7). This is not seen at N = 94 (q = 7). No weight yet (NEXT N1).

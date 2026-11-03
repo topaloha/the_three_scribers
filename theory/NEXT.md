@@ -21,6 +21,8 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 - **Test.** Fix a selection rule before looking, e.g. "the angles rational at the sector's own corner of K", or "the minimal-norm pairings". Ask whether the rule outputs exactly D1–D6, with no choice left except the gauge bit.
 - **Null.** The same rule applied to the other 12 reflective levels must output nothing physical: no stable pattern of the same quality.
 - **Kill.** The rule needs a free choice per observable. Then the dictionary stays H.
+- **Status 11-03 (BOD.33).** The null passes (preregistered, hash 0fa9e7b4f9b27efb): the side form of the dictionary reproduces the data only at N = 14, χ² 3.54 against ≥ 228 at the other 12 reflective levels. The derivation is what remains: why γ = gd c and 2β = θ₂₃ = gd b, i.e. why the dictionary reads the two arcs whose Atkin–Lehner indices are the primes.
+- **Direction (from BOD.33).** The defect angles of the non-reflective K(46) are exactly γ and arctan √7. Check whether the failing members of the native family carry the angles of the reflective member as their defects, or whether 46 is a one-off (94 shows nothing).
 
 ## N2. The physical system as phase locking (H ~5–10%)
 
