@@ -260,6 +260,7 @@ Nearest work:
 - M(2, 7) characters as points of the Klein quartic (BOD.29) — probably classical (Klein, Ramanujan); literature not yet checked;
 - the level-7 modular flavour model arXiv:2004.12662 (FLV.15);
 - A. Popa, *Central values of Rankin L-series over real quadratic fields*, Compositio Math. 142 (2006) 811–866 (BOD.32: it covers the constant-1 case, with D prime to 14; the factor 2^ν for D sharing primes with 14 is observed, not quoted). H. Xue, arXiv:math/0511274, removes the ramification restriction for CM fields only.
+- L. Cai, J. Shu, Y. Tian, *Explicit Gross–Zagier and Waldspurger formulae*, Algebra & Number Theory 8 (2014) 2523–2572 (arXiv:1408.1733). Theorem 1.2 has a factor 2^{−μ(N,D)}: the imaginary-quadratic counterpart of BOD.32's 2^ν, if μ counts the primes dividing (N, D). The definition was not read (arxiv.org and msp.org not reachable from the session).
 - Shimura reciprocity for the η-quotient u(τ) (OBS.30, standard).
 The one-quadrilateral synthesis (`THEORY.md` §1) was not searched for; that is a task for the publication step.
 
