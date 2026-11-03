@@ -163,18 +163,7 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 - **The door (H ~10%).** Only X₀(14) has a cusp, i.e. an asymptotic region where an S-matrix exists. X¹⁴ and the definite avatars are closed rooms with bound states only. If a measurement needs asymptotic states, the measuring observer is the modular avatar, and readings that use the exit (the aperture in θ₁₃) are measurement effects.
   - The door's wave at the listeners is partly known: at s = 1 its leading term at F is Im F = 1/√14, and its finite part is Kronecker's (BOD.31).
   - Its CP version, the CP tone heard at the phase listener, is dead as the 13-block phase: 63.84° against γ (DEAD 11-03).
-- **A listener model (protocol).** H ~25% that it finds a family-level regularity not yet seen; H ~5% that this bears on a physical reading.
-  - **Data.** Computed echoes from many rooms: levels N = ps, the family p + s = q² (about 1500 square-free members at q ≤ 31, OBS family theorem), and controls outside the family. The echoes are a_p, root numbers, χ(𝔭), channel L-values, Brandt matrices and Gross points. Never the corpus text: a model trained on its own output loses the tails (mast 4).
-  - **Models, in this order.** Linear models and PCA first; the murmurations of He–Lee–Oliver–Pozdnyakov (2022) were seen this way. Then a small MLP, and a transformer only if needed.
-  - **Communication by design, not by self-report.**
-    - Readable weights and attribution (Davies et al. 2021).
-    - Symbolic regression or program search (FunSearch 2023), with a PARI verifier in the loop.
-    - Probing of internal features. Small networks trained on group arithmetic represent the group by its characters (Nanda et al. 2023; Chughtai et al. 2023), i.e. by the same probes as here.
-  - **Calibration first.** The model must rediscover the sky rule and OBS's family theorem (ord[𝔮] = 4) from raw data. If it cannot rediscover known laws, nothing it says is evidence.
-  - **Aim.**
-    - Family statistics, which pointwise exact tests cannot see. Every exact family law tested on 11-02 died, and a murmuration-type law can exist where no exact law does.
-    - Anomaly detection: what is atypical about 14 within the family.
-  - **Caution.** On the physics side, an automated formula search is the look-elsewhere engine at scale, so every hit is scored against the null of the same grammar.
+- **A listener model.** Parked as a side track in `neural_listener/README.md` (do not read unless needed; last resort, 11-03).
 
 ## N9. Mechanical (for a cheaper model)
 
@@ -193,5 +182,5 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 5. "Find a physical locked system whose ratio is fixed by a lift (N2)."
 6. "Finish the blind test of the quartic sign law and try to prove it (N10)."
 7. "Which function on X₀(2) is exact at w = 1/8, 1, 8, and what does it give at the three rungs? (N10)"
-8. "Run the calibration of the listener model (N12): rediscover the sky rule and the family theorem from raw echoes."
+8. "Open the neural side track (`neural_listener/`) and run its calibration" — only when the hand method stalls.
 9. "Do the heard/seen audit of the registered readings (N12)."
