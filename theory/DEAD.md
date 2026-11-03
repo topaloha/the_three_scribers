@@ -111,6 +111,7 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
     - The nearest is μ–τ × (Fr, b, r₈): (0.798, 0.564, 0.213), with |U_e3| too large.
     - Every Klein vertex on K gives the Koide axis |U_e3| ∈ {0, 1}.
   - Verdict: dead. The residual-symmetry reading of the body stays a leading-order (θ₁₃ = 0) statement even with the true geometry. [calc 11-03; `checks/n3b_body_frames.py`, check 5]
+- *(11-03)* "Complex class characters of real quadratic fields put a CP-type phase into the echoes along real geodesics" (my NEXT N13 suggestion, an O3 mast). No. Complex conjugation gives conj R_ψ = ψ(N)·R_ψ for every narrow class character, so R_ψ is real (even ψ) or purely imaginary (odd ψ). Checked for orders 3, 4, 5, 6 and 8 in the seven non-genus D < 700 (BOD.32, `checks/bod32_class_characters.py`). [calc 11-03]
 - *(11-03, observation, no weight)* "The visual partition of the corner Q₃ gives θ₂₃".
   - From Q₃ the right-angle corner splits into three sides: Fricke [0°, φ_F], the UV axis [φ_F, γ] and Re [γ, 90°].
   - The values are exact: sin²φ_F = 7/15 and tan²φ_F = 7/8, tan²(γ − φ_F) = 14/121, and the cusp 0 lies at tan² = 7/18.

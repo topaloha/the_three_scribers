@@ -197,7 +197,7 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 - **Status 11-03: done, BOD.32.** The γ and bit periods are purely imaginary and the 45° period is real. The preregistered ratio holds exactly, so the native flow's closed orbit is σ-odd and hears Q(i) × Q(√−7).
 - **Real-tori sky rule (BOD.32, T in both directions after the 11-03 erratum).** Tunnell–Saito with a₂ = −1, a₇ = +1 decides the X₀(14) periods exactly (69/69 genus-only D ≤ 700). The first run's "converse failure" was half-integer modular symbols truncated to integers.
 - **Open.**
-  - The non-genus D (class groups with elements of order 4: 305, 316, 473, 505, 568, 697 below 700). There the rule as stated says nothing, and the periods carry the order-4 characters. This is the real-quadratic twin of the Cl = Z/4 of K = Q(√−14), and could be a mast for O3 (transport around closed loops).
+  - *(Done 11-03, BOD.32.)* The non-genus D (305, 316, 401, 473, 505, 568, 697) obey the same rule and constant with every class character, of order up to 8. Complex conjugation forces conj R_ψ = ψ(N)R_ψ, so these echoes are real or imaginary and cannot carry a CP-type phase. That kills the O3-mast idea in this form (DEAD 11-03).
   - The X¹⁴ side: its closed geodesics hear the splittings that X₀(14) does not.
   - What the σ-odd echo of the native flow is in physics. The complex 13-block is the candidate.
 - **Physics prior: H ~5%.** If the γ-geodesic's echo is the product of a gravity twist and a flavour twist, it is a candidate carrier for the complex 13-block, the one object that needs both skies.
