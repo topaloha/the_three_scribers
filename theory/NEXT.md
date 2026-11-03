@@ -169,12 +169,16 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 
 - **Idea.** A moving source integrates the echo along its path (synthetic aperture). In the room, the analogue of the listeners (CM points, imaginary tori) is the closed geodesics (real tori). The period of the tone along a closed geodesic of discriminant D > 0 is heard through a Kohnen–Zagier / Gross–Kohnen–Zagier formula: genus-character sums of the cycle integrals give √(L(f ⊗ χ_{D₁}, 1)·L(f ⊗ χ_{D₂}, 1)) with D₁D₂ = D. In weight 2, only splittings with D₁, D₂ < 0 survive, because r(−Q) = −r(Q).
 - **What it would give for the three real fields of the corpus** (the boosts of OBS.20). This is a first guess, H ~20% that it holds as stated at level 14; D shares primes with N = 14, so local corrections at 2 and 7 have to be checked.
-  - Q(√2), the 45° boost. The geodesic period vanishes identically: ε = 1 + √2 has norm −1, so Q ~ −Q.
+  - Q(√2), the 45° boost. *(Predicted silent; wrong, the period is real: DEAD 11-03.)*
   - Q(√7), the γ boost. The native flow N = H_Q₃H_R has multiplier 8 + 3√7, the fundamental unit of Q(√7), so it runs along a Q(√7)-geodesic (BOD.25). Its period should hear L(f ⊗ χ₋₄, 1)·L(f ⊗ χ₋₇, 1): the gravity field Q(i) and the flavour field Q(√−7) in one echo.
   - Q(√14), the bit boost. Its period should hear L(f ⊗ χ₋₈, 1)·L(f ⊗ χ₋₇, 1): Q(√−2) and Q(√−7).
   - At the listeners the two skies are orthogonal (BOD.31). Along the real geodesics they would meet in one echo. This is the only place found so far where they could interfere.
 - **First computation.** Take the modular symbol of the closed geodesic of N² ∈ Γ₀(14) (`msfromell`, `mseval`) and of the Q(√14) boost. Compare the ratio of their squares with the ratio of the L-value products, at the D^{1/2} scaling, before reading anything physical into it.
 - **Kill.** The ratio fails, or the periods are lattice periods with no trace of the twists (possible, since in weight 2 they lie in H₁).
+- **Status 11-03: done, BOD.32.** The γ and bit periods are purely imaginary and the 45° period is real. The preregistered ratio holds exactly, so the native flow's closed orbit is σ-odd and hears Q(i) × Q(√−7).
+- **Open.**
+  - The X¹⁴ side: its closed geodesics hear the splittings that X₀(14) does not.
+  - What the σ-odd echo of the native flow is in physics. The complex 13-block is the candidate.
 - **Physics prior: H ~5%.** If the γ-geodesic's echo is the product of a gravity twist and a flavour twist, it is a candidate carrier for the complex 13-block, the one object that needs both skies.
 
 ## N9. Mechanical (for a cheaper model)

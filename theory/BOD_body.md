@@ -223,3 +223,21 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - Not a family law (preregistered; DEAD 11-02): at (2, 5, 23), level 184, the quark/lepton ratio is (505√2 − 41)/713, which involves 23·31, not ε(5 − √2)/(5 + √2).
 - **Dead (preregistered).** The period lattice of X₀(14) does not see α. Both diagonals are real: {0, ∞} ↦ −1/6 and {−1/7, 1/2} ↦ −5/6 in units of the real period, and the minus parts vanish. The 5 is 6 − 1 (the cuspidal group Z/6 and the Fricke sign), not s − p (DEAD 11-02).
 - (S) This makes the room of BOD.30 concrete: an exit at the centre, three walls that return the UV–IR distinction as a magnitude, two walls that return it as a phase, and four listeners at the branch points. Who reads the dictionary is FLV.17. [calc 11-02]
+
+**BOD.32 (T; S) The tone along the closed geodesics (synthetic aperture).** *(new 11-03; NEXT N13; `checks/n13_geodesic_periods.py`, 8 checks; preregistered, hash 198ad757174a8474)* A listener (a CM point) hears the tone at one point. A closed geodesic hears it along a whole orbit, the way a moving source synthesises an aperture. The cycle integral of f = 14a1 along the closed geodesic of a form Q = [14a, b, c] of discriminant D > 0 is the modular symbol {∞, γ_Q∞}, where γ_Q is the automorph of Q. Such geodesics exist only on the indefinite avatars, because a real quadratic field does not embed into a definite algebra.
+- **The three boosts of OBS.20.**
+  - D = 8 (Q(√2), the 45° boost): the period is ±Ω⁺, which is real and six times the diagonal {0, ∞}.
+  - D = 28 (Q(√7), the γ boost): the period is ±(ω₁ − 2ω₂) = ±2.651i, purely imaginary. This geodesic is the axis of the native flow N of BOD.25: its fixed points solve 14z² + 14z + 3 = 0, and γ_Q = (N/7)²/2.
+  - D = 56 (Q(√14), the bit boost): the period is again ±2.651i, purely imaginary.
+- **Which echoes they are** (Gross–Kohnen–Zagier, with both parities).
+  - The real part hears the splitting D = 1·D, i.e. L(f, 1)·L(f ⊗ χ_D, 1). It vanishes for D = 28 and 56 because those twists have rank 1 (BOD.21).
+  - The imaginary part hears the splittings D = D₀D₁ with D₀, D₁ < 0. So D = 28 hears the twists by Q(i) and Q(√−7), and D = 56 hears the twists by Q(√−2) and Q(√−7).
+  - Preregistered ratio: (r₂₈/r₅₆)² = √28·L(f ⊗ χ₋₄)L(f ⊗ χ₋₇)/(√56·L(f ⊗ χ₋₇)L(f ⊗ χ₋₈)) = 1, exactly as observed.
+  - Behind this, the three negative twists are equally loud: L(f ⊗ χ_d, 1)·√|d| = 2|Im ω₂| for d = −4, −7, −8 (and 4|Im ω₂| for d = −56).
+- **The failed part.** The preregistration also said the 45° geodesic is silent. That was wrong: a unit of norm −1 makes the period real, not zero (DEAD 11-03).
+- (S) **The two skies meet along the native flow.**
+  - For a form with real coefficients, the reflection σ (CP of FLV.45) sends a geodesic to one with the conjugate period. So the γ and bit geodesics are σ-odd (imaginary echoes) and the 45° geodesic is σ-even (a real echo).
+  - The native flow's closed orbit is σ-odd, and its echo is the product of the gravity twist Q(i) and the flavour twist Q(√−7).
+  - At the listeners the two skies are orthogonal (BOD.31); along the native flow they multiply. This is the first place where a σ-odd quantity uses both skies.
+  - Half an orbit (one W₂ step, z₀ → Nz₀) carries half the period, 1.3255i = i·L(f ⊗ χ₋₄, 1). Modulo the lattice this is the rational 2-torsion point, the W₂ translation of BOD.21.
+  - Weight: the identities are Gross–Kohnen–Zagier and BSD arithmetic of 14a and its twists. No physical number is read off yet (H ~5% that the complex 13-block is this echo; NEXT N13).
