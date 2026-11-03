@@ -281,6 +281,6 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - With the Atkin–Lehner labels (X the arc of the smaller prime, Y that of the larger), only 14 and 34 qualify, and 34 gives 5750.
   - So the null of N1 passes: no other reflective chamber outputs anything physical in this grammar.
 - (S) **Weight.** The formulas were read off at 14, so this is a uniqueness statement, not a derivation: the pair of sides (sinh² = 1, sinh² = 7/2) occurs only in K(14). Why the dictionary reads gd of these two sides is the open part of N1.
-- (S, observation) **The first failure of the native family.** In N = 2(q² − 2), the first non-reflective member is N = 46 (q = 5, s = 23).
-  - After the right-angled tail of BOD.25 its chamber has two pairs of supplementary angles, with cos = ±√2/4 (69.2952°, the bit arctan √7) and cos = ±√2/3 (61.8745°, i.e. γ). Both are exact.
-  - So the (2, 5, 23) chamber fails to close exactly at the angles of (2, 3, 7). This is not seen at N = 94 (q = 7). No weight yet (NEXT N1).
+- (Observation, no weight) **The first failure of the native family.** In N = 2(q² − 2), the first non-reflective member is N = 46 (q = 5, s = 23). After the right-angled tail of BOD.25 its chamber has two pairs of supplementary angles, with cos = ±√2/4 (69.2952°, the bit arctan √7) and cos = ±√2/3 (61.8745°, i.e. γ), both exact.
+  - The null check kills it. Among squarefree N ≤ 349, the bit angle occurs in the chambers of 15 levels of the form 2s (22, 46, 74, 86, 106, 142, 158, …), and γ in 4 (46, 158, 226, 274).
+  - These are generic angles of levels 2s, not a fingerprint of 14 (DEAD 11-03).

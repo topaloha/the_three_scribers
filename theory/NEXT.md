@@ -29,7 +29,7 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
     - sin θ₁₃ = sin θ₁₂·tan Π(d_UV), with tan Π(d_UV) = 1/√14.
   - The CKM angles use the same walls: γ = 90° − Π(d_R) and β = Π(d_Fricke)/2.
   - The uniform rule "mixing angle = Π(d)" reproduces only θ₂₃. So the three angles need three different functions of their walls, and by N1's kill criterion the dictionary stays H until one principle produces Π, π/2 − 2Π and the tan-form together.
-- **Direction (from BOD.33).** The defect angles of the non-reflective K(46) are exactly γ and arctan √7. Check whether the failing members of the native family carry the angles of the reflective member as their defects, or whether 46 is a one-off (94 shows nothing).
+- *(Resolved 11-03: the K(46) defect angles are generic for levels 2s; no weight, DEAD.)*
 
 ## N2. The physical system as phase locking (H ~5–10%)
 

@@ -89,6 +89,7 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
   - Motivation (post hoc). At weight 3, L(lepton)/L(quark) = (5√2 − 1)/7 = (ε³ − 1)/(ε³ + 1) = tanh(3 ln ε/2). So the partial values over the two genera differ by ε⁻³. At weight 1, Kronecker gives ε⁻¹ (L′(0, χ₂) = ln ε).
   - Test. In weight 5 the gauges ψ(𝔭₃) = ±ϖ² are two rational CM forms, with a₃ = ∓10. Their ratio is exactly 5√2/6 at s = 1, 4 and 21√2/22 at s = 2, 3. The prediction was tanh(5 ln ε/2) = 0.9759, and no critical point gives it.
   - Verdict: dead. The tanh form at weight 3 is the level-14 coincidence Tr ε³ = 14 = ps. [calc 11-02]
+- *(11-03, observation)* "K(46) fails to close exactly at the angles of (2, 3, 7)" (BOD.33). Its defect angles are γ (cos √2/3) and the bit arctan √7 (cos √2/4). But across squarefree N ≤ 349 the bit angle occurs in 15 chambers of levels 2s and γ in 4 (46, 158, 226, 274), so these are generic angles of levels 2s. No weight. [calc 11-03]
 - *(11-03, preregistered, hash c0a686f6b46446d0)* "The real-tori sky rule decides the X₀(14) periods in both directions" (BOD.32).
   - The local Steinberg rule correctly predicts that the X₀(14) periods vanish whenever no channel heard by X₀(14) has L ≠ 0 (69 of 69 D ≤ 700).
   - The converse fails in 14 of the 69 D: 57, 60, 105, 120, 156, 177, 249, 273, 312, 380, 393, 417, 561, 665. There, channels assigned to X₀(14) with L ≠ 0 have zero newform periods.

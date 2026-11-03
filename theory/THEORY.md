@@ -280,7 +280,7 @@ Closed: input → (2, 3, 7) → body → one quadrilateral → observers → ang
 - **BOD.30** ★ T/S Rhythm, notes, echo: Θ_L self-dual at τ = F ("synchronization" made exact); TBM = rhythm without a note, the note with the phase appears at the third tick; echo of the room.
 - **BOD.31** ★ T/S What the corners hear: in g = u⁴ the room is a half-disk with amplitude walls (∞F, a, R∞) and phase walls (b, c); X₀(14) = 14a1 branched at the four D = −56 listeners; Kronecker L′(0, χ₄) = −ln u(F), L′(0, χ₂) = ln ε; F hears only real values, Q₃ a pure phase; primes as Fresnel steps; visual angles (θ₂₃, θ₁₂ from Q₃; sin θ₁₃ = sin θ₁₂·aperture of the exit from F); tone channels χ₀ : χ₂ : χ₄ = 1 : 9 : 9 (genus heard by flavour, UV/IR by gravity; not a family law); the periods do not see α (dead).
 - **BOD.32** T/S The tone along closed geodesics: periods of 14a along the Q(√2), Q(√7) and Q(√14) geodesics are real, imaginary and imaginary; the Q(√7) geodesic is the native flow's axis; its imaginary echo is the product of the Q(i) and Q(√−7) twists (Gross–Kohnen–Zagier, ratio 1 exactly); σ-odd, both skies.
-- **BOD.33** T/S The thirteen reflective chambers (table of arcs, sides, angles); the N1 null: the dictionary reproduces the data only at N = 14; K(46) fails to close at the angles of 14.
+- **BOD.33** T/S The thirteen reflective chambers (table of arcs, sides, angles); the N1 null: the dictionary reproduces the data only at N = 14 (the K(46) defect angles are generic, no weight).
 
 ### OBS_observers.md — observers and reading
 - **OBS.01** T Four algebras B_b (body, flavour B_{7,∞}, gravity B_{2,∞}, X¹⁴ B_{2,7}); 2, 7 = norms of bridge elements; classes = orientation and tick.
