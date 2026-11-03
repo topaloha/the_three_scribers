@@ -125,11 +125,27 @@ The two definite class sets have unit indices (2, 1) and (3, 3). The class of in
 
 For E, the genus channel is carried by B_{7,∞} and the quartic (UV/IR) channel by B_{2,∞}. The family analogue at level 46, (p, q, s) = (2, 5, 23), gives 9 : 1 : 5, so the ratio 1 : 9 : 9 is a property of level 14.
 
+*Proposition (the tone in the echoes of the classes; `checks/bod31_class_echoes.py`).* Call the theta series of an Eichler order (the number of its elements of each reduced norm) its echo.
+- In B_{7,∞} the two level-2 Eichler orders have unit groups of orders 4 and 2, and their echoes differ by exactly 2f_E (checked to n = 40). This is Eichler's basis problem made explicit.
+- In B_{2,∞} the eight level-7 Eichler orders of the Hurwitz order share one theta series. The two classes are exchanged by conjugation by 1 + i, so the two gravity rooms are isometric. The tone sits inside each echo: r(n) = 3(σ(n) + a_n(E)) for (n, 14) = 1.
+
+*Proposition (the listeners on the indefinite avatars; `checks/bod31_twin_listeners.py`).* On X₀(14)/W the listeners lie at T = 7 ± 4√2, in Q(√2). On X¹⁴/W they lie at x² = −τ₇^{±7}, in Q(√−7). In each case the listener field is the 2-torsion field of the free quotient (14a2, resp. 14a1), and the 2-isogeny exchanges the two configurations.
+
 ## 6. The kaleidoscope
 
-**(BOD.03–04, BOD.25; Ford-domain computations from part 3, check owed.)** Γ₀(14)⁺* is the reflection group of the right-angled pentagon K with vertices ∞, F, P₇, Q₃, R. Its side lengths have sinh = √7, 1 and √(7/2), and the Gudermannians of these lengths are the angles of the configuration.
+**(BOD.03–04, BOD.25, BOD.33; `checks/n1_reflective_chambers.py`, `checks/bod25_area_tail.py`.)** Γ₀(14)⁺* is the reflection group of the right-angled pentagon K with vertices ∞, F, P₇, Q₃, R. Its side lengths have sinh = √7, 1 and √(7/2), and the Gudermannians of these lengths are the angles of the configuration.
 
 Among the 13 reflective levels, N = 14 is the only one whose group contains a native flow: a hyperbolic element with (det, half-trace, disc/4) = (p, q, s) that is a product of two vertex half-turns. Here it is H_{Q₃}H_R, whose axis is the side c = Q₃R of K (sinh c = tan γ). Its area is exactly π.
+
+*Computed (BOD.33).* The chamber of Γ₀(N)⁺ ⋊ ⟨z ↦ −z̄⟩ is a half Ford domain, bounded by the isometric circles of the Atkin–Lehner elements. An arc of such a circle is a mirror iff (N/e)c divides ed² − 1.
+- Among squarefree N ≤ 349, exactly 13 levels are reflective: 1, 2, 3, 5, 6, 7, 10, 13, 14, 21, 30, 34 and 39.
+- Their areas, computed by Gauss–Bonnet, are (π/6)ψ(N)/2^{ω(N)}, and only N = 14 has area π.
+- For N = 2s with s = q² − 2 prime, the chamber begins with the right-angled tail of BOD.25: sinh|B| = 1 and cosh|L_c| = q/√2 (checked for q = 3, 5, 7, 9). It closes only at q = 3.
+
+**6.3 The tone along closed geodesics (BOD.32; `checks/n13_geodesic_periods.py`, preregistered).**
+- The period of E along the closed geodesics of Q(√2), Q(√7) and Q(√14) is real, imaginary and imaginary respectively.
+- The Q(√7) geodesic is the axis of the native flow: its fixed points solve 14z² + 14z + 3 = 0. Its imaginary period hears the twists of E by Q(i) and Q(√−7), and the Gross–Kohnen–Zagier ratio against the Q(√14) geodesic (twists by Q(√−2) and Q(√−7)) is exactly 1.
+- The real-tori analogue of the sky rule is a theorem in one direction. When Tunnell–Saito with the Steinberg signs a₂ = −1, a₇ = +1 gives X₀(14) no nonzero channel, all its periods of discriminant D vanish (69 of 69 D ≤ 700; for Q(√42) the nonzero channels belong to X¹⁴). The converse fails at level 14.
 
 **6.2 The room in the UV/IR coordinate (BOD.31; `checks/bod31_room_heard.py`).** Let u = η(τ)η(14τ)/(η(2τ)η(7τ)). Its numerator carries the UV cusps and its denominator the IR cusps.
 - g = u⁴ is a Hauptmodul of X₀(14)⁺, and W₂ acts by g ↦ 1/g.
@@ -157,6 +173,8 @@ The 13-block admits three coherent packages:
 
 The geometry of section 5 supplies real rotations only, which favour δ = 270°. JUNO's six-year θ₁₂ and the δ measured at DUNE and Hyper-K decide among them. None of this enters the theorems above.
 
+Among the 13 reflective chambers, the side form of the dictionary (2β = gd ℓ_X, γ = gd ℓ_Y, sin θ₁₂ = 1 − 2 sech²ℓ_Y, sin θ₁₃ = sin θ₁₂/(2 sinh ℓ_Y)) reproduces θ₁₂, θ₁₃, γ and β only at N = 14: χ² = 3.54, against at least 228 elsewhere (preregistered). The formulas were read off at 14, so this establishes uniqueness, not a derivation.
+
 ## Checks
 
 The following scripts reproduce sections 1–5:
@@ -165,9 +183,10 @@ The following scripts reproduce sections 1–5:
 - `checks/stp28_deck_is_ir_mirror.py`, `checks/stp34_cover_factors.py`, `checks/stp36_half_angle_twist.py`;
 - `checks/owed_ports_v1.py` (OBS.30 and STP.30);
 - `checks/obs31_table.py` and `checks/obs31_x14.py`;
-- for §5.4 and §6.2: `checks/bod31_room_heard.py` (40), `checks/bod31_tone_channels.py` (7), `checks/bod31_gross_points.py` (6), `checks/bod31_overtones.py` (6), `checks/bod31_cp_tone.py` (9) and `checks/grv17_step_channels.py` (7).
+- for §5.4 and §6.2: `checks/bod31_room_heard.py` (40), `checks/bod31_tone_channels.py` (7), `checks/bod31_gross_points.py` (6), `checks/bod31_overtones.py` (6), `checks/bod31_cp_tone.py` (9), `checks/grv17_step_channels.py` (7), `checks/bod31_class_echoes.py` (7) and `checks/bod31_twin_listeners.py` (8);
+- for §6 and §6.3: `checks/n1_reflective_chambers.py` (4), `checks/bod25_area_tail.py` (4), `checks/n13_geodesic_periods.py` (8) and `checks/bod32_real_tori_rule.py` (3).
 
-Section 6 rests on part 3 Ford-domain computations that still need porting (`theory/MAP.md` §5).
+The covering laws of BOD.23–26 are still owed (`theory/MAP.md` §5).
 
 ## References (to verify before submission)
 
