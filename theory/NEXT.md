@@ -127,6 +127,10 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
   - The registered dictionary uses only b and c, and the native flow runs along c.
 - **Move 1 (H ~20%).** Make "the observer is Q₃" quantitative. Write the frame at Q₃: its half-turn H_Q₃ and the directions of b, c and the exit. Preregister one rule for U_e3: modulus from the walls, phase from Frob₃. Check that it reproduces the registered package with no choice left except the gauge bit, and that the same rule at F, P₇ and R gives nothing complex.
   - **Kill:** the rule needs a free angle.
+- **Move 1, frame written (11-03; `scratchpad` sky of Q₃).** At Q₃ the phase walls b and c meet at a right angle.
+  - The exit (the cusp ∞) is seen at bearing γ = 61.8745° from the step wall b (e = 2) and at 90° − γ from c. In the frame of b the exit's direction is therefore e^{iγ} = ϖ/3 = ψ(𝔭₃)/3, so the Frobenius root at 3 is the direction of the door. With b reversed, the bearing is γ + π, the lepton root.
+  - The registered complex 13-block is then read from Q₃ alone: U_e3 = −cos(2Π_R)·tan(Π_UV)·e^{−iγ}. Here 2Π_R = α is the visual angle of the IR side R∞, tan Π_UV = 1/√14 comes from the UV axis, and e^{iγ} is the exit's bearing.
+  - Kill check: no free angle, but three chosen functions. Worse, the bearing and the Frobenius phase are both arctan √(s/p), one ratio, so by the grounding rule this link has no independent content. The move stays open at H ~10%, now with the frame written down.
 - **Move 2.** What the listeners hear at s ≠ 0 (BOD.30, Waldspurger). Split the tones of K over the four listeners into the amplitude part (χ₀, χ₂) and the phase part (χ₄). Ask whether the phase part vanishes at F and is maximal at Q₃ for every tone.
   - **Quantity:** the ratio of the χ₄- and χ₂-parts of L(½, f)L(½, f ⊗ χ₋₅₆) for the first Maass tones.
 - **Move 2, status (11-02).** Done at weight 2 for the room's own tone 14a: χ₀ : χ₂ : χ₄ = 1 : 9 : 9 (BOD.31). The reading (H ~70%) is that the genus channel is heard in the flavour algebra and the UV/IR channel in the gravity algebra.
