@@ -99,6 +99,18 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
   - Rule. The flavour frame is the unit normals of b, c, K at Q₃. The mass frame is the Löwdin-orthonormalised directions from Q₃ to the three nearest walls of P not through Q₃: Fr, r₈, Fr′ at sinh² d = 1, 2, 9/4. PASS meant all nine |O_ij| inside the NuFIT 6.0 3σ ranges for some of the 36 row/column assignments.
   - Result. The frames are non-degenerate: the three directions have Gram determinant 14 before normalisation, with cosines 1/√3, √(2/13), 3√(2/39). The best assignment puts only 2 of 9 entries in range, and the worst one is off by 0.47.
   - Verdict: dead. The body itself is verified (BOD.06; `checks/n3b_body_frames.py`). [calc 11-03]
+- *(11-03, rule fixed before computing, no hash)* "θ₁₃ ≠ 0 from the H³ lift of BOD.13's TBM".
+  - BOD.13 says that in the finite quotient S₄ = B̂i(14) mod 2, the order-3 rotation of the Koide axis (charged leptons) against the Klein group at Q₃ (neutrinos) gives TBM exactly. In H³ the axis and the vertex are in different places.
+  - Canonical lift: carry the axis to the vertex along the common perpendicular. The carried direction is the unit vector a of (axis walls, vertex)^⊥. The e-row is then |a| in the vertex frame, and the μ and τ rows are √((1 − a_j²)/2).
+  - Koide axis Fr ∩ Fr′ at Q₃: a ∝ (14, 14, −7, −4), and |a|² = (4/11, 0, 7/11) in (n_b, n_c, n_K). The zero is exact, because c = Q₃ − Fr. So θ₁₃ = 0 and sin²θ₁₂ = 4/11, which is 9σ off.
+  - All 12 pairs (2 finite rotation axes: Koide Fr ∩ Fr′ and μ–τ Fr′ ∩ c; 6 Klein vertices: F, P₇, Q₃, the R-vertex, (Fr, b, r₈), (Fr′, r₈, r₉)). None gives an e-row inside the 3σ ranges.
+    - The nearest is μ–τ × (Fr, b, r₈): (0.798, 0.564, 0.213), with |U_e3| too large.
+    - Every Klein vertex on K gives the Koide axis |U_e3| ∈ {0, 1}.
+  - Verdict: dead. The residual-symmetry reading of the body stays a leading-order (θ₁₃ = 0) statement even with the true geometry. [calc 11-03; `checks/n3b_body_frames.py`, check 5]
+- *(11-03, observation, no weight)* "The visual partition of the corner Q₃ gives θ₂₃".
+  - From Q₃ the right-angle corner splits into three sides: Fricke [0°, φ_F], the UV axis [φ_F, γ] and Re [γ, 90°].
+  - The values are exact: sin²φ_F = 7/15 and tan²φ_F = 7/8, tan²(γ − φ_F) = 14/121, and the cusp 0 lies at tan² = 7/18.
+  - 7/15 = 0.467 sits near the lower-octant best fit of sin²θ₂₃. But θ₂₃ is the one octant-ambiguous angle that the dictionary does not use (FLV.05), and a θ₂₃ ≠ 45° would break the dictionary's own 2β = θ₂₃ (β = 22.63 ± 0.45°). So this carries no weight. [calc 11-03]
 - *(11-03, preregistered, hash 198ad757174a8474)* "The 45° geodesic is silent" (N13, prediction (a)). The cycle integral of 14a along the closed geodesics of discriminant 8 (Q(√2)) was predicted to vanish, because ε = 1 + √2 has norm −1 and so Q ~ −Q. It is ±Ω⁺, not 0. A unit of norm −1 reverses the orientation and reflects at the same time, so it forces the period to be real, not zero. The other two predictions held (BOD.32). [calc 11-03]
 - *(11-03, observation, no weight)* "Rooms against tones give TBM". In each definite avatar take the class basis (the rooms) and the Hecke eigenbasis (the bulk Eisenstein vector and the tone, BOD.31) and measure their overlap in the mass inner product Σ fᵢgᵢ/wᵢ. The squared overlap of a room with the bulk is the room's mass fraction: 1/3 and 2/3 in flavour (unit indices 2 and 1), which is the TBM solar value sin²θ = 1/3, and 1/2 in gravity, which is maximal mixing.
   - No weight. The values are unit-index arithmetic, and 1/2, 1/3, 2/3 are the densest values of that grammar (unit indices 1, 2, 3).

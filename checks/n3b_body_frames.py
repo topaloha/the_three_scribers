@@ -7,6 +7,8 @@ in the NuFIT 6.0 (NO) 3-sigma ranges of |U|.
 Found: (1) Vinberg from F = (0, 1) reproduces the nine walls of BOD.06 (Coxeter: angles pi/2, one pi/3 at Fr n Fr', one pi/4
 at Fr' n c); (2) from Q3 the walls not through it are at sinh^2 d = 1 (Fr), 2 (r8), 9/4 (Fr'), 7/2 (Re), 7 (r9), 14 (R);
 (3) the frozen rule FAILS: the best assignment puts 2 of 9 entries inside 3 sigma (worst excess 0.47). DEAD 11-03.
+(4) the H^3 lift of BOD.13's "Koide x Klein Q3 = TBM" (axes carried along the common perpendicular) gives theta13 = 0 exactly
+at Q3 (|a|^2 = 7/11, 4/11, 0 along K, b, c) and no (axis, Klein vertex) pair gives a valid e-row. DEAD 11-03.
 (The queue gave Q3 in face coordinates, tau = -1/3 + i sqrt14/42; in H^3 it is (z, t) = (-i sqrt14/3, 1/3), v = (3, 5, 0, -1).)
 Run: python3 checks/n3b_body_frames.py   (about a minute)
 """
@@ -69,5 +71,32 @@ best = max((((np.abs(O)[np.ix_(pr, pc)] >= lo) & (np.abs(O)[np.ix_(pr, pc)] <= h
 print('three nearest walls:', near, ' |O| =\n', np.round(np.abs(O), 4), '\n best assignment: %d of 9 inside 3 sigma' % best[0])
 check('the frozen rule FAILS as recorded (DEAD 11-03): non-degenerate frames, best assignment 2 of 9 entries inside 3 sigma',
       abs(np.linalg.det(Gm)) > 1e-6 and best[0] == 2)
+# (4) the H^3 lift of BOD.13's TBM (Koide Z3 x Klein): carry each finite rotation axis to each Klein vertex along the common
+# perpendicular; the carried axis is the unit vector of (axis walls, vertex)^perp, and the e-row is |a| in the vertex frame
+import sympy as sp
+from fractions import Fraction as Fq
+Gs = sp.Matrix([[0, sp.Rational(1, 2), 0, 0], [sp.Rational(1, 2), 0, 0, 0], [0, 0, -1, 0], [0, 0, 0, -14]])
+cosq = {(a, b): Fq(B2(W[a], W[b])**2, B2(W[a], W[a]) * B2(W[b], W[b])) for a in W for b in W}      # cos^2 of the angle
+klein, rot = [], []
+for t in itertools.combinations(W, 3):
+    if all(B2(W[a], W[b]) == 0 for a, b in itertools.combinations(t, 2)):
+        ns = sp.Matrix([list(sp.Matrix(W[w]).T * Gs) for w in t]).nullspace()[0]
+        if (ns.T * Gs * ns)[0] > 0:
+            v = ns if (ns.T * Gs * sp.Matrix(W['K']))[0] >= 0 else -ns
+            if all((v.T * Gs * sp.Matrix(W[w]))[0] >= 0 for w in W) or all((v.T * Gs * sp.Matrix(W[w]))[0] <= 0 for w in W):
+                klein.append((t, v))
+rot = [(a, b) for a, b in itertools.combinations(W, 2) if B2(W[a], W[b]) != 0 and cosq[(a, b)] in (Fq(1, 4), Fq(1, 2))]
+rows = {}
+for a1, a2 in rot:
+    for t, v in klein:
+        x = sp.Matrix([list(sp.Matrix(W[a1]).T * Gs), list(sp.Matrix(W[a2]).T * Gs), list(v.T * Gs)]).nullspace()[0]
+        qx = (x.T * Gs * x)[0]
+        rows[(a1, a2, t)] = [sp.nsimplify((x.T * Gs * sp.Matrix(W[w]))[0]**2 / (qx * (sp.Matrix(W[w]).T * Gs * sp.Matrix(W[w]))[0])) for w in t]
+elo, ehi = np.array([.801, .519, .142]), np.array([.842, .580, .155])
+hits = [k for k, r in rows.items() if any(all(elo[i] <= float(sp.sqrt(r[p[i]])) <= ehi[i] for i in range(3)) for p in itertools.permutations(range(3)))]
+check('H^3 lift of the S4 TBM: Koide axis at Q3 gives |a|^2 = (7/11, 4/11, 0) in (K, b, c) (theta13 = 0 since c = Q3 - Fr); '
+      'none of the 2 x 6 (axis, Klein vertex) pairs gives an e-row inside 3 sigma (DEAD 11-03)',
+      len(rot) == 2 and len(klein) == 6 and rows[('Fr', "Fr'", ('K', 'b', 'c'))] == [sp.Rational(7, 11), sp.Rational(4, 11), 0]
+      and [a - b for a, b in zip((2, 6, 0, -1), Q3)] == [-x for x in W['Fr']] and not hits)
 print('\n%d/%d passed' % (sum(ok), len(ok)))
 assert all(ok)
