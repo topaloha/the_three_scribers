@@ -249,7 +249,7 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
     - every channel that the rule gives to X¹⁴ or to silence, or that has L = 0, has r_χ(β) = 0 for every β, not merely on average;
     - every channel heard by X₀(14) satisfies r_χ(β)²·Ω² = 2^ν·√D·L(f ⊗ χ_{D₀}, 1)·L(f ⊗ χ_{D₁}, 1) for every β, where ν = #{p ∈ {2, 7} : p | D} and L(f ⊗ χ₁, 1) = L(f, 1). The constant is 1 when 2 and 7 both split, and 2 for each of them that ramifies;
     - this holds for 69/69 genus-only D ≤ 700, in both parities, to 10⁻⁸.
-    - Weight: this is Gross–Kohnen–Zagier/Popa at level 14 with explicit constants. Popa (2006) treats (D, N) = 1, which here is the constant-1 case. The factor 2 per ramified prime of the level is what the data show; check the literature before calling it new.
+    - Weight: this is Gross–Kohnen–Zagier/Popa at level 14 with explicit constants. Popa (Compositio 142 (2006) 811–866) assumes N squarefree and N, D and the conductor of the character pairwise coprime. That is the constant-1 case here (2 and 7 split), and our values agree with it. The cases ν ≥ 1, where D shares a prime with the level, lie outside his hypotheses. Their factor 2 per ramified prime is what the data show, and no reference for it has been checked yet (Xue removes the ramification restriction only for CM fields).
     - (The prediction table stored L(f ⊗ χ₁, 1) as 1, not L(f, 1), for the trivial channel. This changes no frozen prediction, because L(f, 1) ≠ 0.)
   - (T by the rule) Every real torus in which 2 and 7 both stay inert, such as Q(√5), the golden field behind OBS.31's φ², is heard only by X¹⁴. The twin hears real probes that the modular room cannot.
 - (S) **The two skies meet along the native flow.**
