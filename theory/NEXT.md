@@ -90,6 +90,12 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 
 - Every element of PSL₂(R), seen from F, is a rotation about the focus axis times a boost along a tangent direction. On the Bloch sphere a boost is an *imaginary* tilt of the focus axis. So no construction built from Γ₀(14)⁺*, the cusps, the bisectors or the Fricke mirror can tilt ν₃ by a real angle. This explains θ₁₃ = 0 at leading order (FLV.12) and kills every planar candidate.
 - A real θ₁₃ needs a genuine 3D rotation, i.e. the stabilizer SU(2) of a point of H³ under the Bianchi group of K. The natural place is the body B̂i(14) (BOD.06). The next test: transport the leading-order frame between two body vertices with a preregistered pair, and freeze the rule before computing. The old "q35 → v₆" attempt (DEAD) gave |U_e3|² = 0.006.
+- **Status 11-03.** The body is rebuilt and verified (`checks/n3b_body_frames.py`): Vinberg from F gives exactly the nine walls, with right angles except π/3 at Fr ∩ Fr′ and π/4 at Fr′ ∩ c. A first frozen 3D rule at a single corner died (DEAD 11-03, Q14). It took the flavour frame as the normals of b, c, K at Q₃ and the mass frame as the directions to the three nearest other walls, and only 2 of 9 |U| entries came out right.
+  - Seen from Q₃, the other walls lie at sinh² d = 1 (Fr), 2 (r₈), 9/4 (Fr′), 7/2 (Re), 7 (r₉), 14 (R). The planar Q₃-view (N1) saw only 1, 7/2, 14. The new walls r₈ and Fr′ are the first ones off the face.
+  - Still open is the original plan: compare frames at two body vertices with a preregistered pair. Parallel transport along one geodesic edge does not rotate a frame; rotation needs a closed loop or a change of wall frame.
+    - The natural pair is the two ends of the edge b ∩ c: Q₃ on K, and the cusp p̄ = (−1 − √−14)/3. The normals of b and c are parallel along this edge.
+    - At p̄ they meet the cusp torus, whose rectangle is rotated by exactly γ against the cusp at ∞ (BOD.06).
+    - The question is whether that γ acts as a real 3D rotation of a flavour frame. Freeze the rule before computing (H ~5%).
 
 ## N8. Publication
 
@@ -189,7 +195,9 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 - **First computation.** Take the modular symbol of the closed geodesic of N² ∈ Γ₀(14) (`msfromell`, `mseval`) and of the Q(√14) boost. Compare the ratio of their squares with the ratio of the L-value products, at the D^{1/2} scaling, before reading anything physical into it.
 - **Kill.** The ratio fails, or the periods are lattice periods with no trace of the twists (possible, since in weight 2 they lie in H₁).
 - **Status 11-03: done, BOD.32.** The γ and bit periods are purely imaginary and the 45° period is real. The preregistered ratio holds exactly, so the native flow's closed orbit is σ-odd and hears Q(i) × Q(√−7).
+- **Real-tori sky rule (BOD.32, T in both directions after the 11-03 erratum).** Tunnell–Saito with a₂ = −1, a₇ = +1 decides the X₀(14) periods exactly (69/69 genus-only D ≤ 700). The first run's "converse failure" was half-integer modular symbols truncated to integers.
 - **Open.**
+  - The non-genus D (class groups with elements of order 4: 305, 316, 473, 505, 568, 697 below 700). There the rule as stated says nothing, and the periods carry the order-4 characters. This is the real-quadratic twin of the Cl = Z/4 of K = Q(√−14), and could be a mast for O3 (transport around closed loops).
   - The X¹⁴ side: its closed geodesics hear the splittings that X₀(14) does not.
   - What the σ-odd echo of the native flow is in physics. The complex 13-block is the candidate.
 - **Physics prior: H ~5%.** If the γ-geodesic's echo is the product of a gravity twist and a flavour twist, it is a candidate carrier for the complex 13-block, the one object that needs both skies.

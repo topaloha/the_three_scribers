@@ -145,7 +145,7 @@ Among the 13 reflective levels, N = 14 is the only one whose group contains a na
 **6.3 The tone along closed geodesics (BOD.32; `checks/n13_geodesic_periods.py`, preregistered).**
 - The period of E along the closed geodesics of Q(√2), Q(√7) and Q(√14) is real, imaginary and imaginary respectively.
 - The Q(√7) geodesic is the axis of the native flow: its fixed points solve 14z² + 14z + 3 = 0. Its imaginary period hears the twists of E by Q(i) and Q(√−7), and the Gross–Kohnen–Zagier ratio against the Q(√14) geodesic (twists by Q(√−2) and Q(√−7)) is exactly 1.
-- The real-tori analogue of the sky rule is a theorem in one direction. When Tunnell–Saito with the Steinberg signs a₂ = −1, a₇ = +1 gives X₀(14) no nonzero channel, all its periods of discriminant D vanish (69 of 69 D ≤ 700; for Q(√42) the nonzero channels belong to X¹⁴). The converse fails at level 14.
+- The real-tori analogue of the sky rule holds in both directions (preregistered). Tunnell–Saito with the Steinberg signs a₂ = −1, a₇ = +1 assigns each genus channel of Q(√D) to X₀(14), to X¹⁴, or to silence. The X₀(14) periods of discriminant D are nonzero exactly when some channel assigned to X₀(14) has L ≠ 0 (69 of 69 genus-only D ≤ 700). For Q(√42) the nonzero channels belong to X¹⁴, and every X₀(14) period vanishes. The periods take half-integer values in (Ω⁺, Ω⁻) because the lattice of 14a is not rectangular. They must be read as exact rationals: truncating them produced a false 'failure' of the converse in our first run.
 
 **6.2 The room in the UV/IR coordinate (BOD.31; `checks/bod31_room_heard.py`).** Let u = η(τ)η(14τ)/(η(2τ)η(7τ)). Its numerator carries the UV cusps and its denominator the IR cusps.
 - g = u⁴ is a Hauptmodul of X₀(14)⁺, and W₂ acts by g ↦ 1/g.
