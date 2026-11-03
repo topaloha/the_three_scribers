@@ -35,6 +35,9 @@ The flow's symmetries — sheet exchange, time reversal and their product — ar
 - The listeners are the four Heegner points of discriminant −56.
 - The flavour sky (B_{7,∞}) hears their genus, which is the quark root γ against the lepton root γ + π. The gravity sky (B_{2,∞}) hears their UV/IR orientation.
 - The room's tone is heard in the three listener channels in the exact ratio 1 : 9 : 9.
+- *(11-03)* Inside each definite sky the two classes are two rooms, and the tone is what separates their echoes. In flavour the two rooms differ (their theta series differ by 2f₁₄ₐ). In gravity they are one room in two orientations, turned by the step's prime 2.
+- *(11-03)* Along closed geodesics the room hears real probes. The native flow's orbit has a purely imaginary (σ-odd) period, and that period hears the gravity field Q(i) and the flavour field Q(√−7) together (BOD.32).
+- *(11-03)* Of the 13 reflective levels, only N = 14 reproduces the data in the dictionary's side form: χ² 3.54, against ≥ 228 elsewhere (BOD.33, preregistered).
 
 **The bet (a hypothesis).** The observer at F sees the mixing angles and CP phases of the Standard Model:
 
