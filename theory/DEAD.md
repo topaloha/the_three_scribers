@@ -11,6 +11,10 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
 - Audit of v11 dead (sample of 40 of 233, 10-27): a false identity or empty construction visible by computation — 55%; data — 15%; fitting / null model — 10%; similarity without mechanism — 10%; tautology / reduction to (p, q, s) — 7.5%; reformulation — 2.5%. Rules 3–5 of the lightning rod catch ~28% (±14%) before writing, the rule "compute first" another 55%; 15% are left to the data. No false alarms on T blocks; the null-model rule correctly kills the single numbers of the dictionary (A.0, FLV.06) — weight lies only in the fixed dictionary.
 - Audit of corpus arithmetic (part3 it.65; list of 54 claims frozen before checking, sha256 c4bb8f76…65a94d7): **14 of 54 failed**; excluding 8 known in advance, 6 of 46 = 13% (prior 10%). By class (without the known ones): S 2/19, C 1/15, B 0/4, D 3/8. The arithmetic of classes, curves and modular data was right; the failures are transcribed decimals, project descriptions and flow data. Lesson: every "structural fact" must pass a machine check before the next layer is built on it.
 - Stratification law of the July audit: external coincidences died where the families are dense; the internal mathematics never cracked.
+- **First retraction (11-03): a death caused by the instrument.** The real-tori converse (BOD.32) was declared dead because a check cast half-integer modular symbols to int. This is a new class of death: a true claim killed by a reading error, which the audit categories above did not have. Countermeasures, now standing rules:
+  - read every PARI value as an exact rational (Fraction(str(·))), never through int() or float() unless the type is known to be integral;
+  - before recording a death that contradicts a theorem-shaped expectation (here Waldspurger/Popa), confirm it with an independent route (here a direct integral).
+  - A scan of all `checks/` for int() casts of PARI values (11-03) found no other case.
 
 ---
 
