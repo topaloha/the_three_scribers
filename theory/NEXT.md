@@ -186,7 +186,8 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 
 - **The square root as a signature (11-04; BOD.32's Eisenstein twin).** In the room the bulk is coherent: Eisenstein windings grow ∝ √D = N_eff. The tone is incoherent: cusp periods grow ∝ D^{1/4} = √N_eff. The exponent ½ also sits in Hasse's |a_p| ≤ 2√p for 14a, at the critical line, at F = i/√N (the fixed point of an involution is a geometric mean), and in Selberg's ¼.
   - (H ~10%) Mixing amplitudes are tone quantities. Then their natural suppression is the square root: sin θ₁₃/sin θ₁₂ = 1/√14 = Π_{p|14} |a_p|/√p, the normalised Steinberg eigenvalues at the level primes (FLV.03's "Steinberg factor", read as the incoherent law). A coherent (bulk) quantity would scale as 1/N instead.
-  - **Test.** In the N1 family across the reflective levels, the V3 form already uses 1/√N. Freeze the alternative 1/N and compare the χ² of the two (one look). Kill: 1/N fits as well, in which case the √ carries no information.
+  - **Not yet a test.** The data alone choose 1/√N over 1/N at N = 14: sin θ₁₃ is 0.148 against 0.040. So the √ is empirical, and the reading says only where it comes from.
+  - A test needs a second, independent quantity predicted to be a tone amplitude at the level primes, frozen before comparing. Kill: no such quantity carries the √ beyond the grammar density.
 
 ## N13. Synthetic aperture: the room heard along closed geodesics (directions, 11-03)
 
