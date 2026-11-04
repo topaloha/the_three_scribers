@@ -256,6 +256,13 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
     - the sky rule holds with ψ(𝔭_p) in place of the genus value: split → M₂, inert → division, ramified → division iff ψ(𝔭_p) = a_p;
     - every heard channel has |R_ψ(β)|² = 2^ν·√D·L(f/K ⊗ ψ, 1). Here L(f/K ⊗ ψ, s) is built from its Euler factors, with conductor D²·196 (D²·98 when 2 | D), and its functional equation holds to 2⁻¹²⁰.
     - Together with the genus case, the rule and its constant now hold for every narrow class character of all 76 real quadratic fields Q(√D), D < 700, that are squares mod 56.
+  - **(T, 11-04, numerical identity; `checks/bod32_eisenstein_twin.py`) The Eisenstein twin: the bulk is coherent, the tone incoherent.**
+    - Winding of a closed geodesic around the cusps: ψ_t(γ) = Φ(γ) − Φ(γ_t) for t ∈ {2, 7, 14}, the period of E₂(z) − tE₂(tz). Here Φ is Rademacher's function and γ_t = [[a, tb], [c/t, d]]. These are integer homomorphisms.
+    - For genus-only D ≤ 1500, every positive genus channel (the trivial one included) has twisted winding sum 0: L(0, χ) = 0 for real fields. Every negative channel satisfies Σ_A χ(A)ψ_t(A) = ±12·(1 − χ(𝔫_t))·h(D₀)h(D₁)/(w₀w₁), with 𝔫_t the ideal of norm t (664 channel-residues, 0 exceptions). The local rule is one line: the winding around t is heard iff χ(𝔫_t) = −1.
+    - By the class number formula this is ±(12/π²)(1 − χ(𝔫_t))·√D·L(1, χ_{D₀})L(1, χ_{D₁}): linear in √D, with the L-values at the edge s = 1. The cusp channel has |R_χ|² = 2^ν√D·L·L at the centre, so |R_χ| ∝ D^{1/4}.
+    - (S) So the room's bulk (Eisenstein) is coherent and its tone (the cusp form 14a) incoherent, as N against √N. The effective number of independent terms is N_eff = √D, the root of the conductor, i.e. the length of the approximate functional equation. It is not the geometric length of the geodesics: that length is 2√D·L(1, χ_D)/h⁺, and against it neither law is clean (DEAD 11-04).
+    - The same run confirms BOD.32's constant exactly (to 10⁻¹⁶) on all 31 discriminants with h⁺ = 1 up to 3000.
+    - Weight: the shape is classical (Hecke's real-quadratic Kronecker limit formula; Zagier's class numbers and continued fractions, from memory, not reread). The level-14 factor 12(1 − χ(𝔫_t)) is what we computed.
   - (T by the rule) Every real torus in which 2 and 7 both stay inert, such as Q(√5), the golden field behind OBS.31's φ², is heard only by X¹⁴. The twin hears real probes that the modular room cannot.
 - (S) **The two skies meet along the native flow.**
   - For a form with real coefficients, the reflection σ (CP of FLV.45) sends a geodesic to one with the conjugate period. So the γ and bit geodesics are σ-odd (imaginary echoes) and the 45° geodesic is σ-even (a real echo).

@@ -184,6 +184,10 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
   - Its CP version, the CP tone heard at the phase listener, is dead as the 13-block phase: 63.84° against γ (DEAD 11-03).
 - **A listener model.** Parked as a side track in `neural_listener/README.md` (do not read unless needed; last resort, 11-03).
 
+- **The square root as a signature (11-04; BOD.32's Eisenstein twin).** In the room the bulk is coherent: Eisenstein windings grow ∝ √D = N_eff. The tone is incoherent: cusp periods grow ∝ D^{1/4} = √N_eff. The exponent ½ also sits in Hasse's |a_p| ≤ 2√p for 14a, at the critical line, at F = i/√N (the fixed point of an involution is a geometric mean), and in Selberg's ¼.
+  - (H ~10%) Mixing amplitudes are tone quantities. Then their natural suppression is the square root: sin θ₁₃/sin θ₁₂ = 1/√14 = Π_{p|14} |a_p|/√p, the normalised Steinberg eigenvalues at the level primes (FLV.03's "Steinberg factor", read as the incoherent law). A coherent (bulk) quantity would scale as 1/N instead.
+  - **Test.** In the N1 family across the reflective levels, the V3 form already uses 1/√N. Freeze the alternative 1/N and compare the χ² of the two (one look). Kill: 1/N fits as well, in which case the √ carries no information.
+
 ## N13. Synthetic aperture: the room heard along closed geodesics (directions, 11-03)
 
 - **Idea.** A moving source integrates the echo along its path (synthetic aperture). In the room, the analogue of the listeners (CM points, imaginary tori) is the closed geodesics (real tori). The period of the tone along a closed geodesic of discriminant D > 0 is heard through a Kohnen–Zagier / Gross–Kohnen–Zagier formula: genus-character sums of the cycle integrals give √(L(f ⊗ χ_{D₁}, 1)·L(f ⊗ χ_{D₂}, 1)) with D₁D₂ = D. In weight 2, only splittings with D₁, D₂ < 0 survive, because r(−Q) = −r(Q).

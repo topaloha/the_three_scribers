@@ -111,6 +111,10 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
     - The nearest is μ–τ × (Fr, b, r₈): (0.798, 0.564, 0.213), with |U_e3| too large.
     - Every Klein vertex on K gives the Koide axis |U_e3| ∈ {0, 1}.
   - Verdict: dead. The residual-symmetry reading of the body stays a leading-order (θ₁₃ = 0) statement even with the true geometry. [calc 11-03; `checks/n3b_body_frames.py`, check 5]
+- *(11-04, predicted before computing, no hash)* "Along the room's arithmetic geodesics the tone grows like √(length) and the bulk like length with Cauchy tails". This is the CLT and modular-knot intuition, taken with the geometric length as N.
+  - Measured on 1622 closed geodesics of fundamental D ≤ 3000, with lengths 2–361: the cusp periods give |r| ∝ ℓ^0.36, with a coefficient +0.29 on log L(1, χ_D) where the refined guess said −1. The windings give |ψ| ∝ ℓ^0.4–0.5, and their tails are near-Gaussian (q99/q50 = 4.2 against 65 for Cauchy).
+  - Why it fails: the length ℓ = 2√D·L(1, χ_D)/h⁺ mixes in L(1, χ_D) and h⁺. Cusp excursions of discriminant-D geodesics are bounded (partial quotients ≤ √D), which cuts off the Cauchy tail.
+  - The right variable is N_eff = √D. In it both laws are exact (BOD.32, the Eisenstein twin). [calc 11-04; `scratchpad sqrt/`]
 - *(11-03)* "Complex class characters of real quadratic fields put a CP-type phase into the echoes along real geodesics" (my NEXT N13 suggestion, an O3 mast). No. Complex conjugation gives conj R_ψ = ψ(N)·R_ψ for every narrow class character, so R_ψ is real (even ψ) or purely imaginary (odd ψ). Checked for orders 3, 4, 5, 6 and 8 in the seven non-genus D < 700 (BOD.32, `checks/bod32_class_characters.py`). [calc 11-03]
 - *(11-03, observation, no weight)* "The visual partition of the corner Q₃ gives θ₂₃".
   - From Q₃ the right-angle corner splits into three sides: Fricke [0°, φ_F], the UV axis [φ_F, γ] and Re [γ, 90°].
