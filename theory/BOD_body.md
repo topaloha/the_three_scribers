@@ -154,7 +154,7 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   N_p(s) = [[p − 1, p^s − p^{1−s}], [p^s − p^{1−s}, p − 1]]/(p^{2s} − 1).
 
   It is unitary on Re s = ½. At the quarter-wave frequency t = π/(2 ln p) its reflection is (p − 1)/(p + 1): 1/3, 3/4 and 13/15 for p = 2, 7, 14. So the Fresnel numbers of the cusp widths are scattering amplitudes. The value 5/9 is not a single local factor; it is the step 7/2 between the two primes.
-  - **(T, 11-04; `checks/bod31_cusp_resonances.py`) The room as a resonator in RG time.** Take time as τ = log y, the depth into a cusp (UV ↔ IR). A wave y^s comes back as φ(s)y^{1−s}. The poles with Re s < ½ are the damped modes: damping ½ − σ per unit τ, frequency t, Q = t/(2(½ − σ)).
+  - **(T, 11-04; `checks/bod31_cusp_resonances.py`) The room as a resonator in RG time.** *(Rediscovery: BOD.16 and BOD.30 already have the scattering of K, φ⁺ = ξ(2s − 1)/ξ(2s)·Π(1 + p^{1−s})/(1 + p^s), its resonances at Re s = ¼ and at Im s = π(2k + 1)/ln p, and the reading "a metastable state gives up half per tick". New here: the odd Atkin–Lehner channel λ₋, the explicit Q-factors, and a check.)* Take time as τ = log y, the depth into a cusp (UV ↔ IR). A wave y^s comes back as φ(s)y^{1−s}. The poles with Re s < ½ are the damped modes: damping ½ − σ per unit τ, frequency t, Q = t/(2(½ − σ)).
     - N_p(s) has the Atkin–Lehner eigenchannels λ₊ = (1 + p^{1−s})/(1 + p^s) (w_p = +1) and λ₋ = (p^{1−s} − 1)/(p^s − 1) (w_p = −1), both unitary on Re s = ½.
     - Their poles are s = iπ(2k + 1)/ln p and s = 2πik/ln p, both with damping ½, so Q₊ = π(2k + 1)/ln p and Q₋ = 2πk/ln p. The poles are genuine: Λ(2s − 1)/Λ(2s) is finite and non-zero there.
     - The fundamental even mode keeps exactly 1/p of its amplitude per period. Its period is 2 ln p in τ, i.e. two W_p steps. For p = 2 this is Q = π/ln 2 = 4.53 and a factor ½ per period; for p = 7 it is Q = 1.61 and a factor 1/7. The fundamental odd mode keeps 1/√p.
@@ -309,3 +309,28 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 - (Observation, no weight) **The first failure of the native family.** In N = 2(q² − 2), the first non-reflective member is N = 46 (q = 5, s = 23). After the right-angled tail of BOD.25 its chamber has two pairs of supplementary angles, with cos = ±√2/4 (69.2952°, the bit arctan √7) and cos = ±√2/3 (61.8745°, i.e. γ), both exact.
   - The null check kills it. Among squarefree N ≤ 349, the bit angle occurs in the chambers of 15 levels of the form 2s (22, 46, 74, 86, 106, 142, 158, …), and γ in 4 (46, 158, 226, 274).
   - These are generic angles of levels 2s, not a fingerprint of 14 (DEAD 11-03).
+
+**BOD.34 (T, numerical; S) The bound tones of the room: the Maass spectrum of K under its eight boundary conditions.** *(new 11-04; NEXT N5 and N11 move 4; `checks/bod34_room_tones.py` with `checks/maass_lib.py`; data `checks/data/maass14_tones.json`)*
+- **Boundary conditions are symmetry classes.** A cusp form on the room K with given conditions on its walls is a Maass form on Γ₀(14) with parity ε₀ under z ↦ −z̄ and Atkin–Lehner signs w₂, w₇. The walls R and Re carry ε₀, the wall b carries ε₀w₂, the wall c carries ε₀w₇, and the Fricke arc carries ε₀w₂w₇ (+ is Neumann, − is Dirichlet). This dictionary is measured, not only derived: reflecting each class's lowest eigenform in b, c and Fr gives f(mirror)/f(point) = ±1.000000 as predicted. The corpus's "amplitude walls against phase walls" (N11 move 4) is the pair of classes w₂ = w₇ = −1.
+- **Method.** Hejhal's method on the one-cusp group Γ₀(14)⁺ with the character (w₂, w₇), on the Ford domain of BOD.33, whose lowest point is Q₃ at height √14/42. Two independent global scans over r ∈ [1, 10], at sample heights (0.06, 0.05) and (0.065, 0.055), are merged. A tone is accepted only when the two heights agree and c₁₅ = c₃c₅ holds.
+- **Validation.**
+  - The first SL₂(Z) form, r = 9.5336953, appears in all four odd classes with c₂ = a₂ ± √2, where a₂ = −1.0683337 is its known λ₂.
+  - Every level-7 old form appears in both w₂ classes, and every level-2 one in both w₇ classes. The single scans missed about 11% of these appearances; targeted searches found every one, so the table is closed.
+  - Newforms reproduce at both height pairs to |Δr| < 2·10⁻¹⁰. They satisfy the independent Hecke relations c₉ = c₃² − 1, c₂₅ = c₅² − 1, c₂₁ = c₃c₇ and c₄ = c₂² to 10⁻⁷, and carry the level-14 signature c₂ = −w₂/√2, c₇ = −w₇/√7.
+- **Result.** 137 tones in [1, 10]. These are 49 level-14 newforms (the room's own tones), 38 forms from level 7, 4 from level 2 and 1 from level 1; counting each class it appears in, the old forms give 76, 8 and 4 tones. The newforms have no internal partner check, so one or two may still be missing above r ≈ 7.
+
+| parity, w₂, w₇ | R, Re | b | c | Fr | lowest tone | lowest newform |
+|---|---|---|---|---|---|---|
+| even, +, + | N | N | N | N | 2.290128 (new) | 2.290128 |
+| even, +, − | N | N | D | D | 3.628194 (new) | 3.628194 |
+| even, −, + | N | D | N | D | 3.454227 (level 7) | 5.473513 |
+| even, −, − | N | D | D | N | 2.846660 (new) | 2.846660 |
+| odd, +, + | D | D | D | D | 3.015050 (new) | 3.015050 |
+| odd, +, − | D | D | N | N | 1.924644 (level 7) | 3.716548 |
+| odd, −, + | D | N | D | N | 1.794165 (new) | 1.794165 |
+| odd, −, − | D | N | N | D | 1.924644 (level 7) | 3.939858 |
+
+- The lowest tone of the room is r = 1.794165 (λ = ¼ + r² = 3.469). It is a level-14 newform, odd, with w₂ = −1 and w₇ = +1: Dirichlet on R, Re and c, Neumann on b and Fr. The all-Neumann room starts at 2.290128, the all-Dirichlet room at 3.015050, and the corpus's mixed condition (Neumann on the amplitude walls R, Re, Fr, Dirichlet on the phase walls b, c) at 2.846660.
+- **Not the tones of the body (BOD.12).** Those are base changes to K = Q(√−14), whose sources should be forms of level 56 with character χ₋₅₆ (expected from base-change theory, not checked). Near-coincidences such as 1.810 for P against 1.794 for K carry no weight.
+- (S) With the scattering of BOD.16 and BOD.30, the room's time now has its three registers in numbers: the bound tones (Q = ∞, from r = 1.794), the ζ-resonances (Q_n = γ_n), and the level resonances (Q = π(2k + 1)/ln p).
+- **Weight.** No physical reading yet. Before any comparison with the mass layer, N11 move 4 requires freezing which boundary condition goes to which sector.

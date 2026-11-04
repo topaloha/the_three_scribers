@@ -65,7 +65,7 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 - **Move.** Write the candidate formulas for the residual *before* computing; deferred until m_τ improves 10–100×.
 - **Other moves:**
   - frozen KMS readers at β > ln 2 (a spectrum of depths);
-  - the Maass spectrum of Γ₀(14)⁺ with the signs of w₂;
+  - the Maass spectrum of Γ₀(14)⁺ with the signs of w₂ — *done 11-04 (BOD.34): 137 tones in [1, 10] under all eight boundary conditions, 49 level-14 newforms. What is still open is the frozen rule for which condition belongs to which sector, before any comparison with masses.*
   - spin 1 of the flow sphere: M_ν as dyads ⟹ m₁ = 0, Σ = 58.8 meV (FLV.13) against DESI/KATRIN.
 
 ## N6. CKM moduli (H, low prior)
@@ -190,7 +190,7 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
   - A test needs a second, independent quantity predicted to be a tone amplitude at the level primes, frozen before comparing. Kill: no such quantity carries the √ beyond the grammar density.
 
 - **Time as a resonator (11-04; BOD.31's cusp resonances).** The even 2-adic cusp mode of the room keeps exactly half its amplitude per period, and its period is two W₂ steps.
-  - (H ~15%) This is the bit the squaring step forgets (ln 2 per tick, `THEORY.md` §1.5), seen as damping and not only as the same number 2.
+  - (H ~15%) This is the bit the squaring step forgets (ln 2 per tick, `THEORY.md` §1.5), seen as damping and not only as the same number 2. *(The reading is the corpus's own: BOD.16 says "a metastable state gives up half per tick". Only the odd channel's 1/√p is new.)*
   - **Ground it.** Find a dictionary quantity where the 7-adic loss (1/7 per period, Q = π/ln 7) or the odd channel's 1/√p appears without being put in. Freeze it before looking.
   - **Caution.** The corpus's "widths as Q-factors" (FLV.11, Γ = m/(T₀ⁿ·p/q)) died as fitting. The room's Q-list {π(2k+1)/ln p, 2πk/ln p, γ_n} is dense: Q_Z = m_Z/Γ_Z = 36.5 sits next to both 8π/ln 2 = 36.3 and γ₆ = 37.6. No comparison with m/Γ without a frozen rule.
 
