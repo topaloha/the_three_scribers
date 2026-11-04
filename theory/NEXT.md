@@ -189,6 +189,11 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
   - **Not yet a test.** The data alone choose 1/√N over 1/N at N = 14: sin θ₁₃ is 0.148 against 0.040. So the √ is empirical, and the reading says only where it comes from.
   - A test needs a second, independent quantity predicted to be a tone amplitude at the level primes, frozen before comparing. Kill: no such quantity carries the √ beyond the grammar density.
 
+- **Time as a resonator (11-04; BOD.31's cusp resonances).** The even 2-adic cusp mode of the room keeps exactly half its amplitude per period, and its period is two W₂ steps.
+  - (H ~15%) This is the bit the squaring step forgets (ln 2 per tick, `THEORY.md` §1.5), seen as damping and not only as the same number 2.
+  - **Ground it.** Find a dictionary quantity where the 7-adic loss (1/7 per period, Q = π/ln 7) or the odd channel's 1/√p appears without being put in. Freeze it before looking.
+  - **Caution.** The corpus's "widths as Q-factors" (FLV.11, Γ = m/(T₀ⁿ·p/q)) died as fitting. The room's Q-list {π(2k+1)/ln p, 2πk/ln p, γ_n} is dense: Q_Z = m_Z/Γ_Z = 36.5 sits next to both 8π/ln 2 = 36.3 and γ₆ = 37.6. No comparison with m/Γ without a frozen rule.
+
 ## N13. Synthetic aperture: the room heard along closed geodesics (directions, 11-03)
 
 - **Idea.** A moving source integrates the echo along its path (synthetic aperture). In the room, the analogue of the listeners (CM points, imaginary tori) is the closed geodesics (real tori). The period of the tone along a closed geodesic of discriminant D > 0 is heard through a Kohnen–Zagier / Gross–Kohnen–Zagier formula: genus-character sums of the cycle integrals give √(L(f ⊗ χ_{D₁}, 1)·L(f ⊗ χ_{D₂}, 1)) with D₁D₂ = D. In weight 2, only splittings with D₁, D₂ < 0 survive, because r(−Q) = −r(Q).

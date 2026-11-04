@@ -154,6 +154,12 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   N_p(s) = [[p − 1, p^s − p^{1−s}], [p^s − p^{1−s}, p − 1]]/(p^{2s} − 1).
 
   It is unitary on Re s = ½. At the quarter-wave frequency t = π/(2 ln p) its reflection is (p − 1)/(p + 1): 1/3, 3/4 and 13/15 for p = 2, 7, 14. So the Fresnel numbers of the cusp widths are scattering amplitudes. The value 5/9 is not a single local factor; it is the step 7/2 between the two primes.
+  - **(T, 11-04; `checks/bod31_cusp_resonances.py`) The room as a resonator in RG time.** Take time as τ = log y, the depth into a cusp (UV ↔ IR). A wave y^s comes back as φ(s)y^{1−s}. The poles with Re s < ½ are the damped modes: damping ½ − σ per unit τ, frequency t, Q = t/(2(½ − σ)).
+    - N_p(s) has the Atkin–Lehner eigenchannels λ₊ = (1 + p^{1−s})/(1 + p^s) (w_p = +1) and λ₋ = (p^{1−s} − 1)/(p^s − 1) (w_p = −1), both unitary on Re s = ½.
+    - Their poles are s = iπ(2k + 1)/ln p and s = 2πik/ln p, both with damping ½, so Q₊ = π(2k + 1)/ln p and Q₋ = 2πk/ln p. The poles are genuine: Λ(2s − 1)/Λ(2s) is finite and non-zero there.
+    - The fundamental even mode keeps exactly 1/p of its amplitude per period. Its period is 2 ln p in τ, i.e. two W_p steps. For p = 2 this is Q = π/ln 2 = 4.53 and a factor ½ per period; for p = 7 it is Q = 1.61 and a factor 1/7. The fundamental odd mode keeps 1/√p.
+    - The level-free resonances s = ρ/2 (ρ a zero of ζ) have Q_n = γ_n: 14.13, 21.02, 25.01, … The Maass cusp forms are bound states with Q = ∞.
+    - (S) So time in the room rings in three registers: bound tones (Q = ∞), the universal ζ-modes (high Q), and the level modes of 2 and 7 (low Q, losing a factor p per period).
 - **What the corners see (visual angles, 11-02).** A line at distance d subtends 2Π(d), where Π is the angle of parallelism.
   - From Q₃, the line of a (the Fricke circle) is at distance b and subtends 90° = 2θ₂₃. The line R∞ is at distance c and subtends α, so θ₁₂ = 90° − α.
   - F is the triple point of the UV axis, the IR geodesic and the Fricke circle. From F the line R∞ also subtends α.
