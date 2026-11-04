@@ -66,6 +66,7 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 - **Other moves:**
   - frozen KMS readers at β > ln 2 (a spectrum of depths);
   - the Maass spectrum of Γ₀(14)⁺ with the signs of w₂ — *done 11-04 (BOD.34): 137 tones in [1, 10] under all eight boundary conditions, 49 level-14 newforms. What is still open is the frozen rule for which condition belongs to which sector, before any comparison with masses.*
+  - *Frozen assignment (11-04, from the geometry, BOD.34 check 5). F's sector is (even, −, −) with lowest tone 2.846660; Q₃'s is (odd, −, −) with 1.924644 (level 7) and lowest newform 3.939858; P₇'s is (odd, −, +) with 1.794165; the R-vertex's is (even, −, +) with 3.454227 (newform 5.473513); the shared all-Neumann class starts at 2.290128. Any later comparison must use these and name its observable before looking. None is made here.*
   - spin 1 of the flow sphere: M_ν as dyads ⟹ m₁ = 0, Σ = 58.8 meV (FLV.13) against DESI/KATRIN.
 
 ## N6. CKM moduli (H, low prior)

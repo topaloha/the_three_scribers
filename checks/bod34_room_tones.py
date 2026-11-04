@@ -75,5 +75,26 @@ for par in (1, -1):
                 c0, rho, ang = arcs[name]; e = cmath.exp(1j*math.radians(ang))
                 bc_ok &= abs(fval(c, r, c0 + rho*e/1.08, par)/fval(c, r, c0 + 1.08*rho*e, par) - sign) < 1e-4
 check('(4) boundary conditions: R and Re carry eps0, b eps0*w2, c eps0*w7, Fr eps0*w2*w7 (measured by reflecting each class\'s lowest tone)', bc_ok)
+# (5) which corner hears which class: a corner hears a tone only if both walls through it are Neumann
+corners = {'F': (complex(0, 1/math.sqrt(14)), ('RRe', 'Fr')), 'Q3': (complex(-1/3, math.sqrt(14)/42), ('b', 'c')),
+           'P7': (complex(-0.25, math.sqrt(7)/28), ('Fr', 'b')), 'Rv': (complex(-0.5, 1/(2*math.sqrt(7))), ('c', 'RRe'))}
+hear_ok = True; table = {}
+for par in (1, -1):
+    for w2 in (1, -1):
+        for w7 in (1, -1):
+            bcs = {'RRe': par, 'b': par*w2, 'c': par*w7, 'Fr': par*w2*w7}
+            t = min([x for x in T if x['parity'] == ('even' if par > 0 else 'odd') and x['w2'] == w2 and x['w7'] == w7], key=lambda x: x['r'])
+            r, c = Room(w2, w7, par).refine(t['r'], half=0.002, n=41)
+            scale = max(abs(fval(c, r, complex(x, 0.3), par)) for x in np.linspace(-0.5, 0, 41))
+            heard = []
+            for k, (z, (u, v)) in corners.items():
+                val = abs(fval(c, r, z, par))/scale; allowed = bcs[u] > 0 and bcs[v] > 0
+                hear_ok &= (val > 0.05) if allowed else (val < 1e-6)
+                if allowed: heard.append(k)
+            table[(par, w2, w7)] = heard
+hear_ok &= table[(1, 1, 1)] == ['F', 'Q3', 'P7', 'Rv'] and table[(1, -1, -1)] == ['F'] and table[(-1, -1, -1)] == ['Q3'] \
+           and table[(-1, -1, 1)] == ['P7'] and table[(1, -1, 1)] == ['Rv'] and not table[(1, 1, -1)] and not table[(-1, 1, 1)] and not table[(-1, 1, -1)]
+check('(5) hearing: all-Neumann at every corner; (even,-,-) only at F, (odd,-,-) only at Q3, (odd,-,+) only at P7, (even,-,+) only at the R-vertex; '
+      'three classes silent at all corners (values at allowed corners are non-zero for the lowest tones)', hear_ok)
 print('\n%d/%d passed' % (sum(ok), len(ok)))
 assert all(ok)

@@ -331,6 +331,13 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 | odd, −, − | D | N | N | D | 1.924644 (level 7) | 3.939858 |
 
 - The lowest tone of the room is r = 1.794165 (λ = ¼ + r² = 3.469). It is a level-14 newform, odd, with w₂ = −1 and w₇ = +1: Dirichlet on R, Re and c, Neumann on b and Fr. The all-Neumann room starts at 2.290128, the all-Dirichlet room at 3.015050, and the corpus's mixed condition (Neumann on the amplitude walls R, Re, Fr, Dirichlet on the phase walls b, c) at 2.846660.
+- **Who hears which condition (T; check 5).** The corners of K are the CM listeners: F = R ∩ Fr and Q₃ = b ∩ c (D = −56), P₇ = Fr ∩ b and the R-vertex c ∩ Re (D = −7). A tone vanishes on a Dirichlet wall, so a corner hears a class only if both of its walls are Neumann. The lowest tones are non-zero wherever this allows.
+  - The all-Neumann class is heard at all four corners.
+  - (even, −, −) is heard only at F. This is the corpus's mixed condition (Neumann on the amplitude walls, Dirichlet on the phase walls); its lowest tone is 2.846660, a newform.
+  - (odd, −, −) is heard only at Q₃: Neumann on the phase walls, Dirichlet on the amplitude walls. Its lowest tone is 1.924644 (level 7), and its lowest newform 3.939858.
+  - (odd, −, +) is heard only at P₇ and carries the room's lowest tone, 1.794165. (even, −, +) is heard only at the R-vertex (3.454227, level 7; lowest newform 5.473513).
+  - The classes (even, +, −), (odd, +, +) and (odd, +, −) are silent at every corner.
+  - (S) So the two mixed conditions of N11 move 4 are exactly the classes heard by the amplitude listener alone and by the phase listener alone. The geometry, not a choice, assigns each condition to its listener.
 - **Not the tones of the body (BOD.12).** Those are base changes to K = Q(√−14), whose sources should be forms of level 56 with character χ₋₅₆ (expected from base-change theory, not checked). Near-coincidences such as 1.810 for P against 1.794 for K carry no weight.
 - (S) With the scattering of BOD.16 and BOD.30, the room's time now has its three registers in numbers: the bound tones (Q = ∞, from r = 1.794), the ζ-resonances (Q_n = γ_n), and the level resonances (Q = π(2k + 1)/ln p).
 - **Weight.** No physical reading yet. Before any comparison with the mass layer, N11 move 4 requires freezing which boundary condition goes to which sector.
