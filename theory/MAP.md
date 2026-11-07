@@ -195,7 +195,11 @@ The project description on claude.ai summarizes the May–June layer (beginning_
 - `checks/flv01_gamma_free.py` (3 checks, seconds, 11-03): FLV.01's γ-free consequence sin θ₁₃ = ½ tan θ₁₂ (1 − sin θ₁₂), its cap (5√5 − 11)/8 at sin θ₁₂ = 1/φ, and the pull against Daya Bay given JUNO's θ₁₂ (−0.35σ).
 - `checks/bod34_room_tones.py` (5 checks, about two minutes, 11-04), with `checks/maass_lib.py` (Hejhal's method on Γ₀(14)⁺) and the data file `checks/data/maass14_tones.json` (137 tones). BOD.34: it re-derives the SL₂(Z) calibration in all four odd classes and the lowest tone of each of the eight classes at two heights with Hecke relations, audits the old-form closure of the table, measures the boundary conditions by reflection, and checks which corner listener hears which class.
 - `checks/bod31_cusp_resonances.py` (5 checks, seconds, 11-04): BOD.31, the cusp resonances of the room in RG time τ = log y. It checks the AL eigenchannels λ± of N_p(s), their poles and Q-factors (π(2k+1)/ln p, 2πk/ln p), the amplitude kept per period (1/p even, 1/√p odd), that the poles are genuine, and Q_n = γ_n for the ζ-resonances.
-- `checks/bod32_eisenstein_twin.py` (3 checks, seconds, 11-04): BOD.32's Eisenstein twin. The winding periods ψ_t = Φ(γ) − Φ(γ_t) are integer homomorphisms. Positive genus channels have twisted winding sums 0, and negative ones have ±12(1 − χ(𝔫_t))h(D₀)h(D₁)/(w₀w₁). It also prints the O(1) ranges of |ψ|/√D (coherent) and |R|/D^{1/4} (incoherent).
+- `checks/bod32_eisenstein_twin.py` (4 checks, seconds, 11-04; check (4) added 11-07): BOD.32's Eisenstein twin.
+  - The winding periods ψ_t = Φ(γ) − Φ(γ_t) are integer homomorphisms.
+  - Positive genus channels have twisted winding sums 0, and negative ones have ±12(1 − χ(𝔫_t))h(D₀)h(D₁)/(w₀w₁).
+  - Check (4) traces this to Meyer's theorem: S₀ = Σχ(A)Ψ(γ_A) = ±12·L(0, χ), and S_t = χ(𝔫_t)·S₀.
+  - It also prints the O(1) ranges of |ψ|/√D (coherent) and |R|/D^{1/4} (incoherent).
 - `checks/bod32_class_characters.py` (6 checks, about six minutes, 11-03): BOD.32 for every narrow class character in the seven non-genus D < 700 (orders 1–8 except 7). It builds L(f/K ⊗ ψ, s) from Euler factors and checks the functional equation, the parity split (even ψ ↔ plus symbol, odd ↔ minus), the sky rule with ψ(𝔭_p), and |R_ψ(β)|² = 2^ν √D L(f/K ⊗ ψ, 1).
 - `checks/bod32_gkz_constant.py` (4 checks, seconds, 11-03): BOD.32's exact constant. For every genus-only D (optional Dmax, default 200; 700 gives 69 D) it builds the classes (β, genus vector) and checks that their periods agree. Silent and X¹⁴ channels have r_χ(β) = 0, and X₀(14) channels satisfy r_χ(β)²Ω² = 2^ν √D L(f ⊗ χ_{D₀}, 1) L(f ⊗ χ_{D₁}, 1).
 - `checks/bod32_real_tori_rule.py` (4 checks, a few minutes, 11-03; preregistered): the sky rule for real tori on X₀(14). It covers the parity part, the necessary direction and the converse (with exact rationals; the int() truncation that faked a failure is fixed), plus a direct integral of f along one D = 57 geodesic (2πi·r = ω₁ − 3ω₂), independent of mseval. Optional argument Dmax (default 200; 700 reproduces the 69 D).
@@ -266,6 +270,13 @@ Nearest work:
 - the level-7 modular flavour model arXiv:2004.12662 (FLV.15);
 - A. Popa, *Central values of Rankin L-series over real quadratic fields*, Compositio Math. 142 (2006) 811–866 (BOD.32: it covers the constant-1 case, with D prime to 14; the factor 2^ν for D sharing primes with 14 is observed, not quoted). H. Xue, arXiv:math/0511274, removes the ramification restriction for CM fields only.
 - L. Cai, J. Shu, Y. Tian, *Explicit Gross–Zagier and Waldspurger formulae*, Algebra & Number Theory 8 (2014) 2523–2572 (arXiv:1408.1733). Theorem 1.2 has a factor 2^{−μ(N,D)}: the imaginary-quadratic counterpart of BOD.32's 2^ν, if μ counts the primes dividing (N, D). The definition was not read (arxiv.org and msp.org not reachable from the session).
+  - *(11-07, read.)* μ(N, D) is the number of primes dividing (N, D).
+  - Their Theorem 1.8 holds for any quadratic K/F, real quadratic K included, with factor 2^{−#Σ_D+2}, where Σ_D = {v | (N, D) : ord_v(c) < ord_v(N)}.
+  - So BOD.32's 2^ν is its specialisation: a rediscovery of the local factor.
+- C. Meyer, *Die Berechnung der Klassenzahl abelscher Körper über quadratischen Zahlkörpern* (1957), and D. Zagier, *A Kronecker limit formula for real quadratic fields*, Math. Ann. 213 (1975) 153–184, §9 (9.6). Also D. Zagier, *Nombres de classes et fractions continues*, Astérisque 24–25 (1975) 81–97, (23), and W. Duke, *The Rademacher symbol*, preprint, Theorem 4.
+  - These give ζ(0, B) = Ψ(B)/12 for a narrow class B.
+  - BOD.32's Eisenstein twin is this identity summed with a genus character, shifted by 𝔫_t: a rediscovery (`checks/bod32_eisenstein_twin.py` (4)).
+  - Read 11-07 through the webresearcher agent. Meyer's book was not read directly.
 - Shimura reciprocity for the η-quotient u(τ) (OBS.30, standard).
 The one-quadrilateral synthesis (`THEORY.md` §1) was not searched for; that is a task for the publication step.
 
