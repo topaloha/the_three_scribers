@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# raw downloads of the webresearcher agent (untrusted, not versioned)
+literature/raw/
