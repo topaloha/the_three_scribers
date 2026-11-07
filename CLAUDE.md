@@ -13,10 +13,22 @@
 - Files grow by addition. Grounded results go to the domain files with a check, the dead go to `DEAD.md`, directions go to `NEXT.md`.
 - Read PARI values as exact rationals (`Fraction(str(x))`), never through `int()`: a truncation once killed a true result (DEAD §0).
 
-## Delegating web research
-- Use the `webresearcher` subagent (`.claude/agents/webresearcher.md`, a Sonnet model) for every web lookup: papers, definitions, constants, data tables. Give it one precise question per call, and run independent questions in parallel.
-- It returns facts with sources. Compare them with our own computation, and record the comparison in the theory files, not its raw reading.
-- A subagent shares this machine's network. If the network is blocked, so is the agent; then check the environment's network settings.
+## Delegating: two agents
+- The main session thinks: it decides what to compute, freezes predictions, judges results and writes the theory. Two agents do the legwork.
+- `webresearcher` (`.claude/agents/webresearcher.md`, pinned to Sonnet 4.6) handles every web lookup: papers, definitions, constants, data tables.
+  - Give it one precise question per call, and run independent questions in parallel.
+  - It returns facts with sources. Compare them with our own computation, and record the comparison in the theory files, not its raw reading.
+- `worker` (`.claude/agents/worker.md`, pinned to Sonnet 5.5) handles bounded tasks: running or writing checks, scans, reproductions, table audits, corpus searches.
+  - Freeze the prediction before you hand out a test. The worker computes; the main session judges and records.
+- The models are pinned in the agent files. Do not pass a `model` parameter when calling these agents, because a per-call parameter overrides the pin.
+- Agent files are read when a session starts. One added mid-session becomes available in the next session.
+
+## Network in cloud sessions
+- Outbound HTTPS goes through the session proxy (`HTTPS_PROXY`, with the CA bundle preset). `curl` and Python `requests` reach every host the environment allows; the network is currently unrestricted. WebSearch works too, because it runs on Anthropic's side.
+- WebFetch is the exception. It connects directly and reaches only hosts the container's DNS resolves (package registries, GitHub, Anthropic).
+  - For arXiv, LMFDB and journals it fails with `getaddrinfo ENOTFOUND`. That is not a network outage.
+  - Instead, use `curl -sSL` to download into `literature/raw/<topic>/`, then read the local copy: `pdftotext -layout` for PDFs, `pandoc -f html -t plain` for HTML.
+- Agents share this machine's network, so a host the proxy blocks is blocked for them too.
 
 ## Reporting
 - Theory files are written in English. Reports to the user are in Russian: concise, with hypotheses marked by %, ending with an evaluation of the ideas and the next moves.
