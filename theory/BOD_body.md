@@ -331,6 +331,10 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - Every level-7 old form appears in both w₂ classes, and every level-2 one in both w₇ classes. The single scans missed about 11% of these appearances; targeted searches found every one, so the table is closed.
   - Newforms reproduce at both height pairs to |Δr| < 2·10⁻¹⁰. They satisfy the independent Hecke relations c₉ = c₃² − 1, c₂₅ = c₅² − 1, c₂₁ = c₃c₇ and c₄ = c₂² to 10⁻⁷, and carry the level-14 signature c₂ = −w₂/√2, c₇ = −w₇/√7.
 - **Result.** 137 tones in [1, 10]. These are 49 level-14 newforms (the room's own tones), 38 forms from level 7, 4 from level 2 and 1 from level 1; counting each class it appears in, the old forms give 76, 8 and 4 tones. The newforms have no internal partner check, so one or two may still be missing above r ≈ 7.
+- **External check against LMFDB (T for levels 1 and 2; 11-07; `checks/bod34_lmfdb_validation.py`, data `checks/data/lmfdb_maass_R10.json`).**
+  - LMFDB's Maass forms with R < 10 at levels 1 and 2 are complete in the download (page size 1000, 69 and 68 records).
+  - All five match the table: R agrees to 3.9·10⁻⁸, which is the table's 7-digit rounding (LMFDB gives 12 digits), and parity and Fricke sign agree (LMFDB's Fricke sign at level 2 is our w₂). No old form of ours from these levels is missing from LMFDB, and none is spurious.
+  - Not compared yet: levels 7 and 14, which hold 38 forms and the 49 newforms. The LMFDB API answered automated requests for them with a reCAPTCHA page, so the external test of the room's own tones is still open. The Hecke eigenvalues were not compared at any level, because the query did not request coefficients.
 
 | parity, w₂, w₇ | R, Re | b | c | Fr | lowest tone | lowest newform |
 |---|---|---|---|---|---|---|

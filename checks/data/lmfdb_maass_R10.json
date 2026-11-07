@@ -1,0 +1,13 @@
+{
+  "source": "LMFDB Maass form API, https://www.lmfdb.org/api/maass_newforms/?_format=json&level=<N>&_limit=1000 with _fields=maass_id,level,weight,conrey_index,spectral_parameter,symmetry,fricke_eigenvalue,contributor,error; fetched 2026-11-07",
+  "conventions": "symmetry +1 = even (cosine), -1 = odd (sine); fricke = Fricke/Atkin-Lehner eigenvalue at the level; R as given by LMFDB (12 significant digits shown); error = LMFDB's stated error (not a rigour certificate). Trivial character, weight 0. Only forms with R < 10.",
+  "complete_levels": [1, 2],
+  "missing_levels": {"7": "the API answered with a reCAPTCHA page (automated access blocked)", "14": "the API answered with a reCAPTCHA page (automated access blocked)"},
+  "records": [
+    {"level": 1, "R": "9.53369526135", "symmetry": -1, "fricke": 1, "error": "2.4393456323874634e-11", "label": "4cb8503a58bca91458000032"},
+    {"level": 2, "R": "5.41733480684", "symmetry": -1, "fricke": -1, "error": "5.0508257224871454e-12", "label": "4f55570e88aece241f00000c"},
+    {"level": 2, "R": "7.22087197596", "symmetry": -1, "fricke": 1, "error": "6.930200067551179e-12", "label": "4f5556fe88aece241f000006"},
+    {"level": 2, "R": "8.27366588959", "symmetry": -1, "fricke": -1, "error": "1.8661830249677518e-11", "label": "54104e8dacf756699fe0830c"},
+    {"level": 2, "R": "8.92287648699", "symmetry": 1, "fricke": 1, "error": "2.0578443878360094e-11", "label": "4f5556da88aece241f000001"}
+  ]
+}
