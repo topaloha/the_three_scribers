@@ -1,13 +1,765 @@
 {
-  "source": "LMFDB Maass form API, https://www.lmfdb.org/api/maass_newforms/?_format=json&level=<N>&_limit=1000 with _fields=maass_id,level,weight,conrey_index,spectral_parameter,symmetry,fricke_eigenvalue,contributor,error; fetched 2026-11-07",
-  "conventions": "symmetry +1 = even (cosine), -1 = odd (sine); fricke = Fricke/Atkin-Lehner eigenvalue at the level; R as given by LMFDB (12 significant digits shown); error = LMFDB's stated error (not a rigour certificate). Trivial character, weight 0. Only forms with R < 10.",
-  "complete_levels": [1, 2],
-  "missing_levels": {"7": "the API answered with a reCAPTCHA page (automated access blocked)", "14": "the API answered with a reCAPTCHA page (automated access blocked)"},
-  "records": [
-    {"level": 1, "R": "9.53369526135", "symmetry": -1, "fricke": 1, "error": "2.4393456323874634e-11", "label": "4cb8503a58bca91458000032"},
-    {"level": 2, "R": "5.41733480684", "symmetry": -1, "fricke": -1, "error": "5.0508257224871454e-12", "label": "4f55570e88aece241f00000c"},
-    {"level": 2, "R": "7.22087197596", "symmetry": -1, "fricke": 1, "error": "6.930200067551179e-12", "label": "4f5556fe88aece241f000006"},
-    {"level": 2, "R": "8.27366588959", "symmetry": -1, "fricke": -1, "error": "1.8661830249677518e-11", "label": "54104e8dacf756699fe0830c"},
-    {"level": 2, "R": "8.92287648699", "symmetry": 1, "fricke": 1, "error": "2.0578443878360094e-11", "label": "4f5556da88aece241f000001"}
-  ]
+ "source": "LMFDB Maass form API, https://www.lmfdb.org/api/maass_newforms/?_format=json&level=<N>&_limit=1000 with _fields=maass_id,level,weight,conrey_index,spectral_parameter,symmetry,fricke_eigenvalue,contributor,error; fetched 2026-11-07. Levels 7 and 14 were downloaded by the user in a browser on 2026-11-07, because the API serves a reCAPTCHA page to automated requests.",
+ "conventions": "symmetry +1 = even (cosine), -1 = odd (sine); fricke = Fricke/Atkin-Lehner eigenvalue at the level; R as given by LMFDB (12 significant digits shown); error = LMFDB's stated error (not a rigour certificate). Trivial character, weight 0. Only forms with R < 10.",
+ "complete_levels": [
+  1,
+  2,
+  7
+ ],
+ "missing_levels": {
+  "14": "the user-downloaded file is truncated after 41 records (R up to 9.17099173626, sorted by R); the 42nd record is cut off, so completeness for R < 10 is not established (partial records are stored)"
+ },
+ "records": [
+  {
+   "level": 1,
+   "R": "9.53369526135",
+   "symmetry": -1,
+   "fricke": 1,
+   "error": "2.4393456323874634e-11",
+   "label": "4cb8503a58bca91458000032"
+  },
+  {
+   "level": 2,
+   "R": "5.41733480684",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "5.0508257224871454e-12",
+   "label": "4f55570e88aece241f00000c"
+  },
+  {
+   "level": 2,
+   "R": "7.22087197596",
+   "symmetry": -1,
+   "fricke": 1,
+   "error": "6.930200067551179e-12",
+   "label": "4f5556fe88aece241f000006"
+  },
+  {
+   "level": 2,
+   "R": "8.27366588959",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "1.8661830249677518e-11",
+   "label": "54104e8dacf756699fe0830c"
+  },
+  {
+   "level": 2,
+   "R": "8.92287648699",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "2.0578443878360094e-11",
+   "label": "4f5556da88aece241f000001"
+  },
+  {
+   "level": 7,
+   "R": "1.92464430511",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.00000000000021245501991559385",
+   "label": "5411900cacf756021f2c6906",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "3.19085876294",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.0000000000003797495911588551",
+   "label": "5411900dacf756021f2c6907",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "3.45422650357",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.0000000000004681706388945354",
+   "label": "54118fbfacf756021f2c688d",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "4.02170481942",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.0000000000007958901893437771",
+   "label": "54118fbfacf756021f2c688e",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "4.11900929292",
+   "symmetry": -1,
+   "fricke": 1,
+   "error": "0.000000000006384742545205303",
+   "label": "54119059acf756021f2c6988",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "4.71971646829",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.0000000000005584569611728871",
+   "label": "5411900eacf756021f2c6908",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "4.82800766847",
+   "symmetry": 1,
+   "fricke": -1,
+   "error": "0.000000000006064903100467949",
+   "label": "54118f7eacf756021f2c6822",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "5.10146081193",
+   "symmetry": -1,
+   "fricke": 1,
+   "error": "0.0000000000049055319071007234",
+   "label": "5411905aacf756021f2c6989",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "5.44273917126",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.0000000000028537645026388652",
+   "label": "5411900facf756021f2c6909",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "5.58279102848",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.000000000002429068670591858",
+   "label": "54118fc0acf756021f2c688f",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "5.82926875013",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.000000000010448843709771636",
+   "label": "54119010acf756021f2c690a",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "6.06885693385",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.000000000014818918260125564",
+   "label": "54118fc1acf756021f2c6890",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "6.25758390694",
+   "symmetry": -1,
+   "fricke": 1,
+   "error": "0.0000000000032831440948829986",
+   "label": "5411905bacf756021f2c698a",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "6.27191087352",
+   "symmetry": 1,
+   "fricke": -1,
+   "error": "0.0000000000006402687883110747",
+   "label": "54118f7facf756021f2c6823",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "6.33448316434",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.000000000004176405611654181",
+   "label": "54119010acf756021f2c690b",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "7.05035422681",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.000000000010447281319187785",
+   "label": "54119011acf756021f2c690c",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "7.05407006402",
+   "symmetry": -1,
+   "fricke": 1,
+   "error": "0.00000000002417138522342013",
+   "label": "5411905cacf756021f2c698b",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "7.33182919217",
+   "symmetry": 1,
+   "fricke": -1,
+   "error": "0.00000000003030383623171688",
+   "label": "54118f7facf756021f2c6824",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "7.35799566148",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.000000000011173396667197333",
+   "label": "54118fc3acf756021f2c6891",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "7.4314578005",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.000000000019490902443375777",
+   "label": "54119011acf756021f2c690d",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "7.7010258369",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.000000000016452326057017783",
+   "label": "54118fc4acf756021f2c6892",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "7.71956232873",
+   "symmetry": -1,
+   "fricke": 1,
+   "error": "0.000000000016361485729339324",
+   "label": "5411905cacf756021f2c698c",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "8.07161868259",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.000000000007604335174894018",
+   "label": "54119012acf756021f2c690e",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "8.15572563068",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.000000000044805735133050714",
+   "label": "54118fc5acf756021f2c6893",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "8.25178553271",
+   "symmetry": -1,
+   "fricke": 1,
+   "error": "0.0000000000013371240974118258",
+   "label": "5411905dacf756021f2c698d",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "8.42175366822",
+   "symmetry": 1,
+   "fricke": -1,
+   "error": "0.00000000007716663083401569",
+   "label": "54118f80acf756021f2c6825",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "8.46236495549",
+   "symmetry": -1,
+   "fricke": 1,
+   "error": "0.000000000011061890367257255",
+   "label": "5411905eacf756021f2c698e",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "8.69750590723",
+   "symmetry": 1,
+   "fricke": -1,
+   "error": "0.000000000008629212151175974",
+   "label": "54118f81acf756021f2c6826",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "8.80251162268",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.000000000005309974266494235",
+   "label": "54119013acf756021f2c690f",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "8.94499430391",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.00000000004652128017399923",
+   "label": "54119013acf756021f2c6910",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "8.99915977043",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.00000000002373871978757905",
+   "label": "54119014acf756021f2c6911",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "9.04317475934",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.0000000000027653410925252194",
+   "label": "54118fc6acf756021f2c6894",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "9.20407719967",
+   "symmetry": -1,
+   "fricke": 1,
+   "error": "0.0000000000007900884103574694",
+   "label": "5411905facf756021f2c698f",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "9.25079724881",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.000000000007900857191052585",
+   "label": "54118fc6acf756021f2c6895",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "9.35463469751",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.0000000000686693994969664",
+   "label": "54118fc7acf756021f2c6896",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "9.66612934925",
+   "symmetry": 1,
+   "fricke": -1,
+   "error": "0.00000000004170039465096868",
+   "label": "54118f82acf756021f2c6827",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "9.98429702517",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.0000000003547776005414989",
+   "label": "54119015acf756021f2c6912",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 7,
+   "R": "9.99016407004",
+   "symmetry": -1,
+   "fricke": 1,
+   "error": "0.00000000007741971772804234",
+   "label": "54119060acf756021f2c6990",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "1.79416536046",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.0000000000005350622942570283",
+   "label": "4f53591088aece0c5f000011",
+   "contributor": "Fredrik Stroemberg"
+  },
+  {
+   "level": 14,
+   "R": "2.29012783647",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.0000000000012944673604417367",
+   "label": "4f51614588aece0c5f000001",
+   "contributor": "Fredrik Stroemberg"
+  },
+  {
+   "level": 14,
+   "R": "2.84665998673",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.0000000000007258956536373651",
+   "label": "5411a491acf7560ce8a6f605",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "2.94495321818",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.0000000000006228590236432721",
+   "label": "4f53592b88aece0c5f000013",
+   "contributor": "Fredrik Stroemberg"
+  },
+  {
+   "level": 14,
+   "R": "3.01504959328",
+   "symmetry": -1,
+   "fricke": 1,
+   "error": "0.000000000000957020797405048",
+   "label": "4f53593088aece0c5f000014",
+   "contributor": "Fredrik Stroemberg"
+  },
+  {
+   "level": 14,
+   "R": "3.62819352869",
+   "symmetry": 1,
+   "fricke": -1,
+   "error": "0.000000000006598321292792261",
+   "label": "4f51616688aece0c5f000003",
+   "contributor": "Fredrik Stroemberg"
+  },
+  {
+   "level": 14,
+   "R": "3.71654847808",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.0000000000016917750998769511",
+   "label": "4f53594488aece0c5f000016",
+   "contributor": "Fredrik Stroemberg"
+  },
+  {
+   "level": 14,
+   "R": "3.93985827196",
+   "symmetry": -1,
+   "fricke": 1,
+   "error": "0.0000000000004068597744849668",
+   "label": "4f53594c88aece0c5f000017",
+   "contributor": "Fredrik Stroemberg"
+  },
+  {
+   "level": 14,
+   "R": "4.29731218878",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.00000000000020992417067129993",
+   "label": "4f53595788aece0c5f000018",
+   "contributor": "Fredrik Stroemberg"
+  },
+  {
+   "level": 14,
+   "R": "4.52208412029",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.00000000000573700191797383",
+   "label": "4f51617f88aece0c5f000004",
+   "contributor": "Fredrik Stroemberg"
+  },
+  {
+   "level": 14,
+   "R": "4.58940589267",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.00000000000010533277596892304",
+   "label": "5411b3eeacf7560e67f337cf",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "5.03074918113",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.000000000031716255431013436",
+   "label": "4f51619088aece0c5f000005",
+   "contributor": "Fredrik Stroemberg"
+  },
+  {
+   "level": 14,
+   "R": "5.24897949499",
+   "symmetry": -1,
+   "fricke": 1,
+   "error": "0.000000000008447382539280588",
+   "label": "4f53599388aece0c5f00001a",
+   "contributor": "Fredrik Stroemberg"
+  },
+  {
+   "level": 14,
+   "R": "5.27487748287",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.000000000005163201315865138",
+   "label": "4f51619b88aece0c5f000006",
+   "contributor": "Fredrik Stroemberg"
+  },
+  {
+   "level": 14,
+   "R": "5.47351318578",
+   "symmetry": 1,
+   "fricke": -1,
+   "error": "0.00000000001879063158709584",
+   "label": "4f5161a788aece0c5f000007",
+   "contributor": "Fredrik Stroemberg"
+  },
+  {
+   "level": 14,
+   "R": "5.80567178777",
+   "symmetry": 1,
+   "fricke": -1,
+   "error": "0.000000000008800121263615017",
+   "label": "4f5161bb88aece0c5f000008",
+   "contributor": "Fredrik Stroemberg"
+  },
+  {
+   "level": 14,
+   "R": "6.01533951853",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.00000000000007555425230171125",
+   "label": "5411b3e6acf7560e67f337b5",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "6.1871464447",
+   "symmetry": -1,
+   "fricke": 1,
+   "error": "0.000000000014930069094434107",
+   "label": "5411b3f6acf7560e67f337e6",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "6.34752444631",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.00000000000788437470316187",
+   "label": "5411a491acf7560ce8a6f606",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "6.49256560744",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.0000000000053040630263387386",
+   "label": "4f5359f688aece0c5f00001d",
+   "contributor": "Fredrik Stroemberg"
+  },
+  {
+   "level": 14,
+   "R": "6.59193983828",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.000000000006077259828950005",
+   "label": "5411b3e6acf7560e67f337b6",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "6.7163141939",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.000000000007992370290291025",
+   "label": "5411a4a4acf7560ce8a6f649",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "6.75529844582",
+   "symmetry": 1,
+   "fricke": -1,
+   "error": "0.000000000003583730510091194",
+   "label": "5411a496acf7560ce8a6f61f",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "6.77498260248",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.00000000005511291247769518",
+   "label": "4f51623388aece0c5f00000b",
+   "contributor": "Fredrik Stroemberg"
+  },
+  {
+   "level": 14,
+   "R": "6.96485168305",
+   "symmetry": 1,
+   "fricke": -1,
+   "error": "0.0000000000008640598304490097",
+   "label": "4f51625688aece0c5f00000c",
+   "contributor": "Fredrik Stroemberg"
+  },
+  {
+   "level": 14,
+   "R": "7.06523224827",
+   "symmetry": -1,
+   "fricke": 1,
+   "error": "0.000000000000886625926492211",
+   "label": "5411b3e0acf7560e67f337a2",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "7.22295707842",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.0000000000004925473629990108",
+   "label": "5411b3e7acf7560e67f337b7",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "7.6208081452",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.000000000012720577951416871",
+   "label": "5411a491acf7560ce8a6f607",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "7.82039168819",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.0000000000002372215284578778",
+   "label": "5411b3efacf7560e67f337d0",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "7.87382712891",
+   "symmetry": 1,
+   "fricke": -1,
+   "error": "0.00000000004975207111690643",
+   "label": "5411a49cacf7560ce8a6f633",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "7.8976039924",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.00000000006012167182430317",
+   "label": "4f5162ad88aece0c5f00000f",
+   "contributor": "Fredrik Stroemberg"
+  },
+  {
+   "level": 14,
+   "R": "7.95845200415",
+   "symmetry": -1,
+   "fricke": 1,
+   "error": "0.0000000000071747181937534165",
+   "label": "5411b3f6acf7560e67f337e7",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "7.96478111463",
+   "symmetry": -1,
+   "fricke": 1,
+   "error": "0.00000000001156683016088538",
+   "label": "5411b3e0acf7560e67f337a3",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "7.98696108952",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.000000000033624731268955424",
+   "label": "4f5162b788aece0c5f000010",
+   "contributor": "Fredrik Stroemberg"
+  },
+  {
+   "level": 14,
+   "R": "8.49946505045",
+   "symmetry": 1,
+   "fricke": -1,
+   "error": "0.00000000009372960295624726",
+   "label": "5411a497acf7560ce8a6f620",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "8.56497336757",
+   "symmetry": 1,
+   "fricke": -1,
+   "error": "0.00000000004423817743033722",
+   "label": "5411a49cacf7560ce8a6f634",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "8.69561426476",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.0000000000021964280075918796",
+   "label": "5411b3efacf7560e67f337d1",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "8.80707934379",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.00000000001097478948352887",
+   "label": "5411b3e7acf7560e67f337b8",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "8.96246431384",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.00000000001985284485309618",
+   "label": "5411a492acf7560ce8a6f608",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "9.01223427143",
+   "symmetry": -1,
+   "fricke": 1,
+   "error": "0.000000000005918111824630206",
+   "label": "5411b3f6acf7560e67f337e8",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "9.17099173626",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.00000000004076852920561126",
+   "label": "5411b3e7acf7560e67f337b9",
+   "contributor": "Stefan Lemurell"
+  }
+ ]
 }

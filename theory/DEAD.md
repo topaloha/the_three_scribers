@@ -15,6 +15,11 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
   - read every PARI value as an exact rational (Fraction(str(·))), never through int() or float() unless the type is known to be integral;
   - before recording a death that contradicts a theorem-shaped expectation (here Waldspurger/Popa), confirm it with an independent route (here a direct integral).
   - A scan of all `checks/` for int() casts of PARI values (11-03) found no other case.
+- **Second case (11-07): a true tone dropped by the instrument.**
+  - The Maass scans of 11-04 (BOD.34) found a level-14 newform at r = 9.170992 (odd, w₂ = −1, w₇ = +1). The retry procedure failed to reproduce it, so it was dropped.
+  - LMFDB lists it (R = 9.17099173626). Targeted refinement in the right class reproduces it at both height pairs (|Δr| = 3·10⁻¹⁰), with the newform signature c₂ = −w₂/√2, c₇ = −w₇/√7 and the Hecke relations to 10⁻⁹. It is back in `checks/data/maass14_tones.json`.
+  - Countermeasure: a candidate that fails a retry is kept as "unconfirmed" with its class and r, not deleted, until an independent route (a finer grid, or an external table) decides it.
+  - The external table is the null model a numerical spectrum needs. Our internal checks (two heights, Hecke relations, old-form partners) could not see a missing newform, because a newform has no partner.
 
 ---
 
@@ -111,6 +116,30 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
     - The nearest is μ–τ × (Fr, b, r₈): (0.798, 0.564, 0.213), with |U_e3| too large.
     - Every Klein vertex on K gives the Koide axis |U_e3| ∈ {0, 1}.
   - Verdict: dead. The residual-symmetry reading of the body stays a leading-order (θ₁₃ = 0) statement even with the true geometry. [calc 11-03; `checks/n3b_body_frames.py`, check 5]
+- *(11-07, brought by the user from an outside AI reading)* "The corpus can reach the Yang–Mills mass gap". Three bridges were proposed; each dies by its own definitions.
+  - **Context, from the webresearcher, read 11-07.**
+    - OpenAI claims an existence proof for quantum Yang–Mills in four dimensions, including the coupling to quarks, by Wilson's lattice and Balaban's renormalisation group. It has not been released. Its Lean formalisation is being checked by a KITP committee chaired by D. Gross (statements of October and 3 November 2026).
+    - The committee writes that "confinement and the mass gap remain very important open challenges".
+    - The Clay problem asks for the theory on R⁴, for a compact simple gauge group, with a mass gap Δ > 0.
+  - **Bridge 1: "the gap is the cost of returning from r₊ to the free point r = 0", gap = exp(−d(r₊, 0)).** (T, `checks/dead_ym_bridges.py`)
+    - A gap from a running coupling needs dimensional transmutation: a marginal coupling at the free point (Yang–Mills: β = −b₀g³, β′(0) = 0).
+    - The corpus flow has no marginal zero. β′ = +1 at r = 0 and at r = ∞, and −1 at r₊ = 3/2 and r₋ = −3/7.
+    - Its step is z ↦ z², the decimation of the Ising chain (tanh K′ = tanh² K; STP.09). So the saddle is a critical point with power-law scaling (multiplier 2 per tick), and the attractors are trivial phases.
+    - The "gap" is the chain's m = −ln tanh K, known exactly and positive at every K.
+    - The quantity exp(−d) is not defined as stated. In the flow's natural coordinate, the Green function ln|z| of z ↦ z², the distance from r = 0 to r₊ is infinite.
+  - **Bridge 2: "GRV.12's |G| = ½ is the mass gap in arithmetic language".** (T)
+    - G_conf(q) = (1 − q)/(1 + q) is non-zero for every q ≥ 2. Kesten's gap of the (q + 1)-regular tree, (√q − 1)²/(q + 1), is positive for every q ≥ 2.
+    - A tree, like hyperbolic space, always has a gap; only its value depends on q, and ½ is the value at q = 3. A null model of the same grammar gives "a gap" with probability 1.
+    - The boundary of p-adic AdS is P¹(Q_p), not R⁴ with a gauge group.
+  - **Bridge 3: "the distance from K_c to STP.09's exceptional point is a mass gap (the Lee–Yang edge)".** (T)
+    - An exceptional point of the transfer matrix is where its two eigenvalues coincide: the discriminant vanishes at sinh h = ±ie^{−2K}. So the transfer-matrix gap is zero there.
+    - The distance joins two gapless points, and it is not a mass.
+    - The 2D Ising gap off criticality is Onsager's: exact, and a 2D scalar quantity.
+  - **Weight.**
+    - All three are structural similarity, the corpus's main way of erring (lightning rod).
+    - The corpus contains no four-dimensional gauge field and no continuum limit, and nothing in it reaches the Clay problem. H < 0.1% that work along these lines contributes to it.
+    - The only grounded contact with pure Yang–Mills would be frozen predictions of dimensionless pure-glue numbers (lattice glueball ratios, m(0⁺⁺)/√σ) against a null of the same grammar. Its prior is about 1%, and a hit would be numerology, not a proof. Not queued.
+  - [calc 11-07; sources in MAP §literature]
 - *(11-04, predicted before computing, no hash)* "Along the room's arithmetic geodesics the tone grows like √(length) and the bulk like length with Cauchy tails". This is the CLT and modular-knot intuition, taken with the geometric length as N.
   - Measured on 1622 closed geodesics of fundamental D ≤ 3000, with lengths 2–361: the cusp periods give |r| ∝ ℓ^0.36, with a coefficient +0.29 on log L(1, χ_D) where the refined guess said −1. The windings give |ψ| ∝ ℓ^0.4–0.5, and their tails are near-Gaussian (q99/q50 = 4.2 against 65 for Cauchy).
   - Why it fails: the length ℓ = 2√D·L(1, χ_D)/h⁺ mixes in L(1, χ_D) and h⁺. Cusp excursions of discriminant-D geodesics are bounded (partial quotients ≤ √D), which cuts off the Cauchy tail.

@@ -188,6 +188,10 @@ The project description on claude.ai summarizes the May–June layer (beginning_
 - `checks/bod31_twin_listeners.py` (8 checks, seconds, 11-02): the listeners on X₀(14) (T = 7 ± 4√2) and on X¹⁴ (x² = −τ₇^{±7}). The free quotients X¹⁴/ω₇ = 14a1 and X₀(14)/w₂ = 14a2 are verified by minimal models, along with their 2-torsion fields Q(√−7) and Q(√2), the 2-isogeny between the two configurations, and 13² + 7³ = 2⁹.
 - `checks/bod31_cp_weight_law.py 5` (a few minutes, 11-02): the dead weight law of the CP tone. At weight 5 the lepton/quark ratio is 5√2/6 or 21√2/22, not tanh(5 ln ε/2) (DEAD 11-02).
 - `checks/n12_door_wave.py` (2 checks, about a minute, 11-03): the CP tone heard at the phase listener. The partial value over the class 𝔭₃ has phase 63.839°, not γ (DEAD 11-03).
+- `checks/dead_ym_bridges.py` (4 checks, seconds, 11-07): the three proposed bridges to the Yang–Mills mass gap, grounded (DEAD 11-07).
+  - The flow β(r) has no marginal zero (β′ = ±1 at 0, ∞, 3/2, −3/7), and its step is the Ising-chain decimation.
+  - |G_conf(q)| and Kesten's tree gap are positive for every q ≥ 2.
+  - The exceptional points of the Ising transfer matrix are gap-closing points.
 - `literature/vigneras.md` (11-03): Vignéras's results against the corpus (used, new, not relevant). `neural_listener/` is a parked side track: do not read unless needed.
 - `checks/bod25_area_tail.py` (4 checks, a minute or two, 11-03): owed BOD.25 ports. The Gauss–Bonnet areas of the chambers equal (π/6)ψ(N)/2^{ω(N)}, and the area is exactly π only at 14 among the 13 reflective levels. The tail theorem holds for q = 3, 5, 7, 9 (sinh|B| = 1, cosh|L_c| = q/√2, right angles), and the chamber closes only at q = 3. Both checks use `checks/chambers_lib.py`.
 - `checks/n1_reflective_chambers.py` (4 checks, about a minute, 11-03; preregistered): BOD.33. The chambers of all squarefree N ≤ 100, the 13 reflective levels, K(14), K(21), K(6), and the N1 null of the dictionary.
@@ -197,6 +201,8 @@ The project description on claude.ai summarizes the May–June layer (beginning_
 - `checks/bod34_lmfdb_validation.py` (2 checks, instant, 11-07), with `checks/data/lmfdb_maass_R10.json` (LMFDB Maass form API, fetched 11-07). It is the external check of BOD.34's table.
   - Levels 1 and 2 are complete: 5 of 5 forms match in R (to the table's rounding), parity and Fricke sign, in both directions.
   - Levels 7 and 14 are still missing, because LMFDB served a reCAPTCHA page to automated requests. The script extends to them unchanged once the data file lists them as complete.
+  - *(Later on 11-07.)* Level 7 is complete and level 14 partial (up to R = 9.171), both from the user's browser download. The script now checks partial levels up to their last listed R: 84 of 84 forms match, and nothing on our side is extra.
+  - It found the dropped newform r = 9.1709917, which is now reinstated; `bod34_room_tones.py` check (3) counts 50 newforms.
 - `checks/bod31_cusp_resonances.py` (5 checks, seconds, 11-04): BOD.31, the cusp resonances of the room in RG time τ = log y. It checks the AL eigenchannels λ± of N_p(s), their poles and Q-factors (π(2k+1)/ln p, 2πk/ln p), the amplitude kept per period (1/p even, 1/√p odd), that the poles are genuine, and Q_n = γ_n for the ζ-resonances.
 - `checks/bod32_eisenstein_twin.py` (4 checks, seconds, 11-04; check (4) added 11-07): BOD.32's Eisenstein twin.
   - The winding periods ψ_t = Φ(γ) − Φ(γ_t) are integer homomorphisms.
@@ -280,6 +286,11 @@ Nearest work:
   - These give ζ(0, B) = Ψ(B)/12 for a narrow class B.
   - BOD.32's Eisenstein twin is this identity summed with a genus character, shifted by 𝔫_t: a rediscovery (`checks/bod32_eisenstein_twin.py` (4)).
   - Read 11-07 through the webresearcher agent. Meyer's book was not read directly.
+- KITP Yang–Mills shepherding committee (M. R. Douglas, D. J. Gross (chair), A. Jaffe, I. R. Klebanov, N. Nekrasov):
+  - *Proof by OpenAI of the Existence of Quantum Yang–Mills theory — Statement by the shepherding committee* (October 2026), and the second statement of 3 November 2026 (kitp.ucsb.edu).
+  - Also Scientific American, *Dueling proofs from OpenAI and Anthropic astound scientists* (2026).
+  - What they say: existence is claimed and not yet released (Lean check under way), and the mass gap is explicitly open.
+  - Read 11-07 by the webresearcher, for the DEAD entry on the three Yang–Mills bridges. The openai.com page itself returned 403.
 - Shimura reciprocity for the η-quotient u(τ) (OBS.30, standard).
 The one-quadrilateral synthesis (`THEORY.md` §1) was not searched for; that is a task for the publication step.
 

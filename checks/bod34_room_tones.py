@@ -1,8 +1,10 @@
 """BOD.34 (11-04): the bound tones of the room, i.e. Maass cusp forms of K with each of its eight boundary conditions.
 A boundary condition on the walls of K is a symmetry class: parity eps0 under z -> -conj(z) (walls R, Re), and Atkin-Lehner signs
 w2, w7, which put eps0*w2 on b, eps0*w7 on c and eps0*w2*w7 on the Fricke arc (+ Neumann, - Dirichlet). Hejhal's method on the
-one-cusp group Gamma0(14)+ (checks/maass_lib.py); the full list of 137 tones in [1, 10] is checks/data/maass14_tones.json
-(two independent scans at heights (0.06, 0.05) and (0.065, 0.055), merged; partner searches for old forms).
+one-cusp group Gamma0(14)+ (checks/maass_lib.py); the full list of 138 tones in [1, 10] is checks/data/maass14_tones.json
+(two independent scans at heights (0.06, 0.05) and (0.065, 0.055), merged; partner searches for old forms; the newform r = 9.1709917,
+odd, w2 = -1, w7 = +1, was dropped by the scans as "not reproduced" and reinstated on 11-07 after the LMFDB comparison,
+checks/bod34_lmfdb_validation.py).
 This script re-derives from scratch:
   (1) the calibration: the first SL2(Z) form (r = 9.5336953, odd) appears in all four odd AL classes, with
       c2 = a2 + w2 sqrt2 (a2 = -1.0683337, known lambda_2 of that form);
@@ -55,7 +57,7 @@ for x in T:
 from collections import Counter
 cnt = Counter(x['origin'] for x in T)
 check(f'(3) the table ({len(T)} tones: {cnt["new14"]} level-14 newforms, {cnt["old7"]} level-7, {cnt["old2"]} level-2 and {cnt["old1"]} level-1 appearances) '
-      'is closed under the old-form rules', audit and cnt['new14'] == 49)
+      'is closed under the old-form rules', audit and cnt['new14'] == 50)
 # (4) the boundary-condition dictionary, measured: reflect the lowest eigenform of each class in the arcs b, c and Fr
 import cmath, numpy as np
 from maass_lib import Kir
