@@ -27,6 +27,7 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
     - every L-value is reported together with a passed `lfuncheckfeq`;
     - every Ш must come out a square;
     - Ω counts the real components.
+- **Fifth case (11-08, free-research notes).** "|Ш(J_{2,3,7})| = 4": Ω over Q(√2) was taken without the factor 2 at each real place (both have two components). PARI's BSD constant gives ratio 1, so |Ш| = index² (STP.36).
 
 ---
 
