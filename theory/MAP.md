@@ -199,6 +199,7 @@ The project description on claude.ai summarizes the May–June layer (beginning_
   - cond J = 2¹³3⁴7³, the functional equation to 2⁻¹⁴⁸, root number −1, L(J, 1) = 0 to order 1.
   - lfungenus2's failure (odd conductor only, functional equation ≈ 2⁻⁶).
 - `checks/stp36_jacobian_point.py` (4 checks, a few minutes, 11-08): the point Q of J_{2,3,7}(Q) = E₁(Q(√2)); not divisible by 2, 3, 5, 7; BSD ratio 1, so |Ш| = index².
+- `checks/n1_q3_null.py` (2 checks, about 15 s, 11-08): the null model for the Q₃ reading of the dictionary (NEXT N14). Six random walls hit all three PMNS windows in 22% of draws, so the reading has no weight.
 - `checks/obs_grv_lns_owed_v1.py` (91 checks, about 20 s, 11-08; written by the worker from the OBS/GRV/LNS audit). It covers the T claims that had no check:
   - OBS: OBS.01, OBS.20, OBS.21, OBS.30 (the family scan 1454/1454, the tower h(H), D₄ and disc 56⁴, Cox's identity to 90 digits) and OBS.31 (the primes over 7 in H);
   - GRV: GRV.10 and GRV.15 (Birkhoff);
