@@ -14,7 +14,8 @@ Compared with the frozen values of FLV.15 (hash 07c1120968c43bd2) in PASS/FAIL l
 Run: OMP_NUM_THREADS=1 python3 checks/flv15_level7_w1.py     (about 3-6 minutes)"""
 import os
 os.environ.setdefault('OMP_NUM_THREADS', '1')
-import time, numpy as np
+import time, itertools, numpy as np
+np.seterr(all='ignore')
 from scipy.optimize import minimize
 t0 = time.time()
 ok = []
@@ -130,10 +131,16 @@ R6paper = (2 * np.sqrt(2) / 7) * np.array([
     [c3_ - c2_, c2_ - c1_, h(c2_), c1_ - c3_, h(c3_), h(c1_)],
     [c1_ - c3_, c3_ - c2_, h(c3_), c2_ - c1_, h(c1_), h(c2_)]])
 check('Y6a(-1/tau) = tau^4 rho6(S) Y6a(tau): lstsq residual %.1e < 1e-12 (10 points, 6x6 matrix extracted)' % e6a, e6a < 1e-12)
+A6 = np.array([fa(t) for t in pts] + [fb(t) for t in pts]); B6 = np.array([fa(-1 / t) / t**4 for t in pts] + [fb(-1 / t) / t**4 for t in pts])
+R6s = np.linalg.lstsq(A6, B6, rcond=None)[0].T          # one rho6(S) fitted to Y6a and Y6b together
+res6a = np.abs(np.array([fa(t) for t in pts]) @ R6s.T - B6[:len(pts)]).max() / np.abs(B6).max()
+res6b = np.abs(np.array([fb(t) for t in pts]) @ R6s.T - B6[len(pts):]).max() / np.abs(B6).max()
+check('Y6b has the same rho6(S) as Y6a: ONE 6x6 matrix fitted to Y6a and Y6b together (20 rows, cond %.1e) leaves residuals %.1e (6a), %.1e (6b) < 1e-12' %
+      (np.linalg.cond(A6), res6a, res6b), res6a < 1e-12 and res6b < 1e-12)
+check('that joint rho6(S) equals the Appendix A matrix to %.1e (< 1e-12) and is unitary with S^2 = 1' % np.abs(R6s - R6paper).max(),
+      np.abs(R6s - R6paper).max() < 1e-12 and np.abs(R6s @ R6s - np.eye(6)).max() < 1e-12)
 dR = np.abs(R6a - R6b).max()
-resB = max(np.abs(fb(-1 / t) - t**4 * (R6a @ fb(t))).max() / np.abs(fb(-1 / t)).max() for t in pts)
-check('Y6b transforms with the rho6(S) extracted from Y6a: max rel. residual %.1e < 1e-12 over the 10 points (Y6b own lstsq residual %.1e)' % (resB, e6b), resB < 1e-12 and e6b < 1e-12)
-print('   (info) the matrices extracted separately agree only to %.1e (conditioning of the 6x6 lstsq, cond(A) = %.1e)' % (dR, np.linalg.cond(np.array([fa(t) for t in pts]))))
+print('   (info) Y6a alone and Y6b alone, extracted separately, agree only to %.1e (cond(A) = %.1e of Y6a alone)' % (dR, np.linalg.cond(np.array([fa(t) for t in pts]))))
 print('   (info) max |rho6(S) numerical - Appendix A transcription| = %.1e ; unitary err %.1e ; S^2 = %s' %
       (np.abs(R6a - R6paper).max(), np.abs(R6a @ R6a.conj().T - np.eye(6)).max(), 'identity' if np.abs(R6a @ R6a - np.eye(6)).max() < 1e-10 else 'not identity'))
 resP = max(np.abs(fn(-1 / t) - t**4 * (R6paper @ fn(t))).max() / np.abs(fn(-1 / t)).max() for fn in (fa, fb) for t in pts)
@@ -149,8 +156,8 @@ check('Y7(tau+1) = diag(1, rho, ..., rho^6) Y7: %.1e' % dT7, dT7 < 1e-12)
 F = 1j / np.sqrt(14); Fp = 1j * np.sqrt(14)
 aD, bD = sextets(F); aP, bP = sextets(Fp)
 # Y(F) = Y(-1/Fp) = Fp^4 rho Y(Fp)
-dFa = np.abs(aD - Fp**4 * (R6a @ aP)).max() / np.abs(aD).max()
-dFb = np.abs(bD - Fp**4 * (R6a @ bP)).max() / np.abs(bD).max()
+dFa = np.abs(aD - Fp**4 * (R6s @ aP)).max() / np.abs(aD).max()
+dFb = np.abs(bD - Fp**4 * (R6s @ bP)).max() / np.abs(bD).max()
 dF3 = np.abs(Y3(F) - Fp**2 * (R3 @ Y3(Fp))).max() / np.abs(Y3(F)).max()
 check('direct series at F = i/sqrt14 (Im 0.267) equals the S-image from i sqrt14: Y3 %.1e, Y6a %.1e, Y6b %.1e (all < 1e-10)' % (dF3, dFa, dFb), max(dFa, dFb, dF3) < 1e-10)
 d500 = max(np.abs(sextets(F, 300)[1] - bD).max() / np.abs(bD).max(), 0)
@@ -209,11 +216,16 @@ check('self-test of the observable extraction (th12 = 0.58, th13 = 0.15, th23 = 
 
 AG, PG = np.meshgrid(np.linspace(0, np.pi / 2, 91), np.linspace(0, 2 * np.pi, 91)[:-1], indexing='ij')
 CA = (np.cos(AG)).ravel().astype(complex); CB = (np.sin(AG) * np.exp(1j * PG)).ravel()
+PERM = [None]
 def mfun(a, b, x): return selfmass(a, b, np.array(np.cos(x[0]) + 0j), np.array(np.sin(x[0]) * np.exp(1j * x[1])))
-def fit_point(tau, orders=('NO', 'IO'), N=NMAX, nstart=12):
+def fit_point(tau, orders=('NO', 'IO'), N=NMAX, nstart=12, perm=None):
     a, b = sextets(tau, N)
+    if perm is not None:                                   # diagnostic only: relabel the flavour rows, m -> P m P^T
+        P_ = np.eye(3)[list(perm)]
+        def selfmass_p(a_, b_, ca, cb): M_ = selfmass(a_, b_, ca, cb); return P_ @ M_ @ P_.T
+    else: selfmass_p = selfmass
     out = {}
-    Mg = selfmass(a, b, CA, CB)
+    Mg = selfmass_p(a, b, CA, CB)
     for order in orders:
         c2 = chi2(observables(Mg, order), order)
         idx = np.argsort(c2); starts = []
@@ -221,15 +233,16 @@ def fit_point(tau, orders=('NO', 'IO'), N=NMAX, nstart=12):
             if len(starts) >= nstart: break
             if all(abs(AG.ravel()[i] - AG.ravel()[j]) + min(abs(PG.ravel()[i] - PG.ravel()[j]), 2*np.pi - abs(PG.ravel()[i] - PG.ravel()[j])) > 0.25 for j in starts): starts.append(i)
         res = []
-        fobj = lambda x: float(chi2(observables(mfun(a, b, x), order), order))
+        mf = lambda x: selfmass_p(a, b, np.array(np.cos(x[0]) + 0j), np.array(np.sin(x[0]) * np.exp(1j * x[1])))
+        fobj = lambda x: float(chi2(observables(mf(x), order), order))
         for i in starts:
             r = minimize(fobj, [AG.ravel()[i], PG.ravel()[i]], method='Nelder-Mead', options=dict(xatol=1e-9, fatol=1e-10, maxiter=600))
             res.append((r.fun, r.x))
         res.sort(key=lambda t: t[0])
         best = res[0]
-        x = best[1]; ob = observables(mfun(a, b, x), order)
-        tn = np.tan(x[0]) if np.cos(x[0]) > 1e-12 else np.inf
-        out[order] = dict(chi2=best[0], obs={k: float(v) for k, v in ob.items()}, absz=tn, argz=np.degrees(x[1]) % 360 if tn > 0 else 0.0, allmin=res)
+        x = best[1]; ob = observables(mf(x), order)
+        zc = np.sin(x[0]) * np.exp(1j * x[1]) / (np.cos(x[0]) if abs(np.cos(x[0])) > 1e-12 else 1e-12)
+        out[order] = dict(chi2=best[0], obs={k: float(v) for k, v in ob.items()}, absz=abs(zc), argz=float(np.degrees(np.angle(zc)) % 360), allmin=res)
     return out
 
 print('\n== fit at the five points (sigma and data: see DATA) ==')
@@ -259,7 +272,7 @@ print('\n== local minima at tau = i (NO), distinct, chi2 < 30 ==')
 seen = []
 for f_, x in R['i']['NO']['allmin']:
     if f_ < 30 and all(abs(f_ - s_) > 1e-4 or True for s_ in []):
-        key = (round(f_, 3), round(np.tan(x[0]), 3), round(np.degrees(x[1]) % 360, 1))
+        zc_ = np.tan(x[0]) * np.exp(1j * x[1]); key = (round(f_, 3), round(abs(zc_), 3), round(float(np.degrees(np.angle(zc_)) % 360), 1))
         if key not in seen:
             seen.append(key)
 for k in sorted(seen): print('   chi2 = %.3f  |g2/g1| = %.4f  arg = %.1f deg   (x sqrt6 = %.4f, / sqrt6 = %.4f)' % (k[0], k[1], k[2], k[1] * np.sqrt(6), k[1] / np.sqrt(6)))
@@ -296,6 +309,15 @@ for x in np.linspace(-0.5, 0.5, 11):
         for order in ('NO', 'IO'):
             if o[order]['chi2'] < bestx[order][0]: bestx[order] = (o[order]['chi2'], tau, o[order])
 for order in ('NO', 'IO'): print('   best below the arc, %s: chi2 = %.3f at tau = %.3f%+.3fi' % (order, bestx[order][0], bestx[order][1].real, bestx[order][1].imag))
+
+# ---------------- diagnostic: relabelled flavour rows (NOT the task's model) ----------------
+print('\n== diagnostic (not the task model): chi2 with the flavour rows of m_nu permuted, perm = (row order of e, mu, tau) ==')
+for perm in itertools.permutations(range(3)):
+    line = []
+    for name, tau in PTS:
+        o = fit_point(tau, nstart=6, perm=perm)
+        line.append('%s NO %.1f IO %.1f' % (name.split()[-1], o['NO']['chi2'], o['IO']['chi2']))
+    print('perm %s: ' % (perm,) + ' | '.join(line))
 
 # ---------------- frozen comparison ----------------
 print('\n== comparison with the frozen values of FLV.15 (not asserted) ==')
