@@ -281,6 +281,12 @@ Porting these into `checks/` is a mechanical task (`NEXT.md` N9).
 
 ## 7. Literature status
 
+- *(11-08, webresearcher.)*
+  - BOD.29(a) is a rediscovery: Hikami math-ph/0504082 eq. (6.8), after Klein 1879 and Ibukiyama 2000. Σ(2, 3, 7) ↔ M(2, 7) and the order-7 mock theta functions are classical: Hikami math-ph/0405028 and 0506073; Gukov et al. 1912.07997; Cheng et al. 1809.10148.
+  - STP.09, Frobenius as the Ising transfer matrix: not found in the literature. The nearest work is Bostan–Maillard et al. 0911.5466, where RG generators are isogenies.
+  - BOD.01, cusps as RG fixed points: the type is known from the quantum Hall RG (Lütken–Ross; Burgess–Dolan–Lütken 1111.4902, 1207.4693); level 14 was not found.
+  - The two ordinary classes over F₂ are LMFDB 1.2.ab and 1.2.b. Raw downloads are in literature/raw/brieskorn237/ and literature/raw/frobenius_ising/.
+
 As of 2026-09-29…10-20, the following were **not found** in the literature (INSPIRE/arXiv):
 - mixing angles as Frobenius angles or as viewing angles of a Heegner point; sin²θ₁₂ = 25/81; γ = arctan√(7/2);
 - level 14, Fricke and τ = i/√14 in flavour; β as a field on the boundary of X₀(14);
