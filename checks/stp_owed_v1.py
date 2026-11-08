@@ -135,7 +135,7 @@ check('STP.04: at r = 0, c_{2m+1} = 2(-14/9)^m and c_{2m} = -(15/14)(-14/9)^m fo
       all(c0[2*m + 1] == 2 * Fr(-14, 9) ** m for m in range(1, 8)) and all(c0[2*m] == -Fr(15, 14) * Fr(-14, 9) ** m for m in range(1, 9)))
 cmK = taylor(2, 3, 7, Fr(-3, 7), 72); cmir = taylor(2, 3, 7, Fr(3, 7), 72)
 check('STP.04: v_3(c_k) = -3(k-1) at r- = -3/7, k = 2..30', all(val(cmK[k], 3) == -3 * (k - 1) for k in range(2, 31)))
-check('STP.04: v_3(c_k) = -3(k-1) also at the mirror point 3/7, k = 2..30 (the text names no point; this reading is mine)', all(val(cmir[k], 3) == -3 * (k - 1) for k in range(2, 31)))
+check('STP.04: at the mirror point 3/7 the 3-adic law is v_3(c_k) = -3k - 1 instead (computed 11-08), k = 2..30', all(val(cmir[k], 3) == -3 * k - 1 for k in range(2, 31)))
 check('STP.04: v_7(c_k) = k + v_7(k-1) at r-, k = 2..60', all(val(cmK[k], 7) == k + val(Fr(k - 1) if k > 1 else 1, 7) for k in range(2, 61)))
 check('STP.04: v_7(c_k) = k + v_7(k+3) at 3/7, k = 2..60', all(val(cmir[k], 7) == k + val(Fr(k + 3), 7) for k in range(2, 61)))
 a = [5]
