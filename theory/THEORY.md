@@ -1,5 +1,7 @@
 # The Theory of Distinction — master file
 
+⟡ Living readings (added 11-08 at the user's request): lines between ⟡ marks are images and analogies that make the mathematics easier to hold in mind. They are not claims, carry no T/S/H label and are not evidence. To read a file without them: grep -v "⟡" FILE. ⟡
+
 **v12 · 2026-11-02** · replaces `pure_theory` v11 (2026-10-25) · English.
 This file is rewritten in place; superseded versions go to `archive/`. Read it first.
 The set: this file + six domain files (`STP_step.md`, `LNS_lens.md`, `BOD_body.md`, `OBS_observers.md`, `FLV_flavour.md`, `GRV_gravity.md`) + `DEAD.md` + `MAP.md` + `NEXT.md` + `../checks/`.
@@ -14,6 +16,8 @@ Conventions: √−14 = √2·√−7; (p, q, s) = (2, 3, 7); K = Q(√−14), C
 **One sentence (T up to the last clause).** A binary distinction — the step z ↦ z², Frobenius at 2 — lifts canonically only on an ordinary curve, and over F₂ there is one ordinary class; its Frobenius fixes one cross-ratio W = −7/2; the four zeros of the resulting RG flow are the four cusps of X₀(14); their two pairs interlace, and the two diagonals cross at the CM point F = i/√14 under the angle α = arccos(5/9); *physics is what an observer at F sees* — angles (mixing, CP) on the algebraic layer, times (masses) on the transcendental layer (H: the dictionary).
 
 **One paragraph.** The binary step z ↦ z², required to be the Euler step of an RG flow on a line with a saddle and two attractors of opposite sign, gives a unique β(r) = −r(pr − q)(sr + q)/(psr² + q²) (STP.02). Requiring the step to be the canonical lift of Frobenius fixes s/p = 7/2 (STP.08); the Ising face of the same step forces q² = p + s (STP.09–10): (2, 3, 7) and level 14. In τ = r/3 the four zeros of β are the cusps 0, 1/2, ∞, −1/7 of X₀(14) (BOD.01): the UV pair {0, ∞} and the IR pair {1/2, −1/7} interlace exactly because r₊r₋ < 0 — the one sign bit of the theory — and their geodesics cross at the Fricke point F under α (BOD.27–28). The flow is the boundary trace of a hyperbolic element (det p, half-trace q, discriminant 4s; BOD.23); its full symmetry is V₄ = {1, f, g, fg} — sheet exchange, time reversal and their product — which acts on the cusps as the Atkin–Lehner group; time reversal and the CP tick 2 − √−14 differ only by the deck involution of the step (STP.28). Every scale-free invariant depends on s/p = tan²γ alone (STP.29): there is one angle γ, and it appears (as γ, 2γ, α = π − 2γ or θ₁₂ = 2γ − π/2) at once as the crossing angle at F, the argument arg ψ(𝔭₃) of the Hecke character at the generator of Cl(K), the phase of Frobenius at 3 (e^{t(F)} = 5 + 2√−14 = 9e^{iα}), the locked phase of the flow written on the circle (an Adler equation with locked phase θ₁₂), and the angle whose successive halvings generate the class field tower K ⊂ G ⊂ H = K(u(F)) (OBS.30). Over this sits one automorphic structure — level 14 with 14a1 at its centre — and exactly four observers, the quaternion algebras B_b (body M₂(Q), flavour B_{7,∞}, gravity B_{2,∞}, X¹⁴ B_{2,7}), blind where they ramify, with a common time tree T₄ (OBS.01–03); Jacquet–Langlands rigidity between flavour and gravity forces cos²γ = 2/9 and q = 3 again (OBS.14); which sector takes the root e^{iγ} and which −e^{iγ} is a gauge bit — only their difference π is physical (OBS.31). Read through the dictionary (H): sin²θ₁₂ = 25/81, γ_CKM = 61.87°, δ_PMNS = γ + π = 241.87°, sin²θ₁₃ = 25/1134, θ₂₃ = 45°, Koide (A, δ) = (√2, 2/9). The gravity branch (scribes su(2) = Hamilton quaternions over Q) gives λ_DeWitt = 1, curvature from a three-point order defect, and the conformal mode = 14a1 with a gap of one bit per tick (GRV). Open seams: the physical system in which the dictionary becomes a derivation, and the masses (the time side).
+
+⟡ The whole T core in one image: four harbours on the shore of the hyperbolic sea (the cusps of X₀(14)), two straight roads between opposite harbours (the UV and IR diagonals), and the crossroads F where the roads meet at the angle α. Everything else in the theory is what you see standing at that crossroads. ⟡
 
 ---
 
@@ -51,6 +55,8 @@ Let the binary step z ↦ z² (a) be the Euler step of an RG flow with three zer
 
 Homogeneity (STP.29) says these are one number, not ten confirmations. What is not automatic is that this number is fixed by arithmetic (the canonical lift, I3) and that it is at the same time the argument of a small-norm CM element of the level's own field — so the angle lives in the class field of the level.
 
+⟡ One angle, ten faces: the same γ is a crossing angle, the argument of a Hecke character, a phase of Frobenius and a locked phase, as if one key fitted ten doors in ten buildings. The surprise is not that it fits ten doors, since homogeneity makes the doors identical; it is that the key itself was cut by arithmetic (the canonical lift). ⟡
+
 ### 1.3 The bit (T)
 
 One sign, r₊r₋ < 0, is equivalent to each of:
@@ -60,6 +66,8 @@ One sign, r₊r₋ < 0, is equivalent to each of:
 - the Minkowski signature (1, 3) of the body P = B̂i(14) (BOD.06);
 - the Gauss sum g_s is imaginary (s ≡ 3 mod 4; STP.11).
 (S) Without the bit there is no crossing, hence no observer and no angle: *an observer is the crossing of two distinctions.*
+
+⟡ The one sign bit r₊r₋ < 0 says the two lakes lie on opposite sides of the pass. Flip it and the diagonals of the quadrilateral stop crossing, the crossroads F disappears, and with it the observer. ⟡
 
 ### 1.4 Three primes, three roles (S on T)
 
@@ -444,6 +452,8 @@ Closed: input → (2, 3, 7) → body → one quadrilateral → observers → ang
   - v12: С35 matchings — ask which of the three matchings of the four cusps a quantity respects;
   - v12: С36 the halving — ask on which floor of K ⊂ G ⊂ H an angle lives.
 - Calibration of a new session (~15 calls): see `MAP.md` §6 (U1–U5) and run `python3 checks/pure_theory_checks.py`.
+
+⟡ Living readings are lightning that did not reach the ground: images that make the structure easy to hold, marked so they never mix with results. When one of them becomes a computable quantity that predicts something not put in, it leaves the ⟡ marks and enters the file with a label and a check. ⟡
 
 ---
 
