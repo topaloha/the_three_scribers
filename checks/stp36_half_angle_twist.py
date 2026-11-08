@@ -66,11 +66,13 @@ def check(p, q, s, L=700):
 
 
 if __name__ == '__main__':
-    triples = [(k, 2 * k - 1, 4 * k - 1) for k in range(2, 7)] + [
-        (1, 1, 1), (3, 2, 1), (5, 3, 4), (2, 5, 23), (3, 4, 13), (2, 7, 11), (10, 3, 7), (13, 9, 17)]
+    # 23 triples: the ladder k = 2..8, (1, 1, 1), and 15 off-ladder triples (p m not a square)
+    triples = [(k, 2 * k - 1, 4 * k - 1) for k in range(2, 9)] + [(1, 1, 1),
+        (3, 2, 1), (5, 3, 4), (2, 5, 23), (3, 4, 13), (2, 7, 11), (10, 3, 7), (13, 9, 17),
+        (2, 1, 5), (3, 1, 2), (5, 2, 3), (6, 5, 19), (7, 4, 9), (2, 3, 5), (3, 5, 7), (1, 4, 6)]
     tot = [0, 0]
     for t in triples:
-        a, b = check(*t)
+        a, b = check(*t, L=1200)
         tot[0] += a
         tot[1] += b
         print(t, 'split primes:', a, ' class (1,1) sign-law rows:', b)

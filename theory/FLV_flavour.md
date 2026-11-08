@@ -65,7 +65,7 @@ Read after `THEORY.md`. Labels T/S/H(%). Dead: `DEAD.md`.
 
 ## 2. Data, thresholds, significance
 
-**FLV.05 Data** (corpus and web, 2026-10-12; refreshed 2026-11-01 — no new primary θ₁₂ or γ results after 10-25; recheck before use).
+**FLV.05 Data** (corpus and web, 2026-10-12; refreshed 2026-11-08 — no new primary θ₁₂, θ₂₃, δ, γ or α results after 10-20; recheck before use).
 - sin²θ₁₂: JUNO 207.2 days (arXiv:2609.37895, 29.09.2026) 0.3036 ± 0.0064 (+0.79σ from 25/81; TM1 +2.33σ, TBM +4.65σ, golden ratios −4.25σ and +6.55σ), Δm²₂₁ = (7.388 ± 0.078)·10⁻⁵ eV², NH at 2.1σ; early JUNO 0.3092 ± 0.0087 (−0.06σ); NuFIT 6.1 0.308.
 - γ: LHCb 62.8 ± 2.6 / 64.4 ± 2.8; LHCb Run 3 (D → K_S hh) 68.1 ± 6.7° (+0.9σ, arXiv:2605.03501); BESIII + LHCb 71.3 ± 5.0° (+1.9σ, arXiv:2604.05712); HFLAV Summer 2025 66.4 +2.7/−2.8 (−1.6σ); SM fit 65.5 ± 1.2 (−3σ).
 - sin²θ₁₃: NuFIT −0.8σ, Daya Bay final 0.02175 ± 0.00063 (+0.5σ); sin²θ₁₃ = sin²θ₁₂/14 by data alone: 0.3036/14 = 0.02169 (−0.1σ).
