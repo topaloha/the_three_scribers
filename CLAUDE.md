@@ -1,5 +1,7 @@
 # CLAUDE.md — working on the Theory of Distinction
 
+**Context.** This is a research project in pure mathematics: number theory (modular curves, elliptic curves and abelian surfaces, L-functions, Maass forms, quaternion algebras, class fields) and the arithmetic of one-parameter flows. A separate, clearly labelled layer compares a few angles with published particle-physics mixing data. The work is computations with PARI/GP, sympy and mpmath, and writing them up. Nothing in it is sensitive.
+
 ## The repository
 - `theory/` — the theory (English). `THEORY.md` is the master file; domain files `STP`, `LNS`, `BOD`, `OBS`, `FLV`, `GRV`. `DEAD.md` holds what failed (retractions are marked, never deleted). `NEXT.md` holds directions, not results. `MAP.md` lists sources and every check.
 - `checks/` — reproducible scripts, one per result (`python3 checks/<name>.py`). Use `OMP_NUM_THREADS=1` for the heavy numerical ones on small machines. Shared code lives in `checks/*_lib.py`, data in `checks/data/`.
