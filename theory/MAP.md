@@ -188,6 +188,16 @@ The project description on claude.ai summarizes the May–June layer (beginning_
 - `checks/bod31_twin_listeners.py` (8 checks, seconds, 11-02): the listeners on X₀(14) (T = 7 ± 4√2) and on X¹⁴ (x² = −τ₇^{±7}). The free quotients X¹⁴/ω₇ = 14a1 and X₀(14)/w₂ = 14a2 are verified by minimal models, along with their 2-torsion fields Q(√−7) and Q(√2), the 2-isogeny between the two configurations, and 13² + 7³ = 2⁹.
 - `checks/bod31_cp_weight_law.py 5` (a few minutes, 11-02): the dead weight law of the CP tone. At weight 5 the lepton/quark ratio is 5√2/6 or 21√2/22, not tanh(5 ln ε/2) (DEAD 11-02).
 - `checks/n12_door_wave.py` (2 checks, about a minute, 11-03): the CP tone heard at the phase listener. The partial value over the class 𝔭₃ has phase 63.839°, not γ (DEAD 11-03).
+- `checks/stp36_quark_E0_bsd.py` (5 checks, seconds, 11-08): the quark's E₀ and the report of part3 it.86–92.
+  - The minimal model, N = 8064, c = 2, 2, 2, Z/2, rank 1 with generator (9, 9), ĥ, L′(1), and |Ш|_an = 1 with Ω_E = 2ω₁ (the report's 2 is one component).
+  - The x = m identity, y² = m²(s − 3p).
+  - The equality of the report's and STP.36's class-(1, 1) signs (415/415).
+- `checks/stp36_half_angle_maass.py` (6 checks, about a minute, 11-08): STP.36 refined.
+  - On q² = p + s the twist element is 2(q − √p), of norm 4s: G₁'s factorisation of s (STP.30).
+  - Quark: α ≡ 3 − √2, and tan²(γ/2) = (3 − √2)/(3 + √2).
+  - W = Ind ψ is even dihedral (D₄), with conductor 896 and det χ₅₆: a Maass form of eigenvalue ¼. Traces at 209 split and 218 inert primes.
+  - cond J = 2¹³3⁴7³, the functional equation to 2⁻¹⁴⁸, root number −1, L(J, 1) = 0 to order 1.
+  - lfungenus2's failure (odd conductor only, functional equation ≈ 2⁻⁶).
 - `checks/dead_ym_bridges.py` (4 checks, seconds, 11-07): the three proposed bridges to the Yang–Mills mass gap, grounded (DEAD 11-07).
   - The flow β(r) has no marginal zero (β′ = ±1 at 0, ∞, 3/2, −3/7), and its step is the Ising-chain decimation.
   - |G_conf(q)| and Kesten's tree gap are positive for every q ≥ 2.

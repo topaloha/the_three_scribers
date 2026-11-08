@@ -20,6 +20,13 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
   - LMFDB lists it (R = 9.17099173626). Targeted refinement in the right class reproduces it at both height pairs (|Δr| = 3·10⁻¹⁰), with the newform signature c₂ = −w₂/√2, c₇ = −w₇/√7 and the Hecke relations to 10⁻⁹. It is back in `checks/data/maass14_tones.json`.
   - Countermeasure: a candidate that fails a retry is kept as "unconfirmed" with its class and r, not deleted, until an independent route (a finer grid, or an external table) decides it.
   - The external table is the null model a numerical spectrum needs. Our internal checks (two heights, Hecke relations, old-form partners) could not see a missing newform, because a newform has no partner.
+- **Third and fourth cases (11-08, in the part3 report of iterations 86–92; STP.36).**
+  - lfungenus2 does not know the conductor exponent at 2. With the odd part alone it fails its own functional equation (≈ 2⁻⁶) and returned L(J_{2,3,7}, 1) = 1.3087, "rank 0". The true value is 0, with analytic rank 1.
+  - A BSD quotient taken with one real component returned |Ш| = 2 instead of 1.
+  - Standing rules:
+    - every L-value is reported together with a passed `lfuncheckfeq`;
+    - every Ш must come out a square;
+    - Ω counts the real components.
 
 ---
 
@@ -116,6 +123,23 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
     - The nearest is μ–τ × (Fr, b, r₈): (0.798, 0.564, 0.213), with |U_e3| too large.
     - Every Klein vertex on K gives the Koide axis |U_e3| ∈ {0, 1}.
   - Verdict: dead. The residual-symmetry reading of the body stays a leading-order (θ₁₃ = 0) statement even with the true geometry. [calc 11-03; `checks/n3b_body_frames.py`, check 5]
+- *(11-08, the part3 report of iterations 86–92, brought by the user)* What did not survive (the rest is in STP.36):
+  - **"The unified statement of the quark": four on-shell criteria met only by k = 2.** It reduces to one fact, the definition.
+    - q² = p + s is the corpus's definition of the quark. On the ladder it is 4k² − 9k + 2 = 0, so k = 2 (STP.10).
+    - x_P = y_P = q² follows from it: x = m is rational when s − 3p = k − 1 is a square, and at k = 2, m = q².
+    - "θ = π after the V₄ folding" holds for every member, since arg z₀ = π/2 always.
+    - h(K_k) = 1 is not unique. On k ≤ 60 it holds at k = 2, 12, 25 and 48, and all 13 real biquadratic fields with discriminant ≤ 2·10⁴ have h = 1 (the worker, GRH-conditional).
+    - Rank E₀ ≥ 1 holds on 11 of the 16 rungs k ≤ 16.
+  - **"ν² = D·Q₋₁₂(ln z₀)".** ν² = 12 ln²|z₀| + π² is a relabelling: any 12x² + 4y² is "4 × a form of discriminant −12". ν falls monotonically to π along the ladder, so it selects nothing. 27/16 = 3·(3/4)², and "27 = 3³" carries no weight.
+  - **"θ = π: the theory sits at the CP-conserving point of Yang–Mills".** The angle is 2·arg z₀ = π for every member, so it carries no information. Read as the QCD vacuum angle, θ = π is excluded, because the neutron EDM gives |θ̄| ≲ 10⁻¹⁰.
+  - **"γ₁·log(cond J)/(2π) = 3.685 ≈ m(0⁺⁺)/√σ of SU(2)"**, and the GUE ratio of two zeros.
+    - The zeros belong to an L-function that fails its functional equation (STP.36, DEAD §0). The true L(J, s) vanishes at s = 1.
+    - Two normalisations were tried (4π gives 1.843), so this is post hoc with a look-elsewhere factor.
+    - Two zeros carry no statistics.
+    - Under DEAD 11-07 it would be numerology even if it were frozen.
+  - **"cond J_{2,3,7} = 65028096 = 2¹⁴3⁴7²".** The true value is 2¹³3⁴7³ (Tate's algorithm over Q(√2); genus2red agrees on the odd part).
+  - **"(9, 9) is the trace of a Heegner point"** (open in the report). The explicit Gross–Zagier formula of Cai–Shu–Tian needs p ∥ N for p | (N, D). Here 2⁷ | N and 2 | D(Q(√−14)), so no explicit check is available at this level. Not queued.
+  - [calc 11-08; `checks/stp36_quark_E0_bsd.py`, `checks/stp36_half_angle_maass.py`; the worker for h(K_k), the ranks and the odd conductor rule]
 - *(11-07, brought by the user from an outside AI reading)* "The corpus can reach the Yang–Mills mass gap". Three bridges were proposed; each dies by its own definitions.
   - **Context, from the webresearcher, read 11-07.**
     - OpenAI claims an existence proof for quantum Yang–Mills in four dimensions, including the coupling to quarks, by Wilson's lattice and Balaban's renormalisation group. It has not been released. Its Lean formalisation is being checked by a KITP committee chaired by D. Gross (statements of October and 3 November 2026).
