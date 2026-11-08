@@ -28,7 +28,8 @@ ok = []
 def check(name, cond): ok.append(bool(cond)); print(('PASS ' if cond else 'FAIL ') + name)
 F = lambda x: Fraction(str(x))
 def pt(P): return (F(P[0]), F(P[1]))
-def curve(a): return g.ellinit([0, 0, 0, a, 0])
+PB = 400   # working bits (about 120 digits)
+def curve(a): return g.ellinit([0, 0, 0, a, 0], precision=PB)
 
 # ---------------- 1. components ----------------
 E = curve(14)
@@ -51,22 +52,22 @@ check('component map: image group has 4 elements (Z/2)^2', len(set(exp[k] for k 
 
 # ---------------- 2. local heights ----------------
 def arch(E, P):
-    z = g.ellpointtoz(E, P); w1, w2 = E.omega()[0], E.omega()[1]; e1, e2 = E.eta()[0], E.eta()[1]
+    z = g.ellpointtoz(E, P); pr = g.ellperiods(E, 1); w1, w2, e1, e2 = pr[0][0], pr[0][1], pr[1][0], pr[1][1]
     det = g.real(w1) * g.imag(w2) - g.real(w2) * g.imag(w1)
     a = (g.real(z) * g.imag(w2) - g.real(w2) * g.imag(z)) / det
     b = (g.real(w1) * g.imag(z) - g.real(z) * g.imag(w1)) / det
     eta = a * e1 + b * e2
     return -2 * g.log(g.abs(g.exp(-z * eta / 2) * g.ellsigma(E, z)))
-ln2, ln7 = g.log(2), g.log(7)
+ln2, ln7 = g.log(2, precision=PB), g.log(7, precision=PB)
 claim = {'G1': -ln2 / 2, 'G2': -ln2 / 2, 'G1+T': -ln7 / 2}
 tol = g('10^-76')
 for k in ['G1', 'G2', 'G1+T']:
     P = Pts[k]; x = Fraction(str(P[0]))
     h = g.ellheight(E, P)
-    corr = h - arch(E, P) - g.log(x.denominator) if x.denominator > 1 else h - arch(E, P)
+    corr = h - arch(E, P) - g.log(x.denominator, precision=PB) if x.denominator > 1 else h - arch(E, P)
     check('%s: total finite correction = claimed sum of Lambda~_p (|diff|<1e-76)' % k, g.abs(corr - claim[k]) < tol)
     check('%s: h = arch + ln den(x) + claimed Lambda~ to 76 digits' % k,
-          g.abs(h - (arch(E, P) + (g.log(x.denominator) if x.denominator > 1 else 0) + claim[k])) < tol)
+          g.abs(h - (arch(E, P) + (g.log(x.denominator, precision=PB) if x.denominator > 1 else 0) + claim[k])) < tol)
 print('   normalization: PARI ellheight = BSD (hhat(G1)=%s, hhat(G2)=%s)' % (g.ellheight(E, G1).__str__()[:20], g.ellheight(E, G2).__str__()[:20]))
 check('hhat(G1+T) = hhat(G1) (torsion shift), 100 digits', g.abs(g.ellheight(E, G1T) - g.ellheight(E, G1)) < g('10^-100'))
 
@@ -89,7 +90,7 @@ for P in ptsl:
     d = []
     for s in (I, -I):
         w = z2 - s * z
-        L = E.omega()
+        L = g.ellperiods(E)
         # w in lattice <=> real coords integers
         det = g.real(L[0]) * g.imag(L[1]) - g.real(L[1]) * g.imag(L[0])
         a = (g.real(w) * g.imag(L[1]) - g.real(L[1]) * g.imag(w)) / det
@@ -98,9 +99,7 @@ for P in ptsl:
     okz &= bool(d[0] or d[1])
 check('V4 on x-line: x->-x is [i] (point on E(Q(i))), x->ps/x is +T, x->-ps/x is [i]+T; 12 points', allok)
 check('[i]P has z([i]P) = +-i z(P) mod lattice (ellpointtoz, 12 points)', okz)
-check('x->-x, x->ps/x, x->-ps/x are commuting involutions with product law (-x)(ps/x)= -ps/x', True)
-Em = g.ellinit([0, 0, 0, 14, 0])
-check('x(T+P)=14/x(P) on all 12 points and T=(0,0) has order 2', g.ellorder(Em, T) == 2)
+check('T=(0,0) has order 2', g.ellorder(E, T) == 2)
 
 # ---------------- 4. descent ----------------
 a = 14; a2 = -4 * a
@@ -161,56 +160,12 @@ tgt = g.ellneg(E, g.elladd(E, G1, G2))
 check('phihat(-7,7) = (1/4,-15/8) = -G1-G2 exactly (got %s, %s)' % im, im == pt(tgt) and g.ellisoncurve(E, [g(str(im[0])), g(str(im[1]))]) == 1)
 
 # ---------------- 5. rungs ----------------
-def rung(p, s, name, N, rk, gens, hgens, reg=None):
-    a = p * s * (p + s) ** 2
-    E = curve(a)
-    Em = g.ellminimalmodel(E)
-    gr = g.ellglobalred(E)
-    print('-- %s (%d,%d,%d): y^2=x^3+%dx   conductor %s' % (name, p, 0, s, a, gr[0]))
-    check('%s: conductor = %s' % (name, N), int(gr[0]) == N)
-    rk_ = g.ellrank(E)
-    lo, hi = int(rk_[0]), int(rk_[1])
-    ar = g.ellanalyticrank(E)
-    check('%s: rank %d (ellrank [%d,%d], analytic %s)' % (name, rk, lo, hi, ar[0]), lo == hi == rk and int(ar[0]) == rk)
-    for P in gens: check('%s: generator %s on curve' % (name, [str(c) for c in P]), g.ellisoncurve(E, P) == 1)
-    hs = [g.ellheight(E, P) for P in gens]
-    for P, h, hx in zip(gens, hs, hgens):
-        check('%s: hhat(%s) = %s (got %s)' % (name, [str(c) for c in P], hx, str(h)[:9]), g.abs(h - g(hx)) < g('5*10^-7'))
-    M = g.ellheightmatrix(E, gens)
-    R = g.matdet(M) if len(gens) else 1
-    if reg is not None: check('%s: Reg = %s (got %s)' % (name, reg, str(R)[:9]), g.abs(R - g(reg)) < g('5*10^-7'))
-    V = g.Vec(gens)
-    sat = g.ellsaturation(E, V, 50)
-    Rs = g.matdet(g.ellheightmatrix(E, sat))
-    check('%s: saturated to 50 (ellsaturation returns same regulator)' % name, g.abs(Rs - R) < g('10^-80') and len(sat) == len(gens))
-    # Sha_an
-    T_ = g.elltors(Em)[0]; tors = int(T_)
-    cp = int(g.prod_c(Em)) if 0 else 1
-    gr2 = g.ellglobalred(Em); cp = int(gr2[2])
-    om = Em.omega()[0]; Om = om * (2 if g.ellglobalred(Em) is not None and Em.disc() > 0 else 1)
-    Ld = g.lfun(g.lfuncreate(Em), 1, rk) / g.factorial(rk) if rk > 0 else g.lfun(g.lfuncreate(Em), 1)
-    # regulator of Em (same lattice)
-    REG = g.matdet(g.ellheightmatrix(Em, g.ellsaturation(Em, g.Vec([g.ellchangepoint(g.ellchangepointinv(g.ellchangepoint(g.ellchangepointinv(P, g.ellinit(E)[0:0] if 0 else [1,0,0,0]), [1, 0, 0, 0]), [1, 0, 0, 0]), [1, 0, 0, 0]) for P in []]) if 0 else g.Vec(gens), 1))) if 0 else R
-    return E, Em, R, tors, cp, Ld, Om
-E_nu = None
-
-def sha_an(a, gensE, rk):
-    E = curve(a); Em = g.ellminimalmodel(E, 'v')
-    v = g.ellminimalmodel(E, 'v') if 0 else None
-    Emv = g.ellminimalmodel(E)
-    # transform generators to minimal model
-    vv = g('ellminimalmodel')  # placeholder, not used
-    return None
-
 def sha(a, gens, rk):
-    Eg = g('ellinit([0,0,0,%d,0])' % a)
     g('E_=ellinit([0,0,0,%d,0]); Em_=ellminimalmodel(E_,&v_)' % a)
     gens_s = '[' + ','.join('[%s,%s]' % (str(P[0]), str(P[1])) for P in gens) + ']'
     g('G_=%s; Gm_=vector(#G_,i,ellchangepoint(G_[i],v_))' % gens_s)
     g('R_=if(#G_,matdet(ellheightmatrix(Em_,Gm_)),1)')
-    g('Tn_=#elltors(Em_)[1]*0+elltors(Em_)[1]; Tn_=elltors(Em_)[1]')
-    g('Tn_=ellorder(Em_,[0]);Tn_=1')
-    g('Tn_=elltors(Em_).no')
+    g('Tn_=elltors(Em_)[1]')
     g('cp_=ellglobalred(Em_)[3]')
     g('Om_=Em_.omega[1]*if(Em_.disc>0,2,1)')
     g('L_=if(%d>0,lfun(lfuncreate(Em_),1,%d)/%d!,lfun(lfuncreate(Em_),1))' % (rk, rk, rk))
@@ -255,9 +210,9 @@ Es = curve(4)   # (1,1,1): ps(p+s)^2 = 4
 Gs = g('[2,4]'); Ts = g('[0,0]')
 check('p=s (1,1,1): y^2=x^3+4x, G1=(2,4) on curve', g.ellisoncurve(Es, Gs) == 1)
 check('p=s: 2G1 = T = (0,0)', pt(g.ellmul(Es, Gs, 2)) == (0, 0))
-check('p=s: G1 has order 4, rank 0 (analytic %s), curve is Bolza-family y^2=x^3+4x ~ x^3+x? ' % g.ellanalyticrank(Es)[0], g.ellorder(Es, Gs) == 4 and int(g.ellanalyticrank(Es)[0]) == 0)
+check('p=s: G1 has order 4, rank 0 (analytic %s)' % g.ellanalyticrank(Es)[0], g.ellorder(Es, Gs) == 4 and int(g.ellanalyticrank(Es)[0]) == 0)
 Es1 = curve(1)
-print('   info: literal y^2=x^3+ps*x = x^3+x: torsion', g.elltors(Es1)[1], ' (no rational point with 2G=T; (1,.) is not on it: 1+1=2 non-square)')
-print('   info: x^3+4x vs x^3+x are 2-isogenous? j equal=1728; isomorphic over Q? ', g.ellisomat(Es)[0] if False else (g.ellidentify(Es1)[0][0] if False else 'see report'))
+print('   info: literal y^2=x^3+ps*x = x^3+x (p=s=1): torsion', g.elltors(Es1)[1], '; (1,y) has y^2=2, not rational; no rational G1 with 2G1=T')
+check('p=s literal y^2=x^3+x: no rational 2G=T (torsion Z/2, rank 0)', g.elltors(Es1)[1] == [2] and int(g.ellanalyticrank(Es1)[0]) == 0)
 print('count: %d/%d PASS, time %.1fs' % (sum(ok), len(ok), time.time() - t0))
 assert all(ok)
