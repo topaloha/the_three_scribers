@@ -23,7 +23,7 @@ from itertools import product
 import cypari2
 t0 = time.time()
 g = cypari2.Pari(); g.allocatemem(2 * 10**9)
-g('default(realprecision,110)')
+g('default(realprecision,110)'); g.set_real_precision(120)
 ok = []
 def check(name, cond): ok.append(bool(cond)); print(('PASS ' if cond else 'FAIL ') + name)
 F = lambda x: Fraction(str(x))
@@ -52,24 +52,24 @@ check('component map: image group has 4 elements (Z/2)^2', len(set(exp[k] for k 
 
 # ---------------- 2. local heights ----------------
 def arch(E, P):
-    z = g.ellpointtoz(E, P); pr = g.ellperiods(E, 1); w1, w2, e1, e2 = pr[0][0], pr[0][1], pr[1][0], pr[1][1]
+    z = g.ellpointtoz(E, P, precision=PB); pr = g.ellperiods(E, 1, precision=PB); w1, w2, e1, e2 = pr[0][0], pr[0][1], pr[1][0], pr[1][1]
     det = g.real(w1) * g.imag(w2) - g.real(w2) * g.imag(w1)
     a = (g.real(z) * g.imag(w2) - g.real(w2) * g.imag(z)) / det
     b = (g.real(w1) * g.imag(z) - g.real(z) * g.imag(w1)) / det
     eta = a * e1 + b * e2
-    return -2 * g.log(g.abs(g.exp(-z * eta / 2) * g.ellsigma(E, z)))
+    return -2 * g.log(g.abs(g.exp(-z * eta / 2, precision=PB) * g.ellsigma(E, z, precision=PB)), precision=PB)
 ln2, ln7 = g.log(2, precision=PB), g.log(7, precision=PB)
 claim = {'G1': -ln2 / 2, 'G2': -ln2 / 2, 'G1+T': -ln7 / 2}
 tol = g('10^-76')
 for k in ['G1', 'G2', 'G1+T']:
     P = Pts[k]; x = Fraction(str(P[0]))
-    h = g.ellheight(E, P)
+    h = g.ellheight(E, P, precision=PB)
     corr = h - arch(E, P) - g.log(x.denominator, precision=PB) if x.denominator > 1 else h - arch(E, P)
     check('%s: total finite correction = claimed sum of Lambda~_p (|diff|<1e-76)' % k, g.abs(corr - claim[k]) < tol)
     check('%s: h = arch + ln den(x) + claimed Lambda~ to 76 digits' % k,
           g.abs(h - (arch(E, P) + (g.log(x.denominator, precision=PB) if x.denominator > 1 else 0) + claim[k])) < tol)
-print('   normalization: PARI ellheight = BSD (hhat(G1)=%s, hhat(G2)=%s)' % (g.ellheight(E, G1).__str__()[:20], g.ellheight(E, G2).__str__()[:20]))
-check('hhat(G1+T) = hhat(G1) (torsion shift), 100 digits', g.abs(g.ellheight(E, G1T) - g.ellheight(E, G1)) < g('10^-100'))
+print('   normalization: PARI ellheight = BSD (hhat(G1)=%s, hhat(G2)=%s)' % (g.ellheight(E, G1, precision=PB).__str__()[:20], g.ellheight(E, G2, precision=PB).__str__()[:20]))
+check('hhat(G1+T) = hhat(G1) (torsion shift), 100 digits', g.abs(g.ellheight(E, G1T, precision=PB) - g.ellheight(E, G1, precision=PB)) < g('10^-100'))
 
 # ---------------- 3. V4 ----------------
 ps = 14
@@ -86,11 +86,11 @@ for P in ptsl:
     # (explicit chord law at T=(0,0): x3 = a/x1 for any point on y^2=x^3+ax, valid over Q(i))
     allok &= (Fraction(ps) / (-x) == -Fraction(ps) / x)
     # z-check:  z([i]P) = +-i z(P) mod lattice
-    z = g.ellpointtoz(E, P); z2 = g.ellpointtoz(E, [-g(str(x)), I * g(str(y))])
+    z = g.ellpointtoz(E, P, precision=PB); z2 = g.ellpointtoz(E, [-g(str(x)), I * g(str(y))], precision=PB)
     d = []
     for s in (I, -I):
         w = z2 - s * z
-        L = g.ellperiods(E)
+        L = g.ellperiods(E, precision=PB)
         # w in lattice <=> real coords integers
         det = g.real(L[0]) * g.imag(L[1]) - g.real(L[1]) * g.imag(L[0])
         a = (g.real(w) * g.imag(L[1]) - g.real(L[1]) * g.imag(w)) / det
@@ -191,12 +191,12 @@ for name, p, s, N, rk, gens, hs, reg in specs:
     check('%s: rank %d (ellrank [%d,%d], analytic %s)' % (name, rk, lo, hi, ar[0]), lo == hi == rk and int(ar[0]) == rk)
     for P in gens: check('%s: generator (%s,%s) on curve' % (name, P[0], P[1]), g.ellisoncurve(Er, P) == 1)
     for P, hx in zip(gens, hs):
-        h = g.ellheight(Er, P)
+        h = g.ellheight(Er, P, precision=PB)
         check('%s: hhat(%s,%s) = %s (got %s)' % (name, P[0], P[1], hx, str(h)[:9]), abs(F(str(h)[:10]) - Fraction(hx)) < Fraction(1, 10**6))
-    M = g.ellheightmatrix(Er, g.Vec(gens)); R = g.matdet(M)
+    M = g.ellheightmatrix(Er, g.Vec(gens), precision=PB); R = g.matdet(M)
     if reg: check('%s: Reg = %s (got %s)' % (name, reg, str(R)[:9]), abs(F(str(R)[:10]) - Fraction(reg)) < Fraction(1, 10**6))
     sat = g.ellsaturation(Er, g.Vec(gens), 50)
-    Rs = g.matdet(g.ellheightmatrix(Er, sat))
+    Rs = g.matdet(g.ellheightmatrix(Er, sat, precision=PB))
     check('%s: generators saturated to 50 (ellsaturation: same regulator, %d pts)' % (name, len(sat)), g.abs(Rs - R) < g('10^-80') and len(sat) == len(gens))
     ssha, Tn, cp, Rm = sha(a, gens, rk)
     print('   Sha_an=%s |T|=%s prod c_p=%s Reg(min model)=%s' % (str(ssha)[:20], Tn, cp, str(Rm)[:12]))
