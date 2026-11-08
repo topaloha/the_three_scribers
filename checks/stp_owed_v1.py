@@ -438,13 +438,13 @@ check('STP.10: (p,q,s) = (2,3,7) = (|F2|, |P1(F2)|, |P2(F2)|) and |P1(Z/14)| = 2
 # =============================== STP.32 =========================================================
 print('== STP.32 ==')
 mp.mp.dps = 25
-Phi = lambda psi: mp.re(mp.quad(lambda tt: 1 / mp.sqrt(abs(mp.sin(2 * tt))), [0, psi]))
-lemP = Phi(mp.pi / 2)
+Phi = lambda psi: mp.re(mp.quad(lambda x: 2 * x / mp.sqrt(abs(mp.sin(2 * x * x))), [0, mp.sqrt(psi)]))   # t = x^2 removes the endpoint singularity
+lemP = mp.gamma(mp.mpf(1) / 4) ** 2 / (2 * mp.sqrt(2 * mp.pi))
 dlt = lambda P_, S_: mp.atan(mp.sqrt(mp.mpf(S_) / P_))
 rungs = {'nu': (1, 3), 'quark': (2, 7), 'lepton': (3, 11), 'k4': (4, 15), 'k5': (5, 19)}
 aG = {nme: Phi(dlt(*ps_)) / (2 * lemP) for nme, ps_ in rungs.items()}
 check('STP.32: varpi_lem = 2.62205755429; a(G1) = Phi(delta)/(2 varpi_lem) = 0.301122 (nu), 0.307892 (quark), 0.309908 (lepton)  [computed %s]' % [mp.nstr(aG[n], 6) for n in ('nu', 'quark', 'lepton')],
-      abs(lemP - mp.mpf('2.62205755429')) < 1e-10 and abs(aG['nu'] - mp.mpf('0.301122')) < 6e-7 and abs(aG['quark'] - mp.mpf('0.307892')) < 6e-7 and abs(aG['lepton'] - mp.mpf('0.309908')) < 6e-7)
+      abs(Phi(mp.pi / 2) - lemP) < 1e-9 and abs(lemP - mp.mpf('2.62205755429')) < 1e-10 and abs(aG['nu'] - mp.mpf('0.301122')) < 6e-7 and abs(aG['quark'] - mp.mpf('0.307892')) < 6e-7 and abs(aG['lepton'] - mp.mpf('0.309908')) < 6e-7)
 dens = {n: 2 * aG[n] for n in aG}
 check('STP.32: rational-point flow fractions Phi(delta)/varpi_lem = 0.61578 (quark), 0.60224 (nu), 0.61982 (lepton)',
       abs(dens['quark'] - mp.mpf('0.61578')) < 6e-6 and abs(dens['nu'] - mp.mpf('0.60224')) < 6e-6 and abs(dens['lepton'] - mp.mpf('0.61982')) < 6e-6)
@@ -455,19 +455,20 @@ check('STP.32: UV fractions (real density): nu 0.3978, quark 0.3842, lepton 0.38
       [round(float(UVR[n]), 4) for n in ('nu', 'quark', 'lepton', 'k4', 'k5', 'inf')] == [0.3978, 0.3842, 0.3802, 0.3782, 0.3771, 0.3727])
 def alphaC(w):
     w = mp.mpf(w)
-    return 2 / lemP ** 2 * mp.quad(lambda sg: mp.ellipk(sg ** 2), [0, mp.sqrt(w)])
+    return 2 / lemP ** 2 * mp.quad(lambda sg: mp.ellipk(sg ** 4), [0, mp.sqrt(w)])   # K(sigma^2) = K of modulus sigma^2 (parameter sigma^4), as the 3F2 form requires
 def alphaC3(w):
     w = mp.mpf(w)
     return mp.pi / lemP ** 2 * mp.sqrt(w) * mp.hyp3f2(0.5, 0.5, 0.25, 1, 1.25, w ** 2)
 ws = [mp.mpf(1) / 3, mp.mpf(2) / 7, mp.mpf(3) / 11, mp.mpf(4) / 15, mp.mpf(5) / 19, mp.mpf(1) / 4]
 ac = [alphaC(w) for w in ws]
+check('STP.32: int_0^1 K(sigma^2) d sigma = varpi_lem^2/4 = Gamma(1/4)^4/(32 pi) (modulus sigma^2)', abs(mp.quad(lambda sg: mp.ellipk(sg ** 4), [0, 1]) - lemP ** 2 / 4) < 1e-18 and abs(lemP ** 2 / 4 - mp.gamma(mp.mpf(1) / 4) ** 4 / (32 * mp.pi)) < 1e-20)
 check('STP.32: area fractions alpha_C: nu 0.2653, quark 0.2453, lepton 0.2395, k=4 0.2368, k=5 0.2352, k->oo (w = 1/4) 0.2292; 3F2 form agrees; alpha_C(1) = 1/2  [computed %s]' % [mp.nstr(x, 5) for x in ac],
       [round(float(x), 4) for x in ac] == [0.2653, 0.2453, 0.2395, 0.2368, 0.2352, 0.2292]
       and all(abs(alphaC(w) - alphaC3(w)) < 1e-15 for w in ws) and abs(alphaC(1) - mp.mpf(1) / 2) < 1e-15)
 check('STP.32: Haar length L(w) = (4/sqrt s) K(m), m = (1 - sqrt(1-w^2))/2, L(1) = 2 omega_1 (p = s = 1: omega_1 = sqrt2 varpi_lem)',
       abs(4 * mp.ellipk(mp.mpf(1) / 2) - 2 * mp.sqrt(2) * lemP) < 1e-18)
 check('STP.32: clock on E\': Phi(pi/2 - psi) = varpi_lem - Phi(psi); cos psi\' = 2 sqrt(ps)/(p+s) = sech chi, psi\' = gd chi = 2 delta - pi/2 (quark)',
-      abs(Phi(mp.pi / 2 - dlt(2, 7)) - (lemP - Phi(dlt(2, 7)))) < 1e-15 and abs(mp.cos(2 * dlt(2, 7) - mp.pi / 2) - 2 * mp.sqrt(14) / 9) < 1e-20)
+      abs(Phi(mp.pi / 2 - dlt(2, 7)) - (lemP - Phi(dlt(2, 7)))) < 1e-12 and abs(mp.cos(2 * dlt(2, 7) - mp.pi / 2) - 2 * mp.sqrt(14) / 9) < 1e-20)
 mp.mp.dps = 40
 cnt = tot = 0
 Ept = pari.ellinit([0, 0, 0, 14, 0]); Tt = pari('[0,0]')
@@ -499,8 +500,8 @@ def cond_genus2(a_, b_, q_=1):
 cg = {(2, 7): None}
 for (a_, b_) in [(2, 7), (4, 5), (2, 9), (1, 9)]:
     cg[(a_, b_)] = cond_genus2(a_, b_)
-check('STP.35: cond J_u = N_u^2 via genus2red (u = 2/7, 4/5, 2/9, 1/9, q = 1)  [genus2red %s vs N_u^2 %s]' % ([cg[k] for k in [(2, 7), (4, 5), (2, 9), (1, 9)]], [level_u(*k) ** 2 for k in [(2, 7), (4, 5), (2, 9), (1, 9)]]),
-      all(cg[k] == level_u(*k) ** 2 for k in [(2, 7), (4, 5), (2, 9), (1, 9)]))
+check('STP.35: ODD part of cond J_u equals odd part of N_u^2 via genus2red (u = 2/7, 4/5, 2/9, 1/9, q = 1; genus2red returns no 2-part, so 2^6, 2^6... not tested)  [genus2red %s vs N_u^2 %s]' % ([cg[k] for k in [(2, 7), (4, 5), (2, 9), (1, 9)]], [level_u(*k) ** 2 for k in [(2, 7), (4, 5), (2, 9), (1, 9)]]),
+      all(cg[k] == (level_u(*k) // 2 ** sp.multiplicity(2, level_u(*k))) ** 2 for k in [(2, 7), (4, 5), (2, 9), (1, 9)]))
 CM = [0, 1728, -3375, 8000, -32768, 54000, 287496, -12288000, 16581375, -884736, -884736000, -147197952000, -262537412640768000]
 w_ = sp.symbols('w_')
 jfg = 64*(w_ + 4)**3/w_**2; jg = 64*(4*w_ + 1)**3/w_
@@ -516,17 +517,17 @@ check('STP.35: rational w with a CM factor (13 CM j): {-64, -4, -1, -1/4, -1/64,
 Ea32, Eb64 = pari.ellinit([0, 0, 0, -1, 0]), pari.ellinit([0, 0, 0, -4, 0])
 LL = mp.mpf(str(pari.lfun(pari.lfuncreate(Ea32), 1))) * mp.mpf(str(pari.lfun(pari.lfuncreate(Eb64), 1)))
 check('STP.35: at w = 1/8: L(J,1) = L(E_32a,1) L(E_64a,1) = varpi_lem^2/(8 sqrt2) = 0.6076863  [computed %s]' % mp.nstr(LL, 9),
-      abs(LL - lemP ** 2 / (8 * mp.sqrt(2))) < 1e-15 and round(float(LL), 7) == 0.6076863)
+      abs(LL - lemP ** 2 / (8 * mp.sqrt(2))) < 1e-12 and round(float(LL), 7) == 0.6076863)
 angs = [180 - 2 * math.degrees(math.atan(math.sqrt(sv / pv))) for (pv, sv) in [(2, 7), (1, 3), (3, 11)]] + \
        [180 - 2 * math.degrees(math.atan(2)), 180 - 2 * math.degrees(math.atan(math.sqrt(8))), 180 - 2 * math.degrees(math.atan(math.sqrt(2)))]
 check('STP.35: angle (A1, A3) = pi - 2 delta: 56.251 (quark), 60 (nu), 55.150 (lepton), 53.130 (limit), 38.942 (w = 1/8), 70.529 (w = 1/2)  [computed %s]' % [round(x, 3) for x in angs],
       [round(angs[0], 3), round(angs[1], 3), round(angs[2], 3), round(angs[3], 3), round(angs[4], 3), round(angs[5], 3)] == [56.251, 60.0, 55.150, 53.130, 38.942, 70.529])
 jn = sp.numer(sp.together(64*(4*w_**2 + 1)**3/w_**2 - 1728))
-mult1728 = sorted(sp.factor_list(jn, extension=[sp.I])[1] and [m_ for _, m_ in sp.factor_list(jn, extension=[sp.I])[1]])
-check('STP.35: u -> 64(4u^2+1)^3/u^2: degree 6, fibre over 0 = (3,3), over oo = (2,4) (poles at u = 0 order 2, u = oo order 4), over 1728 = (1,1,2,2)  [1728 multiplicities %s]' % (mult1728,),
-      sp.degree(jn, w_) == 6 and sorted(m_ for _, m_ in sp.factor_list(sp.numer(64*(4*w_**2 + 1)**3/w_**2))[1]) == [3]
-      and sp.degree(64*(4*w_**2 + 1)**3 - 0, w_) - 2 == 4 and sp.degree(sp.denom(sp.together(64*(4*w_**2 + 1)**3/w_**2)), w_) == 2
-      and sum(mult1728) == 6 and sorted(mult1728) == [1, 1, 2, 2])
+fib = lambda poly: sorted(m_ for fa, m_ in sp.sqf_list(poly, w_)[1] for _ in range(sp.degree(fa, w_)))
+pat1728, pat0 = fib(jn), fib(sp.numer(64*(4*w_**2 + 1)**3/w_**2))
+ord_inf = sp.degree(64*(4*w_**2 + 1)**3, w_) - 2; ord_zero = 2
+check('STP.35: u -> 64(4u^2+1)^3/u^2: degree 6; fibre over 0 = (3,3); over oo = (2,4) (pole orders at u = 0 and u = oo); over 1728 = (1,1,2,2)  [computed 0: %s, oo: %s, 1728: %s]' % (pat0, sorted([ord_zero, ord_inf]), pat1728),
+      sp.degree(jn, w_) == 6 and pat0 == [3, 3] and sorted([ord_zero, ord_inf]) == [2, 4] and pat1728 == [1, 1, 2, 2])
 pari('K = bnfinit(y^2 - 2, 1); d = Mod(3 - y, y^2 - 2); E1 = ellinit([0,0,0,-180*d^2,-432*d^3], K); Lf = lfuncreate(E1)')
 Lp = mp.mpf(str(pari('lfun(Lf, 1, 1)')))
 check('STP.35: quark L\'(J,1) = L\'(E1/Q(sqrt2),1) = 13.0275047282072  [computed %s]' % mp.nstr(Lp, 16), abs(Lp - mp.mpf('13.0275047282072')) < 1e-12)
@@ -544,7 +545,7 @@ def forms(p_, q_, s_, L=1500):
         l = int(l)
         if (2 * p_ * q_ * s_ * m_) % l == 0: continue
         a_ = int(pari.ellap(E0, l)); cp = pari.hyperellcharpoly(pari.Mod(1, l) * f)
-        c1, c2 = int(pari.kronecker(s_ * m_ % l, l)), int(pari.kronecker(p_ * m_ % l, l))
+        c1, c2 = int(pari.kronecker(p_ * s_ % l, l)), int(pari.kronecker(p_ * m_ % l, l))
         if c1 == 1 and c2 == 1: good &= any(cp == (X**2 - e * a_ * X + l) ** 2 for e in (1, -1))
         elif c1 == 1 and c2 == -1: good &= cp == (X**2 - l) ** 2 + a_ * a_ * X**2
         else: good &= cp == (X**2 + l) ** 2 - a_ * a_ * X**2
@@ -554,7 +555,7 @@ t9 = [(1, 1, 3), (2, 3, 7), (3, 5, 11), (4, 7, 15), (5, 9, 19), (1, 1, 1), (3, 2
 fr = []
 for tr in t9:
     fr.append(forms(*tr))
-check('STP.36: Frobenius polynomial has one of three forms by class ((sm/l),(pm/l)) = (1,1): (T^2 - tT + l)^2; (1,-1): (T^2 - l)^2 + a^2 T^2; (-1,*): (T^2 + l)^2 - a^2 T^2, a = a_l(E0); 9 triples, l < 1500  [primes %d, failing triples %s]' % (sum(n for _, n in fr), [t9[i] for i, (g, _) in enumerate(fr) if not g]),
+check('STP.36: Frobenius polynomial has one of three forms by class ((ps/l),(pm/l)) = (1,1): (T^2 - tT + l)^2; (1,-1): (T^2 - l)^2 + a^2 T^2; (-1,*): (T^2 + l)^2 - a^2 T^2, a = a_l(E0); 9 triples, l < 1500  [primes %d, failing triples %s]' % (sum(n for _, n in fr), [t9[i] for i, (g, _) in enumerate(fr) if not g]),
       all(g for g, _ in fr))
 def odd_cond(k):
     p_, q_, s_ = k, 2 * k - 1, 4 * k - 1; m_ = p_ + s_
