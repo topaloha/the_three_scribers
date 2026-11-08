@@ -319,6 +319,16 @@ for perm in itertools.permutations(range(3)):
         line.append('%s NO %.1f IO %.1f' % (name.split()[-1], o['NO']['chi2'], o['IO']['chi2']))
     print('perm %s: ' % (perm,) + ' | '.join(line))
 
+o = fit_point(1j, nstart=30, perm=(1, 0, 2))['NO']; ob = o['obs']
+print('perm (1,0,2) (e <-> mu rows swapped, i.e. the fixed S-eigen column (0.664, 0.1315, 0.2045) in the e,mu,tau order of FLV.15) at tau = i, NO: chi2 = %.3f  s12^2 = %.4f s13^2 = %.5f s23^2 = %.4f delta = %.1f r = %.5f' % (o['chi2'], ob['s12'], ob['s13'], ob['s23'], ob['dl'], ob['r']))
+seen = set()
+for f_, x in o['allmin']:
+    zc_ = np.tan(x[0]) * np.exp(1j * x[1]); key = (round(f_, 2), round(abs(zc_), 3), round(float(np.degrees(np.angle(zc_)) % 360)))
+    if f_ < 30 and key not in seen:
+        seen.add(key); mm = selfmass_p = None
+        a_, b_ = sextets(1j); P_ = np.eye(3)[[1, 0, 2]]; ob2 = observables(P_ @ selfmass(a_, b_, np.array(np.cos(x[0]) + 0j), np.array(np.sin(x[0]) * np.exp(1j * x[1]))) @ P_.T, 'NO')
+        print('   local min chi2 = %.3f |g2/g1| = %.4f arg = %d deg  s12^2 = %.4f s23^2 = %.4f delta = %.1f' % (f_, abs(zc_), key[2], ob2['s12'], ob2['s23'], ob2['dl']))
+
 # ---------------- frozen comparison ----------------
 print('\n== comparison with the frozen values of FLV.15 (not asserted) ==')
 cF = R['F = i/sqrt14']

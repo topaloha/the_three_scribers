@@ -29,6 +29,7 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
     - Ω counts the real components.
 - **Fifth case (11-08, free-research notes).** "|Ш(J_{2,3,7})| = 4": Ω over Q(√2) was taken without the factor 2 at each real place (both have two components). PARI's BSD constant gives ratio 1, so |Ш| = index² (STP.36).
 - **Sixth case (11-08, STP audit): counts quoted from a run that is not in the repository.** STP.36 quoted 2101/2101 split primes and 1593/1593 sign-law rows on 23 triples, but the committed script ran 13 triples. Rerun on 23 triples with ℓ < 1200, it gives 2117/2117 and 1178/1178. The law is a theorem, so nothing dies, but the old counts are withdrawn. Standing rule: a count enters a domain file only from a committed script, run as committed.
+- **Seventh case (11-08, FLV.15 rebuilt): a fit table from a model that was not fixed.** The corpus's χ² table (84 at F, 1.2–1.4 at i with g₂/g₁ = 0.164e^{i·120°}) is not reproduced by W1 rebuilt from the paper, although the rebuild is checked under S and T. The angles at i return only with the e and μ rows swapped, and the diagonal-M_e reading is not modular invariant. Standing rule: a fit enters a domain file only with its model frozen in a committed script: field assignment, charged-lepton sector, data set and χ² definition.
 
 ---
 
@@ -228,7 +229,7 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
 - Empty forks today: θ₁₃ between 25/1134 and 1/46; δ_PMNS among 236.01°, 241.87°, 249.295°. [part3 it.55b]
 - Coincidence of an angle with one of three family candidates (γ window) — no weight: ±2σ windows at σ = 2.7° cover 0.87 of [40°, 90°]; the phase lattice covers 79% at σ = 1°. [part3 it.59, it.61]
 - "−7.88·10⁻⁷ as the correction to δ alone" — deferred until m_τ is 10–100× more precise. [part3 it.54]
-- τ = F as the vacuum of the level-7 modular model (χ² ≈ 84; z₀: 2320; i√2: 1297; i√7: 372). [picture 2Ω.131]
+- τ = F as the vacuum of the level-7 modular model (corpus χ² ≈ 84; z₀: 2320; i√2: 1297; i√7: 372 — not reproduced; the rebuilt W1 gives 252 at F, IO, and is worse elsewhere, so the death stands, FLV.15). [picture 2Ω.131]
 - From the wide view: 45° for (F, φ) and cos² = 7/8 for (F, i) in flavour as simultaneous readings (they are two embedding types linked by a tick); the Doppler 1/√14 as a Jacquet–Langlands pair body ↔ gravity (x = 30 vs x = 4); the IR axis as an element of a definite sector (no square-discriminant elements in a division algebra). [wide_view_v1 §7]
 
 - *(11-02)* θ₁₃ and δ from a charged-lepton correction, U = R₁₂(θ_e, φ)†·R₂₃(45°)·R₁₂(θ₁₂^ν). Fixing s₁₂² = 25/81 and s₁₃² = 25/1134 forces sin θ_e = sin θ₁₂/√7 and s₂₃² = 0.4887 (not 45°). For every natural neutrino angle the phase misses γ + π = 241.87°: TBM gives 263.27°, θ₁₂ itself 273.61°, the golden ratio 287.34°, hexagonal 299.37°, 90° − γ or α/2 313.87°, γ/2 292.72°, arctan(1/2) 328.77°, arccos(3/√14) 253.10° (or the mirror 360° − δ). Hitting 241.87° needs θ₁₂^ν = 38.170° (sin² = 0.38192), which is not an angle of the theory. [calc 11-02]

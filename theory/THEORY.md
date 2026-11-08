@@ -333,7 +333,7 @@ Closed: input → (2, 3, 7) → body → one quadrilateral → observers → ang
 - **FLV.08** T/S Koide: A = √2 ⟺ √m lightlike; A and δ cannot both be exact; δ_K a probability/time (Lindemann); obstruction at 3 on Q(ζ₇)⁺; ε open; the −7.88·10⁻⁷ target deferred.
 - **FLV.09** T/S Q = m_c²m_s²/(m_u m_d m_b m_t) = 2.058 ± 2.4%; S: = 2 = det Frob₂.
 - **FLV.10** — Open in masses and CKM.
-- **FLV.15** ★ T/H The level-7 modular model with Y = η⁴χ of M(2, 7): τ = F is dead as a vacuum (χ² ≈ 84), τ = i is the only good point (χ² ≈ 1.2–1.4) — two foci.
+- **FLV.15** T/H The level-7 modular model (W1, Y = η⁴χ of M(2, 7)) is rebuilt and checked under S and T (11-08). τ = F is dead as a vacuum (χ² 252, IO). The corpus's "τ = i, χ² ≈ 1.2–1.4" is not reproduced: the angles at i (s12² = 0.321, s23² ≈ 0.499, δ = 238°) need the e and μ rows swapped, χ² 5.6, and the diagonal-M_e model is not modular invariant. Two-foci hypothesis H, its level-7 support weakened.
 - **FLV.16** ★ H (low) Quarks as embedding type II; the Cabibbo cell 20.70° — no weight: the completed OBS.31 table gives 1.18 expected 1σ hits per random target, λ none (11-02).
 - **FLV.17** ★ S/H (~20%) The registered dictionary is a function of the phase walls b, c only (the corner Q₃); the a-readings are the disfavoured ones; the roots ±e^{iγ} are heard at the two genera of listeners (quark γ at F, measured; lepton γ + π at Q₃, registered); lepton δ fork cos δ ∈ {−√2/3, +√2/3, 0}.
 - **FLV.11** — Status: hadron widths removed as evidence; cosmology = ΛCDM with constant Λ; the SM from F₂³.
