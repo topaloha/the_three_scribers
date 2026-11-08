@@ -201,7 +201,7 @@ The project description on claude.ai summarizes the May–June layer (beginning_
 - `checks/stp36_jacobian_point.py` (4 checks, a few minutes, 11-08): the point Q of J_{2,3,7}(Q) = E₁(Q(√2)); not divisible by 2, 3, 5, 7; BSD ratio 1, so |Ш| = index².
 - `checks/bod25_cover_arith.py` (3 checks, seconds, 11-08): BOD.25's covering law, arithmetic half. f₀² ~ [2, ±1, (s + 1)/8]; the count #{u : (u² + s)/8 = □} = 2^{ω(s)−1} on 9415 values; the closure polynomial 2w(w − 2)(2w² − 1).
 - `checks/obs31_p3_action.py` (4 checks, seconds, 11-08): OBS.31. The class group of Q(√−14) acting on the 8 optimal embeddings of Z[√−14] in the maximal order of B_{7,∞}: 𝔭₃ acts by a 4-cycle alternating types I and II, 𝔭₂ and 𝔭₇ act as its square, and the type switch is the genus character (ℓ/7).
-- `checks/bod29_m27_klein.py` (9 checks, a second, 11-08): BOD.29. The M(2, 7) characters on the Klein quartic exactly to q⁸¹; the S-matrix on (x, y, z) at two points (10⁻⁴⁰); at F the degree-12 polynomial of (y/x)⁷ and (z/y)⁷ recomputed by algdep, its field (disc −2¹⁸7⁹, signature (6, 3), h = 1, subfields); the modular data; Verlinde fusion (in the χ basis); the η⁴χ_s expansions.
+- `checks/bod29_m27_klein.py` (10 checks, a second, 11-08): BOD.29. The M(2, 7) characters on the Klein quartic exactly to q⁸¹; the S-matrix on (x, y, z) at two points (10⁻⁴⁰); at F the degree-12 polynomial of (y/x)⁷ and (z/y)⁷ recomputed by algdep, its field (disc −2¹⁸7⁹, signature (6, 3), h = 1, subfields); the modular data; Verlinde fusion (in the χ basis); the η⁴χ_s expansions; and FLV.15's fixed |U|² column at τ = i.
 - `checks/lns15_weil_clocks.py` (5 checks, a second, 11-08): LNS.15. The Weil representation of SL(2, F_s), s = 7…47, in the Schrödinger model, with its constant found rather than assumed (ω(S) = i(2/s)F); ω|T₁ = Reg(T₁) − θ_quad; the even and odd halves W± as Fun_odd(C) and Fun(Q) − θ_quad; the Q₈ character (4k − 1, −1, −(2/s)³); at s = 7, Q₈ acting on 𝕆 by Cayley–Dickson automorphisms with traces (7, −1, −1, −1, −1), and Z/8 ⊂ SU(3) missing only ζ⁴.
 - `checks/lns16_rung_phases.py` (6 checks, under a second, 11-08): LNS.16. The ladder law for k ≤ 30 (L_k/K_k unramified ⟺ 5k − 1 is a square; otherwise cond = (c), c = core(5k − 1)·2^j); the lepton rung L = Q(√−33, √42) with cond (28), abelian over Q, hence L ⊂ R_f ⟺ 28 | f (proof; the Chebotarev count 141/141 is reproduced as a consequence); the capitulation (g) = (𝔭₂𝔭₇)²; the quark rung unramified.
 - `checks/stp36_ladder_conductors.py` (1 check, about a minute, 11-08): cond J_k = d_K² N(f(E₁/K)) by Tate's algorithm over K for k = 2…12; the 2-adic exponents follow the rule by k mod 16; root numbers w = −1 at k = 2, 4, 5, 7, 10.
@@ -250,7 +250,7 @@ The project description on claude.ai summarizes the May–June layer (beginning_
 - LNS.15: done 11-08 (`checks/lns15_weil_clocks.py`);
 - LNS.16: done 11-08 (`checks/lns16_rung_phases.py`; the count is now a proof);
 - BOD.29: done 11-08 (`checks/bod29_m27_klein.py`);
-- FLV.15: the level-7 model fit (χ² scan in τ);
+- FLV.15: the level-7 model fit (χ² scan in τ; needs the CG data of arXiv 2004.12662; the fixed column at τ = i is done in `checks/bod29_m27_klein.py`);
 - FLV.14: the registry pulls (data tables).
 Porting these into `checks/` is a mechanical task (`NEXT.md` N9).
 

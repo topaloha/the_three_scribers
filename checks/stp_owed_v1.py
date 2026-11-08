@@ -338,10 +338,7 @@ check('STP.34: nu factors E1 = [0,-1,0,-2,0] (N = 96, torsion (Z/2)^2, rank 0), 
       int(pari.ellglobalred(Nu1)[0]) == 96 and str(pari.elltors(Nu1)[1]) == '[2, 2]' and int(pari.ellanalyticrank(Nu1)[0]) == 0
       and int(pari.ellglobalred(Nu2)[0]) == 288 and int(pari.ellanalyticrank(Nu2)[0]) == 1
       and str(Nu1[12]) == str(Nu2[12]) == '21952/9')
-Fp_, Fs_ = beta.subs({p: p, s: s}), None
-Fpqs = lambda P_, S_: lambda x: x + (-x * (P_ * x - 1) * (S_ * x + 1) / (P_ * S_ * x**2 + 1))
 rr = sp.symbols('rr')
-sw = sp.simplify((-(-rr) * (s * (-rr) - q) * (p * (-rr) + q) / (p * s * rr**2 + q**2)).subs({p: s, s: p}) )  # placeholder not used
 bf = beta.subs(r, rr)
 bswap = sp.simplify(bf.subs({p: s, s: p}, simultaneous=True).subs(rr, -rr))
 check('STP.34: Fricke p <-> s: F_{s,q,p}(-r) = -F_{p,q,s}(r) (symbolic, all p,q,s)',
@@ -500,7 +497,7 @@ def cond_genus2(a_, b_, q_=1):
 cg = {(2, 7): None}
 for (a_, b_) in [(2, 7), (4, 5), (2, 9), (1, 9)]:
     cg[(a_, b_)] = cond_genus2(a_, b_)
-check('STP.35: ODD part of cond J_u equals odd part of N_u^2 via genus2red (u = 2/7, 4/5, 2/9, 1/9, q = 1; genus2red returns no 2-part, so 2^6, 2^6... not tested)  [genus2red %s vs N_u^2 %s]' % ([cg[k] for k in [(2, 7), (4, 5), (2, 9), (1, 9)]], [level_u(*k) ** 2 for k in [(2, 7), (4, 5), (2, 9), (1, 9)]]),
+check('STP.35: ODD part of cond J_u equals odd part of N_u^2 via genus2red (u = 2/7, 4/5, 2/9, 1/9, q = 1; genus2red returns no 2-part, so the 2-part is not tested)  [genus2red %s vs N_u^2 %s]' % ([cg[k] for k in [(2, 7), (4, 5), (2, 9), (1, 9)]], [level_u(*k) ** 2 for k in [(2, 7), (4, 5), (2, 9), (1, 9)]]),
       all(cg[k] == (level_u(*k) // 2 ** sp.multiplicity(2, level_u(*k))) ** 2 for k in [(2, 7), (4, 5), (2, 9), (1, 9)]))
 CM = [0, 1728, -3375, 8000, -32768, 54000, 287496, -12288000, 16581375, -884736, -884736000, -147197952000, -262537412640768000]
 w_ = sp.symbols('w_')

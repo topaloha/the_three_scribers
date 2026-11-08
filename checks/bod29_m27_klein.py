@@ -8,6 +8,7 @@ Checks:
  (d) S_{rr'} = (2/sqrt 7) sin(2 pi r r'/7), T = diag(z^4, z^2, z) on r = 1, 2, 4: S^2 = 1, (ST)^3 = -1, T^7 = 1, T proportional to e^{2 pi i (h - c/24)};
  (e) Verlinde fusion, in the basis of the characters chi_s (S conjugated by diag(1, -1, -1)): a x a = 1 + b, a x b = a + b, b x b = 1 + a + b; Perron dimensions 2cos(pi/7), 1 + 2cos(2pi/7);
  (f) eta^4 chi_s = q^{1/7}(1 - 3q + 4q^3 + 2q^4 + 3q^5 - 12q^6 ...), q^{2/7}(1 - 3q - q^2 + 8q^3 - 6q^5 ...), q^{4/7}(1 - 4q + 3q^2 + 5q^3 - 5q^4 ...).
+ (g) the fixed |U|^2 column of FLV.15 at tau = i: the one-dimensional S-eigenspace, |v|^2 = roots of 56y^3 - 56y^2 + 14y - 1.
  (The identification with the triplet of arXiv 2004.12662 is a literature statement and is not checked here.)
 Run: python3 checks/bod29_m27_klein.py"""
 import numpy as np, mpmath as mp, cypari2
@@ -87,5 +88,11 @@ for n in range(1, N + 1):
 f3, f2, f1 = mul(eta4, Z), mul(eta4, Y), mul(eta4, X)
 check('(f) eta^4 chi_3, eta^4 chi_2, eta^4 chi_1 start as stated',
       f3[:7] == [1, -3, 0, 4, 2, 3, -12] and f2[:6] == [1, -3, -1, 8, 0, -6] and f1[:5] == [1, -4, 3, 5, -5])
+w_, V_ = np.linalg.eigh(S)
+one = [i for i in range(3) if sum(abs(w_ - w_[i]) < 1e-9) == 1][0]
+col = sorted(abs(V_[:, one])**2)
+cc = np.cos(2 * np.pi / 7)
+check('(g) FLV.15: the one-dimensional eigenspace of S (eigenvalue %+d on (x, y, z); the other is double) has |v|^2 = roots of 56y^3 - 56y^2 + 14y - 1, the largest (2 + 3c + 2c^2)/7' % round(w_[one]),
+      all(abs(56*y**3 - 56*y**2 + 14*y - 1) < 1e-12 for y in col) and abs(col[2] - (2 + 3*cc + 2*cc*cc)/7) < 1e-12)
 print('%d/%d passed' % (sum(ok), len(ok)))
 assert all(ok)
