@@ -53,7 +53,7 @@ The flow's symmetries — sheet exchange, time reversal and their product — ar
 
 The lepton phase is the root heard at the phase corner Q₃. The δ fork is three-valued: cos δ = −√2/3 (registered), +√2/3 (the quark-side root) or 0 (pure geometry); see `theory/FLV_flavour.md` FLV.17.
 
-With the dictionary fixed in advance, the combined significance is about 3σ — enough to take seriously, not a discovery. The mathematics (T) stands independently of the data. The dictionary (H) will be decided within about ten years. The kill thresholds are listed in `theory/THEORY.md` §4.
+Counted retrospectively, the fixed dictionary reaches at most about 3σ: θ₁₃, γ and Koide were measured before it was written (FLV.06). The one test made after registration, JUNO's 207-day sin²θ₁₂, gave a Bayes factor of 1.4. So the weight is still to come from the registered predictions, not a discovery. The mathematics (T) stands independently of the data. The dictionary (H) will be decided within about ten years. The kill thresholds are listed in `theory/THEORY.md` §4.
 
 ---
 

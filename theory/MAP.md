@@ -199,6 +199,7 @@ The project description on claude.ai summarizes the May–June layer (beginning_
   - cond J = 2¹³3⁴7³, the functional equation to 2⁻¹⁴⁸, root number −1, L(J, 1) = 0 to order 1.
   - lfungenus2's failure (odd conductor only, functional equation ≈ 2⁻⁶).
 - `checks/stp36_jacobian_point.py` (4 checks, a few minutes, 11-08): the point Q of J_{2,3,7}(Q) = E₁(Q(√2)); not divisible by 2, 3, 5, 7; BSD ratio 1, so |Ш| = index².
+- `checks/stp36_ladder_conductors.py` (1 check, about a minute, 11-08): cond J_k = d_K² N(f(E₁/K)) by Tate's algorithm over K for k = 2…12; the 2-adic exponents follow the rule by k mod 16; root numbers w = −1 at k = 2, 4, 5, 7, 10.
 - `checks/dead_ym_bridges.py` (4 checks, seconds, 11-07): the three proposed bridges to the Yang–Mills mass gap, grounded (DEAD 11-07).
   - The flow β(r) has no marginal zero (β′ = ±1 at 0, ∞, 3/2, −3/7), and its step is the Ising-chain decimation.
   - |G_conf(q)| and Kesten's tree gap are positive for every q ≥ 2.

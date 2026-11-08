@@ -362,7 +362,7 @@ Closed: input → (2, 3, 7) → body → one quadrilateral → observers → ang
 
 **Numbers (T as arithmetic).** sin θ₁₂ = 5/9; cos²γ = 2/9; tan²γ = 7/2; cos 2γ = −5/9; α = arccos(5/9) = 90° − θ₁₂; sin²θ₁₃ = 25/1134; z₀ = 3i/√14; |EP|² = 7/2; Reg = 4abc; λ_b = 13.7051; vol P = 2.543918; ρ_Weyl(K) = (2, 3, ½); ε_bac = −0.0497; G_tick: (1, −½), (⅔, −⅙), (2/9, 5/18); r* = −6/5; G₁ = (2, 6), G₂ = (18, 78), |Ш(E₁₄)| = 1; u(F) = 0.531010056459569…, u + 1/u = 1 + √2; elliptic time a(G₁) = Φ(γ)/(2ϖ_lem) = 0.3078925 (z(G₁) = 0.5902341, ω₁ = 1.9170137); basin density Φ(γ)/ϖ_lem = 0.615785; j(E_{fg}) = 432000/7, j(E_g) = 108000/49; quark L′(J, 1) = 13.0275047.
 
-**Predictions (H, through the dictionary).** sin²θ₁₂ = 0.30864; γ = 61.8745°; δ_PMNS = 241.87°; sin²θ₁₃ = 0.022046; θ₂₃ = 45°; sin 2β = 0.70711; α = 95.63°; J = −0.0296; m_τ = 1776.969 MeV (A = √2); Q_quark = 2; |V_ub/V_cb| = 0.0893; ξ (lattice) = 1.191; m_ββ(Σ) — FLV.07; (H ~30%) only the primes 2, 3, 7 in angles and Dirac phases.
+**Predictions (H, through the dictionary).** sin²θ₁₂ = 0.30864; γ = 61.8745°; δ_PMNS = 241.87°; sin²θ₁₃ = 0.022046; θ₂₃ = 45°; sin 2β = 0.70711; α = 95.63°; J = −0.0296; m_τ = 1776.969 MeV (A = √2); Q_quark = 2; |V_ub/V_cb| = λR_u/(1 − λ²/2) = 0.0889 at 2β = 45° (λ = 0.2252; 0.0893 with the measured sin 2β); ξ (lattice) = 1.191; (H ~30%) only the primes 2, 3, 7 in angles and Dirac phases.
 
 **Kill thresholds.** JUNO 6 years outside 0.3006–0.3166 (5σ); γ above 65° at σ = 0.8–1.3° (LHCb Run 3/4); direct α below 93° at σ ≈ 1° (Belle II); (π/4, 241.87°) against DUNE/HK. Preprint failure conditions F1–F5: FLV.05.
 
