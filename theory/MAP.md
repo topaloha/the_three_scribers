@@ -188,7 +188,7 @@ The project description on claude.ai summarizes the May–June layer (beginning_
 - `checks/bod31_twin_listeners.py` (8 checks, seconds, 11-02): the listeners on X₀(14) (T = 7 ± 4√2) and on X¹⁴ (x² = −τ₇^{±7}). The free quotients X¹⁴/ω₇ = 14a1 and X₀(14)/w₂ = 14a2 are verified by minimal models, along with their 2-torsion fields Q(√−7) and Q(√2), the 2-isogeny between the two configurations, and 13² + 7³ = 2⁹.
 - `checks/bod31_cp_weight_law.py 5` (a few minutes, 11-02): the dead weight law of the CP tone. At weight 5 the lepton/quark ratio is 5√2/6 or 21√2/22, not tanh(5 ln ε/2) (DEAD 11-02).
 - `checks/n12_door_wave.py` (2 checks, about a minute, 11-03): the CP tone heard at the phase listener. The partial value over the class 𝔭₃ has phase 63.839°, not γ (DEAD 11-03).
-- `checks/stp36_quark_E0_bsd.py` (5 checks, seconds, 11-08): the quark's E₀ and the report of part3 it.86–92.
+- `checks/stp36_quark_E0_bsd.py` (6 checks, seconds, 11-08): the quark's E₀ and the report of part3 it.86–92; check (6) is the bsd_1 transcript (the diagonal pair as a T-translate on the family s = 3p + 1, the Heegner index 1, ε(E₀/Q(√−14)) = −1).
   - The minimal model, N = 8064, c = 2, 2, 2, Z/2, rank 1 with generator (9, 9), ĥ, L′(1), and |Ш|_an = 1 with Ω_E = 2ω₁ (the report's 2 is one component).
   - The x = m identity, y² = m²(s − 3p).
   - The equality of the report's and STP.36's class-(1, 1) signs (415/415).

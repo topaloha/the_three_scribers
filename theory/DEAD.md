@@ -125,6 +125,13 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
     - The nearest is μ–τ × (Fr, b, r₈): (0.798, 0.564, 0.213), with |U_e3| too large.
     - Every Klein vertex on K gives the Koide axis |U_e3| ∈ {0, 1}.
   - Verdict: dead. The residual-symmetry reading of the body stays a leading-order (θ₁₃ = 0) statement even with the true geometry. [calc 11-03; `checks/n3b_body_frames.py`, check 5]
+- *(11-08, the bsd_1 transcript, brought by the user)* E₀ of the quark read through BSD. What survived is in STP.36 (the diagonal pair as a T-translate, and the Heegner index 1). What did not:
+  - **"(28, 28) = (4s, 4s) exists only for (2, 3, 7)."** The derivation kept the curve's coefficients 36 and 252 fixed while varying s. In the family, (m, m) ∈ E₀ ⟺ s − 3p = 1, and then (4s, 4s) = −((m, m) + T) automatically: (6, 5, 19), (12, 7, 37), (20, 9, 61), … all have the pair. "P₁ + P₂ = T as the V₄ action on Mordell–Weil" is translation by T, x ↦ 4sm/x, which every curve y² = x(x² + ax + b) has.
+  - **"|Ш(E₀)| = 2, one bit; T = (0, 0) as the minimal defect."** |Ш|_an = 1 (the 2 used one real component; DEAD §0, third case). T is the 2-torsion point that every member has.
+  - **"(9, 9) is the Heegner point of Q(√−14), and this proves BSD for E₀."** The classical Heegner hypothesis fails for Q(√−14) at N = 8064, since 2 and 7 ramify. Rank 1 and finite Ш already follow from analytic rank 1 with any admissible field: PARI's Heegner point is (28, 28), of index 1.
+  - **"L(J_{2,3,7}, 1) = 1.3087, rank 0."** This was already dead (the lfungenus2 conductor). The root number is −1, and J(Q) contains the point Q of STP.36.
+  - **"BSD is the mass gap in other words."** No computable quantity is named. Structural similarity carries no weight here, and see the Yang–Mills bridges, 11-07.
+  - [calc 11-08: ellrank, ellsaturation, ellheegner, ellbsd, root numbers of E₀ and E₀^{(−56)}]
 - *(11-08, the part3 report of iterations 86–92, brought by the user)* What did not survive (the rest is in STP.36):
   - **"The unified statement of the quark": four on-shell criteria met only by k = 2.** It reduces to one fact, the definition.
     - q² = p + s is the corpus's definition of the quark. On the ladder it is 4k² − 9k + 2 = 0, so k = 2 (STP.10).

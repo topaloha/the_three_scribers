@@ -46,5 +46,17 @@ for (pp, qq, ss) in [(2, 3, 7), (3, 5, 11), (4, 7, 15), (5, 9, 19), (1, 2, 5), (
         rows += 1; agree += a == b
 check(f'(5) on the class (1, 1) the report\'s sign (2pq/l)((m + rho)/l) equals STP.36\'s (2qs(m + rho)/l): {agree}/{rows} rows',
       rows > 300 and agree == rows)
+# (6) the bsd_1 transcript (11-08): the diagonal pair is a T-translate, the family s = 3p + 1, the Heegner index, the root number over Q(sqrt -14)
+fam = True
+for qq in (3, 5, 7, 9, 11):
+    pp, ss = (qq*qq - 1)//4, (3*qq*qq + 1)//4; mm = pp + ss
+    P(f'Ef = ellinit([0, {-4*mm}, 0, {4*ss*mm}, 0])')
+    fam &= int(P(f'ellisoncurve(Ef, [{mm}, {mm}]) && ellisoncurve(Ef, [{4*ss}, {4*ss}])')) == 1 \
+        and str(P(f'elladd(Ef, [{mm}, {mm}], [{4*ss}, {4*ss}])')) == '[0, 0]'
+P('E0 = ellinit([0, -36, 0, 252, 0])')
+hz = str(P('ellheegner(E0)'))
+check('(6) (m, m) + (4s, 4s) = T on the whole family s = 3p + 1, q = 3..11; the Heegner point of E0 is (28, 28) = -(9, 9) + T (index 1); '
+      'eps(E0/Q(sqrt -14)) = w(E0) w(E0^(-56)) = -1', fam and hz in ('[28, 28]', '[28, -28]', '[9, 9]', '[9, -9]')
+      and int(P('ellrootno(E0)*ellrootno(ellinit(elltwist(E0, -56)))')) == -1)
 print('\n%d/%d passed' % (sum(ok), len(ok)))
 assert all(ok)
