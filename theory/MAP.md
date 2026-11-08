@@ -199,6 +199,7 @@ The project description on claude.ai summarizes the May–June layer (beginning_
   - cond J = 2¹³3⁴7³, the functional equation to 2⁻¹⁴⁸, root number −1, L(J, 1) = 0 to order 1.
   - lfungenus2's failure (odd conductor only, functional equation ≈ 2⁻⁶).
 - `checks/stp36_jacobian_point.py` (4 checks, a few minutes, 11-08): the point Q of J_{2,3,7}(Q) = E₁(Q(√2)); not divisible by 2, 3, 5, 7; BSD ratio 1, so |Ш| = index².
+- `checks/lns15_weil_clocks.py` (5 checks, a second, 11-08): LNS.15. The Weil representation of SL(2, F_s), s = 7…47, in the Schrödinger model, with its constant found rather than assumed (ω(S) = i(2/s)F); ω|T₁ = Reg(T₁) − θ_quad; the even and odd halves W± as Fun_odd(C) and Fun(Q) − θ_quad; the Q₈ character (4k − 1, −1, −(2/s)³); at s = 7, Q₈ acting on 𝕆 by Cayley–Dickson automorphisms with traces (7, −1, −1, −1, −1), and Z/8 ⊂ SU(3) missing only ζ⁴.
 - `checks/lns16_rung_phases.py` (6 checks, under a second, 11-08): LNS.16. The ladder law for k ≤ 30 (L_k/K_k unramified ⟺ 5k − 1 is a square; otherwise cond = (c), c = core(5k − 1)·2^j); the lepton rung L = Q(√−33, √42) with cond (28), abelian over Q, hence L ⊂ R_f ⟺ 28 | f (proof; the Chebotarev count 141/141 is reproduced as a consequence); the capitulation (g) = (𝔭₂𝔭₇)²; the quark rung unramified.
 - `checks/stp36_ladder_conductors.py` (1 check, about a minute, 11-08): cond J_k = d_K² N(f(E₁/K)) by Tate's algorithm over K for k = 2…12; the 2-adic exponents follow the rule by k mod 16; root numbers w = −1 at k = 2, 4, 5, 7, 10.
 - `checks/dead_ym_bridges.py` (4 checks, seconds, 11-07): the three proposed bridges to the Yang–Mills mass gap, grounded (DEAD 11-07).
@@ -229,7 +230,7 @@ The project description on claude.ai summarizes the May–June layer (beginning_
 - `checks/bod31_class_echoes.py` (7 checks, seconds, 11-03): the theta series of the Eichler classes in both definite avatars. In flavour θ(E₁) − θ(E₂) = 2f₁₄ₐ. In gravity all eight level-7 Eichler orders share one theta series, their two orbits are swapped by 1 + i, and r(n) = 3(σ(n) + aₙ).
 - `checks/bod31_overtones.py` (6 checks, a few minutes, 11-02): the sky rule for all 21 channels of the rational level-14 newforms in weights 2–8, the exact overtone ratios (81 : 1 : 43, 7/11, 1/62), and the silent tones.
 - `checks/grv17_step_channels.py` (7 checks, 11-02): the step's channel in the flavour orders (−1/6 P_i; P_i in the Eichler order) and in the gravity orders (0 in Hurwitz; no step element in the level-7 Eichler orders; the tick projects onto the Z/3 axis).
-- Still owed from the list below: BOD.23–26/28 (the chambers of the 13 reflective levels, the area table and the tail theorem are now done: BOD.33, `checks/bod25_area_tail.py`; still owed: the covering laws), LNS.15, BOD.29, FLV.15, the 𝔭₃ action on the OBS.31 classes, and STP.33's local heights.
+- Still owed from the list below: BOD.23–26/28 (the chambers of the 13 reflective levels, the area table and the tail theorem are now done: BOD.33, `checks/bod25_area_tail.py`; still owed: the covering laws), BOD.29, FLV.15, the 𝔭₃ action on the OBS.31 classes, and STP.33's local heights.
 
 **Owed (computed in part3, scripts not exported).** The part3 scripts s54–s85 and the preregistration files prereg_sNN.txt lived in the scratchpad of the claude.ai chat; they are not in this repository. Blocks resting on them, with the tool needed:
 - STP.33–STP.36 (the elliptic layer, PARI throughout):
@@ -243,7 +244,7 @@ The project description on claude.ai summarizes the May–June layer (beginning_
 - BOD.23–BOD.26 and BOD.28: Ford domains of the 13 reflective levels; arrows and diagonal pairs (PARI, 200 digits); the tail theorem (42 primes plus a proof by circle types; s63/proof_cover63.txt);
 - OBS.30: bnrclassfield and the tower law (12/12, 9/9) (PARI);
 - OBS.31: embeddings into the maximal order of B_{7,∞} and the action of 𝔭₃ on the four classes (part3; wide view s50/wide.py);
-- LNS.15: the Weil-representation characters for s = 7…47 and Res_{Q₈}ω = Im𝕆 ⊗ C (sympy);
+- LNS.15: done 11-08 (`checks/lns15_weil_clocks.py`);
 - LNS.16: done 11-08 (`checks/lns16_rung_phases.py`; the count is now a proof);
 - BOD.29: the M(2, 7) characters on the Klein quartic to q⁸⁰;
 - FLV.15: the level-7 model fit (χ² scan in τ);
