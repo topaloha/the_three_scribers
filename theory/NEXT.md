@@ -130,10 +130,10 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 - **The remaining arithmetic.**
   - L(J_{1/2}, 1), the rank and BSD for the level-80 limit member;
   - the law of the 2-part of the conductor;
-  - the lepton L-function (it needs more memory than PARI had).
+  - the lepton L-function: done 11-08, with a 12 GB stack (STP.36). L(J₃, 1) = 2.6819 ≠ 0, so the analytic rank is 0, and |Ш|_an = 4.
 - **(11-08) The route through E₁/K** (STP.36 refined). L(J, s) = L(E₁/K, s) with K = Q(√(pm)). PARI computes it over the quadratic field, using Tate's algorithm at 2, with the functional equation checked. This route settles three items above:
   - the 2-part of the conductor for every member (done for k = 2…12, STP.36);
-  - the lepton L-function (K = Q(√42));
+  - the lepton L-function (K = Q(√42); done 11-08: rank 0, |Ш|_an = 4);
   - the analytic ranks of J along the ladder (the quark has rank 1).
   - Next, find the rational point of J_{2,3,7} that the rank-1 L-function predicts: a point of E₁ = E₀^{(3−√2)} over Q(√2), under BSD. Compare it with G₁, G₂ and (9, 9), since STP.30 and STP.36 share the element 3 + √2.
   - Explain or kill the observation that W's conductor, 896, equals the minimal conductor of E_g.
