@@ -129,7 +129,7 @@ at the constructive edge of the allowed band (at Σ = 65: [0.01, 7.31]; at 80: [
   - Y6b = (3 ⊗ 7)_6, built with the weight-2 septet of Eq. 21.
   - Rebuilt 11-08 (`checks/flv15_level7_w1.py`, the worker): Y₃, Y₆a, Y₆b and Y₇ transform under S and T with the paper's matrices to 10⁻¹⁴–10⁻¹⁵.
 - **The corpus's χ² table is not reproduced and is withdrawn** (DEAD §0, seventh case). It read χ²(F) ≈ 84, χ²(z₀) ≈ 2320, χ²(i√2) ≈ 1297, χ²(i√7) ≈ 372, and χ²(i) ≈ 1.2–1.4 at g₂/g₁ = 0.164e^{i·120°} or 0.164e^{i·202°}.
-  - The rebuild uses diagonal charged leptons in the paper's flavour order. The χ² is over five observables (NuFIT 6.0 as recalled by the worker, not yet verified).
+  - The rebuild uses diagonal charged leptons in the paper's flavour order. The χ² is over five observables: s12², s13², s23², δ and Δm²₂₁/Δm²₃ₗ, with NuFIT 6.0 including the SK atmospheric data (IC24). The inputs were checked 11-08 against Table 1 of arXiv:2410.05380.
   - It gives 252 at F (IO, with s12² = 0.216 and s23² = 0.381, close to the corpus's 0.211 and 0.377), 6·10⁴ at z₀, 2328 at i√2, 1844 at i√7, and about 4·10⁴ at i.
   - No point of a 121-point grid over the fundamental domain fits: the best IO value is 1308, and 172 at τ = 0.25i.
   - **F is dead as a vacuum either way.**
