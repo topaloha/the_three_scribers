@@ -14,7 +14,11 @@ from collections import Counter
 import numpy as np
 import sympy as sp
 from sympy.physics.quantum.spin import Rotation
-from cypari import pari
+try:
+    from cypari import pari
+except ImportError:                      # the pip package is cypari2
+    from cypari2 import Pari
+    pari = Pari()
 pari.allocatemem(10**9)
  
 class QA:

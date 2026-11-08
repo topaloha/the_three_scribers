@@ -236,7 +236,7 @@ Closed: input → (2, 3, 7) → body → one quadrilateral → observers → ang
 - **LNS.04** T A rung is one angle φ = arg τ_s: e^χ = 2 sin φ; ln 2 = sup χ_k; gravity is the rung k = 1/3 (φ = 30°).
 - **LNS.05** T Rungs = splitting types in Q(√−3); a colour torus with one u- and one d-triplet only at s = 7: a generation lives on k = 2.
 - **LNS.15** ★ T/S The ladder from the clocks: T₁ (|T₁| = 4k) stabilizes ±z₀; the flow cover is a T₁-torsor; ω ⊕ θ_quad ≅ Reg(T₁); vacuum = 1_{Q⁺} − 1_{Q⁻}; (p, q, s) = (|T₁|/4, |T₁|/2 − 1, |T₁| − 1); closure ⟺ s = 7; at s = 7 Res_{Q₈}ω = Im𝕆 ⊗ C (Q₈ ⊂ G₂); time reversal mod s = Wigner K.
-- **LNS.16** ★ T Three rung phases on three arithmetic levels: e^{iπ/3} ∈ Q(√−3) (root of unity), e^{iγ} ∈ G ⊂ H (Hilbert class field), the lepton phase in the ring class field of conductor 28 (Chebotarev 141/141).
+- **LNS.16** ★ T Three rung phases on three arithmetic levels: e^{iπ/3} ∈ Q(√−3) (root of unity), e^{iγ} ∈ G ⊂ H (Hilbert class field), the lepton phase in the ring class field R_f exactly when 28 | f (proved 11-08: L/Q is abelian; the Chebotarev count 141/141 is a consequence).
 - **LNS.06** T Lens space = Weil representation (SU(4) + SU(3) at s = 7); tr F = i; Klein quartic/cubic in the odd halves; CM triad = Jacobians.
 - **LNS.07** T Cube of charges Q(m) = 1/6 + ½(m/7); colour = torus Z₃; isospin = Legendre symbol; shadow S(U(3) × U(2)); the lepton doublet is spinorial under S.
 - **LNS.08** H ~15% Z₆ = PSL(2, Z)^ab as the global form of the SM; colour = linear half; lifts Q₈, 2O, 2I; McKay D₄, E₇, E₈.
@@ -355,6 +355,7 @@ Closed: input → (2, 3, 7) → body → one quadrilateral → observers → ang
 - **GRV.13** T C1 closed: the curvature invisible to the action is a free W⁺ ⊕ W⁻.
 - **GRV.14** — Open: the value of the channel (O1, O2, O5), T1; the bridge to the body is z and the observer B_{2,∞}.
 - **GRV.16** S Scribes vs CDT: shared — order, combinatorial measure, Regge, Wick rotation per configuration; different — su(2) operators, a derived action, the Hecke channel, a gapped conformal mode.
+- **GRV.17** T/S The step in the two skies: channel 0 in the Hurwitz order; in the gravity Eichler orders the step exchanges the two UV/IR classes (a pure bit flip); GRV.11's −1/6 is a flavour-sky quantity (`checks/grv17_step_channels.py`).
 
 ---
 
