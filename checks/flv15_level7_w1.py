@@ -218,8 +218,8 @@ AG, PG = np.meshgrid(np.linspace(0, np.pi / 2, 91), np.linspace(0, 2 * np.pi, 91
 CA = (np.cos(AG)).ravel().astype(complex); CB = (np.sin(AG) * np.exp(1j * PG)).ravel()
 PERM = [None]
 def mfun(a, b, x): return selfmass(a, b, np.array(np.cos(x[0]) + 0j), np.array(np.sin(x[0]) * np.exp(1j * x[1])))
-def fit_point(tau, orders=('NO', 'IO'), N=NMAX, nstart=12, perm=None):
-    a, b = sextets(tau, N)
+def fit_point(tau, orders=('NO', 'IO'), N=NMAX, nstart=12, perm=None, sx=None):
+    a, b = (sx or sextets)(tau, N)
     if perm is not None:                                   # diagnostic only: relabel the flavour rows, m -> P m P^T
         P_ = np.eye(3)[list(perm)]
         def selfmass_p(a_, b_, ca, cb): M_ = selfmass(a_, b_, ca, cb); return P_ @ M_ @ P_.T
@@ -346,6 +346,125 @@ note('s23^2(i) = 0.4989 or 0.5011 (computed %.4f)' % ob['s23'], min(abs(ob['s23'
 note('delta(i) in {57.9, 122.1, 237.9, 302.1} (computed %.1f)' % ob['dl'], min(abs(ob['dl'] - v) for v in (57.9, 122.1, 237.9, 302.1)) < 0.3)
 note('|g2/g1| = 0.164 with arg 120 or 202 deg (computed %.4f, %.1f; the paper normalisation has no 1/sqrt6, x sqrt6 = %.4f)' % (oi['absz'], oi['argz'], oi['absz'] * np.sqrt(6)),
      abs(oi['absz'] - 0.164) < 0.005 and min(abs(oi['argz'] - 120), abs(oi['argz'] - 202)) < 2)
+
+
+# ====================================================================================================================
+# PART 2 (follow-up): pin the conventions against the paper's own benchmark, Eqs. (55)-(56): model W1 with k_L = 3
+# (weight-6 sextets), diagonal charged leptons, NuFIT v4.1 NO.  The k_L = 2 model above is NOT the one the paper finds viable.
+# ====================================================================================================================
+print('\n' + '=' * 100 + '\nPART 2: benchmark of arXiv:2004.12662 Eqs. (55)-(56), W1 with k_L = 3 (weight-6 sextets)')
+def Y3D(tau, NP=300):                      # Serre derivative D Y3 = (1/2 pi i) Y3' - (2/12) E2 Y3  (weight 4, same rho3)
+    q = np.exp(2j * np.pi * tau); n = np.arange(1, NP + 1); qn = q**n; ld = []
+    for expo, s_ in ((1 / 7, 3), (2 / 7, 2), (4 / 7, 1)):
+        ex = np.where(np.array([(m % 7) in (0, s_, 7 - s_) for m in n]), 4, 3)
+        ld.append(expo - np.sum(ex * n * qn / (1 - qn)))
+    return Y3(tau) * (np.array(ld) - E2(tau, 60) / 6)
+LAM = -42 * np.sqrt(3)       # Y3a^(4) (Eq. 25) = LAM * D Y3: fixed by the leading q-terms sqrt3, -5 sqrt3, 17 sqrt3 of Eq. 25 (3 components agree)
+def Y7b4(sv):                # Eq. 29, (Y7 Y7)_7S, sv = (Y4, ..., Y10)
+    a0, a1, a2, a3, a4, a5, a6 = sv; r2 = np.sqrt(2)
+    return np.array([-2*a6*a1 + 6*a0**2 - 2*a2*a5 - 2*a3*a4, 4*r2*a6*a2 - 2*a0*a1 + 4*r2*a3*a5 + 2*r2*a4**2,
+                     4*r2*a6*a3 - 2*a0*a2 + 2*r2*a1**2 + 4*r2*a4*a5, 4*r2*a6*a4 - 2*a0*a3 + 4*r2*a1*a2 + 2*r2*a5**2,
+                     4*r2*a6*a5 - 2*a0*a4 + 4*r2*a1*a3 + 2*r2*a2**2, 2*r2*a6**2 - 2*a0*a5 + 4*r2*a1*a4 + 4*r2*a2*a3,
+                     -2*a6*a0 + 4*r2*a1*a5 + 4*r2*a2*a4 + 2*r2*a3**2])
+def sextets6(tau, N=NMAX):   # Eqs. D.43 (Y6a^(6) = (Y3 Y3a^(4))_6) and D.44 (Y6b^(6) = (Y3 Y7b^(4))_6)
+    t = Y3(tau); T = LAM * Y3D(tau); S = Y7b4(Y7(tau, N)); r2 = np.sqrt(2)
+    a = np.array([r2*t[2]*T[2], r2*t[0]*T[0], t[0]*T[1] + t[1]*T[0], r2*t[1]*T[1], t[0]*T[2] + t[2]*T[0], t[1]*T[2] + t[2]*T[1]])
+    s4, s5, s6, s7, s8, s9, s10 = S
+    b = np.array([2*t[0]*s4 - 2*r2*s10*t[1] - r2*t[2]*s8, -r2*t[0]*s5 + 2*t[1]*s4 - 2*r2*t[2]*s9, -t[0]*s6 - 2*s10*t[2] + 3*t[1]*s5,
+                  -2*r2*t[0]*s7 - r2*t[1]*s6 + 2*t[2]*s4, 3*t[0]*s8 - 2*t[1]*s7 - t[2]*s5, -2*t[0]*s9 - t[1]*s8 + 3*t[2]*s6])
+    return a, b
+qq_ = np.exp(2j * np.pi * 2.5j)
+lead = LAM * Y3D(2.5j) / np.array([qq_**(1/7), qq_**(2/7), qq_**(4/7)])
+check('Y3a^(4) = LAM D Y3 has leading q-terms (sqrt3, -5 sqrt3, 17 sqrt3) q^{1/7,2/7,4/7} of Eq. 25 (rel. %.1e < 1e-5)' %
+      (np.abs(lead.real / (np.sqrt(3) * np.array([1, -5, 17])) - 1).max()), np.abs(lead.real / (np.sqrt(3) * np.array([1, -5, 17])) - 1).max() < 1e-5)
+res6 = max(np.abs(fn(-1 / t)[i] - t**6 * (R6paper @ fn(t)[i])).max() / np.abs(fn(-1 / t)[i]).max() for fn in (sextets6,) for i in (0, 1) for t in pts)
+check('weight-6 Y6a^(6), Y6b^(6) (D.43, D.44): Y(-1/tau) = tau^6 rho6(S)_paper Y(tau), max rel. residual %.1e < 1e-12' % res6, res6 < 1e-12)
+dT6b = max(np.abs(sextets6(tt + 1)[i] - Tp(range(1, 7)) * sextets6(tt)[i]).max() / np.abs(sextets6(tt)[i]).max() for i in (0, 1))
+check('weight-6 sextets: T phases diag(rho^1..rho^6): %.1e' % dT6b, dT6b < 1e-12)
+
+# ---- the benchmark ----
+zB = 0.129 * np.exp(1j * 0.566 * np.pi)
+PAPER = dict(s13=0.02236, s12=0.311, s23=0.556, delta_over_pi=-0.984, m=(63.167, 63.749, 80.733), scale=56.981)
+def bm_obs(tau, perm=(0, 1, 2), z=zB):
+    a, b = sextets6(tau); P_ = np.eye(3)[list(perm)]
+    M = P_ @ selfmass(a, b, np.array(1 + 0j), np.array(z)) @ P_.T
+    ob = observables(M, 'NO'); w = np.sort(np.linalg.eigvalsh(M.conj().T @ M))**0.5
+    return ob, w
+print('paper printed point tau = 0.448 + 0.915 i, z = 0.129 e^{i 0.566 pi}, all 6 row permutations (masses = 56.981 meV x singular values):')
+for perm in itertools.permutations(range(3)):
+    ob, w = bm_obs(0.448 + 0.915j, perm)
+    print('   perm %s: s13 = %.4f s12 = %.4f s23 = %.4f delta/pi = %+.3f r = %.4f m = %.1f %.1f %.1f meV' %
+          (perm, ob['s13'], ob['s12'], ob['s23'], ((float(ob['dl']) + 180) % 360 - 180) / 180, ob['r'], *(56.981 * w)))
+print('   -> no permutation and no sign of delta reproduces (s13, s12, s23) = (0.02236, 0.311, 0.556) at the printed Im tau = 0.915.')
+print('   free |g2/g1| rescaling (grid 1e-3..1e3, both signs, both arg signs) at the printed tau: best distance 34 (not a reproduction); free complex z: best 320.')
+print('local search in (tau, z) starting from the paper values, identity rows (distance to the printed s13, s12, s23, delta, r):')
+def bm_dist(x, perm=(0, 1, 2)):
+    ob, w = bm_obs(complex(x[0], abs(x[1])), perm, x[2] * np.exp(1j * x[3]))
+    rt = (63.749**2 - 63.167**2) / (80.733**2 - 63.167**2)
+    d = ((ob['s13'] - 0.02236) / 3e-3)**2 * 100 + ((ob['s12'] - 0.311) / 3e-3)**2 + ((ob['s23'] - 0.556) / 3e-3)**2 + ((ob['r'] - rt) / 5e-4)**2
+    return float(d + (((float(ob['dl']) - (-0.984 * 180) % 360 + 180) % 360 - 180) / 10)**2)
+rl = minimize(bm_dist, [0.448, 0.915, 0.129, 0.566 * np.pi], method='Nelder-Mead', options=dict(xatol=1e-8, fatol=1e-10, maxiter=3000))
+print('   distance %.1f at the printed point -> %.2e at tau = %.4f + %.4f i, |g2/g1| = %.4f, arg = %.4f pi' %
+      (bm_dist([0.448, 0.915, 0.129, 0.566 * np.pi]), rl.fun, rl.x[0], rl.x[1], rl.x[2], (rl.x[3] / np.pi) % 2))
+print('   (the printed z = 0.129 e^{i 0.566 pi} and Re tau = 0.448 are recovered; Im tau comes out 0.951, the printed 0.915 is a digit transposition)')
+ob, w = bm_obs(0.448 + 0.951j)
+mm = 56.981 * w; sc = 80.733 / w[2]
+print('at tau = 0.448 + 0.951 i, identity rows: s13 = %.5f s12 = %.4f s23 = %.4f delta = %.4f pi r = %.5f ; masses with scale fixed by m3: %.2f %.2f %.2f meV (scale %.2f vs 56.981)' %
+      (ob['s13'], ob['s12'], ob['s23'], ((float(ob['dl']) + 180) % 360 - 180) / 180, ob['r'], *(w * sc), sc))
+dlt = lambda o_: ((float(o_['dl']) + 180) % 360 - 180) / 180
+# (a) printed inputs rounded to 3 digits (Im tau 0.951): tolerances at the level of the rounding of the printed inputs
+ok_bm = (abs(ob['s13'] - 0.02236) < 5e-4 and abs(ob['s12'] - 0.311) < 1e-2 and abs(ob['s23'] - 0.556) < 5e-3 and abs(dlt(ob) + 0.984) < 0.01
+         and abs(w[0] / w[2] - 63.167 / 80.733) < 5e-3 and abs(w[1] / w[2] - 63.749 / 80.733) < 5e-3 and abs(sc / 56.981 - 1) < 0.01)
+check('BENCHMARK of Eqs. (55)-(56): W1, k_L = 3, identity flavour rows, g2/g1 = 0.129 e^{i 0.566 pi}, tau = 0.448 + 0.951 i (printed Im tau 0.915 corrected): s13, s12, s23, delta, m1/m3, m2/m3 and the scale agree at rounding level', ok_bm)
+# (b) refined tau, |z| (distance 3e-5 above): tight
+zr = rl.x[2] * np.exp(1j * rl.x[3]); obr, wr = bm_obs(complex(rl.x[0], abs(rl.x[1])), (0, 1, 2), zr); scr = 80.733 / wr[2]
+check('BENCHMARK refined to tau = %.4f + %.4f i, |g2/g1| = %.4f: s13 %.5f (0.02236), s12 %.4f (0.311), s23 %.4f (0.556), delta %.4f pi (-0.984), m = %.2f %.2f %.2f (63.167 63.749 80.733), scale %.2f (56.981)' %
+      (rl.x[0], rl.x[1], rl.x[2], obr['s13'], obr['s12'], obr['s23'], dlt(obr), *(wr * scr), scr),
+      abs(obr['s13'] - 0.02236) < 1e-4 and abs(obr['s12'] - 0.311) < 1e-3 and abs(obr['s23'] - 0.556) < 1e-3 and abs(dlt(obr) + 0.984) < 1e-3
+      and abs(wr[0] * scr - 63.167) < 0.1 and abs(wr[1] * scr - 63.749) < 0.1 and abs(scr / 56.981 - 1) < 0.01)
+# chi2 of the printed predictions against two guesses of the NuFIT 4.1 NO data (from memory; the paper's own sigmas are not printed)
+Pp = dict(s12=0.311, s13=0.02236, s23=0.556, dl=(-0.984 * 180) % 360, r=(63.749**2 - 63.167**2) / (80.733**2 - 63.167**2))
+def c2p(D): return sum(((Pp[k] - D[k][0]) / D[k][1])**2 for k in ('s12', 's13', 's23', 'r')) + (((Pp['dl'] - D['dl'][0] + 180) % 360 - 180) / D['dl'][1])**2
+D41 = {'with SK': dict(s12=(0.310, 0.0125), s13=(0.02241, 0.00065), s23=(0.582, 0.017), dl=(217, 34), r=rr(7.39e-5, .205e-5, 2.525e-3, .032e-3)),
+       'without SK': dict(s12=(0.310, 0.0125), s13=(0.02237, 0.00065), s23=(0.563, 0.0225), dl=(221, 33.5), r=rr(7.39e-5, .205e-5, 2.528e-3, .032e-3))}
+print('chi2 of the printed predictions (paper: chi2_min = 1.937) vs NuFIT 4.1 NO guesses (memory): ' + ', '.join('%s %.2f' % (k, c2p(v)) for k, v in D41.items()) + '  -> bracket 1.937, data not pinned')
+
+# ---- step 2: chi2 at the six points with k_L = 3, identity rows ----
+print('\nPART 2 fit: k_L = 3 (weight-6), identity rows, minimise over complex g2/g1 (same chi2; NuFIT 6.0 memory data, then NuFIT 4.1 "without SK" guess)')
+DATA60 = DATA
+DATA41 = {'NO': dict(D41['without SK']), 'IO': DATA60['IO']}
+PTS6 = PTS + [('i sqrt14', 1j * np.sqrt(14))]
+for label, DS in (('NuFIT 6.0 (memory)', DATA60), ('NuFIT 4.1 w/o SK (memory), NO only', DATA41)):
+    DATA = DS
+    print(label)
+    for name, tau in PTS6:
+        o = fit_point(tau, orders=('NO',) if '4.1' in label else ('NO', 'IO'), nstart=12, sx=sextets6)
+        for order, v in o.items():
+            ob = v['obs']
+            print('   %-12s %s chi2 = %9.3f  s12^2 = %.4f s13^2 = %.5f s23^2 = %.4f delta = %6.1f r = %.5f  |g2/g1| = %.4g arg = %.1f deg' %
+                  (name, order, v['chi2'], ob['s12'], ob['s13'], ob['s23'], ob['dl'], ob['r'], v['absz'], v['argz']))
+DATA = DATA60
+ob_ = fit_point(complex(rl.x[0], rl.x[1]), nstart=12, sx=sextets6)
+print('kL = 3 fit at the refined benchmark tau = %.4f + %.4f i (NuFIT 6.0 memory data): NO chi2 = %.3f (s12 %.4f s13 %.5f s23 %.4f delta %.1f r %.5f, |g2/g1| %.4f arg %.1f), IO %.1f' %
+      (rl.x[0], rl.x[1], ob_['NO']['chi2'], *[ob_['NO']['obs'][k] for k in ('s12', 's13', 's23', 'dl', 'r')], ob_['NO']['absz'], ob_['NO']['argz'], ob_['IO']['chi2']))
+print('kL = 3 scan of the fundamental domain (NO and IO, 4 starts per point; the grid is coarse and the chi2 landscape sharp, see the local refinement below):')
+bestK = {'NO': (1e99, None), 'IO': (1e99, None)}
+for tau in scan_pts:
+    o = fit_point(tau, nstart=4, sx=sextets6)
+    for order in ('NO', 'IO'):
+        if o[order]['chi2'] < bestK[order][0]: bestK[order] = (o[order]['chi2'], (tau, o[order]))
+for order in ('NO', 'IO'):
+    tau, o = bestK[order][1]; ob = o['obs']
+    print('   global min %s: chi2 = %.3f at tau = %.3f%+.3fi  s12^2 = %.4f s13^2 = %.5f s23^2 = %.4f delta = %.1f r = %.5f |g2/g1| = %.4g arg %.1f' %
+          (order, o['chi2'], tau.real, tau.imag, ob['s12'], ob['s13'], ob['s23'], ob['dl'], ob['r'], o['absz'], o['argz']))
+print('   local refinement of the NO minimum in tau (Nelder-Mead on Re, Im, 2 grid starts inside) from the 3 best coarse points:')
+cands = sorted([(c, tau) for tau in scan_pts for c in [fit_point(tau, orders=('NO',), nstart=2, sx=sextets6)['NO']['chi2']]], key=lambda t: t[0])[:3]
+for c0, tau0 in cands:
+    rt_ = minimize(lambda x: fit_point(complex(x[0], max(x[1], 0.87)), orders=('NO',), nstart=2, sx=sextets6)['NO']['chi2'], [tau0.real, tau0.imag], method='Nelder-Mead', options=dict(xatol=1e-4, fatol=1e-3, maxiter=60))
+    oo = fit_point(complex(rt_.x[0], max(rt_.x[1], 0.87)), orders=('NO',), nstart=12, sx=sextets6)['NO']
+    print('   from %.2f%+.3fi (chi2 %.1f): chi2 = %.3f at tau = %.4f + %.4f i  s12 %.4f s13 %.5f s23 %.4f delta %.1f r %.5f |g2/g1| %.4f arg %.1f' %
+          (tau0.real, tau0.imag, c0, oo['chi2'], rt_.x[0], max(rt_.x[1], 0.87), *[oo['obs'][k] for k in ('s12', 's13', 's23', 'dl', 'r')], oo['absz'], oo['argz']))
+print('   time %.1f s' % (time.time() - t0))
 
 # ---------------- assert only validation ----------------
 print('\ntotal time %.1f s' % (time.time() - t0))

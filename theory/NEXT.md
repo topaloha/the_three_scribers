@@ -41,7 +41,7 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 ## N3. The second focus τ = i (H ~10–20%)
 
 - **What is known.**
-  - In the level-7 modular model (FLV.15) τ = F is dead. *(11-08: "τ = i is a good point, χ² ≈ 1.2–1.4" is not reproduced. The angles at i appear only with the e and μ rows swapped (χ² 5.6), and diagonal M_e breaks modular invariance. Next move: the paper's non-diagonal charged-lepton sector (Eq. 35, the 3̄ forms of weights 6–10), then rescan τ = i, F and the X¹⁴ points.)*
+  - In the level-7 modular model (FLV.15) τ = F is dead. *(11-08: "τ = i is a good point, χ² ≈ 1.2–1.4" is not reproduced. The angles at i appear only with the e and μ rows swapped (χ² 5.6), and diagonal M_e breaks modular invariance. Later the same day the paper's own benchmark was reproduced (W1, k_L = 3, identity rows, τ = 0.448 + 0.951i). In it τ = i and τ = F are both far from the data, so the level-7 route to the second focus is closed. What remains for N3 is H28 and a model built for two foci, such as X¹⁴.)*
   - d(i, F) = ½ ln 14.
   - H28: sin θ₁₃ = sin θ₁₂·e^{−d(i,F)}.
 - **Move.** Preregister (hash) a prediction of |g₂/g₁| and its phase from the two-foci geometry before refitting. Candidates: e^{−d(i,F)} = 1/√14 = 0.267; the phase 2π/3 as colour. Then refit with the latest NuFIT and count the look-elsewhere factor over the candidates.
