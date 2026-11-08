@@ -116,16 +116,16 @@ print('   total covering discs, q <= %d: %d (claim 3 quotes 436 covering element
 # ---------- (2) ----------
 L = log(1 + msqrt(2)); n2 = 0; steps = 0; good_shift = True; good_inv = True; good_amin = True; rho_min = (mpf(10), None); good_rho = True
 good_eq = True; good_phi = True
-for q in range(5, QMAX * 10 + 1, 2) if False else range(5, 2001, 2):
+for q in range(5, 20002, 2):
     s = q * q - 2
     if not sqfree(s): continue
     A = (q - 1) // 2
     base = []
-    for a in range(1, isqrt(s) + 2):
+    for a in range(isqrt(s // 8), isqrt(s // 4) + 2):
         u2 = 8 * a * a - s
         if u2 > 0 and issq(u2) and 0 < isqrt(u2) * isqrt(u2) < s: base.append((isqrt(u2), a))
     amin = min(a for u, a in base)
-    good_amin &= amin <= A and (amin < A or q in (5,)) or amin == A
+    good_amin &= amin <= A
     for u, a in base:
         rho = mpf(a) / A
         if rho < rho_min[0]: rho_min = (rho, q)
@@ -146,8 +146,8 @@ for q in range(5, QMAX * 10 + 1, 2) if False else range(5, 2001, 2):
 check('(2) orbit step (u,a)->(3u-8a, 3a-u) stays on 8a^2-u^2 = s (%d steps, q <= %d)' % (steps, QMAX), good_eq)
 check('(2) the step shifts l = asinh(u/sqrt s) by exactly -2L (60 digits, error < 1e-50)', good_shift)
 check('(2) the step inverts the class of [a, u, 2a] (PARI qfbred, %d steps)' % steps, good_inv)
-check('(2) minimal orbit a on 0 < u < sqrt s satisfies a <= A = (q-1)/2 (q < 2001, %d values of s)' % n2, good_amin)
-check('(2) rho = a/A > 1/sqrt2 for every orbit point with 0 < u < sqrt s (q < 2001); min rho = %s at q = %d (file: 0.7073)'
+check('(2) minimal orbit a on 0 < u < sqrt s satisfies a <= A = (q-1)/2 (q <= 20001, %d values of s)' % n2, good_amin)
+check('(2) rho = a/A > 1/sqrt2 for every orbit point with 0 < u < sqrt s (q <= 20001); min rho = %s at q = %d (file: 0.7073)'
       % (mp.nstr(rho_min[0], 6), rho_min[1]), good_rho)
 
 # ---------- (3) ----------
