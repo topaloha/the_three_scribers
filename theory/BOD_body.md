@@ -10,7 +10,7 @@ K = Q(√−14), Cl(K) = Z/4 = ⟨𝔭₃⟩; M = Q(i, √2, √7); L = G = Q(�
 
 ## 1. Curves and the field on the boundary
 
-**BOD.01 (T, theorem 11) The field on the boundary.** At r = qτ = 3τ:
+**BOD.01 (T, theorem 11) The field on the boundary.** *(Literature, 11-08: the type is known. In the quantum Hall RG of Lütken–Ross and Burgess–Dolan–Lütken, arXiv:1111.4902 and 1207.4693, the cusps of a modular curve are the attractive and repulsive RG fixed points, for levels around Γ₀(2) and Γ₀(4). Level 14, this β and the angle arccos(5/9) at i/√14 were not found.)* At r = qτ = 3τ:
   dτ/dt = −τ(2τ − 1)(7τ + 1)/(14τ² + 1).
 Zeros: the four cusps of Γ₀(14), 0, 1/2, −1/7, ∞ (closed under w₁₄: τ ↦ −1/(14τ)); poles: the Fricke fixed points ±i/√14 (Heegner points, D = −56). It is the unique such rational field up to scale; it is w₁₄-invariant; multipliers +1 (0, ∞), −1 (1/2, −1/7). P(r) = 14r² − 15r − 9 = 9(2τ − 1)(7τ + 1); 14r² + 9 = 9(14τ² + 1). e^t = −81τ/((2τ − 1)(7τ + 1)) is w₁₄-invariant. z = (7τ + 1)/(1 − 2τ). The pole z₀ = 3i/√14 = q·F. **The loop around z₀ is the half-turn w₁₄ about F.** Equivalently (wide view): the flow is built from a pair of binary forms — A = xy (UV axis), B = (2x − y)(7x + y) (IR axis), τ = r/3: τ̇ = 2AB/J(A, B), J = A_x B_y − A_y B_x = −2(14x² + y²) — the Jacobian, which is the Lie bracket [r∂, P∂] of STP.03. [v10 3.1; wide_view 1.1]
 
