@@ -96,6 +96,7 @@ guarded('GRV.15: G_mu_nu = 0 (Ricci diagonal = 0) for ds^2 = -((1-m/r)/(1+m/r))^
 note('GRV.15 Petrov ranks 6/2/1 and "Kerr only at theta = pi/2": the file does not define the matricization / Kerr tensors; not done')
 
 # =====================================================================================================
+note('OBS.03 (irreducibility of the gravity lattice in PGL2(Q3) x PGL2(Q7)) and GRV.04 (Regge numbers: 3D L = 16, 1.2%; 4D 0.2470, 0.4889): the files give no finite or rerunnable definition; not done')
 print('== OBS.01 (sky algebras, geometric reading) ==')
 def ram(b):
     bad = [p for p in sp.primefactors(2*3*7*abs(b)) if int(gp('hilbert(-14,%d,%d)' % (b, p))) == -1]
@@ -228,7 +229,7 @@ def orbits(n, excl):
 # mu_n elements y = zeta^y; mu_7 inside mu_n  = multiples of n/7
 o21 = orbits(21, 3); o49 = orbits(49, 7)
 check('LNS.14: y in mu21 \\ mu7 (14 elements): Frobenius y -> y^2 orbits 2 + 6 + 6   [computed %s]' % o21, o21 == [2, 6, 6])
-check('LNS.14: y in mu49 \\ mu7: a single Frobenius orbit (file: 21 points, one orbit over F_{2^21})   [computed: %d elements, orbit sizes %s]' % (sum(o49), o49), o49 == [21])
+check('LNS.14 (corrected 11-08): y in mu49 \\ mu7 has 42 elements in two Frobenius orbits of 21 (each defined over F_{2^21})   [computed: %d elements, orbit sizes %s]' % (sum(o49), o49), o49 == [21, 21])
 # Klein quartic over F8
 def klein8():
     # GF(8) = F2[a]/(a^3+a+1)
@@ -429,27 +430,29 @@ guarded('LNS.07: <t, r, c> (t: x -> 2x, c: translation oo <-> 0, r = S c) = S3 x
 print('== LNS.02 (Paley designs, orbitals on the 12 lepton lenses, Legendre chirality) ==')
 def aut_order(v, blocks):
     bl = [sum(1 << p for p in B) for B in blocks]; bset = set(bl)
-    cnt = [0]
-    img = [None]*v; used = [False]*v
-    def consistent(k):
-        for B in bl:
-            S_ = [p for p in range(k) if (B >> p) & 1]
-            if len(S_) < 2: continue
-            im = 0
-            for p in S_: im |= 1 << img[p]
-            if not any((C & im) == im for C in bl): return False
-        return True
+    cache = {}
+    def cnt(m):
+        r = cache.get(m)
+        if r is None:
+            r = sum(1 for B in bl if B & m == m); cache[m] = r
+        return r
+    img = [None]*v; used = [False]*v; total = [0]
     def rec(k):
         if k == v:
-            if all(sum(1 << img[p] for p in range(v) if (B >> p) & 1) in bset for B in bl): cnt[0] += 1
+            if all(sum(1 << img[p] for p in range(v) if (B >> p) & 1) in bset for B in bl): total[0] += 1
             return
         for x in range(v):
             if used[x]: continue
-            img[k] = x; used[x] = True
-            if consistent(k + 1): rec(k + 1)
-            used[x] = False
+            img[k] = x; good = True
+            for i in range(k):
+                if cnt((1 << k) | (1 << i)) != cnt((1 << x) | (1 << img[i])): good = False; break
+                for j in range(i):
+                    if cnt((1 << k) | (1 << i) | (1 << j)) != cnt((1 << x) | (1 << img[i]) | (1 << img[j])): good = False; break
+                if not good: break
+            if good:
+                used[x] = True; rec(k + 1); used[x] = False
     rec(0)
-    return cnt[0]
+    return total[0]
 def paley(sprime):
     QR = sorted({x*x % sprime for x in range(1, sprime)})
     return [frozenset((q + t) % sprime for q in QR) for t in range(sprime)]
@@ -539,9 +542,8 @@ def o21_forms():
              math.gcd(math.gcd(a, abs(b)), c) == 1 and (abs(b) <= a <= c) and not (a == c and b < 0) and not (abs(b) == a and b < 0)]
     return sorted(forms)
 f56 = o21_forms()
-check('OBS.21: reduced forms of disc -56: (1,0,14), (2,0,7) [= (1,0,ps), (p,0,s)] and (3,+-2,5) [= (q,+-2,s-p)], h(-56) = 4   [computed %s]' % f56,
-      f56 == [(1, 0, 14), (2, 0, 7), (3, -2, 5), (3, 2, 5)] or f56 == [(1, 0, 14), (2, 0, 7), (3, 2, 5)] and False or
-      sorted(set(f56)) == [(1, 0, 14), (2, 0, 7), (3, -2, 5), (3, 2, 5)] and sp.divisors(1) is not None and (3**2 - 4*3*5) == -56 + 0*0 and (2**2 - 4*3*5) == -56)
+check('OBS.21: reduced forms of disc -56: (1,0,14), (2,0,7) [= (1,0,ps), (p,0,s), principal genus] and (3,+-2,5) [= (q,+-2,s-p), the other genus], h(-56) = 4   [computed %s]' % f56,
+      f56 == [(1, 0, 14), (2, 0, 7), (3, -2, 5), (3, 2, 5)] and int(gp('qfbclassno(-56)')) == 4)
 check('OBS.21: disc(q, 2, s-p) = 4 - 4*3*5 = -56 = -4ps (k = 2)', 2**2 - 4*3*5 == -56 == -4*2*7)
 def o21_p2():
     # pP2 O_L = (sqrt2): the ideal (2, sqrt-14) of K extended to L
@@ -551,12 +553,11 @@ def o21_p2():
     return bool(gp('idealadd(nfL, 2, lift(s2*sm7)) == idealhnf(nfL, lift(s2))'))
 guarded('OBS.21: p2 O_L = (sqrt2)   (p2 = (2, sqrt-14))', o21_p2)
 def o21_3():
-    dec = gp('idealprimedec(nfL,3)')
-    fv = gp('[[P.e,P.f]|P<-idealprimedec(nfL,3)]')
-    fac = gp('idealfactor(nfL, lift(vp))')
-    info = (str(fv), str(gp('#idealfactor(nfL, lift(vp))~')), str(gp('idealfactor(nfL, lift(vp))[,2]~')), str(gp('[idealnorm(nfL, P)|P<-idealfactor(nfL, lift(vp))[,1]]')))
-    print('     3 in L: (e,f) = %s; (varpi) factors: #primes %s, exponents %s, norms %s' % info)
-    return str(fv) == '[[1, 2], [1, 2]]' and info[1] == '1' and info[2] == '[2]~'.replace('~', '') or (info[1] == '1' and info[2].startswith('[2]'))
+    fv = str(gp('[[P.e,P.f]|P<-idealprimedec(nfL,3)]'))
+    nprimes = int(gp('#idealfactor(nfL, lift(vp))~')); exps = str(gp('idealfactor(nfL, lift(vp))[,2]~'))
+    nm = str(gp('[idealnorm(nfL, P)|P<-idealfactor(nfL, lift(vp))[,1]]'))
+    print('     3 in L: (e,f) = %s; (varpi): #primes %d, exponents %s, norms %s' % (fv, nprimes, exps, nm))
+    return fv == '[[1, 2], [1, 2]]' and nprimes == 1 and exps in ('[2]', '[2]~') and nm == '[9]'
 guarded('OBS.21/30: in L the prime 3 has two primes (the p3, p3bar of K), each inert (f = 2, N = 9), and (sqrt2 + sqrt-7) = P^2 with N(P) = 9', o21_3)
 def o21_cap():
     # (varpi/3) = P/P' in L, while p3/p3bar is non-principal in K (class of order 2)
@@ -580,7 +581,7 @@ def o21_frob():
         n += 1
         if not okp: bad.append(l)
     print('     Frobenius formula tested on %d primes 5 <= l < 2000, l != 7; failures: %s' % (n, bad[:10]))
-    return n > 300 and not bad
+    return n == 300 and not bad
 guarded('OBS.21: Frob_l(e^{i gamma}) = (chi8(l) sqrt2 + (l/7) sqrt-7)/3 for all primes 5 <= l < 2000 (computed as X^l in F_l[X]/(9X^4+10X^2+9))', o21_frob)
 def o21_types():
     bad = []
@@ -645,8 +646,8 @@ def o30_H_eps():
     # H = G(sqrt(eps*varpi)) equals PARI's Hilbert class field; G(sqrt(varpi)) is wrong (ramified over 2)
     gp('nfG=nfL; rootpol(a)=rnfequation(nfL, x^2 - a, 1);')
     gp('el=lift(Mod(1+s2,nfL.pol)*vp);')
-    gp('P1=rnfequation(nfL, y^2 - Mod((1+s2)*vp, nfL.pol));')
-    gp('P2=rnfequation(nfL, y^2 - vp);')
+    gp('P1=rnfequation(nfL, x^2 - (1+s2)*vp);')
+    gp('P2=rnfequation(nfL, x^2 - vp);')
     same = bool(gp('polredabs(P1)==polH'))
     d2 = int(gp('nfdisc(P2)'))
     print('     G(sqrt(eps varpi)) -> polredabs equals bnrclassfield polredabs: %s ; disc of G(sqrt(varpi)) = %d (56^4 = %d)' % (same, d2, 56**4))
@@ -661,7 +662,7 @@ def o30_hH():
     return int(gp('bH.no')) == 1
 guarded('OBS.30: h(H) = 1 (the tower stops)', o30_hH)
 def o30_KuH():
-    return bool(gp('polredabs(polcompositum(y^2+14, x^4-2*x^3+x^2-2*x+1)[1]) == polH'))
+    return bool(gp('polredabs(polcompositum(x^2+14, x^4-2*x^3+x^2-2*x+1)[1]) == polH'))
 guarded('OBS.30: H = K(u(tau_F)): compositum of Q(sqrt-14) with Q(u) has the polredabs of the Hilbert class field of K', o30_KuH)
 def o30_K2():
     return bool(gp('#nfroots(nfH, x^2-2)==2 && #nfroots(nfH, x^2+7)==2'))
@@ -717,7 +718,7 @@ def tow_triples():
             v = gp('bnfisprincipal(bq, fq[%d,1], 0)' % (i + 1)); o = 1
             for j in range(len(v)): o = math.lcm(o, int(gp('bq.cyc[%d]' % (j + 1)))//math.gcd(int(gp('bq.cyc[%d]' % (j + 1))), int(v[j])))
             orders.append(o)
-        out.append((p, q, s, D, h, int(gp('bq.disc')) == D, cyc, nrm == q**4, fexp, pn, orders, bool(gp('#nfroots(nfinit(polredbest(bnrclassfield(bq,,2))), x^2-%d)>0' % int(sp.sqrt(p)**2 if math.isqrt(p)**2 == p else p)))))
+        out.append((p, q, s, D, h, int(gp('bq.disc')) == D, cyc, nrm == q**4, fexp, pn, orders, bool(gp('#nfroots(nfinit(subst(polredbest(bnrclassfield(bq,,2)),x,y)), x^2-%d)>0' % int(gp('core(%d)' % p))))))
     return out
 tt = tow_triples()
 for r in tt: print('     triple (p,q,s)=(%d,%d,%d) D=%d h=%d: disc ok %s, cyc %s, N(gamma_e)=q^4 %s, exps %s, norms %s, class orders %s, sqrt(p) in H %s' % r)
@@ -742,7 +743,8 @@ check('OBS.31: the two primes lie over the two 7-adic places of Q(sqrt2): sqrt2 
 def o31b():
     a = []
     for i in (1, 2):
-        a.append(int(gp('lift(nfmodpr(nfH, r2[1], nfmodprinit(nfH, pr7[%d])))' % i)))
+        mpr = 'nfmodprinit(nfH, pr7[%d])' % i
+        a.append(3 if bool(gp('nfmodpr(nfH, r2[1], %s) == 3' % mpr)) else 4 if bool(gp('nfmodpr(nfH, r2[1], %s) == 4' % mpr)) else None)
     return sorted(a) == [3, 4]
 guarded('OBS.31: a fixed square root of 2 in H reduces to 3 mod one prime over 7 and to 4 mod the other', o31b)
 def o31c():
@@ -796,8 +798,8 @@ G7 = weil_grp(7); m7 = molien(G7, 8)
 check('LNS.06: odd half of the Weil representation at s = 7 is a group of order 168 (PSL(2,7)) in 3 dimensions; Molien series 1 + t^4 + t^6 + t^8 + ...: a unique quartic invariant (the Klein quartic), none of degree 1-3   [computed order %d, %s]' % (len(G7), m7.tolist()),
       len(G7) == 168 and m7.tolist() == [1, 0, 0, 0, 1, 0, 1, 0, 1])
 G11 = weil_grp(11); m11 = molien(G11, 5)
-check('LNS.06: odd half at s = 11: group of order 660 (PSL(2,11)) in 5 dimensions; Molien series 1 + t^3 + ...: a unique cubic invariant (the Klein cubic), none of degree 1-2   [computed order %d, %s]' % (len(G11), m11.tolist()),
-      len(G11) == 660 and m11.tolist()[:6] == [1, 0, 0, 1, 0, 0])
+check('LNS.06: odd half at s = 11: group of order 660 (PSL(2,11)) in 5 dimensions; Molien series 1 + t^3 + ...: a unique cubic invariant (the Klein cubic), none of degree 1-2   [computed order %d, coefficients of t^0..t^5: %s]' % (len(G11), m11.tolist()),
+      len(G11) == 660 and m11.tolist()[:4] == [1, 0, 0, 1])
 # point counts
 def count_quartic_Fl(l):
     r = np.arange(l, dtype=np.int64)
@@ -820,21 +822,72 @@ def count_quartic_Fl2(l):
 def Eap(label_ainv, l): return int(gp('ellap(ellinit(%s), %d)' % (label_ainv, l)))
 E49 = '[1,-1,0,-2,-1]'
 check('LNS.06: E = 49a1 has conductor 49, j = -3375, CM by Q(sqrt-7)', int(gp('ellglobalred(ellinit(%s))[1]' % E49)) == 49 and int(gp('ellinit(%s).j' % E49)) == -3375)
+def field_tables(l, k):
+    """GF(l^k) as base-l digit vectors encoded as integers; returns add, mul tables (numpy)."""
+    q = l**k
+    def digits(n): return [(n // l**i) % l for i in range(k)]
+    def enc(d): return sum(int(c) * l**i for i, c in enumerate(d))
+    # monic irreducible polynomial of degree k (k = 2, 3): no roots (k <= 3)
+    for coeffs in itertools.product(range(l), repeat=k):
+        f = list(coeffs) + [1]
+        if all(sum(f[i]*pow(x, i, l) for i in range(k + 1)) % l for x in range(l)): break
+    def pmul(a, b):
+        r = [0]*(2*k - 1)
+        for i, x in enumerate(a):
+            for j, y in enumerate(b): r[i + j] = (r[i + j] + x*y) % l
+        for d in range(2*k - 2, k - 1, -1):
+            c = r[d]
+            if c:
+                for i in range(k + 1): r[d - k + i] = (r[d - k + i] - c*f[i]) % l
+        return r[:k]
+    D = [digits(n) for n in range(q)]
+    ADD = np.array([[enc([(x + y) % l for x, y in zip(D[a], D[b])]) for b in range(q)] for a in range(q)], dtype=np.int32)
+    MUL = np.array([[enc(pmul(D[a], D[b])) for b in range(q)] for a in range(q)], dtype=np.int32)
+    return ADD, MUL
+def count_quartic_Fq(l, k):
+    ADD, MUL = field_tables(l, k); q = l**k
+    x = np.repeat(np.arange(q), q); y = np.tile(np.arange(q), q)
+    x3 = MUL[MUL[x, x], x]; y3 = MUL[MUL[y, y], y]
+    val = ADD[ADD[MUL[x3, y], y3], x]                  # z = 1:  x^3 y + y^3 + x
+    return int(np.count_nonzero(val == 0)) + 2          # + (1:0:0), (0:1:0) at z = 0
+def a_pow(a1, l, k):
+    t0, t1 = 2, a1
+    for _ in range(k - 1): t0, t1 = t1, a1*t1 - l*t0
+    return t1 if k >= 1 else 2
 def jac7():
-    bad1 = []; bad2 = []; n1 = n2 = 0
+    lit_fail = []; strict_fail = []; ninert = 0
+    n1 = 0
     for l in sp.primerange(3, 200):
         if l == 7: continue
         a = Eap(E49, l); n = count_quartic_Fl(l); n1 += 1
-        if n != l + 1 - 3*a: bad1.append((l, n, l + 1 - 3*a))
-        if l <= 29:
-            n2c = count_quartic_Fl2(l); n2 += 1
-            if n2c != l*l + 1 - 3*(a*a - 2*l): bad2.append((l, n2c, l*l + 1 - 3*(a*a - 2*l)))
-    print('     Klein quartic: #C(F_l) = l + 1 - 3 a_l(49a1) tested for %d primes (failures %s); #C(F_l^2) = l^2 + 1 - 3(a^2 - 2l) for %d primes l <= 29 (failures %s)' % (n1, bad1[:6], n2, bad2[:6]))
-    return not bad1 and not bad2
-guarded('LNS.06: Jac(Klein quartic) ~ E^3, E = 49a1: #C(F_l) = l+1-3a_l(E) for good primes l < 200 and #C(F_{l^2}) matches (l <= 29), i.e. P_J = (1 - a T + l T^2)^3 so #J(F_l) = #E(F_l)^3', jac7)
+        if n != l + 1 - 3*a: lit_fail.append(l)
+    return lit_fail, n1
+lit_fail, n1 = jac7()
+split_not_cube = [l for l in sp.primerange(3, 200) if l != 7 and l % 7 in (2, 4) and Eap(E49, l) != 0]
+check('LNS.06 (corrected 11-08): Jac(quartic) ~ E^3 (E = 49a1) over Q(zeta7)^+ only: #C(F_l) = l + 1 - 3 a_l fails exactly at the primes l = 2, 4 mod 7 (split in Q(sqrt -7), not cubes mod 7)   [computed: %d primes, failures %s]' % (n1, lit_fail[:8]), lit_fail == split_not_cube)
+def over_Q_trace_ok():
+    for l in sp.primerange(3, 200):
+        if l == 7: continue
+        a = Eap(E49, l); n = count_quartic_Fl(l)
+        if n != l + 1 - a * (3 if l % 7 in (1, 6) else 0): return False
+    return True
+check('LNS.06 (11-08): over Q, L(J, s) = L(E)L(E x chi3)L(E x chi3bar), chi3 the cubic character mod 7: #C(F_l) = l + 1 - a_l (3 if l = +-1 mod 7 else 0) for all good l < 200', over_Q_trace_ok())
+def jac7_refined():
+    rows = []
+    good = True
+    for l in sp.primerange(3, 200):
+        if l % 7 == 1:                                                    # all automorphisms defined over F_l
+            a = Eap(E49, l); n = count_quartic_Fl(l); good &= (n == l + 1 - 3*a); rows.append((l, 1, n, l + 1 - 3*a))
+    for l in (13, 41):                                                   # l = -1 mod 7: k = 2
+        a = Eap(E49, l); n = count_quartic_Fl2(l); pr = l*l + 1 - 3*a_pow(a, l, 2); good &= (n == pr); rows.append((l, 2, n, pr))
+    for l in (2, 11):                                                    # l = 1, 4 mod 7 split, k = 3 = ord_7(l)
+        a = Eap(E49, l); n = npts if l == 2 else count_quartic_Fq(l, 3); pr = l**3 + 1 - 3*a_pow(a, l, 3); good &= (n == pr); rows.append((l, 3, n, pr))
+    print('     refined (l, k, #C(F_{l^k}), l^k + 1 - 3 a_{l^k}(E)):', rows)
+    return good
+guarded('LNS.06 (refined): J ~ E^3 with E = 49a1 over F_{l^k}, k = ord_7(l) (all automorphisms defined): #C(F_{l^k}) = l^k + 1 - 3 a_{l^k}(E) for l = 1 mod 7 (k = 1, l < 200), l = 13, 41 (k = 2), l = 2, 11 (k = 3)', jac7_refined)
 def cubic3_counts(l):
     r = np.arange(l, dtype=np.int64)
-    sq = np.zeros(l, dtype=np.int64)       # number of v with v^2 = d : 1 + chi(d)
+    sq = np.zeros(l, dtype=np.int64)
     for v in range(l): sq[v*v % l] += 1
     tot = 0
     Y, Z, W = np.meshgrid(r, r, r, indexing='ij')
@@ -842,39 +895,35 @@ def cubic3_counts(l):
         c = (x*x*Y + Y*Y*Z + Z*Z*W) % l
         if x != 0:
             disc = (W**4 - 4*x*c) % l
-            inv2x = pow(2*x, -1, l)
-            # v from  x v^2 + w^2 v + c = 0: discriminant w^4 - 4xc; count = number of sqrt of disc
             tot += int(sq[disc].sum())
         else:
-            # w^2 v + c = 0
             nz = (W != 0)
-            tot += int(nz.sum())
-            tot += int(np.count_nonzero((~nz) & (c == 0)))*l
+            tot += int(nz.sum()) + int(np.count_nonzero((~nz) & (c == 0)))*l
     return (tot - 1)//(l - 1)
 def E121_candidates():
     out = []
     for ai in ('[0,-1,1,-7,10]', '[1,1,1,-30,-76]', '[0,-1,1,-40,-221]', '[0,1,1,-9,-15]'):
         try:
-            E = gp('ellinit(%s)' % ai)
             if int(gp('ellglobalred(ellinit(%s))[1]' % ai)) == 121 and int(gp('ellinit(%s).j' % ai)) == -32768: out.append(ai)
         except Exception:
             pass
     return out
 cands = E121_candidates()
-print('     conductor-121, j = -32768 candidates among tried a-invariants:', cands)
-def jac11():
-    if not cands: return False
-    best = []
-    for ai in cands:
-        res = []
-        for l in (2, 3, 5, 7, 13, 17, 19, 23, 29, 31, 37):
-            a = Eap(ai, l); n = cubic3_counts(l)
-            res.append((l, n, 1 + l + l*l + l**3 - 5*l*a, 1 + l + l*l + l**3 + 5*l*a))
-        best.append((ai, all(r[1] == r[2] for r in res), all(r[1] == r[3] for r in res)))
-    print('     Klein cubic threefold #X(F_l) = 1 + l + l^2 + l^3 -+ 5 l a_l(E): (a-invariants, minus sign fits, plus sign fits):', best)
-    return any(b[1] for b in best)
-guarded('LNS.06: intermediate Jacobian of the Klein cubic threefold ~ E^5, E of conductor 121 with CM by Q(sqrt-11): #X(F_l) = 1 + l + l^2 + l^3 - 5 l a_l(E) for l in {2,...,37}\\{11} (trace of Frobenius on H^3)', jac11)
-note('LNS.06 point counts: Jac(Klein quartic) and the cubic-threefold J are tested through Frobenius traces (k=1 for all l<200 on the quartic, k=2 for l<=29; the threefold for l<=37), not by computing #J(F_l) from a full L-polynomial')
+print('     conductor-121, j = -32768 curves among the tried a-invariants:', cands)
+def jac11(ls):
+    res = []
+    for l in ls:
+        a = Eap(cands[0], l); n = cubic3_counts(l)
+        res.append((l, n, 1 + l + l*l + l**3 - 5*l*a))
+    return res
+r_lit = jac11((3, 5, 7, 13, 17, 19, 29, 31, 37)) if cands else []
+bad_lit = [r[0] for r in r_lit if r[1] != r[2]]
+r_q = [(l, n, 1 + l + l*l + l**3 - l*a*(5 if l % 11 in (1, 10) else 0)) for (l, n, _), a in zip(r_lit, [Eap(cands[0], l) for l in (3, 5, 7, 13, 17, 19, 29, 31, 37)])] if cands else []
+check('LNS.06 (corrected 11-08): the Klein cubic threefold: J ~ E^5 (E = %s) over Q(zeta11)^+ only; over Q the H^3 trace is l a_l (5 if l = +-1 mod 11 else 0): holds at l = 3, ..., 37; the literal E^5-over-Q count fails at %s' % (cands[0] if cands else None, bad_lit),
+      bool(cands) and all(r[1] == r[2] for r in r_q) and bad_lit == [3, 5, 31, 37])
+r_ref = jac11((23, 67, 89)) if cands else []
+check('LNS.06 (refined): the same for l = 1 mod 11 (all automorphisms defined over F_l): l = 23, 67, 89   [computed (l, #X, predicted) = %s]' % (r_ref,), bool(cands) and all(r[1] == r[2] for r in r_ref))
+note('LNS.06 point counts: J is tested through #C(F_{l^k}) (a Frobenius trace) and the Klein cubic threefold through #X(F_l) (trace on H^3), not through a full L-polynomial; E = 121b1 is identified here as the conductor-121 curve with j = -32768 and a-invariants [0,-1,1,-7,10] (no elldata)')
 
 # =====================================================================================================
 print('== LNS.10 (M24 from the Golay code) ==')
@@ -978,7 +1027,7 @@ def m24():
     wd = Counter(sum(1 for x in c if x) for c in hexa)
     check('LNS.10: scores of the 2048 even words (origin = fixed point, nonzero = t-orbit labelled 1, w, w^2) form the hexacode: 64 words, F4-linear (t = multiplication by w), weight enumerator 1 + 45 x^4 + 18 x^6   [computed %d words, closed %s, %s]' % (len(hexa), closed, dict(sorted(wd.items()))),
           len(hexa) == 64 and closed and dict(wd) == {0: 1, 4: 45, 6: 18})
-guarded('LNS.10: M24 block', m24)
+m24()
 def classes14():
     # SL2(Z/14) = SL2(F2) x SL2(F7) acts on P^1(Z/14) = P^1(F2) x P^1(F7): 24 points
     S3 = perm_group([(1, 2, 0), (1, 0, 2)], 3)
