@@ -10,6 +10,8 @@ Six agents (Sonnet 4.6, web access, no edits to the theory) each took on one sec
 | LNS | "N_gen = 1 + p = 3" is not an output. #X(F_q) = q + 1 at every prime q ≢ ±1 (mod 7), so 3 = #P¹(F₂) restates p = 2. | LNS.13, note of 11-08 | T (point counts; LNS.06 corrected) |
 | OBS, FLV | Both asked for a single rule that produces the three PMNS angles from the Q₃ wall distances. First the weight of the reading was measured: with a grammar frozen in advance, six random walls hit all three windows 22% of the time. | NEXT N14; `checks/n1_q3_null.py` | T as a null: the Q₃ reading carries no weight unless a principle fixes the functions in advance |
 
+*(11-09)* The Q₃ principle search was closed as posed (NEXT N14). The wall distances from Q₃ are {1, p, q²/4, s/p, s, ps}, so a principle there is the dictionary's grammar in (p, s) under another name. The Opus agent sent to search for one stalled twice and produced nothing.
+
 ## Directions recorded (NEXT N14)
 
 - Ш(J₃) by explicit 2-descent: Z/4 or (Z/2)² (STP).

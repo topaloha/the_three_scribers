@@ -231,6 +231,11 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 ## N14. From the sector voices (11-08; `sector_voices/`, reviewed in `sector_voices/REVIEW.md`)
 
 - **N1, the Q₃ reading has no weight as it stands** (`checks/n1_q3_null.py`; grammar frozen before running). The grammar is the six wall distances from Q₃, six angle functions and six ratio functions, against NuFIT 6.0 2σ windows. Six random walls hit all three PMNS windows in 22% of draws, and the real walls hit (2, 3, 1). Only a principle that fixes the function per angle in advance can carry weight. A search over function grammars, as the FLV and OBS voices propose, cannot.
+  - *(11-09, closed as posed.)* The principle search was given to an Opus agent. It stalled twice without writing anything and was stopped, so it produced no result. The main session's verdict:
+    - The six wall distances from Q₃ (BOD.06) are sinh² d = 1 (Fr), 2 (r₈), 9/4 (Fr′), 7/2 (Re), 7 (r₉) and 14 (R). For the flow triple (p, q, s) = (2, 3, 7) these are {1, p, q²/4, s/p, s, ps}.
+    - The reading uses Fr, Re and R: θ₂₃ = Π(d_Fr) = 45°, θ₁₂ = 90° − 2Π(d_Re), i.e. 2γ − 90° with tan²γ = s/p, and sin θ₁₃/sin θ₁₂ = tan Π(d_R) = 1/√(ps).
+    - So "one principle at Q₃" is the dictionary's own grammar in (p, s) under another name: θ₁₂ from s/p, θ₁₃ from ps, θ₂₃ from the unit. That grammar is the open problem (FLV.17, FLV.01). The corner adds three different visual functions and the 22% null, but no constraint.
+    - A Q₃ candidate would count only if it chose the walls Fr, Re and R, and the functions Π, 90° − 2Π and tan Π, from the geometry alone. None is known.
 - ~~**Ш(J₃) by 2-descent**~~ *Done 11-09* (`checks/stp36_two_descent.py`, STP.36). Both frozen dimensions held: the lepton has Ш(E₁/K)[2] ≅ (Z/2)² (rank 0 by Zhang), and the quark has rank 1 with Ш[2] = 0 unconditionally. Still open:
   - rank 0 for the lepton without analytic input, by a second descent or the Cassels–Tate pairing on the two classes, which lie in Sel^φ;
   - a null of twists E₀^{(β)} over Q(√42), before |Ш| = 4 is read as anything;
