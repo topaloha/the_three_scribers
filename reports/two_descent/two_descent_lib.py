@@ -21,6 +21,7 @@ import cypari2
 pari = cypari2.Pari()
 pari.allocatemem(2 * 10**9)
 pari.set_real_precision(38)
+RNG = random.Random(1)  # private generator: never touches the global random state
 
 _mem = {}
 _appr = pari('(nf, pr) -> idealappr(nf, Mat([pr, -1]))')
@@ -144,8 +145,8 @@ class Field:
 
     def random_elt(self, B):
         if self.deg == 1:
-            return pari(random.randint(-B, B))
-        s = ' + '.join('(%d)*y^%d' % (random.randint(-B, B), i) for i in range(self.deg))
+            return pari(RNG.randint(-B, B))
+        s = ' + '.join('(%d)*y^%d' % (RNG.randint(-B, B), i) for i in range(self.deg))
         return self.elt(s)
 
     def denom(self, x):
@@ -197,11 +198,11 @@ class FinitePlace:
     def sample(self, roots):
         """Random x in K, distributed over the relevant v-adic scales: x = b + varpi^j r."""
         e = self.e
-        b = random.choice([0] + list(roots))
+        b = RNG.choice([0] + list(roots))
         if b == 0:
-            j = random.randint(-(4 * e + 6), 2 * e + 4) if self.p == 2 else random.randint(-6, 4)
+            j = RNG.randint(-(4 * e + 6), 2 * e + 4) if self.p == 2 else RNG.randint(-6, 4)
         else:
-            j = random.randint(0, 2 * e + 6) if self.p == 2 else random.randint(0, 4)
+            j = RNG.randint(0, 2 * e + 6) if self.p == 2 else RNG.randint(0, 4)
         B = 4 * self.p ** (2 * e + 2) if self.p == 2 else 4 * self.p ** 2
         r = self.F.random_elt(B)
         if r == 0:
@@ -244,7 +245,7 @@ def kummer(x, roots):
 
 class TwoDescent:
     def __init__(self, F, roots, seed=1, verbose=True, max_samples=20000, n_dlog_tests=40):
-        random.seed(seed)
+        RNG.seed(seed)
         self.F, self.verbose = F, verbose
         self.roots = [F.elt(str(r)) if isinstance(r, (str, int)) else r for r in roots]
         e1, e2, e3 = self.roots
@@ -353,7 +354,7 @@ class TwoDescent:
         basis = {}
         tests = 0
         while tests < ntests or len(basis) < pl.n:
-            x = F.random_elt(50) * pl.varpi ** random.randint(-3, 3)
+            x = F.random_elt(50) * pl.varpi ** RNG.randint(-3, 3)
             if x == 0:
                 continue
             d = pl.dlog(x)

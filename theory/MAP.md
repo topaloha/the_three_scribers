@@ -285,6 +285,8 @@ Porting these into `checks/` is a mechanical task (`NEXT.md` N9).
   - BOD.29(a) is a rediscovery: Hikami math-ph/0504082 eq. (6.8), after Klein 1879 and Ibukiyama 2000. Σ(2, 3, 7) ↔ M(2, 7) and the order-7 mock theta functions are classical: Hikami math-ph/0405028 and 0506073; Gukov et al. 1912.07997; Cheng et al. 1809.10148.
   - STP.09, Frobenius as the Ising transfer matrix: not found in the literature. The nearest work is Bostan–Maillard et al. 0911.5466, where RG generators are isogenies.
   - BOD.01, cusps as RG fixed points: the type is known from the quantum Hall RG (Lütken–Ross; Burgess–Dolan–Lütken 1111.4902, 1207.4693); level 14 was not found.
+  - *(11-09)* The reflective list of BOD.33 is known: Lakeland's 2012 thesis, cited in arXiv:1908.00199. BOD.10 is consistent with GN math.AG/0010329 Thm 1.1, since our products have multiplicities > 1. The BOD.09 Weyl-vector list was not found. Raw downloads are in literature/raw/reflective_gamma0/.
+  - *(11-09)* External Maass data: Seymour-Howell's rigorous newforms (Zenodo 7105773; arXiv:2201.08760) for level 14 with R ∈ (9.171, 10) give 8 forms, all matching ours in R, parity and Fricke. Our ninth, r = 9.354068 (even, w₂ = w₇ = −1), is not in the extracted list, although our solver reproduces it with Hecke relations to 10⁻¹⁰. This is under check.
   - The two ordinary classes over F₂ are LMFDB 1.2.ab and 1.2.b. Raw downloads are in literature/raw/brieskorn237/ and literature/raw/frobenius_ising/.
 
 As of 2026-09-29…10-20, the following were **not found** in the literature (INSPIRE/arXiv):
