@@ -337,7 +337,7 @@ class TwoDescent:
         cyc = member(F.bnf, 'cyc')
         M = pari.matconcat(pari(cs))
         sol = _solvemod(M, pari.Col(cyc), c0)
-        assert sol != 0
+        assert pari.type(sol) == 't_COL', 'b^2 is not S-principal'  # matsolvemod returns the t_INT 0 on failure
         I = b2
         for q, a in zip(self.S, sol):
             I = pari.idealmul(F.nf, I, pari.idealpow(F.nf, q, -int(a)))

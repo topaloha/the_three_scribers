@@ -1,14 +1,13 @@
 {
- "source": "LMFDB Maass form API, https://www.lmfdb.org/api/maass_newforms/?_format=json&level=<N>&_limit=1000 with _fields=maass_id,level,weight,conrey_index,spectral_parameter,symmetry,fricke_eigenvalue,contributor,error; fetched 2026-11-07. Levels 7 and 14 were downloaded by the user in a browser on 2026-11-07, because the API serves a reCAPTCHA page to automated requests.",
+ "source": "LMFDB Maass form API, https://www.lmfdb.org/api/maass_newforms/?_format=json&level=<N>&_limit=1000 with _fields=maass_id,level,weight,conrey_index,spectral_parameter,symmetry,fricke_eigenvalue,contributor,error; fetched 2026-11-07. Levels 7 and 14 were downloaded by the user in a browser on 2026-11-07, because the API serves a reCAPTCHA page to automated requests. | level 14 completed 11-09 from the LMFDB API (maass_newforms, level 14, trivial character), fetched by the webresearcher; cross-checked against Seymour-Howell (Zenodo 7105773), which lacks R = 9.35406838073.",
  "conventions": "symmetry +1 = even (cosine), -1 = odd (sine); fricke = Fricke/Atkin-Lehner eigenvalue at the level; R as given by LMFDB (12 significant digits shown); error = LMFDB's stated error (not a rigour certificate). Trivial character, weight 0. Only forms with R < 10.",
  "complete_levels": [
   1,
   2,
-  7
+  7,
+  14
  ],
- "missing_levels": {
-  "14": "the user-downloaded file is truncated after 41 records (R up to 9.17099173626, sorted by R); the 42nd record is cut off, so completeness for R < 10 is not established (partial records are stored)"
- },
+ "missing_levels": {},
  "records": [
   {
    "level": 1,
@@ -759,6 +758,87 @@
    "fricke": -1,
    "error": "0.00000000004076852920561126",
    "label": "5411b3e7acf7560e67f337b9",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "9.35406838073",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.00000000003842786348698338",
+   "label": "5411a492acf7560ce8a6f609",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "9.47558282076",
+   "symmetry": 1,
+   "fricke": 1,
+   "error": "0.0000000000725012417863624",
+   "label": "5411a4a5acf7560ce8a6f64a",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "9.5264015474",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.00000000003258667806251606",
+   "label": "5411b3efacf7560e67f337d2",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "9.56689697161",
+   "symmetry": -1,
+   "fricke": 1,
+   "error": "0.000000000005457519118173411",
+   "label": "5411b3e0acf7560e67f337a4",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "9.61574104808",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.0000000000037017046540773034",
+   "label": "4f53678988aece0c5f000021",
+   "contributor": "Fredrik Stroemberg"
+  },
+  {
+   "level": 14,
+   "R": "9.83018076843",
+   "symmetry": 1,
+   "fricke": -1,
+   "error": "0.00000000008665422633957919",
+   "label": "5411a49dacf7560ce8a6f635",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "9.88446834907",
+   "symmetry": -1,
+   "fricke": -1,
+   "error": "0.000000000018191321171899577",
+   "label": "5411b3f0acf7560e67f337d3",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "9.91827612186",
+   "symmetry": 1,
+   "fricke": -1,
+   "error": "0.00000000021650675984008091",
+   "label": "5411a497acf7560ce8a6f621",
+   "contributor": "Stefan Lemurell"
+  },
+  {
+   "level": 14,
+   "R": "9.91987168063",
+   "symmetry": -1,
+   "fricke": 1,
+   "error": "0.0000000000296387763404587",
+   "label": "5411b3f6acf7560e67f337e9",
    "contributor": "Stefan Lemurell"
   }
  ]

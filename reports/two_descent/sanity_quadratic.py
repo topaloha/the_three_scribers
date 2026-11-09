@@ -26,7 +26,7 @@ for D in FIELDS:
     stats = dict(bc=0, bc_pts=0, bc_par=0, bc_rank_known=0, bc_rank_eq=0, pt=0, pt_in=0, pt_par=0, mi=0, clS=0)
     # ---- (a) base changes
     done = 0
-    while done < N_BC:
+    while done < (20 if D in (2, 42) else N_BC):
         a, b = rnd.randint(-30, 30), rnd.randint(-30, 30)
         if a == 0 or b == 0 or a == b:
             continue
@@ -57,6 +57,33 @@ for D in FIELDS:
             print('  FAIL bc D=%d a=%d b=%d dim=%d w=%d pts_ok=%s' % (D, a, b, Dsc.dim, w, ok), flush=True)
         print('  D=%3d  x(x%+d)(x%+d): dim Sel2(E/K)=%d  rk E(Q) in [%d,%d], rk E^D(Q) in [%d,%d], span of known images %d, w=%+d' % (
             D, -a, -b, Dsc.dim, r[0], r[1], rD[0], rD[1], L.f2_rank(zs), w), flush=True)
+        # ---- (d) BSD over K (fields of the two target curves): 2-part of |Sha(E/K)|_an vs dim Sha[2] from Sel_2
+        if D in (2, 42):
+            aE, aD = pari.ellanalyticrank(E), pari.ellanalyticrank(ED)
+            rk = int(aE[0]) + int(aD[0])
+            if rk <= 1:
+                EK = pari.ellinit([0, -(a + b), 0, a * b, 0], F.nf)
+                reg, indep = 1, True
+                if rk == 1:
+                    if int(aE[0]) == 1:
+                        pts = list(r[3]) or list(pari.ellrank(E, 6)[3]) or [pari.ellheegner(E)]
+                        PK = [F.elt(str(pts[0][0])), F.elt(str(pts[0][1]))]
+                    else:
+                        pts = list(rD[3]) or list(pari.ellrank(ED, 6)[3]) or [pari.ellheegner(ED)]
+                        PK = [F.elt(str(pts[0][0] / D)), F.elt('(%s)*y/%d' % (pts[0][1], D * D))]
+                    assert pari.ellisoncurve(EK, PK)
+                    reg = pari.ellheight(EK, PK)
+                    indep = L.f2_rank([Dsc.in_selmer(im)[1] for im in imgs[:2] + [L.kummer(PK[0], Dsc.roots)]]) == 3
+                sha = float(aE[1] * aD[1] / (pari.ellbsd(EK) * reg))
+                n = round(sha)
+                v2 = int(pari.valuation(n, 2)) if n else -1
+                sel_sha = Dsc.dim - 2 - rk
+                good = abs(sha - n) < 1e-6 and indep and v2 >= sel_sha and v2 % 2 == 0
+                stats['bsd'] = stats.get('bsd', 0) + 1
+                stats['bsd_ok'] = stats.get('bsd_ok', 0) + good
+                stats['bsd_eq'] = stats.get('bsd_eq', 0) + (good and v2 == sel_sha)
+                print('        BSD over K: rank %d, |Sha(E/K)|_an = %.8f, v_2 = %d ; Sel_2 gives dim Sha[2] = %d %s' % (
+                    rk, sha, v2, sel_sha, 'OK' if good else 'MISMATCH'), flush=True)
     # ---- (b) curves over K with a constructed point
     done = 0
     while done < N_PT:
@@ -99,5 +126,10 @@ for D, s in summary:
     print('Q(sqrt %3d): %2d base changes (known points in Sel %d, parity %d, ranks pinned %d of which dim-2 = rk sum %d); '
           '%d constructed (P in Sel %d, parity %d, model-invariant %d); K(S,2) with class element in %d' % (
               D, s['bc'], s['bc_pts'], s['bc_par'], s['bc_rank_known'], s['bc_rank_eq'], s['pt'], s['pt_in'], s['pt_par'], s['mi'], s['clS']))
+    if 'bsd' in s:
+        fails += s['bsd'] - s['bsd_ok']
+        tot_fail += s['bsd'] - s['bsd_ok']
+        print('      BSD over K (analytic rank <= 1): %d curves, v_2|Sha|_an >= dim Sha[2] (and even) in %d, equality in %d' % (
+            s['bsd'], s['bsd_ok'], s['bsd_eq']))
 print('failures:', tot_fail)
 assert tot_fail == 0
