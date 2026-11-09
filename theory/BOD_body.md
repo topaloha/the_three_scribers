@@ -286,6 +286,7 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
     | (−, +, +) | 6 | silent | — |
     | w₂ ≠ w₇ (Fricke −1) | 26 | silent | — |
 
+  - *(Rediscovery within the corpus, noted 11-09.)* The "heard at" column is BOD.34's corner rule, "a corner hears a tone only if both of its walls are Neumann", applied at the two listener corners. F lies between the walls with signs ε₀ and ε₀w₂w₇, Q₃ between ε₀w₂ and ε₀w₇. BOD.34 already lists (even, −, −) as heard only at F and (odd, −, −) only at Q₃. New here are the channels, the root numbers, the sky rule and the Waldspurger test.
   - No heard value vanishes by accident (preregistered H 90%; held for all 18 heard tones).
   - The genus ratio (P₂/P₀)² for the six (+, +, +) tones, R = 2.2901, 5.0307, 6.7163, 6.7750, 7.9870, 9.4756: 0.2210, 416.76, 15.957, 0.000039, 58.117, 5.8897.
   - **Root numbers (T by the standard local formulas).** ε(u) = (−1)^δ·w₂w₇, ε(u ⊗ χ₋₅₆) = (−1)^δ, ε(u ⊗ χ₋₇) = (−1)^δ·w₂ and ε(u ⊗ χ₈) = (−1)^δ·w₇, where δ = 0 for even and δ = 1 for odd.
