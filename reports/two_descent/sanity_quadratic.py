@@ -63,7 +63,7 @@ for D in FIELDS:
         def re(B):
             return F.elt('%d + %d*y' % (rnd.randint(-B, B), rnd.randint(-B, B)))
         x0, e2, t = re(6), re(6), re(2)
-        if x0 == 0 or t == 0 or x0 == e2:
+        if x0 == 0 or t == 0 or e2 == 0 or x0 == e2:
             continue
         e3 = x0 - x0 * (x0 - e2) * t * t
         if e3 == 0 or e3 == e2:
