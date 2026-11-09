@@ -216,6 +216,10 @@ The project description on claude.ai summarizes the May–June layer (beginning_
 - `checks/stp33_neron_heights.py` (52 checks, under a second, 11-08; worker): STP.33. The component groups and their table, local heights to 10⁻⁷⁶, V₄ on E₁₄/±1, the φ-descent with Ш[φ] = Ш[φ̂] = 0, φ̂(−7, 7) = −G₁ − G₂, and the three rungs (conductors, ranks, heights, saturation, |Ш|_an = 1), with 2G₁ = T at p = s.
 - `checks/stp36_quark_saturation.py` (1 check, a second, 11-08): STP.36. Q is saturated at every odd prime ℓ ≤ 1000, by a reduction sieve with 167 witnesses.
 - `checks/stp36_lepton_L.py` (3 checks, about 5 minutes, 12 GB PARI stack, 11-08): STP.36, the lepton member. The root number is +1 and the functional equation holds to 2⁻⁴³. L(J₃, 1) = 2.6819197048, so the analytic rank is 0. E₁(K)_tors = (Z/2)², and |Ш|_an = 4.
+- `checks/stp36_two_descent.py` with `checks/two_descent_lib.py` (3 checks, a second, 11-09; ported from `reports/two_descent/`, Opus agent, report `reports/two_descent.md`): STP.36. This is a full 2-descent over K, run on three models of each curve. Quark, dim Sel₂ = 3, gives rank 1 and Ш[2] = 0. Lepton, dim Sel₂ = 4, gives rank + dim Ш[2] = 2. The 2-parity agrees with the root numbers. The predictions were frozen 11-08. Validation (in `reports/two_descent/`):
+  - against PARI's `ellrank` over Q, 218/218 descents agree;
+  - over 8 quadratic fields, 0 failures;
+  - on the two target fields, the 2-part of BSD's Ш agrees in 27/27 cases.
 - `checks/stp36_ladder_conductors.py` (1 check, about a minute, 11-08): cond J_k = d_K² N(f(E₁/K)) by Tate's algorithm over K for k = 2…12; the 2-adic exponents follow the rule by k mod 16; root numbers w = −1 at k = 2, 4, 5, 7, 10.
 - `checks/dead_ym_bridges.py` (4 checks, seconds, 11-07): the three proposed bridges to the Yang–Mills mass gap, grounded (DEAD 11-07).
   - The flow β(r) has no marginal zero (β′ = ±1 at 0, ∞, 3/2, −3/7), and its step is the Ising-chain decimation.

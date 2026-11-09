@@ -231,7 +231,10 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 ## N14. From the sector voices (11-08; `sector_voices/`, reviewed in `sector_voices/REVIEW.md`)
 
 - **N1, the Q₃ reading has no weight as it stands** (`checks/n1_q3_null.py`; grammar frozen before running). The grammar is the six wall distances from Q₃, six angle functions and six ratio functions, against NuFIT 6.0 2σ windows. Six random walls hit all three PMNS windows in 22% of draws, and the real walls hit (2, 3, 1). Only a principle that fixes the function per angle in advance can carry weight. A search over function grammars, as the FLV and OBS voices propose, cannot.
-- **Ш(J₃) by 2-descent** (STP voice; my own next move too). Exhibit the four elements of Ш(E₁/Q(√42)) and decide between Z/4 and (Z/2)². (H ~40% for Ш[2] ≅ (Z/2)².)
+- ~~**Ш(J₃) by 2-descent**~~ *Done 11-09* (`checks/stp36_two_descent.py`, STP.36). Both frozen dimensions held: the lepton has Ш(E₁/K)[2] ≅ (Z/2)² (rank 0 by Zhang), and the quark has rank 1 with Ш[2] = 0 unconditionally. Still open:
+  - rank 0 for the lepton without analytic input, by a second descent or the Cassels–Tate pairing on the two classes, which lie in Sel^φ;
+  - a null of twists E₀^{(β)} over Q(√42), before |Ш| = 4 is read as anything;
+  - |Ш(J₃/Q)| itself, which can differ from |Ш(E₁/K)| by a power of 2 under the isogeny.
 - **Katok–Sarnak at the listeners** (BOD voice, corrected). For a level-14 Maass newform u, the sum over the D = −56 Heegner points is governed by L(½, u)·L(½, u ⊗ χ₋₅₆). These are u's own L-functions, not those of 14a1. The test needs u's Hecke eigenvalues from `checks/maass_lib.py`.
 - ~~**Σ(2, 3, 7) and M(2, 7)**~~ *Answered 11-08: known* (Hikami 2005; Gukov et al. 2019; see BOD.29). BOD.29(a), the Klein-quartic relation of the characters, is a rediscovery: Hikami, math-ph/0504082, eq. (6.8).
 - **Brandt matrices of B_{2,∞} at L = 10–12** (OBS voice). This stress-tests OBS.08's dimension formula 2(2⌊L/3⌋ + 1). It is a bounded worker task.
