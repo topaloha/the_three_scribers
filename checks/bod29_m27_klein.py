@@ -8,6 +8,7 @@ Checks:
  (d) S_{rr'} = (2/sqrt 7) sin(2 pi r r'/7), T = diag(z^4, z^2, z) on r = 1, 2, 4: S^2 = 1, (ST)^3 = -1, T^7 = 1, T proportional to e^{2 pi i (h - c/24)};
  (e) Verlinde fusion, in the basis of the characters chi_s (S conjugated by diag(1, -1, -1)): a x a = 1 + b, a x b = a + b, b x b = 1 + a + b; Perron dimensions 2cos(pi/7), 1 + 2cos(2pi/7);
  (f) eta^4 chi_s = q^{1/7}(1 - 3q + 4q^3 + 2q^4 + 3q^5 - 12q^6 ...), q^{2/7}(1 - 3q - q^2 + 8q^3 - 6q^5 ...), q^{4/7}(1 - 4q + 3q^2 + 5q^3 - 5q^4 ...).
+ (i) at Q3 = (F - 1)/3 the values are complex roots of the same polynomial (Galois conjugates).
  (h) L12 = Q(zeta7)^+ . Q(u(F)), with u(F) the eta quotient that generates the Hilbert class field of K (OBS.30).
  (g) the fixed |U|^2 column of FLV.15 at tau = i: the one-dimensional S-eigenspace, |v|^2 = roots of 56y^3 - 56y^2 + 14y - 1.
  (The identification with the triplet of arXiv 2004.12662 is a literature statement and is not checked here.)
@@ -98,5 +99,16 @@ check('(g) FLV.15: the one-dimensional eigenspace of S (eigenvalue %+d on (x, y,
 P('U = x^4 - 2*x^3 + x^2 - 2*x + 1; Cm = polcompositum(x^3 - x^2 - 2*x + 1, U); uF = eta(I/sqrt(14),1)*eta(14*I/sqrt(14),1)/(eta(2*I/sqrt(14),1)*eta(7*I/sqrt(14),1))')
 check('(h) L12 = Q(zeta7)^+ . Q(u(F)): U = x^4 - 2x^3 + x^2 - 2x + 1 is the minimal polynomial of u(F) (eta quotient, generator of the Hilbert class field H = K(u(F)), OBS.30), and the compositum with the real cubic field of 7 is L12',
       int(P('#Cm == 1 && polredabs(Cm[1]) == A')) == 1 and float(P('abs(subst(U, x, uF))')) < 1e-30)
+Q3pt = (F - 1) / 3
+c3v = chis(Q3pt, 3000)
+w1, w2_ = ((-c3v[1]) / c3v[0])**7, ((-c3v[2]) / (-c3v[1]))**7
+P(f'Qp = Vec(Q)')
+def qval(w):
+    acc = mp.mpc(0); mag = mp.mpf(0)
+    for k, cf in enumerate(reversed([int(t) for t in P('Vec(Q)')])):
+        acc += cf * w**k; mag += abs(cf) * abs(w)**k
+    return abs(acc) / mag
+check('(i) at Q3 = (F - 1)/3 the values (y/x)^7, (z/y)^7 are complex roots of the same degree-12 polynomial (Galois conjugates of the values at F; frozen 07c85033d5987f2e)',
+      qval(w1) < mp.mpf(10)**-60 and qval(w2_) < mp.mpf(10)**-60 and abs(mp.im(w1)) > 0.1)
 print('%d/%d passed' % (sum(ok), len(ok)))
 assert all(ok)
