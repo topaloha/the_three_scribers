@@ -1,0 +1,124 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+====================================================================================================
+QUARK: (p,q,s) = (2,3,7), K = Q(sqrt 2), E1 = E0^(3 - sqrt 2)
+bnfcertify(y^2 - 2) = 1 (class group and units unconditional)
+ellminimalmodel(E0^(3-sqrt2)) coefficients: [0, 0, 0, 270*y - 495, 1566*y - 2430]
+given minimal model [0,0,0,A,B]: same j as E0^(3-sqrt2): True ; same discriminant as ellminimalmodel: True
+conductor norm 3556224 = [2, 7; 3, 4; 7, 3]
+bad primes (p, e, f, conductor exponent, Kodaira, Tamagawa): [(2, 2, 1, 7, 'III*', 2), (3, 1, 2, 2, 'I0*', 4), (7, 1, 1, 2, 'I2*', 4), (7, 1, 1, 1, 'I2', 2)]
+Tamagawa product 64 ; torsion [2, 2] ; root number -1
+2-torsion x-coordinates on the minimal model: [-12*y + 15, 6*y - 18, 6*y + 3]
+
+-- model 1: minimal model y^2 = x^3 + A x + B
+S: 4 finite primes [(2, 2, 1), (3, 1, 2), (7, 1, 1), (7, 1, 1)] ; 2 real places
+K(S,2): 6 S-unit generators (incl. torsion and fundamental units); S-class group []
+dim K(S,2) = r1 + r2 + |S| + dim Cl_S[2] = 2 + 0 + 4 + 0 = 6
+  dlog at p2: dim K_v*/K_v*^2 = 4; 40 random elements: square test, 25 same-class and 39 different-class pairs and additivity all agree with nfislocalpower
+  dlog at p3: dim K_v*/K_v*^2 = 2; 40 random elements: square test, 36 same-class and 6 different-class pairs and additivity all agree with nfislocalpower
+  dlog at p7(e1,f1,Mod(y - 3, y^2 - 2)): dim K_v*/K_v*^2 = 2; 40 random elements: square test, 36 same-class and 6 different-class pairs and additivity all agree with nfislocalpower
+  dlog at p7(e1,f1,Mod(y + 3, y^2 - 2)): dim K_v*/K_v*^2 = 2; 40 random elements: square test, 36 same-class and 6 different-class pairs and additivity all agree with nfislocalpower
+localisation K(S,2) -> prod_v K_v*/K_v*^2 injective using S, real places and 0 auxiliary primes
+  W_p2: dim 4 = expected 4 (295 samples, 11 local points); isotropic
+  W_p3: dim 2 = expected 2 (0 samples, 0 local points); isotropic
+  W_p7(e1,f1,Mod(y - 3, y^2 - 2)): dim 2 = expected 2 (0 samples, 0 local points); isotropic
+  W_p7(e1,f1,Mod(y + 3, y^2 - 2)): dim 2 = expected 2 (0 samples, 0 local points); isotropic
+  W_real1: dim 1 = expected 1 (0 samples, 0 local points); isotropic
+  W_real2: dim 1 = expected 1 (0 samples, 0 local points); isotropic
+dim_F2 Sel_2 = 3 (discrete-log and Hilbert-symbol computations agree)
+  K(S,2) basis (6 elements):
+    b0 = -1   (norm 1)
+    b1 = y + 1   (norm -1)
+    b2 = -y   (norm -2)
+    b3 = 3   (norm 9)
+    b4 = 2*y + 1   (norm -7)
+    b5 = 2*y - 1   (norm -7)
+  local dimensions: p2: dim K_v*/K_v*^2 = 4, dim W_v = 4, p3: dim K_v*/K_v*^2 = 2, dim W_v = 2, p7(e1,f1,Mod(y - 3, y^2 - 2)): dim K_v*/K_v*^2 = 2, dim W_v = 2, p7(e1,f1,Mod(y + 3, y^2 - 2)): dim K_v*/K_v*^2 = 2, dim W_v = 2, real1: dim K_v*/K_v*^2 = 1, dim W_v = 1, real2: dim K_v*/K_v*^2 = 1, dim W_v = 1
+    image of T1   in Sel_2: True   exponent vector 011010000100
+    image of T2   in Sel_2: True   exponent vector 100100000011
+    image of T3   in Sel_2: True   exponent vector 111110000111
+    image of Q    in Sel_2: True   exponent vector 100100000000
+  span of the images of E(K)[2] and Q: dim 3
+  Selmer basis adapted to the known points (d_i = x - e_i classes):
+    delta(T1): (d1, d2) = (b1*b2*b4, b3) = (-5*y - 6, 3)
+    delta(T2): (d1, d2) = (b0*b3, b4*b5) = (-3, 7)
+    delta(Q): (d1, d2) = (b0*b3, 1) = (-3, 1)
+  classes of Sel_2 not explained by E(K)[2] and Q: 0
+
+-- model 2: y^2 = x^3 - 180 d^2 x - 432 d^3, d = 3 - sqrt2 (roots d*(-12), d*(6 +- 6 sqrt2)), roots permuted
+  dim Sel_2 = 3
+
+-- model 3: E0^(alpha), alpha = 42 (9 + 3 sqrt2): y^2 = x (x^2 - 36 alpha x + 252 alpha^2), roots 0, 2 alpha (9 +- 3 sqrt2)
+  alpha / (3 - sqrt2) is a square in K: True
+  dim Sel_2 = 3   (S has 4 primes here: the model is far from minimal)
+
+QUARK RESULT: dim_F2 Sel_2(E1/K) = 3 on all three models; 2-torsion contributes 2, the point Q contributes 1
+  => rank E1(K) >= 1 and rank + dim Sha[2] = 3 - 2 = 1
+  2-parity: (-1)^(dim - 2) = -1, root number -1 : consistent
+
+====================================================================================================
+LEPTON: (p,q,s) = (3,5,11), m = 14, K = Q(sqrt 42), alpha = 110 (14 + sqrt 42)
+bnfcertify(y^2 - 42) = 1 (class group and units unconditional)
+class group of K: [2]
+conductor norm 159720000 = [2, 6; 3, 1; 5, 4; 11, 3]
+bad primes (p, e, f, conductor exponent, Kodaira, Tamagawa): [(2, 2, 1, 6, 'I2*', 4), (3, 2, 1, 1, 'I2', 2), (5, 1, 2, 2, 'I0*', 4), (11, 1, 1, 2, 'I2*', 4), (11, 1, 1, 1, 'I2', 2)]
+Tamagawa product 256 ; torsion [2, 2] ; root number 1
+2-torsion x-coordinates: 0, 6160*y + 52360, 33880
+
+-- model 1: y^2 = x (x - e2) (x - e3)
+S: 6 finite primes [(2, 2, 1), (3, 2, 1), (5, 1, 2), (7, 2, 1), (11, 1, 1), (11, 1, 1)] ; 2 real places
+K(S,2): 8 S-unit generators (incl. torsion and fundamental units); S-class group []
+dim K(S,2) = r1 + r2 + |S| + dim Cl_S[2] = 2 + 0 + 6 + 0 = 8
+  dlog at p2: dim K_v*/K_v*^2 = 4; 40 random elements: square test, 25 same-class and 39 different-class pairs and additivity all agree with nfislocalpower
+  dlog at p3: dim K_v*/K_v*^2 = 2; 40 random elements: square test, 36 same-class and 6 different-class pairs and additivity all agree with nfislocalpower
+  dlog at p5: dim K_v*/K_v*^2 = 2; 40 random elements: square test, 36 same-class and 6 different-class pairs and additivity all agree with nfislocalpower
+  dlog at p7: dim K_v*/K_v*^2 = 2; 40 random elements: square test, 36 same-class and 6 different-class pairs and additivity all agree with nfislocalpower
+  dlog at p11(e1,f1,Mod(y - 3, y^2 - 42)): dim K_v*/K_v*^2 = 2; 40 random elements: square test, 36 same-class and 6 different-class pairs and additivity all agree with nfislocalpower
+  dlog at p11(e1,f1,Mod(y + 3, y^2 - 42)): dim K_v*/K_v*^2 = 2; 40 random elements: square test, 36 same-class and 6 different-class pairs and additivity all agree with nfislocalpower
+localisation K(S,2) -> prod_v K_v*/K_v*^2 injective using S, real places and 0 auxiliary primes
+  W_p2: dim 4 = expected 4 (13 samples, 3 local points); isotropic
+  W_p3: dim 2 = expected 2 (0 samples, 0 local points); isotropic
+  W_p5: dim 2 = expected 2 (0 samples, 0 local points); isotropic
+  W_p7: dim 2 = expected 2 (13 samples, 1 local points); isotropic
+  W_p11(e1,f1,Mod(y - 3, y^2 - 42)): dim 2 = expected 2 (0 samples, 0 local points); isotropic
+  W_p11(e1,f1,Mod(y + 3, y^2 - 42)): dim 2 = expected 2 (10 samples, 4 local points); isotropic
+  W_real1: dim 1 = expected 1 (0 samples, 0 local points); isotropic
+  W_real2: dim 1 = expected 1 (0 samples, 0 local points); isotropic
+dim_F2 Sel_2 = 4 (discrete-log and Hilbert-symbol computations agree)
+  K(S,2) basis (8 elements):
+    b0 = -1   (norm 1)
+    b1 = -2*y + 13   (norm 1)
+    b2 = 2   (norm 4)
+    b3 = y - 6   (norm -6)
+    b4 = 5   (norm 25)
+    b5 = -y - 7   (norm 7)
+    b6 = -y - 8   (norm 22)
+    b7 = -y + 8   (norm 22)
+  local dimensions: p2: dim K_v*/K_v*^2 = 4, dim W_v = 4, p3: dim K_v*/K_v*^2 = 2, dim W_v = 2, p5: dim K_v*/K_v*^2 = 2, dim W_v = 2, p7: dim K_v*/K_v*^2 = 2, dim W_v = 2, p11(e1,f1,Mod(y - 3, y^2 - 42)): dim K_v*/K_v*^2 = 2, dim W_v = 2, p11(e1,f1,Mod(y + 3, y^2 - 42)): dim K_v*/K_v*^2 = 2, dim W_v = 2, real1: dim K_v*/K_v*^2 = 1, dim W_v = 1, real2: dim K_v*/K_v*^2 = 1, dim W_v = 1
+    image of T1   in Sel_2: True   exponent vector 1100001100101011
+    image of T2   in Sel_2: True   exponent vector 1010101100110001
+    image of T3   in Sel_2: True   exponent vector 0110100000011010
+  span of the images of E(K)[2]: dim 2
+  Selmer basis adapted to the torsion image (d_i = x - e_i classes):
+    delta(T1): (d1, d2) = (b0*b1*b6*b7, b2*b4*b6*b7) = (-44*y + 286, -220)
+    delta(T2): (d1, d2) = (b0*b2*b4*b6*b7, b2*b3*b7) = (220, 28*y - 180)
+    not from E(K)[2]: (d1, d2) = (1, b4) = (1, 5)
+    not from E(K)[2]: (d1, d2) = (1, b0*b1) = (1, 2*y - 13)
+  classes of Sel_2 not explained by E(K)[2]: 2  (2-coverings x - e1 = d1 z1^2, x - e2 = d2 z2^2, x - e3 = d1 d2 z3^2, everywhere locally soluble)
+
+-- model 2: roots permuted and translated by c = 7 - 3 sqrt42
+  dim Sel_2 = 4
+
+-- model 3: twist representative alpha' = alpha * u^2, u = 1 + sqrt42 (same curve over K), roots scaled by u^2
+  dim Sel_2 = 4   (S has 7 primes)
+
+LEPTON RESULT: dim_F2 Sel_2(E/K) = 4 on all three models; 2-torsion contributes 2
+  => rank E(K) + dim Sha(E/K)[2] = 2
+  2-parity: (-1)^(dim - 2) = +1, root number +1 : consistent
+
+====================================================================================================
+quark : dim Sel_2 = 3, frozen prediction 3 -> MATCH
+lepton: dim Sel_2 = 4, frozen prediction 4 -> MATCH
+
+real	0m0.234s
+user	0m0.216s
+sys	0m0.016s

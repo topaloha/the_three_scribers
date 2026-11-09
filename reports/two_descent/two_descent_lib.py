@@ -352,24 +352,35 @@ class TwoDescent:
         F = self.F
         # surjectivity onto F_2^n and agreement with nfislocalpower
         basis = {}
-        tests = 0
-        while tests < ntests or len(basis) < pl.n:
+        tests = same = diff = 0
+        seen = {}  # dlog vector -> an element with that vector
+        prev = None
+        while tests < ntests or len(basis) < pl.n or same < ntests // 4:
             x = F.random_elt(50) * pl.varpi ** RNG.randint(-3, 3)
             if x == 0:
                 continue
-            d = pl.dlog(x)
+            d = tuple(pl.dlog(x))
             f2_add(basis, bits_to_int(d))
-            sq = int(pari.nfislocalpower(F.nf, pl.pr, x, 2))
-            assert sq == (0 if any(d) else 1), ('dlog disagrees with nfislocalpower', pl.name, x)
-            # also test a product of two elements that cancels, i.e. x * y^2 * (element with same class)
-            y = F.random_elt(50)
-            if y != 0:
-                assert pl.dlog(x * y * y) == d
+            # (i) x is a local square  <=>  dlog(x) = 0   (nfislocalpower is an independent PARI routine)
+            assert int(pari.nfislocalpower(F.nf, pl.pr, x, 2)) == (0 if any(d) else 1), ('dlog vs nfislocalpower', pl.name, x)
+            # (ii) two-sided class test: equal vectors <=> x * x' is a local square
+            if d in seen:
+                assert int(pari.nfislocalpower(F.nf, pl.pr, x * seen[d], 2)) == 1, ('equal dlog, different class', pl.name)
+                same += 1
+            else:
+                for d2, x2 in list(seen.items())[:3]:
+                    assert int(pari.nfislocalpower(F.nf, pl.pr, x * x2, 2)) == 0, ('different dlog, same class', pl.name)
+                    diff += 1
+                seen[d] = x
+            # (iii) homomorphism: dlog(x * prev) = dlog(x) + dlog(prev)
+            if prev is not None:
+                assert tuple(pl.dlog(x * prev[0])) == tuple(a ^ b for a, b in zip(d, prev[1])), ('dlog not additive', pl.name)
+            prev = (x, d)
             tests += 1
             if tests > 50 * ntests:
                 raise RuntimeError('dlog not surjective at %s' % pl.name)
-        # deliberately test elements in the same class: x * x' where x' has dlog = dlog(x)  -> square
-        self.say('  dlog at %s: dim K_v*/K_v*^2 = %d, %d random tests agree with nfislocalpower' % (pl.name, pl.n, tests))
+        self.say('  dlog at %s: dim K_v*/K_v*^2 = %d; %d random elements: square test, %d same-class and %d different-class '
+                 'pairs and additivity all agree with nfislocalpower' % (pl.name, pl.n, tests, same, diff))
 
     def loc(self, x, places=None):
         """Concatenated localisation vector of x at the given places (default: S, real, aux)."""
