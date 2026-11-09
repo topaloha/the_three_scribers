@@ -150,6 +150,31 @@ The ladder s ∈ {3, 7, 11} lands on gravity, flavour, space (matching the assig
 
 **OBS.33 (S) Packaging identities at F.** *(new in v12; part3 it.54–55)* The unit-speed velocity along the IR axis at F in the canonical parameter τ is Im F·e^{iθ₁₂} = (1/√14)(2√14/9 + 5i/9) = 2/9 + i·5/(9√14) = δ_K + i·sin θ₁₃ (the tangent of the IR circle with centre 5/28, radius 9/28, at F makes the angle 33.75° = θ₁₂ with the horizontal; the Euclidean speed is Im F = e^{−d(i,F)}); hence δ_K² + sin²θ₁₃ = 1/14 = e^{−2d(i,F)}, i.e. 4/81 + 25/1134 = 1/14 exactly; with the corpus relations sin θ₁₃ = δ_K tan θ₁₂ and sin θ₁₂ = 1 − 2δ_K this forces s = sin θ₁₂ = 5/9 (14(1 − s) = 4(1 + s)). Conjugation s gives v → −v̄, so Re v is odd: the shift δ_K → −δ_K in Brannen's formula is k ↔ −k, an orientation of the generation cycle Z/3, not a CP phase. The velocity is not a group invariant (at Q₃ along D3 it is (1/3)(2/9, −5/(9√14))); only angles are invariant — a packaging of known relations, not a result. "Two Z/4's are one": Cl(K) = Z/4 maps canonically (up to conjugation) into μ₄ ⊂ Q(i) by the quartic character ψ(𝔭₃) = i; the forms [1, 0, 14], [3, 2, 5], [2, 0, 7], [3, −2, 5] get 1, i, −1, −i; the genus character is ψ², conjugation σ sends ψ to ψ̄; V₄ = ⟨σ, f⟩ acts on Z/4 as x ↦ ±x + 2k; the "i of gravity" is the image of the tick under the quartic character, four ticks make a turn.
 
+**OBS.34 (T; S) The bit group: the sectors' binary choices are the characters of the genus field, and gravity's step is their commutator.** *(new 11-09; from the user's circuit text, `sector_voices/circuit_ru.md`; `checks/obs34_bit_group.py`, 11 checks)*
+- **(T) The group.** H = K(u(F)) (OBS.30; polredabs y⁸ + 4y⁶ + y⁴ − 6y² + 4) has Gal(H/Q) = D₄ = ⟨t, σ | t⁴ = σ² = 1, σtσ = t⁻¹⟩, with t the Frobenius of a prime over 3 (the tick) and σ complex conjugation (the orientation).
+  - The commutator is [t, σ] = t², the Frobenius class of 𝔭₂ and of 𝔭₇ ([𝔭₂] = [𝔭₇] = 𝔭₃²). It generates Gal(H/G), the top floor of the class-field tower.
+  - The actions on the dictionary's phase e^{iγ} = (√2 + √−7)/3 and on the room's contrast u(F) = 0.531010… (BOD.31):
+
+    | element | e^{iγ} | u(F) | reading |
+    |---|---|---|---|
+    | σ | e^{−iγ} | u(F) | orientation: the sign of the CP phase; F hears only magnitudes |
+    | t | −e^{iγ} | a number of modulus 1 | the gauge tick: quark ↔ lepton (R3's +π), and the amplitude listener F goes to the phase listener Q₃ |
+    | t² = [t, σ] | e^{iγ} | 1/u(F) | UV ↔ IR: W₂ on the listeners, the RG step in the gravity sky (GRV.17) |
+    | σt | −e^{−iγ} | — | γ ↦ π − γ |
+- **(T) Six bits, three characters.** The quotient D₄/⟨t²⟩ is V₄ = Gal(G/Q), G = Q(√2, √−7) = K(e^{iγ}). Its three non-trivial characters are the three quadratic subfields, and χ₋₅₆ = χ₈·χ₋₇ (genus theory of −56 = 8·(−7)). The binary choices that the circuit lists sector by sector fall onto them in pairs:
+
+  | character (field) | on σ | on t | the sectors' bits |
+  |---|---|---|---|
+  | χ₋₅₆ (K) | −1 | +1 | STP: the orientation a step forgets, i.e. the sign of the CP phase on K-objects such as e^{iα} (STP.28); GRV: the sheet of the scribe space at F (GRV.14) |
+  | χ₈ (Q(√2)) | +1 | −1 | OBS: the gauge bit, √2 in Z₇ (OBS.31); FLV: the sign of cos δ = ±√2/3 and R3's +π |
+  | χ₋₇ (Q(√−7)) | −1 | −1 | LNS: the Berry non-residue and the sign of the vacuum, i.e. the Gauss sum √−7 (LNS.09, LNS.15); BOD: the CP-flip primes, (ℓ/7) = −1 (BOD.16, BOD.28) |
+- **(S) Reading.** The circuit's "one bit in six mirrors" (its S 30%) is right sector by sector and wrong globally.
+  - Each sector sees one character. The six bits are three characters, two of them independent, and any two determine the third.
+  - The UV/IR bit t² is in the kernel of all three. It is the commutator of the gauge tick and the orientation, so it is not a third independent choice.
+  - Gravity hears it, flavour does not. The gravity sky hears the quartic channel, and χ₄(t²) = −1; the flavour sky hears the genus channel, which factors through V₄ (BOD.31).
+  - Both independent bits are choices of embedding: the orientation is the complex place, the gauge is the place over 7 (OBS.31). Arithmetic selects neither. The data select one element of the V₄-orbit {±e^{±iγ}} for each phase: +61.87° for CKM (J > 0) and the registered 241.87° for PMNS (FLV.14).
+  - What this does not give: a selector for either bit, or any number. It is the bookkeeping of which sector sees which sign.
+
 ---
 
 ## 2. Reading

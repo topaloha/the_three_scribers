@@ -47,3 +47,39 @@ Six agents (Sonnet 4.6, web access, no edits to the theory) each took on one sec
 ## What the voices are good for
 
 They read the theory from inside each sector and agree on where it stands. The arithmetic core holds, and the dictionary is still a phrasebook without a grammar. FLV and OBS converge independently on the same open problem: one principle for the three angle functions at Q₃. The 22% null sharpens that problem; it does not solve it. Three voices (STP, FLV, OBS) also say the same thing about weight: the faces of γ are one number, and the evidence lies in the inputs and in the registered predictions, not in the number of faces.
+
+---
+
+# The circuit (11-09; `circuit_ru.md`, the user's text, kept as written)
+
+One voice walks the six sectors in the order of birth, STP → LNS → BOD → OBS → FLV → GRV → STP, enters each from inside, and ends with four findings that only the full loop shows and a seven-item working program. The main session took the program item by item. The rule is the same as above: a reading enters only as a computed quantity.
+
+## The working program
+
+| # | item | status |
+|---|---|---|
+| 1 | Confluence of bits, edge STP ↔ GRV: the sign of the scribes' volume V under the flow's time reversal g | **Done (T), GRV.14.** g reverses the product of two bits, V and the sheet (√−14), and for an observer who keeps the sky it reverses V. The circuit's "first edge" (the step's forgotten d is the sign of V) is false: the step forgets the holomorphic d, which keeps V. Its H 40% "the arrow of time is the top of the class-field tower" is false: the top is t² = [t, σ], which is W₂ on the listeners. Both in DEAD 11-09. |
+| 2 | Three computations of the Body | The LMFDB tones: done 11-09 (BOD.34). Waldspurger at the listeners: the genus channel was done earlier on 11-09; **the quartic channel is done now (T, numerical, preregistered df6b3489cd7271e8; BOD.31)**: \|P_χ\|²·cosh(πr)/L(½, u_K ⊗ χ) = √\|D\|/8 = √14/4 for every heard pair. Level statistics: declined (see above). |
+| 3 | The eigenfunction of the class (odd, −, −) at Q₃ as the carrier of Δ = γ − π/2 | **Dead (DEAD 11-09).** The period heard there is P₄ = 2i·u(z₃): its phase is exactly 90° (χ₄(𝔭₃) = i), and its modulus is the quartic L-value. |
+| 4 | The CPT operator on the Ising chain | **Partly done (T), NEXT N4.** At h = 0, d is the staggered spin flip: T(−K) = σ_x T(K), and (σ_x T)² = T² is F∘d = F. The time reversal g maps the whole disc \|tanh K\| < 1 into Re z < −5/4, so it is not an operation on the chain, and the CP tick d∘g is not one either. KW∘g has tr²/det = 25/36: infinite order, like KW∘f (STP.31). |
+| 5 | "The clocks know K": the Berry exponent along the ladder | Already in LNS.09: on every rung −k is a non-residue mod 4k − 1, because k = 4⁻¹ is a square. The T₁-equivariant structure stays a direction. |
+| 6 | The three Π-functions from Q₃ | Closed as posed on 11-09 (NEXT N14). |
+| 7 | The F-zero theorem | A direction (NEXT N14). It has no number yet. |
+
+Added after the program, the same day: the bound tones along the closed geodesics of the three boosts (BOD.32, preregistered 8418d93b097c8339). Along the native flow's geodesic they hear only the trivial channel, so the two-sky meeting of BOD.32 belongs to the weight-2 tone alone.
+
+## The four findings of the full loop
+
+1. **"The loop carries one motion."** A reading (S), with no number.
+2. **"The relay of blindness."** Partly formalised by OBS.34. Each sector sees exactly one character of the genus group, and the six sectors pair up on three characters: STP and GRV on χ₋₅₆, OBS and FLV on χ₈, LNS and BOD on χ₋₇.
+3. **"The ring of bits: one binary carried around."** Corrected by OBS.34 (DEAD 11-09, strong form). There are three characters, two of them independent, and the UV/IR bit is the commutator [t, σ], not a third choice. What survives is the weak form: no sector holds a selector for its bit, because both independent bits are choices of embedding (the complex place and the place over 7).
+4. **"The empty centre" (F-zero theorem).** A direction.
+
+## One reading made exact
+
+The BOD section reads the pair (F, Q₃) as a quadrature detector, with I = L′(0, χ₄) = −ln u(F) and the gain equation 2 cosh I = exp L′(0, χ₂). With OBS.34 it has a precise form. The tick t carries the real contrast u(F) at the amplitude listener F to the unimodular value e^{iθ} at the phase listener Q₃. The two pairs are √2-conjugate: u + 1/u = ε, while e^{iθ} + e^{−iθ} = −1/ε. Hence 4·cosh I·cos θ = −1, with θ = 101.95° (4θ ≡ 47.81°, the corner Q₃ of BOD.31). This is one line from OBS.30 and carries no weight of its own.
+
+## Small notes on the text (left as written)
+
+- BOD: "my 138 tones" includes old forms. The listener tests use the 50 newforms.
+- GRV: "the qubit j = ½ is both the fixed point of the step and blind to curvature" is GRV.06–07 as written there.

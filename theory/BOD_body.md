@@ -301,6 +301,24 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
     - The four L-functions have conductors 14, 98, 448 and 3136, and all have root number +1. lfuncheckfeq confirms them to between 2⁻⁴⁵ and 2⁻¹⁵ (2⁻⁹ at R = 9.476).
     - Result: the ratio agrees for all six tones, to better than 2·10⁻⁵ relative. The near-silence of the genus channel at R = 6.7750, (P₂/P₀)² = 3.9·10⁻⁵, is the small central value L(½, u⊗χ₋₇) = 0.0039.
     - So the values of the bound tones at the four listeners predict the ratios of central L-values that were not put in. The theorem is Waldspurger's, and this is the numerical confirmation at level 14, with K ramified at both level primes. The quartic channel, a degree-4 Rankin–Selberg L-function, is not tested.
+  - **The quartic channel and the absolute constant (T, numerical; preregistered 11-09, hash df6b3489cd7271e8; `checks/bod31_quartic_channel.py`).**
+    - The frozen prediction: Q(u, χ) = |P_χ|²·cosh(πr)/L(½, u_K ⊗ χ) is one constant over all 24 heard (tone, channel) pairs. These are the six (+, +, +) tones in χ₀ and χ₂, the eight (+, −, −) tones with P₄ = 2u(F), and the four (−, −, −) tones with P₄ = 2i·u(z₃).
+      - L(s, u_K ⊗ χ) has degree 4, conductor 56²·14 = 43904 and gamma factor Γ_C(s + ir)Γ_C(s − ir).
+      - Its Euler factor at 2 and at 7 is (1 − c_p χ(𝔭_p) p^{−s})⁻¹, with χ(𝔭₂) = χ(𝔭₇) = χ(𝔭₃²): +1 for χ₀ and χ₂, −1 for χ₄.
+      - So the prediction says that the local factor for χ(𝔭_p) = w_p = −1 (quartic) equals the one for χ(𝔭_p) = w_p = +1 (genus), and that the archimedean factor is 1/cosh(πr).
+    - Method. The coefficients up to n = 6000 come from Fourier inversion in bands, at two heights per band. They are Hecke-consistent to 10⁻¹²–10⁻⁹. For R < 7 the degree-4 values of the genus channels equal the products of the degree-2 values of the test above to 10⁻⁷, which checks the Euler factors at 2 and 7.
+    - **Result: the constant is √|D|/8 = √14/4 = 0.9354143467.**
+      - The genus pairs give it to 2.4·10⁻⁷ for R < 7 (to 10⁻¹³ at R = 2.29), and to 2·10⁻⁵ at R = 7.99 and 9.48.
+      - The quartic tones give it to 4·10⁻¹¹ for the four with R < 5.3 (R = 2.847, 3.940, 4.522, 5.275), which are exactly the four the frozen accuracy rule (lfuncheckfeq ≤ −15 bits) admits. R = 6.348 and 7.065 give it to 10⁻⁸. Odd and even tones behave alike.
+      - Above R ≈ 7 the degree-4 values are good only to about 10⁻³. This was measured on the genus tones against their degree-2 products, and it does not improve with 12000 coefficients: the limit is the double-precision eigenfunction, whose errors the degree-4 gamma factor amplifies by about e^{πr}. There the six quartic tones agree within 5·10⁻³.
+    - So every bound tone is heard at the listeners with loudness |P_χ|² = (√|D|/8)·L(½, u_K ⊗ χ)/cosh(πr) (normalisation c₁ = 1), in each channel, and the two level primes contribute the same local factor for both signs. Above the ratio test, this pins the archimedean factor and the constant.
+    - **Literature (webresearcher, 11-09; files in `literature/raw/waldspurger/`).** The constant is the one the published formulas give once they are combined.
+      - Liu–Masri–Young (Compositio 2013, eqs. (3.1)–(3.3), after Zhang and Harcos–Michel) treat a Maass newform of prime level q split in K. For c₁ = 1 their formula gives |P_χ|²·cosh(πr)/L(½) = √|D|/2, with no dependence on the level.
+      - Cai–Shu–Tian (ANT 2014, Theorem 1.2) give the factor 2^{−μ(N, D)} for the μ primes dividing (N, D), with the form Steinberg and K ramified there. Here μ = 2, so √56/2·¼ = √14/4.
+      - But Cai–Shu–Tian state it for holomorphic weight 2, and no source found states the ramified case (μ > 0) for Maass forms. The run is therefore a numerical confirmation of the Maass analogue of their local factor, for both signs χ(𝔭_p) = w_p = ±1.
+      - Martin–Whitehouse (IMRN 2009) need E/F split at infinity, so they cover the real-quadratic (geodesic) case only.
+    - The phase of the quartic period is fixed by parity: 0° for even tones and 90° for odd ones. The listeners hear a modulus, and the only angle in the channel is the character value χ₄(𝔭₃) = i (DEAD 11-09: no γ − π/2 there).
+    - The channels X₀(14) does not hear have L ≠ 0 exactly where the Maass sky rule hands them to X¹⁴. Examples: χ₀ of the (+, −, −) tone R = 2.8467 has L = 2.4986; χ₂ of the (−, −, −) tone R = 3.9399 has 45.690; χ₄ of the (+, +, +) tone R = 2.2901 has 6.3509. Testing them needs the Shimura-curve solver. The remaining channels vanish as double zeros, each degree-2 factor having root number −1: χ₂ for (+, −, −) and χ₀ for (−, −, −).
 - **The CP tone: the weight-3 CM forms of level 56 (T; `checks/bod31_cp_tone.py`).** The new part of S₃(56, χ₋₅₆) has four Galois orbits:
   - f₁ over Q(√2), CM by K, a₃ = ±2√2: the gauges ψ(𝔭₃) = ±ϖ, i.e. the quark root γ and the lepton root γ + π. This orbit carries the dictionary (OBS.26).
   - f₂ over Q(√7), CM by K, a₃ = ±2√7: the gauges ±iϖ, with phases γ ± 90°.
@@ -376,12 +394,22 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
       - Computed in all 664 negative and 980 positive channel-residues.
       - So nothing in the twin is new except its pairing with the cusp channel. The (S) reading, coherent against incoherent, stays a reading.
   - (T by the rule) Every real torus in which 2 and 7 both stay inert, such as Q(√5), the golden field behind OBS.31's φ², is heard only by X¹⁴. The twin hears real probes that the modular room cannot.
+- **(T, numerical; preregistered 11-09, hash 8418d93b097c8339; `checks/bod32_maass_geodesics.py`, 8 checks) The bound tones along the three boosts.** This is the Maass analogue of the weight-2 periods above.
+  - The setting. The cycle integral is I_D(u) = ∫ u ds over one period, for each of the 50 level-14 Maass newforms with R < 10 (BOD.34, c₁ = 1). The closed geodesics are Q₈ = [14, 8, 1], Q₂₈ = [14, 14, 3] and Q₅₆ = [14, 0, −1]. On X₀(14) they have lengths 4b, 4c and 4a, so each runs four times along one side of K: b, c and the Fricke arc a.
+  - **Selection (G1 held).** Along all three geodesics exactly the six (+, +, +) tones are heard. The other 44 newforms give zero to 10⁻⁹ of their RMS.
+    - The (+, −, −) tones show the same dichotomy as at the listeners (BOD.31). Along D = 8, where 7 splits, ε(u ⊗ χ₈) = −1 and the L-value vanishes. Along D = 28 and 56 the L-values are non-zero (for R = 2.8467, 1.996·1.270 and 1.996·0.434), and the X₀(14) integral still vanishes. Both level primes fail the local condition there, so these channels are heard on X¹⁴.
+  - **The constant (G2 held).** For the (+, +, +) tones, I_D² = C_D·|Γ(¼ + ir/2)|⁴·L(½, u)·L(½, u ⊗ χ_D), with C_D independent of u. The values are C₈ = 0.112539554, C₂₈ = 0.105271101 and C₅₆ = 0.148875824, with spread ≤ 8·10⁻⁷ over the five tones that pass lfuncheckfeq ≤ −15. The sixth tone, R = 9.476, agrees to 2·10⁻⁴.
+  - **The value (observed after the run, not predicted).** C_D = √D·2^{−μ(14, D)}/(4π) to 1.3·10⁻⁷, with μ the number of primes dividing (14, D): 1 for D = 8, where 7 splits in Q(√2), and 2 for D = 28 and 56.
+    - Written with the completed L-function, |P|² = (√|D|/4)·2^{−μ}·Λ(½, u_K). This is the same formula as at the listeners: there L_∞ = Γ_C(½ + ir)Γ_C(½ − ir) = 2/cosh(πr), which gives √|D|/8. Here L_∞ = |Γ_R(½ + ir)|⁴ = |Γ(¼ + ir/2)|⁴/π.
+    - So one formula covers the CM points and the closed geodesics, for imaginary and real K alike. The factor 2^{−μ} is Cai–Shu–Tian's (above, and BOD.31); Martin–Whitehouse (IMRN 2009, Thm 1.1) is the real-quadratic statement, not compared term by term.
+  - **(G3) The odd channels vanish identically, for every bound tone.** ds does not see orientation, so I(Q) = I(−Q); the two narrow classes of D = 28 give the same integral to 10⁻¹⁴. The weight-2 tone heard exactly these channels (the imaginary periods above). The bound tones cannot.
 - (S) **The two skies meet along the native flow.**
   - For a form with real coefficients, the reflection σ (CP of FLV.45) sends a geodesic to one with the conjugate period. So the γ and bit geodesics are σ-odd (imaginary echoes) and the 45° geodesic is σ-even (a real echo).
   - The native flow's closed orbit is σ-odd, and its echo is the product of the gravity twist Q(i) and the flavour twist Q(√−7).
   - At the listeners the two skies are orthogonal (BOD.31); along the native flow they multiply. This is the first place where a σ-odd quantity uses both skies.
   - Half an orbit (one W₂ step, z₀ → Nz₀) carries half the period, 1.3255i = i·L(f ⊗ χ₋₄, 1). Modulo the lattice this is the rational 2-torsion point, the W₂ translation of BOD.21.
   - Weight: the identities are Gross–Kohnen–Zagier and BSD arithmetic of 14a and its twists. No physical number is read off yet (H ~5% that the complex 13-block is this echo; NEXT N13).
+  - *(11-09)* The meeting is a property of the weight-2 tone alone. The bound Maass tones hear the native flow's geodesic only in the trivial channel L(½, u)·L(½, u ⊗ χ₂₈), because arc length cannot see orientation (above). So no bound tone carries the product of the gravity and flavour twists.
 
 ⟡ Synthetic aperture radar: a plane flying a straight line and listening as it goes builds a picture sharper than any single antenna. Integrating the tone along a closed geodesic is that flight; the period is the image, and Waldspurger's formula is the lens equation that turns it into an L-value. ⟡
 
