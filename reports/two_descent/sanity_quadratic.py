@@ -17,6 +17,37 @@ import two_descent_lib as L
 
 pari = L.pari
 rnd = random.Random(42)
+
+
+def all_torsion(EK):
+    """All points of E(K)_tors (the point at infinity is [0])."""
+    import itertools
+    t = pari.elltors(EK)
+    gens, cyc = list(t[2]), [int(c) for c in t[1]]
+    out = []
+    for ex in itertools.product(*[range(c) for c in cyc]):
+        Pt = pari('[0]')
+        for g, k in zip(gens, ex):
+            Pt = pari.elladd(EK, Pt, pari.ellmul(EK, g, k))
+        out.append(Pt)
+    return out
+
+
+def half(F, EK, Q):
+    """A point R in E(K) with 2R = Q, or None."""
+    if len(Q) < 2:
+        return None
+    X = pari.ellxn(EK, 2)
+    pol = pari.lift(X[0] - Q[0] * X[1])
+    for xr in pari.nfroots(F.nf, pol):
+        xr = F.elt(str(xr))
+        fx = xr**3 + L.member(EK, 'a2') * xr**2 + L.member(EK, 'a4') * xr + L.member(EK, 'a6')
+        ys = pari.nfroots(F.nf, pari('x^2') - pari.lift(fx))
+        for yr in ys:
+            R = [xr, F.elt(str(yr))]
+            if pari.ellmul(EK, R, 2) == Q:
+                return R
+    return None
 summary = []
 FIELDS = [2, 42, 3, 5, 17, 34, -1, -14]
 N_BC, N_PT = 12, 6
@@ -63,7 +94,10 @@ for D in FIELDS:
             rk = int(aE[0]) + int(aD[0])
             if rk <= 1:
                 EK = pari.ellinit([0, -(a + b), 0, a * b, 0], F.nf)
-                reg, indep = 1, True
+                tors = all_torsion(EK)
+                tors_z = [Dsc.in_selmer(L.kummer(T[0], Dsc.roots))[1] for T in tors if len(T) == 2]
+                assert L.f2_rank(tors_z) == 2  # E(K)_tors / 2 has dimension 2 (full 2-torsion)
+                reg, indep, halvings = 1, True, 0
                 if rk == 1:
                     if int(aE[0]) == 1:
                         pts = list(r[3]) or list(pari.ellrank(E, 6)[3]) or [pari.ellheegner(E)]
@@ -72,8 +106,11 @@ for D in FIELDS:
                         pts = list(rD[3]) or list(pari.ellrank(ED, 6)[3]) or [pari.ellheegner(ED)]
                         PK = [F.elt(str(pts[0][0] / D)), F.elt('(%s)*y/%d' % (pts[0][1], D * D))]
                     assert pari.ellisoncurve(EK, PK)
+                    # 2-saturate: while delta(P) lies in the torsion image, replace P by a half of P - T
+                    while L.f2_rank(tors_z + [Dsc.in_selmer(L.kummer(PK[0], Dsc.roots))[1]]) == 2:
+                        PK = next(R for T in tors for R in [half(F, EK, pari.elladd(EK, PK, pari.ellneg(EK, T)))] if R is not None)
+                        halvings += 1
                     reg = pari.ellheight(EK, PK)
-                    indep = L.f2_rank([Dsc.in_selmer(im)[1] for im in imgs[:2] + [L.kummer(PK[0], Dsc.roots)]]) == 3
                 sha = float(aE[1] * aD[1] / (pari.ellbsd(EK) * reg))
                 n = round(sha)
                 v2 = int(pari.valuation(n, 2)) if n else -1
@@ -82,8 +119,8 @@ for D in FIELDS:
                 stats['bsd'] = stats.get('bsd', 0) + 1
                 stats['bsd_ok'] = stats.get('bsd_ok', 0) + good
                 stats['bsd_eq'] = stats.get('bsd_eq', 0) + (good and v2 == sel_sha)
-                print('        BSD over K: rank %d, |Sha(E/K)|_an = %.8f, v_2 = %d ; Sel_2 gives dim Sha[2] = %d %s' % (
-                    rk, sha, v2, sel_sha, 'OK' if good else 'MISMATCH'), flush=True)
+                print('        BSD over K: rank %d, E(K)_tors %s, point halved %d times, |Sha(E/K)|_an = %.8f, v_2 = %d ; Sel_2 gives dim Sha[2] = %d %s' % (
+                    rk, pari.elltors(EK)[1], halvings, sha, v2, sel_sha, 'OK' if good else 'MISMATCH'), flush=True)
     # ---- (b) curves over K with a constructed point
     done = 0
     while done < N_PT:

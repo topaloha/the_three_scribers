@@ -170,7 +170,7 @@ class FinitePlace:
         t = _appr(F.nf, pr)
         if F.deg > 1:
             t = pari.nfbasistoalg(F.nf, t)
-            if pari.type(t) != 't_POLMOD':
+            if t.type() != 't_POLMOD':
                 t = F.elt(str(t))
         self.t = t
         assert int(pari.nfeltval(F.nf, self.t, pr)) == -1
@@ -320,13 +320,13 @@ class TwoDescent:
     def to_elt(self, g):
         """Any PARI representation of a field element -> t_POLMOD (deg > 1) or rational (deg 1)."""
         F = self.F
-        if pari.type(g) == 't_MAT':
+        if g.type() == 't_MAT':
             g = pari.nffactorback(F.nf, g)
-        if pari.type(g) == 't_COL':
+        if g.type() == 't_COL':
             g = pari.nfbasistoalg(F.nf, g)
         if F.deg == 1:
-            return pari.lift(g) if pari.type(g) == 't_POLMOD' else g
-        return g if pari.type(g) == 't_POLMOD' else F.elt(str(g))
+            return pari.lift(g) if g.type() == 't_POLMOD' else g
+        return g if g.type() == 't_POLMOD' else F.elt(str(g))
 
     def cls_element(self, g, d):
         """x with (x) = b^2 * (S-ideal), b = g^(d/2), g of order d in Cl_S."""
@@ -337,7 +337,7 @@ class TwoDescent:
         cyc = member(F.bnf, 'cyc')
         M = pari.matconcat(pari(cs))
         sol = _solvemod(M, pari.Col(cyc), c0)
-        assert pari.type(sol) == 't_COL', 'b^2 is not S-principal'  # matsolvemod returns the t_INT 0 on failure
+        assert sol.type() == 't_COL', 'b^2 is not S-principal'  # matsolvemod returns the t_INT 0 on failure
         I = b2
         for q, a in zip(self.S, sol):
             I = pari.idealmul(F.nf, I, pari.idealpow(F.nf, q, -int(a)))

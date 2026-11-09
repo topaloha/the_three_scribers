@@ -45,6 +45,43 @@ def certify(F):
     assert c == 1
 
 
+KOD = {0: 'I0', 1: 'II', 2: 'III', 3: 'IV', -1: 'I0*', -2: 'II*', -3: 'III*', -4: 'IV*'}
+
+
+def kodaira(k):
+    k = int(k)
+    return KOD.get(k) or ('I%d' % (k - 4) if k > 4 else 'I%d*' % (-k - 4))
+
+
+def local_types(E):
+    """(p, e, f, conductor exponent, Kodaira symbol, Tamagawa number) at every bad prime."""
+    gr = pari.ellglobalred(E)
+    out = []
+    for pr, ex in zip(gr[3][0], gr[3][1]):
+        lr = pari.elllocalred(E, pr)
+        out.append((int(L.member(pr, 'p')), int(L.member(pr, 'e')), int(L.member(pr, 'f')), int(ex), kodaira(lr[1]), int(lr[3])))
+    return out
+
+
+def adapted_basis(D, known):
+    """Basis of Sel_2 = (images of the known points, independent ones) + (complement, chosen with fewest K(S,2) factors)."""
+    span, rows = {}, []
+    for nm, z in known:
+        if L.f2_add(span, z):
+            rows.append((nm, z))
+    elems = [0]
+    for s in D.sel_A:
+        elems += [e ^ s for e in elems]
+    extra = [z for z in sorted(set(elems), key=lambda z: (bin(z).count('1'), z)) if L.f2_add(span, z)]
+    return rows, extra
+
+
+def show_pair(D, z):
+    a, c = z & ((1 << D.n) - 1), z >> D.n
+    nm = lambda v: '*'.join('b%d' % j for j in range(D.n) if (v >> j) & 1) or '1'
+    return '(d1, d2) = (%s, %s) = (%s, %s)' % (nm(a), nm(c), pari.lift(D.elt_from_vec(a)), pari.lift(D.elt_from_vec(c)))
+
+
 # ------------------------------------------------------------------------------------------------------------ quark
 print('=' * 100)
 print('QUARK: (p,q,s) = (2,3,7), K = Q(sqrt 2), E1 = E0^(3 - sqrt 2)')
@@ -59,10 +96,10 @@ E1 = pari.ellinit([0, 0, 0, -180 * d**2, -432 * d**3], F.nf)
 Em = pari.ellminimalmodel(E1)
 print('ellminimalmodel(E0^(3-sqrt2)) coefficients:', [pari.lift(c) for c in Em[:5]])
 print('given minimal model [0,0,0,A,B]: same j as E0^(3-sqrt2): %s ; same discriminant as ellminimalmodel: %s' % (
-    pari.ellj(Emin) == pari.ellj(E1), L.member(Emin, 'disc') == L.member(Em, 'disc')))
+    L.member(Emin, 'j') == L.member(E1, 'j'), L.member(Emin, 'disc') == L.member(Em, 'disc')))
 gr = pari.ellglobalred(Emin)
 print('conductor norm %s = %s' % (pari.idealnorm(F.nf, gr[0]), pari.factor(pari.idealnorm(F.nf, gr[0]))))
-print('conductor primes (p, e, f, exponent):', [(int(L.member(p, 'p')), int(L.member(p, 'e')), int(L.member(p, 'f')), int(e)) for p, e in zip(gr[3][0], gr[3][1])])
+print('bad primes (p, e, f, conductor exponent, Kodaira, Tamagawa):', local_types(Emin))
 print('Tamagawa product %s ; torsion %s ; root number %s' % (gr[2], pari.elltors(Emin)[1], pari.ellrootno(Emin)))
 rts = roots_of(F, 0, A, B)
 print('2-torsion x-coordinates on the minimal model:', [pari.lift(r) for r in rts])
@@ -75,9 +112,15 @@ span = selmer_report(D, F, [('T1', rts[0]), ('T2', rts[1]), ('T3', rts[2]), ('Q'
 print('  span of the images of E(K)[2] and Q: dim %d' % span)
 dims.append(D.dim)
 results['quark'] = dict(dim=D.dim, span_known=span, basis=D.basis, sel=D.selmer_pairs())
-print('  Selmer group basis (d1, d2) = (x - e1, x - e2) classes:')
-for (d1, d2) in D.selmer_pairs():
-    print('    (%s, %s)' % (pari.lift(d1), pari.lift(d2)))
+known = [(nm, D.in_selmer(L.kummer(x, D.roots))[1]) for nm, x in [('T1', rts[0]), ('T2', rts[1]), ('Q', Qpt[0])]]
+rows, extra = adapted_basis(D, known)
+print('  Selmer basis adapted to the known points (d_i = x - e_i classes):')
+for nm, z in rows:
+    print('    delta(%s): %s' % (nm, show_pair(D, z)))
+for z in extra:
+    print('    unexplained: %s' % show_pair(D, z))
+print('  classes of Sel_2 not explained by E(K)[2] and Q: %d' % len(extra))
+results['quark']['extra'] = len(extra)
 
 print('\n-- model 2: y^2 = x^3 - 180 d^2 x - 432 d^3, d = 3 - sqrt2 (roots d*(-12), d*(6 +- 6 sqrt2)), roots permuted')
 r2 = [d * F.elt('6 - 6*y'), d * F.elt('-12'), d * F.elt('6 + 6*y')]
@@ -109,7 +152,7 @@ a = F.elt('110*(14 + y)')
 E = pari.ellinit([0, -56 * a, 0, 616 * a**2, 0], F.nf)
 gr = pari.ellglobalred(E)
 print('conductor norm %s = %s' % (pari.idealnorm(F.nf, gr[0]), pari.factor(pari.idealnorm(F.nf, gr[0]))))
-print('conductor primes (p, e, f, exponent):', [(int(L.member(p, 'p')), int(L.member(p, 'e')), int(L.member(p, 'f')), int(e)) for p, e in zip(gr[3][0], gr[3][1])])
+print('bad primes (p, e, f, conductor exponent, Kodaira, Tamagawa):', local_types(E))
 print('Tamagawa product %s ; torsion %s ; root number %s' % (gr[2], pari.elltors(E)[1], pari.ellrootno(E)))
 e2, e3 = 2 * a * F.elt('14 + y'), 2 * a * F.elt('14 - y')
 for r in (e2, e3):
@@ -125,14 +168,16 @@ span = selmer_report(D, F, [('T1', rts[0]), ('T2', rts[1]), ('T3', rts[2])], 'le
 print('  span of the images of E(K)[2]: dim %d' % span)
 dims.append(D.dim)
 results['lepton'] = dict(dim=D.dim, span_known=span)
-print('  Selmer group basis (d1, d2) = (x - e1, x - e2) classes, as exponent vectors on b0..b%d:' % (D.n - 1))
-tors_basis = {}
-for nm, x in [('T1', rts[0]), ('T2', rts[1])]:
-    L.f2_add(tors_basis, D.in_selmer(L.kummer(x, rts))[1])
-for z in D.sel_A:
-    a1, c1 = z & ((1 << D.n) - 1), z >> D.n
-    tag = 'torsion image' if L.f2_reduce(dict(tors_basis), z) == 0 else 'not from E(K)[2]'
-    print('    d1 = %s, d2 = %s   [%s]' % (format(a1, '0%db' % D.n)[::-1], format(c1, '0%db' % D.n)[::-1], tag))
+known = [(nm, D.in_selmer(L.kummer(x, D.roots))[1]) for nm, x in [('T1', rts[0]), ('T2', rts[1])]]
+rows, extra = adapted_basis(D, known)
+print('  Selmer basis adapted to the torsion image (d_i = x - e_i classes):')
+for nm, z in rows:
+    print('    delta(%s): %s' % (nm, show_pair(D, z)))
+for z in extra:
+    print('    not from E(K)[2]: %s' % show_pair(D, z))
+print('  classes of Sel_2 not explained by E(K)[2]: %d  (2-coverings x - e1 = d1 z1^2, x - e2 = d2 z2^2, x - e3 = d1 d2 z3^2,'
+      ' everywhere locally soluble)' % len(extra))
+results['lepton']['extra'] = len(extra)
 
 print('\n-- model 2: roots permuted and translated by c = 7 - 3 sqrt42')
 c = F.elt('7 - 3*y')
