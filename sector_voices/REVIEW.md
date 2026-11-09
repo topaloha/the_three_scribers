@@ -79,6 +79,16 @@ Added after the program, the same day: the bound tones along the closed geodesic
 
 The BOD section reads the pair (F, Q₃) as a quadrature detector, with I = L′(0, χ₄) = −ln u(F) and the gain equation 2 cosh I = exp L′(0, χ₂). With OBS.34 it has a precise form. The tick t carries the real contrast u(F) at the amplitude listener F to the unimodular value e^{iθ} at the phase listener Q₃. The two pairs are √2-conjugate: u + 1/u = ε, while e^{iθ} + e^{−iθ} = −1/ε. Hence 4·cosh I·cos θ = −1, with θ = 101.95° (4θ ≡ 47.81°, the corner Q₃ of BOD.31). This is one line from OBS.30 and carries no weight of its own.
 
+## Wishes in the sector entries outside the program
+
+- **STP (2): a Hamiltonian H(w) whose coherent-state equation is the flow.** No such Hamiltonian exists.
+  - The multipliers are real: −1, +1, +1, −1 at z = 0, 1, −7/2, ∞. So the flow is not Hamiltonian (area-preserving).
+  - On the round sphere it is not a gradient flow either, because the condition ∂_z(ρf) ∈ R fails.
+  - It is the boost d(log h)/dt = 1, lifted through the double cover h(z) = (z − 1)(2z + 7)/z. The cover is branched at z = ±i√14/2, with branch values 5 ± 2√−14 = 9e^{±iα}. This is STP.03–04 as written.
+  - The "physical system" hole stays where N2 puts it.
+- **OBS (1): fill OBS.31's empty cells with a frozen selection rule.** Not taken, because no rule was proposed that fixes the cells before looking.
+- **LNS (2): a question where 3 comes out without being put in.** Not posed precisely enough to compute.
+
 ## Small notes on the text (left as written)
 
 - BOD: "my 138 tones" includes old forms. The listener tests use the 50 newforms.
