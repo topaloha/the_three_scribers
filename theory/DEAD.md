@@ -256,7 +256,16 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
 
 - *(11-02)* θ₁₃ from distinctions through F that end at Bianchi cusps c√−14 (geodesics in H³ through F with ends in K). These tilt the focus axis toward UV by sin = (y² − 1)/(y² + 1), y = 14c: 3/5 for c = 1/7 (the 𝔭₇-class), 24/25 for c = 1/2 (𝔭₂). No natural c gives a small tilt, and all such tilts are real (the δ = 270° branch). [calc 11-02]
 
-**GRV** — nothing new.
+**GRV — gravity, geometry**
+- *(11-09, brought by the user from a previous session)* **"Kerr photon polarization holonomy gives the theory angles γ, θ₁₂, α."**
+  - The previous session reported Ψ ≈ 61.87° ≈ γ and Ψ ≈ 33.75° ≈ θ₁₂ for spherical photon orbits in Kerr at a = 7/9, r₀ = 3M. These were code artifacts: three independent transport codes (v1–v3) had bugs in sign-tracking at θ turning points or in the angle reconstruction at endpoints, producing the systematic pattern Ψ = 90° + init_angle.
+  - **Walker-Penrose theorem ⟹ Ψ ≡ 0 identically.** The Walker-Penrose invariant κ ∈ C is conserved along every Kerr geodesic. κ is linear in the polarization vector f and, together with g(f, k) = 0 and g(f, f) = const, uniquely determines f at each point given k and the tetrad. The Kinnersley tetrad at a spherical orbit (r = r₀ = const) depends only on (r₀, θ), not on (t, φ). After one θ-oscillation, θ returns to its initial value, the tetrad returns, κ is unchanged, so f returns: Ψ = 0.
+  - Numerical confirmation: a v4 code with smooth second-order ODE d²θ/dτ² = ½ dΘ/dθ (no reflections, no sign tracking) gives Ψ = +0.003° ≈ 0 at a = 7/9, r₀ = 3M.
+  - The Marck formula comparison (user's question B) is moot: the Marck integral ∫ λcosθ/(sinθ√Θ) dθ cancels over a full period by the θ → π − θ symmetry, also giving zero.
+  - **Φ-advance scan.** Δφ mod 2π is a continuous function of a at fixed r₀ = 3M. It can hit any theory angle: Δφ mod 2π ≈ γ at a = 0.4558 (a² = 0.2078), ≈ θ₁₂ at a = 0.2443 (a² = 0.0597), ≈ α at a = 0.4129 (a² = 0.1705). All a² are ugly; this is one-parameter curve inversion, not structure.
+  - **Frequency ratio.** ω_φ/ω_θ at a = 7/9, r₀ = 3M is −0.71721, close to −5/7 = −0.71429 but off by 0.003. The best rational approximation (denominator ≤ 100) is −71/99. For ω_φ/ω_θ = −5/7 exactly, a² = 0.619; for −13/14, a² = 0.0344. Neither is a number of the theory.
+  - **η = 27 for all a at r₀ = 3M** (algebraic: λ = −2a → η = 27 + 9a² − 9a² = 27). This is a property of the Schwarzschild photon sphere, not a selection.
+  - Verdict: dead. The polarization holonomy is identically zero by theorem, the φ-advance is a continuous function with no selection, and the frequency ratio at a = 7/9 is not a clean rational. The Kerr photon orbit at a = sin²γ = 7/9 carries no structural connection to the theory. [calc 11-09; scratchpad `kerr_hol4.py`, `kerr_phi_advance.py`, `kerr_phi_mod2pi.py`, `kerr_freq_ratio.py`]
 
 **MTH — method**
 - A first pass compared minimal polynomials in different variables (x vs y) and reported "vertex ≠ H" — after the fix 3/3. A preregistered quantity was ill-posed (defect defined only mod 4 in one linearization). Lesson: freeze priors with a hash before computing (prereg_sNN.txt), and check rediscoveries against the corpus before calling a result new — part3 rediscovered GNS.01–02, 2k.20–21, F0.1, cm_flows v2 §3 and (2.7), four_CP v3 §2.3. [part3 it.67, it.71, it.73, it.76, it.78]
