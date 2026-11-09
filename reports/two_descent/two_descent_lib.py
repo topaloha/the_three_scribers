@@ -23,6 +23,13 @@ pari.allocatemem(2 * 10**9)
 pari.set_real_precision(38)
 
 _mem = {}
+_appr = pari('(nf, pr) -> idealappr(nf, Mat([pr, -1]))')
+_solvemod = pari('(M, D, c) -> matsolvemod(M, D, c)')
+_samepr = pari('(nf, p, q) -> idealhnf(nf, p) == idealhnf(nf, q)')
+
+
+def same_prime(nf, p, q):
+    return bool(_samepr(nf, p, q))
 
 
 def member(z, name):
@@ -159,9 +166,13 @@ class FinitePlace:
         expected = 2 + (self.e * self.f if self.p == 2 else 0)
         assert self.n == expected, ('local dimension', self.n, expected)
         # anti-uniformizer t: v_p(t) = -1, v_q(t) >= 0 for q != p ; uniformizer varpi = 1/t
-        self.t = pari.idealappr(F.nf, pari.Mat(pari([[pr, -1]])) if False else pari.matrix(1, 2, [pr, -1]))
+        t = _appr(F.nf, pr)
+        if F.deg > 1:
+            t = pari.nfbasistoalg(F.nf, t)
+            if pari.type(t) != 't_POLMOD':
+                t = F.elt(str(t))
+        self.t = t
         assert int(pari.nfeltval(F.nf, self.t, pr)) == -1
-        self.t = pari.nfbasistoalg(F.nf, self.t) if F.deg > 1 else self.t
         self.varpi = 1 / self.t
         self.name = 'p%d' % self.p + ('' if self.e * self.f == F.deg else '(e%d,f%d,%s)' % (
             self.e, self.f, pari.nfbasistoalg(F.nf, member(pr, 'gen')[1]) if F.deg > 1 else ''))
@@ -282,13 +293,8 @@ class TwoDescent:
         U = pari.bnfsunit(F.bnf, pari(self.S))
         tu = member(F.bnf, 'tu')
         assert int(tu[0]) % 2 == 0
-        gens = [tu[1]] + list(member(F.bnf, 'fu')) + list(U[0])
-        if F.deg == 1:
-            gens = [pari(-1)] + [pari.nfbasistoalg(F.nf, g) if pari.type(g) == 't_COL' else g for g in U[0]]
-            gens = [pari.lift(g) if pari.type(g) == 't_POLMOD' else g for g in gens]
-        else:
-            gens = [g if pari.type(g) == 't_POLMOD' else pari.nfbasistoalg(F.nf, g) for g in gens]
-            gens = [g if pari.type(g) == 't_POLMOD' else F.elt(str(g)) for g in gens]
+        fu = list(member(F.bnf, 'fu')) if F.r1 + F.r2 > 1 else []
+        gens = [self.to_elt(g) for g in [tu[1]] + fu + list(U[0])]
         clS = U[4]
         cyc = [int(c) for c in clS[1]]
         self.say('K(S,2): %d S-unit generators (incl. torsion and fundamental units); S-class group %s' % (len(gens), cyc))
@@ -299,11 +305,8 @@ class TwoDescent:
         for g in gens:
             fa = pari.idealfactor(F.nf, g)
             for i in range(len(fa[0])):
-                pr = fa[0][i]
-                if not any(bool(pari.idealval(F.nf, pr, q) > 0) and member(pr, 'p') == member(q, 'p')
-                           and pari.idealval(F.nf, pr, q) > 0 for q in self.S):
-                    if not any(self._same_prime(pr, q) for q in self.S):
-                        assert int(fa[1][i]) % 2 == 0, 'generator with odd valuation outside S'
+                if not any(self._same_prime(fa[0][i], q) for q in self.S):
+                    assert int(fa[1][i]) % 2 == 0, 'generator with odd valuation outside S'
         exp_dim = F.r1 + F.r2 + len(self.S) + sum(1 for d in cyc if d % 2 == 0)
         assert len(gens) == exp_dim
         self.say('dim K(S,2) = r1 + r2 + |S| + dim Cl_S[2] = %d + %d + %d + %d = %d' % (
@@ -311,10 +314,18 @@ class TwoDescent:
         return gens
 
     def _same_prime(self, pr, q):
+        return same_prime(self.F.nf, pr, q)
+
+    def to_elt(self, g):
+        """Any PARI representation of a field element -> t_POLMOD (deg > 1) or rational (deg 1)."""
         F = self.F
-        if member(pr, 'p') != member(q, 'p'):
-            return False
-        return int(pari.idealval(F.nf, pari.idealhnf(F.nf, pr), q)) > 0 and int(pari.idealval(F.nf, pari.idealhnf(F.nf, q), pr)) > 0
+        if pari.type(g) == 't_MAT':
+            g = pari.nffactorback(F.nf, g)
+        if pari.type(g) == 't_COL':
+            g = pari.nfbasistoalg(F.nf, g)
+        if F.deg == 1:
+            return pari.lift(g) if pari.type(g) == 't_POLMOD' else g
+        return g if pari.type(g) == 't_POLMOD' else F.elt(str(g))
 
     def cls_element(self, g, d):
         """x with (x) = b^2 * (S-ideal), b = g^(d/2), g of order d in Cl_S."""
@@ -323,16 +334,15 @@ class TwoDescent:
         c0 = pari.bnfisprincipal(F.bnf, b2, 0)
         cs = [pari.bnfisprincipal(F.bnf, q, 0) for q in self.S]
         cyc = member(F.bnf, 'cyc')
-        M = pari.matconcat(pari(cs)) if cs else pari.matrix(len(cyc), 0)
-        sol = pari.matsolvemod(M, pari.matdiagonal(cyc) * 0 + pari.Col(cyc), c0) if False else \
-            pari('(M, D, c) -> matsolvemod(M, D, c)')(M, pari.Col(cyc), c0)
+        M = pari.matconcat(pari(cs))
+        sol = _solvemod(M, pari.Col(cyc), c0)
         assert sol != 0
         I = b2
         for q, a in zip(self.S, sol):
             I = pari.idealmul(F.nf, I, pari.idealpow(F.nf, q, -int(a)))
         r = pari.bnfisprincipal(F.bnf, I, 1)
         assert all(int(c) == 0 for c in r[0])
-        x = pari.nfbasistoalg(F.nf, r[1])
+        x = self.to_elt(r[1])
         self.say('  class-group element of K(S,2): %s' % x)
         return x
 
