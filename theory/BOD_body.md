@@ -274,6 +274,27 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
     - weight 4 and the other weight-8 form: silent.
   - (S) Which sky hears which distinction is decided by the tone's Atkin–Lehner signs. For the room's own tone, flavour hears the quark/lepton genus and gravity hears the UV/IR orientation.
   - The preregistered odd-spin test was inapplicable. It said that at weights ≡ 0 mod 4 the type I listeners (⟂ i) fall silent in flavour, so χ₂/χ₀ = 1. But no rational odd-spin form puts χ₀ and χ₂ in the flavour sky with root number +1.
+- **The bound tones at the listeners (T; `checks/bod31_maass_listeners.py`, 7 checks; preregistered 11-09, hash 2425c49dfee6195b; NEXT N14, the Katok–Sarnak item).** Take the 50 level-14 Maass newforms with R < 10 (BOD.34): parity ε₀, Atkin–Lehner signs (w₂, w₇).
+  - The listeners are z₁ = F, z₂ = W₂F, z₃ = (−1 + F)/3 (the form [42, 28, 5]) and z₄ = (1 + F)/3 = −z̄₃. W₁₄ fixes all four. W₂ and W₇ act on them as translation by the order-2 class c = [𝔭₂] = [𝔭₇]. The reflection z ↦ −z̄ acts as A ↦ A⁻¹. Hence u(z_{cA}) = w₂u(z_A) = w₇u(z_A) and u(z_{A⁻¹}) = ε₀u(z_A).
+  - **The rule** (proof from these three symmetries; then checked numerically: zeros below 10⁻⁸, heard values of order 1, relative to the RMS of u):
+
+    | (ε₀, w₂, w₇) | newforms, R < 10 | heard at | channels |
+    |---|---|---|---|
+    | (+, +, +) | 6 | F, W₂F and the Q₃ pair; values equal within each pair | genus only: P₀ = 2(u(F) + u(z₃)), P₂ = 2(u(F) − u(z₃)) |
+    | (+, −, −) | 8 | F and W₂F only, with opposite values | quartic only: P₄ = P̄₄ = 2u(F) |
+    | (−, −, −) | 4 | the Q₃ pair only, with opposite values | quartic only: P₄ = 2i·u(z₃) = −P̄₄ |
+    | (−, +, +) | 6 | silent | — |
+    | w₂ ≠ w₇ (Fricke −1) | 26 | silent | — |
+
+  - No heard value vanishes by accident (preregistered H 90%; held for all 18 heard tones).
+  - The genus ratio (P₂/P₀)² for the six (+, +, +) tones, R = 2.2901, 5.0307, 6.7163, 6.7750, 7.9870, 9.4756: 0.2210, 416.76, 15.957, 0.000039, 58.117, 5.8897.
+  - **Root numbers (T by the standard local formulas).** ε(u) = (−1)^δ·w₂w₇, ε(u ⊗ χ₋₅₆) = (−1)^δ, ε(u ⊗ χ₋₇) = (−1)^δ·w₂ and ε(u ⊗ χ₈) = (−1)^δ·w₇, where δ = 0 for even and δ = 1 for odd.
+    - Both channel products have root number w₁₄, whatever the parity. So the silence of the odd (−, +, +) tones is a double zero: each factor has sign −1.
+    - For the (+, −, −) tones in the genus channel, and the (+, +, +) tones in the quartic channel, the root number is +1 and the period on X₀(14) still vanishes. By the Tunnell–Saito dichotomy such a channel is heard on the other indefinite avatar, the Shimura curve X¹⁴ (B_{2,7}).
+  - **The Maass sky rule.** The χ-channel of a bound tone is heard on X₀(14) iff w_p = χ(𝔭_p) at p = 2 and p = 7, provided the factors' root numbers allow it. It is heard on X¹⁴ iff w_p = −χ(𝔭_p) at both. With one p of each kind, w₁₄ = −1 and the tone is silent everywhere.
+    - This is the weight-2 sky rule above, read as one rule. The channel is heard on the quaternion algebra ramified at the p with w_p = −χ(𝔭_p) (i.e. sign(a_p)·χ(𝔭_p) = +1). It is also ramified at ∞ for a discrete series at ∞ (weight 2, the definite skies), but not for a principal series (Maass, the indefinite avatars).
+  - (S) The image of BOD.31's "F hears magnitudes, Q₃ hears phases" now has a precise form. Even (cosine) tones are heard at F. Odd (sine) tones are heard only at the phase corner Q₃, and only in the quartic (UV/IR) channel. The genus (flavour) channel hears only even tones with w₂ = w₇ = +1.
+  - Owed: the Waldspurger test. (P₂/P₀)² should equal L(½, u⊗χ₋₇)L(½, u⊗χ₈)/(L(½, u)L(½, u⊗χ₋₅₆)) times a ratio of local factors, which was 1 for 14a. The conductor 3136 of u ⊗ χ₋₅₆ needs about 1850 coefficients (PARI `lfuncost`), i.e. c_p for p < 2000. That means a Fourier inversion of the solved forms at heights y ≈ 10⁻³.
 - **The CP tone: the weight-3 CM forms of level 56 (T; `checks/bod31_cp_tone.py`).** The new part of S₃(56, χ₋₅₆) has four Galois orbits:
   - f₁ over Q(√2), CM by K, a₃ = ±2√2: the gauges ψ(𝔭₃) = ±ϖ, i.e. the quark root γ and the lepton root γ + π. This orbit carries the dictionary (OBS.26).
   - f₂ over Q(√7), CM by K, a₃ = ±2√7: the gauges ±iϖ, with phases γ ± 90°.
@@ -293,6 +314,8 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 - (S) This makes the room of BOD.30 concrete: an exit at the centre, three walls that return the UV–IR distinction as a magnitude, two walls that return it as a phase, and four listeners at the branch points. Who reads the dictionary is FLV.17. [calc 11-02]
 
 ⟡ Each prime is an impedance step in a transmission line, and its reflection coefficient (p − 1)/(p + 1) is Fresnel's formula for light meeting a pane of glass of index p. The room's echo is a stack of panes, one per prime. ⟡
+
+⟡ The four listeners are microphones placed on the room's mirrors. A cosine tone can be caught on the axis at F. A sine tone has a node on every axis, so only the off-axis pair at the phase corner Q₃ catches it, and then the two hear it with opposite signs. A tone that is odd under the Fricke mirror has a node at all four microphones at once. ⟡
 
 **BOD.32 (T; S) The tone along the closed geodesics (synthetic aperture).** *(new 11-03; NEXT N13; `checks/n13_geodesic_periods.py`, 8 checks; preregistered, hash 198ad757174a8474)* A listener (a CM point) hears the tone at one point. A closed geodesic hears it along a whole orbit, the way a moving source synthesises an aperture. The cycle integral of f = 14a1 along the closed geodesic of a form Q = [14a, b, c] of discriminant D > 0 is the modular symbol {∞, γ_Q∞}, where γ_Q is the automorph of Q. Such geodesics exist only on the indefinite avatars, because a real quadratic field does not embed into a definite algebra.
 - **The three boosts of OBS.20.**
