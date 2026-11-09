@@ -30,6 +30,17 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
 - **Fifth case (11-08, free-research notes).** "|Ш(J_{2,3,7})| = 4": Ω over Q(√2) was taken without the factor 2 at each real place (both have two components). PARI's BSD constant gives ratio 1, so |Ш| = index² (STP.36).
 - **Sixth case (11-08, STP audit): counts quoted from a run that is not in the repository.** STP.36 quoted 2101/2101 split primes and 1593/1593 sign-law rows on 23 triples, but the committed script ran 13 triples. Rerun on 23 triples with ℓ < 1200, it gives 2117/2117 and 1178/1178. The law is a theorem, so nothing dies, but the old counts are withdrawn. Standing rule: a count enters a domain file only from a committed script, run as committed.
 - **Seventh case (11-08, FLV.15 rebuilt): a fit table from a model that was not fixed.** The corpus's χ² table (84 at F, 1.2–1.4 at i with g₂/g₁ = 0.164e^{i·120°}) is not reproduced by W1 rebuilt from the paper, although the rebuild is checked under S and T. The angles at i return only with the e and μ rows swapped, and the diagonal-M_e reading is not modular invariant. Standing rule: a fit enters a domain file only with its model frozen in a committed script: field assignment, charged-lepton sector, data set and χ² definition.
+- **The audit of the audit (11-09).** The seven cases above are a labelled sample of instrument failures that reached a file. Two were false deaths (cases 1 and 2), and five were false claims or false numbers.
+  - The test: would the rules standing *before* each case have caught it?
+    - Caught: 2 of 7. Case 5 is case 4's failure (Ω without the real components) one step later; the rule existed but was not applied. Case 7, a table that came from no committed script, falls under case 6's rule.
+    - Not caught: 5 of 7. These are new classes: the int cast, the dropped tone, a wrong conductor inside a library function, the real components, and counts from an unexported run.
+  - The current rules cover all seven, since each was written from its case. Their forward coverage is about 2/7: a new kind of computation brought a new failure class in 5 of 7 cases.
+  - (H ~70%) The next new kind of computation will bring a new failure class unless it is validated against an independent route before its first result is recorded.
+  - The three new kinds of computation of 11-09 each came with such a validation, and none produced a recorded failure (0 of 3; small n):
+    - the 2-descent, against `ellrank` and BSD;
+    - the listener values, against the symmetry zeros;
+    - the Waldspurger L-values, with `lfuncheckfeq` on every L-function.
+  - Standing rule: the first result of a new kind of computation is recorded only together with its instrument's validation.
 
 ---
 
