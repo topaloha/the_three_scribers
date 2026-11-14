@@ -116,6 +116,13 @@ The six special points {0, ∞, r₊, r₋, ±z₀} carry more than a sphere.
 - **Both CP phases in one Jacobian (T, proved 2026-11-02).** The quotient of the genus-2 curve by time reversal is E₀^{(2qs(p+s+√(p(p+s))))}. Since 2(m + ρ) = m(2cos(δ/2))², this factor is twisted by the half-angle field K(cos δ/2) and its Galois conjugate by K(sin δ/2). For (2, 3, 7) these carry the quark phase γ and the lepton phase γ + π, and the conjugation that swaps them is √2 ↦ −√2 — the gauge bit of OBS.31 (STP.36). Part3's "quartic character of the CP phase" is this twist read through Hilbert 90.
 - (S) This is a second provable core, independent of the dictionary: "the arithmetic of rational flows". The half-angle γ/2 appears three times — in the class field (OBS.30), in the axis of time reversal (STP.28) and in the twist of the Jacobian (STP.36).
 
+### 1.13 Added on 11-15 (the preprints)
+
+- **Four preprints** in `papers/` replace the two drafts of 11-02 (moved to `archive/papers_drafts/`): `rational_flows_preprint_v2.md` (A: the genus-two Jacobian and the half-angle twist), `quadrilateral_level14_preprint_v2.md` (B: the step, the quadrilateral, the class field tower, the kaleidoscope), `periods_level14_preprint_v1.md` (C: Gross and Waldspurger at level 14, with Maass forms), `flavour_dictionary_registry_preprint_v1.md` (D: the dictionary as a registration). PDFs: `papers/pdf/`, built by `papers/build_pdf.sh`.
+- **(T) The Frobenius triple is a hyperbolic triple only over F₂** (STP.10): q² = p + s holds for (Q, 2Q − a², 4Q − a²) iff Q = 2, a = ±1. In §1.1 and §2 read condition (c) and the arrow "W + Ising face → q² = p + s" in this form: the Ising variable is a rewriting and forces nothing (DEAD 11-15).
+- **(T) Three shapes of Frobenius on J** indexed by the splitting of ℓ in Q(√(pm)), Q(√(sm)) (proved from STP.36's theorem; 593 primes), and the level formula on the Z[i]-locus corrected at 8 | a (STP.35).
+- **(T) The Bolza member**: S₂^new(64, χ₈) is one orbit over Q(i) with CM by −8, and the Frobenius of y² = r − r⁵ follows a_ℓ = 2x, 2ix, 0, 0 on 429 primes, now from a committed script.
+
 ### 1.12 Added on 11-02 (the room heard from inside)
 
 - **The room (BOD.31, T).** In the UV/IR coordinate g = u⁴, with u = η(τ)η(14τ)/(η(2τ)η(7τ)), the kaleidoscope K is a half unit disk.

@@ -171,6 +171,12 @@ The project description on claude.ai summarizes the May–June layer (beginning_
   - OBS.30: u(F), u + 1/u = 1 + √2, e^{iγ/2} to 45 digits.
 - `checks/beast_checks_v1.py` (BST series), `checks/sigma_lab_v1.py`, `checks/zerkalo_v1.py` (σ lab, mirror).
 
+**Added on 11-15 (for the preprints):**
+- `checks/paper_rational_flows_extra.py` (7 checks, about a minute): the algebraic steps of STP.36's proof; the three Frobenius shapes on 593 primes; the Bolza member against S₂^new(64, χ₈) on 429 primes; the rank-one point on (3 − √2)y² = x(x² − 36x + 252), P = (9(3 + √2)/14, −45(52 + 15√2)/196); the corrected level formula on 133 values of u.
+- `checks/paper_quadrilateral_extra.py` (5 checks, about a minute): BOD.23's distance form on 7 triples; the Frobenius triple with q² = p + s only at Q = 2 (all prime powers ≤ 10⁵ and the Pell scan |a| < 10⁶); the arrows of the cusps; the bisectors at F; the native families against the reflective list.
+- `checks/paper_dictionary_registry.py` (10 checks, instant): the pulls of FLV.05, the γ-free relation, the unitarity triangle, J, and the fixed-dictionary null on the 638 members p + s = q², q ≤ 12 (only (2, 3, 7); θ₁₂ and θ₁₃ alone leave it and its mirror).
+- The scripts cited by the four preprints were rerun on 11-15 with cypari2 from pip: 0 failures. Exceptions: `stp36_lepton_L.py` was not rerun (it needs 12 GB), and `bod31_quartic_channel.py`, `bod32_maass_geodesics.py` were run with `--summary` on the saved runs of 11-09.
+
 **Ported on 11-02:**
 - `checks/stp36_half_angle_twist.py`: the sign law, now a theorem; it replaces the blind test.
 - `checks/stp35_zi_locus_quartic.py`: Frobenius of J_u and the cyclic quartic twist.

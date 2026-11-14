@@ -119,6 +119,12 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 - **Public explanation:** the YouTube series document (`MAP.md` §8). Its "one bit and a room of area π" now has a sharper core: two distinctions, their crossing, one angle.
 - **Explainer page (done 2026-11-02).** One page with the quadrilateral drawn to scale, an s/p slider (homogeneity made visible; presets (1, 1, 1), (1, 1, 3), (2, 3, 7), (3, 5, 11)), the chain, the faces of γ, the four observers, the bet and the kill tests. Private claude.ai artifact: https://claude.ai/artifact/TPVjnMpoRD6xSErCejiYLW. Share it from its Share menu; republish it there when the theory changes.
 
+- **Status 11-15: four preprints written** (`THEORY.md` §1.13). Before Zenodo:
+  - typeset in LaTeX (the PDFs in `papers/pdf/` are pandoc builds of the plain-text sources);
+  - a literature pass per claim marked new: the half-angle twist (A), the tower formula e^{iγ/2} and Proposition 3.2 (B), the Maass constant with ramified level primes (C);
+  - C's question 1 is a provable statement (the local computation of Cai–Shu–Tian at the ramified primes for principal series at infinity); it would turn the numerical constant into a theorem;
+  - decide the order of release: A and C stand alone as mathematics; B needs A and C only as references; D cites all three.
+
 ## N10. The elliptic layer (STP.32–STP.36)
 
 - **Done 2026-11-02: the sign law is a theorem** (STP.36). The time-reversal quotient is E₀ twisted by the half-angle field K(cos δ/2); its conjugate carries K(sin δ/2). Open follow-up: is there an observable of this twist? The two factors E₁, E₁^σ have different minimal conductors only through the twist. Compare their L-values or heights, and ask whether a quark/lepton asymmetry is the ratio (H, low).

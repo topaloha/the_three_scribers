@@ -85,6 +85,9 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
   [part3 it.84]
 - Prereg P4 of it.85 ("N(α_ℓ) …") is false in that form: N(α_ℓ) is always a square. [part3 it.85]
 
+- *(11-15)* **"The Ising face forces q² = p + s"** (THEORY §1.1(c), STP.10). For every triple, z = tanh K gives r = −2q/((p + s)e^{2K} + s − p); the relation only renames p + s. q is a scale (STP.29), so no scale-free condition can fix it. What fixes it: the hyperbolic dictionary (BOD.23) and the Frobenius triple, which agree only over F₂ (STP.10, 11-15). [calc 11-15]
+- *(11-15)* **The level formula of STP.35 with "e = 3 for a even"** — false when 8 | a (e = 0 at v₂(a) = 3, e = 1 beyond). A formula read off 16 cases, none of which had 8 | a; caught by Tate's algorithm over K on 133 cases. Standing rule (a variant of the sixth case of §0): a law in a 2-adic variable is tested on every valuation up to at least 6 before it is written as a law. [`checks/paper_rational_flows_extra.py`]
+
 **LNS — lenses, ladder**
 - The direct bridge "reduce the flow cover mod s" — degenerates (at s | ps the special points merge, f becomes a rank-1 matrix); the bridge exists only in u = r/|z₀|. [part3 it.76]
 - The split torus ⟨u ↦ a²u, S⟩ as the basis of the clock bridge — it does not preserve Q; the right group is the anisotropic T₁. "W₊ ≅ Fun(Q)" (it.77) holds only in the Fourier normalization; canonically W₋ ⊕ θ_quad ≅ Fun(Q). [part3 it.77–78]
