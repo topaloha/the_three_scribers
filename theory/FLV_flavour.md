@@ -123,6 +123,8 @@ Read after `THEORY.md`. Labels T/S/H(%). Dead: `DEAD.md`.
 
 ⟡ Three ways to fold one paper crane: the 13-block can be folded about the crossing axis or about the vacuum axis, flat (real) or with a quadrupole twist. JUNO sees which crease was used; DUNE sees whether there is a twist. ⟡
 
+▷ Next from here: split the registry into a lepton and a quark package (FLV.18); the quark side is the weak one today (γ −1.6σ direct, α +3.1σ), the lepton side waits for JUNO. ◁
+
 **FLV.07 (T) 0νββ as a function of Σm_ν.** The scale is not predicted (EPI.20). At sin²θ₁₂ = 25/81, sin²θ₁₃ = 25/1134, δ = γ + π, Majorana α₂₁ = arctan(4/3), α₃₁ = ½arccos(−5/27), Δm²₂₁ = 7.49·10⁻⁵, Δm²₃₁ = 2.513·10⁻³ eV² (NH):
 
 | Σ [meV] | 59 | 60 | 62 | 65 | 70 | 75 | 80 | 90 | 100 | 120 |
@@ -211,6 +213,18 @@ at the constructive edge of the allowed band (at Σ = 65: [0.01, 7.31]; at 80: [
 - **Null.** A single-corner rule has four versions (F: {a}; P₇: {a, b}; Q₃: {b, c}; R: {c}), and only Q₃'s covers the dictionary. The rule was stated after the γ and octant readings were compared with data, so it adds no weight to them. Its live content is the joint prediction (θ₂₃ = 45°, cos δ = −√2/3). [calc 11-02]
 
 ⟡ The dictionary is played on two strings only, the phase walls b and c, while the amplitude wall carries the alternatives the data disfavour. The lepton phase is heard in the corner where both phase walls meet (Q₃), the quark phase in the corner of the amplitudes (F). ⟡
+
+**FLV.18 (S; H) What the dictionary reads: the odd and the even part of the triple; two packages; three low-prior candidates.** *(new 11-17)*
+- **(S on T) Odd and even.** Under p ↔ s (the Fricke involution of X₀(2), STP.34) s/p is odd and ps is even. θ₁₂, γ, δ read the odd part (tan²γ = s/p); the factor of θ₁₃ reads the even part (sin θ₁₃/sin θ₁₂ = 1/√(ps) = Im F). On the imaginary axis the four points F, 2F, 7F, 14F (the isogeny square of BOD.01) sit at 0, ln 2, ln 7, ln 14: ln 7 − ln 2 = 2χ is the log-odds of (2/9, 7/9), and ln 7 + ln 2 = 2d(i, F). The simplex point (2/9, 7/9), the Bloch value cos α = 5/9 and the distance ln(7/2) are three windows on the one number s/p (STP.29); 1 − Tr ρ² = 28/81 = ½cos²θ₁₂ = 2ps/q⁴, and 25 + 56 = 81 = N(5 + 2√−14).
+- **(T) The four axis points are not the class group.** As curves they carry the classes 1, 𝔭₂, 𝔭₂, 1 (forms (1, 0, 14) and (2, 0, 7)); as points of X₀(14) only F is a Heegner point (for 14F the second curve has conductor 14, for 2F and 7F conductors 2 and 7). Their group is V₄ (Atkin–Lehner). The Z/4 quartet of listeners is F, w₂F, Q₃, Q̄₃ (BOD.31).
+- **(proposal) Two packages.** Register the lepton side (D1, D3, D4, D5) and the quark side (D2, D6, α) separately. Today the lepton pulls are +0.79σ and −0.30σ, the quark pulls −1.6σ (γ, direct average) and +3.1σ (α). A failed quark test should not be read as a failed lepton test, and conversely; FLV.14 keeps the joint registry.
+- **(H ~8%)** m₂/m₃ = ε_u⁻² from the two moduli of one tick (OBS.35).
+- **(H ~5%, A.0 open)** The geometric continuation sin θ_n = (5/9)·14^{−(n−1)/2}: n = 1, 2 are θ₁₂, θ₁₃; n = 3 gives 5/126 = 0.03968, against |V_cb| ≈ 0.041 (PDG average 0.0411 ± 0.0012 from memory; the inclusive and exclusive determinations sit near 0.042 and 0.040). One number against four CKM moduli spread over a decade and a half: chance about 7%. It is not "the three mixing angles" (θ₂₃ = 45° is D5). To be frozen with its null model before any use.
+- **(H ~3%)** The quantum-Hall reading of the saddle (STP.38).
+
+⟡ The triple shows the world two faces. The difference ln 7 − ln 2 is a tilt, and tilts are angles: the solar angle, the CP phases. The sum ln 7 + ln 2 is a depth, and depth dims what is seen through it: the reactor angle is the solar one seen from the other focus, at depth ½ ln 14. ⟡
+
+▷ Next from here: (i) freeze the two-package registry with its hash (PROMPTS P17); (ii) the null for 5/126: the family {(a/q²)·N^{−k/2}} over the 13 reflective levels against all four small CKM moduli (P18); (iii) the decisive measurement stays γ_CKM: 61.87° against the direct average; nothing here changes FLV.05. ◁
 
 **FLV.16 (H, low prior) Quarks as embedding type II; the Cabibbo cell.** *(new in v12; wide view H1, part3 it.54–55)* Leptons are type I, quarks type II (OBS.31), the difference one tick. Consequence: for quarks ∠(F, φ) = 90° ⟹ θ₂₃^q = 0 at leading order (|V_cb| small). The free cell 20.70°: numerically θ₁₂ − 20.70° = 13.04°, sin = 0.2257 against λ = 0.2250 ± 0.0007 (+1σ). The rule "difference" is not derived and its prior is low: write the rule down before any comparison (plan (29), (32)). (H-a) Each sector takes the angles rational at its own corner of K: leptons (F, type I) take θ₁₂ = 90° − α, quarks (Q₃, type II) take γ = 90° − α/2; then R3 is the question which angle is rational at the sector's corner; the check — a Cabibbo angle of Q₃ without new parameters — failed under the preregistered rule (0 hits, DEAD). (H) The Galois-twisted orientation (√2 → −√2 swaps the ends of the γ-geodesic, γ → γ + π) for leptons, the rational one (D3 at Q₃) for quarks. (H) A second CP-odd focus φ/φ′ (t = 1) carries γ₇ = 69.295°, cos 2γ₇ = −3/4; no observable slot. (H) The bit F ↔ Z (the square of the class 𝔭₃²) is invisible in phases and visible only in the orientation sign — a candidate for a second binary number (e.g. the mass ordering), no data. [wide_view H1; part3 it.54–55b]
 
