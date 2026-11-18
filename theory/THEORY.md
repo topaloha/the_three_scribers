@@ -379,6 +379,8 @@ Nine trails. In each, every line follows from the one before; block IDs are in b
 - **LNS.13** T/S A generation = chiral half of H*(E_t) ⊗ H*(X): 16 = Λ^even C⁵ of SO(10); colour U(3) on H^{1,0}(X), SU(2)_L = SL(H¹(E_t)), SU(2)_R Lefschetz; N_gen = 1 + p; H ~20%: θ̄ = 0.
 - **LNS.14** T/S Fermion labels on X(7) mod 2 (μ₇, μ₂₁, μ₄₉; Sylow 1 + 1 + 3 + 3); the corpus tetrahedron = AG(2, F₂) = imaginary subfields of M; generations = P(E[2]), 1 (F) + 2 (V).
 
+- **STP.39** T/S ✦11-19 The response of the flow: 1/β = field of charges +1, −1, −1; T = their potential; neutral point z₀ with e^{T(z₀)} = (14/27)e^{−2iγ}; separatrix at π − 2γ; cross-ratio cos²γ; Res_{z₀}β = c with arg c = arcsin(5/9), Re c = |z₀|².
+
 ### BOD_body.md — curves, kaleidoscopes, sound, light
 - **BOD.01** T β at r = 3τ is the unique Fricke-invariant field on ∂X₀(14): zeros = cusps, poles = ±i/√14; the loop around z₀ = half-turn w₁₄.
 - **BOD.02** T 14a1 = X₀(14), E(Q) = Z/6; w₂, w₇, w₁₄; 14a2 = X₀(14)/w₂ = Jac X¹⁴; I₆/I₃ at 2 and 7 crosswise.
