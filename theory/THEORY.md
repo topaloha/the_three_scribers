@@ -425,7 +425,7 @@ Nine trails. In each, every line follows from the one before; block IDs are in b
 
 - **BOD.39** T/S ✦11-18 The formula of the body from inside its sphere: the trace formula of B̂i(14)⁺ with elementary H³ kernels (sharp echoes), loops with time and angle L = ℓ + iθ; times t_m = arccosh(m² − 1) beginning at iπ, iπ/2; each wall loop has a step root and a screw root (wall c ↦ T_{√−14}S); the tick's weight-1 form θ (a_p = 2cos(πk_p/2), projective image = the project's V₄); ears: room ζ(γ/2), body ζ_G, four-cusp cover ζ_G·L(θ)².
 
-- **BOD.40** T ✦11-18 The periodic table of reflective rooms (k = 3 … 7); among all arithmetic right-angled pentagons with one cusp there are six, five are doubles of the rooms 2, 3, 5, 5, 6, and the only element of the row is 14, the only one with its walls in one coset.
+- **BOD.40** T ✦11-18 The periodic table of reflective rooms (k = 3 … 7); among all arithmetic right-angled pentagons with one cusp there are six, five are doubles of the rooms 2, 5, 5, 6, 6 (the room 2 twice over), and the only element of the row is 14, the only one with its walls in one coset.
 
 ### OBS_observers.md — observers and reading
 - **OBS.01** T Four algebras B_b (body, flavour B_{7,∞}, gravity B_{2,∞}, X¹⁴ B_{2,7}); 2, 7 = norms of bridge elements; classes = orientation and tick.
