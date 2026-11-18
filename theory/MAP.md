@@ -266,6 +266,7 @@ The project description on claude.ai summarizes the May–June layer (beginning_
   - `checks/stp37_sign_law_forms.py` (STP.37, the sign law in three forms); `checks/stp38_zero_of_time.py` (STP.38);
   - `checks/obs35_weight2_halfangle.py` (OBS.35, 10 checks); `checks/bod36_room_in_pencil.py` (BOD.36, 17 checks);
   - `checks/bod37_bohr_closure.py` (BOD.37, 15 checks); `checks/bod38_grid.py` (BOD.38, 6 checks);
+  - `checks/bod39_body_grid.py` (BOD.39, 4 checks, seconds: the Coxeter matrix of P, its ten vertices, the growth series of the 3D grid against a breadth-first count, growth 5.5068949);
   - `checks/bod39_body_formula.py` (BOD.39, 9 checks, about a minute: H³ kernels, the times and screws of the walls, the weight-1 form of the tick, ζ_H = ζ_G·L(θ)², vol P, the first zeros of the five L-functions).
 
 - Still owed from the list below: BOD.23–26/28 (the chambers of the 13 reflective levels, the area table and the tail theorem are now done: BOD.33, `checks/bod25_area_tail.py`; covering law ported: `checks/bod25_cover_arith.py`, `checks/bod25_cover_geometry.py`), the STP items listed under `checks/stp_owed_v1.py` (STP.33 is ported: `checks/stp33_neron_heights.py`).
