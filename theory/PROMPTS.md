@@ -52,6 +52,9 @@ Written when the session limit ran out. Part A says what is done, part B what is
 - P26. Rooms whose fifth vertex is a corner of angle π/k (k = 2…8): classify the integer solutions of cosh b·sinh a·sinh c = cos(π/k) + cosh a·cosh c with √p·cosh ∈ Z (p = 2, 3, 5, 7) for all three walls. Expected: none (70%).
 - P27. The clock root {0, 1}: which observer sees Q(ζ₈)? B_{2,∞} = (−1, −1) contains Q(i), Q(√−2) and K; B_{7,∞} contains Q(i) and Q(√−2) too. Is there a CM object at level 8 or 64 (the Bolza member, S₂^new(64, χ₈)) that plays the clock's role, and is the rotation by π/2 the quartic character of the sign law (STP.37)?
 
+- P28. Colour the tiles of `papers/figures/grid_from_F.py` by the class in Cl(K) = Z/4 of the K-corner they contain (F class 1, Q₃ class 𝔭₃, and their images). Is the class constant along type-1 lines, periodic along type-14 and type-2 lines? Expected: the class changes by 𝔭₃ across a type-2 line (50%).
+- P29. Ternary memory for long chats: records in levels L0, L1, …; a new message is an L0 record; three records of one level merge into one of the next (keep the invariants and the addresses, drop mirror images). Implement it as a script over the saved session logs and measure how many rare ideas survive (cf. tod_pack F01–F04).
+
 ## D. Triage of the user's list of 11-17 ("in order of appearance")
 
 Right and already in the corpus: items 1–14 of the first part (β, zeros, z₀, P(r), disc P = q⁶), cos α = 5/9, 25 + 56 = 81 = N(5 + 2√−14), sin²θ₁₃ = sin²θ₁₂/14, d(z₀, F) = ln 3, the nome polynomial 36x² − 36x + 7.

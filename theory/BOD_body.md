@@ -538,4 +538,16 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 
 ▷ Next from here: (i) the same closure at the other reflective levels (PROMPTS P25) and rooms whose fifth vertex is a corner (P26); (ii) the clock root as an observer: Q(ζ₈), and B_{2,∞}, which contains Q(i), Q(√−2) and K (P27); (iii) the trace formula as the bridge between the tones and these loops (P24). ◁
 
+**BOD.38 (T; S) The grid of space: the tessellation by the room, its lines, nodes and ends, and its growth 3ⁿ.** *(new 11-18; `checks/bod38_grid.py`, 6 checks; figure `papers/figures/grid_from_F.png`, 1942 tiles seen from F)*
+- **(T) The group.** The reflection group of the room is the right-angled Coxeter group on the path s₀ – s₁ – s₂ – s₃ – s₄ (s₀, s₄ the vertical mirrors, s₁, s₂, s₃ the walls a, b, c; adjacent sides commute, s₀s₄ is the parabolic of the cusp, the other pairs are free). Its growth series is 1/f(−t/(1 + t)) with the clique polynomial f(x) = 1 + 5x + 4x² = (1 + x)(1 + 4x):
+  W(t) = (1 + t)²/(1 − 3t), i.e. 1, 5, 16, 48, 144, 432, … = 16·3^{n−2} tiles at word length n (checked to n = 9 in the exact Tits representation). The grid grows by 3, the rate of the tick's tree T₄ (4·3^{n−1}). For a right-angled k-gon with one cusp the growth is k − 2 = 1 + 2·area/π: the area π of the room and the growth 3 are one fact.
+- **(T) Lines, nodes, ends.** Every line of the grid is a mirror, of one of four types (1, 14, 2, 7). Every node is a right-angled crossing of two lines of adjacent types, (1, 14), (14, 2), (2, 7), (7, 1), and its field is the product: K, Q(√−7), K, Q(√−7). Lines of type 1 run cusp – node – cusp with exactly one node (Re τ = 0 joins the UV cusps ∞ and 0 through F: it is the UV road; Re τ = ½ joins ∞ and ½ through R). Lines of types 14, 2, 7 are chains of nodes with period 2·wall, ending at conjugate irrationals of Q(√14), Q(√2), Q(√7), and the step coset translates along them (T_a = s₀s₂, T_b = s₁s₃, T_c = s₂s₄, all of type 2). Only type-1 mirrors reach a cusp: every road into the drain is a mirror with one node on it.
+- **(T) Seen from F.** In the Poincaré disk centred at F the UV road is a diameter, the IR road is the diameter at angle α to it, wall a is the perpendicular diameter, the cusps ∞ and 0 are the ends of the UV diameter, and z₀ = 3F sits at radius tanh(ln 3/2) = ½.
+- **(S) The cartographer's method.** One never draws the grid: one draws the room and names its five mirrors. Every tile has an address, a word in s₀…s₄ reduced by s² = 1 and the commutation of neighbours (a right-angled Coxeter group has a normal form), so no place is visited twice under two names. Getting lost in mirrors is failing to reduce the word.
+
+⟡ The grid is a city with one block design: every street is a mirror, every crossing is a right angle with one of two kinds of monument (K or Q(√−7)), and the streets that lead out of town to the gates (the cusps) are the grey ones, each with a single crossing on it. Walk outward and the number of blocks triples at every step, exactly as the tick's tree branches. ⟡
+
+▷ Next: (i) colour the tiles by the class of the corner they contain and look for the Z/4 of the tick in the grid (P28); (ii) the trace formula of the room, with this grid's closed geodesics on one side (P24). ◁
+
+
 

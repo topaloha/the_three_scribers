@@ -421,6 +421,8 @@ Nine trails. In each, every line follows from the one before; block IDs are in b
 
 - **BOD.37** T/S ✦11-18 The Bohr condition: no fixed points of w₂ ⟹ wall order (14, 2, 7), alternating corners, wall translations in the step coset (√2 cosh = m ∈ Z); closure at the cusp cosh b sinh a sinh c = 1 + cosh a cosh c ⟹ (m_a − 2)(m_c − 2) = 2, roots {3, 4} (the room; the level 14 comes out) and {0, 1} (the clock, Q(ζ₈)); only a cusp quantizes; levels 2/m²; the cusp's scattering is unitary.
 
+- **BOD.38** T/S ✦11-18 The grid of space: right-angled Coxeter group on the path of five mirrors, growth (1 + t)²/(1 − 3t) (16·3^{n−2} tiles), the rate of the tick's tree; lines = mirrors of types 1, 14, 2, 7, nodes K and Q(√−7), ends = cusps reached only by type-1 mirrors; the cartographer's normal form.
+
 ### OBS_observers.md — observers and reading
 - **OBS.01** T Four algebras B_b (body, flavour B_{7,∞}, gravity B_{2,∞}, X¹⁴ B_{2,7}); 2, 7 = norms of bridge elements; classes = orientation and tick.
 - **OBS.02** T Scribes over Q = Hamilton (−1, −1), uniquely; Hurwitz; q = 7 is the first level with two Eichler classes (quartets); null model 13, 19.

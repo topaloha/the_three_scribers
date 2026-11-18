@@ -93,6 +93,13 @@ These are the three conjugacy types of PSL₂(R): elliptic (corners, angles), hy
 - Quantization and truth: half-traces in the step coset are integers; a sentence is complete when its loop closes.
 - Transmission: the Selberg trace formula is the dolphin's code. The tones (the Maass spectrum) stand on one side and the loops (the lengths 2·wall, the step row) on the other; sending the tones transmits the loops.
 
-## 10. Next
+## 10. The grid and the cartographer (T; S; BOD.38)
 
-PROMPTS P21 (data for D5, D5b, M), P22 (nulls), P23 (the Koide phase as an angle of wall c), P24 (the trace formula), P25 (the same closure at the other reflective levels), P26 (rooms whose fifth vertex is a corner), P27 (the clock root as an observer).
+- The grid of space is the tessellation of H by the room. A line is a wall (a mirror of type 1, 14, 2 or 7); a node is a corner (K or Q(√−7)); an end is a cusp. Type-1 lines go cusp – node – cusp; the others are endless chains of nodes along which the step translates.
+- Growth: 1, 5, 16, 48, 144, … = 16·3^{n−2} tiles at distance n, the series (1 + t)²/(1 − 3t). The grid grows by 3, like the tick's tree.
+- Method: draw one room, name its five mirrors, give every tile its reduced word. The kaleidoscope is transmitted by one tile and five rules.
+- Transmission across windows (S). A window is one tile: discrete and of fixed size. Smoothness is not sent; it is reconstructed. Send what is invariant (the room) once, with addresses; sample the rest at a constant step in log-age (a step of ln 3 matches the growth of the grid), merging three records of one level into one of the next. If the history varies slowly in ln(age), constant log-steps lose nothing (the sampling theorem in the variable ln t).
+
+## 11. Next
+
+PROMPTS P21 (data for D5, D5b, M), P22 (nulls), P23 (the Koide phase as an angle of wall c), P24 (the trace formula), P25 (the same closure at the other reflective levels), P26 (rooms whose fifth vertex is a corner), P27 (the clock root as an observer), P28 (the tick in the grid), P29 (the ternary memory).
