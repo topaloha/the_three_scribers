@@ -44,6 +44,7 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
   - In the level-7 modular model (FLV.15) τ = F is dead. *(11-08: "τ = i is a good point, χ² ≈ 1.2–1.4" is not reproduced. The angles at i appear only with the e and μ rows swapped (χ² 5.6), and diagonal M_e breaks modular invariance. Later the same day the paper's own benchmark was reproduced (W1, k_L = 3, identity rows, τ = 0.448 + 0.951i). In it τ = i and τ = F are both far from the data, so the level-7 route to the second focus is closed. What remains for N3 is H28 and a model built for two foci, such as X¹⁴.)*
   - d(i, F) = ½ ln 14.
   - H28: sin θ₁₃ = sin θ₁₂·e^{−d(i,F)}.
+  - *(11-19, STP.40)* The field of an angle sorts the four PMNS parameters: θ₁₂ and δ = γ + π are full angles at F; θ₂₃ = 45° is a half-angle at F (its two time mirrors), arcsin(3/4) is not an angle at F at all and needs the focus of wall a in Q(√−7); θ₁₃ is a phase at no focus. So a second focus is needed exactly for the D5b branch.
 - **Move.** Preregister (hash) a prediction of |g₂/g₁| and its phase from the two-foci geometry before refitting. Candidates: e^{−d(i,F)} = 1/√14 = 0.267; the phase 2π/3 as colour. Then refit with the latest NuFIT and count the look-elsewhere factor over the candidates.
 - **Kill.** No candidate within the fit's 1σ ellipse; or the fit degrades with new data.
 
@@ -280,3 +281,4 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 10. "Hear the room along its closed geodesics (N13): the native flow's Q(√7)-period against the Q(√14) one."
 
 - *(11-18)* The ranking of directions with the self-deception marks is in `theory/DIRECTIONS.md`. First move: the periodic table of rooms (P25, P26).
+- *(11-19, rule)* Before freezing a prediction that an angle θ appears among the phases of some construction, compute the home field Q(e^{2iθ}) and the field the construction lives in (STP.40). If the first is not inside the second, the prior is zero and the test is not worth a hash.

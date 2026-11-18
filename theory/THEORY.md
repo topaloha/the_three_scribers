@@ -380,6 +380,7 @@ Nine trails. In each, every line follows from the one before; block IDs are in b
 - **LNS.14** T/S Fermion labels on X(7) mod 2 (μ₇, μ₂₁, μ₄₉; Sylow 1 + 1 + 3 + 3); the corpus tetrahedron = AG(2, F₂) = imaginary subfields of M; generations = P(E[2]), 1 (F) + 2 (V).
 
 - **STP.39** T/S ✦11-19 The response of the flow: 1/β = field of charges +1, −1, −1; T = their potential; neutral point z₀ with e^{T(z₀)} = (14/27)e^{−2iγ}; separatrix at π − 2γ; cross-ratio cos²γ; Res_{z₀}β = c with arg c = arcsin(5/9), Re c = |z₀|².
+- **STP.40** T/S ✦11-19 The neutral point holds one angle: 16 of 18 frozen phases at F in Zγ + Zπ/2, P1–P3 dead; the field of an angle (Q(e^{2iθ}) must lie in Q(√−ps)); normal form e^{t−t(F)} = (1 − ζ²)/(1 − e^{−4iγ}ζ²); 45° is a chord angle at F (the two time mirrors), arcsin(3/4) is not (it lives at the a-wall focus in Q(√−7)); θ₁₃ is a phase at no focus.
 
 ### BOD_body.md — curves, kaleidoscopes, sound, light
 - **BOD.01** T β at r = 3τ is the unique Fricke-invariant field on ∂X₀(14): zeros = cusps, poles = ±i/√14; the loop around z₀ = half-turn w₁₄.

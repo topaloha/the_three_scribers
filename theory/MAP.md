@@ -268,6 +268,10 @@ The project description on claude.ai summarizes the May–June layer (beginning_
   - `checks/bod37_bohr_closure.py` (BOD.37, 15 checks); `checks/bod38_grid.py` (BOD.38, 6 checks);
   - `checks/bod39_body_grid.py` (BOD.39, 4 checks, seconds: the Coxeter matrix of P, its ten vertices, the growth series of the 3D grid against a breadth-first count, growth 5.5068949);
   - `checks/bod39_body_formula.py` (BOD.39, 9 checks, about a minute: H³ kernels, the times and screws of the walls, the weight-1 form of the tick, ζ_H = ζ_G·L(θ)², vol P, the first zeros of the five L-functions).
+- Session 11-18 – 11-19 (each script prints ok/PASS lines):
+  - `checks/bod40_periodic_table.py` (BOD.40, 5 checks; the frozen-prediction failure is intended); `checks/bod41_ring_and_30.py` (BOD.41–42, 7 checks);
+  - `checks/bod43_clocks_of_rooms.py` (BOD.43, 2 checks); `checks/bod44_return_triangles.py` (BOD.44, 8 checks); `checks/bod45_half_angle_all_z4.py` (BOD.45, the scan of all 30 fields with cyclic Z/4);
+  - `checks/stp39_flow_response.py` (STP.39, 6 checks); `checks/stp40_phases_at_z0.py` (STP.40, 15 checks, about a minute: the frozen phase atlas at F, the field of an angle, the normal form at F, the chord angles with the mirrors, the three wall flows).
 
 - Still owed from the list below: BOD.23–26/28 (the chambers of the 13 reflective levels, the area table and the tail theorem are now done: BOD.33, `checks/bod25_area_tail.py`; covering law ported: `checks/bod25_cover_arith.py`, `checks/bod25_cover_geometry.py`), the STP items listed under `checks/stp_owed_v1.py` (STP.33 is ported: `checks/stp33_neron_heights.py`).
 
