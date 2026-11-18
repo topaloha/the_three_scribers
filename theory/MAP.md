@@ -261,6 +261,13 @@ The project description on claude.ai summarizes the May–June layer (beginning_
 - `checks/bod31_class_echoes.py` (7 checks, seconds, 11-03): the theta series of the Eichler classes in both definite avatars. In flavour θ(E₁) − θ(E₂) = 2f₁₄ₐ. In gravity all eight level-7 Eichler orders share one theta series, their two orbits are swapped by 1 + i, and r(n) = 3(σ(n) + aₙ).
 - `checks/bod31_overtones.py` (6 checks, a few minutes, 11-02): the sky rule for all 21 channels of the rational level-14 newforms in weights 2–8, the exact overtone ratios (81 : 1 : 43, 7/11, 1/62), and the silent tones.
 - `checks/grv17_step_channels.py` (7 checks, 11-02): the step's channel in the flavour orders (−1/6 P_i; P_i in the Eichler order) and in the gravity orders (0 in Hurwitz; no step element in the level-7 Eichler orders; the tick projects onto the Z/3 axis).
+- Session 11-16 – 11-18 (each script prints PASS lines):
+  - `checks/bod35_period_constant_D7.py` (BOD.35, the period constant at D = −7, −31);
+  - `checks/stp37_sign_law_forms.py` (STP.37, the sign law in three forms); `checks/stp38_zero_of_time.py` (STP.38);
+  - `checks/obs35_weight2_halfangle.py` (OBS.35, 10 checks); `checks/bod36_room_in_pencil.py` (BOD.36, 17 checks);
+  - `checks/bod37_bohr_closure.py` (BOD.37, 15 checks); `checks/bod38_grid.py` (BOD.38, 6 checks);
+  - `checks/bod39_body_formula.py` (BOD.39, 9 checks, about a minute: H³ kernels, the times and screws of the walls, the weight-1 form of the tick, ζ_H = ζ_G·L(θ)², vol P, the first zeros of the five L-functions).
+
 - Still owed from the list below: BOD.23–26/28 (the chambers of the 13 reflective levels, the area table and the tail theorem are now done: BOD.33, `checks/bod25_area_tail.py`; covering law ported: `checks/bod25_cover_arith.py`, `checks/bod25_cover_geometry.py`), the STP items listed under `checks/stp_owed_v1.py` (STP.33 is ported: `checks/stp33_neron_heights.py`).
 
 **Owed (computed in part3, scripts not exported).** The part3 scripts s54–s85 and the preregistration files prereg_sNN.txt lived in the scratchpad of the claude.ai chat; they are not in this repository. Blocks resting on them, with the tool needed:

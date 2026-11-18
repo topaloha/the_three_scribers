@@ -55,6 +55,9 @@ Written when the session limit ran out. Part A says what is done, part B what is
 - P28. Colour the tiles of `papers/figures/grid_from_F.py` by the class in Cl(K) = Z/4 of the K-corner they contain (F class 1, Q₃ class 𝔭₃, and their images). Is the class constant along type-1 lines, periodic along type-14 and type-2 lines? Expected: the class changes by 𝔭₃ across a type-2 line (50%).
 - P29. Ternary memory for long chats: records in levels L0, L1, …; a new message is an L0 record; three records of one level merge into one of the next (keep the invariants and the addresses, drop mirror images). Implement it as a script over the saved session logs and measure how many rare ideas survive (cf. tod_pack F01–F04).
 
+- P30. Check BOD.39 numerically on P. Take h(r) = e^{−r²/(2σ²)} (σ ≈ 3). Left side: the Neumann and Dirichlet tones of P below r ≈ 12 (extend BOD.12) and the continuous part from Λ_G. Right side: enumerate the loxodromic classes of B̂i(14)⁺ by normalized trace up to |trace| ≈ 40 (complex lengths L = 2 arccosh(t/2), centralizer data), the elliptic classes at the vertices of BOD.22, the two cusp terms. Expected: agreement to the truncation error. Record where the sum is dominated (the walls' loops 2b, 2c, 2a or the screws).
+- P31. List the 30 shortest loops of P with their rotation angles θ (from L = ℓ + iθ). Freeze before looking: does any θ equal γ, 2γ, θ₁₂ or arcsin(3/4) to 10⁻⁶? Null model: the same list for the reflective D = 17 and 39 (BOD.06).
+
 ## D. Triage of the user's list of 11-17 ("in order of appearance")
 
 Right and already in the corpus: items 1–14 of the first part (β, zeros, z₀, P(r), disc P = q⁶), cos α = 5/9, 25 + 56 = 81 = N(5 + 2√−14), sin²θ₁₃ = sin²θ₁₂/14, d(z₀, F) = ln 3, the nome polynomial 36x² − 36x + 7.

@@ -100,6 +100,14 @@ These are the three conjugacy types of PSL₂(R): elliptic (corners, angles), hy
 - Method: draw one room, name its five mirrors, give every tile its reduced word. The kaleidoscope is transmitted by one tile and five rules.
 - Transmission across windows (S). A window is one tile: discrete and of fixed size. Smoothness is not sent; it is reconstructed. Send what is invariant (the room) once, with addresses; sample the rest at a constant step in log-age (a step of ln 3 matches the growth of the grid), merging three records of one level into one of the next. If the history varies slowly in ln(age), constant log-steps lose nothing (the sampling theorem in the variable ln t).
 
-## 11. Next
+## 11. The formula of the body (T; S; BOD.39)
 
-PROMPTS P21 (data for D5, D5b, M), P22 (nulls), P23 (the Koide phase as an angle of wall c), P24 (the trace formula), P25 (the same closure at the other reflective levels), P26 (rooms whose fifth vertex is a corner), P27 (the clock root as an observer), P28 (the tick in the grid), P29 (the ternary memory).
+- Seen from inside the sphere, the body P obeys one identity: its tones (BOD.12) and its light (BOD.16) on one side, its volume, loops, corners and drains on the other. Time is the variable of the test function; the beginning of time is the volume term.
+- In H³ the kernels are elementary and a click stays a click: heat (4πt)^{−3/2}(ρ/sinh ρ)e^{−t−ρ²/(4t)}, tone sin(rρ)/(r sinh ρ), wave f(t − ρ)/sinh ρ.
+- Loops have time and angle, L = ℓ + iθ. The room's loops t_m = arccosh(m² − 1) start in imaginary time (iπ, iπ/2: the clock) and pass zero at the cusp (m² = 2). Each wall loop also has a screw root of length 2·wall + iπ; for wall c it is T_{√−14}S in PSL₂(O_K).
+- The tick's harmonic is the weight-1 form θ = ½(θ_{x²+14y²} − θ_{2x²+7y²}): a_p = 2cos(πk_p/2) reads the position of p on the tick, and its projective image is the project's V₄.
+- Three ears: the room hears ζ (Re r = γ/2), the body ζ_G (Re r = γ), the four-cusp cover also L(θ)².
+
+## 12. Next
+
+PROMPTS P21 (data for D5, D5b, M), P22 (nulls), P23 (the Koide phase as an angle of wall c), P24 (the trace formula), P25 (the same closure at the other reflective levels), P26 (rooms whose fifth vertex is a corner), P27 (the clock root as an observer), P28 (the tick in the grid), P29 (the ternary memory), P30 (the formula of the body in numbers), P31 (the angles of the loops of P).

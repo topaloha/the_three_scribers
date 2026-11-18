@@ -423,6 +423,8 @@ Nine trails. In each, every line follows from the one before; block IDs are in b
 
 - **BOD.38** T/S ✦11-18 The grid of space: right-angled Coxeter group on the path of five mirrors, growth (1 + t)²/(1 − 3t) (16·3^{n−2} tiles), the rate of the tick's tree; lines = mirrors of types 1, 14, 2, 7, nodes K and Q(√−7), ends = cusps reached only by type-1 mirrors; the cartographer's normal form.
 
+- **BOD.39** T/S ✦11-18 The formula of the body from inside its sphere: the trace formula of B̂i(14)⁺ with elementary H³ kernels (sharp echoes), loops with time and angle L = ℓ + iθ; times t_m = arccosh(m² − 1) beginning at iπ, iπ/2; each wall loop has a step root and a screw root (wall c ↦ T_{√−14}S); the tick's weight-1 form θ (a_p = 2cos(πk_p/2), projective image = the project's V₄); ears: room ζ(γ/2), body ζ_G, four-cusp cover ζ_G·L(θ)².
+
 ### OBS_observers.md — observers and reading
 - **OBS.01** T Four algebras B_b (body, flavour B_{7,∞}, gravity B_{2,∞}, X¹⁴ B_{2,7}); 2, 7 = norms of bridge elements; classes = orientation and tick.
 - **OBS.02** T Scribes over Q = Hamilton (−1, −1), uniquely; Hurwitz; q = 7 is the first level with two Eichler classes (quartets); null model 13, 19.
