@@ -1,0 +1,40 @@
+"""The room of level 14 in pencil (BOD.36-37): three walls, four corners, the cusp, the diagonal F-R, z0."""
+import numpy as np, matplotlib
+matplotlib.use('Agg'); import matplotlib.pyplot as plt
+s2, s7, s14, s23 = np.sqrt(2), np.sqrt(7), np.sqrt(14), np.sqrt(23)
+F, P7, Q3, R, Z0 = (0, 1/s14), (0.25, 1/(4*s7)), (1/3, 1/(3*s14)), (0.5, 1/(2*s7)), (0, 3/s14)
+fig, ax = plt.subplots(figsize=(8.4, 9.2), dpi=140)
+def arc(c, r, t0, t1, **kw):
+    t = np.linspace(np.radians(t0), np.radians(t1), 400); ax.plot(c + r*np.cos(t), r*np.sin(t), **kw)
+ang = lambda c, p: np.degrees(np.arctan2(p[1], p[0] - c))
+for c, r in ((0, 1/s14), (2/7, s2/14), (0.5, s7/14)): arc(c, r, 0, 180, color='0.82', lw=0.8, ls='--')
+arc(0, 1/s14, ang(0, P7), 90, color='k', lw=2.4)
+arc(2/7, s2/14, ang(2/7, Q3), ang(2/7, P7), color='k', lw=2.4)
+arc(0.5, s7/14, 90, ang(0.5, Q3), color='k', lw=2.4)
+ax.plot([0, 0], [F[1], 0.95], color='k', lw=2.4); ax.plot([0.5, 0.5], [R[1], 0.95], color='k', lw=2.4)
+arc(3/14, s23/14, ang(3/14, R), ang(3/14, F), color='tab:blue', lw=1.3, ls=':')
+ax.axhline(0, color='0.35', lw=0.8)
+for x, lab in ((0, '0\nUV, ширина 14'), (2/7, '2/7 ~ 1/7\nIR, ширина 2'), (0.5, '1/2\nIR, ширина 7')):
+    ax.plot(x, 0, 'o', color='0.35', ms=4); ax.text(x, -0.012, lab, ha='center', va='top', fontsize=8, color='0.3')
+for p in (F, P7, Q3, R): ax.plot(*p, 'o', color='k', ms=5)
+ax.plot(*Z0, 'x', color='tab:red', ms=8, mew=2)
+T = dict(fontsize=9)
+ax.text(-0.015, F[1], 'F = i/√14\nK: наблюдатель', ha='right', va='center', **T)
+ax.text(-0.015, Z0[1], 'z₀ = 3F\nd(F, z₀) = ln 3', ha='right', va='center', color='tab:red', **T)
+ax.text(0.235, P7[1] - 0.018, 'P₇ = (1 + i/√7)/4\nQ(√−7)', ha='right', va='top', **T)
+ax.text(0.345, Q3[1] - 0.02, 'Q₃ = (1 + F)/3\nK, класс p₃', ha='left', va='top', **T)
+ax.text(0.515, R[1], 'R = (1 + i/√7)/2\nQ(√−7)', ha='left', va='center', **T)
+ax.text(0.12, 0.247, 'a: m = 4\nQ(√14), w₁₄', ha='center', va='bottom', **T)
+ax.text(0.30, 0.122, 'b: m = 2 (шаг)\nQ(√2), w₂', ha='center', va='bottom', **T)
+ax.text(0.415, 0.186, 'c: m = 3, наш поток\nQ(√7), w₇', ha='center', va='bottom', fontsize=8.5)
+ax.text(0.28, 0.375, 'диагональ F–R: m = 5, Q(√23)', ha='center', color='tab:blue', **T)
+ax.annotate('', xy=(0.25, 0.94), xytext=(0.25, 0.86), arrowprops=dict(arrowstyle='->', color='0.3'))
+ax.text(0.25, 0.85, '∞: один касп, все четыре нуля β\nголономия обхода: τ ↦ τ + 1', ha='center', va='top', **T)
+ax.text(0.25, 0.60, 'комната (площадь π)', ha='center', color='0.45', fontsize=10)
+ax.set_title('Комната уровня 14 карандашом: √2·cosh(b, c, a) = 2, 3, 4', fontsize=11)
+fig.text(0.5, 0.035, 'замыкание в каспе: cosh b·sinh a·sinh c = 1 + cosh a·cosh c  ⇒  (m_a − 2)(m_c − 2) = 2\n'
+         'корни: {3, 4} — мир (стены 2, 3, 4; уровень 14);  {0, 1} — часы (Q(i), Q(√−2): поле Q(ζ₈))\n'
+         'уровни 2/m² = 1/2, 2/9, 1/8;  линии 1 − 4/m² = 0, 5/9 = sin θ₁₂, 3/4', ha='center', fontsize=9)
+ax.set_xlim(-0.22, 0.78); ax.set_ylim(-0.075, 0.97); ax.set_aspect('equal'); ax.axis('off')
+fig.subplots_adjust(bottom=0.11, top=0.95)
+fig.savefig('papers/figures/room_pencil.png'); print('saved')

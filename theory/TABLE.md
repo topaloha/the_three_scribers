@@ -57,6 +57,42 @@ Empty cells: wall a in CKM and in masses; quark masses (no scale-free reading ye
 
 Angles are arguments; masses are multipliers or levels of the same elements; the zero is the empty column m = 1 (a rotation, length 0). Missing: the rule that says which pair of states a wall connects, the "Bohr model" of this Balmer table. Candidate bridge: the Selberg trace formula of the room, with the step row m = 2, 3, 4, 5, 9, … on the length side and the Maass tones of BOD.34 on the other.
 
-## 6. Next
+## 6. Why 2, 3, 4: the Bohr condition (T; BOD.37)
 
-PROMPTS P21 (data for D5, D5b, M), P22 (nulls), P23 (the Koide phase as an angle of wall c), P24 (the trace formula as the rule that pairs walls with states), P25 (the same row at the other reflective levels).
+- Quantization. A corner is a half-turn whose type is the product of its two walls' types. w₂ has no fixed points (7 is inert in Q(i) and Q(√−2)), so no corner has type 2. This puts the step's wall b between a and c, makes the corners alternate K, Q(√−7), K, Q(√−7), and puts every wall translation into the step coset (type 14·7 ≡ 2). Its trace is even: √2·cosh(wall) = m ∈ Z.
+- Width = trace. The wall facing a cusp of width Q carries a translation with m² = Q + 2: widths 2, 7, 14 ⟷ m = 2, 3, 4.
+- Closure. The translations along a and c multiply to the parabolic of the cusp: cosh b·sinh a·sinh c = 1 + cosh a·cosh c, i.e. m_b²(m_a² − 2)(m_c² − 2) = 2(m_am_c + 2)². An integer m_c needs 2(m_b² − 2) to be a square, so the middle wall is a Q(√2)-wall; for m_b = 2 the closure is (m_a − 2)(m_c − 2) = 2.
+- Two roots, nothing else (searched to 1500). {3, 4}: the room; its fields Q(√(m² − 2)) = Q(√14), Q(√2), Q(√7) give back the level 14 and (p, q, s) = (2, 3, 7). {0, 1}: the clock, rotations by π and π/2, fields Q(√−2), Q(i), the subfields of Q(ζ₈) together with Q(√2). m ↦ 4 − m exchanges the roots and fixes the step wall. In the Pell ladder √2(1 + √2)^{2k} = n + q√2 these are k = 0 and k = 1; k = 2 (24, 17) does not close.
+- Only the cusp quantizes. With a corner of angle θ in place of the cusp the right side 1 becomes cos θ, and the discriminant 16(m_a² − 2)(m_a² − 4 + 2cos²θ) is a square for every m_a only at θ = 0; a right angle gives no integer room.
+- Bohr's reading (S). Orbits = walls; quantum number m; levels P_m = sech²(wall) = 2/m² (Rydberg constant 2 = det of the step); lines sin φ = 2(P_n − P_m), the Balmer series ending on the step wall. P_m is the survival probability sech²(ℓ/2) of an SU(1,1) coherent state of index ½ under one translation (ℓ = 2·wall). The step wall is a fair coin (P = ½, 45°).
+
+## 7. The central object and where things live (S)
+
+The central object is the step's wall b, sinh b = 1 (a fair coin, gd(b) = 45°, multiplier (1 + √2)²), with the demand that the loop around the room close at the cusp. The rest follows: the closure gives the walls 3 and 4, their fields give the level 14, and the level gives K, the corners, the tick and the angles.
+
+The seven quadratic fields of ⟨−1, 2, 7⟩ form the Fano plane P²(F₂): 7 points, 3 on a line, and through each point 3 lines with 2 further points each. Through the step's point Q(√2) pass three lines:
+- the clock {2, −1, −2}, the subfields of Q(ζ₈): the closure root {0, 1}; rotations; absent from the room because 7 is inert there;
+- the walls {2, 7, 14}: the root {3, 4}; boosts; the multipliers;
+- the corners {2, −7, −14} = G: the corners' CM fields and the tick ϖ = √2 + √−7; the angles.
+
+These are the three conjugacy types of PSL₂(R): elliptic (corners, angles), hyperbolic (walls, multipliers), parabolic (the cusp, the closure). Corners compose into walls, and walls compose into the cusp.
+
+## 8. Where matter goes, and whether it closes (T with the corpus; S)
+
+- On the boundary circle P¹(R) the four zeros of β alternate, UV, IR, UV, IR: the cross-ratio (0, ∞; r₊, r₋) = −7/2 is negative. The sign bit says the poles lie on a ring, every other one, not at left and right.
+- In the room all four are one cusp: sources and sinks are one point, and the loop around it is the parabolic τ ↦ τ + 1.
+- What drains into the cusp comes back: the scattering coefficient φ⁺(s) = ξ(2s − 1)/ξ(2s)·∏_{p = 2, 7}(1 + p^{1−s})/(1 + p^s) has modulus 1 on Re s = ½. Only its delay carries information: peaks at t = γ_n/2 (the zeros of ζ) and at (2k + 1)π/ln p for the wall primes.
+- Bound tones (the Maass forms of BOD.34) stay in the room; the continuous spectrum drains through the cusp and returns delayed.
+- The closure has two roots and the Pell ladder stops there: there is no third closed state.
+
+## 9. A language of loops (S)
+
+- Letters: the five mirrors r₀ (Re τ = 0, type 1), r_a (14), r_b (2), r_c (7), r₄ (Re τ = ½, type 1).
+- Grammar: adjacent letters commute (right angles). Two adjacent letters make a corner (elliptic: an angle); two corners at the ends of a wall make a translation (hyperbolic: a multiplier); the whole boundary r₀r₄ is the cusp (parabolic: the closure). Types multiply modulo squares, and a corner of type 2 does not exist.
+- Meaning: the half-trace of the closed word. Below 1 in absolute value it is an angle (cos), above 1 a multiplier (cosh), equal to 1 a closure. In Russian the word already exists: след means both trace and footprint.
+- Quantization and truth: half-traces in the step coset are integers; a sentence is complete when its loop closes.
+- Transmission: the Selberg trace formula is the dolphin's code. The tones (the Maass spectrum) stand on one side and the loops (the lengths 2·wall, the step row) on the other; sending the tones transmits the loops.
+
+## 10. Next
+
+PROMPTS P21 (data for D5, D5b, M), P22 (nulls), P23 (the Koide phase as an angle of wall c), P24 (the trace formula), P25 (the same closure at the other reflective levels), P26 (rooms whose fifth vertex is a corner), P27 (the clock root as an observer).

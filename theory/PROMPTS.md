@@ -49,6 +49,9 @@ Written when the session limit ran out. Part A says what is done, part B what is
 - P24. The Selberg trace formula of the room: list the primitive closed geodesics of Γ₀(14)⁺ up to length 12 (the step row m = 2, 3, 4, 5, 9, … and the other cosets) next to the Maass spectrum of BOD.34; is there a rule that pairs the walls with the low tones?
 - P25. For each of the 13 reflective levels of BOD.33, list the wall traces in the Atkin–Lehner cosets. Is any other room the full first period of one coset's trace law? Expected: only 14 (60%).
 
+- P26. Rooms whose fifth vertex is a corner of angle π/k (k = 2…8): classify the integer solutions of cosh b·sinh a·sinh c = cos(π/k) + cosh a·cosh c with √p·cosh ∈ Z (p = 2, 3, 5, 7) for all three walls. Expected: none (70%).
+- P27. The clock root {0, 1}: which observer sees Q(ζ₈)? B_{2,∞} = (−1, −1) contains Q(i), Q(√−2) and K; B_{7,∞} contains Q(i) and Q(√−2) too. Is there a CM object at level 8 or 64 (the Bolza member, S₂^new(64, χ₈)) that plays the clock's role, and is the rotation by π/2 the quartic character of the sign law (STP.37)?
+
 ## D. Triage of the user's list of 11-17 ("in order of appearance")
 
 Right and already in the corpus: items 1–14 of the first part (β, zeros, z₀, P(r), disc P = q⁶), cos α = 5/9, 25 + 56 = 81 = N(5 + 2√−14), sin²θ₁₃ = sin²θ₁₂/14, d(z₀, F) = ln 3, the nome polynomial 36x² − 36x + 7.

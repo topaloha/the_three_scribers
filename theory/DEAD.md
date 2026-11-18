@@ -322,6 +322,11 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
   - "x₀ = m/μ is a family law for the rank-one point": (6, 5, 19) gives B of norm 22 992 001, not a square.
 - *(the user's list of 11-17)* γ > 90° and cos γ < 0 (γ = 61.87°, cos γ = √2/3); cos²(γ/2) = (3 − √2)/6 (it is (3 + √2)/6); a tower going on to γ/4 with "angles of the next generations"; "the sign bit follows from Catalan" (r₊r₋ < 0 for all positive p, q, s); h(K) = q + 1 as a law; "explicit generators of H are an open case of Hilbert's twelfth problem" (H = K(√(2√2 − 1))); "computing L′(J, 1) closes BSD and gives the masses"; "sin²θ_n = 25/(81·14^{n−1}) are the three mixing angles" (θ₂₃ is D5 or D5b; n = 3 is the low-prior 5/126 of FLV.18); "no Pythagorean triple among p, q, s ⟹ a non-Cartesian geometry"; the condition s = 2^q − 1 without an origin (use STP.10 or BOD.36).
 
+- *(11-18, the Bohr condition)*
+  - "The levels P_m = 2/m² are mass ratios": P₂/P₃ = 9/4, P₂/P₄ = 4, P₃/P₄ = 16/9 against 5.8, 16.8, 206.8.
+  - "The next Pell state (q, n) = (17, 24) is a second room": (24 − 2)(17 − 2) = 330 ≠ 2, and s = 287 = 7·41.
+  - "A compact room (all right angles) with step-coset walls": no integer solution (BOD.37).
+
 ## 2. Errata to corpus files
 
 These errors remain in the archived corpus; the theory files are corrected. (* = found in v12.)

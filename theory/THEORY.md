@@ -121,6 +121,8 @@ The six special points {0, ∞, r₊, r₋, ±z₀} carry more than a sphere.
 ### 1.15 Added on 11-18 (the table)
 
 - **(T) BOD.36, the room in pencil.** The three walls are the axes of the step-coset elements of traces 4, 6, 8, i.e. the flows (2, 2, 2), (2, 3, 7), (2, 4, 14): cosh b : cosh c : cosh a = 2 : 3 : 4 over √2, multipliers 3 + 2√2, 8 + 3√7, 15 + 4√14 (the row d = m² − 2), cos²(gd) = 2/m², and sin(2gd − 90°) = 1 − 4/m², a Balmer law with θ₁₂ at m = 3. Period 7: trace 2m occurs in w₂Γ₀(14) iff m ≡ ±2, ±3 (mod 7); the elliptic slots m ≡ 0, ±1 (Q(√−2), Q(i)) are empty because 7 is inert there; the first period m = 2, 3, 4, 5 is the room (three walls and the diagonal FR). p + 2, s + 2, ps + 2 are consecutive squares only for (2, 3, 7). One page: `TABLE.md`.
+- **(T) BOD.37, the Bohr condition.** Why 2, 3, 4: the absence of fixed points of w₂ puts the step's wall in the middle and every wall translation in the step coset (√2 cosh = m ∈ Z); the closure at the cusp, cosh b·sinh a·sinh c = 1 + cosh a·cosh c, then reads (m_a − 2)(m_c − 2) = 2. Its roots are the room {3, 4}, which produces its own level 14 and the triple (2, 3, 7), and the clock {0, 1} (Q(ζ₈)). Only a cusp quantizes. Figure: `papers/figures/room_pencil.png`.
+
 - **(H) FLV.19.** Frozen forks: θ₂₃ = arcsin(3/4) = 48.59° (the lepton angles as the solar angles of the room's three flows) against D5; m₃/m₂ = (1 + √2)², the multiplier along wall b, with Δm²₃₁/Δm²₂₁ = 17 + 12√2 for m₁ = 0.
 
 ### 1.14 Added on 11-17 (theorems from the 11-16 notes; the trails)
@@ -417,6 +419,8 @@ Nine trails. In each, every line follows from the one before; block IDs are in b
 
 - **BOD.36** T/S ✦11-18 The room in pencil: walls = axes of step-coset elements of traces 4, 6, 8 (flows (2, m, m² − 2), m = 2, 3, 4), cosh = m/√2, Balmer sin φ_m = 1 − 4/m²; period 7 (m ≡ ±2, ±3), first period = the room (m = 5 is the diagonal FR); consecutive squares ⟹ (2, 3, 7); corners alternate K, Q(√−7).
 
+- **BOD.37** T/S ✦11-18 The Bohr condition: no fixed points of w₂ ⟹ wall order (14, 2, 7), alternating corners, wall translations in the step coset (√2 cosh = m ∈ Z); closure at the cusp cosh b sinh a sinh c = 1 + cosh a cosh c ⟹ (m_a − 2)(m_c − 2) = 2, roots {3, 4} (the room; the level 14 comes out) and {0, 1} (the clock, Q(ζ₈)); only a cusp quantizes; levels 2/m²; the cusp's scattering is unitary.
+
 ### OBS_observers.md — observers and reading
 - **OBS.01** T Four algebras B_b (body, flavour B_{7,∞}, gravity B_{2,∞}, X¹⁴ B_{2,7}); 2, 7 = norms of bridge elements; classes = orientation and tick.
 - **OBS.02** T Scribes over Q = Hamilton (−1, −1), uniquely; Hurwitz; q = 7 is the first level with two Eichler classes (quartets); null model 13, 19.
@@ -565,6 +569,8 @@ Nine trails. In each, every line follows from the one before; block IDs are in b
 - **P12 (S on T, v12)** Locking: on the circle of angles the flow is an overdamped phase-locked oscillator; observable angles are locked phases (θ₁₂) and their halvings climb the class field tower (§1.2).
 - **P13 (T/S, v12)** Gauge bits: when Galois conjugates are assigned to sectors, the absolute assignment is a choice of place and only differences are physical (OBS.31).
 - **P14 (S on T, 11-17) Places and the ruler.** A number is seen at every place at once: at ∞ as a modulus and a phase, at a prime as a valuation and a unit. The four places of the theory have fixed roles: ∞ is the observer's continuum, 2 and 7 are the walls, 3 is the tick. The discrete and the continuous descriptions are one number read at different places, and what ties them is exact: the product formula Σ_v ln|x|_v = 0 (the flow time at a rational point is an integer combination of ln 2, ln 3, ln 7: T(1) = −81/8, t(1) = 4 ln 3 − 3 ln 2); the Hecke character (an ideal receives a phase: ψ(𝔭₃) = 3e^{iγ}); the class group (the obstruction to an ideal being a number, the reason the angle is halved twice). The ruler adapted to the step is the height h = Σ_v log⁺|·|_v: h(z²) = 2h(z), so numbers growing like 2^{2ⁿ} are measured linearly; on elliptic curves it is the Néron–Tate height, ĥ(2P) = 4ĥ(P); and the bridge between the two sides has the form of Gross–Zagier and Waldspurger: (a derivative of) an L-value = period × height or period² (STP.30, STP.36, BOD.35). ln ln is not a ruler of this theory (A.1).
+
+- **P15 (S on T, 11-18) Closure quantizes.** Four facts of the room are one: the step is an integral coset of determinant 2 (√2·cosh of a wall is an integer m); the four zeros of β are one cusp (the loop around the room is parabolic); a fair coin sits in the middle (the step's wall, sinh b = 1, P = ½); and the walls are m = 2, 3, 4. The closure (m_a − 2)(m_c − 2) = 2 has two roots, the world {3, 4} and the clock {0, 1}, exchanged by m ↦ 4 − m. Angles live at corners (elliptic), multipliers on walls (hyperbolic), the closure at the cusp (parabolic); corners compose into walls and walls into the cusp (BOD.37).
 
 
 ---
