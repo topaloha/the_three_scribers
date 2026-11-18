@@ -573,6 +573,21 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 
 ▷ Next: P30 (check the formula numerically on P), P31 (the angles θ of the shortest loops of P). ◁
 
+**BOD.40 (T) The periodic table of reflective rooms; 14 is the only element of its row.** *(new 11-18; `checks/bod40_periodic_table.py`, 5 checks; frozen prediction hash dd65e9706feedfeb, partly failed: see DEAD 11-18)*
+- **(T) The table.** The 13 maximal reflective rooms (BOD.33), by number of sides k and area (Gauss–Bonnet checked for all 13). A wall whose two neighbours are perpendicular to it carries a translation with t² = 4p cosh²(wall), p squarefree, t an integer:
+  - k = 3: N = 1, 2, 3 (areas π/6, π/4, π/3);
+  - k = 4: N = 5 (right-angled; walls (p, t) = (5, 5), (5, 10)), N = 6 (right-angled; (6, 6), (3, 6)), N = 7, 10;
+  - k = 5: N = 14 (right-angled, area π; walls (2, 6), (2, 4), (2, 8)), N = 13, 21;
+  - k = 6: N = 30 (right-angled; (10, 10), (10, 20), (3, 6), (6, 12));
+  - k = 7: N = 34, 39.
+  The right-angled rooms are 5, 6, 14, 30, and 14 is the only right-angled pentagon. It is also the only room with three or more walls in one coset.
+- **(T) The row of 14 among all arithmetic pentagons.** Every right-angled pentagon with one cusp whose walls have 4cosh² ∈ Z (searched to 4000) and whose Gram matrix passes Vinberg's arithmeticity test: exactly six. In 4cosh² (a, b, c) with square classes:
+  (8, 36, 8) [2, 1, 2]; (12, 16, 12) [3, 1, 3]; (5, 324, 5) [5, 1, 5]; (20, 9, 20) [5, 1, 5]; (6, 100, 6) [6, 1, 6]; (18, 8, 32) [2, 2, 2] = room 14.
+  The first five are mirror-symmetric (a = c) with a split middle wall: doubles of smaller rooms (by area, index 4, 3, 2, 2, 2 over the rooms of levels 2, 3, 5, 5, 6). The sixth is the only asymmetric one, the only one with all three walls in one coset, and the only maximal room. In the language of the table: the row "area π" has five compounds and one element, 14.
+- **(T) What does not single it out.** Integrality alone does not: 1 057 587 right-angled pentagons with one cusp have integer wall traces in some cosets (p ≤ 60, t ≤ 300), 18 of them with all walls in one coset (three at p = 2: traces (6, 4, 8), (5, 4, 12), (3, 20, 4)). All 18 except 14 fail Vinberg's test at the 2-cycles (4cosh² ∉ Z). So the selecting conditions are three: right angles, one cusp, arithmeticity; "one coset" then follows.
+- (S) The family (2, m, m² − 2) of BOD.37 is the arithmetic content of this uniqueness: the only arithmetic right-angled pentagon that is not a double has its walls in the step's coset, with traces 4, 6, 8.
+
+
 
 
 

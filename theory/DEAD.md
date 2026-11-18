@@ -463,3 +463,5 @@ These errors remain in the archived corpus; the theory files are corrected. (* =
 - Grokking on structural constants as a search for "fundamental frequencies" (the mirror theorem: (Z/43)^× gives all characters equally); AdamW with weight decay as a measuring engine (results on the edge of wd); "V₇ condenses onto Fano lines" for the functional E[θ] on the table O16 (the fraction on a line is below Gaussian); symbolic regression over observables (grammar density); learning brane vacua (exhaustive search is stronger).
 
 - *(11-18)* L(1, θ) = u(τ_F) for the tick's weight-1 form: 0.5314617 against 0.5310101, off by 9·10⁻⁴; no theorem behind it. The exact identity is one step away: L′(0, θ) = −log u(τ_F) (BOD.39).
+
+- *(11-18, frozen dd65e9706feedfeb)* "Integer wall traces in one coset single out 14 among right-angled pentagons with one cusp": false. There are 18 such pentagons for p ≤ 60, t ≤ 300 (at p = 2 also (5, 4, 12) and (3, 20, 4)). Uniqueness needs arithmeticity (BOD.40), which only 14 passes.

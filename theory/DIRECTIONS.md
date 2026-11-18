@@ -19,3 +19,7 @@ The wanting is strongest where the target is known before computing (data matchi
 
 - The mathematical core (level 14 as a distinguished arithmetic object: room, flows, class-field tower, body) is genuine and publishable: ~70%.
 - The dictionary is a law of physics rather than a fit: 3–5% today; 10–20% if direction 1 singles out 14 without physics input and one frozen fork survives the next data release.
+
+## Result of direction 1 (11-18, BOD.40)
+
+Done. Among the 13 maximal reflective rooms 14 is the only right-angled pentagon. Among all arithmetic right-angled pentagons with one cusp (six) it is the only one that is not a double of a smaller room and the only one with its walls in one coset. The frozen first form (integrality alone) failed; arithmeticity is the condition that selects. Next in this direction: the same row in 3D (the reflective Bianchi bodies, is P the only one with a right-angled face of area π and two cusps), and a proof that the search to 4000 is complete (index argument: area π divided by the areas π/6, π/4, π/3, π/2, π of the rooms 1, 2, 3, 5, 6, 14).
