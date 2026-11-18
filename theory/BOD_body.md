@@ -635,6 +635,17 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 - The fields N = 2q with Cl ≅ Z/4 are 14, 34, 46, 82, 142; the ring closes at 14 alone. So "p = 2" (the Pell solution (1, 1) of x² − 2y² = −1, i.e. sinh of the regulator = 1) is necessary for the step to be a fair coin but does not close the ring by itself.
 - Derivation of the uniqueness from the law: if α = ε, the cosh side gives q·□ = N(ε + 2) = 3 + 2 Tr ε (for N(ε) = −1). For Q(√2): 3 + 4 = 7, so q = 7, d₁ = −7, D = −56, N = 14. The step's unit names the corner prime, and the corner prime names the level.
 
+**BOD.46 (T entries; S reading) The plasma the theory lives in: the room and the body as cold plasmas with an ionosphere.** *(new 11-19; dictionary, every entry an identity already in the corpus or a direct consequence)*
+- (T) Medium. The Laplacian spectrum of H^n starts at (n − 1)²/4: the room has λ = ¼ + r², the body λ = 1 + r². This is the dispersion of light in a cold plasma, ω² = ω_p² + k², with ω_p = ½ (room) and ω_p = 1 (body) in units of the curvature.
+- (T) Sharp light. In the body the wave operator becomes Huygens-sharp exactly when the plasma frequency is removed: ∂_t² − Δ − 1 has the kernel f(t − ρ)/sinh ρ (BOD.39).
+- (T) No modes below the cutoff. Selberg's bound λ ≥ ¼ (room), λ ≥ 1 (body) reads: no bound modes below ω_p. The lowest tones are r = 1.794 (room, BOD.34) and r = 1.810 (body, BOD.12), far above.
+- (T) Ionosphere. The cusp reflects totally: |φ(½ + ir)| = 1 on the unitary line (BOD.16, BOD.37). The delay φ′/φ peaks at the leaky modes.
+- (T) Damping. The leaky modes of the room come in two families: the ζ family r = γ/2 + i/4 (from ξ(2s) = 0, damping ¼ = ω_p/2) and the wall-prime family r = π(2k + 1)/ln p + i/2, p = 2, 7 (from 1 + p^s = 0, damping ½ = ω_p). The body's leaky modes are r = γ + i/2 for the zeros of ζ_G (damping ½ = ω_p/2). So every arithmetic mode is damped at half the plasma frequency, and the Riemann hypothesis for the factors of ζ_G is the statement that this damping is uniform; the walls' own primes damp at the full plasma frequency.
+- (T) Screening of the flow. The denominator of β is the principal norm form of the observer's field at (q, r): 14r² + 9 = N_{K/Q}(3 + r√−14) = x² + 14y² at (x, y) = (3, r). The poles z₀ = ±3i/√14 are its zeros: β carries a Lorentzian factor of width |z₀| = 3/√14, the screening scale of the flow. At integer r the form gives primes of the identity class of the tick (r = 1: 23, a_23(θ) = +2).
+- (Literature) arXiv:2507.10565 (Saucedo, Lamba, Mahabaduge 2025) applies the RG to the Vlasov–Boltzmann operator of weakly ionized plasmas: bimodal and generalized-exponential EEDF regimes separated by a critical pressure, the stable fixed point a state of minimum entropy production. The likeness to β(r) is generic (two regimes and a critical point); no identity is known.
+- (S) The theory lives in a plasma in the exact sense above: a medium with a cutoff, a reflecting drain and a universal damping. Masses, if they come, come as poles of a response function (a position and a width), not as products of units.
+
+
 
 
 
