@@ -603,6 +603,17 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 - (S) Room 30 is a room of flips, not of ticks: every class is its own inverse, so it has no cyclic order of events. It still hears the step (2b) and adds the golden ratio and 3 + √10. Its walls read as four flows whose s/p (3/2, 9, 2, 5) do not form one family; 14's (1, 7/2, 7) do.
 - (H ~5%) The wall with sinh² = 2 (gd = arctan √2 = 54.74°, complement 35.26° = the tribimaximal solar angle) occurs in rooms 6 and 30: if the dictionary reads it, rooms 6 and 30 carry the tribimaximal skeleton and room 14 the corrected angles. Dense alphabet; a null is needed before any weight.
 
+**BOD.43 (T; S) The clocks of the thirteen rooms: three tick, one closes.** *(new 11-18; `checks/bod43_clocks_of_rooms.py`, 2 checks; the observer is the Fricke corner i/√N, field Q(√−N))*
+- (T) Observer class groups: trivial for N = 1, 2, 3, 7; Z/2 for 5, 6, 10, 13; (Z/2)² for 21, 30; cyclic Z/4 for 14, 34 and 39. Three rooms tick.
+- (T) The genus harmonic returns a wall in all three (L′(0, χ²) = L(0, χ_{d₁})·L′(0, χ_{d₂})): 14: b = log(1 + √2); 34: log(4 + √17), the wall with sinh² = 16; 39: ⅓·log((3 + √13)/2), the wall with sinh² = 9/4.
+- (T) The order-4 harmonic: 2 cosh L′(0, χ) is a root of x² − tx − n in the real genus field:
+  14: x² − 2x − 1, i.e. 1 + √2 = e^b, a unit and the multiplier of the same wall b;
+  34: x² − 3x − 2, i.e. (3 + √17)/2, norm −2;
+  39: x² − x − 3, i.e. (1 + √13)/2, norm −3.
+  Only at 14 is it a unit, so only at 14 do both harmonics of the tick return the same wall. The ring of BOD.41 closes completely at 14 alone; at 34 and 39 it closes through the genus harmonic only.
+- (S) Pattern (t, n) = (2, 1), (3, 2), (1, 3): the order-4 return has norm −n with n = 1, 2, 3 for 14, 34, 39. Whether n is forced by the room (n = the norm of the ramified prime of the imaginary genus factor at 34 and 39, but 1 at 14) is open.
+
+
 
 
 

@@ -430,6 +430,8 @@ Nine trails. In each, every line follows from the one before; block IDs are in b
 - **BOD.41** T/S ✦11-18 The ring: b → closure {3, 4} → 14 → K → Cl(K) = Z/4 → L′(0, χ^k) → b; the tick's spectrum at s = 0 is {b, arccosh(e^b/2)}.
 - **BOD.42** T/S ✦11-18 Room 30, the next right-angled element: hexagon, flows s/p = 3/2, 9, 2, 5, observer Q(√−30) with Cl = (Z/2)²: no tick; genus returns 2b, 2 log φ, (2/3) log(3 + √10).
 
+- **BOD.43** T ✦11-18 Clocks of the 13 rooms: cyclic Z/4 only at 14, 34, 39; the genus harmonic returns a wall in all three, the order-4 harmonic returns a unit (1 + √2 = e^b) only at 14: the ring closes completely at 14 alone.
+
 ### OBS_observers.md — observers and reading
 - **OBS.01** T Four algebras B_b (body, flavour B_{7,∞}, gravity B_{2,∞}, X¹⁴ B_{2,7}); 2, 7 = norms of bridge elements; classes = orientation and tick.
 - **OBS.02** T Scribes over Q = Hamilton (−1, −1), uniquely; Hurwitz; q = 7 is the first level with two Eichler classes (quartets); null model 13, 19.
