@@ -278,3 +278,5 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 8. "Open the neural side track (`neural_listener/`) and run its calibration" — only when the hand method stalls.
 9. "Do the heard/seen audit of the registered readings (N12)."
 10. "Hear the room along its closed geodesics (N13): the native flow's Q(√7)-period against the Q(√14) one."
+
+- *(11-18)* The ranking of directions with the self-deception marks is in `theory/DIRECTIONS.md`. First move: the periodic table of rooms (P25, P26).

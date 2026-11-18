@@ -461,3 +461,5 @@ These errors remain in the archived corpus; the theory files are corrected. (* =
 - "Structure lives in the coefficients, not the roots" (nalg5 OP.04): with a dense alphabet almost any small coefficient is "structural"; the living replacement is the weight grading (LNS.09: rational fractions of a turn — weight 0; arctangents of algebraic numbers — weight 1; an exact equality of different weights is forbidden).
 - Modular covers X₀(2) → X(1), X₀(6) → X₀(3) give no CH readings; W is not a Tate coordinate.
 - Grokking on structural constants as a search for "fundamental frequencies" (the mirror theorem: (Z/43)^× gives all characters equally); AdamW with weight decay as a measuring engine (results on the edge of wd); "V₇ condenses onto Fano lines" for the functional E[θ] on the table O16 (the fraction on a line is below Gaussian); symbolic regression over observables (grammar density); learning brane vacua (exhaustive search is stronger).
+
+- *(11-18)* L(1, θ) = u(τ_F) for the tick's weight-1 form: 0.5314617 against 0.5310101, off by 9·10⁻⁴; no theorem behind it. The exact identity is one step away: L′(0, θ) = −log u(τ_F) (BOD.39).
