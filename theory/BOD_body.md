@@ -594,6 +594,7 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   k = 2 (genus, χ² = χ₈χ₋₇): L′(0, χ²) = L(0, χ₋₇)·L′(0, χ₈) = 1·b = b;
   k = 1, 3 (order 4, the form θ of BOD.39): L′(0, χ) = −log u(τ_F), and 2 cosh L′(0, χ) = u + 1/u = 1 + √2 = e^b.
   The tick's spectrum at s = 0 is {b, arccosh(e^b/2)}: the genus harmonic returns b itself, the order-4 harmonic returns the length whose double cosh is the step's multiplier.
+- (T, by hand; checked to 40 digits) The return as a right triangle. With sinh b = 1, e^b/2 = (1 + cosh b)/2 = cosh²(b/2), so cosh L′(0, χ) = cosh(b/2)·cosh(b/2): by the hyperbolic Pythagorean theorem the order-4 harmonic is the hypotenuse of the right isosceles triangle with legs b/2, the rapidity of one tick in H (OBS.35). Two half-steps added along a line give the genus harmonic b (the half-turn character χ²); added at a right angle they give the order-4 harmonic (the quarter-turn character χ). The equality holds exactly because the coin is fair (sinh b = 1).
 - (S) The loop has no input: no arrow uses physics, and the only number fed in is sinh b = 1 (a fair coin). The theory is a fixed point of "step → tick → step". The arrows are each a computation; that they compose into one loop is the reading.
 
 **BOD.42 (T; S) Room 30, the next element of the right-angled column: a room without a tick.** *(new 11-18; `checks/bod41_ring_and_30.py`, checks 5–7; BOD.40 for the column)*
