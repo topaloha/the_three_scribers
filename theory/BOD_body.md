@@ -626,6 +626,16 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 - (T) The step wall in the table. A wall with sinh² = 1 (translation det 2, trace 4) occurs in exactly the rooms 2, 14, 34: among the even levels 2, 6, 10, 14, 30, 34 these are N = 2p with 2 a square mod p. Rooms 14 and 34 share the step wall itself (not a half of it).
 - (S) The ring of BOD.41 closes at 14 because the full-angle return is a unit; at 34 and 39 the same law holds one level down, at the half angle, where every ticking room carries its own corner prime. Reading the return at L′/2 instead of L′ makes the three rooms one family.
 
+**BOD.45 (T) The half-angle law on every field with cyclic class group Z/4, and the uniqueness of the closed ring.** *(new 11-19; `checks/bod45_half_angle_all_z4.py`; complete: class number 4 fields have |D| ≤ 1555 (Watkins 2004), the scan runs to |D| = 4000 and finds all 30 fields with Cl ≅ Z/4)*
+- Setting: D = d₁d₂ with d₁ < 0 < d₂ (two prime discriminants, as Z/4 forces), q the prime of d₁ (q = 2 for d₁ = −4, −8), ε the fundamental unit of Q(√d₂), α = 2cosh L′(0, χ) for an order-4 character.
+- α lies in the real genus field Q(√d₂): 30/30.
+- Cosh side: N(4cosh²(L′/2)) = N(α + 2) = q·□: 30/30.
+- Sinh side: (α − 2)·ε = ±□ in Q(√d₂) for the 26 fields with d₁ ≠ −4; for the four with d₁ = −4 (N = 17, 73, 97, 193) N(α − 2) = −2·□ (at N = 17, (α − 2)ε = (5 + √17)/2, a prime above 2).
+- Closure: N(α) = −1 only at N = 14; α = ε only at N = 14 (α = 1 + √2 = e^b). The only other unit return is N = 55, α = ε² = φ².
+- The fields N = 2q with Cl ≅ Z/4 are 14, 34, 46, 82, 142; the ring closes at 14 alone. So "p = 2" (the Pell solution (1, 1) of x² − 2y² = −1, i.e. sinh of the regulator = 1) is necessary for the step to be a fair coin but does not close the ring by itself.
+- Derivation of the uniqueness from the law: if α = ε, the cosh side gives q·□ = N(ε + 2) = 3 + 2 Tr ε (for N(ε) = −1). For Q(√2): 3 + 4 = 7, so q = 7, d₁ = −7, D = −56, N = 14. The step's unit names the corner prime, and the corner prime names the level.
+
+
 
 
 

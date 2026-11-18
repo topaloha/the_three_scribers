@@ -473,3 +473,5 @@ These errors remain in the archived corpus; the theory files are corrected. (* =
   - Lepton ratios from products of Pell units of 14, 34, 39 (mμ/me ≈ ε₂²ε₁₃ at 1.56%, mτ/me ≈ ε₃₄ε₃₉ at 0.59%): the same grammar (592 values) gives a random target in [10, 5000] a hit within 0.594% with probability 0.33 and within 1.554% with probability 0.66. No information.
   - "Return norms −1, −2, −3 are N(1 + √2), N(√2), N(√3)": wrong fields; the returns live in Q(√2), Q(√17), Q(√13) (BOD.44).
   - Weak echoes: b/a ≈ 14/27 (continued fraction [0; 1, 1, 13, 17, …]: the convergent before a partial quotient 17, about 8% by Gauss–Kuzmin) and the "simultaneous resonance" r = 7π/b = 24.951 next to the third zero of ζ, 25.011 (about 3% for one preset r, before look-elsewhere over k and over targets).
+
+- *(11-19)* "Among N = ps with Cl ≅ Z/4 the ring closes iff x² − py² = −1 has the solution (1, 1), i.e. p = 2": the "iff" is false. N = 34, 46, 82, 142 have p = 2 and Cl ≅ Z/4, and the ring does not close there. What holds: sinh(regulator) = 1 only for Q(√2), and the closed ring occurs at N = 14 alone (BOD.45).

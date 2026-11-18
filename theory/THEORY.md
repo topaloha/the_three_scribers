@@ -434,6 +434,8 @@ Nine trails. In each, every line follows from the one before; block IDs are in b
 
 - **BOD.44** T/S ✦11-19 Return triangles: legs (b/2, b/2) only at 14; half-angle law N(4cosh²(L′/2)) = 7, 8, 3 (the corner prime), N(4sinh²(L′/2)) = −□ for 14, 34, 39; the step wall occurs in rooms 2, 14, 34 (N = 2p, 2 a square mod p).
 
+- **BOD.45** T ✦11-19 Half-angle law on all 30 fields with Cl ≅ Z/4 (complete): α ∈ Q(√d₂), N(α + 2) = q·□ (30/30), (α − 2)ε = ±□ (26/30, the rest d₁ = −4); the ring closes (α = ε) only at 14; N = 2q fields 14, 34, 46, 82, 142 close only at 14; uniqueness from the law: α = 1 + √2 forces q = 7, N = 14.
+
 ### OBS_observers.md — observers and reading
 - **OBS.01** T Four algebras B_b (body, flavour B_{7,∞}, gravity B_{2,∞}, X¹⁴ B_{2,7}); 2, 7 = norms of bridge elements; classes = orientation and tick.
 - **OBS.02** T Scribes over Q = Hamilton (−1, −1), uniquely; Hurwitz; q = 7 is the first level with two Eichler classes (quartets); null model 13, 19.
