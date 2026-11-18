@@ -588,6 +588,23 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 - **(T) What does not single it out.** Integrality alone does not: 1 057 587 right-angled pentagons with one cusp have integer wall traces in some cosets (p ≤ 60, t ≤ 300), 18 of them with all walls in one coset (three at p = 2: traces (6, 4, 8), (5, 4, 12), (3, 20, 4)). All 18 except 14 fail Vinberg's test at the 2-cycles (4cosh² ∉ Z). So the selecting conditions are three: right angles, one cusp, arithmeticity; "one coset" then follows.
 - (S) The family (2, m, m² − 2) of BOD.37 is the arithmetic content of this uniqueness: the only arithmetic right-angled pentagon that is not a double has its walls in the step's coset, with traces 4, 6, 8.
 
+**BOD.41 (T arrows; S) The ring: the step makes the tick, and the tick's harmonics return the step.** *(new 11-18; `checks/bod41_ring_and_30.py`, checks 1–4)*
+- b (sinh b = 1, the step's wall) → the closure (m_a − 2)(m_c − 2) = 2 has the roots {3, 4} and {0, 1} only (BOD.37) → walls 2, 3, 4 with fields Q(√2), Q(√7), Q(√14) → level 14 → K = Q(√−14) → Cl(K) = Z/4, the tick (OBS.30) → its characters χ^k → their L-derivatives at s = 0 → b.
+- The return, for each character of the tick (PARI, 50 digits):
+  k = 2 (genus, χ² = χ₈χ₋₇): L′(0, χ²) = L(0, χ₋₇)·L′(0, χ₈) = 1·b = b;
+  k = 1, 3 (order 4, the form θ of BOD.39): L′(0, χ) = −log u(τ_F), and 2 cosh L′(0, χ) = u + 1/u = 1 + √2 = e^b.
+  The tick's spectrum at s = 0 is {b, arccosh(e^b/2)}: the genus harmonic returns b itself, the order-4 harmonic returns the length whose double cosh is the step's multiplier.
+- (S) The loop has no input: no arrow uses physics, and the only number fed in is sinh b = 1 (a fair coin). The theory is a fixed point of "step → tick → step". The arrows are each a computation; that they compose into one loop is the reading.
+
+**BOD.42 (T; S) Room 30, the next element of the right-angled column: a room without a tick.** *(new 11-18; `checks/bod41_ring_and_30.py`, checks 5–7; BOD.40 for the column)*
+- (T) Shape: a right-angled hexagon with one cusp, area 3π/2. Wall types from Re z = ½ to Re z = 0: 1, 15, 10, 6, 30, 1 (arcs centred at ½, ⅓, ⅕, 0, radii √e/30). Wall translations (det class = product of the neighbours' types): (p, t) = (10, 10), (10, 20), (3, 6), (6, 12); as flows (p, q, s = q² − p): (10, 5, 15), (10, 10, 90), (3, 3, 6), (6, 6, 30), with s/p = 3/2, 9, 2, 5. Angles gd(wall): 50.77°, 71.57°, 54.74° (= arctan √2), 65.91°.
+- (T) Corners (exact, PARI): ½ + i√15/30, 2/5 + i/√150, 1/4 + i/√240, 1/6 + i/√180, i/√30, with fields Q(√−15), Q(√−6), Q(√−15), Q(√−5), Q(√−30): again the products of the two walls' types. The observer (the Fricke corner) has field Q(√−30).
+- (T) The clock. Cl(Q(√−30)) = (Z/2)²: every class character is a genus character, so there is no cuspidal form of weight 1 and the ring of BOD.41 cannot close through an order-4 harmonic. The genus characters return three units: L′(0, χ) = (2/3)·log(3 + √10), 2·log((1 + √5)/2), 2b. In the column 5, 6, 14, 30 the observers' class groups are Z/2, Z/2, Z/4, (Z/2)²: only 14 ticks.
+- (S) Room 30 is a room of flips, not of ticks: every class is its own inverse, so it has no cyclic order of events. It still hears the step (2b) and adds the golden ratio and 3 + √10. Its walls read as four flows whose s/p (3/2, 9, 2, 5) do not form one family; 14's (1, 7/2, 7) do.
+- (H ~5%) The wall with sinh² = 2 (gd = arctan √2 = 54.74°, complement 35.26° = the tribimaximal solar angle) occurs in rooms 6 and 30: if the dictionary reads it, rooms 6 and 30 carry the tribimaximal skeleton and room 14 the corrected angles. Dense alphabet; a null is needed before any weight.
+
+
+
 
 
 

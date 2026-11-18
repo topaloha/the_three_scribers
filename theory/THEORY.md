@@ -427,6 +427,9 @@ Nine trails. In each, every line follows from the one before; block IDs are in b
 
 - **BOD.40** T ✦11-18 The periodic table of reflective rooms (k = 3 … 7); among all arithmetic right-angled pentagons with one cusp there are six, five are doubles of the rooms 2, 5, 5, 6, 6 (the room 2 twice over), and the only element of the row is 14, the only one with its walls in one coset.
 
+- **BOD.41** T/S ✦11-18 The ring: b → closure {3, 4} → 14 → K → Cl(K) = Z/4 → L′(0, χ^k) → b; the tick's spectrum at s = 0 is {b, arccosh(e^b/2)}.
+- **BOD.42** T/S ✦11-18 Room 30, the next right-angled element: hexagon, flows s/p = 3/2, 9, 2, 5, observer Q(√−30) with Cl = (Z/2)²: no tick; genus returns 2b, 2 log φ, (2/3) log(3 + √10).
+
 ### OBS_observers.md — observers and reading
 - **OBS.01** T Four algebras B_b (body, flavour B_{7,∞}, gravity B_{2,∞}, X¹⁴ B_{2,7}); 2, 7 = norms of bridge elements; classes = orientation and tick.
 - **OBS.02** T Scribes over Q = Hamilton (−1, −1), uniquely; Hurwitz; q = 7 is the first level with two Eichler classes (quartets); null model 13, 19.
