@@ -23,3 +23,8 @@ The wanting is strongest where the target is known before computing (data matchi
 ## Result of direction 1 (11-18, BOD.40)
 
 Done. Among the 13 maximal reflective rooms 14 is the only right-angled pentagon. Among all arithmetic right-angled pentagons with one cusp (six) it is the only one that is not a double of a smaller room and the only one with its walls in one coset. The frozen first form (integrality alone) failed; arithmeticity is the condition that selects. Next in this direction: the same row in 3D (the reflective Bianchi bodies, is P the only one with a right-angled face of area π and two cusps), and a proof that the search to 4000 is complete (index argument: area π divided by the areas π/6, π/4, π/3, π/2, π of the rooms 1, 2, 3, 5, 6, 14).
+
+## Two pieces that fit (11-18, end of session)
+
+- The ring closes (every arrow computed: BOD.37, OBS.30, BOD.39; the reading is S): b (sinh b = 1) → closure (m_a − 2)(m_c − 2) = 2 → walls 3, 4 → level 14 → K = Q(√−14) → Cl(K) = Z/4, the tick → θ of weight 1 → L′(0, θ) = −log u(τ_F) → 2 cosh L′(0, θ) = 1 + √2 = e^b → b. The step produces the tick and the tick's harmonic returns the step. Worth a block of its own (~25% that it is the self-consistency mechanism and not a chain of separate facts).
+- The right-angled column of the table: 5, 6 (k = 4, area π/2) → 14 (k = 5, π) → 30 (k = 6, 3π/2). Room 30 is the next element of the column; its walls (cosets 10, 10, 3, 6) have never been read by the dictionary (~10% that it reads as a physical sector).
