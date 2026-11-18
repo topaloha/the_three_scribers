@@ -614,6 +614,19 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   Only at 14 is it a unit, so only at 14 do both harmonics of the tick return the same wall. The ring of BOD.41 closes completely at 14 alone; at 34 and 39 it closes through the genus harmonic only.
 - (S) Pattern (t, n) = (2, 1), (3, 2), (1, 3): the order-4 return has norm −n with n = 1, 2, 3 for 14, 34, 39. Whether n is forced by the room (n = the norm of the ramified prime of the imaginary genus factor at 34 and 39, but 1 at 14) is open.
 
+**BOD.44 (T; S) The return triangles of the ticking rooms, the half-angle law, and the rooms that carry the step wall.** *(new 11-19; `checks/bod44_return_triangles.py`, 8 checks)*
+- (T) Return triangles. With α = 2 cosh L′(0, χ) for the order-4 character (BOD.43), hyperbolic Pythagoras asks for legs x, y with cosh x cosh y = α/2.
+  14: α = 1 + √2; legs (b/2, b/2); the doubled leg is the wall b (cosh 2x = √2).
+  34: α = (3 + √17)/2; isosceles leg 0.7966387, cosh 2x = (1 + √17)/2, a root of x² − x − 4;
+  39: α = (1 + √13)/2; isosceles leg 0.3798828, cosh 2x = (√13 − 1)/2, a root of x² + x − 3.
+  For 34 and 39 no pair of walls, half-walls or genus returns of the room makes the legs: their triangle does not close on the room's own walls.
+- (T) The half-angle law, uniform for 14, 34, 39 (norms in the real genus field Q(√2), Q(√17), Q(√13)):
+  N(4cosh²(L′/2)) = N(α + 2) = 7, 8, 3; N(4sinh²(L′/2)) = N(α − 2) = −1, −4, −1; N(4sinh² L′) = N(α² − 4) = −7, −32, −3.
+  So 4cosh²(L′/2) carries the prime q of the imaginary genus factor (q = 7, 2, 3: the corner field Q(√−7) at 14), and 4sinh²(L′/2) is a unit up to a square. N(α) itself (−1, −2, −3) is not uniform: at 14 the full-angle cosh is the unit 1 + √2 while the prime 7 sits in the half-angle. α² − 4 is the generator of the Hilbert class field over the genus field (at 14: 2√2 − 1, Cox's generator).
+- (T) The step wall in the table. A wall with sinh² = 1 (translation det 2, trace 4) occurs in exactly the rooms 2, 14, 34: among the even levels 2, 6, 10, 14, 30, 34 these are N = 2p with 2 a square mod p. Rooms 14 and 34 share the step wall itself (not a half of it).
+- (S) The ring of BOD.41 closes at 14 because the full-angle return is a unit; at 34 and 39 the same law holds one level down, at the half angle, where every ticking room carries its own corner prime. Reading the return at L′/2 instead of L′ makes the three rooms one family.
+
+
 
 
 

@@ -432,6 +432,8 @@ Nine trails. In each, every line follows from the one before; block IDs are in b
 
 - **BOD.43** T ✦11-18 Clocks of the 13 rooms: cyclic Z/4 only at 14, 34, 39; the genus harmonic returns a wall in all three, the order-4 harmonic returns a unit (1 + √2 = e^b) only at 14: the ring closes completely at 14 alone.
 
+- **BOD.44** T/S ✦11-19 Return triangles: legs (b/2, b/2) only at 14; half-angle law N(4cosh²(L′/2)) = 7, 8, 3 (the corner prime), N(4sinh²(L′/2)) = −□ for 14, 34, 39; the step wall occurs in rooms 2, 14, 34 (N = 2p, 2 a square mod p).
+
 ### OBS_observers.md — observers and reading
 - **OBS.01** T Four algebras B_b (body, flavour B_{7,∞}, gravity B_{2,∞}, X¹⁴ B_{2,7}); 2, 7 = norms of bridge elements; classes = orientation and tick.
 - **OBS.02** T Scribes over Q = Hamilton (−1, −1), uniquely; Hurwitz; q = 7 is the first level with two Eichler classes (quartets); null model 13, 19.

@@ -465,3 +465,11 @@ These errors remain in the archived corpus; the theory files are corrected. (* =
 - *(11-18)* L(1, θ) = u(τ_F) for the tick's weight-1 form: 0.5314617 against 0.5310101, off by 9·10⁻⁴; no theorem behind it. The exact identity is one step away: L′(0, θ) = −log u(τ_F) (BOD.39).
 
 - *(11-18, frozen dd65e9706feedfeb)* "Integer wall traces in one coset single out 14 among right-angled pentagons with one cusp": false. There are 18 such pentagons for p ≤ 60, t ≤ 300 (at p = 2 also (5, 4, 12) and (3, 20, 4)). Uniqueness needs arithmeticity (BOD.40), which only 14 passes.
+
+- *(11-19, audit of the session logs of 11-18/19; `checks/bod44_return_triangles.py`)*
+  - "A fourth ticking room 21": false, Cl(Q(√−21)) = (Z/2)² (the logs hard-coded Z/4). The ticking rooms are 14, 34, 39 (BOD.43).
+  - "x² − 34y² = −1 is solvable": false; 34 is the classic exception, the fundamental unit 35 + 6√34 has norm +1.
+  - "Room 34 has the wall b/2": a convention slip (wall = log ε/2 applied to ε = 1 + √2, whose square is e^{2b}). Room 34 has the wall b itself (BOD.44).
+  - Lepton ratios from products of Pell units of 14, 34, 39 (mμ/me ≈ ε₂²ε₁₃ at 1.56%, mτ/me ≈ ε₃₄ε₃₉ at 0.59%): the same grammar (592 values) gives a random target in [10, 5000] a hit within 0.594% with probability 0.33 and within 1.554% with probability 0.66. No information.
+  - "Return norms −1, −2, −3 are N(1 + √2), N(√2), N(√3)": wrong fields; the returns live in Q(√2), Q(√17), Q(√13) (BOD.44).
+  - Weak echoes: b/a ≈ 14/27 (continued fraction [0; 1, 1, 13, 17, …]: the convergent before a partial quotient 17, about 8% by Gauss–Kuzmin) and the "simultaneous resonance" r = 7π/b = 24.951 next to the third zero of ζ, 25.011 (about 3% for one preset r, before look-elsewhere over k and over targets).
