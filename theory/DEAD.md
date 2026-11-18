@@ -308,6 +308,20 @@ Format: *claim — why it is dead* [source]. **Do not return to an entry without
 
 ---
 
+- *(11-18, the table session)*
+  - "c/b = π/2" (1.570650 against 1.570796, −9.3·10⁻⁵): it would say ln(8 + 3√7) = π·ln(1 + √2), weights 1 and 2 (A.1).
+  - "m_τ/m_μ = e^{2c} = 8 + 3√7" (15.94 against 16.82) and "m_μ/m_e = (1 + √2)⁶" (198.0 against 206.8): off by 4–5% where the masses are known to 10⁻⁴.
+  - "neutrino masses ∝ wall lengths": m₃/m₂ = c/b = 1.57 against 5.8.
+  - "m_n = m₀·f(γ/2ⁿ) over three generations": the tower stops at γ/2 (OBS.30).
+- *(owed from 11-16/17, PROMPTS B.1)*
+  - Helium-4 film creep, the two-fluid model and T_λ read as g against T_R: a superfluid velocity flips all its components, T_λ depends on pressure (2.177 K at saturated vapour pressure), 9.795 K is no constant (`claude/g_vs_TR_notes_v1.md`; the surviving kernel is GRV.19).
+  - "ln(2/ln 2) = π/3 + f(ε₂, s₀, |z₀|)": the weights differ (A.1).
+  - "The four axis points are Z/4, four observers": F, 2F, 7F, 14F have the group V₄ (FLV.18).
+  - The targets 14.29°, 35.77° and "(A + B)/γ = φ/2": no source script; √5 ∉ H.
+  - "2^{−μ} with the generic constant √|D|/2" (BOD.31–32, preprint C v1): BOD.35.
+  - "x₀ = m/μ is a family law for the rank-one point": (6, 5, 19) gives B of norm 22 992 001, not a square.
+- *(the user's list of 11-17)* γ > 90° and cos γ < 0 (γ = 61.87°, cos γ = √2/3); cos²(γ/2) = (3 − √2)/6 (it is (3 + √2)/6); a tower going on to γ/4 with "angles of the next generations"; "the sign bit follows from Catalan" (r₊r₋ < 0 for all positive p, q, s); h(K) = q + 1 as a law; "explicit generators of H are an open case of Hilbert's twelfth problem" (H = K(√(2√2 − 1))); "computing L′(J, 1) closes BSD and gives the masses"; "sin²θ_n = 25/(81·14^{n−1}) are the three mixing angles" (θ₂₃ is D5 or D5b; n = 3 is the low-prior 5/126 of FLV.18); "no Pythagorean triple among p, q, s ⟹ a non-Cartesian geometry"; the condition s = 2^q − 1 without an origin (use STP.10 or BOD.36).
+
 ## 2. Errata to corpus files
 
 These errors remain in the archived corpus; the theory files are corrected. (* = found in v12.)

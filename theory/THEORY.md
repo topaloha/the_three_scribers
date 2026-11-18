@@ -4,9 +4,9 @@
 
 ▷ Forward lines (added 11-17 at the user's request): lines between ▷ and ◁ say what to do next from that exact place: a computation with its expected result, or the ID of a ready prompt in `PROMPTS.md`. They are directions, not claims and not evidence. To read a file without them: grep -v "▷" FILE. ◁
 
-**v12 · 2026-11-02 · last update 2026-11-17 (§1.14 and the trails of §2a)** · replaces `pure_theory` v11 (2026-10-25) · English.
+**v12 · 2026-11-02 · last update 2026-11-18 (§1.15; `TABLE.md`)** · replaces `pure_theory` v11 (2026-10-25) · English.
 This file is rewritten in place; superseded versions go to `archive/`. Read it first.
-The set: this file + six domain files (`STP_step.md`, `LNS_lens.md`, `BOD_body.md`, `OBS_observers.md`, `FLV_flavour.md`, `GRV_gravity.md`) + `DEAD.md` + `MAP.md` + `NEXT.md` + `../checks/`.
+The set: this file + six domain files (`STP_step.md`, `LNS_lens.md`, `BOD_body.md`, `OBS_observers.md`, `FLV_flavour.md`, `GRV_gravity.md`) + `DEAD.md` + `MAP.md` + `NEXT.md` + `../checks/`; `TABLE.md` is the theory on one page (added 11-18), `PROMPTS.md` holds ready prompts.
 Labels: **T** proved, or computed with a check · **S** structural reading · **H** hypothesis (estimate in %). Dead material lives only in `DEAD.md`; directions (not results) live in `NEXT.md`; since 11-17 short forward lines ▷ … ◁ also stand at the ends of blocks, and ready prompts for cheaper models are in `PROMPTS.md`.
 IDs are stable: STP (step, selection, tower), LNS (lenses, ladder, codes), BOD (body), OBS (observers and reading), FLV (flavour, masses, data), GRV (gravity). Here one line per claim; full text in the domain file; ★ marks blocks new in v12.
 Conventions: √−14 = √2·√−7; (p, q, s) = (2, 3, 7); K = Q(√−14), Cl(K) = Z/4 = ⟨𝔭₃⟩; F = i/√14; z₀ = qF = 3i/√14; W = −s/p = −7/2; γ = arctan√(7/2) = 61.8745°; α = arccos(5/9) = 180° − 2γ; θ₁₂ = 2γ − 90° = 33.749°; ϖ = √2 + √−7 = 3e^{iγ}; G = Q(√2, √−7) (genus field of K); H = Hilbert class field of K; M = Q(i, √2, √7).
@@ -117,6 +117,11 @@ The six special points {0, ∞, r₊, r₋, ±z₀} carry more than a sphere.
 - **Conductors and Frobenius.** One conductor law holds for all rungs; there is no stop at k = 3 (DEAD).
 - **Both CP phases in one Jacobian (T, proved 2026-11-02).** The quotient of the genus-2 curve by time reversal is E₀^{(2qs(p+s+√(p(p+s))))}. Since 2(m + ρ) = m(2cos(δ/2))², this factor is twisted by the half-angle field K(cos δ/2) and its Galois conjugate by K(sin δ/2). For (2, 3, 7) these carry the quark phase γ and the lepton phase γ + π, and the conjugation that swaps them is √2 ↦ −√2 — the gauge bit of OBS.31 (STP.36). Part3's "quartic character of the CP phase" is this twist read through Hilbert 90.
 - (S) This is a second provable core, independent of the dictionary: "the arithmetic of rational flows". The half-angle γ/2 appears three times — in the class field (OBS.30), in the axis of time reversal (STP.28) and in the twist of the Jacobian (STP.36).
+
+### 1.15 Added on 11-18 (the table)
+
+- **(T) BOD.36, the room in pencil.** The three walls are the axes of the step-coset elements of traces 4, 6, 8, i.e. the flows (2, 2, 2), (2, 3, 7), (2, 4, 14): cosh b : cosh c : cosh a = 2 : 3 : 4 over √2, multipliers 3 + 2√2, 8 + 3√7, 15 + 4√14 (the row d = m² − 2), cos²(gd) = 2/m², and sin(2gd − 90°) = 1 − 4/m², a Balmer law with θ₁₂ at m = 3. Period 7: trace 2m occurs in w₂Γ₀(14) iff m ≡ ±2, ±3 (mod 7); the elliptic slots m ≡ 0, ±1 (Q(√−2), Q(i)) are empty because 7 is inert there; the first period m = 2, 3, 4, 5 is the room (three walls and the diagonal FR). p + 2, s + 2, ps + 2 are consecutive squares only for (2, 3, 7). One page: `TABLE.md`.
+- **(H) FLV.19.** Frozen forks: θ₂₃ = arcsin(3/4) = 48.59° (the lepton angles as the solar angles of the room's three flows) against D5; m₃/m₂ = (1 + √2)², the multiplier along wall b, with Δm²₃₁/Δm²₂₁ = 17 + 12√2 for m₁ = 0.
 
 ### 1.14 Added on 11-17 (theorems from the 11-16 notes; the trails)
 
@@ -410,6 +415,8 @@ Nine trails. In each, every line follows from the one before; block IDs are in b
 
 - **BOD.35** T ✦11-17 Periods when level primes ramify in K: selection 1 + w_pχ(𝔭_p); |P_χ|²cosh(πr)/L = 2^μ√|D|/32 (CM points, w_K = 2), 2^μ√D|Γ(¼ + ir/2)|⁴L/(16π) (closed geodesics); frozen tests D = −7 and D = −31 pass; corrects the 2^{−μ} of BOD.31–32.
 
+- **BOD.36** T/S ✦11-18 The room in pencil: walls = axes of step-coset elements of traces 4, 6, 8 (flows (2, m, m² − 2), m = 2, 3, 4), cosh = m/√2, Balmer sin φ_m = 1 − 4/m²; period 7 (m ≡ ±2, ±3), first period = the room (m = 5 is the diagonal FR); consecutive squares ⟹ (2, 3, 7); corners alternate K, Q(√−7).
+
 ### OBS_observers.md — observers and reading
 - **OBS.01** T Four algebras B_b (body, flavour B_{7,∞}, gravity B_{2,∞}, X¹⁴ B_{2,7}); 2, 7 = norms of bridge elements; classes = orientation and tick.
 - **OBS.02** T Scribes over Q = Hamilton (−1, −1), uniquely; Hurwitz; q = 7 is the first level with two Eichler classes (quartets); null model 13, 19.
@@ -469,6 +476,8 @@ Nine trails. In each, every line follows from the one before; block IDs are in b
 - **FLV.11** — Status: hadron widths removed as evidence; cosmology = ΛCDM with constant Λ; the SM from F₂³.
 
 - **FLV.18** S/H ✦11-17 The odd part s/p (θ₁₂, γ, δ) and the even part ps (θ₁₃); the axis points F, 2F, 7F, 14F have group V₄, not Z/4; two packages (lepton, quark); 5/126 against |V_cb| (H ~5%).
+
+- **FLV.19** H ✦11-18 Frozen forks: D5b θ₂₃ = arcsin(3/4) = 48.59° (hash 71b2f0f9…); M m₃/m₂ = 3 + 2√2, Δm²₃₁/Δm²₂₁ = 17 + 12√2 with m₁ = 0 (hash 27263717…).
 
 ### GRV_gravity.md — the gravity branch
 - **GRV.01** T su(2), E1/E2, Gram det 108; scribes over Q = B_{2,∞}.

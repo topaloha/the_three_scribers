@@ -11,7 +11,7 @@ Written when the session limit ran out. Part A says what is done, part B what is
 
 ## B. Owed (P0, mechanical, in this order)
 
-1. DEAD.md §1, add (11-17): helium-4 film creep, two-fluid model and T_λ as g vs T_R (velocity flips all components; T_λ depends on pressure; 9.795 K is nothing). ln(2/ln 2) = π/3 + f(ε₂, s₀, |z₀|) (weights differ, A.1). "Four CM points on the axis = Z/4 = four observers" (they are F, 2F, 7F, 14F with group V₄; FLV.18). Targets 14.29°, 35.77° and (A + B)/γ = φ/2 (no source script; √5 not in H). "2^{−μ} with generic constant √|D|/2" (BOD.35). "x₀ = m/μ is a family law for the rank-1 point" ((6, 5, 19): norm 22 992 001 is not a square). Kerr stays as recorded 11-09. From the user's list: part D below.
+1. (done 11-18) DEAD.md §1, add (11-17): helium-4 film creep, two-fluid model and T_λ as g vs T_R (velocity flips all components; T_λ depends on pressure; 9.795 K is nothing). ln(2/ln 2) = π/3 + f(ε₂, s₀, |z₀|) (weights differ, A.1). "Four CM points on the axis = Z/4 = four observers" (they are F, 2F, 7F, 14F with group V₄; FLV.18). Targets 14.29°, 35.77° and (A + B)/γ = φ/2 (no source script; √5 not in H). "2^{−μ} with generic constant √|D|/2" (BOD.35). "x₀ = m/μ is a family law for the rank-1 point" ((6, 5, 19): norm 22 992 001 is not a square). Kerr stays as recorded 11-09. From the user's list: part D below.
 2. Preprint C (`papers/periods_level14_preprint_v1.md`): abstract, §5.4 last paragraph, §5.5 (iii), §5.6, §6 Q1 → the statement and proof of BOD.35 (full proof text: project document `claude/proof_C56_maass_periods_v1.md`). Rebuild its PDF.
 3. Preprint A: remark and references: Cardona–Quer (Trans. AMS 359 (2007) 2831–2849), Cardona–González–Lario–Rio (Manuscripta Math. 98 (1999) 37–54). Theorem A is the explicit form of their Prop. 5.1 / Thm 5.5 on the locus √t ∈ Q, t = 1/(4cos²α).
 4. MAP.md: §5 the four new checks; §7: 1912.06146 read and recomputed; Cardona–Quer read; Liu–Masri–Young not compared; Barrucand–Cohn confirmed numerically.
@@ -42,6 +42,12 @@ Written when the session limit ran out. Part A says what is done, part B what is
 - P18. Null model for sin θ₃ = 5/126 against |V_cb|, |V_ts|, |V_td|, |V_ub| over the 13 reflective levels (A.0).
 - P19. Josephson/Adler model with locked phase θ₁₂ and symmetry T·C₂ (GRV.19, NEXT N2): one observable that a T-symmetric junction lacks.
 - P20. For every block without a ▷ line write one (a computation with an expected result); list near-duplicate paragraphs (B.8).
+
+- P21. Fetch the current θ₂₃ (both octant solutions: NuFIT 6.x or newer, the T2K + NOvA joint fit), Δm²₂₁ (JUNO; KamLAND + solar) and Δm²₃₁. Compute the pulls of D5 (45°), D5b (48.590°, sin² = 9/16) and M (Δm²₃₁/Δm²₂₁ = 33.971 with m₁ = 0). Record them in FLV.14 and FLV.19 without touching the frozen text.
+- P22. Null models: for D5b, one-index families of the same complexity (1 − k/m², (m² − k)/(m² + k), …) against both octant solutions; for M, the units of the seven fields Q(√d), d ∈ {±1, ±2, ±7, ±14}, and their squares against √(Δm²₃₁/Δm²₂₁). How often does a member fall within 1σ by chance?
+- P23. The Brannen phase as an angle: arguments of small elements of G and H (norm ≤ 10⁴) within 10⁻⁶ rad of 0.2222220471; freeze the null rate on random targets first.
+- P24. The Selberg trace formula of the room: list the primitive closed geodesics of Γ₀(14)⁺ up to length 12 (the step row m = 2, 3, 4, 5, 9, … and the other cosets) next to the Maass spectrum of BOD.34; is there a rule that pairs the walls with the low tones?
+- P25. For each of the 13 reflective levels of BOD.33, list the wall traces in the Atkin–Lehner cosets. Is any other room the full first period of one coset's trace law? Expected: only 14 (60%).
 
 ## D. Triage of the user's list of 11-17 ("in order of appearance")
 
