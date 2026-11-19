@@ -479,6 +479,7 @@ Nine trails. In each, every line follows from the one before; block IDs are in b
 - **OBS.27** T/S/H Brane dictionary: cusps = branes on the torus F; sin θ₁₂ = I_ab/I_a*b; e^{iγ} = phase of the charge (1, 7); vacuum E_F³ (not the SM).
 
 - **OBS.35** T/S/H ✦11-17 One tick in H: rotation γ/2, rapidity ±b/2, scale √3; √ϖ needs ramification at 2; weight-2 CM forms: level 392 (χ₈), a₃² = −2(3 ∓ √2); level 448 (χ₅₆), a₃² = −2(3 ∓ √7); weight k reads (k − 1)γ/2; ε_u² against m₃/m₂ (H ~8%).
+- **OBS.36** T/S ✦11-19 What the observers on the rail resonate on: the cusp seen from each focus is (boost ℓ_m, rotation gd ℓ_m), so F₄ hears (b, 45°), F (c, γ), F₂₈ (a, bit); inside, F rings on b and the quartic echo, L₃ on 2a/3, F₄, F₇ and i are silent (class number 1); in the body's cusp torus only F₇ hears wall a.
 
 ### FLV_flavour.md — flavour, masses, data
 - **FLV.01** H The dictionary D1–D6 + Koide (table); carriers OBS.17, OBS.23–26.

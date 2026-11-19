@@ -274,6 +274,7 @@ The project description on claude.ai summarizes the May–June layer (beginning_
   - `checks/stp39_flow_response.py` (STP.39, 6 checks); `checks/stp40_phases_at_z0.py` (STP.40, 15 checks, about a minute: the frozen phase atlas at F, the field of an angle, the normal form at F, the chord angles with the mirrors, the three wall flows).
   - `checks/stp41_clock_closures.py` (STP.41, 13 checks, under a minute: continued fractions of the wall angles, the closure prime 6079, the Ramanujan–Nagell exponents as convergent denominators); `checks/flv20_three_foci.py` (FLV.20, 9 checks: the three foci, aberration from F₄, the commuting frames).
   - `checks/flv21_wigner_triangles.py` (FLV.21, 9 checks, about a minute: the frozen Wigner triangles W1, W2, the reported W0, the null of 144 triangles, the rest-frame tests R1–R3 for F₄ in the body).
+  - `checks/obs36_observer_resonance.py` (OBS.36, 5 checks, seconds: the cusp seen from the three foci, the inner bell by genus characters and Kronecker, the cusp torus of the body).
 
 - Still owed from the list below: BOD.23–26/28 (the chambers of the 13 reflective levels, the area table and the tail theorem are now done: BOD.33, `checks/bod25_area_tail.py`; covering law ported: `checks/bod25_cover_arith.py`, `checks/bod25_cover_geometry.py`), the STP items listed under `checks/stp_owed_v1.py` (STP.33 is ported: `checks/stp33_neron_heights.py`).
 

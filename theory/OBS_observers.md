@@ -195,6 +195,29 @@ The ladder s ∈ {3, 7, 11} lands on gravity, flavour, space (matching the assig
 
 ## 2. Reading
 
+**OBS.36 (T; S) What the observers on the rail resonate on: the cusp outside, the class group inside.** *(new 11-19; `checks/obs36_observer_resonance.py`, 5 checks; continues FLV.20–21, BOD.31, OBS.29)*
+- (T) The cusp. Seen from the focus F_m = i/√(2s) of the wall flow (2, m, m² − 2), the unit translation τ ↦ τ + 1 has the SL₂ polar decomposition (boost ℓ_m, rotation γ_m = gd ℓ_m), and it moves F_m by 2ℓ_m (cosh = m² − 1 = 3, 8, 15). Each focus hears its own wall: F₄ → (b, 45°), F → (c, γ), F₂₈ → (a, arctan√7). For F this is OBS.29 and BOD.03; the other two foci are added here.
+- (T) The inner bell at zero frequency (Kronecker).
+  - F (D = −56, Cl = Z/4) rings: the genus character (−7, 8) gives L′(0) = log(1 + √2) = b, and the quartic character gives −log u(F) (BOD.31).
+  - The third landmark of the body, L₃ = (1, 3, 0, 0) (τ = i√(3/14), D = −168, Cl = (Z/2)²), rings on three units: (1/3) log(15 + 4√14) = 2a/3, log(5 + 2√6) and log((5 + √21)/2).
+  - F₄ (D = −16), F₇ (D = −28) and i (D = −4) have class number 1, so nothing rings inside them.
+- (T) The cusp torus of the body. An observer at height t on the edge K ∩ R hears the translations ω ∈ Z[√−14] with cosh d_ω = 1 + N(ω)/(2t²): the norm form of K at its own scale. The walls (cosh 2ℓ = 15, 8, 3 for a, c, b) are heard as follows:
+  - F hears b (ω = 2) and c (ω = √−14);
+  - F₇ hears a (ω = 2√−14) and nothing else;
+  - F₄ hears b (ω = √−14) and c (ω = 7);
+  - i hears b and c;
+  - L₃ hears no wall.
+- (S) There are two ways to hear: inside, through the class group (arithmetic), and outside, through the cusp (geometric).
+  - F has both.
+  - The rest observer F₄ and the corpus's second focus i are silent inside and are woken only by the cusp, on the walls b and c.
+  - The body's own landmarks F₇ and L₃ (FLV.21) are the only listeners of wall a: F₇ from outside, L₃ from inside.
+  - For the θ₂₃ fork: D5's 45° belongs to the observers woken by the cusp (F₄, i), and D5b's 48.59° to the landmarks of the body. The octant says which kind of second viewpoint nature uses. No weight is added; this is a classification.
+- (H ~5%) The sleeping observer wakes on the step: the only thing F₄ resonates on is the cusp translation, seen as the boost b = log(1 + √2) (the step's wall, the unit of Q(√2)) with the fair-coin rotation of 45°.
+
+⟡ An observer with class number one has no bell inside; it hears only what comes in through the exit. F₄ is such an observer: the cusp knocks once, and the knock arrives as a boost along the step wall turned by 45°. F has a bell of four notes inside and hears the cusp as well. The body's own landmarks listen to the wall that nobody else hears. ⟡
+
+▷ Next from here: (i) the spectral side: the values of the room's tones at these observers (which Maass forms are loud or silent there), through the CM periods of BOD.35; (ii) the same at the body's second cusp; (iii) whether the inner bell of L₃, with Q(√6) and Q(√21) outside M, points to a second level or is noise. ◁
+
 **OBS.18 (T, theorem 22) The observer is a Heegner point.** The upper half-plane is the space of 2+1 velocities; cusps are light-like directions; τ_Q, Q = [a, b, c], disc D is an observer. The cusp u/v is seen at the half-angle θ = 90° − arg((2au + bv) + v√D), the norm of the element being 4a·Q(u, v). F: the cusps 0, ∞, 1/2, −1/7 under 0°, 90°, γ, γ − 90° (elements 2√−14, 28, 4(7 + √−14), 14(−2 + √−14); norms are {2, 3, 7}-numbers) — the Pancharatnam phases of the triangles (cusp, cusp′, F) on the Bloch sphere of the flow (STP.03). −W = 7/2 (τ = 5/28) is seen under θ₁₂ = arcsin(5/9) via 28(5 + 2√−14). The vacuum geodesic [−1/7, 1/2] crosses the saddle geodesic [0, ∞] at F under α = arccos(5/9) = 90° − θ₁₂ (α = Π(χ), the angle of parallelism — the aberration formula, BOD.27). The point i sees the vacua through the prime 5 — no numbers. The focus sees the V₄-orbit {1, ∞, 0, W, −1, −W, ±√(−W)} of marked points of the step under 0°, γ, γ − 90°, 90°, θ₁₂ − 90°, θ₁₂, θ₁₂/2, θ₁₂/2 − 90°; θ₁₂ — at −W through 28·Frob₈₁ (the value 1134 = N(28 + 5√−14) of the form). Time as a function of the celestial angle of the focus: e^t = q²·sin φ/sin(φ + α); α = Π(½ ln|W|).
 - P₇ = [14, 7, 1] reads the cusps by ticks of Frob₂: saddle 0 — 2√−7·τ̄₇ (θ = φ = 69.30°); UV −1/7 — −14τ̄₇² (θ = 2φ − 90° = 48.59°, sin θ = 3/4); IR 1/2 — 4√−7·τ₇⁴ (θ = 82.82°, cos θ = cos 4φ = 1/8); W ∞ — 28 (90°, the ramified 7). Exponents 1, 2, 4 — the doubling orbit on (Z/7)^×; norms only 2 and 7. (S) The observables are phases of the primes 2, 3 of the family and 90° from 7.
 - Brane reading (identities T, interpretation open): θ = π/2 + arg(u − vτ) is the direction of the cycle (u, −v) on E_τ, the phase of the central charge Z = u − vτ of a D-brane on it. For the branes (1, p) and (1, s) on the rectangular torus τ = iy: tan θ(y) = (s − p)y/(1 + ps·y²), invariant under y ↦ 1/(ps·y) (Fricke swaps the branes), maximal at y = 1/√(ps), i.e. at F: sin θ_max = (s − p)/(s + p) = I_ab/I_a*b. At F: Z_(1,7) ∝ (√2 + √−7)/3 = e^{iγ}, Z_(1,2) ∝ (√7 + √−2)/3 = e^{i(π/2 − γ)}, 14·Z_(1,2)Z̄_(1,7) = 28 − 5√−14 (argument θ₁₂). By T-duality p and s are magnetic fluxes; the bifundamentals carry s − p = 5, on T²/Z₂ exactly three even zero modes. π/4 is not a brane phase at any vertex (needs Q(i)); it enters only as the Wick angle gd b. [v10 4.1; flavour_kaleidoscope_note_v3 §5; brane_dictionary_v1]
