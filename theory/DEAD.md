@@ -482,3 +482,6 @@ These errors remain in the archived corpus; the theory files are corrected. (* =
 
 - *(11-19, FLV.20; not frozen, the data were known)* "θ₁₃ is the c–a difference of viewpoints": the frame difference of the c- and a-foci is 14.84°, the aberration between them arcsin(1/3) = 19.47°; θ₁₃ = 8.48 ± 0.12°. Viewpoints on one geodesic give one mixing plane only.
 - *(11-19, slip)* STP.38 gave γ/π = [0; 2, 1, 10, ≈357, …]; the partial quotient is 347 (60 digits, `checks/stp41_clock_closures.py`), so the convergent after 11/32 is 3818/11107. Corrected in place.
+
+- *(11-19, frozen 65b471f0eeaaa497; FLV.21)* "θ₁₃ or δ is the Wigner rotation of a triangle of viewpoints": W1 = (F, F′, Q₃) gives 48.61° and W2 = (F₄, F, Q₃) gives 27.17°. The principled but not blind W0 = (F₄, F, H) gives 9.22°, 6σ from the θ₁₃ data; the pre-freeze estimate of W0 (8.3°) was a sign error. The near-miss W1 ≈ arcsin(3/4) (+0.016°) is about what chance gives (0.5 expected).
+- *(11-19, FLV.21)* "F₄ is a rest frame in the body": it is an interior point of the edge K ∩ R, the foot of no wall, and T(i/2) has no relation of small degree. The body marks F and F₇ instead.

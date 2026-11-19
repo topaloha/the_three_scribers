@@ -504,6 +504,7 @@ Nine trails. In each, every line follows from the one before; block IDs are in b
 
 - **FLV.19** H ✦11-18 Frozen forks: D5b θ₂₃ = arcsin(3/4) = 48.59° (hash 71b2f0f9…); M m₃/m₂ = 3 + 2√2, Δm²₃₁/Δm²₂₁ = 17 + 12√2 with m₁ = 0 (hash 27263717…).
 - **FLV.20** T/S ✦11-19 Three foci in one room: F₄, F₁₄, F₂₈ on the UV axis; the D5b angles are aberrations from the rest focus F₄ (sin φ = velocity = 0, 5/9, 3/4; 5/9 ⊕ 1/3 = 3/4); viewpoints on one line commute, so θ₁₃ = 0 and no phase at this order; θ₁₃ and δ need a triangle of viewpoints (Wigner rotation) or the cusp.
+- **FLV.21** T ✦11-19 Wigner rotations of theory-given triangles (frozen 65b471f0…): W1 (F, F′, Q₃) = 48.61°, W2 (F₄, F, Q₃) = 27.17°, W0 (F₄, F, H) = 9.22°: none is θ₁₃ or γ; in the body F₄ is unmarked (edge K ∩ R, foot of no wall), while F (vertex) and F₇ (foot of r9) are marked.
 
 ### GRV_gravity.md — the gravity branch
 - **GRV.01** T su(2), E1/E2, Gram det 108; scribes over Q = B_{2,∞}.
