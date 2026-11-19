@@ -282,3 +282,4 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 
 - *(11-18)* The ranking of directions with the self-deception marks is in `theory/DIRECTIONS.md`. First move: the periodic table of rooms (P25, P26).
 - *(11-19, rule)* Before freezing a prediction that an angle θ appears among the phases of some construction, compute the home field Q(e^{2iθ}) and the field the construction lives in (STP.40). If the first is not inside the second, the prior is zero and the test is not worth a hash.
+- *(11-19)* Two directions opened by STP.41 and FLV.20: (a) a triangle of viewpoints fixed by the theory, with its Wigner rotation frozen before it is compared with θ₁₃ and δ (on one line the viewpoints commute); (b) the theory over F_{6079²}, where the c-clock closes at its best near-miss (period 32, tick order 64).

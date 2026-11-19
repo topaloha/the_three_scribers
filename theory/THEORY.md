@@ -381,6 +381,7 @@ Nine trails. In each, every line follows from the one before; block IDs are in b
 
 - **STP.39** T/S ✦11-19 The response of the flow: 1/β = field of charges +1, −1, −1; T = their potential; neutral point z₀ with e^{T(z₀)} = (14/27)e^{−2iγ}; separatrix at π − 2γ; cross-ratio cos²γ; Res_{z₀}β = c with arg c = arcsin(5/9), Re c = |z₀|².
 - **STP.40** T/S ✦11-19 The neutral point holds one angle: 16 of 18 frozen phases at F in Zγ + Zπ/2, P1–P3 dead; the field of an angle (Q(e^{2iθ}) must lie in Q(√−ps)); normal form e^{t−t(F)} = (1 − ζ²)/(1 − e^{−4iγ}ζ²); 45° is a chord angle at F (the two time mirrors), arcsin(3/4) is not (it lives at the a-wall focus in Q(√−7)); θ₁₃ is a phase at no focus.
+- **STP.41** T/S ✦11-19 Where the wall clocks close: over R γ/π = [0; 2, 1, 10, 347, …] is irrational (Niven); over finite fields the 11/32 near-miss is exact at exactly one prime, 6079 = −9⁸cos 16γ (inert in K; the tick has order 64 there), the a-clock's near-misses 2, 3, 5, 13 are the Ramanujan–Nagell exponents and close nowhere, the b-clock (i) closes everywhere.
 
 ### BOD_body.md — curves, kaleidoscopes, sound, light
 - **BOD.01** T β at r = 3τ is the unique Fricke-invariant field on ∂X₀(14): zeros = cusps, poles = ±i/√14; the loop around z₀ = half-turn w₁₄.
@@ -502,6 +503,7 @@ Nine trails. In each, every line follows from the one before; block IDs are in b
 - **FLV.18** S/H ✦11-17 The odd part s/p (θ₁₂, γ, δ) and the even part ps (θ₁₃); the axis points F, 2F, 7F, 14F have group V₄, not Z/4; two packages (lepton, quark); 5/126 against |V_cb| (H ~5%).
 
 - **FLV.19** H ✦11-18 Frozen forks: D5b θ₂₃ = arcsin(3/4) = 48.59° (hash 71b2f0f9…); M m₃/m₂ = 3 + 2√2, Δm²₃₁/Δm²₂₁ = 17 + 12√2 with m₁ = 0 (hash 27263717…).
+- **FLV.20** T/S ✦11-19 Three foci in one room: F₄, F₁₄, F₂₈ on the UV axis; the D5b angles are aberrations from the rest focus F₄ (sin φ = velocity = 0, 5/9, 3/4; 5/9 ⊕ 1/3 = 3/4); viewpoints on one line commute, so θ₁₃ = 0 and no phase at this order; θ₁₃ and δ need a triangle of viewpoints (Wigner rotation) or the cusp.
 
 ### GRV_gravity.md — the gravity branch
 - **GRV.01** T su(2), E1/E2, Gram det 108; scribes over Q = B_{2,∞}.
