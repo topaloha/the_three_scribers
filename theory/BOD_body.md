@@ -664,3 +664,31 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - The alternation [indefinite, definite, indefinite, definite] along Cl(K) is dead, because indefinite algebras hear no central value of K.
 
 ▷ Next from here: (i) the order of φ(F) across the members with Cl = Z/4 (14: 12; 46: 4) as a function of the torsion of the optimal curve; (ii) the four quaternion avatars of the four halves (the consolidation's H 55%) through Jacquet–Langlands; (iii) L(E/H, 1) and Ш over H. ◁
+
+**BOD.48 (T; S) The observer census: order 12 is the torsion Z/6, and the channels are the BSD arithmetic of the observer's world.** *(new 11-29; `checks/bod48_observer_census.py`, 18 checks; answers BOD.47 ▷(i) and (iii); frozen before computing: a1be80e56fa16273, 71942daa1064bb6b, 4b159635c9a8160a, 5998b2f67f815744)*
+- (T) The twelve genus-one levels N = 11, 14, 15, 17, 19, 20, 21, 24, 27, 32, 36, 49, with E = X₀(N) the curve of modular degree 1. All have rank 0 and ε_N = −1, so the Fricke point F_N = i/√N maps to a half of the cusp: 2φ(F_N) = φ(0), the class of (0) − (∞).
+  - ord φ(0) = 5, 6, 4, 4, 3, 6, 4, 4, 3, 4, 6, 2, and ord φ(F_N) = 2·ord φ(0) at every level.
+  - φ(F_N) generates a field L_N of degree h(−4N) = |Pic Z[√−N]|, the real ring class field, at every level (the halving quartic of φ(0) factored over Q).
+  - Order 12 occurs exactly at N = 14, 20, 36, the levels with E(Q)_tors = Z/6: the order-12 observer is a half of a generator of Z/6.
+- (T) What separates 14 in the census.
+  - Among 14, 20, 36 only Z[√−14] is a maximal order; 20 and 36 give orders of conductor 2 and 6 in Q(√−5) and Q(i).
+  - Among the maximal orders with Cl ≅ Z/4 (N = 14, 17) only 14 has a finite world over H. At 17, χ₀ : χ₂ : χ₄ = 1 : 0 : 2: the genus channel is silent because E^{−4} (conductor 272) and E^{17} (conductor 289) have rank 1, so rank E(Q(i, √17)) = 2.
+  - Two filters of sizes 3 and 2 among 12 levels meet in one level by chance with probability about 0.4. This is a description of 14, not evidence for it.
+- (T) 14a1 on the tower Q ⊂ K ⊂ G ⊂ H: Ш_an = 1 on every floor (37 digits on H), |T| = 6, 6, 12, 24, ∏c = 6, 12, 144, 5184, and L(E/G, 1) = 9·L(E/K, 1)², L(E/H, 1) = 3⁶·L(E/K, 1)⁴. G/K and H/G are unramified, so periods and discriminants cancel and the two 9s are
+  - 9 = (|T_K|²/|T_G|)²·∏c_G/∏c_K² = (36/12)²·1;
+  - 9 = (|T_G|²/|T_H|)²·∏c_H/∏c_G² = 6²·¼, the ¼ coming from the primes over 2, where the residue field grows from F₂ to F₄ and I₁₂ becomes split (c: 2 → 12).
+- (T) The observer's own field. For 14, L = Q(x(F)) has discriminant −448, contains Q(√2), has signature (2, 1), and E(L) = Z/12 = ⟨φ(F)⟩ with Ш_an(E/L) = 1. Let r_ρ = L(E⊗ρ, 1)/L(E/K, 1) be the dihedral channel (at 14 the tick χ₄, heard by gravity B_{2,∞}). Over L, BSD gives
+  r_ρ = (|T_k|·|T_K|/|T_L|)² · ∏c_L/(∏c_k·∏c_K) · (period and discriminant factor),
+  with k the quadratic subfield of L (k = Q for the S₃ cubics). The census:
+  - 11: 25/8 = 25/4·1·½; 14: 9 = 9·1·1; 19: 9/8 = 9/4·1·½; 20: 3 = 9·⅓·1; 27: 9/4 = 81/4·2/9·½; 32: 2 = 4·1·½; 36: 3/4 = 9·1/12·1.
+  - Only at 14 is the channel the torsion factor alone: 9 = (6·6/12)², the square of the deficit of the observer's order against the 36 of the two fields below it.
+  - The Tamagawa factor 1 at 14 is an exchange between the walls: 12/(2·2) = 3 at 2 (the F₂ → F₄ jump) against 18/(9·6) = ⅓ at 7.
+  - The observer's world is closed (rank E(L_N) = 0) at 11, 14, 15, 19, 20, 27, 32, 36, with Ш_an = 1 at all eight, and open at 17, 21, 24, 49 (rank-1 twists by 17, 21, 24, 28). E(L_N)_tors is the observer's cyclic group except at 15, 21, 24, where L_N contains E[2] and the torsion is Z/8 × Z/2.
+- (T) 46a1 (channels 9 : 1 : 5). Ш_an(E/K) = Ш_an(E/G) = Ш_an(E/H) = 9, coming from Ш(E^{−184}/Q) of order 9, and r₂ = 1/9 is that Ш alone. Over its observer field L₄₆ = Q[x]/(x⁴ − 2x³ + 3x² − 2x − 1) (discriminant −1472, containing Q(√2), E(L₄₆) = Z/4), r₄ = 5/9 = 1 (torsion) · 5 (Tamagawa 40/(2·4)) · 1 (period) · 1/9 (Ш). The 5 is the jump at 2, I₂₀ split over F₄: 20/(2·2) = 5 = v₂(Δ)/2. At 14 the same jump is v₂(Δ)/2 = 6/2 = 3.
+- (S) The channel ratios of BOD.31 are the BSD arithmetic of the observer's world: the square of a torsion deficit, Tamagawa jumps at the ramified walls, and Ш.
+  - The same 9 is visible at 14 and invisible at 46. At 14 it is the rational 3-torsion, which never grows along the tower (Z/3 in E(Q), E(K), E(G), E(H), E(L)). At 46 it is Ш[3] of the K-twist.
+  - At 14 one 3 has three faces. On the quaternion side it is the unit index (2 + 1)/(2 − 1) of the two flavour classes, whose Eichler mass is ½ + 1 = 3/2 (BOD.31). On the Mordell–Weil side it is |E(Q)[3]|, an Eisenstein 3 (a_ℓ ≡ 1 + ℓ mod 3). In the tower it is the deficit 36/12.
+
+⟡ Weigh a room by its echo. The echo's loudness counts what the listener inside cannot reach: clock marks the dial lacks (the torsion deficit), doors that open wider when the field around them grows (Tamagawa), and rooms walled off from view (Ш). At 14 the dial carries 12 marks where the two half-rooms below promise 36, and the echo is (36/12)² = 9 times louder. At 46 the dial is complete, but a sealed room of nine stands behind the wall. ⟡
+
+▷ Next from here: (i) beyond genus one: N squarefree with Z[√−N] maximal and Cl ≅ Z/4 (14, 17, 34, 46, 73, 97, …), on the optimal elliptic factors of J₀(N) with ε_N = −1. Is 14 the only one with an order-12 observer, a closed world over H and Ш = 1? Freeze this before running. (ii) The Gross side at 20 and 36: the unit-index arithmetic of their definite algebras against r_ρ = 3 and 3/4. (iii) The 1 : 4 : 1 of 42a1 in the same bookkeeping. (iv) The jump v₂(Δ)/2 as the general term for the F₂ → F₄ doubling of the ramified 2. ◁

@@ -259,6 +259,13 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
   - level spacings of the 49 Maass newforms. Pooled over the eight symmetry classes, any spectrum looks Poisson, and a single class has only about six levels.
   - QLC as a precursor. θ₁₂ + θ_C = 46.75°, a different relation from 2γ − θ₁₂ = 90° (FLV voice; recorded as a non-link).
 
+## N15. Beyond genus one: is 14 the only closed observer world? (11-29, BOD.48)
+
+- The census of BOD.48 stops at genus one. The next family: N squarefree with Z[√−N] maximal and Cl ≅ Z/4 (14, 17, 34, 46, 73, 97, …), E an optimal elliptic factor of J₀(N) with ε_N = −1 (then 2φ(F) = φ(0) holds). Per level: the order of φ(F), the rank of E over H, Ш_an over H, and r_ρ factored over the observer field. Freeze before running: "only 14 has an order-12 observer, a closed world over H and Ш = 1".
+- The Gross side of the same numbers: at 20 and 36, the unit-index arithmetic of the definite algebras that hear the dihedral channel, against r_ρ = 3 and 3/4.
+- 42a1 over K = Q(√−14) (1 : 4 : 1, BOD.47) in the BSD bookkeeping of BOD.48.
+- The jump v₂(Δ)/2 at the ramified 2 (3 at 14, 5 at 46) as the general Tamagawa term of the F₂ → F₄ doubling, and whether the theory needs the 7-adic factor that cancels it at 14.
+
 ## N9. Mechanical (for a cheaper model)
 
 - Port the owed part3 checks into `checks/` (`MAP.md` §5).
