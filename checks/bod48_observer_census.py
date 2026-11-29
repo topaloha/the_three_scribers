@@ -133,4 +133,16 @@ check('over the observer field (Z/4): r4 = torsion 1 x Tamagawa 40/(2*4) = 5 x p
       G('(elltors(Ek46)[1] * elltors(EK46)[1] / elltors(EL46)[1])^2') == 1 and G('tam(EL46) / (tam(Ek46) * tam(EK46))') == 5
       and G('bestappr(pd(EL46) / (pd(Ek46) * pd(EK46)), 100)') == 1 and G('tamat(EL46, 2) / (tamat(Ek46, 2) * tamat(EK46, 2))') == 5)
 
+print('(7) beyond genus one: N = 34 (Z[sqrt-34] maximal, Cl = Z/4), 34a1 (modular degree 2, the least in its class)')
+G('E34 = ellinit([1,0,0,-3,1]); a34 = ellan(E34, 3000); zF34 = sum(n = 1, 3000, a34[n]/n * exp(-2*Pi*n/sqrt(34))); z034 = lfun(E34, 1)')
+check('34a1: conductor 34, rank 0, E(Q)_tors = Z/6, modular degrees in the class [2, 6, 4, 12]; 2 phi(F) = phi(0) = (2, -3) of order 3, observer of order 6',
+      int(G('ellglobalred(E34)[1]')) == 34 and int(G('ellanalyticrank(E34)[1]')) == 0 and G('elltors(E34)[2]') == G('[6]')
+      and G('my(cl = ellisomat(E34)[1]); vector(#cl, j, mdeg(ellinit(cl[j][1])))') == G('[2, 6, 4, 12]')
+      and int(G('inlat(E34, 2*zF34 - z034) < 1e-35')) == 1 and int(G('ordz(E34, z034)')) == 3 and int(G('ordz(E34, zF34)')) == 6)
+G('H34 = nfinit(polredabs(bnrclassfield(bnfinit(y^2 + 34), , 2))); EL34 = ellinit([1,0,0,-3,1], nfinit(x^4 - 3*x^2 - 2))')
+G('v34 = lfun(lfundiv(lfuncreate(EL34), lfunmul(lfuncreate(E34), lfuncreate(ellinit(elltwist(E34, 17))))), 1); LK34 = lfun(E34, 1) * lfun(ellinit(elltwist(E34, -136)), 1)')
+G('L234 = lfun(ellinit(elltwist(E34, -8)), 1) * lfun(ellinit(elltwist(E34, 17)), 1)')
+check('34a1 over K = Q(sqrt-34): chi0 : chi2 : chi4 = 1 : 9 : 3, all nonzero (closed over H), E(H)_tors = Z/6 x Z/2',
+      G('bestappr(L234/LK34, 10^4)') == 9 and G('bestappr(v34/LK34, 10^4)') == 3 and G('elltors(ellinit([1,0,0,-3,1], H34))[2]') == G('[6, 2]'))
+
 print('%d/%d checks passed' % (sum(ok), len(ok)))

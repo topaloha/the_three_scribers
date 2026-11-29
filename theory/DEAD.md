@@ -494,3 +494,4 @@ These errors remain in the archived corpus; the theory files are corrected. (* =
 - *(11-29, frozen 71942daa1064bb6b; BOD.48)* "E(L_N)_tors is the observer's cyclic group at every genus-one level" (W1, 45%). At 15, 21, 24 it is Z/8 × Z/2.
 - *(11-29, frozen 4b159635c9a8160a; BOD.48)* "Every genus-one level except 17 has a closed observer world" (X3, 55%): 21, 24, 49 are open too. "r_ρ = 9 at 20 and at 36" (X2, 25% each): it is 3 and 3/4.
 - *(11-29, method)* algdep at 60 digits returned spurious quadratic relations for x(φ(F_N)) (degree 2 reported at 19 and 27, where the truth is 3, and at the quartic levels). The field degrees of BOD.48 come from factoring the halving quartic of φ(0) over Q.
+- *(11-29, frozen 1396e2db49b870ef; BOD.48)* "At N = 34 the observer has order 12" (Z2, 55%). 34a1 has E(Q)_tors = Z/6, but φ(0) = (2, −3) has order 3 and the observer order 6.
