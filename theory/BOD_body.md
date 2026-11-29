@@ -645,13 +645,14 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 - (Literature) arXiv:2507.10565 (Saucedo, Lamba, Mahabaduge 2025) applies the RG to the Vlasov–Boltzmann operator of weakly ionized plasmas: bimodal and generalized-exponential EEDF regimes separated by a critical pressure, the stable fixed point a state of minimum entropy production. The likeness to β(r) is generic (two regimes and a critical point); no identity is known.
 - (S) The theory lives in a plasma in the exact sense above: a medium with a cutoff, a reflecting drain and a universal damping. Masses, if they come, come as poles of a response function (a position and a width), not as products of units.
 
+**BOD.47 (T; S) The observer is a torsion point of order 12, half of the cusp 0.** *(new 11-29; `checks/bod47_observer_torsion.py`, 11 checks; rechecks the 11-29 consolidation "a holographic view" and tests its general law, frozen before computing, hash efb4d80d7be4b773)*
+- (T) On E = X₀(14) = 14a1 = [1, 0, 1, 4, −6] with E(Q)_tors = Z/6 = ⟨P⟩, P = (9, 23), the modular parametrization sends the cusps to ∞ ↦ O, 1/7 ↦ 3P = (1, −1), 1/2 ↦ 2P = (2, 2), 0 ↦ 5P = (9, −33). With ε₂ = +1 and ε₇ = ε₁₄ = −1, w₂ is the translation by 3P, w₇ is Q ↦ 2P − Q and w₁₄ is Q ↦ 5P − Q.
+- (T) The fixed points of w₁₄ therefore satisfy 2φ(F) = 5P, and φ(F) has order exactly 12: x(F) = 36.5741072091846…, y(F) = −241.0867714810790…. The four Heegner points of discriminant −56 are the four halves F + E[2] of the cusp 0. E[2] = {O, 3P, (−5 ± 7√−7)/8}, so the 2-division field is Q(√−7).
+- (T) The quartic of x(EP) in BOD.02 is the halving polynomial of the point with x = 9: x⁴ − 4·9x³ − (b₄ + 9b₂)x² − (2b₆ + 18b₄)x − (b₈ + 9b₆), with (b₂, b₄, b₆, b₈) = (1, 9, −23, −26). This gives 36, 18, 116, 233. In w = (x − 9)/14 it reads 7w⁴ = 2(9w² + 8w + 2), and x(F) = 9 + 7√2 + (6 + 5√2)√(2√2 − 1).
+- (T) Along the class field tower the torsion is Z/6, Z/6, Z/6 × Z/2, Z/12 × Z/2 over Q, K, G, H. The observer is the new element on the top floor, and L(E/K, 1) = 0.2339650707…, L(E/G, 1) = 0.4926568890….
+- (T, frozen test) The consolidation's general law s·w⁴ = p(q²w² + p³w + p), w = (x(F) − q²)/(ps), fails at the next member (2, 5, 23). There N = 46, Cl(Q(√−46)) = Z/4, and the curve is 46a1 (rank 0, root number +1). The structural part survives: 2φ(F) = φ(0) = (4, −2), and φ(F) has order 4. But x(F) = 4 + 4√2 (x² − 8x − 16) lies in the genus field, not on the predicted quartic.
+- (S) What is general is that an observer at a Fricke point is a half of the image of the cusp 0. This follows from ε_N = −1 (root number +1) and holds at 14 and 46. What is particular to 14 is the order 12 and the quartic field Q(√(2√2 − 1)) of x(F). The alphabetic forms of the coefficients ((pq)², 2^s − 2pq, q² + s·2^{s−2}) are written on top of the Weierstrass invariants of one model and carry no weight (A.0; BOD.02 already notes that 233 depends on the origin of x).
 
+⟡ The observer F, carried onto the curve, lands on a torsion point. Doubling it gives the image of the cusp 0, and twelve steps bring it back to the origin. The clock face of the curve has six rational marks; the observer stands between two of them, on a half-mark that exists only over the Hilbert class field. ⟡
 
-
-
-
-
-
-
-
-
+▷ Next from here: (i) the order of φ(F) across the members with Cl = Z/4 (14: 12; 46: 4) as a function of the torsion of the optimal curve; (ii) the four quaternion avatars of the four halves (the consolidation's H 55%) through Jacquet–Langlands; (iii) L(E/H, 1) and Ш over H. ◁

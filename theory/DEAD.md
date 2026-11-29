@@ -485,3 +485,6 @@ These errors remain in the archived corpus; the theory files are corrected. (* =
 
 - *(11-19, frozen 65b471f0eeaaa497; FLV.21)* "θ₁₃ or δ is the Wigner rotation of a triangle of viewpoints": W1 = (F, F′, Q₃) gives 48.61° and W2 = (F₄, F, Q₃) gives 27.17°. The principled but not blind W0 = (F₄, F, H) gives 9.22°, 6σ from the θ₁₃ data; the pre-freeze estimate of W0 (8.3°) was a sign error. The near-miss W1 ≈ arcsin(3/4) (+0.016°) is about what chance gives (0.5 expected).
 - *(11-19, FLV.21)* "F₄ is a rest frame in the body": it is an interior point of the edge K ∩ R, the foot of no wall, and T(i/2) has no relation of small degree. The body marks F and F₇ instead.
+
+- *(11-29, frozen efb4d80d7be4b773; BOD.47)* The "Observer Equation" s·w⁴ = p(q²w² + p³w + p) as a law of the family (the 11-29 consolidation, its §13). At (2, 5, 23), on 46a1, x(φ(i/√46)) = 4 + 4√2, a root of x² − 8x − 16. At 14 the equation is the halving polynomial of x = 9 on 14a1, and its alphabetic coefficients carry no weight (A.0).
+- *(11-29; BOD.47)* "79 is the smallest rational prime of class 𝔭₃" (the consolidation's §11). The primes with ideals in the classes of order 4 begin 3, 5, 13, 19; 79 = 2·6² + 7 lies in the class of order 2, as does 71.

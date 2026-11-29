@@ -441,6 +441,7 @@ Nine trails. In each, every line follows from the one before; block IDs are in b
 - **BOD.45** T ✦11-19 Half-angle law on all 30 fields with Cl ≅ Z/4 (complete): α ∈ Q(√d₂), N(α + 2) = q·□ (30/30), (α − 2)ε = ±□ (26/30, the rest d₁ = −4); the ring closes (α = ε) only at 14; N = 2q fields 14, 34, 46, 82, 142 close only at 14; uniqueness from the law: α = 1 + √2 forces q = 7, N = 14.
 
 - **BOD.46** T/S ✦11-19 The plasma dictionary: room and body as cold plasmas (ω_p = ½, 1), sharp light at the plasma shift, no modes below the cutoff, the cusp as an ionosphere, leaky modes damped at ω_p/2 (ζ families) and ω_p (wall primes 2, 7), the denominator of β = N_K(3 + r√−14) (screening width |z₀|).
+- **BOD.47** T/S ✦11-29 The observer is a torsion point: φ(F) has order 12 on 14a1, 2φ(F) = φ(0) = 5P; the quartic of x(F) is the halving polynomial of x = 9; torsion Z/6, Z/6, Z/6 × Z/2, Z/12 × Z/2 along Q ⊂ K ⊂ G ⊂ H; the general law fails at N = 46 (φ(F) of order 4, x(F) = 4 + 4√2).
 
 ### OBS_observers.md — observers and reading
 - **OBS.01** T Four algebras B_b (body, flavour B_{7,∞}, gravity B_{2,∞}, X¹⁴ B_{2,7}); 2, 7 = norms of bridge elements; classes = orientation and tick.
