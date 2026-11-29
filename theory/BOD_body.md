@@ -655,4 +655,12 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 
 ⟡ The observer F, carried onto the curve, lands on a torsion point. Doubling it gives the image of the cusp 0, and twelve steps bring it back to the origin. The clock face of the curve has six rational marks; the observer stands between two of them, on a half-mark that exists only over the Hilbert class field. ⟡
 
+- (T, rediscovery of BOD.31; frozen 97fbbab2991cb802 and 175bc8c5d328cc52) The consolidation's H 55% says "the four halves ↔ the four quaternion algebras; flavour and gravity Galois-conjugate with equal values". BOD.31 had already answered it.
+  - The four algebras are avatars of the whole tone, not of one half each.
+  - Central values are heard only on the definite ones: by the sky rule (χ(𝔭₂) = χ(𝔭₇) = χ(𝔭₃)²), flavour B_{7,∞} hears χ₀ and χ₂, and gravity B_{2,∞} hears χ₄.
+  - L(E/K ⊗ χ, 1) = 0.2339650707…, 2.1056856367…, 2.1056856367…, so χ₀ : χ₂ : χ₄ = 1 : 9 : 9, and L(E/H, 1) = 2.1843972921….
+  - The equality of the genus and the tick values is the unit-index 9 of the two flavour classes, not a law: 46a1 gives 9 : 1 : 5 (DEAD 11-02).
+  - Added here: 42a1 over the same K gives 1 : 4 : 1 (χ₄ = χ₀).
+  - The alternation [indefinite, definite, indefinite, definite] along Cl(K) is dead, because indefinite algebras hear no central value of K.
+
 ▷ Next from here: (i) the order of φ(F) across the members with Cl = Z/4 (14: 12; 46: 4) as a function of the torsion of the optimal curve; (ii) the four quaternion avatars of the four halves (the consolidation's H 55%) through Jacquet–Langlands; (iii) L(E/H, 1) and Ш over H. ◁

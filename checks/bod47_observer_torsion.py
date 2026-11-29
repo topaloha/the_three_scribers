@@ -43,4 +43,39 @@ check('G1 fails at N = 46: x(F) = 4 + 4 sqrt2 (x^2 - 8x - 16), not 23w^4 = 2(25w
 cls = G('my(K = bnfinit(y^2 + 14), v = List()); forprime(p = 2, 100, my(d = idealprimedec(K, p)); for (j = 1, #d, my(c = bnfisprincipal(K, d[j], 0)[1]); if (c % 2 == 1, listput(v, p); break))); Vec(v)')
 c79 = G('my(K = bnfinit(y^2 + 14)); bnfisprincipal(K, idealprimedec(K, 79)[1], 0)[1]')
 check('primes in the classes of order 4 below 100: 3, 5, 13, 19, 59, 61, 83; 79 lies in the class of order 2', cls == G('[3, 5, 13, 19, 59, 61, 83]') and int(c79) % 4 == 2)
+
+# (6) the channel values of BOD.31 recomputed (frozen 97fbbab2991cb802, 175bc8c5d328cc52), plus 42a1 over the same K
+import tempfile, os
+GPLIB = r"""cls(K, id) = bnfisprincipal(K, id, 0)[1];
+chiv(K, k, id) = exp(2*Pi*I*k*cls(K, id)/4);
+locpol(E, K, D, k, p) =
+{
+  my(kr = kronecker(D, p), a = ellap(E, p), bad = (ellglobalred(E)[1] % p == 0), d, c, cb);
+  if (kr == 1,
+    d = idealprimedec(K, p); c = chiv(K, k, d[1]); cb = chiv(K, k, d[2]);
+    if (bad, return ((1 - a*c*'X)*(1 - a*cb*'X)), return ((1 - a*c*'X + p*c^2*'X^2)*(1 - a*cb*'X + p*cb^2*'X^2))));
+  if (kr == -1, if (bad, return (1 - a^2*'X^2), return ((1 - a*'X + p*'X^2)*(1 + a*'X + p*'X^2))));
+  c = chiv(K, k, idealprimedec(K, p)[1]);
+  if (bad, return (1 - a*c*'X), error("good reduction at a ramified prime not handled"));
+}
+mkL(E, K, D, k, cond) =
+{
+  my(nb = lfuncost(lfuncreate([n -> 0, 0, [0,0,1,1], 2, cond, 1]), [1, 0, 0])[1] + 10, an, best = [0, 1e9], L, fe);
+  an = real(direuler(p = 2, nb, 1/subst(locpol(E, K, D, k, p), 'X, X)));
+  foreach([1, -1], rn, L = lfuncreate([an, 0, [0,0,1,1], 2, cond, rn]); fe = lfuncheckfeq(L); if (fe < best[2], best = [rn, fe]));
+  [lfun(lfuncreate([an, 0, [0,0,1,1], 2, cond, best[1]]), 1), best, nb];
+}
+"""
+fn = os.path.join(tempfile.mkdtemp(), 'channels.gp'); open(fn, 'w').write(GPLIB); G('read("%s")' % fn)
+def channels(coeffs, D, pol, cond):
+    G('Ec = ellinit(%s); Kc = bnfinit(%s, 1)' % (coeffs, pol))
+    v = [G('mkL(Ec, Kc, %d, %d, %d)' % (D, k, cond)) for k in (0, 2, 1)]
+    return [x[0] for x in v], [int(x[1][0]) for x in v]
+for name, args, want in (('14a1 over Q(sqrt-14)', ('[1,0,1,4,-6]', -56, 'y^2 + 14', 56**2 * 14), '[1, 9, 9]'),
+                         ('46a1 over Q(sqrt-46)', ('[1,-1,0,-10,-12]', -184, 'y^2 + 46', 184**2 * 46), '[9, 1, 5]'),
+                         ('42a1 over Q(sqrt-14)', ('[1,1,1,-4,5]', -56, 'y^2 + 14', 56**2 * 126), '[1, 4, 1]')):
+    vals, rns = channels(*args)
+    m = min(vals, key=lambda t: float(t))
+    ratio = G('[%s]' % ', '.join('bestappr(%s/%s, 1000)' % (x, m) for x in vals))
+    check('%s: root numbers +1, chi0 : chi2 : chi4 = %s' % (name, ratio), rns == [1, 1, 1] and ratio == G(want))
 print('%d/%d checks pass' % (sum(ok), len(ok)))

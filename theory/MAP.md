@@ -276,7 +276,7 @@ The project description on claude.ai summarizes the May–June layer (beginning_
   - `checks/flv21_wigner_triangles.py` (FLV.21, 9 checks, about a minute: the frozen Wigner triangles W1, W2, the reported W0, the null of 144 triangles, the rest-frame tests R1–R3 for F₄ in the body).
   - `checks/obs36_observer_resonance.py` (OBS.36, 5 checks, seconds: the cusp seen from the three foci, the inner bell by genus characters and Kronecker, the cusp torus of the body).
 - Session 11-29:
-  - `checks/bod47_observer_torsion.py` (BOD.47, 11 checks, about a minute: φ(F) of order 12 on 14a1, the cusp images, the halving quartic, the torsion tower, L(E/K, 1), L(E/G, 1), the frozen test at N = 46, the classes of small primes).
+  - `checks/bod47_observer_torsion.py` (BOD.47, 11 checks, about a minute: φ(F) of order 12 on 14a1, the cusp images, the halving quartic, the torsion tower, L(E/K, 1), L(E/G, 1), the frozen test at N = 46, the classes of small primes, the channel ratios 1 : 9 : 9, 9 : 1 : 5, 1 : 4 : 1 for 14a1, 46a1, 42a1).
 
 - Still owed from the list below: BOD.23–26/28 (the chambers of the 13 reflective levels, the area table and the tail theorem are now done: BOD.33, `checks/bod25_area_tail.py`; covering law ported: `checks/bod25_cover_arith.py`, `checks/bod25_cover_geometry.py`), the STP items listed under `checks/stp_owed_v1.py` (STP.33 is ported: `checks/stp33_neron_heights.py`).
 
