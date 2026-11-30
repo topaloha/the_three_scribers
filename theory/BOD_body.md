@@ -694,3 +694,27 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 ⟡ Weigh a room by its echo. The echo's loudness counts what the listener inside cannot reach: clock marks the dial lacks (the torsion deficit), doors that open wider when the field around them grows (Tamagawa), and rooms walled off from view (Ш). At 14 the dial carries 12 marks where the two half-rooms below promise 36, and the echo is (36/12)² = 9 times louder. At 46 the dial is complete, but a sealed room of nine stands behind the wall. ⟡
 
 ▷ Next from here: (i) beyond genus one: N squarefree with Z[√−N] maximal and Cl ≅ Z/4 (14, 17, 34, 46, 73, 97, …), on the optimal elliptic factors of J₀(N) with ε_N = −1. Is 14 the only one with an order-12 observer, a closed world over H and Ш = 1? Freeze this before running. (ii) The Gross side at 20 and 36: the unit-index arithmetic of their definite algebras against r_ρ = 3 and 3/4. (iii) The 1 : 4 : 1 of 42a1 in the same bookkeeping. (iv) The jump v₂(Δ)/2 as the general term for the F₂ → F₄ doubling of the ramified 2. ◁
+
+**BOD.49 (T; S) The family up to 200 from its own newforms; the world over H is closed unconditionally; the egg carries the ghosts.** *(new 12-01; `checks/bod49_family_descent.py` with `checks/bod49_lib.gp`, 13 checks; frozen before computing: 1396e2db49b870ef, 533b55a072b067ff, 7b0a08ad20a0e85f, 355b5c43fc843531, 2e12e2891c00c9d4)*
+- (T) Curves without a database. For a rational newform f of level N, the periods ∫ 2πi f(z) dz from τ₀ = (−d + i)/N to γτ₀ = (a + i)/N, γ = [a, b; N, d] ∈ Γ₀(N), span a lattice Λ. Then c₄ = 12·g₂(Λ) and c₆ = 216·g₃(Λ) give a curve in the isogeny class. The strong Weil curve is the member whose modular-symbol lattice has Smith invariants [1, 1] (PARI ellweilcurve). On 14, 17, 34, 46 this returns 14a1, 17a1, 34a1, 46a1.
+- (T) The family N ≤ 200 with N squarefree, Z[√−N] maximal and Cl ≅ Z/4 is 14, 17, 34, 46, 73, 82, 97, 142, 193. 97 and 193 carry no rational newform, and 82 only a curve of rank 1. The eight rank-0 optimal curves, with (ord φ(0), ord φ(F)), the world over H, and r_ρ = torsion · Tamagawa · period · Ш over a dihedral quartic:
+  - 14a1: (6, 12); closed, Ш_an(E/H) = 1; r_ρ = 9 = 9·1·1·1.
+  - 17a1: (4, 8); open.
+  - 34a1 = [1, 0, 0, −3, 1]: (3, 6); closed, Ш_an = 4; r_ρ = 3 = 36·(1/12)·1·1.
+  - 46a1: (2, 4); closed, Ш_an = 9; r_ρ = 5/9 = 1·5·1·(1/9).
+  - 73a1 = [1, −1, 0, 4, −3]: (2, 4); open (L(E/K, 1) = 0).
+  - 142, [1, 0, 0, −8, 8]: (3, 3), open. [1, −1, 0, −2626, 52244]: (1, 1), open. [1, −1, 0, −1, −3]: (2, 4), closed, Ш_an = 9, r_ρ = 1/3 = 1·3·1·(1/9).
+  - Only 14 has an observer of order 12, only 14 has a closed world over H with Ш_an = 1, and only at 14 is the dihedral channel the torsion factor alone.
+- (T) The world over H is closed without BSD. H = Q[t]/(t⁸ + 4t⁶ + t⁴ − 6t² + 4) has class number 1 (bnfcertify), and two primes each over 2 and 7 with e = f = 2. Take the model y² = x(x − e₁)(x − e₂) with e₁e₂ = 128, e₁ + e₂ = −13 and run the full 2-descent x ↦ (x, x − e₁). The local images, in Hilbert-symbol coordinates, have dimensions 6, 6, 2, 2 = dim E(H_𝔭)/2E(H_𝔭). The descent gives dim Sel²(E/H) = 2 = dim E(H)[2]. Hence rank E(H) = 0 and Ш(E/H)[2^∞] = 0.
+- (T) The egg carries the ghosts. Take φ: E → E′ = E/⟨3P⟩ = X₀(14)/w₂ (w₂ is the translation by 3P).
+  - The local images are |Im φ|·|Im φ̂| = 1·64, 1·64, 4·1, 4·1, and |S^φ(E/H)| = 1, |S^φ̂(E′/H)| = 16.
+  - E(H) is finite, so the global part of S^φ̂ has order 4 and Ш(E′/H)[φ̂] ≅ (Z/2)².
+  - Along Q ⊂ K ⊂ G ⊂ H, X₀(14) has |T| = 6, 6, 12, 24 and Ш_an = 1, 1, 1, 1, while X₀(14)/w₂ has |T| = 6, 6, 12, 12 and Ш_an = 1, 1, 1, 4.
+- (T) The ghost classes in H*/H*².
+  - 1 + √2 = e^b and 2 ∓ √−14 = 𝔭₂𝔭₃² represent one and the same nonzero class of Ш(E′/H)[φ̂].
+  - √2, −1, 2, 7 and 5 ∓ 2√−14 are images of torsion points.
+  - [2 − √−14] = [1 + √2]·[u(F)] for two of the four halves F + E[2], with u = 4(x − 1).
+- (S) On the top floor the cover gains a point and the egg gains a ghost: the observer's half-mark on X₀(14) is matched on X₀(14)/w₂ by a torsor with points everywhere locally and none globally. The ghost has two names, the coin of wall b and the tick element of the CP rotation, and the observer's class is their difference.
+- Not covered here: Ш(E/H)[p^∞] for odd p. p = 3 is the second Eisenstein prime (E(Q)[3] = Z/3), and a 3-isogeny descent over H decides it.
+
+▷ Next from here: (i) the 3-isogeny descent over H (S-units mod cubes on the μ₃ side, cubic ray classes on the Z/3 side); (ii) the family to N ≤ 1000 with `ratcurves(N)`, frozen before running; (iii) the second generator of Ш(X₀(14)/w₂ / H)[φ̂]. ◁
