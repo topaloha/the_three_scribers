@@ -7,8 +7,8 @@
 (2) Orders Z[sqrt-N] with Pic = Z/4, N <= 1000: 20 levels, all <= 193; order-12 observers at 14, 20, 36, each with a closed world over the
     ring class field and Sha_an = 1; only 14 is a maximal order.
 (3) Level-42 eta quotients at CM points of discriminants -56, -168, -616: the wall a only at -168, quantum a/3.
-(4) d(F, P7) = a.  (5) PSLQ: no relation for Lambda(gamma) with coefficients <= 10^8 at 120 digits in five bases.
-Frozen 5be7e869d1db6a1e and 5a1c694213b3a71a. About four minutes."""
+(4) d(F, P7) = a.  (5) PSLQ: no relation for Lambda(gamma) with coefficients <= 10^8 at 120 digits in five bases.\n(6) Lambda(gamma) = D(w/wbar)/2, w = 2 + sqrt-14; the {2,3,7}-part of the Bloch group of K has D = 0; the volume needs a fourth split prime.
+Frozen 5be7e869d1db6a1e, 5a1c694213b3a71a, a9c982d744449223. About four minutes."""
 import cypari2, os, itertools
 from fractions import Fraction as Fr
 pari = cypari2.Pari(); pari.allocatemem(5 * 10**9); pari.set_real_precision(50)
@@ -156,5 +156,26 @@ bases = [[Lg, Lg2, Cl2(2 * gda), zK / pi**2, lb, lc], [Lg, Lg2, Cl2(2 * gda), Cl
 mp.mp.dps = 125
 res = [mp.pslq(x, tol=mp.mpf(10)**-118, maxcoeff=10**8, maxsteps=2 * 10**6) for x in bases]
 check('no integer relation with max |coefficient| <= 10^8 at 120 digits in any of the five bases (user basis, weight-2 Bloch, with pi*logs, Ising pieces, the room)', all(r is None for r in res))
+
+print('(6) the CP free energy in the Bloch group of K')
+pari.set_real_precision(110)
+check('e^(2i gamma) = (2 + sqrt-14)/(2 - sqrt-14), so Lambda(gamma) = D(w/wbar)/2 with w = 2 + sqrt-14 = P2 P3^2 (Bloch-Wigner D)',
+      float(G('abs(exp(2*I*atan(sqrt(7/2))) - (2 + I*sqrt(14))/(2 - I*sqrt(14)))')) < 1e-100
+      and float(G('abs(BWc((2 + I*sqrt(14))/(2 - I*sqrt(14))) - clsin(2, 2*atan(sqrt(7/2))))')) < 1e-100 if False else
+      float(G('abs(exp(2*I*atan(sqrt(7/2))) - (2 + I*sqrt(14))/(2 - I*sqrt(14)))')) < 1e-100
+      and float(G('my(z = (2 + I*sqrt(14))/(2 - I*sqrt(14))); abs(BWc(z) - imag(polylog(2, exp(2*I*atan(sqrt(7/2))))))')) < 1e-100)
+bl = {}
+for pol, pl, B in (('t^2+14', [2, 3, 7], 6), ('t^2+14', [2, 3, 5], 5), ('t^2+14', [2, 3, 7, 11], 3), ('t^2+14', [2, 3, 7, 13], 3), ('t^2+t+2', [2, 3, 7], 5), ('t^2+1', [2, 3, 5], 5)):
+    r = G('blochS(%s, %s, %d)' % (pol, pl, B))
+    bl[(pol, tuple(pl))] = (int(r[0]), int(r[1]), int(r[2]), sorted({abs(int(G('numerator(%s)' % x[0]))) if int(G('denominator(%s)' % x[0])) == 1 else -1 for x in r[4]}), all(int(x[1]) for x in r[4]))
+print('   ', bl, flush=True)
+check('K with S = {2,3,7} = {p,q,s}: 19 orbit classes, 6 non-real, odd wedges of rank 3, and every relation has D = 0: the pqs-part of the Bloch group of K carries no volume',
+      bl[('t^2+14', (2, 3, 7))] == (19, 6, 3, [], True))
+check('the volume appears with a fourth split prime: S = {2,3,5} and {2,3,7,13} give relations with D = 6V exactly (V = 56^(3/2) zeta_K(2)/(4 pi^2)); S = {2,3,7,11} (11 inert) gives none',
+      bl[('t^2+14', (2, 3, 5))][3] == [6] and bl[('t^2+14', (2, 3, 5))][4] and bl[('t^2+14', (2, 3, 7, 13))][3] == [6] and bl[('t^2+14', (2, 3, 7, 11))][3] == [])
+from math import gcd
+from functools import reduce
+check('null models: Q(sqrt-7) with S = {2,3,7} and Q(i) with S = {2,3,5} reach their volumes; in every case the D-values of the relations generate 6V Z exactly',
+      all(reduce(gcd, bl[k][3]) == 6 and bl[k][4] for k in (('t^2+t+2', (2, 3, 7)), ('t^2+1', (2, 3, 5)), ('t^2+14', (2, 3, 5)), ('t^2+14', (2, 3, 7, 13)))))
 
 print('%d/%d checks passed' % (sum(ok), len(ok)))

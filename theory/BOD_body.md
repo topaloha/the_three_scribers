@@ -719,7 +719,7 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 
 ▷ Next from here: (i) the 3-isogeny descent over H (S-units mod cubes on the μ₃ side, cubic ray classes on the Z/3 side); (ii) the family to N ≤ 1000 with `ratcurves(N)`, frozen before running; (iii) the second generator of Ш(X₀(14)/w₂ / H)[φ̂]. ◁
 
-**BOD.50 (T; S) The world over H has no 2- or 3-ghosts; the Z/4 family is finite; the wall a is a CM unit in thirds; the observer stands at distance a from the flavour corner.** *(new 12-01; `checks/bod50_descent3_wall_a.py` with `checks/bod50_lib.gp`, 14 checks; frozen before computing: 5be7e869d1db6a1e, 5a1c694213b3a71a)*
+**BOD.50 (T; S) The world over H has no 2- or 3-ghosts; the Z/4 family is finite; the wall a is a CM unit in thirds; the observer stands at distance a from the flavour corner.** *(new 12-01; `checks/bod50_descent3_wall_a.py` with `checks/bod50_lib.gp`, 18 checks; frozen before computing: 5be7e869d1db6a1e, 5a1c694213b3a71a, a9c982d744449223)*
 - (T) Ш(14a1/H)[3^∞] = 0. Over Q, E[3] = ⟨T₃⟩ ⊕ μ₃ with T₃ = (2, 2) = 2P, the 3-part of the cuspidal group, so 14a1 has two 3-isogenies. The local Kummer images over H come from the Tate curves at the multiplicative primes: trivial when the kernel point lies in the identity component, everything when it lies on the node. At 3 they are the units mod cubes.
   - Along ψ: E → E₃ = E/⟨T₃⟩ = [1, 0, 1, −171, −874], T₃ lies in the identity component at 2 and on the node at 7. Then |S^ψ̂(E₃/H)| = 27, and Cassels' product formula gives |S^ψ(E/H)| = 27·3·3⁻⁴·∏c(E₃)/c(E) = 1. Hence Ш(E/H)[ψ] = 0 and Ш(E₃/H)[ψ̂] ≅ (Z/3)² (Ш_an(E₃/H) = 9). This side alone only bounds |Ш(E/H)[3]| ≤ 9.
   - Along χ: E → E″ = [1, 0, 1, −1, 0], with ker χ = μ₃ and E″/⟨(0, 0)⟩ = 14a1, the point (0, 0) lies in the identity component at 2 and 7. Then |S^χ(E/H)| = 1 and |S^χ̂(E″/H)| = 3, the minimum. Hence Ш(E/H)[χ] = Ш(E″/H)[χ̂] = 0, and χ_* embeds Ш(E/H)[3] into Ш(E″/H)[χ̂] = 0.
@@ -746,6 +746,12 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - with γ ln(7/2) and Catalan's constant;
   - {Λ(π/2 − γ), V, π²}.
   Its arithmetic is the Bloch-group element of the volume section, not a linear relation.
+- (T) The CP free energy is a Bloch–Wigner value at the tick element, and the alphabet pqs gives K no volume.
+  - e^{2iγ} = w/w̄ with w = 2 + √−14 = 𝔭₂𝔭₃², so Λ(γ) = ½D(w/w̄). As divisors, the odd wedge of [w/w̄] − [w̄/w] is 8(𝔭₃ − 𝔭₃′)∧𝔭₂ + 4(𝔭₃ − 𝔭₃′)∧𝔭₇ − 8𝔭₃∧𝔭₃′. The complementary angle (7 + √−14) has no 𝔭₇-term, so the 7-part cannot cancel inside the PSLQ basis: the negative result was forced.
+  - The S-unit equation z + (1 − z) = 1 in K with S = {2, 3, 7} = {p, q, s} has 19 classes under z ↦ 1 − z, 1/z and conjugation. Six are non-real: the CP family Λ(γ), Λ(π/2 − γ) and the w³ family. Their odd wedges have rank 3, and all three relations have D = 0. The pqs-part of the Bloch group of K is torsion and carries no volume.
+  - The volume V = 56^{3/2}ζ_K(2)/(4π²) appears only with a fourth split prime. For S = {2, 3, 5} and S = {2, 3, 7, 13}, the D-values of the relations generate exactly 6V·Z. S = {2, 3, 7, 11} gives none (11 is inert).
+  - Null models: Q(√−7) with S = {2, 3, 7} and Q(i) with S = {2, 3, 5} reach their volumes, again as 6V·Z. The silence of pqs is a property of K: 2 and 7 ramify, and 3 is the only split prime of the alphabet.
+  - The Ising free energy at the CP angle is therefore an arithmetic object of K (½D at the tick element), but in the theory's own alphabet it is not a ζ_K(2)-value.
 - (T, analytic Ш; the lattice labels S) The ghost map of the class 14a over H, with the lattice models of the hexagon family P_k = (1 + x)(1 + y)(x + y) − kxy. For the honeycomb Bloch matrix [[μ, f], [f̄, −μ]] with f = 1 + x + y, the curve det(E − H) = 0 is P_k = 0 with k = E² − μ² − 1. It meets the real torus (gapless) iff −1 ≤ k ≤ 8.
   - k = 7, X₀(14) (honeycomb Fermi curve): |T| = 24, Ш_an = 1.
   - k = 1, [1, 0, 1, −1, 0]: |T| = 24, Ш_an = 1.
