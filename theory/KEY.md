@@ -84,6 +84,7 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 | pqs = 42 | −168 | Q(√−42) | a/3 | \|η(τ)η(6τ)/(η(2τ)η(3τ))\| = e^{−a/3} at τ = i√(7/6) |
 
 - More level-42 units at −168: √2·e^{a/3} = |η(τ)η(7τ)/(η(2τ)η(14τ))| at τ = i√(3/14) = L₃; √3·e^{a/3} = |η(τ)η(7τ)/(η(3τ)η(21τ))| at τ = i√(2/21).
+- The triple point Q(√−462) (D = −1848 = 8·(−231)) hears only b, with quantum 6b = h(−231)/2·b.
 - Listeners with |D| ≤ 200: −24 (b/6), −56 (b/2), −84 (c/3), −88 (b/2), −120 (b), −152 (b/2), −168 (a/3), −184 (3b/2).
 
 ## 7. The Z/4 family
