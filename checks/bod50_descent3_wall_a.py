@@ -3,11 +3,12 @@
 (1) E[3] = <T3> + mu3 for 14a1. Along psi: E -> E3 = E/<T3>: |S^psihat(E3/H)| = 27, |S^psi(E/H)| = 1 (Cassels), Sha(E3/H)[psihat] = (Z/3)^2.
     Along chi: E -> E'' = [1,0,1,-1,0] (kernel mu3): |S^chi(E/H)| = 1, |S^chihat(E''/H)| = 3, so Sha(E/H)[3] = 0.
     Local Kummer images: Tate curves at the multiplicative primes (identity component: trivial; node: everything), units mod cubes at 3.
+(1b) The 3-ghosts of E3 are born in Q(sqrt2): S^psihat(E3/F) = <1 + sqrt2, 3 + sqrt2, 3 - sqrt2> for F = Q(sqrt2) and H, Sha_an 9; none over K.
 (2) Orders Z[sqrt-N] with Pic = Z/4, N <= 1000: 20 levels, all <= 193; order-12 observers at 14, 20, 36, each with a closed world over the
     ring class field and Sha_an = 1; only 14 is a maximal order.
 (3) Level-42 eta quotients at CM points of discriminants -56, -168, -616: the wall a only at -168, quantum a/3.
 (4) d(F, P7) = a.  (5) PSLQ: no relation for Lambda(gamma) with coefficients <= 10^8 at 120 digits in five bases.
-Frozen 5be7e869d1db6a1e. About three minutes."""
+Frozen 5be7e869d1db6a1e and 5a1c694213b3a71a. About four minutes."""
 import cypari2, os, itertools
 from fractions import Fraction as Fr
 pari = cypari2.Pari(); pari.allocatemem(5 * 10**9); pari.set_real_precision(50)
@@ -52,6 +53,34 @@ G('LH = 2.1843972920826620651304566145921542838')
 check('Sha_an over H: 9 for E/<T3>, 1 for E\'\' and for 14a1; |T| over H: 8, 24, 24',
       [round(float(G('LH / ellbsd(ellinit(%s, Hf))' % c))) for c in ('[1,0,1,-171,-874]', '[1,0,1,-1,0]', '[1,0,1,4,-6]')] == [9, 1, 1]
       and [int(G('elltors(ellinit(%s, Hf))[1]' % c)) for c in ('[1,0,1,-171,-874]', '[1,0,1,-1,0]', '[1,0,1,4,-6]')] == [8, 24, 24])
+
+print('(1b) where the 3-ghosts of E/<2P> are born')
+G('E3 = ellinit([1,0,1,-171,-874])')
+def sel3(pol):
+    """S^psihat(E3/F) for E3 = E/<2P>, F = Q[t]/(pol): F(S_7, 3) cut by local cubes at the places over 2 (T3 is on the node at 7, in the identity component at 2)."""
+    G('Fp = %s; Fb = bnfinit(Fp, 1); Ff = nfinit(Fp); SB = idealprimedec(Fb, 7); SA = idealprimedec(Fb, 2); U = bnfunits(Fb, SB)' % pol)
+    G('gens = apply(g -> nfbasistoalg(Fb, nffactorback(Fb, g)), U[1][1..#U[1] - 1])')
+    n = int(G('#gens'))
+    sel = [e for e in itertools.product(range(3), repeat=n)
+           if all(int(G('islcube(Fb, SA[%d], prod(i = 1, %d, gens[i]^%s[i]))' % (j + 1, n, list(e)))) for j in range(int(G('#SA'))))]
+    G('Ls = %s; B = matimage(matrix(%d, #Ls, i, j, Mod(Ls[j][i], 3)))' % ([list(v) for v in sel], n))
+    return n, len(sel)
+G('cls(el) = my(e = bnfisunit(Fb, el, U)); Col(Mod(e[1..#e - 1], 3))')
+nQ, sQ = sel3('t^2 - 2')
+G('r2 = Mod(t, Fp); vQ = matconcat([cls(1 + r2), cls(3 + r2), cls(3 - r2)])')
+check('over Q(sqrt2): S^psihat(E3) = Q(sqrt2)(S_7, 3) = <1 + sqrt2, 3 + sqrt2, 3 - sqrt2>, order 27; Sha_an(E3/Q(sqrt2)) = 9',
+      nQ == 3 and sQ == 27 and int(G('matrank(vQ)')) == 3
+      and round(float(G('lfun(E3, 1) * lfun(ellinit(elltwist(E3, 8)), 1) / ellbsd(ellinit(E3[1..5], nfinit(t^2 - 2)))'))) == 9)
+nK, sK = sel3('t^2 + 14')
+check('over K = Q(sqrt-14): S^psihat(E3) = <7>, order 3, no 3-ghosts; Sha_an(E3/K) = 1',
+      sK == 3 and round(float(G('lfun(E3, 1) * lfun(ellinit(elltwist(E3, -56)), 1) / ellbsd(ellinit(E3[1..5], nfinit(t^2 + 14)))'))) == 1)
+nH, sH = sel3('t^8 + 4*t^6 + t^4 - 6*t^2 + 4')
+G('r2 = Mod(nfroots(Ff, x^2 - 2)[1], Fp); vH = matconcat([cls(1 + r2), cls(3 + r2), cls(3 - r2)])')
+check('over H: |S^psihat(E3/H)| = 27 inside H(S_7, 3) of rank 5, spanned by the restrictions of 1 + sqrt2, 3 + sqrt2, 3 - sqrt2; the ghost plane is <[1 + sqrt2], [3 + sqrt2]> mod [7]',
+      nH == 5 and sH == 27 and int(G('matrank(vH)')) == 3 and int(G('matrank(concat(B, vH)) == 3'))
+      and int(G('cls(7) == vH[, 2] + vH[, 3]')) and int(G('matrank(matconcat([cls(1 + r2), cls(7)])) == 2')))
+check('the coin is a local cube at the places of H over 2 and not at those over 7: the room\'s own mu3-descent (kernel in the identity component at 7) hears it',
+      [int(G('islcube(Fb, SA[%d], 1 + r2)' % j)) for j in (1, 2)] == [1, 1] and [int(G('islcube(Fb, SB[%d], 1 + r2)' % j)) for j in (1, 2)] == [0, 0])
 
 print('(2) the family is finite')
 fam = [int(n) for n in G('select(N -> quadclassunit(-4*N).cyc == [4], [1..1000])')]

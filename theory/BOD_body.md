@@ -719,12 +719,17 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 
 ▷ Next from here: (i) the 3-isogeny descent over H (S-units mod cubes on the μ₃ side, cubic ray classes on the Z/3 side); (ii) the family to N ≤ 1000 with `ratcurves(N)`, frozen before running; (iii) the second generator of Ш(X₀(14)/w₂ / H)[φ̂]. ◁
 
-**BOD.50 (T; S) The world over H has no 2- or 3-ghosts; the Z/4 family is finite; the wall a is a CM unit in thirds; the observer stands at distance a from the flavour corner.** *(new 12-01; `checks/bod50_descent3_wall_a.py` with `checks/bod50_lib.gp`, 10 checks; frozen before computing: 5be7e869d1db6a1e)*
+**BOD.50 (T; S) The world over H has no 2- or 3-ghosts; the Z/4 family is finite; the wall a is a CM unit in thirds; the observer stands at distance a from the flavour corner.** *(new 12-01; `checks/bod50_descent3_wall_a.py` with `checks/bod50_lib.gp`, 14 checks; frozen before computing: 5be7e869d1db6a1e, 5a1c694213b3a71a)*
 - (T) Ш(14a1/H)[3^∞] = 0. Over Q, E[3] = ⟨T₃⟩ ⊕ μ₃ with T₃ = (2, 2) = 2P, the 3-part of the cuspidal group, so 14a1 has two 3-isogenies. The local Kummer images over H come from the Tate curves at the multiplicative primes: trivial when the kernel point lies in the identity component, everything when it lies on the node. At 3 they are the units mod cubes.
   - Along ψ: E → E₃ = E/⟨T₃⟩ = [1, 0, 1, −171, −874], T₃ lies in the identity component at 2 and on the node at 7. Then |S^ψ̂(E₃/H)| = 27, and Cassels' product formula gives |S^ψ(E/H)| = 27·3·3⁻⁴·∏c(E₃)/c(E) = 1. Hence Ш(E/H)[ψ] = 0 and Ш(E₃/H)[ψ̂] ≅ (Z/3)² (Ш_an(E₃/H) = 9). This side alone only bounds |Ш(E/H)[3]| ≤ 9.
   - Along χ: E → E″ = [1, 0, 1, −1, 0], with ker χ = μ₃ and E″/⟨(0, 0)⟩ = 14a1, the point (0, 0) lies in the identity component at 2 and 7. Then |S^χ(E/H)| = 1 and |S^χ̂(E″/H)| = 3, the minimum. Hence Ш(E/H)[χ] = Ш(E″/H)[χ̂] = 0, and χ_* embeds Ш(E/H)[3] into Ш(E″/H)[χ̂] = 0.
   - With BOD.49, rank E(H) = 0 and Ш(E/H)[2^∞] = Ш(E/H)[3^∞] = 0 hold without BSD. For p ≥ 5, E[p] is irreducible and no isogeny descent exists; Ш(E/H)[p] = 0 there rests on Ш_an = 1.
   - The quotients by the parts of the cuspidal group carry the ghosts over H. X₀(14)/w₂ = E/⟨3P⟩ has |T| = 12 and Ш ⊇ (Z/2)²; E/⟨2P⟩ has |T| = 8 and Ш ⊇ (Z/3)².
+- (T) The 3-ghosts are born in the coin field, and the coin is one of them. Over F = Q(√2), G and H, S^ψ̂(E₃/F) = ⟨1 + √2, 3 + √2, 3 − √2⟩ mod cubes, of order 27, with 3 ± √2 the two primes over 7 in Q(√2).
+  - The global part is [7] = [3 + √2][3 − √2], the image of T₃. The ghost plane is Ш(E₃/F)[ψ̂] = ⟨[1 + √2], [3 + √2]⟩ ≅ (Z/3)², and Ш_an(E₃/Q(√2)) = 9.
+  - Over K = Q(√−14) the Selmer group is ⟨7⟩ and Ш_an(E₃/K) = 1. Over H, H(S₇, 3) has rank 5 and the cube conditions at the two places over 2 (residue field F₄) cut it down to the restriction of the Q(√2)-group.
+  - So e^b = 1 + √2 is a ghost at both Eisenstein primes. At 2 it lies on E/⟨3P⟩, born on the top floor H (BOD.49). At 3 it lies on E/⟨2P⟩, born already in Q(√2).
+  - The coin is a local cube at the places of H over 2 and is not one at the places over 7. For E/⟨2P⟩, T₃ sits on the node at 7 and the local condition there is empty, so the coin passes every local test. For the room's own μ₃-descent the kernel point lies in the identity component at 7, so the local condition at 7 is a cube, the coin fails it, and the room hears the coin at 7.
 - (T) The family is finite. The orders Z[√−N] with Pic ≅ Z/4 and N ≤ 1000 are 20 levels, all ≤ 193: 14, 17, 20, 32, 34, 36, 39, 46, 49, 52, 55, 63, 64, 73, 82, 97, 100, 142, 148, 193. The maximal orders among them are the nine of BOD.49, so BOD.49 is the whole maximal family.
   - Order-12 observers occur at 14, 20 and 36 only, the three genus-one levels with E(Q)_tors = Z/6. At all three the world over the ring class field is closed with Ш_an = 1, with E(H_O)_tors = Z/12 × Z/2, Z/12 × Z/2 and Z/12 × Z/4.
   - Only 14 has a maximal order (an unramified class-field tower, a squarefree level), and only at 14 is the dihedral channel pure torsion (BOD.48: 20 and 36 carry Tamagawa factors 1/3 and 1/12).
@@ -741,7 +746,7 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - with γ ln(7/2) and Catalan's constant;
   - {Λ(π/2 − γ), V, π²}.
   Its arithmetic is the Bloch-group element of the volume section, not a linear relation.
-- (T, analytic Ш) The ghost map of the class 14a over H, with the lattice models of the hexagon family P_k = (1 + x)(1 + y)(x + y) − kxy:
+- (T, analytic Ш; the lattice labels S) The ghost map of the class 14a over H, with the lattice models of the hexagon family P_k = (1 + x)(1 + y)(x + y) − kxy. For the honeycomb Bloch matrix [[μ, f], [f̄, −μ]] with f = 1 + x + y, the curve det(E − H) = 0 is P_k = 0 with k = E² − μ² − 1. It meets the real torus (gapless) iff −1 ≤ k ≤ 8.
   - k = 7, X₀(14) (honeycomb Fermi curve): |T| = 24, Ш_an = 1.
   - k = 1, [1, 0, 1, −1, 0]: |T| = 24, Ш_an = 1.
   - k = −8/7, the egg X₀(14)/w₂ (graphene, μ² = 1/7): |T| = 12, Ш_an = 4.
@@ -751,4 +756,4 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 - (S) Recognition. The observer's own field (discriminant −56) does not see its distance to the flavour corner; the field of the triple pqs sees it in thirds. The smallest recognisable piece is a/3, and recognising takes q = 3 of them. The 3 is L(0, χ₋₃), the same q that closes the 3-descent on the μ₃ side.
 - (S) Why 14 from inside: order 12 together with a closed, ghost-free world selects {14, 20, 36}; the maximal order (the Hilbert class field, an unramified tower) selects 14.
 
-▷ Next from here: (i) Ш(E/H)[p] for p ≥ 5, an Euler-system statement rather than a descent; (ii) the ghost classes of E/⟨2P⟩ over H, the 3-analogue of [1 + √2] = [2 ∓ √−14]; (iii) maximality as the observer's requirement, tested on 20 and 36, where the ramified ρ brings Tamagawa and period factors. ◁
+▷ Next from here: (i) Ш(E/H)[p] for p ≥ 5, an Euler-system statement rather than a descent; (ii) E/⟨P⟩ = [1, 0, 1, −2731, −55146] over H with Ш_an = 36: is the coin in both the 2- and the 3-part (frozen G4, 50%); (iii) maximality as the observer's requirement, tested on 20 and 36, where the ramified ρ brings Tamagawa and period factors. ◁
