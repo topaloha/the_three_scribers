@@ -505,3 +505,4 @@ These errors remain in the archived corpus; the theory files are corrected. (* =
 - *(12-01; BOD.50)* "Order 12, a closed world and Ш = 1 select 14" (S). Once non-maximal orders are admitted, 20 and 36 share all three; the selection needs the maximal order.
 - *(12-01; attachment E ↔ H)* "tan 60.07° = 13/√56 with 13 = dim G₂ − 1". For every N, tan gd(½ ln N) = (N − 1)/(2√N): the 13 is N − 1.
 - *(12-01, frozen a9c982d744449223; BOD.50)* "ζ_K(2) is written in the alphabet pqs: the {2,3,7}-unit equation of K = Q(√−14) gives a Bloch relation with D ≠ 0" (Z1, 70%). All three relations have D = 0. With it die Z2 (30%, the CP element in a nonzero relation of Ising angles only) and Z3 (50%, at most four members).
+- *(12-01, frozen ba6a5b80f5687c5d; BOD.51)* "The egg's 2-ghost plane is spanned by [1 + √2] and [3 + √2]" (E1, 60%). Mod squares the two give one class (with the unit part of 3); they are independent only mod cubes.

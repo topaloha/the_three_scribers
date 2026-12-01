@@ -763,3 +763,25 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 - (S) Why 14 from inside: order 12 together with a closed, ghost-free world selects {14, 20, 36}; the maximal order (the Hilbert class field, an unramified tower) selects 14.
 
 ▷ Next from here: (i) Ш(E/H)[p] for p ≥ 5, an Euler-system statement rather than a descent; (ii) E/⟨P⟩ = [1, 0, 1, −2731, −55146] over H with Ш_an = 36: is the coin in both the 2- and the 3-part (frozen G4, 50%); (iii) maximality as the observer's requirement, tested on 20 and 36, where the ramified ρ brings Tamagawa and period factors. ◁
+
+**BOD.51 (T; S) The Weber table of the walls is closed; each listener hears one wall; the ghosts of the three quotients.** *(new 12-01; `checks/bod51_weber_ghosts.py` with `checks/bod51_lib.gp`, 9 checks; frozen before computing: 804a6ba4b09625c5, ba6a5b80f5687c5d; key data collected in `theory/KEY.md`)*
+- (T) The walls are regulators: b = log ε₈, 2c = log ε₂₈, 2a = log ε₅₆, the fundamental units 1 + √2, 8 + 3√7, 15 + 4√14 of the three quadratic subfields of L₊ = Q(√2, √7) (class numbers 1).
+- (T, Kronecker's limit formula, checked at all 303 fundamental D ∈ [−1000, −5]) A genus character (d₁, d₂) of D = d₁d₂ hears the wall of d₁: Σ_A χ(A) log(y_A^{1/4}|η(τ_A)|) = −h(d₁)h(d₂)/w(d₂)·log ε_{d₁}. 36 discriminants hear a wall, with no mismatch.
+  - No D hears two walls. The 2-adic prime discriminant of D picks the wall: 8 → b, −4 → c, −8 → a.
+  - The finest quantum of every wall is log ε/6, heard through Q(√−3): b/6, c/3, a/3.
+- (T) The four fields Q(√−n), n ∈ {pq, ps, qs, pqs}, each hear one wall, with single-point identities:
+  - n = 6 (D = −24): b/6, f₁(√−6)⁶ = 4 + 2√2 = 2√2·e^b;
+  - n = 14 (the room, D = −56): b/2, |η(i√14)η(i√(7/2))/η((1 + i√14)/3)²| = 2^{1/4}e^{−b/2}/√3;
+  - n = 21 (D = −84): c/3, f(√−21)·f(√(−7/3)) = √2·e^{c/3};
+  - n = 42 (D = −168): a/3, |η(τ)η(6τ)/(η(2τ)η(3τ))| = e^{−a/3} at τ = i√(7/6).
+  The hole in the Weber structure was c, at √−21. The points i√(7/2), i√14 hear b and i√(14/3) hears a. The room's own field hears only the coin. This completes OBS.36, which had F and L₃.
+- (T) The ghosts of the three quotients of X₀(14) over H.
+  - E/⟨P⟩ = 14a5 is the quotient of the egg by its 3-torsion (10, −30), which lies in the identity component at 2 and on the node at 7. S^ψ̂(E/⟨P⟩) = ⟨1 + √2, 3 + √2, 3 − √2⟩ mod cubes, of order 27 over Q(√2) and over H, and of order 3 over K. So the 3-ghosts are ⟨[1 + √2], [3 + √2]⟩, the same plane as on E/⟨2P⟩.
+  - The 2-isogeny E/⟨P⟩ → E/⟨2P⟩ has local images 64 × 1, 64 × 1, 1 × 4, 1 × 4 and |S^φ| = 16 over a torsion image of order 4. So Ш(E/⟨P⟩/H)[φ] ≅ (Z/2)², and the coin is a ghost there.
+  - Ш_an(E/⟨P⟩) over Q(√2), K, G, H is 9, 1, 9, 36: the 3-ghosts are born in Q(√2), the 2-ghosts on the top floor.
+  - Mod squares, 1 + √2, 3 + √2 and the unit part of 3 give one and the same ghost class, on the egg as on E/⟨P⟩. The second 2-ghost is none of √−7, √−14, (1 + √−7)/2, √2 or the unit parts of 5 + 2√−14 and 1 + √−14. Mod cubes, 1 + √2 and 3 + √2 are independent.
+  - So the coin is a ghost on every quotient of the room by a part of its cuspidal group: at 2 on E/⟨3P⟩ and E/⟨P⟩, at 3 on E/⟨2P⟩ and E/⟨P⟩. The room itself has none.
+- (T) Bloch, the {2, 3, 5} side. The shortest relation found with D = 6V has 31 members, among them (1 − √−14)/2, (1 − √−14)/3 and (1 − √−14)/20. No short identity was found, so the reading "the volume enters through 1 + √−14 (norm 15 = cosh 2a)" stays open.
+- (S) Listening is exclusive and 2-adic: the three walls sit on the three 2-adic prime discriminants 8, −4, −8. The finest hearing of every wall goes through the hexagonal field Q(√−3) with w = 6. The l_min = a/3 of BOD.50 is the a-row of this table.
+
+▷ Next from here: (i) the second 2-ghost class of the egg (a unit of H outside the list above); (ii) the hexagon law at levels 20 and 36 (frozen X1, 45%); (iii) a short {2, 3, 5} relation for V, or a proof that none exists below a given length; (iv) Gross points on the definite algebra for p ≥ 5. ◁

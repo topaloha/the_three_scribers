@@ -1,0 +1,107 @@
+# KEY — the key data in one place
+
+A reference sheet, so that sessions do not have to grep for constants. Everything here is computed (T) unless it is marked. The checks that compute it are listed at the end. Created 2026-12-01; extend it by addition when a new constant becomes central.
+
+## 0. Conventions
+
+- Labels: T = computed or proved, S = structural reading, H = hypothesis with a rough %.
+- Kronecker normalization. For a genus character χ of D = d₁d₂ (d₁ > 0 > d₂, w_D = 2): Σ_A χ(A) log(y_A^{1/4}|η(τ_A)|) = −h(d₁)h(d₂)/w(d₂) · log ε_{d₁}. This is the "quantum" of BOD.50/51. OBS.36 quotes the derivative of the genus L-function, which is twice this: L′(0) = 2h(d₁)h(d₂)/w(d₂) · log ε_{d₁} (so L₃ rings on 2a/3, while the per-class quantum is a/3).
+- Bloch–Wigner D(z) = Im Li₂(z) + arg(1 − z) log|z|; Cl₂(θ) = D(e^{iθ}); Lobachevsky Λ(θ) = ½Cl₂(2θ).
+
+## 1. The flow and the triple
+
+- β(r) = −r(pr − q)(sr + q)/(psr² + q²), (p, q, s) = (2, 3, 7). Fixed points r₊ = q/p = 3/2, r₋ = −q/s = −3/7; branch point z₀² = r₊r₋ = −q²/(ps) = −9/14.
+- Wall flows (2, m, m² − 2): m = 2, 3, 4 give the walls b, c, a, with cosh 2ℓ_m = m² − 1 = 3, 8, 15. Foci F_m = i/√(2s): i/2 (F₄), i/√14 (F), i/√28 (F₂₈).
+- At m = 3: P(r) = 14r² − 15r − 9.
+
+## 2. Walls, units, angles
+
+- b = arsinh 1 = log(1 + √2) = 0.881373587019543; e^b = 1 + √2 = ε₈.
+- c = arsinh √(7/2) = 1.384329691656787; e^{2c} = 8 + 3√7 = ε₂₈; e^c = (3 + √7)/√2.
+- a = arsinh √7 = 1.700042207056670; e^{2a} = 15 + 4√14 = ε₅₆; e^a = √8 + √7.
+- The walls are the regulators of the three quadratic subfields Q(√2), Q(√7), Q(√14) of L₊ = Q(√2, √7), each of class number 1: b = log ε₈, 2c = log ε₂₈, 2a = log ε₅₆.
+- Chain variable z_x = tanh(x/2). Closure: z_a·z_c = z_b = √2 − 1 = e^{−b} (⟺ a* + c* = b). Kramers–Wannier: x* = log coth(x/2), sinh x·sinh x* = 1; b = b* (self-dual).
+- Angles: γ = arctan √(7/2) = gd c = 61.87449°; gd a = arctan √7 = 69.29519°; gd b = 45°.
+- e^{2iγ} = (2 + √−14)/(2 − √−14) = −(5 − 2√−14)/9.
+- Λ(γ) = ½Cl₂(2γ) = 0.320041443913868, the Ising free energy at the CP angle. Λ(π/2 − γ) = 0.506519826485392.
+- Flavour readings of the corpus (FLV, status there): sin θ₁₂ = (s − p)/(s + p) = 5/9, sin²θ₂₃ = 7/15, tan²θ₁₃ = 25/1109.
+
+## 3. Fields, ideals, points
+
+- K = Q(√−14), d_K = −56, Cl(K) = Z/4 = ⟨[𝔭₃]⟩. Reduced forms: [1, 0, 14], [2, 0, 7], [3, ±2, 5].
+- (2) = 𝔭₂², (7) = 𝔭₇², (3) = 𝔭₃𝔭₃′; (√−14) = 𝔭₂𝔭₇; [𝔭₂] = [𝔭₇] = [𝔭₃]².
+- Elements:
+  - w = 2 + √−14 = 𝔭₂𝔭₃², norm 18. This is the tick element, with arg w = γ.
+  - α = 5 + 2√−14 = 𝔭₃⁴ (norm 81), with w² = −2ᾱ.
+  - 7 + √−14 (norm 63, arg = π/2 − γ).
+  - 1 + √−14 (norm 15 = cosh 2a).
+- Genus field G = Q(√2, √−7). Hilbert class field H = Q[t]/(t⁸ + 4t⁶ + t⁴ − 6t² + 4): dihedral of order 8 over Q, disc 2¹²·7⁴, h(H) = 1 (certified). Two primes each over 2 and 7, with e = f = 2.
+- Points:
+  - observer F = i/√14 (D = −56);
+  - flavour corner P₇ = (1 + i/√7)/4 (Q(√−7)), with d(F, P₇) = a;
+  - third landmark L₃ = i√(3/14) (D = −168).
+
+## 4. The curve E = X₀(14) = 14a1
+
+- [1, 0, 1, 4, −6], j = 9938375/21952, Δ = −2⁶·7³, Tamagawa c₂ = 2, c₇ = 3, modular degree 1.
+- a_p for p = 2, 3, 5, 7, 11, 13: −1, −2, 0, 1, 0, −4. E is nonsplit multiplicative at 2 and split multiplicative at 7.
+- E(Q) = Z/6 = ⟨P⟩: P = (9, 23), 2P = T₃ = (2, 2), 3P = (1, −1) (the 2-torsion point), 4P = (2, −5), 5P = (9, −33). E[3] = ⟨T₃⟩ ⊕ μ₃.
+- Periods: Ω⁺ = ω₁ = 1.981341956066883, ω₂ = 0.990670978033442 − 1.325491239682487i.
+- L-values:
+  - L(E, 1) = 0.330223659344481;
+  - L(E⁽⁻⁵⁶⁾, 1) = 0.708504869723161;
+  - L(E⁽⁸⁾, 1) = 2.101530499476467;
+  - L(E⁽⁻⁷⁾, 1) = 1.001977195769877;
+  - L(E/H, 1) = 2.184397292082662065, isogeny invariant.
+- Over H: E(H)_tors = Z/12 × Z/2. The observer point φ(F) has order 12, and 2φ(F) = φ(0) has order 6.
+
+## 5. The isogeny class over H (the ghost map)
+
+| curve | a-invariants | role | hexagon k | T(Q) | T(H) | Ш_an(H) | ghosts over H |
+|---|---|---|---|---|---|---|---|
+| 14a1 | [1,0,1,4,−6] | the room X₀(14) | 7 (gapless) | 6 | 24 | 1 | none at 2, 3 (T without BSD) |
+| 14a4 | [1,0,1,−1,0] | E″, E″/⟨(0,0)⟩ = 14a1 | 1 (gapless) | 6 | 24 | 1 | — |
+| 14a2 | [1,0,1,−36,−70] | egg E/⟨3P⟩ = X₀(14)/w₂ | −8/7 (μ² = 1/7) | 6 | 12 | 4 | Ш[2] = (Z/2)², coin = [3 + √2] = [2 ∓ √−14] one class; born at H |
+| 14a6 | [1,0,1,−11,12] | E″/⟨2-torsion⟩ | −8 (μ² = 7) | 6 | 12 | 4 | not descended |
+| 14a3 | [1,0,1,−171,−874] | E/⟨2P⟩ | — | 2 | 8 | 9 | Ш[3] = ⟨[1 + √2], [3 + √2]⟩ mod cubes; born in Q(√2) |
+| 14a5 | [1,0,1,−2731,−55146] | E/⟨P⟩ | — | 2 | 4 | 36 | Ш = (Z/2)² × (Z/3)², coin in both; 3-part born in Q(√2), 2-part at H |
+
+- Hexagon dictionary: P_k = (1 + x)(1 + y)(x + y) − kxy. The honeycomb Bloch matrix [[μ, f], [f̄, −μ]], f = 1 + x + y, gives k = E² − μ² − 1; P_k is gapless iff −1 ≤ k ≤ 8.
+- Proven over H for the room: rank E(H) = 0, Ш(E/H)[2^∞] = Ш(E/H)[3^∞] = 0. Open: Ш(E/H)[p] for p ≥ 5 (Ш_an = 1).
+- The room hears the coin at 7. 1 + √2 is a local cube at the places over 2 and not at those over 7.
+
+## 6. The Weber table of the walls (Kronecker limit formula)
+
+- A genus character (d₁, d₂) of D = d₁d₂ hears the wall of d₁ (8 → b, 28 → c, 56 → a) with quantum h(d₁)h(d₂)/w(d₂) · log ε_{d₁}.
+- Each D hears at most one wall. Its 2-adic prime discriminant picks the wall: 8 → b, −4 → c, −8 → a.
+- The finest quantum of every wall is log ε/6, heard through Q(√−3).
+
+| n | D | field | wall, quantum | single-point identity |
+|---|---|---|---|---|
+| pq = 6 | −24 | Q(√−6) | b/6 | f₁(√−6)⁶ = 4 + 2√2 = 2√2·e^b |
+| ps = 14 | −56 | K (the room) | b/2 | \|η(i√14)η(i√(7/2))/η((1 + i√14)/3)²\| = 2^{1/4}e^{−b/2}/√3 |
+| qs = 21 | −84 | Q(√−21) | c/3 | f(√−21)·f(√(−7/3)) = √2·e^{c/3} |
+| pqs = 42 | −168 | Q(√−42) | a/3 | \|η(τ)η(6τ)/(η(2τ)η(3τ))\| = e^{−a/3} at τ = i√(7/6) |
+
+- More level-42 units at −168: √2·e^{a/3} = |η(τ)η(7τ)/(η(2τ)η(14τ))| at τ = i√(3/14) = L₃; √3·e^{a/3} = |η(τ)η(7τ)/(η(3τ)η(21τ))| at τ = i√(2/21).
+- Listeners with |D| ≤ 200: −24 (b/6), −56 (b/2), −84 (c/3), −88 (b/2), −120 (b), −152 (b/2), −168 (a/3), −184 (3b/2).
+
+## 7. The Z/4 family
+
+- Orders Z[√−N] with Pic ≅ Z/4: N = 14, 17, 20, 32, 34, 36, 39, 46, 49, 52, 55, 63, 64, 73, 82, 97, 100, 142, 148, 193. The list is complete, and the largest is 193.
+- Maximal orders: 14, 17, 34, 46, 73, 82, 97, 142, 193.
+- Observers of order 12: N = 14, 20, 36 (the genus-one X₀(N) with torsion Z/6). All three are closed with Ш_an = 1; only 14 is maximal.
+
+## 8. Volumes and the Bloch group of K
+
+- ζ_K(2) = 1.917214575866412.
+- V = 56^{3/2}ζ_K(2)/(4π²) = 20.351340750073476 (the Bianchi volume). V₇ = 7^{3/2}ζ_{Q(√−7)}(2)/(4π²) = 0.888914927816353.
+- S = {2, 3, 7}: the S-unit equation has 19 classes, 6 non-real, odd wedges of rank 3, and every relation has D = 0. The pqs-part of B(K) is torsion.
+- S = {2, 3, 5} and S = {2, 3, 7, 13}: the D-values of the relations generate 6V·Z. The shortest relation found for {2, 3, 5} has 31 members.
+- Λ(γ) = ½D(w/w̄). It has no linear relation with V (PSLQ, 10⁸, 120 digits).
+
+## 9. Checks
+
+- `checks/bod49_family_descent.py` (+ `bod49_lib.gp`): the family up to 200 from newforms; full 2-descent over H; the egg's ghosts.
+- `checks/bod50_descent3_wall_a.py` (+ `bod50_lib.gp`): the 3-descents over H; the 3-ghosts in Q(√2); the finite family; level-42 CM units; d(F, P₇) = a; PSLQ; the Bloch group of K.
+- `checks/bod51_weber_ghosts.py` (+ `bod51_lib.gp`): the Weber table of the walls; the ghosts of E/⟨P⟩ and of the egg.
