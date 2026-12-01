@@ -787,7 +787,7 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 
 ▷ Next from here: (i) the second 2-ghost class of the egg (a unit of H outside the list above); (ii) the hexagon law at levels 20 and 36 (frozen X1, 45%); (iii) a short {2, 3, 5} relation for V, or a proof that none exists below a given length; (iv) Gross points on the definite algebra for p ≥ 5. ◁
 
-**BOD.52 (T; S) Gross points of the room: the algebra switches with χ(σ²); the Gross sums are {2, 3}-numbers; one constant on both algebras; Rogers–Selberg resolves only symmetrically; the second ghost is the half of the 2-prime of Q(√−7).** *(new 12-01; `checks/bod52_gross_rs.py`, 10 checks; frozen before computing: 693da43babf6f8c4)*
+**BOD.52 (T; S) Gross points of the room: the algebra switches with χ(σ²); the Gross sums are {2, 3}-numbers; one constant on both algebras; Rogers–Selberg resolves only symmetrically; the second ghost is the half of the 2-prime of Q(√−7).** *(new 12-01; `checks/bod52_gross_rs.py`, 12 checks; frozen before computing: 693da43babf6f8c4, ebcac8ef14277450)*
 - (T) Root numbers and the algebra. E = 14a1 is nonsplit at 2 and split at 7, and both primes ramify in K. So ε₂(E_K ⊗ χ) = χ(𝔭₂) and ε₇(E_K ⊗ χ) = −χ(𝔭₇), with [𝔭₂] = [𝔭₇] = σ² in Cl(K) = Z/4 = ⟨σ⟩. The definite algebra of the Waldspurger period is therefore:
   - B_{7,∞} (Eichler order of level 2) for χ(σ²) = 1, the trivial and the genus character;
   - B_{2,∞} (Eichler order of level 7) for χ(σ²) = −1, the two quartic characters.
