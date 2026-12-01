@@ -745,7 +745,7 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - the same with π·ln of 2, 3, 7, 1 + √2, 8 + 3√7, 15 + 4√14;
   - with γ ln(7/2) and Catalan's constant;
   - {Λ(π/2 − γ), V, π²}.
-  Its arithmetic is the Bloch-group element of the volume section, not a linear relation.
+  Its arithmetic is a Bloch–Wigner value at a point of K (next bullet), not a linear relation.
 - (T) The CP free energy is a Bloch–Wigner value at the tick element, and the alphabet pqs gives K no volume.
   - e^{2iγ} = w/w̄ with w = 2 + √−14 = 𝔭₂𝔭₃², so Λ(γ) = ½D(w/w̄). As divisors, the odd wedge of [w/w̄] − [w̄/w] is 8(𝔭₃ − 𝔭₃′)∧𝔭₂ + 4(𝔭₃ − 𝔭₃′)∧𝔭₇ − 8𝔭₃∧𝔭₃′. The complementary angle (7 + √−14) has no 𝔭₇-term, so the 7-part cannot cancel inside the PSLQ basis: the negative result was forced.
   - The S-unit equation z + (1 − z) = 1 in K with S = {2, 3, 7} = {p, q, s} has 19 classes under z ↦ 1 − z, 1/z and conjugation. Six are non-real: the CP family Λ(γ), Λ(π/2 − γ) and the w³ family. Their odd wedges have rank 3, and all three relations have D = 0. The pqs-part of the Bloch group of K is torsion and carries no volume.
