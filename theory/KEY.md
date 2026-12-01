@@ -95,6 +95,7 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 - Gross sums (trivial, quartic, genus, quartic′): on B_{7,∞}, −2, 0, 6, 0; on B_{2,∞}, 0, 6(1 + i), 0, 6(1 − i).
 - L(E/K, χ, 1) = (Ω⁺Ω⁻/(4√56))·|P_χ|²/⟨v, v⟩. L(E/K, 1) = 0.2339651, L(E/K, χ_genus, 1) = L(E/K, χ_quartic, 1) = 9·L(E/K, 1), L(E/H, 1) = 3⁶L(E/K, 1)⁴.
 - The 2-ghosts of the egg and of E/⟨P⟩: [1 + √2] = [f₁(√−14)²/√2] and [π], π⁴ + π² + 2 = 0.
+- The observer unit u(F) = √2/f₁(√−14)² (u + 1/u = 1 + √2, −log u(F) = L′(0, χ₄) = 0.6329743192): [u(F)] = [1 + √2] exactly in H*/H*². The half-marks φ(F) + E[2] are visible Kummer classes. Neither is [π].
 
 ## 7. The Z/4 family
 

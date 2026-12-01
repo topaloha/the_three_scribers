@@ -7,7 +7,8 @@
 (3) Rogers-Selberg mod 7 at 35 CM points of D = -56, -84: no single value in the span of the walls, the Weber unit, the cubic units
     of Q(cos 2pi/7) and log 2, 3, 7; the symmetric product ABC = eta(t)eta(7t)^2/eta(2t)^3 resolves at F and at [14,14,5].
 (4) The 2-ghosts of the egg and of E/<P> over H: the coin = the Weber unit f1(sqrt-14)^2/sqrt2, and the half of the 2-prime of Q(sqrt-7).
-Frozen 693da43babf6f8c4. About six minutes."""
+(5) The observer: the half-mark points phi(F) + E[2] are visible; the unit u(F) = sqrt2/f1(sqrt-14)^2 is exactly the coin mod squares; neither is pi.
+Frozen 693da43babf6f8c4 and ebcac8ef14277450. About seven minutes."""
 import cypari2, os, itertools, random, math
 from fractions import Fraction as Fr
 pari = cypari2.Pari(); pari.allocatemem(6 * 10**9); pari.set_real_precision(60)
@@ -160,4 +161,22 @@ for A, B, sel, gim, seed in ((13, 128, 'SQ', 'gQ', 3), (-362, -7, 'SP', 'gP', 5)
 check('the Weber unit u = f1(sqrt-14)^2/sqrt2 (u^4 - 2u^3 + u^2 - 2u + 1 = 0) lies in H with all its conjugates (%d roots), and f1(i sqrt14)^2/sqrt2 is a root' % int(G('#wr')),
       int(G('#wr')) == 4 and float(G('my(u = weber(I*sqrt(14), 1)^2/sqrt(2)); abs(u^4 - 2*u^3 + u^2 - 2*u + 1)')) < 1e-40)
 check('the 2-ghosts of the egg and of E/<P> over H: (Z/2)^2 = <[1 + sqrt2] = [u], [pi]> with pi^4 + pi^2 + 2 = 0, i.e. pi^2 = (-1 + sqrt-7)/2, the prime over 2 of Q(sqrt-7)', res == [1, 1])
+
+print('(5) the observer: half-mark points and the unit u(F) against the second ghost')
+G('cls2(d) = my(f = idealfactor(Hb, d), q = d); for (k = 1, #f~, my(pr = f[k, 1], e = f[k, 2]); if (pr.p != 2 && pr.p != 7, q = q / Mod(nfbasistoalg(Hb, bnfisprincipal(Hb, pr)[2]), Hpol)^e)); ex2(q)')
+G('E14 = ellinit([1,0,1,4,-6]); EH14 = ellinit(E14[1..5], Hf); tg = elltors(EH14); pts = List(); for (i = 0, tg[2][1] - 1, for (j = 0, tg[2][2] - 1, listput(pts, elladd(EH14, ellmul(EH14, tg[3][1], i), ellmul(EH14, tg[3][2], j))))); pts = Vec(pts)')
+G('an14 = ellan(E14, 300); zF = sum(n = 1, 300, an14[n]/n * exp(-2*Pi*n/sqrt(14))); PC = ellztopoint(E14, zF); rts = polroots(Hpol); ev(a, r) = subst(lift(Mod(a, Hpol)), t, r)')
+G('k0 = 0; r0 = 0; for (k = 1, #pts, my(P = pts[k]); if (#P == 2 && !k0, for (m = 1, #rts, if (abs(ev(nfbasistoalg(Hb, P[1]), rts[m]) - PC[1]) < 1e-30, k0 = k; r0 = rts[m]; break)))); PF = pts[k0]')
+G('uK(P) = if (#P == 1, Mod(1, Hpol), my(x = Mod(nfbasistoalg(Hb, P[1]), Hpol)); if (x == 1, Mod(128, Hpol), 4*(x - 1)))')
+G('img = Mat(apply(P -> cls2(uK(P)), pts)); inimg(v) = matrank(concat(img, v)) == matrank(img)')
+G('E2 = select(P -> #P == 1 || ellorder(EH14, P) <= 2, pts); halves = apply(T -> elladd(EH14, PF, T), E2)')
+G('vpi = cls2(pr[1]); vcoin = cls2(1 + r2); s14 = Mod(nfroots(Hf, x^2 + 14)[1], Hpol)')
+hv = [list(map(int, G('my(v = cls2(uK(halves[%d]))); [inimg(v), v == vpi, inimg(v - vpi), cls2(2 - s14) == vcoin + v]' % h))) for h in range(1, 5)]
+check('phi(F) has order 12 in E(H) and 2phi(F) = phi(0) has order 6; the four half-marks phi(F) + E[2] have visible Kummer classes (rank 2 image of E(H)), never [pi]; [2 - sqrt-14] = [1 + sqrt2][u_K] for exactly two of them',
+      int(G('ellorder(EH14, PF)')) == 12 and int(G('ellorder(EH14, ellmul(EH14, PF, 2))')) == 6 and int(G('matrank(img)')) == 2
+      and all(v[0] == 1 and v[1] == 0 and v[2] == 0 for v in hv) and sum(v[3] for v in hv) == 2)
+G('uF = 0; foreach(nfroots(Hf, x^4 - 2*x^3 + x^2 - 2*x + 1), r, if (abs(ev(r, r0) - sqrt(2)/weber(I*sqrt(14), 1)^2) < 1e-30, uF = Mod(r, Hpol)))')
+check('the observer unit u(F) = sqrt2/f1(sqrt-14)^2 (u + 1/u = 1 + sqrt2, -log u = L\'(0, chi_4) = 0.6329743...) lies in H, and [u(F)] = [1 + sqrt2] exactly in H*/H*^2: the observer unit is the coin; it is not [pi], even modulo the visible image',
+      int(G('uF != 0')) and float(G('my(w = sqrt(2)/weber(I*sqrt(14), 1)^2); abs(w + 1/w - 1 - sqrt(2)) + abs(-log(w) - 0.63297431920094)')) < 1e-12
+      and int(G('cls2(uF) == vcoin')) and not int(G('inimg(cls2(uF) - vpi)')))
 print('%d/%d checks passed' % (sum(ok), len(ok)))
