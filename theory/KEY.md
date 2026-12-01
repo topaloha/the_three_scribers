@@ -87,6 +87,15 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 - The triple point Q(√−462) (D = −1848 = 8·(−231)) hears only b, with quantum 6b = h(−231)/2·b.
 - Listeners with |D| ≤ 200: −24 (b/6), −56 (b/2), −84 (c/3), −88 (b/2), −120 (b), −152 (b/2), −168 (a/3), −184 (3b/2).
 
+## 6a. Gross points of 14a1/K (BOD.52)
+
+- Root numbers: ε₂(E_K ⊗ χ) = χ(𝔭₂), ε₇ = −χ(𝔭₇). B_{7,∞} with Eichler level 2 for χ(σ²) = 1, B_{2,∞} with Eichler level 7 for χ(σ²) = −1.
+- B_{7,∞}: maximal order Z⟨1, i, (1 + j)/2, (i + k)/2⟩ (i² = −1, j² = −7). Eichler level 2: two classes, weights (1, 2), Gross points (1, 2, 1, 2).
+- B_{2,∞}: Hurwitz order. Eichler level 7: two classes, weights (3, 3), Gross points (1, 1, 2, 2).
+- Gross sums (trivial, quartic, genus, quartic′): on B_{7,∞}, −2, 0, 6, 0; on B_{2,∞}, 0, 6(1 + i), 0, 6(1 − i).
+- L(E/K, χ, 1) = (Ω⁺Ω⁻/(4√56))·|P_χ|²/⟨v, v⟩. L(E/K, 1) = 0.2339651, L(E/K, χ_genus, 1) = L(E/K, χ_quartic, 1) = 9·L(E/K, 1), L(E/H, 1) = 3⁶L(E/K, 1)⁴.
+- The 2-ghosts of the egg and of E/⟨P⟩: [1 + √2] = [f₁(√−14)²/√2] and [π], π⁴ + π² + 2 = 0.
+
 ## 7. The Z/4 family
 
 - Orders Z[√−N] with Pic ≅ Z/4: N = 14, 17, 20, 32, 34, 36, 39, 46, 49, 52, 55, 63, 64, 73, 82, 97, 100, 142, 148, 193. The list is complete, and the largest is 193.
@@ -106,3 +115,4 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 - `checks/bod49_family_descent.py` (+ `bod49_lib.gp`): the family up to 200 from newforms; full 2-descent over H; the egg's ghosts.
 - `checks/bod50_descent3_wall_a.py` (+ `bod50_lib.gp`): the 3-descents over H; the 3-ghosts in Q(√2); the finite family; level-42 CM units; d(F, P₇) = a; PSLQ; the Bloch group of K.
 - `checks/bod51_weber_ghosts.py` (+ `bod51_lib.gp`): the Weber table of the walls; the ghosts of E/⟨P⟩ and of the egg.
+- `checks/bod52_gross_rs.py`: Gross points on both definite algebras; Rogers–Selberg mod 7 at CM points; the two 2-ghosts.

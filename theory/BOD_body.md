@@ -786,3 +786,21 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 - (S) Listening is exclusive and 2-adic: the three walls sit on the three 2-adic prime discriminants 8, −4, −8. The finest hearing of every wall goes through the hexagonal field Q(√−3) with w = 6. The l_min = a/3 of BOD.50 is the a-row of this table.
 
 ▷ Next from here: (i) the second 2-ghost class of the egg (a unit of H outside the list above); (ii) the hexagon law at levels 20 and 36 (frozen X1, 45%); (iii) a short {2, 3, 5} relation for V, or a proof that none exists below a given length; (iv) Gross points on the definite algebra for p ≥ 5. ◁
+
+**BOD.52 (T; S) Gross points of the room: the algebra switches with χ(σ²); the Gross sums are {2, 3}-numbers; one constant on both algebras; Rogers–Selberg resolves only symmetrically; the second ghost is the half of the 2-prime of Q(√−7).** *(new 12-01; `checks/bod52_gross_rs.py`, 10 checks; frozen before computing: 693da43babf6f8c4)*
+- (T) Root numbers and the algebra. E = 14a1 is nonsplit at 2 and split at 7, and both primes ramify in K. So ε₂(E_K ⊗ χ) = χ(𝔭₂) and ε₇(E_K ⊗ χ) = −χ(𝔭₇), with [𝔭₂] = [𝔭₇] = σ² in Cl(K) = Z/4 = ⟨σ⟩. The definite algebra of the Waldspurger period is therefore:
+  - B_{7,∞} (Eichler order of level 2) for χ(σ²) = 1, the trivial and the genus character;
+  - B_{2,∞} (Eichler order of level 7) for χ(σ²) = −1, the two quartic characters.
+- (T) Both Eichler orders have reduced discriminant 14 and two classes: weights (1, 2) in B_{7,∞} (|R^×| = 2, 4) and (3, 3) in B_{2,∞} (|R^×| = 6, 6). Take v = e₁ − e₂ (orthogonal to the Eisenstein vector), the optimal embedding √−14 ↦ μ, and the left ideals R·μ(𝔞) for 𝔞 = (1), 𝔭₃, 𝔭₂, 𝔭₃′. The Gross points of σ⁰, …, σ³ fall in the classes (1, 2, 1, 2) on B_{7,∞} and (1, 1, 2, 2) on B_{2,∞}.
+- (T) The Gross sums P_χ = Σ χ(σ^k)⟨x_k, v⟩:
+  - on B_{7,∞}: trivial −2, genus 6, quartic 0;
+  - on B_{2,∞}: trivial 0, genus 0, quartic 6(1 ± i).
+  Each character's sum vanishes identically on the wrong algebra (the Tunnell–Saito dichotomy, seen numerically). The norms 4 = 2², 36 = 2²3², 72 = 2³3² contain only the primes 2 and 3.
+- (T) One constant for both algebras. L(E/K, χ, 1) = (Ω⁺Ω⁻/(4√56))·|P_χ|²/⟨v, v⟩ for all four χ, with Ω⁻ = 2|Im ω₂| and ⟨v, v⟩ = 3, 6. Hence L(E/K, χ_genus, 1) = L(E/K, χ_quartic, 1) = 9·L(E/K, 1) and L(E/H, 1) = 3⁶·L(E/K, 1)⁴.
+- (T, negative) Rogers–Selberg mod 7, with A, B, C = η_{7,3}, η_{7,2}, η_{7,1} times η(7τ)/η(2τ) (the q-normalised product sides).
+  - At 35 CM points of D = −56 and −84, no single value lies in the span of b, c, a, log f₁(√−14), the cubic units log|2cos(2π/7)|, log|2cos(4π/7)| and log 2, 3, 7 (130 digits, coefficients up to 10⁷). They live in the ray class field of conductor 7.
+  - The symmetric product ABC = η(τ)η(7τ)²/η(2τ)³, in which the cubic characters cancel, resolves only at two points. At the observer F: |ABC(F)| = 2/(√7·f₁(√−14)), the Weber unit and not b. At [14, 14, 5] (D = −84): log|ABC| = c/2 − ½ log(2 + √3) − ⅛ log((5 + √21)/2) + ¾ log 2 − ½ log 7.
+- (T) The two 2-ghosts. The Weber unit u = f₁(√−14)²/√2 (u⁴ − 2u³ + u² − 2u + 1 = 0) lies in H with its three conjugates. On the egg and on E/⟨P⟩ it is a ghost in the same class as the coin. The second ghost class is [π] with π⁴ + π² + 2 = 0, so π² = (−1 + √−7)/2, the prime over 2 of Q(√−7). Hence Ш(egg/H)[φ̂] ≅ Ш(E/⟨P⟩/H)[φ] ≅ (Z/2)² = ⟨[1 + √2] = [u], [π]⟩.
+- (S) The ghosts of the room's 2-quotients are the observer's own class invariant (equal to the coin) and the half of the 2-prime of the flavour field Q(√−7). These are the two quadratic pieces of the genus field G = Q(√2, √−7), each taken where it becomes a ghost in H.
+
+▷ Next from here: (i) p ≥ 5. The Gross sums are p-units for every p ≥ 5, but turning this into Sel_p(E/K)^χ = 0 needs a bipartite Euler system theorem that allows 2 and 7 to ramify in K; p = 5 and 11 are supersingular (a₅ = a₁₁ = 0), and p = 7 is multiplicative. (ii) The Rogers–Selberg values through the Stickelberger elements of the ray class field of conductor 7. (iii) The hexagon law at levels 20 and 36 (X1). ◁
