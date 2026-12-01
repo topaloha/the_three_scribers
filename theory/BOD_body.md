@@ -718,3 +718,30 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 - Not covered here: Ш(E/H)[p^∞] for odd p. p = 3 is the second Eisenstein prime (E(Q)[3] = Z/3), and a 3-isogeny descent over H decides it.
 
 ▷ Next from here: (i) the 3-isogeny descent over H (S-units mod cubes on the μ₃ side, cubic ray classes on the Z/3 side); (ii) the family to N ≤ 1000 with `ratcurves(N)`, frozen before running; (iii) the second generator of Ш(X₀(14)/w₂ / H)[φ̂]. ◁
+
+**BOD.50 (T; S) The world over H has no 2- or 3-ghosts; the Z/4 family is finite; the wall a is a CM unit in thirds; the observer stands at distance a from the flavour corner.** *(new 12-01; `checks/bod50_descent3_wall_a.py` with `checks/bod50_lib.gp`, 10 checks; frozen before computing: 5be7e869d1db6a1e)*
+- (T) Ш(14a1/H)[3^∞] = 0. Over Q, E[3] = ⟨T₃⟩ ⊕ μ₃ with T₃ = (2, 2) = 2P, the 3-part of the cuspidal group, so 14a1 has two 3-isogenies. The local Kummer images over H come from the Tate curves at the multiplicative primes: trivial when the kernel point lies in the identity component, everything when it lies on the node. At 3 they are the units mod cubes.
+  - Along ψ: E → E₃ = E/⟨T₃⟩ = [1, 0, 1, −171, −874], T₃ lies in the identity component at 2 and on the node at 7. Then |S^ψ̂(E₃/H)| = 27, and Cassels' product formula gives |S^ψ(E/H)| = 27·3·3⁻⁴·∏c(E₃)/c(E) = 1. Hence Ш(E/H)[ψ] = 0 and Ш(E₃/H)[ψ̂] ≅ (Z/3)² (Ш_an(E₃/H) = 9). This side alone only bounds |Ш(E/H)[3]| ≤ 9.
+  - Along χ: E → E″ = [1, 0, 1, −1, 0], with ker χ = μ₃ and E″/⟨(0, 0)⟩ = 14a1, the point (0, 0) lies in the identity component at 2 and 7. Then |S^χ(E/H)| = 1 and |S^χ̂(E″/H)| = 3, the minimum. Hence Ш(E/H)[χ] = Ш(E″/H)[χ̂] = 0, and χ_* embeds Ш(E/H)[3] into Ш(E″/H)[χ̂] = 0.
+  - With BOD.49, rank E(H) = 0 and Ш(E/H)[2^∞] = Ш(E/H)[3^∞] = 0 hold without BSD. For p ≥ 5, E[p] is irreducible and no isogeny descent exists; Ш(E/H)[p] = 0 there rests on Ш_an = 1.
+  - The quotients by the parts of the cuspidal group carry the ghosts over H. X₀(14)/w₂ = E/⟨3P⟩ has |T| = 12 and Ш ⊇ (Z/2)²; E/⟨2P⟩ has |T| = 8 and Ш ⊇ (Z/3)².
+- (T) The family is finite. The orders Z[√−N] with Pic ≅ Z/4 and N ≤ 1000 are 20 levels, all ≤ 193: 14, 17, 20, 32, 34, 36, 39, 46, 49, 52, 55, 63, 64, 73, 82, 97, 100, 142, 148, 193. The maximal orders among them are the nine of BOD.49, so BOD.49 is the whole maximal family.
+  - Order-12 observers occur at 14, 20 and 36 only, the three genus-one levels with E(Q)_tors = Z/6. At all three the world over the ring class field is closed with Ш_an = 1, with E(H_O)_tors = Z/12 × Z/2, Z/12 × Z/2 and Z/12 × Z/4.
+  - Only 14 has a maximal order (an unramified class-field tower, a squarefree level), and only at 14 is the dihedral channel pure torsion (BOD.48: 20 and 36 carry Tamagawa factors 1/3 and 1/12).
+- (T) The wall a as a CM unit. Take all weight-0 eta quotients of level 42 at the CM points of discriminant −56 (i√14, i/√14, i√(7/2), i√(2/7)), −168 (the eight ambiguous representatives) and −616 (the four ambiguous ones), and keep those whose logarithm lies in Q·a + Q ln 2 + Q ln 3 + Q ln 7. Among these, a occurs only at −168, with smallest quantum exactly a/3:
+  - e^{−a/3} = |η(τ)η(6τ)/(η(2τ)η(3τ))| at τ = i√(7/6) and at τ = i/√42;
+  - √2·e^{a/3} = |η(τ)η(7τ)/(η(2τ)η(14τ))| at τ = i√(3/14), a unit of the room's own level at the body's third landmark L₃ (OBS);
+  - √3·e^{a/3} = |η(τ)η(7τ)/(η(3τ)η(21τ))| at τ = i√(2/21).
+  The three points are i√(ℓ₃/(ℓ₁ℓ₂)) for the three splittings of pqs = 42 into a pair and a single prime, each taken at the level of the pair. At the observer F the same quotients carry the coin b, in halves. The factor 1/3 = L(0, χ₋₃) is the weight with which the Kronecker limit formula of Q(√−42) hears Q(√14).
+- (T) d(F, P₇) = arccosh(2√2) = ln(√8 + √7) = a for F = i/√14 and P₇ = (1 + i/√7)/4: the observer's distance to the flavour corner is the wall a.
+- (T) Λ(γ) = ½Cl₂(2γ) has no integer relation with coefficients ≤ 10⁸ (120 digits) in any of five bases:
+  - {Λ(π/2 − γ), Cl₂(2 gd a), ζ_K(2)/π², ln(1 + √2), ln(8 + 3√7)};
+  - the weight-two set {Λ(π/2 − γ), Cl₂(2 gd a), Cl₂(π − 2 gd a), V, V₇, π²};
+  - the same with π·ln of 2, 3, 7, 1 + √2, 8 + 3√7, 15 + 4√14;
+  - with γ ln(7/2) and Catalan's constant;
+  - {Λ(π/2 − γ), V, π²}.
+  Its arithmetic is the Bloch-group element of the volume section, not a linear relation.
+- (S) Recognition. The observer's own field (discriminant −56) does not see its distance to the flavour corner; the field of the triple pqs sees it in thirds. The smallest recognisable piece is a/3, and recognising takes q = 3 of them. The 3 is L(0, χ₋₃), the same q that closes the 3-descent on the μ₃ side.
+- (S) Why 14 from inside: order 12 together with a closed, ghost-free world selects {14, 20, 36}; the maximal order (the Hilbert class field, an unramified tower) selects 14.
+
+▷ Next from here: (i) Ш(E/H)[p] for p ≥ 5, an Euler-system statement rather than a descent; (ii) the ghost classes of E/⟨2P⟩ over H, the 3-analogue of [1 + √2] = [2 ∓ √−14]; (iii) maximality as the observer's requirement, tested on 20 and 36, where the ramified ρ brings Tamagawa and period factors. ◁

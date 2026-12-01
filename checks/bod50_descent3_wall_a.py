@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""BOD.50: Sha(14a1/H)[3] = 0 by two 3-isogeny descents; the Z/4 family is finite; the wall a as a CM unit in thirds; d(F, P7) = a; PSLQ for Lambda(gamma).
+(1) E[3] = <T3> + mu3 for 14a1. Along psi: E -> E3 = E/<T3>: |S^psihat(E3/H)| = 27, |S^psi(E/H)| = 1 (Cassels), Sha(E3/H)[psihat] = (Z/3)^2.
+    Along chi: E -> E'' = [1,0,1,-1,0] (kernel mu3): |S^chi(E/H)| = 1, |S^chihat(E''/H)| = 3, so Sha(E/H)[3] = 0.
+    Local Kummer images: Tate curves at the multiplicative primes (identity component: trivial; node: everything), units mod cubes at 3.
+(2) Orders Z[sqrt-N] with Pic = Z/4, N <= 1000: 20 levels, all <= 193; order-12 observers at 14, 20, 36, each with a closed world over the
+    ring class field and Sha_an = 1; only 14 is a maximal order.
+(3) Level-42 eta quotients at CM points of discriminants -56, -168, -616: the wall a only at -168, quantum a/3.
+(4) d(F, P7) = a.  (5) PSLQ: no relation for Lambda(gamma) with coefficients <= 10^8 at 120 digits in five bases.
+Frozen 5be7e869d1db6a1e. About three minutes."""
+import cypari2, os, itertools
+from fractions import Fraction as Fr
+pari = cypari2.Pari(); pari.allocatemem(5 * 10**9); pari.set_real_precision(50)
+G = lambda s: pari(s)
+here = os.path.dirname(os.path.abspath(__file__))
+G('read("%s")' % os.path.join(here, 'bod49_lib.gp')); G('read("%s")' % os.path.join(here, 'bod50_lib.gp'))
+ok = []
+def check(name, cond):
+    ok.append(bool(cond)); print('  [%s] %s' % ('ok' if cond else 'FAIL', name), flush=True)
+
+G('Hpol = t^8 + 4*t^6 + t^4 - 6*t^2 + 4; Hb = bnfinit(Hpol, 1); Hf = nfinit(Hpol)')
+def descent3(coeffs):
+    """C with rational 3-torsion T: returns |S^psihat(C/<T> -> C)| (Kummer on C(H)), |S^psi(C -> C/<T>)| (Cassels), cases, quotient curve."""
+    G('C = ellinit(%s); P = elltors(C)[3][1]; T = ellmul(C, P, elltors(C)[1]/3)' % coeffs)
+    cases = {p: ('B' if int(G('onnode(C, T, %d)' % p)) else 'A') for p in (2, 7)}
+    G('iso = ellisogeny(C, T); mm = ellminimalmodel(ellinit(iso[1]), &chg); C3 = ellinit(mm)')
+    G('CH = ellinit(C[1..5], Hf); C3H = ellinit(C3[1..5], Hf)')
+    SB = [p for p in (2, 7) if cases[p] == 'B']; SA = [p for p in (2, 7) if cases[p] == 'A']
+    G('SB = %s; SA = %s' % ('concat([' + ', '.join('idealprimedec(Hb, %d)' % p for p in SB) + '])' if SB else '[]',
+                             'concat([' + ', '.join('idealprimedec(Hb, %d)' % p for p in SA) + '])' if SA else '[]'))
+    G('gens = concat(Hb.fu, if (#SB, bnfsunit(Hb, SB)[1], [])); gens = apply(g -> Mod(nfbasistoalg(Hb, g), Hpol), gens)')
+    n = int(G('#gens')); nA = int(G('#SA'))
+    sel = sum(1 for e in itertools.product(range(3), repeat=n)
+              if all(int(G('islcube(Hb, SA[%d], prod(i = 1, %d, gens[i]^%s[i]))' % (j + 1, n, list(e)))) for j in range(nA)))
+    loc = Fr(1)
+    for p in (2, 7):
+        for x, y in zip(G('tamat(C3H, %d)' % p), G('tamat(CH, %d)' % p)): loc *= Fr(int(x), int(y))
+    u = Fr(str(G('chg[1]')))
+    selpsi = Fr(sel) * 3 * Fr(1, 81) * loc
+    return sel, selpsi, cases, list(map(int, G('C3[1..5]'))), u
+
+print('(1) the 3-part of Sha(14a1/H)')
+check('14a1 has two 3-isogenies (E[3] = Z/3 + mu3): to [1,0,1,-171,-874] and [1,0,1,-1,0]; T3 = 2P = (2, 2)',
+      int(G('#ellisomat(ellinit([1,0,1,4,-6]), 3)[1]')) == 3 and G('ellmul(ellinit([1,0,1,4,-6]), [9, 23], 2)') == G('[2, 2]'))
+s1, p1, c1, q1, u1 = descent3('[1,0,1,4,-6]')
+check('along psi: T3 in the identity component at 2, on the node at 7; E/<T3> = [1,0,1,-171,-874]; |S^psihat(E3/H)| = 27, |S^psi(E/H)| = 1',
+      c1 == {2: 'A', 7: 'B'} and q1 == [1, 0, 1, -171, -874] and s1 == 27 and p1 == 1 and u1 == 1)
+s2, p2, c2, q2, u2 = descent3('[1,0,1,-1,0]')
+check('along chi (through E\'\' = [1,0,1,-1,0], E\'\'/<(0,0)> = 14a1): |S^chi(E/H)| = 1, |S^chihat(E\'\'/H)| = 3: minimal, so Sha(E/H)[3] = 0',
+      q2 == [1, 0, 1, 4, -6] and c2 == {2: 'A', 7: 'A'} and s2 == 1 and p2 == 3)
+G('LH = 2.1843972920826620651304566145921542838')
+check('Sha_an over H: 9 for E/<T3>, 1 for E\'\' and for 14a1; |T| over H: 8, 24, 24',
+      [round(float(G('LH / ellbsd(ellinit(%s, Hf))' % c))) for c in ('[1,0,1,-171,-874]', '[1,0,1,-1,0]', '[1,0,1,4,-6]')] == [9, 1, 1]
+      and [int(G('elltors(ellinit(%s, Hf))[1]' % c)) for c in ('[1,0,1,-171,-874]', '[1,0,1,-1,0]', '[1,0,1,4,-6]')] == [8, 24, 24])
+
+print('(2) the family is finite')
+fam = [int(n) for n in G('select(N -> quadclassunit(-4*N).cyc == [4], [1..1000])')]
+check('orders Z[sqrt-N] with Pic = Z/4 for N <= 1000: 20 levels, all <= 193; the maximal ones are 14, 17, 34, 46, 73, 82, 97, 142, 193',
+      fam == [14, 17, 20, 32, 34, 36, 39, 46, 49, 52, 55, 63, 64, 73, 82, 97, 100, 142, 148, 193]
+      and [n for n in fam if int(G('issquarefree(%d)' % n)) and n % 4 in (1, 2)] == [14, 17, 34, 46, 73, 82, 97, 142, 193])
+G('tamH(EL) = my(nf = EL.nf, N = ellglobalred(EL)[1], fa = idealfactor(nf, N)); prod(j = 1, #fa~, elllocalred(EL, fa[j, 1])[4])')
+orders, clocks = {}, {}
+nonmax = {20: None, 32: None, 36: [[0, 0, 0, 0, 1]], 39: None, 49: None, 52: None, 55: None, 63: None, 64: None, 100: None, 148: None}
+for N, fallback in nonmax.items():
+    try:
+        curves = [list(map(int, r[0][:5])) for r in G('ratcurves(%d)' % N)]
+    except Exception:
+        curves = fallback
+    for c in curves:
+        G('E = ellinit(%s)' % c)
+        if int(G('ellanalyticrank(E)[1]')): continue
+        G('an = ellan(E, 4000); zF = sum(n = 1, 4000, an[n]/n * exp(-2*Pi*n/sqrt(%d))); z0 = lfun(E, 1)' % N)
+        oF = int(G('ordz(E, zF)')); orders[N] = oF
+        if oF == 12:
+            G('Hp = polredabs(polcompositum(y^2 + %d, subst(polclass(-4*%d), x, y))[1]); HO = nfinit(Hp); EH = ellinit(E[1..5], HO)' % (N, N))
+            G('S2 = nfsubfields(HO, 2); dq = vector(#S2, j, coredisc(poldisc(S2[j][1]))); LG = lfun(E, 1) * prod(j = 1, #dq, lfun(ellinit(elltwist(E, dq[j])), 1))')
+            G('S4 = nfsubfields(HO, 4); Lp = 0; for (j = 1, #S4, my(f = S4[j][1], nf = nfinit(f), s2 = nfsubfields(nf, 2)); if (#s2 == 1 && #nfgaloisconj(nf) == 2, Lp = polredabs(f); break))')
+            G('dk = coredisc(poldisc(nfsubfields(nfinit(Lp), 2)[1][1])); Lr = lfun(lfundiv(lfuncreate(ellinit(E[1..5], nfinit(Lp))), lfunmul(lfuncreate(E), lfuncreate(ellinit(elltwist(E, dk))))), 1)')
+            clocks[N] = (abs(float(G('LG'))) > 1e-20 and abs(float(G('Lr'))) > 1e-20, round(float(G('LG * Lr^2 / ellbsd(EH)'))), list(map(int, G('elltors(EH)[2]'))))
+print('   non-maximal levels, observer orders:', orders, '; order-12 clocks:', clocks, flush=True)
+check('among the 11 non-maximal levels the order-12 observers are at 20 and 36, both closed over the ring class field with Sha_an = 1 (torsion [12,2], [12,4])',
+      [N for N in orders if orders[N] == 12] == [20, 36] and clocks == {20: (True, 1, [12, 2]), 36: (True, 1, [12, 4])})
+
+print('(3) the wall a as a CM unit of level 42')
+G('a = asinh(sqrt(7)); b = log(1 + sqrt(2)); lc = log(8 + 3*sqrt(7))')
+pari.set_real_precision(110)
+G('a = asinh(sqrt(7)); b = log(1 + sqrt(2)); lc = log(8 + 3*sqrt(7))')
+pts = {'-56': ['I*sqrt(14)', 'I/sqrt(14)', 'I*sqrt(7/2)', 'I*sqrt(2/7)'],
+       '-168': ['I*sqrt(42)', 'I/sqrt(42)', 'I*sqrt(7/6)', 'I*sqrt(6/7)', 'I*sqrt(14/3)', 'I*sqrt(3/14)', 'I*sqrt(21/2)', 'I*sqrt(2/21)'],
+       '-616': ['I*sqrt(154)', 'I*sqrt(77/2)', 'I*sqrt(22/7)', 'I*sqrt(14/11)']}
+quanta = {}
+for D, ts in pts.items():
+    for t in ts:
+        G('L = etav(%s); u = vector(7, j, L[j + 1] - L[1]); X = concat(u, [a, b, lc, log(2), log(3), log(7)]); Rel = rels(X, 95)' % t)
+        quanta[t] = str(G('aquant(Rel, 8, [9, 10])[2]'))
+print('   a-quantum per point:', quanta, flush=True)
+check('a never appears at discriminant -56 or at the -616 points; at -168 it appears with quantum exactly 1/3 at i sqrt(7/6), i/sqrt42, i sqrt(3/14), i sqrt(2/21) and nowhere else',
+      all(quanta[t] == '0' for t in pts['-56'] + pts['-616'])
+      and {t for t in pts['-168'] if quanta[t] != '0'} == {'I*sqrt(7/6)', 'I/sqrt(42)', 'I*sqrt(3/14)', 'I*sqrt(2/21)'} and all(quanta[t] == '1/3' for t in ('I*sqrt(7/6)', 'I/sqrt(42)', 'I*sqrt(3/14)', 'I*sqrt(2/21)')))
+G('eq(r, tau) = my(L = etav(tau)); sum(j = 1, 8, r[j]*L[j])')
+check('e^(-a/3) = |eta(t)eta(6t)/(eta(2t)eta(3t))| at i sqrt(7/6); sqrt2 e^(a/3) = |eta(t)eta(7t)/(eta(2t)eta(14t))| at i sqrt(3/14); sqrt3 e^(a/3) = |eta(t)eta(7t)/(eta(3t)eta(21t))| at i sqrt(2/21)',
+      float(G('abs(eq([1,-1,-1,1,0,0,0,0], I*sqrt(7/6)) + a/3)')) < 1e-90 and float(G('abs(eq([1,-1,0,0,1,-1,0,0], I*sqrt(3/14)) - a/3 - log(2)/2)')) < 1e-90
+      and float(G('abs(eq([1,0,-1,0,1,0,-1,0], I*sqrt(2/21)) - a/3 - log(3)/2)')) < 1e-90)
+
+print('(4) the observer and the flavour corner')
+check('d(F, P7) = arccosh(2 sqrt2) = ln(sqrt8 + sqrt7) = a for F = i/sqrt14, P7 = (1 + i/sqrt7)/4',
+      float(G('my(F = I/sqrt(14), P = (1 + I/sqrt(7))/4); abs(acosh(1 + abs(F - P)^2/(2*imag(F)*imag(P))) - a)')) < 1e-90)
+
+print('(5) PSLQ for Lambda(gamma)')
+import mpmath as mp
+mp.mp.dps = 135
+from sympy import jacobi_symbol
+def kron(D, n):
+    r = 1
+    while n % 2 == 0:
+        n //= 2
+        if D % 2 == 0: return 0
+        r *= 1 if D % 8 in (1, 7) else -1
+    return r * (jacobi_symbol(D % n, n) if n > 1 else 1)
+L2 = lambda D: sum(kron(D, k) * mp.zeta(2, mp.mpf(k) / abs(D)) for k in range(1, abs(D) + 1)) / D**2
+pi = mp.pi; gam = mp.atan(mp.sqrt(mp.mpf(7) / 2)); gda = mp.atan(mp.sqrt(7)); Cl2 = lambda x: mp.clsin(2, x)
+zK = mp.zeta(2) * L2(-56); V = mp.mpf(56)**1.5 * zK / (4 * pi**2); V7 = mp.mpf(7)**1.5 * mp.zeta(2) * L2(-7) / (4 * pi**2)
+lb, lc = mp.log(1 + mp.sqrt(2)), mp.log(8 + 3 * mp.sqrt(7)); Lg, Lg2 = Cl2(2 * gam) / 2, Cl2(pi - 2 * gam) / 2
+bases = [[Lg, Lg2, Cl2(2 * gda), zK / pi**2, lb, lc], [Lg, Lg2, Cl2(2 * gda), Cl2(pi - 2 * gda), V, V7, pi**2],
+         [Lg, Lg2, Cl2(2 * gda), Cl2(pi - 2 * gda), V, V7, pi**2, pi * lb, pi * lc, pi * mp.log(2), pi * mp.log(7), pi * mp.log(3), pi * mp.log(15 + 4 * mp.sqrt(14))],
+         [Lg, Lg2, gam * mp.log(mp.mpf(7) / 2), V, V7, pi**2, mp.catalan, pi * mp.log(2), pi * mp.log(7)], [Lg, Lg2, V, pi**2]]
+mp.mp.dps = 125
+res = [mp.pslq(x, tol=mp.mpf(10)**-118, maxcoeff=10**8, maxsteps=2 * 10**6) for x in bases]
+check('no integer relation with max |coefficient| <= 10^8 at 120 digits in any of the five bases (user basis, weight-2 Bloch, with pi*logs, Ising pieces, the room)', all(r is None for r in res))
+
+print('%d/%d checks passed' % (sum(ok), len(ok)))
