@@ -741,6 +741,13 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - with γ ln(7/2) and Catalan's constant;
   - {Λ(π/2 − γ), V, π²}.
   Its arithmetic is the Bloch-group element of the volume section, not a linear relation.
+- (T, analytic Ш) The ghost map of the class 14a over H, with the lattice models of the hexagon family P_k = (1 + x)(1 + y)(x + y) − kxy:
+  - k = 7, X₀(14) (honeycomb Fermi curve): |T| = 24, Ш_an = 1.
+  - k = 1, [1, 0, 1, −1, 0]: |T| = 24, Ш_an = 1.
+  - k = −8/7, the egg X₀(14)/w₂ (graphene, μ² = 1/7): |T| = 12, Ш_an = 4.
+  - k = −8, [1, 0, 1, −11, 12] (massive graphene, μ² = 7): |T| = 12, Ш_an = 4.
+  - Outside the hexagon: E/⟨2P⟩ = [1, 0, 1, −171, −874] with |T| = 8, Ш_an = 9, and [1, 0, 1, −2731, −55146] with |T| = 4, Ш_an = 36.
+  The two gapless members are ghost-free and the two gapped ones, a Kramers–Wannier pair μ² = 7^{±1}, carry the 2-ghosts. For the egg this is proven (BOD.49).
 - (S) Recognition. The observer's own field (discriminant −56) does not see its distance to the flavour corner; the field of the triple pqs sees it in thirds. The smallest recognisable piece is a/3, and recognising takes q = 3 of them. The 3 is L(0, χ₋₃), the same q that closes the 3-descent on the μ₃ side.
 - (S) Why 14 from inside: order 12 together with a closed, ghost-free world selects {14, 20, 36}; the maximal order (the Hilbert class field, an unramified tower) selects 14.
 
