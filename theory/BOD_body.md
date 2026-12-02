@@ -921,3 +921,29 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - No computation links the formula to the silence of b.
 
 ▷ Next from here: (i) the sign of the 3-part pairing ⟨coin, 3 + √2⟩ ∈ {1/3, 2/3}, an explicit Cassels–Tate computation on 3-coverings and the only place where an orientation lives; (ii) the theta group of the egg's 2-coverings over H (Q₈ or D₄: the Arf invariant of the quadratic refinement); (iii) the Picard–Fuchs equation of the density of states, with the van Hove and band-edge levels k = 0, −1, 8 as its singular fibres; (iv) a formula for (M_P/m_p)² with the factor 0.995144, only after its form is frozen. ◁
+
+**BOD.56 (T; S) The monodromy of the hexagon family is Γ₁(6): the four singular fibres are the four cusps of X₀(6), k = 8η(2τ)⁹η(3τ)³/(η(τ)⁹η(6τ)³) with j(E_k) = j(τ), and the density of states is a weight-1 form, f(τ)/(4√3π); the monodromy is torsion-free, so it carries no Q₈ and no square root of −I.** *(new 12-02; `checks/bod56_monodromy_level6.py`, 8 checks; frozen before computing: a765da6ecb757ecb)*
+- (T) The family. P_k = (1 + x)(1 + y)(x + y) − kxy is Beauville's Γ₁(6) pencil (x + y)(y + z)(z + x) + t·xyz with t = −k.
+  - Weierstrass model: [2 − k, −3, −2, 3, −1], with Δ = k³(k + 1)²(k − 8) and j = (k − 2)³(k³ − 6k² − 12k − 8)³/(k³(k − 8)(k + 1)²).
+  - Fibres: I₃ at k = 0 (the three van Hove points), I₂ at k = −1 (the two Dirac points), I₁ at k = 8 (the band top Γ), I₆ at k = ∞.
+- (T) Monodromy, by continuation of the period lattice from k₀ = 3 + 2.5i.
+  - M₋₁ = [7, 18; −2, −5], M₀ = [7, 12; −3, −5], M₈ = [1, 0; −1, 1], and M₋₁M₀M₈ = [1, −6; 0, 1] (the loop around all of them).
+  - All four are parabolic, with widths 2, 3, 1, 6.
+  - All fix the order-6 vector (1, 0) mod 6, and the image mod 6 has order 6. The group is therefore a conjugate of Γ₁(6): the widths sum to 12, the projective index; −I is not in it; projectively it is Γ₀(6) = ±Γ₁(6).
+  - The group is torsion-free. The loop around k = 0 has infinite order and M₀² ≠ −I.
+  - Modulo 4 the image has order 16, with 7 involutions, 8 elements of order 4, centre (Z/2)² and no Q₈; M₀ mod 4 has order 4 and squares to the central [1, 0; 2, 1], not to −I.
+- (T) The modular parameter. k(τ) = 8η(2τ)⁹η(3τ)³/(η(τ)⁹η(6τ)³) is a Hauptmodul of Γ₀(6) with j(E_{k(τ)}) = j(τ) (to 10⁻⁵⁰).
+  - Cusps: ∞ ↦ 8 (I₁), 1/2 ↦ 0 (I₃), 1/3 ↦ −1 (I₂), 0 ↦ ∞ (I₆). The fibre types are the cusp widths.
+  - It satisfies k(τ)·k(W₂τ) = −8 (the bit of the lattice faces) and the corpus relation k(k − 8) = 576η(2τ)¹⁰η(3τ)²η(6τ)²/η(τ)¹⁴.
+  - τ(k) is the ratio of the two periods in the Γ₁(6)-adapted basis.
+- (T) The band as a modular form. On Re τ = 1/2, where 0 < k(τ) < 8 and Δ < 0, Ω_re(k(τ)) = (π/√3)·f(τ) with f = η(τ)⁶η(6τ)/(η(2τ)³η(3τ)²) of weight 1 on Γ₁(6) (to 10⁻⁴⁰).
+  - So DOS(k) = f(τ(k))/(4√3π). Together with the coarea argument of BOD.55, "density of states = period" is the modularity of one weight-1 form of level 6.
+  - The √3 is the hexagonal normalization (1/√3 = half the inverse area of the triangular unit cell); it is not a Cassels–Tate quantity.
+- (T) Q₈ against D₄.
+  - The monodromy cannot decide it: Γ₁(6) has no elements of finite order, and E[2] carries only the image Z/2 (one fixed 2-torsion point).
+  - On the egg, E′[φ̂] = Z/2 is one-dimensional and has no Arf invariant.
+  - On E′[2] with the Weil pairing, the theta-characteristic form of the symmetric divisor O has Arf invariant 1 for every elliptic curve (three even characteristics, one odd), so it says nothing about 14.
+  - On Ш(egg/H)[2] with the Cassels–Tate pairing, the four quadratic refinements give one Q₈ (Arf 1) and three D₄ (Arf 0). The refinement-free object is the order-16 Pauli group ⟨X, Z, iI⟩ with centre Z/4, which contains all four.
+  - The local data quoted with the question belong elsewhere. The egg has c₂ = 1 (I₃, nonsplit) and c₇ = 6 (I₆, split); c₂ = 2, c₇ = 3 are those of X₀(14). Q(√(2√2 − 1)) = Q(u(F)) is the quartic subfield of H, not H.
+
+▷ Next from here: (i) a canonical quadratic refinement of the Cassels–Tate pairing on Ш(egg/H)[2] (through the theta groups of the 2-coverings over H); only then does Q₈ against D₄ have an answer; (ii) the egg's own family: X₀(14)/w₂ sits at k = −8/7 on the same pencil, where the band period is again f(τ) on the matching line; place the room (k = 7) and the egg on X₀(6) and read the 2-isogeny as W₂; (iii) the Green's function and the free energy of the lattice face as weight-1 and weight-2 Eichler integrals of f. ◁

@@ -130,6 +130,14 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 - Lehmer pair √2 ± √−7: u₁…u₁₀ = 1, 1, −1, −10, −71, 19, 791, 620, −2159, −7739.
 - RS complex blocks at F: phases −75.290°, −57.881°, +55.403°; cubic orbit sum −163.531°.
 
+## 6e. The hexagon pencil as the Γ₁(6) family (BOD.56)
+
+- P_k = (1 + x)(1 + y)(x + y) − kxy: model [2 − k, −3, −2, 3, −1], Δ = k³(k + 1)²(k − 8); I₃ (0), I₂ (−1), I₁ (8), I₆ (∞).
+- Monodromy (base 3 + 2.5i): M₋₁ = [7, 18; −2, −5], M₀ = [7, 12; −3, −5], M₈ = [1, 0; −1, 1], product [1, −6; 0, 1]; conjugate of Γ₁(6).
+- k(τ) = 8η(2τ)⁹η(3τ)³/(η(τ)⁹η(6τ)³), j(E_{k(τ)}) = j(τ); k(∞, 1/2, 1/3, 0) = 8, 0, −1, ∞; k(τ)k(W₂τ) = −8.
+- Band (Re τ = 1/2): Ω_re = (π/√3)·η(τ)⁶η(6τ)/(η(2τ)³η(3τ)²); DOS = Ω_re/(4π²).
+- Egg local data: c₂ = 1 (I₃), c₇ = 6 (I₆); X₀(14): c₂ = 2 (I₆), c₇ = 3 (I₃).
+
 ## 7. The Z/4 family
 
 - Orders Z[√−N] with Pic ≅ Z/4: N = 14, 17, 20, 32, 34, 36, 39, 46, 49, 52, 55, 63, 64, 73, 82, 97, 100, 142, 148, 193. The list is complete, and the largest is 193.
@@ -153,3 +161,4 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 - `checks/bod53_ghost_fields_ray7.py`: the ghosts over H(√7) and the flavour-half fields; φ(P₇); Rogers–Selberg over Cl_{𝔭₇} = Z/12; Q(√−21) at 𝔭₇; the equal central values and their null test.
 - `checks/bod54_cassels_tate_harnack.py`: the Cassels–Tate plane; E(H) from two points; real topology and Atkin–Lehner signs at 14, 20, 36; the field of the second ghost; the 9 from Gross weights; Brandt angles; the ρ⊗λ lattice test; R not local.
 - `checks/bod55_kernels_dos_lehmer.py`: kernels on the egg; G, G₂ from the special value; DOS = period on the band; Lehmer numbers; the two splittings; the Planck ratio.
+- `checks/bod56_monodromy_level6.py`: the hexagon pencil as Beauville's Γ₁(6) family; monodromy matrices; Hauptmodul; the band period as a weight-1 form.
