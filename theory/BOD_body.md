@@ -947,3 +947,23 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - The local data quoted with the question belong elsewhere. The egg has c₂ = 1 (I₃, nonsplit) and c₇ = 6 (I₆, split); c₂ = 2, c₇ = 3 are those of X₀(14). Q(√(2√2 − 1)) = Q(u(F)) is the quartic subfield of H, not H.
 
 ▷ Next from here: (i) a canonical quadratic refinement of the Cassels–Tate pairing on Ш(egg/H)[2] (through the theta groups of the 2-coverings over H); only then does Q₈ against D₄ have an answer; (ii) the egg's own family: X₀(14)/w₂ sits at k = −8/7 on the same pencil, where the band period is again f(τ) on the matching line; place the room (k = 7) and the egg on X₀(6) and read the 2-isogeny as W₂; (iii) the Green's function and the free energy of the lattice face as weight-1 and weight-2 Eichler integrals of f. ◁
+
+**BOD.57 (T; S) The room and the egg on X₀(6): τ_room = 1/2 + i·Ω_im/Ω_re (the room's own period ratio), τ_egg = W₂τ_room on |τ − 1/6| = 1/6; the free energy of the room is m(P₇) = 6L′(14a1, 0) = (21/π²)L(14a1, 2) = zero hour 5L′(χ₋₃, −1) + the Eichler integral of the weight-3 Eisenstein series E₃ = f·Dk/72.** *(new 12-02; `checks/bod57_room_egg_free_energy.py`, 8 checks; frozen before computing: 564bfb6943a3b298)*
+- (T) Positions. With k(τ) = 8η(2τ)⁹η(3τ)³/(η(τ)⁹η(6τ)³):
+  - the room k = 7 is at τ_room = 1/2 + 0.66898661062711717300…i, where 0.668986… = Ω_im/Ω_re of 14a1. The room sits on X₀(6) at its own period ratio, with j(τ_room) = j(14a1).
+  - the egg k = −8/7 is at τ_egg = W₂τ_room = 0.31385331471752068569… + 0.07819122977247389846…i, on the geodesic |τ − 1/6| = 1/6 from cusp 0 to cusp 1/3, with j(τ_egg) = j(14a2) = j(X₀(14)/w₂).
+- (T, proof) W₂ carries the room to the egg.
+  - W₂ = [2, −1; 6, −2] permutes η(τ) ↔ η(2τ) and η(3τ) ↔ η(6τ) up to constants, so k(W₂τ) = c/k(τ). The constant is c = k(i∞)·k(1/3) = 8·(−1) = −8 (checked at four points).
+  - k is a Hauptmodul, so k(W₂τ_room) = −8/7 = k(τ_egg) forces W₂τ_room ≡ τ_egg mod Γ₀(6).
+  - det W₂ = 2, so the lattices Z + τZ and Z + W₂τZ are 2-isogenous: on the pencil, the bit w₂ of level 14 is the Atkin–Lehner W₂ of level 6.
+- (T) The weight-3 form. E₃(τ) = Σ_N (Σ_{d|N} ψ(d)(N/d)²) qᴺ, with ψ = χ₋₃ on odd d and 0 on even d, satisfies E₃ = f·Dk/72. Here f = η(τ)⁶η(6τ)/(η(2τ)³η(3τ)²) is the weight-1 form of BOD.56 and Dk = q dk/dq. The free energy is the Eichler integral of f against dk.
+- (T) The free energy of the room.
+  - For real q: m(P_{k(τ)}) = 5Cl₂(π/3)/π + (6√3/π)Σ_N qᴺ(1 − N log|q|)·E₃,N/N². This equals the corpus sum (3/π)Σ_{n∈Z}[D(qⁿζ₆) + D(qⁿζ₃)] term by term (zero hour + echoes).
+  - At the room (q = −0.0149451739705875…) it equals 6L′(14a1, 0) = (21/π²)L(14a1, 2) = 1.364887338074106647… to 10⁻³⁵. A 3000² torus grid confirms m(P₇) to 10⁻⁵.
+  - Equivalently L(14a1, 2) = (π/7)[D_E(P) + D_E(2P)], the corpus formula.
+  - Split: the zero hour m(P₈) = 5Cl₂(π/3)/π = 5L′(χ₋₃, −1) = 1.6153297360972525705 (the volume term: band top, triangular spanning-tree entropy), and the echoes = 6L′(E, 0) − 5L′(χ₋₃, −1) = −0.2504423980231459.
+- (T) The class 14a on the pencil: m(P₁) = L′(14a1, 0) (k = 1, 14a4, inside the band), m(P₇) = 6L′, m(P₋₈) = 10L′ (k = −8, 14a6, massive graphene μ² = 7). Above the band (k = 10) the Eichler formula equals the Mahler measure to 10⁻²⁵.
+- (T, negative) The egg's own polynomial 7(1 + x)(1 + y)(x + y) + 8xy has measure 2.7250847980789699494. It is not tempered (its faces carry 7), and it has no relation with coefficients below 10⁵ with L′(E, 0), log 2, log 7, L′(χ₋₃, −1), L′(χ₋₇, −1). The egg's L(E, 2) is reached through W₂ on X₀(6), not through its polynomial.
+- (S) Read on the weight ladder of the lattice face: gap (weight 0, k(τ)), DOS (weight 1, f), free energy (weight 2 in k, the Eichler integral of the weight-3 form f·Dk) are three layers of one Hauptmodul and one form. The room's free energy is the zero hour of the band top (5L′(χ₋₃, −1)) plus the echoes of its own nome q_room, and the total is six times the motivic number L′(14a1, 0).
+
+▷ Next from here: (i) the factors 1, 6, 10 of L′(14a1, 0) at k = 1, 7, −8 as values of one function of τ (the W₂ partners 1 ↔ −8 give 1 and 10; is 6 ↔ the egg's Eichler value at τ_egg?); (ii) the integrated density of states N(k) = the imaginary part of the complex free energy at the room, as an Eichler integral of f against dk on the other cycle; (iii) the egg's free energy from the expansion at cusp 0 or 1/3 (where τ_egg lives) instead of from its non-tempered polynomial. ◁

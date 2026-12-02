@@ -137,6 +137,10 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 - k(τ) = 8η(2τ)⁹η(3τ)³/(η(τ)⁹η(6τ)³), j(E_{k(τ)}) = j(τ); k(∞, 1/2, 1/3, 0) = 8, 0, −1, ∞; k(τ)k(W₂τ) = −8.
 - Band (Re τ = 1/2): Ω_re = (π/√3)·η(τ)⁶η(6τ)/(η(2τ)³η(3τ)²); DOS = Ω_re/(4π²).
 - Egg local data: c₂ = 1 (I₃), c₇ = 6 (I₆); X₀(14): c₂ = 2 (I₆), c₇ = 3 (I₃).
+- τ_room = 1/2 + 0.66898661062711717300 i (= Ω_im/Ω_re), q_room = −0.0149451739705875; τ_egg = W₂τ_room = 0.3138533147175207 + 0.0781912297724739 i.
+- E₃ = Σ_N (Σ_{d|N} ψ(d)(N/d)²) qᴺ = f·Dk/72 (ψ = χ₋₃ on odd d).
+- Free energy: m(P₇) = 6L′(14a1, 0) = (21/π²)L(14a1, 2) = 1.364887338074106647; L′(14a1, 0) = 0.2274812230123511079; L(14a1, 2) = 0.6414713370879686799.
+- Zero hour m(P₈) = 5L′(χ₋₃, −1) = 1.6153297360972525705; echoes at the room −0.2504423980231459. m(P₁) = L′(E,0), m(P₋₈) = 10L′(E,0).
 
 ## 7. The Z/4 family
 
@@ -162,3 +166,4 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 - `checks/bod54_cassels_tate_harnack.py`: the Cassels–Tate plane; E(H) from two points; real topology and Atkin–Lehner signs at 14, 20, 36; the field of the second ghost; the 9 from Gross weights; Brandt angles; the ρ⊗λ lattice test; R not local.
 - `checks/bod55_kernels_dos_lehmer.py`: kernels on the egg; G, G₂ from the special value; DOS = period on the band; Lehmer numbers; the two splittings; the Planck ratio.
 - `checks/bod56_monodromy_level6.py`: the hexagon pencil as Beauville's Γ₁(6) family; monodromy matrices; Hauptmodul; the band period as a weight-1 form.
+- `checks/bod57_room_egg_free_energy.py`: room and egg on X₀(6); W₂; E₃ = f·Dk/72; the free energy 6L′(14a1, 0).
