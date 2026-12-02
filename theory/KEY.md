@@ -161,6 +161,14 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 - Circle part at the room: Θ(1/12) = 0.0071584798119234, Θ(7/12) = −0.0073520217505178; Θ(1/6) + Θ(1/3) = (π/6)(1 − 2Ψ).
 - Theta-null Bloch vectors: room (0.6709, 0.6709, 0.3159); egg on the equator; observer (0.99994, 0, 0.0112).
 
+## 6h. The boundary at 7 and the theta refinement (BOD.60)
+
+- 7-adic components (P..5P): room I₃ 2/3, 1/3, 0, 2/3, 1/3; egg I₆ 5/6, 2/3, 1/2, 1/3, 1/6; 14a4 I₁ 0; 14a6 I₂ 1/2, 0, ….
+- B₃(x) = x³ − (3/2)x² + (1/2)x: B₃(1/6) = 5/108, B₃(1/3) = 1/27, B₃(1/2) = 0, B₃(2/3) = −1/27, B₃(5/6) = −5/108.
+- D/(2πL′) = I + κB₃(a₇)ε: room κ = 27, I = −½, −½ (P = (9, 23)); egg κ = −108, I = −½, 0 (P = (−4, 5)); ε = 0.1189856706922291458687238134800663808.
+- Cubic twist of conductor 98: L(E⊗χ, 2) = 1.2118280972806678576 + 0.0790865268548753128 i, L(E⊗χ, 1) = 1.2944888240090061360 + 0.0821484998761315794 i, root number 0.9919779164085226517 + 0.1264112865127400185 i.
+- Classes of Ш(egg/H)[2] born in: coin Q(√2); π Q[t]/(t⁴ − t³ + t + 1) (over Q(√−7)); coin·π only H.
+
 ## 7. The Z/4 family
 
 - Orders Z[√−N] with Pic ≅ Z/4: N = 14, 17, 20, 32, 34, 36, 39, 46, 49, 52, 55, 63, 64, 73, 82, 97, 100, 142, 148, 193. The list is complete, and the largest is 193.
@@ -188,3 +196,4 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 - `checks/bod57_room_egg_free_energy.py`: room and egg on X₀(6); W₂; E₃ = f·Dk/72; the free energy 6L′(14a1, 0).
 - `checks/bod58_complex_free_energy_charge.py`: the complex free energy F = m − iπN; F′ = period ω₂; Tamagawa test; N(7) = 2N(1) on the 3-isogeny; zeros and the level set.
 - `checks/bod59_regulator_observer_qubit.py`: real types and 2-division fields; the observer φ(F) = ω₁/12; ε where 3 | c₇; the F₂² plane and its refinements; the torus qubit.
+- `checks/bod60_theta_refinement_boundary7.py`: the B₃ boundary law at 7 and on the pencil; ε against twisted L-values; the theta refinement of Cassels–Tate and the fields of origin of the Ш classes.

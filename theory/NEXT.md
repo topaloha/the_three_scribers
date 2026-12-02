@@ -284,6 +284,10 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
   - Place the room (k = 7, E = X₀(14)) and its egg (k = −8/7) on X₀(6): their τ, and whether the 2-isogeny is W₂ on the pencil (k ↦ −8/k).
   - A canonical refinement of the Cassels–Tate pairing on Ш(egg/H)[2] (theta groups of the 2-coverings); until then Q₈ against D₄ is a choice.
   - Green's function and free energy of the lattice face as Eichler integrals of f (weight 1 → weight 2 → L(E, 2)).
+- Done 12-02 (BOD.60): boundary at 7 = Schappacher–Scholl B₃ law (52/52 single points, 24/24 Boyd cases on the pencil); ε = regulator of the 7-adic loop, no closed form among twisted L-values; theta refinement of CT = Arf 1 (universal), arithmetic hierarchy 2 < 4 < 8 singles out coin·π (D₄). Open:
+  - ε at the other split primes of the pencil: is the regulator per unit boundary a function of (p, N) only? Compare ε(14a, 7) with the constants at k = 3 (p = 3), 5 (p = 5), 9 (p = 3, I₆).
+  - The explicit Cassels formula for ⟨coin, π⟩ over H (FSS Thm 5.2), place by place: do the local terms over 2 and 7 single out a refinement?
+  - A second curve whose Ш[2] is born in degrees 2, 4, 8: is the hierarchy (and with it the D₄ choice) generic or special to 14?
 - Done 12-02 (BOD.59): the complex regulator as two numbers on H₁∓; the observer φ(F) = ω₁/12 and its orbit; ε lives where 3 | c₇; Cassels–Tate = Weil is the unique form on F₂². Open:
   - The canonical quadratic refinement of the Cassels–Tate form on Ш(egg/H)[2]: Arf 1 (Q₈, spin ½) or Arf 0 (D₄)? This is the precise residue of "quantum mechanics from level 14".
   - ε = 0.11898567069222914587… as the regulator of the non-integral direction at 7: compute the boundary (tame symbol on the I₃/I₆ components) of the single-point symbol and look for its period.
