@@ -1,0 +1,8 @@
+Frozen predictions, 2026-12-02, BOD.59 (complex regulator, observer, Cassels-Tate vs Weil, qubit)
+P1 14a1 (room) has Delta < 0: rhombic period lattice, H1+ (+) H1- has index 2 in H1, and mod 2 the two lines coincide (isotropic, Weil pairing 0). 14a2 (egg) has Delta > 0: rectangular lattice, H1 = H1+ (+) H1-, and mod 2 they form a Lagrangian splitting of E'[2] with Weil pairing 1. 97%
+P2 The egg's 2-torsion E'[2] is defined over Q(sqrt2) (the coin's field); the room's E[2] over Q(sqrt-7) (the field of pi). 97%
+P3 phi(F) (F = i/sqrt14 on X0(14)) is a real point of order 12 with 2 phi(F) = image of a cusp (order 6, rational); the four Heegner points of disc -56 (one per class of Cl(K)) are halves of that point. 70%
+P4 D_E(phi(F))/(2 pi L'(E,0)) is not rational (single point, non-integral divisor): 75%. The sum of D_E over the four class points is a rational multiple of 2 pi L'(E,0) (possibly 0): 50%.
+P5 The circle part Theta(x) = sum_m m arg(1 - x q^m) at the real observer point has no relation with {pi, pi Psi} with coefficients <= 10^4: 65%.
+P6 Sp(2, F2) = SL(2, F2) = S3 permutes the three nonzero vectors of F2^2: the labels coin, pi -> X, Z are a choice, not a theorem. 100%
+P7 The Pauli structure (F2^2 with a nondegenerate alternating form, its Heisenberg group, and the 2-dim representation on level-2 theta functions) exists for every elliptic curve; nothing of level 14 or Z/6 is used; QM-as-theorem from this is dead as stated. 95%

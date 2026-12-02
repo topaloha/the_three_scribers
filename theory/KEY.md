@@ -153,6 +153,14 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 - D-coordinates /(2πL′): 14a4 (−5/18, 1/9); 14a6 (8/9, 7/9); 14a1 (−0.6189856706922291, −0.3810143293077709); 14a2 (0.0949283534611457, 0.4759426827689166).
 - Level set: m(P_k*) = 6L′ at k* = −2.51301847088562511175 (the only zero of F − 6L′); L(E_k, 1) = 0 at k = 2/3, 7/3, 13/2.
 
+## 6g. The complex regulator, the observer, the qubit (BOD.59)
+
+- Real types: 14a1, 14a4: Δ < 0, rhombic, 2-division field Q(√−7); 14a2, 14a6: Δ > 0, rectangular, 2-division field Q(√2).
+- Observer: φ(F) = ω₁/12; x⁴ − 36x³ − 18x² − 116x + 233 = 0; field x⁴ − 2x³ + x² − 2x + 1 ⊂ H (disc −2⁶·7); 2φ(F) = 5P = (9, −33); Heegner classes reached: 1, σ, σ³.
+- D-coordinates /(2πL′): D(φ(F)) = 0.5524151025050440443; orbit sum 1/4 + ε/2; ε = 0.11898567069222914587; room ½ ± ε; egg −½ + 5ε, 4ε.
+- Circle part at the room: Θ(1/12) = 0.0071584798119234, Θ(7/12) = −0.0073520217505178; Θ(1/6) + Θ(1/3) = (π/6)(1 − 2Ψ).
+- Theta-null Bloch vectors: room (0.6709, 0.6709, 0.3159); egg on the equator; observer (0.99994, 0, 0.0112).
+
 ## 7. The Z/4 family
 
 - Orders Z[√−N] with Pic ≅ Z/4: N = 14, 17, 20, 32, 34, 36, 39, 46, 49, 52, 55, 63, 64, 73, 82, 97, 100, 142, 148, 193. The list is complete, and the largest is 193.
@@ -179,3 +187,4 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 - `checks/bod56_monodromy_level6.py`: the hexagon pencil as Beauville's Γ₁(6) family; monodromy matrices; Hauptmodul; the band period as a weight-1 form.
 - `checks/bod57_room_egg_free_energy.py`: room and egg on X₀(6); W₂; E₃ = f·Dk/72; the free energy 6L′(14a1, 0).
 - `checks/bod58_complex_free_energy_charge.py`: the complex free energy F = m − iπN; F′ = period ω₂; Tamagawa test; N(7) = 2N(1) on the 3-isogeny; zeros and the level set.
+- `checks/bod59_regulator_observer_qubit.py`: real types and 2-division fields; the observer φ(F) = ω₁/12; ε where 3 | c₇; the F₂² plane and its refinements; the torus qubit.

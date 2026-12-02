@@ -284,6 +284,10 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
   - Place the room (k = 7, E = X₀(14)) and its egg (k = −8/7) on X₀(6): their τ, and whether the 2-isogeny is W₂ on the pencil (k ↦ −8/k).
   - A canonical refinement of the Cassels–Tate pairing on Ш(egg/H)[2] (theta groups of the 2-coverings); until then Q₈ against D₄ is a choice.
   - Green's function and free energy of the lattice face as Eichler integrals of f (weight 1 → weight 2 → L(E, 2)).
+- Done 12-02 (BOD.59): the complex regulator as two numbers on H₁∓; the observer φ(F) = ω₁/12 and its orbit; ε lives where 3 | c₇; Cassels–Tate = Weil is the unique form on F₂². Open:
+  - The canonical quadratic refinement of the Cassels–Tate form on Ш(egg/H)[2]: Arf 1 (Q₈, spin ½) or Arf 0 (D₄)? This is the precise residue of "quantum mechanics from level 14".
+  - ε = 0.11898567069222914587… as the regulator of the non-integral direction at 7: compute the boundary (tame symbol on the I₃/I₆ components) of the single-point symbol and look for its period.
+  - The observer orbit through characters of the quartic field (twists by χ₈, χ₋₇ and the dihedral ρ) rather than the trivial sum.
 - Done 12-02 (BOD.58): F = m − iπN is the moment Eichler integral of E₃; F′ = −(i/2π)τΩ_re; N(7) = 2N(1) beside m(P₇) = 6m(P₁) on τ₁ = (τ₇ + 1)/3; 1, 6, 10 = 6σ, not Π c_p; F zero-free. Open:
   - A second reciprocal family (a lattice dispersion real on the torus) with two tempered in-band points of one isogeny class: freeze N-ratio = m-ratio × (index on H₁⁺)/(index on H₁⁻) before computing.
   - Ψ(14a) = N(1) = 0.476003504885648956… as the J-partner of D_E at the cuspidal divisor of X₀(14); compare with Chern–Simons-type invariants attached to K = Q(√−14).
