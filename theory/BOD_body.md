@@ -887,3 +887,37 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - At conductor 𝔭₇: heptagon, sextic, ρ⊗λ (BOD.53).
 
 ▷ Next from here: (i) the Cassels–Tate pairing on Ш(E/⟨P⟩/H) = (Z/2)² × (Z/3)², where the coin sits in both parts; (ii) the 9 as an Eisenstein-numerator law: test L(E/K, genus, 1)/L(E/K, 1) = (num of the Eichler mass)² at other levels with both primes ramified in K; (iii) the Stark unit of ρ⊗λ as an element of M (minimal polynomial, norm to the sextic field); (iv) R through BSD (Tamagawa numbers over the quartic field, torsion of the twists). ◁
+
+**BOD.55 (T; S) Doubling and duality agree only on the hidden plane; G and G₂ are functions of L(E,1)/Ω⁺; the density of states of the hexagon family is its real period on the whole band (a theorem); the coin's two partners come from the two splittings that silence b; the Lehmer–ramification bridge dies.** *(new 12-02; `checks/bod55_kernels_dos_lehmer.py`, 6 checks; frozen before computing: 61407091aff24aaf)*
+- (T) Kernels.
+  - U₂ acts on every curve of 14a as a₂ = −1. In B_{2,∞} the step B(2) swaps the two classes: +1 on the Eisenstein line, a₂ = −1 on the cusp line.
+  - Hence U₂ − 1 = −2 = −φφ̂ on E′. On Ш(E′/H), ker(U₂ − 1) = ker[2] = ker φ̂ = the Cassels–Tate plane, because φ̂_* vanishes on Ш(E′/H)[2^∞] (BOD.54). On E′(H) the kernels differ: E′(H)[2] has order 4, E′[φ̂] order 2. And ker(U₂ | Ш) = 0.
+  - In the rational category of motives all of these maps are isomorphisms. The statement is integral (Galois cohomology), and the only new arrow is the zero map φ̂_*: Ш(E′/H)[2^∞] → Ш(E/H).
+- (T) G and G₂.
+  - L(E,1)/Ω⁺ = 1/6 = ∏c_p/|E(Q)_tors|², so G = a₂L(E,1)/Ω⁺ = −1/6 and G₂ = 2G(1 + G)/(1 − G)³ = −2(s − 1)(s − 2)/s³ = −60/343, with s = 7 = 1 + |E(Q)_tors|.
+  - So G₂ is a rational function of the special value. It is not a Tamagawa number, and not L/Ω of any twist of the room (−7: 1, 8: 3, −8: 1, −4: 1, −56: 2; 28 and 56: 0).
+  - The dimensionless target for any formula for G_N: (M_P/m_p)² = ħc/(Gm_p²) = 1.693150·10³⁸. 2^127 exceeds it by 0.488%, which is 217σ of G, so a factor 0.995144(22) is required.
+- (T, theorem) Density of states = period. Take the triangular hopping A = x + 1/x + y + 1/y + x/y + y/x (so A + 3 = |1 + x + y|²) and the curve C_k: (1 + x)(1 + y)(x + y) = kxy.
+  - By the coarea formula, DOS(A₀) = (2π)^{−2}∫_{T²}δ(A₀ − A) = (4π²)^{−1}|∫_γ dx/F_y| with γ = C_k ∩ T² a closed cycle. Since dx/F_y is the holomorphic differential, the DOS is a period.
+  - The class of γ is constant while k stays in the regular interval 0 < k < 8 (the critical values of A on T² are −3, −2, 6). So DOS(k − 2) = Ω_re(C_k)/(4π²) on the whole interval once it holds at one point.
+  - Checked to 10⁻¹⁷ at k = 1, 5, 7 and at the non-integer k = 9/2, 13/3, 63/10, 7/5; at k = 7 the period is Ω⁺(14a1). It is neither a numerical coincidence nor special to integer k.
+- (T) The partners of the coin and the silence of b. The genus Euler factors vanish at 𝔭₂ and 𝔭₇ because χ₋₇(2) = +1 and χ₈(7) = +1, that is, because 2 = z z̄ splits in Q(√−7) and 7 = (3 + √2)(3 − √2) splits in Q(√2). The same two splittings give the coin's Cassels–Tate partners:
+  - 2-part, on the egg: π = √z (BOD.54);
+  - 3-part, on E/⟨2P⟩: Ш(E/⟨2P⟩/H)[3^∞] = ker ψ̂_* = ⟨[1 + √2], [3 + √2]⟩ mod cubes (the same kernel argument, with Ш(E/H)[3^∞] = 0 from BOD.50). The pairing is a symplectic form on F₃², and the coin pairs with the prime 3 + √2 over 7 to ±1/3.
+- (S) Reading of the partners.
+  - The two partners are exchanged by (2, Q(√−7)) ↔ (7, Q(√2)): the two quadratic subfields of the genus field and the two ramified primes of K. The 3-partner is the 7-prime of Q(√2), not a flavour prime in characteristic 3.
+  - On E/⟨P⟩, Ш(H)[6^∞] = (Z/6)² with the coin in both parts (BOD.51); the pairing is the symplectic form of a six-level Weyl–Heisenberg group (qubit ⊗ qutrit).
+  - Only the odd part carries an orientation: over F₂, ⟨x, y⟩ = −⟨x, y⟩, while over F₃ the values 1/3 and 2/3 differ. A sign rule such as sign J_PMNS = −sign J_CKM cannot come from the qubit; it could only come from the qutrit.
+  - The walls c and a are Mordell–Weil points over the wall field (BOD.53), not Ш classes, so they are not Pauli axes.
+- (T) Lehmer numbers. α = √2 + √−7 is a Lehmer pair with (α + ᾱ)² = 8 and αᾱ = 9, and u₁, …, u₁₀ = 1, 1, −1, −10, −71, 19, 791, 620, −2159, −7739.
+  - For m ≤ 20 every primitive prime divisor is ≡ ±1 mod m: 5, 71, 19, 113, 31, 17·127, 109, 23·1847, 11·13, 79·7591, 449, 35999, 4639, 23015519, 701, 191·2288929, 461.
+  - None lies in {2, 7} ∪ {p | m}, the only primes that can ramify in K(π^{1/m}). For every m the two sets are disjoint.
+- (T) The complex Rogers–Selberg blocks at F.
+  - Phases: −75.290° (heptagon), −57.881° (sextic), +55.403° (ρ⊗λ), and −163.531° for the cubic orbit sum; each flips sign under λ ↔ λ̄.
+  - The audible data are 2 real + 3 complex numbers = 8 real parameters, as many as the Dirac mixing parameters (4 CKM + 4 PMNS). No map between them is defined, and at face value the phases match neither δ_CKM ≈ 66° nor a sharp δ_PMNS.
+- (T, numbers; data from memory, not looked up) With sin θ₁₂ = 5/9, sin θ₁₃ = ½ tan θ₁₂(1 − sin θ₁₂) gives sin²θ₁₃ = 25/1134 = 0.022046, inside the measured 0.0220 ± 0.0006.
+  - sin²θ₁₂ = 25/81 = 0.30864, against JUNO's first value 0.309 ± 0.009.
+  - JUNO's six-year precision on sin²θ₁₂ (~0.0016) tests 25/81 at the per-mille level and would exclude tri-bimaximal 1/3 at about 15σ. It does not test θ₁₃.
+  - No computation links the formula to the silence of b.
+
+▷ Next from here: (i) the sign of the 3-part pairing ⟨coin, 3 + √2⟩ ∈ {1/3, 2/3}, an explicit Cassels–Tate computation on 3-coverings and the only place where an orientation lives; (ii) the theta group of the egg's 2-coverings over H (Q₈ or D₄: the Arf invariant of the quadratic refinement); (iii) the Picard–Fuchs equation of the density of states, with the van Hove and band-edge levels k = 0, −1, 8 as its singular fibres; (iv) a formula for (M_P/m_p)² with the factor 0.995144, only after its form is frozen. ◁

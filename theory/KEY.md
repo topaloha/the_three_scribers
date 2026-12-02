@@ -120,6 +120,16 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 - H(√π)/K not Galois; conductor of H(√π)/H = 𝔓⁵𝔓′² over 2 (norm 2¹⁴); disc H(√π) = 2³⁸7⁸.
 - Cl(Q(√−33)) = (Z/2)² (the lepton room) against Cl(Q(√−14)) = Z/4.
 
+## 6d. Kernels, the special value, the band (BOD.55)
+
+- U₂ = a₂ = −1 on 14a; U₂ − 1 = −2 = −φφ̂; on Ш(egg/H): ker(U₂ − 1) = ker[2] = ker φ̂ (the plane); on E′(H) = Z/6 × Z/2: E′(H)[2] order 4.
+- L(E,1)/Ω⁺ = 1/6; G = a₂L(E,1)/Ω⁺ = −1/6; G₂ = 2G(1+G)/(1−G)³ = −60/343. Twists L/Ω: −7: 1, 8: 3, −8: 1, −4: 1, −56: 2, 28: 0, 56: 0.
+- (M_P/m_p)² = 1.693150·10³⁸ (CODATA 2022); 2^127/(M_P/m_p)² = 1.0048793 (217σ of G).
+- DOS of A = x + 1/x + y + 1/y + x/y + y/x at A₀ = k − 2: Ω_re(C_k)/(4π²) for 0 < k < 8; Ω(7) = Ω⁺(14a1).
+- Coin partners: 2-part π = √z, z = (−1 + √−7)/2 (2 = zz̄); 3-part 3 + √2 (7 = (3+√2)(3−√2)), on E/⟨2P⟩.
+- Lehmer pair √2 ± √−7: u₁…u₁₀ = 1, 1, −1, −10, −71, 19, 791, 620, −2159, −7739.
+- RS complex blocks at F: phases −75.290°, −57.881°, +55.403°; cubic orbit sum −163.531°.
+
 ## 7. The Z/4 family
 
 - Orders Z[√−N] with Pic ≅ Z/4: N = 14, 17, 20, 32, 34, 36, 39, 46, 49, 52, 55, 63, 64, 73, 82, 97, 100, 142, 148, 193. The list is complete, and the largest is 193.
@@ -142,3 +152,4 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 - `checks/bod52_gross_rs.py`: Gross points on both definite algebras; Rogers–Selberg mod 7 at CM points; the two 2-ghosts.
 - `checks/bod53_ghost_fields_ray7.py`: the ghosts over H(√7) and the flavour-half fields; φ(P₇); Rogers–Selberg over Cl_{𝔭₇} = Z/12; Q(√−21) at 𝔭₇; the equal central values and their null test.
 - `checks/bod54_cassels_tate_harnack.py`: the Cassels–Tate plane; E(H) from two points; real topology and Atkin–Lehner signs at 14, 20, 36; the field of the second ghost; the 9 from Gross weights; Brandt angles; the ρ⊗λ lattice test; R not local.
+- `checks/bod55_kernels_dos_lehmer.py`: kernels on the egg; G, G₂ from the special value; DOS = period on the band; Lehmer numbers; the two splittings; the Planck ratio.
