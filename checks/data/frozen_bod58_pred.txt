@@ -1,0 +1,14 @@
+Frozen predictions, 2026-12-02, BOD.58 (Tamagawa test, complex free energy, charge, zeros, level set)
+P1  Prod c_p(E_k) for k = 1, 7, -8 is {2, 6, 2} (E_1 = 14a4: I2 nonsplit at 2, I1 split at 7; E_7 = 14a1; E_-8 = 14a6: I1, I2 split). So r_k = Prod c_p fails at k = 1 and k = -8. 95%
+P2  r_1 = 1, r_7 = 6, r_-8 = 10 reconfirmed by an independent 1D formula (closed inner integral). 95%
+P3  F(tau) = 5Cl2(pi/3)/pi - i pi + (6 sqrt3/pi)[Et(tau) - 2 pi i tau DEt(tau)], Et = sum E3_N q^N/N^2, DEt = sum E3_N q^N/N, gives Re F = m(P_k) and Im F = -pi N(k) on the band, N from an independent area integral, to >= 20 digits. 85%
+P4  tau(k) = i G(k+i0)/(2 pi rho(k)) (G = resolvent = F'(k), rho = DOS): Im tau = m'(k)/(2 pi rho(k)); equivalently F'(k) = -(i/2pi) tau(k) Omega_re(k). 85%
+P5  N(-1) = 0, N(0) = 1/4 (van Hove), N(8) = 1. 99%
+P6  m(P_-1) = 2 L'(chi_-3,-1) (P_-1 = (1+x+y)(x+y+xy)). 99%
+P7  F has no zeros on the physical sheet (k in C minus [-1, inf), with boundary values). 95%
+P8  There are rational k in (-1, 8) with root number -1 (L(E_k,1) = 0) where F(k) != 0. 97%
+P9  N(7) has no Q-relation with {1, Im tau_room, L'(14a,0)/pi, Cl2(pi/3)/pi^2, log2/pi, log7/pi, sqrt3/pi} (coefficients <= 10^4, 40 digits); N(7)/Im tau_room not algebraic of degree <= 4 with small height. 75%
+P10 m(P_k) = 6 L'(14a,0) on the real k-line exactly at k = 7 and one k* in (-8, -8/7); k* not algebraic of small degree/height. 80%
+P11 m(P_k) < 0 for small k > 0 (dip below zero right above the van Hove cusp k = 0). 55%
+P12 Over integer k, r_k = Prod c_p(E_k) fails for most k; no formula r_k = f(Prod c_p, |T|) fits >= 80% of k. 85%
+P13 The 6 is the level of the family: m(P_k) = (3/pi)[D(P_B) + D(2P_B)] while L'(E,0) = (1/2pi)[D(P) + D(2P)] for X0(14) with P cuspidal; at k = 7 the Beauville point is the cuspidal generator (sigma = r/6 = 1); sigma_1 = 1/6, sigma_-8 = 5/3. 70%

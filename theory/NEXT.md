@@ -284,6 +284,11 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
   - Place the room (k = 7, E = X₀(14)) and its egg (k = −8/7) on X₀(6): their τ, and whether the 2-isogeny is W₂ on the pencil (k ↦ −8/k).
   - A canonical refinement of the Cassels–Tate pairing on Ш(egg/H)[2] (theta groups of the 2-coverings); until then Q₈ against D₄ is a choice.
   - Green's function and free energy of the lattice face as Eichler integrals of f (weight 1 → weight 2 → L(E, 2)).
+- Done 12-02 (BOD.58): F = m − iπN is the moment Eichler integral of E₃; F′ = −(i/2π)τΩ_re; N(7) = 2N(1) beside m(P₇) = 6m(P₁) on τ₁ = (τ₇ + 1)/3; 1, 6, 10 = 6σ, not Π c_p; F zero-free. Open:
+  - A second reciprocal family (a lattice dispersion real on the torus) with two tempered in-band points of one isogeny class: freeze N-ratio = m-ratio × (index on H₁⁺)/(index on H₁⁻) before computing.
+  - Ψ(14a) = N(1) = 0.476003504885648956… as the J-partner of D_E at the cuspidal divisor of X₀(14); compare with Chern–Simons-type invariants attached to K = Q(√−14).
+  - The W₂- and W₃-cocycles of F (period polynomials of E₃ at cusps 0, 1/2, 1/3): derive r₋₈ = 10 and the conductor-126 twist without numerics.
+  - N1 after BOD.58: the room as the upper member of the only tempered isogeny pair inside the band (k + k′ = 8 only at s = 1). Is that the selection, and what does the observer measure there (τ = iG/(2πρ))?
 - Done 12-02 (BOD.57): τ_room = 1/2 + iΩ_im/Ω_re, τ_egg = W₂τ_room; m(P₇) = 6L′(14a1, 0) = zero hour 5L′(χ₋₃, −1) + echoes; E₃ = f·Dk/72. Open:
   - The factors 1, 6, 10 of L′(14a1, 0) at k = 1, 7, −8 as values of one real-analytic function on X₀(6); predict the factor for the egg through its cusp expansion.
   - N(k) (integrated DOS) at the room as the other half of the complex free energy; is πN(7) an L-value or a period ratio?

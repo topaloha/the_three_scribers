@@ -142,6 +142,17 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 - Free energy: m(P₇) = 6L′(14a1, 0) = (21/π²)L(14a1, 2) = 1.364887338074106647; L′(14a1, 0) = 0.2274812230123511079; L(14a1, 2) = 0.6414713370879686799.
 - Zero hour m(P₈) = 5L′(χ₋₃, −1) = 1.6153297360972525705; echoes at the room −0.2504423980231459. m(P₁) = L′(E,0), m(P₋₈) = 10L′(E,0).
 
+## 6f. The complex free energy and the charge (BOD.58)
+
+- F(τ) = 5Cl₂(π/3)/π − iπ + (6√3/π)[Ẽ − 2πiτ·DẼ], Ẽ = Σ E₃,N qᴺ/N², DẼ = Σ E₃,N qᴺ/N; Re F = m(P_k), Im F = −πN(k).
+- F′(k) = −(i√3/6)τf(τ) = −(i/2π)τΩ_re; Im τ = m′(k)/(2πρ(k)); F(τ + 1) − F(τ) = 2πi(1 − N(τ)).
+- F(τ_room) = 1.364887338074106647 − 2.990818228063496028 i; N(7) = 0.95200700977129791206309963056; N(1) = 0.47600350488564895603154981528 = N(7)/2.
+- τ₁ = (τ₇ + 1)/3, t₁ = 0.22299553687570572433; rational marked 3-isogeny pairs (k′, k) = (s³, s(s² + 2s + 4)/(s² − s + 1)).
+- Cusps: N(−1, 0, 8) = 0, 1/4, 1; m(P₋₁, P₀, P₈) = 2, 0, 5 × L′(χ₋₃, −1) = 0.3230659472194505141.
+- Π c_p(E₁, E₇, E₋₈, E₋₈/₇) = 2, 6, 2, 6 against r = 1, 6, 10, —. σ = r/6: 1/6, 1, 5/3; egg σ = 0.5708710362300623.
+- D-coordinates /(2πL′): 14a4 (−5/18, 1/9); 14a6 (8/9, 7/9); 14a1 (−0.6189856706922291, −0.3810143293077709); 14a2 (0.0949283534611457, 0.4759426827689166).
+- Level set: m(P_k*) = 6L′ at k* = −2.51301847088562511175 (the only zero of F − 6L′); L(E_k, 1) = 0 at k = 2/3, 7/3, 13/2.
+
 ## 7. The Z/4 family
 
 - Orders Z[√−N] with Pic ≅ Z/4: N = 14, 17, 20, 32, 34, 36, 39, 46, 49, 52, 55, 63, 64, 73, 82, 97, 100, 142, 148, 193. The list is complete, and the largest is 193.
@@ -167,3 +178,4 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 - `checks/bod55_kernels_dos_lehmer.py`: kernels on the egg; G, G₂ from the special value; DOS = period on the band; Lehmer numbers; the two splittings; the Planck ratio.
 - `checks/bod56_monodromy_level6.py`: the hexagon pencil as Beauville's Γ₁(6) family; monodromy matrices; Hauptmodul; the band period as a weight-1 form.
 - `checks/bod57_room_egg_free_energy.py`: room and egg on X₀(6); W₂; E₃ = f·Dk/72; the free energy 6L′(14a1, 0).
+- `checks/bod58_complex_free_energy_charge.py`: the complex free energy F = m − iπN; F′ = period ω₂; Tamagawa test; N(7) = 2N(1) on the 3-isogeny; zeros and the level set.
