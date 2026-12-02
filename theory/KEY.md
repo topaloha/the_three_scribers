@@ -108,7 +108,17 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 - L′(0, χ) = −2 Σ_𝔠 χ(𝔠) log|g(1; 𝔭₇𝔠^{−1})| for primitive χ of conductor 𝔭₇; Σ log|g| = log 7; quartic block = log u(F) (Euler factor 2); genus block 0 (b silent); λ-blocks: L′(0, λ)L(0, λχ₋₅₆), L(0, λχ₋₇)L′(0, λχ₈); quartic ⊗ λ: L′(0, ρ⊗λ) = 2.0818661128 ± 3.0181461373i (k = 1, 5 of Z/12).
 - log|η_{7,a}(F)| = −0.4663536772, 0.1842692708, 0.4520747841 (a = 1, 2, 3); Σ = ¼ log 7 + ½ log u(F).
 - Silence rule: genus block (d₁, d₂) at ramified 𝔭 | d₂ is silent iff χ_{d₁}(p) = 1. At 𝔭₇: b, c, a all silent. b silent at every conductor supported on {2, 7}.
-- L(E⊗ρ, 1) = L(E⊗χ₂₈⊗ρ, 1) = 2.1056856366902993882 (conductors 43904, 351232; at s = 2: 1.35241, 1.06562). Ratio over curves: 1 (14a1, 56b), 2 (49a), 0 (21a, 56a).
+- L(E⊗ρ, 1) = L(E⊗χ₂₈⊗ρ, 1) = 2.1056856366902993882 (conductors 43904, 351232; at s = 2: 1.35241, 1.06562). Ratio over curves: 1 (14a1, 56b), 2 (49a), 0 (21a, 56a). Over 266 classes R ∈ {1/2, 1, 2} in 67 of 74 nonzero cases, also 1/18, 9, 3/2, 1/3, 3/4; not local (BOD.54).
+
+## 6c. The Cassels–Tate plane and the two generating points (BOD.54)
+
+- Ш(egg/H)[2^∞] = Ш(egg/H)[φ̂] = ker(φ̂_*) = {0, [1 + √2], [π], [π(1 + √2)]}, unconditional; Cassels–Tate pairs any two distinct nonzero classes to ½.
+- E(H) = ⟨φ(F), φ(P₇)⟩ = Z/12 × Z/2; 6φ(F) = 3P = (1, −1); 2φ(P₇) rational 3-torsion; 3φ(P₇) = (e_i, 0).
+- Gross weights: B_{7,∞} level 2: (1, 2), mass 3/2; B_{2,∞} level 7: (3, 3), mass 2/3. Mass numerators 3, 2 = |E(Q)[3]|, |E(Q)[2]|. L(E/K, genus, 1)/L(E/K, 1) = ((1 + 2)/(1 − 2))² = 9 = L(E⊗ρ, 1)/L(E/K, 1).
+- Brandt cusp vector angles: cos² = 1/3 (B_{7,∞}), 1/2 (B_{2,∞}).
+- Δ > 0 in 14a: 14a2 (egg), 14a6, 14a5. Atkin–Lehner signs: 14 (w₂, w₇) = (+1, −1); 20 (w₄, w₅) = (−1, +1); 36 (w₄, w₉) = (−1, +1). Translation quotients: 14a2, [0,1,0,−1,0], [0,0,0,−15,22], all Δ > 0.
+- H(√π)/K not Galois; conductor of H(√π)/H = 𝔓⁵𝔓′² over 2 (norm 2¹⁴); disc H(√π) = 2³⁸7⁸.
+- Cl(Q(√−33)) = (Z/2)² (the lepton room) against Cl(Q(√−14)) = Z/4.
 
 ## 7. The Z/4 family
 
@@ -131,3 +141,4 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 - `checks/bod51_weber_ghosts.py` (+ `bod51_lib.gp`): the Weber table of the walls; the ghosts of E/⟨P⟩ and of the egg.
 - `checks/bod52_gross_rs.py`: Gross points on both definite algebras; Rogers–Selberg mod 7 at CM points; the two 2-ghosts.
 - `checks/bod53_ghost_fields_ray7.py`: the ghosts over H(√7) and the flavour-half fields; φ(P₇); Rogers–Selberg over Cl_{𝔭₇} = Z/12; Q(√−21) at 𝔭₇; the equal central values and their null test.
+- `checks/bod54_cassels_tate_harnack.py`: the Cassels–Tate plane; E(H) from two points; real topology and Atkin–Lehner signs at 14, 20, 36; the field of the second ghost; the 9 from Gross weights; Brandt angles; the ρ⊗λ lattice test; R not local.
