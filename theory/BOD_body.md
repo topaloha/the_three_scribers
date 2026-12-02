@@ -1006,7 +1006,7 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - room 14a1 (c₇ = 3): D(P), D(2P) = 1/2 + ε, 1/2 − ε, with ε = 0.11898567069222914587…;
   - egg 14a2 (c₇ = 6): −1/2 + 5ε, 4ε;
   - 14a4 (c₇ = 1): −5/18, 1/9; 14a6 (c₇ = 2): 8/9, 7/9.
-  The irrational direction ε appears exactly on the two curves with 3 | c₇. ε has no relation with Ψ (4ε − Ψ = −6.08·10⁻⁵, a near miss) or with log 2, log 3, log 7.
+  The irrational direction ε appears exactly on the two curves with 3 | c₇. ε has no relation with Ψ (4ε − Ψ = −6.08·10⁻⁵, a near miss), with log 2, log 3, log 7, or with L(E⊗χ_d, 2) for d = −3, −4, −7, ±8, 5, −24, 21 (with L′(E, 0) beside it, 29 digits).
 - (T) The circle part Θ(x) = Σ_m m·arg(1 − xqᵐ) at the room: Θ(1/6) + Θ(1/3) = (π/6)(1 − 2Ψ) (the room's charge); at the observer, Θ(1/12) = 0.0071584798119…, Θ(7/12) = −0.0073520217505…, with no relation with π, πΨ.
 - (T) F₂². The only nondegenerate alternating form on F₂² pairs any two distinct nonzero vectors to 1, and SL(2, F₂) = S₃ permutes {X, Y, Z} in all six ways: the labels coin, π → X, Z are a choice. Of the four quadratic refinements, one has Arf invariant 1 (Q₈: all three lifts square to −1) and three have Arf invariant 0 (D₄).
 - (T) The qubit of every torus. On θ_a(z) = θ[a/2, 0](2z, 2τ), translation by 1/2 acts as Z = diag(1, −1) and translation by τ/2 (with its multiplier) as X (the swap): an anticommuting Pauli pair for every τ (Mumford's theta group of level 2). H₁(E, Z) with its intersection form is the integral spin-½ representation of SL₂ = Sp₂ for every elliptic curve. Theta-null Bloch vectors: room (0.6709, 0.6709, 0.3159), egg on the equator (Z = 0), observer (0.99994, 0, 0.0112); no 2/9.
