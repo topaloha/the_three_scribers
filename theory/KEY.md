@@ -97,6 +97,19 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 - The 2-ghosts of the egg and of E/⟨P⟩: [1 + √2] = [f₁(√−14)²/√2] and [π], π⁴ + π² + 2 = 0.
 - The observer unit u(F) = √2/f₁(√−14)² (u + 1/u = 1 + √2, −log u(F) = L′(0, χ₄) = 0.6329743192): [u(F)] = [1 + √2] exactly in H*/H*². The half-marks φ(F) + E[2] are visible Kummer classes. Neither is [π].
 
+## 6b. Ghost fields and the ray class group of conductor 𝔭₇ (BOD.53)
+
+- u-model of 14a1: y² = u(u² + 13u + 128), u = 4(x − 1); 2-torsion u = 0, e₁,₂ = (−13 ± 7√−7)/2; δ(R) = [u(R)], δ((0,0)) = [128]. E(H)_tors = Z/12 × Z/2; visible image δ(E(H)) has rank 2 and contains [−1], [√2].
+- Ghosts: [1 + √2] = [u(F)] and [π], π² = z = (−1 + √−7)/2 (norm 2). Both fixed by Gal(H/Q) modulo visible. The π-torsor has its point over H(√π) = H(z^{1/4}).
+- Wall field H(√7) = H(i) = H(√−2) = H(√14): E_tors = Z/12 × Z/2, analytic rank 2 from P_c (u = 64/9, from (448/9, 21952/27) on y² = x(x² + 91x + 6272)) and P_a (u = 3200/9, from (44800/9, 9658880/27) on y² = x(x² + 182x + 25088)); both ψ-images; ghosts survive.
+- Half of (e₁, 0): x-field H((−7)^{1/4}) ([e₁] = [−1], e₁(e₁ − e₂) ≡ √−7), full field degree 32 over Q, E_tors = Z/12 × Z/4; ghosts survive.
+- Flavour corner: φ(P₇) = (−(3 + √−7)/2, 2 − √−7), order 6 in E(Q(√−7)) = Z/6 × Z/2, u = −2(5 + √−7), δ = [(1 + √−7)/2] = [−π̄²]; [π²], [−2] ∉ δ(E(Q(√−7))).
+- Cl_{𝔭₇}(K) = Z/12; ray class field M = H(2cos 2π/7), Gal(M/Q) = D₄ × Z/3; classes of (1), (2), (3) = 0, 4, 8 (Rogers–Selberg η_{7,1}, η_{7,2}, η_{7,3} at F).
+- L′(0, χ) = −2 Σ_𝔠 χ(𝔠) log|g(1; 𝔭₇𝔠^{−1})| for primitive χ of conductor 𝔭₇; Σ log|g| = log 7; quartic block = log u(F) (Euler factor 2); genus block 0 (b silent); λ-blocks: L′(0, λ)L(0, λχ₋₅₆), L(0, λχ₋₇)L′(0, λχ₈); quartic ⊗ λ: L′(0, ρ⊗λ) = 2.0818661128 ± 3.0181461373i (k = 1, 5 of Z/12).
+- log|η_{7,a}(F)| = −0.4663536772, 0.1842692708, 0.4520747841 (a = 1, 2, 3); Σ = ¼ log 7 + ½ log u(F).
+- Silence rule: genus block (d₁, d₂) at ramified 𝔭 | d₂ is silent iff χ_{d₁}(p) = 1. At 𝔭₇: b, c, a all silent. b silent at every conductor supported on {2, 7}.
+- L(E⊗ρ, 1) = L(E⊗χ₂₈⊗ρ, 1) = 2.1056856366902993882 (conductors 43904, 351232; at s = 2: 1.35241, 1.06562). Ratio over curves: 1 (14a1, 56b), 2 (49a), 0 (21a, 56a).
+
 ## 7. The Z/4 family
 
 - Orders Z[√−N] with Pic ≅ Z/4: N = 14, 17, 20, 32, 34, 36, 39, 46, 49, 52, 55, 63, 64, 73, 82, 97, 100, 142, 148, 193. The list is complete, and the largest is 193.
@@ -117,3 +130,4 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 - `checks/bod50_descent3_wall_a.py` (+ `bod50_lib.gp`): the 3-descents over H; the 3-ghosts in Q(√2); the finite family; level-42 CM units; d(F, P₇) = a; PSLQ; the Bloch group of K.
 - `checks/bod51_weber_ghosts.py` (+ `bod51_lib.gp`): the Weber table of the walls; the ghosts of E/⟨P⟩ and of the egg.
 - `checks/bod52_gross_rs.py`: Gross points on both definite algebras; Rogers–Selberg mod 7 at CM points; the two 2-ghosts.
+- `checks/bod53_ghost_fields_ray7.py`: the ghosts over H(√7) and the flavour-half fields; φ(P₇); Rogers–Selberg over Cl_{𝔭₇} = Z/12; Q(√−21) at 𝔭₇; the equal central values and their null test.
