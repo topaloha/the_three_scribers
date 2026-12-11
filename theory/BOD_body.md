@@ -1304,4 +1304,10 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - along c (ends Q₃ and R): R_bR_cR_s₄ = (half-turn at Q₃)·R_s₄, length 2c, coset w₁₄.
   2c and 2a are the shortest glides of the Fricke and w₇ cosets (smallest normalised traces √14 and 2√7). So the observer is heard twice: as a corner in the Fricke channel (weight ⅛∫h sech, at every r) and as an end of the first glide of the w₇ channel (length 2a, the Fricke side itself). The Fricke channel's own first glide runs along c, from Q₃ to R.
 
+- (S, 12-11) The step channel holds b three ways. In the w₂ channel of the codec:
+  - silence: no corner (ν(w₂) = 0, counted 0.00255; the quotient is the egg);
+  - closure: its primitive loops are the three sides 2b, 2c, 2a (BOD.03), and the sides close, z_a·z_c = z_b (BOD.25);
+  - self-duality: its mirror b and its loop 2b weigh the same (BOD.73), because sinh b = 1.
+  One channel, three descriptions. This is the codec form of the Object's statement that the silence of b and the closure are one phenomenon, at the Kramers–Wannier self-dual point.
+
 ▷ Next from here: (i) the observer's own ear: the tones sampled at F. Only the even tones with w₁₄ = +1 (Neumann on both of F's walls) are nonzero there, and this separates F from Q₃, which the trace cannot do (both corners have the sign product w₁₄). (ii) The same three readings for the lepton room X₀(33), where the observer φ(i/√33) has order 4 (BOD.61) and its orbit is Cl(Q(√−33)) = V₄. (iii) The triple point, where both observers' orbits meet. ◁
