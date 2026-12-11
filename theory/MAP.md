@@ -302,6 +302,7 @@ The project description on claude.ai summarizes the May–June layer (beginning_
   - `checks/bod67_triple_point_cp_channels.py` (BOD.67, seconds: the CP phases' Legendre symbols as genus characters χ₈, χ₁₆₈, χ₂₁ on Cl(−1848); their common kernel {1, room class}; the class numbers of the channel partners)
   - `checks/bod68_e8_observer.py` (BOD.68, 7 checks, about half a minute: the p = 3529 obstructions to ζ₁₆ and cos(γ/2) in Q(E[8]); complex conjugation, Frobenius above 3, translation by (1, −1) and w₁₄ as permutations of the four Fricke halves)
   - `checks/bod69_half_angle_ray_class.py` (BOD.69, seconds: the D₄ closure of cos(γ/2); non-abelian over Q(√−14); cyclic over Q(√14) with conductor 𝔭₂⁴·(3); abelian over Q(√7))
+  - `checks/bod70_stark_half_angle.py` (BOD.70, seconds: bnrstark over Q(√14) for the half-angle field, and N((3 + √2)/6) = 7/36)
 
 - Still owed from the list below: BOD.23–26/28 (the chambers of the 13 reflective levels, the area table and the tail theorem are now done: BOD.33, `checks/bod25_area_tail.py`; covering law ported: `checks/bod25_cover_arith.py`, `checks/bod25_cover_geometry.py`), the STP items listed under `checks/stp_owed_v1.py` (STP.33 is ported: `checks/stp33_neron_heights.py`).
 

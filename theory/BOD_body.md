@@ -1225,3 +1225,7 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 - (S) Reading. The observer's half-angle frame is a real-quadratic class-field object: a Stark-type ray class field of the wall field Q(√14), the same field whose unit generates H(i) (BOD.64). The CM side (K) carries the observer points as fixed points of w₁₄ (BOD.47, BOD.68). The real side (Q(√14)) carries the frame. The flow sees the points as invariant and never moves them; the frame is invisible from K.
 
 ▷ Next from here: (i) a Stark unit of Q(√14) of conductor 𝔭₂⁴·(3) (or a divisor), and whether cos(γ/2), or (3 + √2)/6, is expressible through it; (ii) whether the CM-side H(i) and the real-side ray class field are linked by the unit ε_a (degree-16 compositum). ◁
+
+**BOD.70 (T) Stark units of Q(√14) generate the half-angle field, but cos(γ/2) is not one of them.** *(new 12-11; `checks/bod70_stark_half_angle.py`, seconds)*
+- For the conductor 𝔭₂⁴·(3) and the subgroup cutting out Q(√14)(cos(γ/2)), PARI's bnrstark returns a quartic over Q(√14). Its leading coefficients are −(2756√14 + 10312) and 1961976√14 + 7341036. It defines exactly the half-angle field (nfisisom).
+- cos(γ/2) = √α with N(α) = 7/36, so it has valuations at 2, 3 and 7. It is not a unit, hence not a Stark unit. The field is the Stark field of the wall a, but the frame element and the Stark unit are different generators of it.
