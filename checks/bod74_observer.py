@@ -63,4 +63,34 @@ geo = all(onw[u](z) < 1e-15 and onw[v](z) < 1e-15 for z, (u, v) in corners.value
 chk('each corner has its own ear: (+,+,+) is heard at all four corners, each class with w2 = -1 at exactly one, each other class with w2 = +1 at none; F hears (+,-,-), Q3 hears (-,-,-); the corners lie on their walls and d(F, P7) = a',
     law and geo and len(cnt) == 8 and ears[(1, -1, -1)] == ['F'] and ears[(-1, -1, -1)] == ['Q3'],
     '| ' + ', '.join('%+d%+d%+d: %d tones -> %s' % (k + (cnt[k], '/'.join(ears[k]) or 'none')) for k in sorted(cnt, reverse=True)))
+# 12-11, third addition: the glide along each side of the room, by channel
+MM = {'s0': [[-1, 0], [0, 1]], 's4': [[-1, 1], [0, 1]], 'a': [[0, 1], [14, 0]], 'b': [[4, -1], [14, -4]], 'c': [[7, -3], [14, -7]]}
+mul = lambda X, Y: [[X[0][0]*Y[0][0] + X[0][1]*Y[1][0], X[0][0]*Y[0][1] + X[0][1]*Y[1][1]], [X[1][0]*Y[0][0] + X[1][1]*Y[1][0], X[1][0]*Y[0][1] + X[1][1]*Y[1][1]]]
+def sqf(n):
+    n = abs(n)
+    for q in (2, 3, 5, 7):
+        while n % (q*q) == 0: n //= q*q
+    return n
+def word(ws):
+    X = [[1, 0], [0, 1]]
+    for w in ws: X = mul(X, MM[w])
+    det = X[0][0]*X[1][1] - X[0][1]*X[1][0]; tr = abs(X[0][0] + X[1][1])/mp.sqrt(abs(det))
+    return sqf(det), (2*mp.asinh(tr/2) if len(ws) % 2 else 2*mp.acosh(tr/2))
+d = lambda z, w: mp.acosh(1 + abs(z - w)**2/(2*z.imag*w.imag))
+sides = abs(d(Fp, P7) - a) < 1e-15 and abs(d(P7, Q3p) - b) < 1e-15 and abs(d(Q3p, Rp) - c) < 1e-15
+gl = [word(('s0', 'a', 'b')), word(('a', 'b', 'c')), word(('b', 'c', 's4'))]
+glides = gl[0][0] == 7 and abs(gl[0][1] - 2*a) < 1e-15 and gl[1][0] == 1 and abs(gl[1][1] - 2*b) < 1e-15 and gl[2][0] == 14 and abs(gl[2][1] - 2*c) < 1e-15
+def mintr(X):   # smallest nonzero |normalised trace| in the coset X.Gamma0(14), entries of the Gamma0(14) element up to 7
+    best = None; det = abs(MM[X][0][0]*MM[X][1][1] - MM[X][0][1]*MM[X][1][0])
+    for al in range(-7, 8):
+        for de in range(-7, 8):
+            for be in range(-7, 8):
+                for ga in range(-7, 8):
+                    if al*de - 14*be*ga != 1: continue
+                    Y = mul(MM[X], [[al, be], [14*ga, de]]); t = abs(Y[0][0] + Y[1][1])
+                    if t and (best is None or t < best): best = t
+    return best/mp.sqrt(det)
+ta, tc = mintr('a'), mintr('c')
+chk('the glide along each side lies in the channel w2.type(side): along a (ends F, P7) in w7, length 2a; along b in w1, 2b; along c (ends Q3, R) in w14, 2c; 2c and 2a are the shortest glides of the Fricke and w7 cosets (min |tr| = sqrt14, 2 sqrt7); sides FP7 = a, P7Q3 = b, Q3R = c (BOD.03)',
+    sides and glides and abs(ta - mp.sqrt(14)) < 1e-15 and abs(tc - 2*mp.sqrt(7)) < 1e-15, '| min |tr| in the Fricke coset %s, in the w7 coset %s' % (mp.nstr(ta, 10), mp.nstr(tc, 10)))
 print('%d/%d checks pass' % (sum(ok), len(ok)))
