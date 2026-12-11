@@ -1096,3 +1096,30 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   This is the room/egg pattern of 14a at 7 (x_room = 12ε, x_egg = 6ε − 3) in a second class at a second prime, which answers BOD.60 ▷(iii) for (p, N) = (3, 30). There is no relation between x₃ and ε, either directly or with the L′ of both classes (38 digits). So the constant is one per (class, prime), not universal.
 
 ▷ Next from here: (i) P-H2 on a second class with two integral points (none in these scans; the room's pair is unique so far); (ii) a class with boundaries at two primes (90: k = 5, −16, …) to see whether the constants add, ε₃ + ε₅, or mix; (iii) the square family's point one step below its band top (k = 3, r = 9). ◁
+
+**BOD.63 (T; S) The lattice atlas: among all 16 reflexive lattices, 14a is the only class with integral Fermi-surface points in more than one geometry, and the honeycomb is the only lattice with a room. The square lattice has the same skeleton (15a), with its ratio-6 point one step above its band top instead of one step below.** *(new 12-11; `checks/bod63_lattice_atlas.py`, 4 checks, about a minute, on the data `checks/data/bod63_lattice_atlas.jsonl` made by `checks/bod63_atlas_engine.py`; open mode: the whole picture computed before reading it)*
+- (T) The atlas.
+  - For each of the 16 reflexive polygons (vertex-only Laurent polynomials L, P_k = k − L, tempered), compute m(P_k) (Jensen, with exact kinks at the Fermi set), the Jacobian, the conductor and L′(E_k, 0).
+  - Points: every integer k ∈ [−15, 15], and every rational k = a/b (b ≤ 8, |k| ≤ 12) whose conductor is ≤ 1000. About 1000 curves in all.
+  - Outside the bands, Boyd-type identities m = r·L′ hold at almost every integer k. Inside the bands, integral points are sparse: 12 classes in all, every one at integer k.
+- (T) The selection.
+  - Exactly one class has integral inside-band points in more than one geometry: 14a, in three. These are the honeycomb/dP₆ (L₆ = −1, 5), P² with its dual Hesse (x + y + 1/(xy) = −1) and dP₇ (k = −3), with m/L′ = 1, 6, 2, 4.
+  - Exactly one lattice has two integral inside points in one class: the honeycomb, with 14a at L₆ = −1 and 5, i.e. the pencil's k = 1 and 7.
+- (T) The square lattice x + 1/x + y + 1/y + k.
+  - One step below the band top (k = 3) it is 21a with m = 2L′, met once in the band. 21a is integral nowhere else inside a band.
+  - Its 15a has the honeycomb's skeleton under k ↔ 16/k: the orbits {1, 16} have m/L′ = 1, 11 and the orbits {5, 16/5} have 6 and an irrational value.
+  - Compare the honeycomb's 14a under W₂: {1, −8} with 1, 10 and {7, −8/7} with 6, ε.
+  - In both lattices the ratio-6 member is integral and its partner carries a boundary at the prime in its denominator.
+  - The difference is the band. The honeycomb's ratio-6 point k = 7 sits one step below the band top 8, on a Fermi surface (charge 2Ψ). The square's k = 5 sits one step above its band top 4, with no Fermi surface (charge 0). The square's inside partner 16/5 is not integral.
+- (T) Incidence without integrality (all rational k above, N ≤ 1000). 202 classes are met. By inequivalent geometries the most connected is 21a (4: square, P¹×P¹ duals, two others), then 14a, 91a and 126a (3 each).
+- (T) The P² and honeycomb pencils at equal parameter t.
+  - Their j-invariants agree at rational t only at t = −1 (both 14a4) and t = 0 (j = 0, twists 27a and 36a).
+  - At t = 5 they meet in the class but not the curve: P² gives 14a6 (j = 128787625/98) and the honeycomb gives 14a1 (the room).
+  - At t = −1 and t = 5, m_P²(t) − m_hex(t) = L′(14a, 0) exactly (ratios 2 − 1 and 7 − 6). Elsewhere the difference drifts (0.013 at t = −15, −0.22 at t = 1).
+- (S) Reading.
+  - The room is selected among all 2D reflexive lattices by one test: a Beilinson-integral point with a Fermi surface, met twice in one class. Only the honeycomb passes.
+  - 14a is the one class that three lattice geometries share at integral Fermi-surface points.
+  - The square lattice has the same arithmetic skeleton (two involution orbits with ratios 1 and 6, a boundary at a prime), but its ratio-6 point falls outside the band.
+  - "One step below the band top" selects 14a in the honeycomb and 21a in the square; 21a is the most connected class of the whole web, but it has no twin inside the band.
+
+▷ Next from here: (i) the dP₇ point k = −3 (14a, m = 4L′) and the P² point t = −1 (14a4, m = 2L′) as points of one more web: which isogeny maps the three geometries' 14a points to each other; (ii) the same atlas with edge binomial coefficients (the maximally mutable Laurent polynomials), where every family is tempered in the strong sense; (iii) the 3D analogue (reflexive polytopes, K3 families), to see whether a class shared by several geometries at Fermi-surface points exists there. ◁
