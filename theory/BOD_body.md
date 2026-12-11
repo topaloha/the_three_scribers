@@ -1257,3 +1257,24 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 - The closure z_a z_c = z_b holds for the read-back walls to 1.6·10⁻⁴ against √2 − 1. This follows from the read-back accuracy and is not an independent test.
 
 ▷ Next from here: (i) tones above r = 10 (or the rigorous archive) to separate 2c and 2a from the glides; (ii) the even sector, with its continuous spectrum and the cusp (φ⁺ of BOD.37); (iii) the same codec for the lepton room, X₀(33), and its square-lattice egg; (iv) the triple point, where both rooms' walls meet. ◁
+
+**BOD.74 (T; S) The observer, one point read three ways: the corner F of the room, a half of the cusp on the curve, and a deficit in the tones. The tones count the branch points of the room's three quotients: 0, 4, 4.** *(new 12-11; NEXT N1; `checks/bod74_observer.py`, 8 checks; continues BOD.47 and BOD.73; frozen before computing φ(Q₃): 71e552b196ce7d5a)*
+- (T) The point. F = i/√14 is the corner of the room where the UV road Re τ = 0 meets the Fricke wall a. W₁₄F = F, z₀ = 3F, and side a runs from F to the flavour corner P₇ (d(F, P₇) = a). As a Heegner point, F is [14, 0, 1], the principal class of discriminant −56.
+- (T, proof) The observer forces the Fricke sign. F is fixed by w₁₄, so w₁₄ has fixed points on X₀(14). The room has genus 1, so by Riemann–Hurwitz (0 = 2(2g′ − 2) + ν) w₁₄ has ν = 4 fixed points and X₀(14)/w₁₄ has genus 0. So w₁₄ acts on E = X₀(14) as Q ↦ c − Q, and ε₁₄ = −1 (root number +1). The same argument works at every genus-1 level: 11, 14, 15, 17, 19, 20, 21, 24, 27, 32, 36 and 49 all have root number +1.
+- (T, proof; BOD.47) The observer is a half of the cusp.
+  - From φ∘w_Q = ε_Qφ + φ(w_Q∞) and (ε₂, ε₇, ε₁₄) = (+1, −1, −1): w₂ is the translation by 3P, w₇ is Q ↦ 2P − Q, and w₁₄ is Q ↦ 5P − Q.
+  - So 2φ(F) = 5P, which has order 6. Then φ(F) has order exactly 12: if ord φ(F) = m, then ord 5P = m/gcd(m, 2) = 6 forces m = 12.
+  - Recomputed from the q-series at F: x(F) = 36.5741072091846…, 2φ(F) = (9, −33), 6φ(F) = (1, −1), 12φ(F) = O.
+- (T, frozen, came true) The orbit. The four fixed points of w₁₄ are the four Heegner points of discriminant −56, one per class of Cl(K) = Z/4. Their images are the four halves φ(F) + E[2] of 5P.
+  - The corner Q₃ = 1/3 + i/(3√14) is [42, −28, 5] ~ [3, 2, 5], the class of 𝔭₃.
+  - φ(Q₃) is a half of 5P of order 12, and φ(Q₃) − φ(F) is the 2-torsion point with x = (−5 + 7√−7)/8, which is not rational.
+  - The class [𝔭₂] = [𝔭₃]² acts as w₂, the translation by 3P.
+- (T, proof + numerical) The observer in the tones. In the codec of BOD.73 each fixed point of W_X is a half-turn with trivial centraliser in Γ₀(14) (no elliptic points). Its orbital integral is (1/4)∫h(t) sech(πt) dt, and the odd sum O_X takes −½ of it. So
+  Σ_odd (sign on a)·h(r) = a·g(0) − Σ_{2Q = 5P} (1/8)∫h(t) sech(πt) dt:
+  the Fricke-signed tones hear the wall a minus the observer's orbit, each of its four points with weight (1/8)∫h sech. Counted from the 80 odd tones at σ = 2.5:
+  - Fricke channel (wall a): 3.99665 points, the observer F and its Cl(K) orbit;
+  - w₇ channel (wall c): 3.99995 points, the halves of 2P (the flavour corners P₇, R and their images);
+  - w₂ channel (wall b): 0.00255 points. w₂ is a translation, and X₀(14)/w₂ is the egg, of genus 1, an unramified quotient.
+- (S) One fact, three readings. On a room of genus 1, w₁₄F = F is three things at once: the corner F of the room, the half of the cusp φ(F) of order 12 on the curve, and a deficit of four corner points in the Fricke channel of the tones. The same fact forces ε₁₄ = −1. The step wall b is the wall without a corner, because its quotient is the egg.
+
+▷ Next from here: (i) the observer's own ear: the tones sampled at F. Only the even tones with w₁₄ = +1 (Neumann on both of F's walls) are nonzero there, and this separates F from Q₃, which the trace cannot do (both corners have the sign product w₁₄). (ii) The same three readings for the lepton room X₀(33), where the observer φ(i/√33) has order 4 (BOD.61) and its orbit is Cl(Q(√−33)) = V₄. (iii) The triple point, where both observers' orbits meet. ◁

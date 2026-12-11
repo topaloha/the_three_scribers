@@ -23,6 +23,7 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 - Material here: BOD.39 (tones against loops at every moment of time), BOD.56–58 (the hexagon pencil, the room and the egg, the free energy), FLV.22 (the mixing angles as walls of room 14, the phase from room 33).
 - Quantity: the length spectrum of the room's group against its tones; which tones carry the loops 2a, 2b, 2c.
 - (12-11) First result, BOD.73: the 80 odd tones read back the three walls through their Neumann/Dirichlet signs (b, c, a to 3.6·10⁻⁴, 4.6·10⁻⁶, 2.4·10⁻⁴), and in the w₂-signed wave trace the wall b sounds twice, as a mirror at time 0 and as the loop 2b, with equal weight because sinh b = 1.
+- (12-11) Second result, BOD.74: the observer F is read three ways by one fact (w₁₄F = F on a genus-1 room): the corner of the room, the half φ(F) of the cusp of order 12, and a deficit of exactly four corner points in the Fricke channel of the tones (3.99665 counted). The tones count the branch points of the three quotients: 0 (w₂, the egg), 4 (w₇), 4 (w₁₄).
 
 ## N1′. Derive the dictionary from the quadrilateral (demoted 12-11; was the main move; H ~15%)
 

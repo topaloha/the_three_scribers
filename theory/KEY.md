@@ -54,6 +54,7 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
   - L(E⁽⁻⁷⁾, 1) = 1.001977195769877;
   - L(E/H, 1) = 2.184397292082662065, isogeny invariant.
 - Over H: E(H)_tors = Z/12 × Z/2. The observer point φ(F) has order 12, and 2φ(F) = φ(0) has order 6.
+- The tones count the branch points of the room's three Atkin–Lehner quotients: 0 for w₂ (the egg, genus 1), 4 for w₇ (the flavour corners, halves of 2P), 4 for w₁₄ (the observer's orbit, the halves of 5P = φ(0)); measured from the odd tones 0.0025, 3.99995, 3.99665 (BOD.74).
 
 ## 5. The isogeny class over H (the ghost map)
 
