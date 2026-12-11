@@ -34,4 +34,33 @@ chk('the tones count the branch points (sigma 2.5, one corner point = (1/8) int 
 curves = {11: '[0,-1,1,-10,-20]', 14: '[1,0,1,4,-6]', 15: '[1,1,1,-10,-10]', 17: '[1,-1,1,-1,-14]', 19: '[0,1,1,-9,-15]', 20: '[0,1,0,4,4]', 21: '[1,0,0,-4,-1]', 24: '[0,-1,0,-4,4]', 27: '[0,0,1,0,-7]', 32: '[0,0,0,4,0]', 36: '[0,0,0,0,1]', 49: '[1,-1,0,-2,-1]'}
 good = all(int(G('ellglobalred(ellinit(%s))[1]' % co)) == N and int(G('ellrootno(ellinit(%s))' % co)) == 1 for N, co in curves.items())
 chk('every genus-1 level N (11, 14, 15, 17, 19, 20, 21, 24, 27, 32, 36, 49) has root number +1: i/sqrt N is always a Fricke fixed point, so the Fricke sign must be -1', good)
+# 12-11 additions: the exact weight of one corner, the class group on the observer's orbit, the ears of the four corners
+def wt(al):
+    half = mp.pi*mp.quad(lambda w: mp.exp(-al*w)/mp.sqrt(1 + w), [0, 1, 10, 200])
+    ihs = 2*mp.sqrt(mp.pi/al)*mp.quad(lambda u: mp.exp(-al*mp.sinh(u/2)**2)*mp.sech(u/2), [-80, -10, 0, 10, 80])   # int h sech = int g(u) sech(u/2) du
+    mir = mp.quad(lambda w: mp.exp(-al*w)/mp.sqrt(w), [0, 1, 10, 200])
+    return half - ihs/4, mir - mp.sqrt(mp.pi/al)
+dev = [wt(al) for al in (0.7, 2, 5)]
+chk('one corner weighs exactly (1/4) int h sech in the trace: int_H k(z, Wz) dmu = pi int k(w)(1+w)^(-1/2) dw = (1/4) int h(r) sech(pi r) dr, and a mirror weighs Q(0) = g(0)/2 per unit length (kernels exp(-alpha w), alpha = 0.7, 2, 5)',
+    all(abs(d1) < 1e-12 and abs(d2) < 1e-9 for d1, d2 in dev))
+G('W2(t) = (8*t + 1)/(14*t + 2)'); G('frm(t) = my(A = round(sqrt(56)/(2*imag(t))), B = round(-2*A*real(t))); Qfb(A, B, (B^2 + 56)/(4*A))')
+cls = [G('qfbred(frm(%s))' % t) for t in ('I/sqrt(14)', '1/3 + I/(3*sqrt(14))', 'W2(I/sqrt(14))', 'W2(1/3 + I/(3*sqrt(14)))')]
+lat = G('my(d = z(W2(1/3 + I/(3*sqrt(14)))) - z(-1/3 + I/(3*sqrt(14))), w = E.omega, v = matsolve([real(w[1]), real(w[2]); imag(w[1]), imag(w[2])], [real(d); imag(d)])); norml2(v - round(v))')
+chk('the class group walks the orbit and [p2] = [p3]^2 is w2: F, Q3, W2F, W2Q3 are [1,0,14], [3,2,5], [2,0,7], [3,-2,5]; phi(W2F) = phi(F) + 3P; W2Q3 = s0Q3 on X0(14) and phi(s0Q3) = phi(Q3) + 3P',
+    cls == [G('Qfb(1,0,14)'), G('Qfb(3,2,5)'), G('Qfb(2,0,7)'), G('Qfb(3,-2,5)')] and G('qfbred(qfbcomp(Qfb(3,2,5), Qfb(3,2,5)))') == G('Qfb(2,0,7)')
+    and abs(G('norml2(ellztopoint(E, z(W2(I/sqrt(14)))) - elladd(E, PF, [1,-1]))')) < 1e-40 and abs(lat) < 1e-40
+    and abs(G('norml2(ellztopoint(E, z(-1/3 + I/(3*sqrt(14)))) - elladd(E, PQ, [1,-1]))')) < 1e-40)
+Fp, P7, Q3p, Rp = mp.mpc(0, 1/mp.sqrt(14)), mp.mpc(0.25, 1/(4*mp.sqrt(7))), mp.mpc(mp.mpf(1)/3, 1/(3*mp.sqrt(14))), mp.mpc(0.5, 1/mp.sqrt(28))
+onw = {'s0': lambda z: abs(z.real), 's4': lambda z: abs(z.real - 0.5), 'a': lambda z: abs(abs(z) - 1/mp.sqrt(14)), 'b': lambda z: abs(abs(z - mp.mpf(2)/7) - 1/(7*mp.sqrt(2))), 'c': lambda z: abs(abs(z - 0.5) - 1/mp.sqrt(28))}
+corners = {'F': (Fp, ('s0', 'a')), 'P7': (P7, ('a', 'b')), 'Q3': (Q3p, ('b', 'c')), 'R': (Rp, ('c', 's4'))}
+sgn = {'s0': lambda e, u, v: e, 's4': lambda e, u, v: e, 'a': lambda e, u, v: e*u*v, 'b': lambda e, u, v: e*u, 'c': lambda e, u, v: e*v}
+cnt = {}
+for x in T:
+    k = (1 if x['parity'] == 'even' else -1, x['w2'], x['w7']); cnt[k] = cnt.get(k, 0) + 1
+ears = {k: [n for n, (z, (u, v)) in corners.items() if sgn[u](*k) == 1 and sgn[v](*k) == 1] for k in cnt}
+law = all((len(h) == 4) if k == (1, 1, 1) else (len(h) == 1 if k[1] == -1 else len(h) == 0) for k, h in ears.items())
+geo = all(onw[u](z) < 1e-15 and onw[v](z) < 1e-15 for z, (u, v) in corners.values()) and abs(1 + abs(Fp - P7)**2/(2*Fp.imag*P7.imag) - 2*mp.sqrt(2)) < 1e-15
+chk('each corner has its own ear: (+,+,+) is heard at all four corners, each class with w2 = -1 at exactly one, each other class with w2 = +1 at none; F hears (+,-,-), Q3 hears (-,-,-); the corners lie on their walls and d(F, P7) = a',
+    law and geo and len(cnt) == 8 and ears[(1, -1, -1)] == ['F'] and ears[(-1, -1, -1)] == ['Q3'],
+    '| ' + ', '.join('%+d%+d%+d: %d tones -> %s' % (k + (cnt[k], '/'.join(ears[k]) or 'none')) for k in sorted(cnt, reverse=True)))
 print('%d/%d checks pass' % (sum(ok), len(ok)))

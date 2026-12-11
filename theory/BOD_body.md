@@ -1258,7 +1258,7 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 
 ▷ Next from here: (i) tones above r = 10 (or the rigorous archive) to separate 2c and 2a from the glides; (ii) the even sector, with its continuous spectrum and the cusp (φ⁺ of BOD.37); (iii) the same codec for the lepton room, X₀(33), and its square-lattice egg; (iv) the triple point, where both rooms' walls meet. ◁
 
-**BOD.74 (T; S) The observer, one point read three ways: the corner F of the room, a half of the cusp on the curve, and a deficit in the tones. The tones count the branch points of the room's three quotients: 0, 4, 4.** *(new 12-11; NEXT N1; `checks/bod74_observer.py`, 8 checks; continues BOD.47 and BOD.73; frozen before computing φ(Q₃): 71e552b196ce7d5a)*
+**BOD.74 (T; S) The observer, one point read three ways: the corner F of the room, a half of the cusp on the curve, and a deficit in the tones. The tones count the branch points of the room's three quotients: 0, 4, 4.** *(new 12-11; NEXT N1; `checks/bod74_observer.py`, 11 checks; continues BOD.47 and BOD.73; frozen before computing φ(Q₃): 71e552b196ce7d5a)*
 - (T) The point. F = i/√14 is the corner of the room where the UV road Re τ = 0 meets the Fricke wall a. W₁₄F = F, z₀ = 3F, and side a runs from F to the flavour corner P₇ (d(F, P₇) = a). As a Heegner point, F is [14, 0, 1], the principal class of discriminant −56.
 - (T, proof) The observer forces the Fricke sign. F is fixed by w₁₄, so w₁₄ has fixed points on X₀(14). The room has genus 1, so by Riemann–Hurwitz (0 = 2(2g′ − 2) + ν) w₁₄ has ν = 4 fixed points and X₀(14)/w₁₄ has genus 0. So w₁₄ acts on E = X₀(14) as Q ↦ c − Q, and ε₁₄ = −1 (root number +1). The same argument works at every genus-1 level: 11, 14, 15, 17, 19, 20, 21, 24, 27, 32, 36 and 49 all have root number +1.
 - (T, proof; BOD.47) The observer is a half of the cusp.
@@ -1276,5 +1276,25 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - w₇ channel (wall c): 3.99995 points, the halves of 2P (the flavour corners P₇, R and their images);
   - w₂ channel (wall b): 0.00255 points. w₂ is a translation, and X₀(14)/w₂ is the egg, of genus 1, an unramified quotient.
 - (S) One fact, three readings. On a room of genus 1, w₁₄F = F is three things at once: the corner F of the room, the half of the cusp φ(F) of order 12 on the curve, and a deficit of four corner points in the Fricke channel of the tones. The same fact forces ε₁₄ = −1. The step wall b is the wall without a corner, because its quotient is the egg.
+
+- (T, 12-11, check 9) The weight of one corner, exact. For a half-turn W with trivial centraliser, put polar coordinates (ρ, ϑ) about its fixed point. Then d(z, Wz) = 2ρ, u(z, Wz) = sinh²ρ, and
+  ∫_H k(z, Wz) dμ = 2π∫₀^∞ k(sinh²ρ) sinh ρ dρ = π∫₀^∞ k(w)(1 + w)^{−1/2} dw.
+  With Q(v) = ∫_v^∞ k(w)(w − v)^{−1/2} dw, g(u) = 2Q(sinh²(u/2)), and sech(u/2) the Fourier transform of sech(πr):
+  ∫h(r) sech(πr) dr = ∫g(u) sech(u/2) du = 4∫₀^∞ Q(v) v^{−1/2}(1 + v)^{−1} dv = 4∫₀^∞ k(w)·[∫₀^w dv/((1 + v)√(v(w − v)))] dw = 4π∫₀^∞ k(w)(1 + w)^{−1/2} dw,
+  because the inner integral is π/√(1 + w). So one corner weighs ¼∫h sech in the trace and ⅛∫h sech in O_X, with no fitted constant. A mirror of length L weighs L·Q(0) = L·g(0)/2 by the same substitution (u = sinh²t at distance t from the mirror). Tested on k = e^{−αw}, α = 0.7, 2, 5, to 15 digits.
+- (T, 12-11, check 10) The class group walks the observer's orbit, and [𝔭₂] = [𝔭₃]² is w₂. With W₂ = [[8, 1], [14, 2]], W₂F = 5/9 + i/(9√14) is [126, −140, 39] ~ [2, 0, 7], and W₂Q₃ is [966, −1064, 293] ~ [3, −2, 5]; [3, 2, 5]² ~ [2, 0, 7]. On the curve φ(W₂F) = φ(F) + 3P. On X₀(14), W₂Q₃ is the mirror image s₀Q₃ = −1/3 + i/(3√14) (their z differ by a period), and φ(s₀Q₃) = φ(Q₃) + 3P. So the orbit is φ(F) + {O, T, 3P, T̄}, and the classes of F, Q₃, W₂F, W₂Q₃ are 1, [𝔭₃], [𝔭₃]², [𝔭₃]³: multiplication by [𝔭₃] runs the 4-cycle F → Q₃ → W₂F → W₂Q₃ → F, with offsets O → T → 3P → T̄ → O. The class group Z/4 and the translations E[2] = (Z/2)² both act simply transitively on the same four points. They agree on the square ([𝔭₃]² = translation by 3P = w₂), and complex conjugation inverts the class ([3, 2, 5] ↦ [3, −2, 5]).
+- (T, 12-11, check 11) Each corner has its own ear. A tone can be nonzero at a corner only if its signs on both walls through it are +1 (sign on s₀ and s₄: ε₀; on a: ε₀w₂w₇; on b: ε₀w₂; on c: ε₀w₇). The corners: F on s₀ and a, P₇ on a and b, Q₃ on b and c, R on c and s₄; d(F, P₇) = a (cosh d = 2√2). The 138 tones below r = 10 by class (ε₀, w₂, w₇):
+  - (+, +, +): 17 tones, heard at all four corners;
+  - (+, −, −): 14, heard at F only (the observer's ear);
+  - (−, −, +): 21, at P₇ only;
+  - (−, −, −): 20, at Q₃ only;
+  - (+, −, +): 14, at R only;
+  - (+, +, −): 13, (−, +, +): 17, (−, +, −): 22, silent at all four corners.
+  Every class with w₂ = −1 is heard at exactly one corner, and every class with w₂ = +1 except (+, +, +) (the class of the constant) is heard at none: the egg's tones reach the corners only through the class of the constant. The trace weighs F and Q₃ alike (half-turns of the w₁₄ coset, ¼∫h sech each); their ears differ: F hears an even class, Q₃ an odd one.
+- (precision, 12-11) The display above is only the identity, mirror and corner part of the trace formula. Omitted are the hyperbolic terms of the W₁₄ coset (W₁₄·[[α, β], [14γ, δ]] has normalised trace √14(β − γ); shortest length 2 arccosh(√14/2) = 2.47789) and the glide terms of the R_a coset (normalised trace √14(β + γ); shortest length 2 arsinh(√14/2) = 2c = 2.76866). At σ = 2.5, g(2.47789) = 4.6·10⁻⁹ and g(2c) = 3.9·10⁻¹¹. (H 95%) The gap 4 − 3.99665 (0.00041 in O_a) is therefore the truncation of the tones at r = 10: h(10) = 3.4·10⁻⁴ at σ = 2.5, and 3.9·10⁻³ at σ = 3, where the count drops to 3.968.
+- (rediscovery, 12-11) Searched before calling anything new.
+  - The twelve-level root numbers are BOD.48's (ε_N = −1 at all twelve genus-1 levels). New here is only the one-line reason: w_N fixes i/√N, and an involution of a genus-1 curve with a fixed point acts as −1 on the differential.
+  - The counts n_b = 0, n_c = n_a = 4 are BOD.73's. New here is that they are Riemann–Hurwitz on the room, and that the Fricke four are the observer's orbit of BOD.47.
+  - The halves themselves are BOD.47's. New here are the place of the room's corner Q₃ in the orbit (offset T, class [𝔭₃]), the 4-cycle, the exact weight and the ears.
 
 ▷ Next from here: (i) the observer's own ear: the tones sampled at F. Only the even tones with w₁₄ = +1 (Neumann on both of F's walls) are nonzero there, and this separates F from Q₃, which the trace cannot do (both corners have the sign product w₁₄). (ii) The same three readings for the lepton room X₀(33), where the observer φ(i/√33) has order 4 (BOD.61) and its orbit is Cl(Q(√−33)) = V₄. (iii) The triple point, where both observers' orbits meet. ◁
