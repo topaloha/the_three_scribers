@@ -1,0 +1,24 @@
+N1 frozen predictions, 2026-12-11, written before summing the tones. The codec of the room (NEXT N1): do the room's tones send its walls?
+
+Setting. The room's tones: checks/data/maass14_tones.json, 138 Maass cusp forms of Gamma0(14) in [1, 10] sorted by parity e0 and
+Atkin-Lehner signs (w2, w7); the sign of a tone on wall b is e0 w2, on wall c e0 w7, on the Fricke arc a e0 w2 w7 (BOD.34).
+Odd tones (e0 = -1) have no continuous spectrum and no constant term, and the signed sums over them are free of the cusp:
+O_X(h) := sum over odd tones of (sign on wall X) h(r) = (1/2)[Tr(R_X h) - Tr(W_X h)], R_X the reflection in wall X, W_X the
+Atkin-Lehner involution of the same type. Derived (Iwaniec normalisation, g the Fourier transform of h, g(0) = (1/2pi) int h):
+  mirror term: a mirror of total length L on Gamma0(14)\H contributes L g(0)/2; the type-X mirrors have total length 4X (8 rooms,
+  each side shared by 2), so Tr(R_X h) contains 2X g(0) and O_X contains X g(0);
+  corner term: a rotation by pi with trivial centraliser contributes (1/4) int h(t) sech(pi t) dt; W_2 has no fixed points on X0(14),
+  W_7 and W_14 have 4 each (Riemann-Hurwitz: X0(14)/w7 and X0(14)/w14 have genus 0), so O_c and O_a lose (1/2) int h sech;
+  loops and glides: all type-X loops and glides have length >= 2b = 1.763, negligible for sigma >= 2.5.
+Predicted: O_b = b g(0); O_c = c g(0) - (1/2) int h sech(pi t) dt; O_a = a g(0) - (1/2) int h sech(pi t) dt; O_a - O_c = (a - c) g(0).
+sigma = 2.5: g(0) = 0.997355701, (1/2)int h sech(pi t) = 0.490463376; targets O_b = b g(0) = 0.8790429717, O_c = c g(0) - E = 0.890205734, O_a = a g(0) - E = 1.205083411, O_a - O_c = (a - c) g(0) = 0.3148776771
+sigma = 3: g(0) = 1.196826841, (1/2)int h sech(pi t) = 0.4932840396; targets O_b = b g(0) = 1.054851566, O_c = c g(0) - E = 1.163518892, O_a = a g(0) - E = 1.541372105, O_a - O_c = (a - c) g(0) = 0.3778532125
+sigma = 3.5: g(0) = 1.396297981, (1/2)int h sech(pi t) = 0.4950230038; targets O_b = b g(0) = 1.23066016, O_c = c g(0) - E = 1.43791375, O_a = a g(0) - E = 1.878742498, O_a - O_c = (a - c) g(0) = 0.440828748
+
+N1-P1 (85%): O_b = b g(0) within 2% at sigma = 2.5, 3, 3.5 (h = exp(-r^2/(2 sigma^2))).
+N1-P2 (80%): O_c and O_a match their targets within 2% at the same sigmas.
+N1-P3 (85%): O_a - O_c = (a - c) g(0) within 2%.
+N1-P4 (70%): the odd w2-signed wave trace W2(l) = sum_odd w2 h(r) cos(r l), sigma = 3: W2(0) = -b g(0) within 3%, and its local maxima
+  on [1.2, 3.6] lie within 0.06 of the type-2 loops 2b = 1.7627, 2c = 2.7687, 2a = 3.4001 (the walls' doubled lengths).
+N1-P5 (70%): W7 (odd, w7-signed) has no local maximum within 0.15 of 2b or 2c and one within 0.08 of 2 arccosh(sqrt7) = 3.2452;
+  W14 (odd, w2 w7-signed) has a local maximum within 0.08 of 2 arccosh(sqrt14/2) = 2.4763.

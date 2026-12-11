@@ -22,6 +22,7 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 - The move: derive the Standard Model parameters from first principles through this identification. The user: provable.
 - Material here: BOD.39 (tones against loops at every moment of time), BOD.56–58 (the hexagon pencil, the room and the egg, the free energy), FLV.22 (the mixing angles as walls of room 14, the phase from room 33).
 - Quantity: the length spectrum of the room's group against its tones; which tones carry the loops 2a, 2b, 2c.
+- (12-11) First result, BOD.73: the 80 odd tones read back the three walls through their Neumann/Dirichlet signs (b, c, a to 3.6·10⁻⁴, 4.6·10⁻⁶, 2.4·10⁻⁴), and in the w₂-signed wave trace the wall b sounds twice, as a mirror at time 0 and as the loop 2b, with equal weight because sinh b = 1.
 
 ## N1′. Derive the dictionary from the quadrilateral (demoted 12-11; was the main move; H ~15%)
 

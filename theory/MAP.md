@@ -306,6 +306,7 @@ The project description on claude.ai summarizes the May–June layer (beginning_
   - `checks/bod71_d1_mobius.py` (BOD.71, seconds: cross-ratio −1 of the flow quadruple, j = 432/7 of the CM roots, 0/24 Möbius bijections in H, the Galois permutations of the roots)
   - `checks/dead_square_lattice_lepton_egg.py` (DEAD 12-11 retraction of BOD.63's room verdict, 4 checks, seconds: the lepton egg [1, 1, 0, −146, 621], conductor 33, sits on the square lattice at k² = 432/11, outside BOD.63's scan)
   - `checks/flv22_object_pmns.py` (FLV.22, 9 checks, seconds: the object's θ₂₃ relation gives cos 2θ₂₃ = 1/15, sin²θ₂₃ = 7/15, tan θ₂₃ = tanh a = √(7/8), θ₂₃ = ½ gd(2a); θ₁₂ = 2 gd c − 90°; sin²θ₁₃ = 25/1134; room 33's phase tan²δ = 11/3 on four branches; e^{2c₃₃} not integral; |J| = 0.02966)
+  - `checks/bod73_room_codec.py` (BOD.73, 9 checks, seconds: the odd tones' signed sums read back the walls b, c, a; W₂(0) = −b g(0), W₂(2b) = +b g(0); frozen 416d3d8b504229f4). BOD.72 is not used: the ladder half-angle computation it was reserved for (frozen files `checks/data/frozen_bod72_pred*.txt`) was withheld as drift (DEAD 12-11, item 8).
 
 - Still owed from the list below: BOD.23–26/28 (the chambers of the 13 reflective levels, the area table and the tail theorem are now done: BOD.33, `checks/bod25_area_tail.py`; covering law ported: `checks/bod25_cover_arith.py`, `checks/bod25_cover_geometry.py`), the STP items listed under `checks/stp_owed_v1.py` (STP.33 is ported: `checks/stp33_neron_heights.py`).
 
