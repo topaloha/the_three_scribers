@@ -1089,4 +1089,10 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - So BOD.48's Tamagawa exchange (v₂(Δ) = 2v₇(Δ)), BOD.60's ε and BOD.58's twin point are one fact: the room sits one step below the band top.
 - (T, negative) The charge at the CM point τ = 1/2 + i/(2√3) (36a, j = 0) is N⁺(2) = 0.6013671757943581550016…. No relation with Cl₂(π/3)/π, √3/π, log 2/π, log 3/π, ζ(3)/π², Γ(1/3)³/π² or L′(36a, 0)/π (40 digits, small bases).
 
-▷ Next from here: (i) P-H2 on a second class with two integral points (none in these scans; the room's pair is unique so far); (ii) the boundary constants at p = 3 (k = 3, 6, 9, 12, 24, −3, −6, −9): one ε₃ with B₃ weights, or one per curve (BOD.60 ▷(iii)); (iii) the square family's point one step below its band top (k = 3, r = 9). ◁
+- (T, frozen 9a0c84ff1e6eab4e, P7 65%, came true) One boundary constant per class and prime. In class 30a the three singly integral points k = 3, 9, 24 have their boundary only at 3, with m⁺/L′ = 1, 3, 5. With x_k = m⁻(k)/L′(30a, 0):
+  - x₂₄ = x₃ = 0.6185219278315650804711324404507112388642…;
+  - x₉ = 3 − 4x₃;
+  - both relations hold to 95 digits with coefficients ≤ 4.
+  This is the room/egg pattern of 14a at 7 (x_room = 12ε, x_egg = 6ε − 3) in a second class at a second prime, which answers BOD.60 ▷(iii) for (p, N) = (3, 30). There is no relation between x₃ and ε, either directly or with the L′ of both classes (38 digits). So the constant is one per (class, prime), not universal.
+
+▷ Next from here: (i) P-H2 on a second class with two integral points (none in these scans; the room's pair is unique so far); (ii) a class with boundaries at two primes (90: k = 5, −16, …) to see whether the constants add, ε₃ + ε₅, or mix; (iii) the square family's point one step below its band top (k = 3, r = 9). ◁

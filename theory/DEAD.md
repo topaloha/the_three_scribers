@@ -552,3 +552,4 @@ These errors remain in the archived corpus; the theory files are corrected. (* =
 - *(12-11, BOD.61 P1; BOD.62)* "The square-lattice family decides per-point complex rationality" (60%). At fixed k it is vacuous (one torsion value, D(2P) = 0). Across k no class has two integral band points: only k = 2 is integral in the four classes met twice.
 - *(12-11, open mode; BOD.62)* "Antisymmetric integrality ⟺ k has no odd prime factor". It fails at k = 16, 32, 64, −16, −32, where v₂(Δ) = 3a + 3 makes an I_n with 3 | n at 2. The true rule is BOD.60's B₃ law, not a parity rule.
 - *(12-11; BOD.62)* A closed form for the charge N⁺(2) at the CM point of the pencil in Clausen, log, ζ(3) and Γ(1/3)³ values: none at 40 digits (a weak negative; more digits needed).
+- *(12-11; BOD.62)* "The boundary constants are universal across classes": x₃(30a) has no relation with ε(14a), either directly or through L′(30a, 0) and L′(14a, 0) (38 digits, coefficients ≤ 10⁵).
