@@ -1,0 +1,17 @@
+BOD.72 frozen predictions, 2026-12-11, written before any computation of the lepton half-angle field.
+
+Correction found while setting up (algebra, not a prediction): w = e^{2i gamma} = (sqrt p + i sqrt s)^2/(p+s), so
+cos^2 gamma = p/(p+s), not p/q^2. Room (2,3,7): p+s = 9 = q^2, cos gamma = sqrt2/3. Lepton (3,5,11): p+s = 14,
+cos^2 gamma_l = 3/14, so the "cos gamma = sqrt3/5" of the last turn was wrong. Half-angle: alpha = cos^2(gamma/2)
+= (1 + sqrt(p/(p+s)))/2, minimal polynomial of cos(gamma/2): 4(p+s)x^4 - 4(p+s)x^2 + s. Lepton: 56x^4 - 56x^2 + 11.
+
+P35 (stated last turn): 5 divides the conductor of the lepton half-angle field over its wall field. Now expected FALSE, 99%.
+P36 (95%): for every ladder member k = 2..40, the splitting field L_k of 4(p+s)x^4 - 4(p+s)x^2 + s is totally real,
+  of degree 8 (D4), and cyclic quartic over Q(sqrt(ps)).
+P37 (80%): the odd part of the conductor of L_k/Q(sqrt(ps)) is exactly the product of the primes above the odd primes
+  dividing p+s, each with exponent 1. Lepton: the odd part is (7), the room's s.
+P38 (70%): lepton: both primes above 2 (2 splits in Q(sqrt33)) divide the conductor.
+P39 (90%): the room's (3) is central: L'' = Q(sqrt2, sqrt7, sqrt(3+sqrt2)) (twist of L by Q(sqrt3)) is a totally real D4
+  field, cyclic over Q(sqrt14), with conductor a pure power of p2 (unramified outside 2).
+P40 (85%): the lepton's (7) is not central: B_l = Q(sqrt42, sqrt154) is ramified at 7, so no quadratic twist of L_l
+  removes 7.

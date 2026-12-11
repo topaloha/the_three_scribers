@@ -24,7 +24,7 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 - Angles: γ = arctan √(7/2) = gd c = 61.87449°; gd a = arctan √7 = 69.29519°; gd b = 45°.
 - e^{2iγ} = (2 + √−14)/(2 − √−14) = −(5 − 2√−14)/9.
 - Λ(γ) = ½Cl₂(2γ) = 0.320041443913868, the Ising free energy at the CP angle. Λ(π/2 − γ) = 0.506519826485392.
-- Flavour readings of the corpus (FLV, status there): sin θ₁₂ = (s − p)/(s + p) = 5/9, sin²θ₂₃ = 7/15, tan²θ₁₃ = 25/1109.
+- Flavour (the object, FLV.22, restored 12-11): sin θ₁₂ = (s − p)/(s + p) = 5/9 = 1 − 2 sech²c; θ₂₃ = arctan(tanh a) = ½ gd(2a) = 43.0887°, sin²θ₂₃ = 7/15; tan²θ₁₃ = 25/1109; δ_PMNS from room 33: tan²δ = 11/3, sin²δ = 11/14 (branch open); CKM: γ = gd c, 2β = gd b.
 
 ## 3. Fields, ideals, points
 

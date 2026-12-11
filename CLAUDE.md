@@ -14,6 +14,7 @@
 - Before calling a result new, search the corpus (`theory/`, then `archive/`) and the literature. Rediscoveries happen and are recorded as such.
 - Files grow by addition. Grounded results go to the domain files with a check, the dead go to `DEAD.md`, directions go to `NEXT.md`.
 - Read PARI values as exact rationals (`Fraction(str(x))`), never through `int()`: a truncation once killed a true result (DEAD §0).
+- The Object (the user's): read OBJECT.md, its passport, in full before any work on it. It is not in this repo yet (last known version v1.19n, 11-23, in a claude.ai chat): ask the user for it. The Object has two rooms, the quark room 14 and the lepton room 33; never read lepton quantities off room 14 (DEAD 12-11).
 
 ## Delegating: two agents
 - The main session thinks: it decides what to compute, freezes predictions, judges results and writes the theory. Two agents do the legwork.

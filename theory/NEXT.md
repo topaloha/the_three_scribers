@@ -10,11 +10,20 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 
 1. All the corpus's coincidences are one configuration: four cusps, two interlacing distinctions, their crossing F, one cross-ratio fixed by arithmetic (`THEORY.md` §1).
 2. The open problem is no longer "find more coincidences". It is: **why does an observer at the crossing measure what we call mixing and CP?** That is, derive the dictionary.
+   (12-11) Restored: the main move is N1 = the codec below. The dictionary is demoted to N1′; its lepton rows were the drift (DEAD 12-11).
 3. The data will decide the dictionary within ~10 years (JUNO θ₁₂, γ, α, the θ₂₃ octant). The mathematics stands either way.
 
 ---
 
-## N1. Derive the dictionary from the quadrilateral (main move; H ~15%)
+## N1. The codec (the user's N1, restored 12-11; main move)
+
+- Sending the tones sends the loops. The room is a codec: its Selberg trace formula has the tones (the Maass spectrum) on one side and the loops (lengths 2·wall, the step row) on the other, and loops ↔ tones is a bijection (OBJECT v1.19n, 1b.8). The room is the mechanism of generation through the trace formula.
+- The graphene identification: X₀(14)/w₂ with μ² = 1/7 (the egg); the density of states equals the period exactly for k = 1…7. One mathematical object describes the geometry of the room and a concrete lattice model.
+- The move: derive the Standard Model parameters from first principles through this identification. The user: provable.
+- Material here: BOD.39 (tones against loops at every moment of time), BOD.56–58 (the hexagon pencil, the room and the egg, the free energy), FLV.22 (the mixing angles as walls of room 14, the phase from room 33).
+- Quantity: the length spectrum of the room's group against its tones; which tones carry the loops 2a, 2b, 2c.
+
+## N1′. Derive the dictionary from the quadrilateral (demoted 12-11; was the main move; H ~15%)
 
 - **Postulate to test.** The observables of a sector are the angles of the configuration — cusps, diagonals, the D = −56 and D = −7 centres, the second focus i — read from the crossing point *inside that sector's algebra* (body: distances; definite sectors: angles; OBS.31).
 - **Quantity.** The full table: the CM points {−56, −7, −4, −8, −28} × the four sectors × the embedding types I/II, with every pairwise angle or distance (the wide view's move 2; the empty cells of its table).

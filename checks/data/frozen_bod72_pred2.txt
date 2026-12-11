@@ -1,0 +1,9 @@
+BOD.72 second freeze, 2026-12-11, after the k = 2..40 scan and before computing k = 65.
+
+Local analysis (written before computing): with D = p + s and alpha = (D + sqrt(pD))/(2D), an odd prime l | D has
+v(alpha) = -v_l(D) at the prime above l if v_l(D) is odd, and v(alpha) = -v_l(D)/2 if v_l(D) is even. Hence l ramifies
+in L_k iff 4 does not divide v_l(D). The frozen P37 ("all odd primes of p+s") is therefore expected to FAIL first at
+k = 65, where p+s = 324 = 2^2 * 3^4.
+
+P37' (90%): k = 65, (p,q,s) = (65,129,259), base Q(sqrt(65*259)): the conductor of L_65 has no prime above 3.
+P37'' (85%): odd part of the conductor = primes above odd l with 4 not dividing v_l(p+s), exponent 1, for all k <= 120.
