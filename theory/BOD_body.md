@@ -1054,7 +1054,7 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - Only two of the eight classes have both ends conductors of elliptic curves: [14, 0, 33] and [11, 0, 42].
   - Ranks over K by genus channel, in the order above (ellrank, lower bound = upper bound): quark (0, 2, 1, 1, 2, 0, 1, 1), lepton (0, 0, 1, 1, 0, 2, 1, 1).
   - In the four odd channels both rooms take their rank from the same twists, D = 616, 264, 33, −24.
-  - In the b-channel (8, −231) the quark room has a double zero (E₁₄^(−231), conductor 106722, has rank 2 and L″/2 = 17.1708975487…; E₁₄^(8) has rank 0). The lepton room has none there; its double zero is in (21, −88).
+  - In the b-channel (8, −231) the quark room has a double zero (E₁₄^(−231) = [1, −1, 0, 239013, 75425125], conductor 106722, has rank 2 with generators (254, 12221), (3606/25, 1319081/125), regulator 3.0763953848675…, L″(1) = 17.1708975487…, Ш_an = 1; the regulator has no relation with b, b², log 2, log 3, log 7, log 11, π; E₁₄^(8) has rank 0). The lepton room has none there; its double zero is in (21, −88).
   - The control pair (11a1, 42a1) has the pattern +−−++−−+, and its two members differ in the odd channel (8, −231).
 - (S) Reading. Three statements of the project get a literal form.
   - "Two sectors are one object seen from two angles": the single ambiguous form 14x² + 33y².
