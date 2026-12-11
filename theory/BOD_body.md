@@ -1229,3 +1229,10 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 **BOD.70 (T) Stark units of Q(√14) generate the half-angle field, but cos(γ/2) is not one of them.** *(new 12-11; `checks/bod70_stark_half_angle.py`, seconds)*
 - For the conductor 𝔭₂⁴·(3) and the subgroup cutting out Q(√14)(cos(γ/2)), PARI's bnrstark returns a quartic over Q(√14). Its leading coefficients are −(2756√14 + 10312) and 1961976√14 + 7341036. It defines exactly the half-angle field (nfisisom).
 - cos(γ/2) = √α with N(α) = 7/36, so it has valuations at 2, 3 and 7. It is not a unit, hence not a Stark unit. The field is the Stark field of the wall a, but the frame element and the Stark unit are different generators of it.
+
+**BOD.71 (T) [D1] No Möbius map sends the flow quadruple to the CM class orbit, so the equivariance tests never start.** *(new 12-11; `checks/bod71_d1_mobius.py`, seconds; the user's fatal door D1, without labelling roots by hand)*
+- The flow quadruple (r₊, r₋; z₀, −z₀) has cross-ratio exactly −1: it is harmonic, with j = 1728.
+- The four roots of P = x⁴ − 36x³ − 18x² − 116x + 233 (the BOD.02 quartic, splitting field H) have cross-ratio class j(Jac(y² = P)) = 432/7 ≠ 1728. Their cross-ratios are ½ ± 0.56695i and ⅛ − 0.99216i.
+- The test was run exactly in H with the flow points (√−14 ∈ H): 0 of the 24 bijections admit a Möbius map (the fourth point fails every time). So T ∘ f = c ∘ T and T ∘ M = g ∘ T cannot even be posed, for any of the eight operators.
+- The Galois group, computed directly as permutations of the roots, is the D₄ {e, (13)(24), (12)(34), (14), (23), (1243), (1342), (14)(23)}, as in BOD.68. The obstruction is geometric (different j), not group-theoretic.
+
