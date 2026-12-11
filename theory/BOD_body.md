@@ -1145,3 +1145,24 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - So a flow-to-class functor, if one exists, runs flow → P(r) → (ps, q(s − p)) = (14, 15) → ε_a → H(i). It does not run through the harmonic rotation ρ.
 
 ▷ Next from here: (i) the Frobenius of p on the CM orbit as the quartic residue symbol (ε_a/𝔓)₄ in Q(i, √14), checked prime by prime against the EP modes; (ii) whether the Pell identity q²(s − p)² − 16ps = 1 has a structural reason at (2, 3, 7) (it fails at k = 1, 3); (iii) the m = 3 observer recast at genus level: which of its statements use only χ₂ and survive. ◁
+
+**BOD.65 (T; S) The wall unit reads every Frobenius on the CM orbit, but only through three readings of its Kummer tower: the plain quartic symbol is not enough. The Pell identity does not follow from the step equation.** *(new 12-11; `checks/bod65_wall_frobenius.py`, 6 checks, about a minute)*
+- (T) The dictionary, with ε = 15 + 4√14 and the cycle type of Frob_p on the four CM points (the BOD.02 quartic).
+  - A. p ≡ 1 (mod 4) and (−14/p) = 1, so p splits completely in Q(i, √14). The order of (ε/𝔓)₄ = ε^{(p−1)/4} gives the mode: 1 → 1⁴, 2 → 2 + 2, 4 → 4.
+  - B. p ≡ 3 (mod 4) and (−14/p) = 1. Here the plain symbol is blind: all three modes occur, 201 : 199 : 405 below 30000. The twisted symbol ε^{(p+1)/4} = i^t mod 𝔓 decides: t = 2 → 1⁴, t = 0 → 2 + 2, t odd → 4. In this case Frobenius inverts ε^{1/4}, and the identity class sits at −1, not at +1.
+  - C. p ≡ 1 (mod 4) and p inert in K. The square-root layer √ε = 2√2 + √7 decides through (2/p): +1 → 1 + 1 + 2, −1 → 2 + 2.
+  - D. p ≡ 3 (mod 4) and p inert in K. The mode of x⁸ − 30x⁴ + 1 mod p decides.
+  - Result: 3243 of 3243 primes below 30000 (p ≠ 2, 7), with no exception, including all of K2. In case A: 19 → 4 (B, t = 1); 71, 79 → 2 + 2 (B, t = 0); 127 → 1⁴ (B, t = 2); 113 → 2 + 2 (A, order 2); 137, 233 → 1⁴ (A, order 1); 41 → 1 + 1 + 2 (C, (2/41) = 1).
+  - This is H(i) = Q(i, ε^{1/4}) (BOD.64) written out prime by prime.
+  - Its genus layer (√ε, (2/p)) is the same character as the flow's listener (w/𝔭)₂. So the wall's D₄ and the flow's V₄ agree exactly on the genus quotient.
+- (T) The step does not give Pell.
+  - β′(q/p) = β′(−q/s) = −1 holds identically in (p, q, s). The step equation is universal, so it cannot force a Diophantine identity.
+  - On the ladder (k, 2k − 1, 4k − 1): q²(s − p)² − 16ps − 1 = (k − 2)k(2k + 1)(6k − 1), while q² − (p + s) = (k − 2)(4k − 1). Both select k = 2, and they share only the factor (k − 2).
+  - Off the ladder, Pell has other solutions, (1, 1, 18), (11, 5, 24), (33, 7, 58) for p < s ≤ 60. (2, 3, 7) is the only one with q² = p + s.
+- (S) Reading. The flow-to-class functor exists. It runs through the wall unit, read at three depths of its Kummer tower:
+  - ε^{1/4} on primes split in Q(i, √14);
+  - ε^{(p+1)/4} where Frobenius inverts it;
+  - √ε at the inert primes.
+  The flow contributes the genus layer (w = e^{2iγ}) and the number 15 = q(s − p) = cosh a. Pell is a second face of the k = 2 selection (beside q² = p + s), not a consequence of the step.
+
+▷ Next from here: (i) why the identity class sits at the twisted value −1 in case B (a sign carried by complex conjugation on ε^{1/4}); (ii) whether the lepton room 33 has the same three-depth dictionary with the unit of Q(√33) or of Q(√(·)) at its triple point; (iii) whether "15 = cosh a" (a wall equal to the arccosh of a flow coefficient) is the selector that replaces q² = p + s. ◁
