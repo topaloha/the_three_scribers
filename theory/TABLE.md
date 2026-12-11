@@ -50,7 +50,7 @@ Empty cells: wall a in CKM and in masses; quark masses (no scale-free reading ye
 
 ## 4. Two forks (H; FLV.19, frozen with hashes)
 
-- D5b (~10%), hash 71b2f0f91954faf9. The three lepton angles are the solar angles φ of the room's three flows: θ₁₃⁰ = φ_b = 0 (NEXT N3b), θ₁₂ = φ_c, θ₂₃ = φ_a = arcsin(3/4) = 48.590°, sin²θ₂₃ = 9/16. A fork against D5 (45°), not a replacement. Not blind: the NuFIT 6.0 octant solutions are recalled near 43.3° and 48.5°. It breaks μτ reflection (FLV.12), so it pairs with δ = γ + π, while D5 pairs with 270°.
+- D5b (~10%), hash 71b2f0f91954faf9. The three lepton angles are the solar angles φ of the room's three flows: θ₁₃⁰ = φ_b = 0 (NEXT N3b), θ₁₂ = φ_c, θ₂₃ = φ_a = arcsin(3/4) = 48.590°, sin²θ₂₃ = 9/16. A fork against D5 (45°), not a replacement. Not blind: the NuFIT 6.0 octant solutions are recalled near 43.3° and 48.5°. It breaks μτ reflection (FLV.12), so it pairs with δ = γ + π, while D5 pairs with 270°. [12-11: both pairings are superseded: the object's θ₂₃ = arctan(tanh a), sin²θ₂₃ = 7/15, and its δ is room 33's, FLV.22.]
 - M (~12%), hash 272637179785124e. m₃/m₂ = e^{2b} = (1 + √2)², the multiplier of the step-coset translation along wall b (eigenvalues 2 ± √2). With m₁ = 0, Δm²₃₁/Δm²₂₁ = 17 + 12√2 = 33.971 (the multiplier in Γ₀(14), length 4b). Why the square: a multiplier is a ratio of eigenvalues; 1 + √2 is an eigenvalue (of the glide [[5, −1], [14, −3]], det −1), and odd powers of 1 + √2 are multipliers of nothing. Data: 2.517×10⁻³/7.42×10⁻⁵ = 33.92 (−0.15%); with Δm²₂₁ = 7.49×10⁻⁵, 33.60 (−1.1%); today's 1σ ≈ 3%. D5 + M read one wall (b) twice: angle and multiplier.
 
 ## 5. Masses (S)
