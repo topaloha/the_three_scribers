@@ -299,6 +299,7 @@ The project description on claude.ai summarizes the May–June layer (beginning_
   - `checks/bod64_flow_class_d4.py` (BOD.64, 7 checks, about two minutes: the K2 prime modes of the CM orbit; the K3 orders of the CP phase; the Galois-set obstruction; the genus listener (w/𝔭)₂; the independence of the quartic symbol; w^{1/4} outside H and Q(E[4]); H(i) = Q(i, (15 + 4√14)^{1/4}) inside Q(E[4]))
   - `checks/bod65_wall_frobenius.py` (BOD.65, 6 checks, about a minute: the four-case Kummer reading of 15 + 4√14 against the CM mode for every prime below 30000 and the K2 primes; the blindness of the plain symbol at p ≡ 3 (mod 4); the universality of the step; Pell against q² = p + s on and off the ladder)
   - `checks/bod66_lepton_cp_phase.py` (BOD.66, seconds: K(√w₃₃) = K(√42); the lepton class field as a genus field without √42; √42 and √2 in the genus field of √−462; (w₃₃/𝔭)₂ = (42/ℓ) at split primes, independent of the lepton class)
+  - `checks/bod67_triple_point_cp_channels.py` (BOD.67, seconds: the CP phases' Legendre symbols as genus characters χ₈, χ₁₆₈, χ₂₁ on Cl(−1848); their common kernel {1, room class}; the class numbers of the channel partners)
 
 - Still owed from the list below: BOD.23–26/28 (the chambers of the 13 reflective levels, the area table and the tail theorem are now done: BOD.33, `checks/bod25_area_tail.py`; covering law ported: `checks/bod25_cover_arith.py`, `checks/bod25_cover_geometry.py`), the STP items listed under `checks/stp_owed_v1.py` (STP.33 is ported: `checks/stp33_neron_heights.py`).
 

@@ -1181,3 +1181,21 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - The selection q² = p + s (k = 2) is exactly what makes the quark phase internal. At k = 3, p + s = 14 is the quark conductor and p(p + s) = 42 is the quark pqs.
 
 ▷ Next from here: (i) the lepton phase as a Frobenius operator on the triple point's CM orbit (disc −1848, eight points): which genus idempotent it is there; (ii) whether a lepton-side wall (a unit of Q(√33), Q(√3) or Q(√11)) plays the role of ε_a for the four-point lepton orbit; it should be unnecessary, since the orbit is genus-only. ◁
+
+**BOD.67 (T; S) On the triple point the two CP phases generate exactly the even channels, and the double zeros of the two rooms split those channels between them.** *(new 12-11; `checks/bod67_triple_point_cp_channels.py`, seconds; the lepton flow (3, 5, 11) is the corpus's own ladder member k = 3, LNS.03; BOD.66 rediscovers LNS's field Q(√−33, √42))*
+- (T) On Cl(−1848) = (Z/2)³, the Legendre symbols of the two CP phases are class functions, i.e. genus characters (1599 split primes below 30000, no failures):
+  - w₁₄ ↦ (2/ℓ) = χ₈, the b-channel (8, −231);
+  - w₃₃ ↦ (42/ℓ) = χ₁₆₈, the channel (168, −11);
+  - the product ↦ (21/ℓ) = χ₂₁, the channel (21, −88).
+- (T) All three equal +1 exactly on the trivial class and on the room class [14x² + 33y²]. So the group the two phases generate, {1, χ₈, χ₁₆₈, χ₂₁}, is the annihilator of the room class, which is exactly the set of even channels (root number +1 for both rooms, BOD.61).
+- (T) The double zeros (BOD.61, ellrank) split the three nontrivial even channels between the rooms:
+  - the quark room has rank 2 on χ₈ (E₁₄^(−231)) and on χ₁₆₈ (E₁₄^(−11) and E₁₄^(168), rank 1 each), i.e. on both CP channels;
+  - the lepton room has rank 2 on χ₂₁ (E₃₃^(21) and E₃₃^(−88)), the product channel;
+  - neither room vanishes on the trivial channel.
+- (T) The quanta (Kronecker side, BOD.51) are carried by the partners h(−231) = 12, h(−11) = 1 and h(−88) = 2.
+  - The triple point's distinguished quantum 6b sits on χ₈, the quark CP channel, not on the product.
+  - The product channel Q(√21) carries 1·log((5 + √21)/2) (BOD.51: quantum 1).
+  - The lepton channel Q(√42) carries log(13 + 2√42) with h(−11)/w = 1/2 (BOD.51 lists 1; normalisation to be reconciled).
+- (S) Reading. The two CP phases are the coordinates of the even-channel plane of the triple point. The quark room is silent on both coordinate axes; the lepton room is silent on the diagonal. Whether this partition is forced is open: the double zeros are rank data, not root numbers.
+
+▷ Next from here: (i) a control: the second two-ended class [11, 0, 42] (11a, 42a), where the same construction gives two phases and an even-channel plane, to see whether the silences again split as axes against diagonal; (ii) reconcile the Q(√42) quantum (1/2 against BOD.51's 1). ◁
