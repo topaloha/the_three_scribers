@@ -1199,3 +1199,22 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 - (S) Reading. The two CP phases are the coordinates of the even-channel plane of the triple point. The quark room is silent on both coordinate axes; the lepton room is silent on the diagonal. Whether this partition is forced is open: the double zeros are rank data, not root numbers.
 
 ▷ Next from here: (i) a control: the second two-ended class [11, 0, 42] (11a, 42a), where the same construction gives two phases and an even-channel plane, to see whether the silences again split as axes against diagonal; (ii) reconcile the Q(√42) quantum (1/2 against BOD.51's 1). ◁
+
+**BOD.68 (T; S) The 8-torsion deck of 14a1 is not a native observer. Q(E[8]) contains neither ζ₁₆ nor the half-angle cos(γ/2). On the four Fricke halves the Galois action is the class D₄, but the flow involution f acts there as the identity, not as c.** *(new 12-11; `checks/bod68_e8_observer.py`, 7 checks, about half a minute; the user's fatal test, outcomes A/B/C)*
+- (T) Local obstruction at p = 3529. E(F₃₅₂₉) ≅ Z/144 × Z/24 contains E[8], so 3529 splits completely in Q(E[8]). Below 3·10⁶ there are 836 such primes. Two consequences:
+  - 3529 ≡ 9 (mod 16), so ζ₁₆ ∉ Q(E[8]). Of the 836 primes, 437 are ≢ 1 (mod 16).
+  - (3 ± √2)/6 are both non-squares mod 3529, so cos(γ/2) = √((3 + √2)/6) ∉ Q(E[8]). Of the 836 primes, 456 are obstructions.
+  - Hence neither Q(ζ₁₆) nor K(cos(γ/2), sin(γ/2)) lies in Q(E[8]). These are exact statements, not near misses.
+- (T) The four Fricke halves of the cusp 0 (2P = (9, −33), the BOD.02 quartic):
+  - Two halves are real: A = P₀ (x = 36.574…) and B = P₀ + (1, −1) (x = 1.2249…). C and D are complex conjugates (x = −0.8995 ± 2.0957i).
+  - Complex conjugation is c = (C D). Frobenius at primes of class [3, ±2, 5] is the 4-cycle (A C B D).
+  - g² = translation by (1, −1), which is the action of w₂ and of w₇.
+  - Translations by the two non-rational 2-torsion points are the fixed-point-free reflections gc and g³c.
+  - So the class D₄ is the affine group E[2] ⋊ Gal(Q(√−7)/Q) acting on the coset P₀ + E[2]. The rotation g is a glide (translation by a non-rational 2-torsion point composed with the swap), not a translation.
+- (T) The flow involution.
+  - In the coordinate τ = r/q, which sends z₀ = qF to F = i/√14 (STP.01), f(r) = z₀²/r becomes τ ↦ F²/τ = −1/(14τ) = w₁₄. This fixes all four halves, so f acts on the class orbit as the identity.
+  - The flow's complex conjugation σ is the one that acts as c.
+  - In the same coordinate r₊ and r₋ go to the cusps 1/2 and −1/7, and ±z₀ go to the same CM point A (F and its conjugate). The flow quadruple is therefore not the class orbit.
+- (S) Verdict in the user's terms.
+  - Questions 1 and 2 give outcome C: the torsion half-angle programme is dead at the 8-torsion door, so stop deriving the observer from torsion levels.
+  - Question 3 gives outcome B: the habitat (class D₄ on the Fricke halves) is real, but the operator dictionary f ↦ c is false (f ↦ id, σ ↦ c). Keep the torsion computation and discard the sector dictionary.
