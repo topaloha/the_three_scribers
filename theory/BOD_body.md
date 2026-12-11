@@ -1063,3 +1063,30 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - Not explained: why the silent even channel is (8, −231) for quarks and (21, −88) for leptons.
 
 ▷ Next from here: (i) the regulator of E₁₄^(−231)(Q) (rank 2) against b and the quantum 6b; (ii) the second two-ended class [11, 0, 42]: a third sector or a control; (iii) per-point complex rationality (F_X ∈ Q·F(1) + iπQ) at tempered points of another reciprocal family, which would promote BOD.58's H on Ψ. ◁
+
+**BOD.62 (T; S) The charge is the imaginary half of one homomorphism: at the integral points of the pencil it holds both ways, and the square family cannot test it. The pencil's integral points, where integrality breaks, and why the room sits one step below the band top.** *(new 12-11; `checks/bod62_charge_homomorphism.py`, 9 checks, about a minute; frozen before computing: a81841a150ac3d4e, P-H1 75%, P-H2 60%)*
+- (T) The square family x + 1/x + y + 1/y + k, with E_r: y² = x(x² + (r/4 − 2)x + 1), r = k².
+  - The toric points form ⟨P⟩ ≅ Z/4 with D(2P) = 0. So each curve carries one torsion value, and per-point rationality is vacuous at fixed k.
+  - Scan r = a/b (b ≤ 12, N ≤ 5000). Four classes meet the band (0 < r < 16) twice: 24a (k = 2, 8√2/3), 48a (4/3, 2√3), and two classes of conductor 960, (√(5/2), √(125/8)) and (√(3/8), √(27/2)).
+  - Only k = 2 is integral: m(P₂) = L′(E₂₄, 0). Its partner has m/L′ = 2.0666098939695259688…, with a boundary at 3.
+  - No charge relation in any pair (coefficients ≤ 10⁶). The family cannot decide BOD.58's H.
+- (T) The hexagon pencil at all 92 rational band points k = a/b (b ≤ 6).
+  - The integral ones are exactly k = 1, …, 7 (conductors 14, 36, 30, 20, 90, 84, 14). So 14a is the only class met twice.
+  - Both torsion classes are integral only at k = 1, 2, 4, with m⁻/L′ = 7/3, 1/2, 8/9. There N⁻ − (m⁻/m⁺)N⁺ = −1, −5/9, −1/3.
+  - At the singly integral points k = 3, 5, 6, 7 the combination is irrational.
+  - P-H1 came true on both sides.
+- (T) Off the band (19 integers). Doubly integral at k = −2, −4, −8 (m⁻/L′ = −5/9, 0, 2/3). Not doubly integral at k = 16, 32, 64, −16, −32, nor at any k with an odd prime factor.
+  - With Δ = k³(k + 1)²(k − 8) (BOD.56), the van Hove cube k³ gives 3 | v_p(Δ) at every p | k away from (k + 1)(k − 8). For k = 2^a with a ≥ 4 it gives v₂(Δ) = 3a + 3.
+  - All 26 cases agree with BOD.60's B₃ law: integrality fails exactly where an I_n with 3 | n carries the order-6 point off the zeros of B₃.
+- (S) Reading. The complex regulator K₂(E) → H¹(E, C/Z(2)) is a homomorphism, and K₂(E)_Z ⊗ Q has rank 1.
+  - So every integral class is q·ξ, and its mass and its charge carry the same q, up to iπQ from torsion.
+  - BOD.58's "the charge is motivic" is this corollary (now H 95%), not a new law.
+  - Across an isogeny the two halves scale by the lattice index: 14a gives 6 and 2, ratio 3. P-H2 is tested on this one pair only.
+- (S) What selects the room. With E² = k + 1, Δ = (E² − 9)(E² − 1)³E⁴: band top, van Hove, Dirac.
+  - k = 7 is the only integral band point whose band-top factor is a unit (k − 8 = −1). So Δ(7) = −7³·8² = −28³ = −(2N)³.
+  - The van Hove cube puts I₃ at 7: 3 | c₇, hence ε. The Dirac square puts I₆ at 2.
+  - The twin point k = 1 gets its 7 from the band top instead (k − 8 = −7).
+  - So BOD.48's Tamagawa exchange (v₂(Δ) = 2v₇(Δ)), BOD.60's ε and BOD.58's twin point are one fact: the room sits one step below the band top.
+- (T, negative) The charge at the CM point τ = 1/2 + i/(2√3) (36a, j = 0) is N⁺(2) = 0.6013671757943581550016…. No relation with Cl₂(π/3)/π, √3/π, log 2/π, log 3/π, ζ(3)/π², Γ(1/3)³/π² or L′(36a, 0)/π (40 digits, small bases).
+
+▷ Next from here: (i) P-H2 on a second class with two integral points (none in these scans; the room's pair is unique so far); (ii) the boundary constants at p = 3 (k = 3, 6, 9, 12, 24, −3, −6, −9): one ε₃ with B₃ weights, or one per curve (BOD.60 ▷(iii)); (iii) the square family's point one step below its band top (k = 3, r = 9). ◁
