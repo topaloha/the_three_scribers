@@ -1123,3 +1123,25 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - "One step below the band top" selects 14a in the honeycomb and 21a in the square; 21a is the most connected class of the whole web, but it has no twin inside the band.
 
 ▷ Next from here: (i) the dP₇ point k = −3 (14a, m = 4L′) and the P² point t = −1 (14a4, m = 2L′) as points of one more web: which isogeny maps the three geometries' 14a points to each other; (ii) the same atlas with edge binomial coefficients (the maximally mutable Laurent polynomials), where every family is tempered in the strong sense; (iii) the 3D analogue (reflexive polytopes, K3 families), to see whether a class shared by several geometries at Fermi-surface points exists there. ◁
+
+**BOD.64 (T; S) The flow's harmonic D₄ does not lift Galois-canonically to the CM orbit; only its genus quotient does, through the CP phase. The CM D₄ is the Kummer D₄ of the wall unit: H(i) = Q(i, (15 + 4√14)^{1/4}), inside Q(E[4]).** *(new 12-11; `checks/bod64_flow_class_d4.py`, 7 checks, about two minutes; the user's test K0–K5)*
+- (T) The data match the user's list. K2: the CM orbit (BOD.02 quartic) has the prime modes 19 → 4; 71, 79, 113 → 2 + 2; 127, 137, 233 → 1⁴; 41 → 1 + 1 + 2 with simple roots (the class polynomial H₋₅₆ has a double root at 41). K3: 6, 21, 68, 29 are the orders of the CP phase w = e^{2iγ} = (2 + √−14)/(2 − √−14) = (−5 + 2√−14)/9 modulo the primes above 19, 41, 137, 233.
+- (T) No Galois-canonical lift of D₄.
+  - The flow quadruple {z₀, r₊, −z₀, r₋} has Q-orbits of sizes 2, 1, 1 (z₀ ∈ K, r± ∈ Q), while the CM orbit is one Q-orbit of size 4. So no Frobenius-equivariant bijection T exists. K0/K1 hold only as an abstract isomorphism of D₄-sets.
+  - The flow's own arithmetic does not reach the quartic layer. K(√w) = G, the genus field (w = β/β̄ with β = 2 + √−14 and (β) = 𝔭₂𝔭₃²). But w^{1/4} generates a non-normal octic (Galois closure of degree 16) that contains G, does not contain H, and is not in Q(E[4]).
+  - Among split p ≡ 1 (mod 4) of the principal genus below 20000, (w/𝔓)₄ is independent of the class (1 against σ²): 68 : 62 and 71 : 71.
+  - The obstruction is the normalization |w| = 1. The 4-singular element is ᾱ₃ = 5 − 2√−14 with (ᾱ₃) = 𝔭̄₃⁴. But w = −ᾱ₃/9, and dividing by 9 = √N(ᾱ₃) turns an ideal fourth power into a ratio of squares, 𝔭̄₃²/𝔭₃².
+- (T) What does lift: the genus quotient V₄ = D₄/⟨g²⟩ = Gal(G/Q).
+  - The Legendre symbol of the CP phase is the genus character on the CM orbit: (w/𝔭)₂ = +1 ⟺ [𝔭] ∈ {1, σ²}. This holds for 1120 of 1120 split primes below 20000 (2085 of 2085 below 40000), and it is a theorem because K(√w) = G.
+  - Under K0 the genus partition {A, B} | {C, D} is the flow's partition {±z₀ (poles of β)} | {r± (attractors)}.
+  - This is the surviving listener of K4: an idempotent on the CM orbit, the genus projector, not the whole torsion field.
+- (T) The CM D₄ is a Kummer D₄. H(i) = Q(i, ε^{1/4}) with ε = 15 + 4√14, the fundamental unit of Q(√14) (the wall a). Both fields have degree 16 and they are isomorphic. Moreover ε^{1/4} ∈ Q(E[4]).
+  - The four roots ±ε^{1/4}, ±iε^{1/4} form a square, a harmonic quadruple. Gal acts on them as the symmetry group of that square.
+  - 15 = q(s − p) is the middle coefficient of the flow's P(r) = 14r² − 15r − 9, and 15² − 14·4² = 1. So the wall unit is cosh⁻¹ of the flow's middle coefficient. This Pell coincidence holds in the ladder (k, 2k − 1, 4k − 1) only at k = 2.
+- (S) Verdict on K5.
+  - The physical Frobenius dictionary at the D₄ (quartic) level is discarded, and the two D₄ structures are kept separate: the harmonic Möbius D₄ of the flow, and Gal(H/Q) on the CM orbit.
+  - The genus-level dictionary survives as an arithmetic operator (the Legendre symbol of the CP phase).
+  - A Galois-canonical D₄ on the CM orbit does exist, but it is the Kummer square of the wall unit ε_a. It lives in Q(E[4]) and reaches the flow only through the Pell identity 15² − 14·16 = 1.
+  - So a flow-to-class functor, if one exists, runs flow → P(r) → (ps, q(s − p)) = (14, 15) → ε_a → H(i). It does not run through the harmonic rotation ρ.
+
+▷ Next from here: (i) the Frobenius of p on the CM orbit as the quartic residue symbol (ε_a/𝔓)₄ in Q(i, √14), checked prime by prime against the EP modes; (ii) whether the Pell identity q²(s − p)² − 16ps = 1 has a structural reason at (2, 3, 7) (it fails at k = 1, 3); (iii) the m = 3 observer recast at genus level: which of its statements use only χ₂ and survive. ◁
