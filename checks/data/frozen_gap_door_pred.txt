@@ -1,0 +1,4 @@
+Frozen 12-11, before computing: where the bit sits in the codec (the gap, attack 1).
+G1 (H 90%). The plain Selberg trace formula of Gamma0(14) (identity coset, all 138 tones of checks/data/maass14_tones.json below r = 10 plus lambda = 0, four cusps, no elliptic points, hyperbolic terms of length >= 4b negligible) balances at sigma = 2 to better than 1e-3 only with the parabolic term -4 g(0) ln 2 included. A free fit of the coefficient of g(0) ln 2 gives -4.00 +- 0.01: one bit per door.
+G2 (H 70%). The tone list is complete below r = 10 in both parities (no missing even tone shows up as a defect of size h(r)).
+G3 (S, 60%). The odd sector (Dirichlet at the door, no continuous spectrum) carries no ln 2; the bit enters the codec only through the cusp. In the door term -g(0) ln 2, the old pair (s0, ln 2) is one term with two factors: at sigma^2 = d = 3, g(0) = sqrt(3/(2 pi)) = s0 exactly.
