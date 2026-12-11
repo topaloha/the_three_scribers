@@ -304,6 +304,7 @@ The project description on claude.ai summarizes the May–June layer (beginning_
   - `checks/bod69_half_angle_ray_class.py` (BOD.69, seconds: the D₄ closure of cos(γ/2); non-abelian over Q(√−14); cyclic over Q(√14) with conductor 𝔭₂⁴·(3); abelian over Q(√7))
   - `checks/bod70_stark_half_angle.py` (BOD.70, seconds: bnrstark over Q(√14) for the half-angle field, and N((3 + √2)/6) = 7/36)
   - `checks/bod71_d1_mobius.py` (BOD.71, seconds: cross-ratio −1 of the flow quadruple, j = 432/7 of the CM roots, 0/24 Möbius bijections in H, the Galois permutations of the roots)
+  - `checks/dead_square_lattice_lepton_egg.py` (DEAD 12-11 retraction of BOD.63's room verdict, 4 checks, seconds: the lepton egg [1, 1, 0, −146, 621], conductor 33, sits on the square lattice at k² = 432/11, outside BOD.63's scan)
 
 - Still owed from the list below: BOD.23–26/28 (the chambers of the 13 reflective levels, the area table and the tail theorem are now done: BOD.33, `checks/bod25_area_tail.py`; covering law ported: `checks/bod25_cover_arith.py`, `checks/bod25_cover_geometry.py`), the STP items listed under `checks/stp_owed_v1.py` (STP.33 is ported: `checks/stp33_neron_heights.py`).
 
