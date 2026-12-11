@@ -1166,3 +1166,18 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   The flow contributes the genus layer (w = e^{2iγ}) and the number 15 = q(s − p) = cosh a. Pell is a second face of the k = 2 selection (beside q² = p + s), not a consequence of the step.
 
 ▷ Next from here: (i) why the identity class sits at the twisted value −1 in case B (a sign carried by complex conjugation on ε^{1/4}); (ii) whether the lepton room 33 has the same three-depth dictionary with the unit of Q(√33) or of Q(√(·)) at its triple point; (iii) whether "15 = cosh a" (a wall equal to the arccosh of a flow coefficient) is the selector that replaces q² = p + s. ◁
+
+**BOD.66 (T; S) The lepton room has no quartic layer, but its own CP phase does not read it: w₃₃ hears 42 = pqs of the quark room, which is a genus character of the triple point √−462.** *(new 12-11; `checks/bod66_lepton_cp_phase.py`, seconds; the lepton flow is taken as the ladder member k = 3, (p, q, s) = (3, 5, 11) with ps = 33)*
+- (T) For any (p, q, s): w = e^{2iγ} = β/β̄ with β = p + √−ps and N(β) = p(p + s). So K(√w) = K(√(p(p + s))), and the Legendre symbol of w at a split 𝔭 is (p(p + s)/ℓ).
+  - Quark room (k = 2): p(p + s) = p·q² because q² = p + s. So K(√w) = K(√2) = G₁₄, and the CP phase is the room's own genus listener (BOD.64).
+  - Lepton room (k = 3): p(p + s) = 3·14 = 42. So K(√w₃₃) = K(√42).
+- (T) The lepton class field is its genus field: Cl(Q(√−33)) = (Z/2)² and H = Q(i, √−3, √−11). Square roots alone read every Frobenius there (no wall needed), but √42 ∉ H.
+  - At the 1627 split primes below 30000, (w₃₃/𝔭)₂ = (42/ℓ) every time.
+  - The symbol is independent of the lepton class: each of the four classes splits about 50 : 50.
+- (T) Both CP phases land in the triple point's genus field. The genus field of Q(√−462), Q(√2, √−3, √−7, √−11), contains √2 (the quark phase) and √42 = √2·√−3·√−7 (the lepton phase).
+- (S) Reading.
+  - The quark CP phase is internal: it is read by the quark room's own genus field, and the wall ε_a extends it to the quartic layer.
+  - The lepton CP phase is external: the lepton room's class field cannot see it, and only the triple point does.
+  - The selection q² = p + s (k = 2) is exactly what makes the quark phase internal. At k = 3, p + s = 14 is the quark conductor and p(p + s) = 42 is the quark pqs.
+
+▷ Next from here: (i) the lepton phase as a Frobenius operator on the triple point's CM orbit (disc −1848, eight points): which genus idempotent it is there; (ii) whether a lepton-side wall (a unit of Q(√33), Q(√3) or Q(√11)) plays the role of ε_a for the four-point lepton orbit; it should be unnecessary, since the orbit is genus-only. ◁
