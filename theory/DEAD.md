@@ -535,3 +535,17 @@ These errors remain in the archived corpus; the theory files are corrected. (* =
 - *(12-02, frozen ba8d5154d9964819; BOD.60)* "ε is a rational multiple of a real combination of L(E⊗χ, 2), χ the cubic character of conductor 7: the boundary direction at 7 is the χ-part of X₁(14) → X₀(14)" (P7, 40%). No relation (coefficients ≤ 10⁶) with L(E⊗χ, 2), L(E⊗χ, 1) or their products in several normalizations.
 - *(12-02, frozen ba8d5154d9964819; BOD.60)* "The ε-coefficients are ±3N²B₃(a) and vanish where B₃ does" (P6, 85%) came true; "the three classes are born in Q(√2), a quartic over Q(√−7), and a quartic over Q(√2) or H" (P2, 60%) came true in the H form (coin·π only in H). Recorded here only for the method: the first run of the Boyd scan flagged k = 9 as a failure of the B₃ law because it used PARI's first torsion generator; E₉ has torsion Z/6 × Z/2 and the marked point is a different order-6 point. Choose the marked point by matching (3/π)[D(Q) + D(2Q)] to m(P_k).
 - *(12-02, method; BOD.60)* A first subfield test reported that [1 + √2] does not come from Q(√2): the subfield polynomial was in the variable t, and subst(·, x, y) left the embedding undone. Substitute the subfield's own variable.
+
+- *(12-11, open mode; BOD.61)* The guess files' "field-lock" a_p = ±2x at p = x² + 14y²: 6 of 80 primes below 5000 (137, 233, 673, 953, 1129, 2713), chance level.
+- *(12-11, open mode; BOD.61)* "The egg's 4-torsion field lacks H" (P1): all six curves of 14a contain H, with the same seven quadratic subfields.
+- *(12-11, open mode; BOD.61)* guess_18 (75%) "iπ (x⁴ − x² + 2) lies in H": no roots in H, while π (x⁴ + x² + 2) has four.
+- *(12-11, open mode; BOD.61)* ε, extending BOD.59/60. No relation (PSLQ at 112–130 digits, coefficients ≤ 10⁶) with:
+  - Dirichlet L′(χ_D, −1) for odd D | 168 together with π·log p;
+  - the cubic and sextic twists mod 7 and mod 9 (conductors 98 and 1134) at s = 1, 2;
+  - weight-2 products of the wall logs a, b, c, γ, π and logs (115 digits);
+  - L(E^D, 2)/L(E, 2) with and without √|D|, and L(E^D, 1), for 18 quadratic twists D | 1848·…, and the seven Fano twists jointly;
+  - the room's charges Ψ and N⁻(7), linearly or with t₇ multipliers (the "W₂-dual" reading).
+  Ψ/4 − ε = 1.52·10⁻⁵ is BOD.59's near miss.
+- *(12-11, open mode; BOD.61)* "The rational charges of 14a6 and the egg are arithmetic": N⁺ ≡ 0 and N⁻ ≡ −1/9 on the whole arc below the band, a symmetry and not a property of the two points.
+- *(12-11, open mode; BOD.61)* "The triple point's Fricke points close in the rooms": φ₁₄(i/√462) is not torsion; its components sit in the rank-1 twists of the four odd channels. "The wall b shows as a positive rank of E^(8)": E^(8) has rank 0 for both rooms.
+- *(12-11, method)* PARI's lindep(v, n) reads n as the working accuracy, not as a coefficient bound. A first twist scan with n = 25, 30 returned relations with coefficients near 10⁷, all spurious. Use flag 0, or PSLQ at full precision, and read the size of the coefficients.

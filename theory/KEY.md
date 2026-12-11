@@ -85,6 +85,7 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 
 - More level-42 units at −168: √2·e^{a/3} = |η(τ)η(7τ)/(η(2τ)η(14τ))| at τ = i√(3/14) = L₃; √3·e^{a/3} = |η(τ)η(7τ)/(η(3τ)η(21τ))| at τ = i√(2/21).
 - The triple point Q(√−462) (D = −1848 = 8·(−231)) hears only b, with quantum 6b = h(−231)/2·b.
+- The triple point as one class (BOD.61): Cl(Q(√−462)) = the eight ambiguous classes [Q, 0, 462/Q]; [𝔭₂𝔭₇] = [𝔭₃𝔭₁₁] = [14x² + 33y²], so 14a and 33a have the same genus root numbers (++−−++−−). The quark room vanishes to order 2 in the b-channel (8, −231) (E₁₄^(−231) of rank 2), the lepton room in (21, −88).
 - Listeners with |D| ≤ 200: −24 (b/6), −56 (b/2), −84 (c/3), −88 (b/2), −120 (b), −152 (b/2), −168 (a/3), −184 (3b/2).
 
 ## 6a. Gross points of 14a1/K (BOD.52)
