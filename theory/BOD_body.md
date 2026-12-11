@@ -1218,3 +1218,10 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 - (S) Verdict in the user's terms.
   - Questions 1 and 2 give outcome C: the torsion half-angle programme is dead at the 8-torsion door, so stop deriving the observer from torsion levels.
   - Question 3 gives outcome B: the habitat (class D₄ on the Fricke halves) is real, but the operator dictionary f ↦ c is false (f ↦ id, σ ↦ c). Keep the torsion computation and discard the sector dictionary.
+
+**BOD.69 (T; S) The half-angle is in no ray class field of K = Q(√−14), and in no abelian extension of K at all. It lives in the ray class field of the wall field Q(√14), with conductor 𝔭₂⁴·(3).** *(new 12-11; `checks/bod69_half_angle_ray_class.py`, seconds; answers P29 of BOD.68)*
+- (T) cos(γ/2) = √((3 + √2)/6) is a root of 36x⁴ − 36x² + 7. With α = (3 + √2)/6 we have N(α) = 7/36, and 7 ∉ Q*² ∪ 2Q*², so the Galois closure L = Q(√2, √7, √α) has group D₄ (degree 8). L is totally real, so K ∩ L = Q and Gal(KL/K) ≅ D₄ is not abelian. Hence cos(γ/2) lies in no abelian extension of K, at any conductor. P29 is dead.
+- (T) The cyclic subgroup of D₄ fixes Q(√(2·7)) = Q(√14). Over Q(√14), Q(√14)(cos(γ/2)) is cyclic of degree 4, with conductor 𝔭₂⁴·(3) (norm 144, unramified at infinity) and ray class group Z/4 × Z/2. Q(√14) has class number 1 and fundamental unit 15 + 4√14 = e^a. Over Q(√7) (the wall c) the extension is abelian too, of Klein type.
+- (S) Reading. The observer's half-angle frame is a real-quadratic class-field object: a Stark-type ray class field of the wall field Q(√14), the same field whose unit generates H(i) (BOD.64). The CM side (K) carries the observer points as fixed points of w₁₄ (BOD.47, BOD.68). The real side (Q(√14)) carries the frame. The flow sees the points as invariant and never moves them; the frame is invisible from K.
+
+▷ Next from here: (i) a Stark unit of Q(√14) of conductor 𝔭₂⁴·(3) (or a divisor), and whether cos(γ/2), or (3 + √2)/6, is expressible through it; (ii) whether the CM-side H(i) and the real-side ray class field are linked by the unit ε_a (degree-16 compositum). ◁
