@@ -1,0 +1,552 @@
+SKELETON σ1 · Theory of Distinction · 2026-12-12
+one Object: ⌂14 (the room) with ⌂33 (the lepton room), seen as seed, room, arithmetic, tones, lattice, flavour, gravity
+only what a script in checks/ computes enters as ✓; everything else carries its mark
+run: python3 checks/skel_core.py (about 1 s, prints every [ID] it certifies) · python3 checks/skel_run.py (every ▸ script, about 10 min)
+
+━━ Ω · HEAD ━━
+
+[Ω1] FORMAT
+[ID] marks TITLE ⇐ corpus source
+← blocks it rests on
+body: math, one fact per line, alphabet of Ω3
+▸ scripts that compute it (skel = checks/skel_core.py) · ⊳ use · ⟶ door · ☠ kill condition
+edit unit = one block: insert or replace a whole block by its ID; IDs are never reused; a dead block keeps its ID, gains ✗ and a date; new block = next free number of its stratum (or a, b suffix)
+
+[Ω2] MARKS
+⊢ proved · ✓ computed (exact, or to the digits shown) by a ▸ script · ≈ numerical only
+◇ structural reading · H·n hypothesis at n% · ⚑ registered prediction (with ☠) · ∿ numerology (no mechanism)
+✗ dead or no-go, dated · ! open · ⟶ door · ◎ image · ⊳ use · @ outside data or literature, not recomputed here
+
+[Ω3] ALPHABET
+(p, q, s) = (2, 3, 7), N = ps = 14 · R_m = m² − 2 (rung m) · ⌂N the reflective room of level N
+K = Q(√−14), D = −56, Cl = Z/4 = ⟨[𝔭₃]⟩ · G = K(√2) = Q(√2, √−7) genus field · H Hilbert class field of K
+E = 14a1 = X₀(14) · E′ = 14a2 = egg = X₀(14)/w₂ = E/⟨3P⟩ · P = (9, 23), E(Q) = Z/6 · φ: X₀(14) → E, deg 1
+walls b, c, a = arsinh(1, √(7/2), √7) = rungs m = 2, 3, 4 · e^b = ε₈ = 1 + √2, e^{2c} = ε₂₈ = 8 + 3√7, e^{2a} = ε₅₆ = 15 + 4√14
+x∗ Kramers–Wannier dual (sinh x·sinh x∗ = 1) · z_x = tanh(x/2) · γ = gd c = arctan √(7/2) · gd Gudermannian
+F = i/√14 observer · P₇ = (1 + i/√7)/4 · Q₃ = (1 + i/√14)/3 · R corner of D −7 · L₃ = i√(3/14)
+w_d Atkin–Lehner, AL(w_d) its sign on E · T_q Bruhat–Tits tree at q · B_b = (−14, b)_Q · JL Jacquet–Langlands
+KLF Kronecker limit formula · RS Rogers–Selberg · HP Heegner point · ♪ tones (Maass cusp forms of ⌂) · ↺ loops (closed geodesics)
+br branch points · fp fixed points · tick = ln 2 · ‖z‖ modulus · ♯ cardinality · θ_A angle of the class A seen from i (R5)
+
+[Ω4] MAP
+O object 6 · S seed 7 · R room 10 · A arithmetic 14 · T tones 6 · L lattice 6 · F flavour 8 · G gravity 3
+layers: N numerology 6 · U use 6 · D doors 12 · V vision 17 · X walls 12
+full text and history: the .md files of theory/ (⇐ IDs) · every tombstone: DEAD.md · constants: KEY.md · all checks: MAP.md · the Object itself: theory/the_new_Object_2.txt
+
+━━ O · THE OBJECT (passport) ━━
+
+[O1] ⊢✓ ONE SPECTRUM, FOUR FACES ⇐ Obj §OBJECT, LNS, BOD.52
+← A1
+π(14a1) seen through four Q-forms B_b = K ⊕ Kj, j² = b ∈ {1, −1, −3, 3}
+ram(B_b) = ∅, {7, ∞}, {2, ∞}, {2, 7}: all even subsets of {2, 7, ∞}; each face is blind exactly where it ramifies
+body X₀(14) (b 1; T₃×T₄×T₈×ℍ) · flavour B_{7,∞} (b −1; T₃×T₄) · gravity B_{2,∞} (b −3; T₄×T₈) · X¹⁴ Shimura (b 3; T₄×ℍ)
+JL ⊢: one π in all four; the two definite faces carry the Gross points (A11)
+▸ skel:O1 · bod52_gross_rs · bod31_gross_points
+
+[O2] ✓ THREE TREES ⇐ Obj §THREE TREES
+T₃, T₄, T₈ at q = 2, 3, 7: v_q = (q − 1)/(q + 1) = 1/3, 1/2, 3/4 · κ_q = −2v_q = −2/3, −1, −3/2
+κ₂κ₇ = 1 · κ₃ = −1 · v₃² = v₂v₇ · T₄ lies in every face (3 splits in K)
+▸ skel:O2
+
+[O3] ✓ IDENTIFICATION MARKS ⇐ Obj §MARKS
+a structure is the Object iff it shows all ten:
+M1 (2/9, 5/9) = (cos²γ, sin θ₁₂), 2·2/9 + 5/9 = 1 (F1) · M2 right-angled pentagon, one cusp, area π (R1)
+M3 Cl = C₄, class angles 60.07°, 33.75°, 20.70° from i (R5) · M4 v = ρ = 1/√2 at b (S5) · M5 one bit per tick ◇
+M6 two definite skies, one spectrum (O1, A11) · M7 flow exponents +1, −1, −1 for every (p, q, s) (S1)
+M8 angles in Zγ + Z·90° and halves (F2, F6) · M9 ♪ count loop classes (T2, T3) · M10 z_a·z_c = z_b = √2 − 1 (R3)
+▸ skel:O3
+
+[O4] ✓ FINGERPRINT ⇐ Obj §FINGERPRINT
+(2, 3, 7) · N = 14 · D = −56 · h = 4 · z₀ = 3i/√14
+angles: 45° = gd b · 61.87449° = γ · 33.74899° = θ₁₂ · 56.25101° = 180° − 2γ = 90° − θ₁₂ · 125.26439° = arccos(−1/√3)
+constants: ln 2 (tick) · −½ (conformal tick ◇) · counts 24 = ♯2T (G1), 168, 1344 (N4)
+▸ skel:O4
+
+[O5] ✓◇ THE ACT W ⇐ Obj §THE ACT W
+W = √−14/√14, W² = −1, present in every face ◇
+e^{2iγ} = (2 + √−14)/(2 − √−14) = −(5 − 2√−14)/9 · w = 2 + √−14 = 𝔭₂𝔭₃², arg w = γ (A1)
+phase lattice Zγ + Z·π/2 ◇ · CP = j with jW = −Wj ◇
+▸ skel:O5
+
+[O6] ✓◇ TWO ROOMS ⇐ FLV.22, DEAD 12-11, BOD.61
+quark room ⌂14 (K, Cl = Z/4) · lepton room ⌂33 = ladder rung (3, 5, 11), Q(√−33), Cl = (Z/2)² (R9)
+the PMNS needs both: mixing angles are walls of ⌂14, the phase is ⌂33's (F2 to F5); the lepton phase is never read off ⌂14 (X8)
+they meet at Q(√−462): [𝔭₂𝔭₇] = [𝔭₃𝔭₁₁] = [14x² + 33y²] (A9)
+⟶ D3
+
+━━ S · SEED ━━
+
+[S1] ✓ THE FLOW ⇐ STP, Obj §THE FLOW, KEY §1
+β(r) = −r(pr − q)(sr + q)/(psr² + q²)
+zeros 0, r₊ = q/p = 3/2, r₋ = −q/s = −3/7 with β′ = +1, −1, −1 for every (p, q, s) (M7) ⟹ t(r) = ln[r/((r − r₊)(r − r₋))]
+poles ±z₀, z₀² = r₊r₋ = −9/14 below 0 ⟹ z₀ = 3i/√14 off the axis ⟹ the diagonals cross ⟹ F exists ◇ (the sign bit)
+▸ skel:S1
+
+[S2] ✓ THE TRIPLE ⇐ STP, Obj §WHY (2,3,7), BOD.65
+q² = p + s · (p, q, s) = (♯F₂, ♯P¹(F₂), ♯P²(F₂)) · (p + 2, s + 2, ps + 2) = (4, 9, 16)
+(R₂, R₃, R₄) = (2, 7, 14) = (p, s, ps), q = 3 the middle rung
+R₂·R_{m_c} = R_{m_a} ⟺ m_a² − 2m_c² = −2: (0, 1), (4, 3), (24, 17), (140, 99), … = ladder √2(1 + √2)^{2k}; S6 keeps k = 0, 1
+on (k, 2k − 1, 4k − 1) only k = 2 has q² = p + s
+▸ skel:S2 · bod65_wall_frobenius
+
+[S3] ◇ ONE RATIO ⇐ STP.29
+every scale-free quantity is a function of s/p = 7/2 = tan²γ (and the sign bit)
+
+[S4] ✓ THE STEP z ↦ z² ⇐ STP, Obj §THE STEP
+doubles the angle on the unit circle; tick = ln 2 = h_top
+points of period dividing n: {0} ∪ μ_{2ⁿ−1} (1, 3, 7 nonzero at n = 1, 2, 3); F₈ = {0} ∪ μ₇
+◇ angle doubling = Ising decimation = Bost–Connes σ₂ · ◇ the step forgets the sheet: √−14 ↦ −√−14 (CP)
+▸ skel:S4
+
+[S5] ✓ THE COIN b ⇐ Obj §M4, KEY §2
+sinh b = 1, gd b = 45°, sech²b = ½, v = tanh b = ρ = sech b = 1/√2 (M4) · b = 0.881373587019543
+z_b = e^{−b} = √2 − 1, b∗ = b (Kramers–Wannier self-dual) · z_b² = 3 − 2√2 = tanh(¼ ln 2): the coin squared is the bit
+▸ skel:S5
+
+[S6] ✓ CLOSURE ⇐ BOD.37, Obj §BOHR
+the loop closes at the cusp ⟺ (m_a − 2)(m_c − 2) = 2 ⟹ {m_a, m_c} = {3, 4} (the room) or {0, 1} (the clock)
+⟹ walls Q(√7), Q(√14) beside b's Q(√2) ⟹ N = 14 ⟹ K = Q(√−14)
+period 7: m² − 2 is a square mod 7 ⟺ m ≡ ±2, ±3 (mod 7)
+▸ skel:S6 · bod37_bohr_closure · bod36_room_in_pencil
+
+[S7] ✓ THE STEP ROW (2, m, m² − 2) ⇐ BOD.36, Obj §STEP ROW
+cos²θ_m = 2/m² · Balmer sin φ_m = 1 − 4/m² · μ_m = (m² − 1) + m√(m² − 2) · cosh 2ℓ_m = m² − 1 · sinh²ℓ_m = R_m/2
+m = 2, 3, 4: θ = 45°, 61.87449°, 69.29519° · sin φ = 0, 5/9, 3/4 · μ = ε₈², ε₂₈, ε₅₆ · cosh 2ℓ = 3, 8, 15
+the series limit m = 2 is the coin wall (sin φ = 0)
+▸ skel:S7 · bod36_room_in_pencil
+
+━━ R · THE ROOM ⌂14 ━━
+
+[R1] ✓ THE PENTAGON ⇐ BOD.03, Obj §THE ROOM
+right-angled; corners F, P₇, Q₃, R and one cusp; area 3π − 4·π/2 = π (M2)
+sides FP₇ = a, P₇Q₃ = b, Q₃R = c; sinh²(a, b, c) = (7, 1, 7/2) · corner fields K, Q(√−7), K, Q(√−7)
+▸ skel:R1 · bod74_observer
+
+[R2] ✓ WALLS ARE FLOWS ⇐ BOD.36, Obj §WALLS ARE FLOWS
+M_b = [[6, −1], [14, −2]], M_c = [[10, −3], [14, −4]], M_a = [[4, 1], [14, 4]]: det 2, trace 2m (m = 2, 3, 4)
+normalized eigenvalue (m + √(m² − 2))/√2 = e^b, e^c, e^a
+the walls are the regulators of the three quadratic subfields of Q(√2, √7), each of class number 1: b = log ε₈, 2c = log ε₂₈, 2a = log ε₅₆
+◇ the room is three flows of one family; c is the physical wall
+▸ skel:R2
+
+[R3] ✓ ISING AND KRAMERS–WANNIER ⇐ Obj §PART 3, KEY §2
+z_x = tanh(x/2), the Ising chain variable ◇ · x∗ = log coth(x/2) ⟺ e^{−x∗} = z_x ⟺ sinh x·sinh x∗ = 1
+closure = criticality: z_a·z_c = z_b = √2 − 1 ⟺ a∗ + c∗ = b (M10)
+◇ dual rapidities add along b: the gaps of a and c add in series to b's
+▸ skel:R3
+
+[R4] ✓ TWO KRAMERS–WANNIER CELLS ⇐ Obj §TWO KW CELLS
+the cusp geodesic ⊥ b splits it: b = a∗ + c∗, sinh a∗ = 1/√7, sinh c∗ = √(2/7), sinh(a∗ + c∗) = 3/7 + 4/7 = 1
+each half is an ideal Lambert cell (three right angles, one ideal vertex) of area π/2, with sinh x·sinh x∗ = 1 on its finite sides
+▸ skel:R4
+
+[R5] ✓ POINTS AND CLASS ANGLES ⇐ BOD.31, BOD.74, Obj §M3
+F = i/√14 ([14, 0, 1], D −56) · P₇ ([14, −7, 1], D −7) · Q₃ = HP of [3, 2, 5] · L₃ (D −168) · d(F, P₇) = a (cosh = 2√2)
+sin θ_A = tanh d(i, τ_A): [1, 0, 14] 13/15 (60.0736°) · [2, 0, 7] 5/9 (33.7490° = θ₁₂) · [3, ±2, 5] √2/4 (20.7048° = gd a∗ = 90° − gd a)
+F → Q₃ → w₂F → w₂Q₃ walks the class group: [1, 0, 14], [3, 2, 5], [2, 0, 7], [3, −2, 5]
+▸ skel:R5 · bod74_observer
+
+[R6] ✓ THE CUSP BREATHES ⇐ BOD.37, Obj §SCATTERING
+φ⁺(s) = ξ(2s − 1)/ξ(2s) · Π_{p=2,7} (1 + p^{1−s})/(1 + p^s), unitary on Re s = ½
+delay peaks at the Riemann γ_n/2 and at (2k + 1)π/ln p (p = 2, 7); measured maximum t = 7.072 against γ₁/2 = 7.0674
+Γ₀(14): no elliptic points, index 24, area 8π, four cusps; shortest loop trace 6, length 2 arccosh 3 = 4b
+▸ bod37_bohr_closure · bod75_door_bit
+
+[R7] ✓ THE GRID ⇐ BOD.38, Obj §GRID GROWTH
+tiles at distance n: 1, 5, 16, 48, 144, 432, … = 16·3^{n−2} (n ≥ 2)
+(1 + t)²/(1 − 3t) = growth of the right-angled Coxeter group of the five mirrors (commuting graph a path; the cusp pair free)
+◇ the factor 3 = q is the branching of T₄
+▸ skel:R7 · bod38_grid
+
+[R8] ✓ THE PERIODIC TABLE OF ROOMS ⇐ BOD.40, BOD.42, BOD.43
+13 maximal reflective rooms; right-angled: N = 5, 6 (four sides), 14 (five), 30 (six): ⌂14 is the only pentagon
+area (π/6)ψ(N)/2^{ω(N)} = (k − 2)π − Σ angles for all 13
+⌂14 = (2, 6, 4, 8) is the only one-coset pentagon that passes Vinberg's test
+✗ 11-18 integrality alone does not select it (X1)
+▸ bod40_periodic_table (4 of 5: the fifth is the dead frozen claim X1) · bod43_clocks_of_rooms
+
+[R9] ✓ THE LEPTON ROOM ⌂33 ⇐ BOD.81, FLV.22
+X₀(33): genus 3, hyperelliptic ι = w₁₁; g(/w₃, /w₁₁, /w₃₃) = 2, 0, 1 ⟹ br = 0, 8, 4
+⌂14 beside it: g(/w₂, /w₇, /w₁₄) = 1, 0, 0 ⟹ br = 0, 4, 4
+Cl(−132) = (Z/2)² · E₃₃ = 33a1 · cusps 1/3, 1/11, 0 ↦ (0, 0), (−4, 2), (11/4, −11/8) = E₃₃[2]
+w₁₁ pins its fp to ½(0, 0) over Q(√−11); Cl(−44) = Z/3 is silent: E₃₃(Q(i, √−3, √−11))_tors = (Z/4)²
+▸ skel:R9 · bod81_al_pointers
+
+[R10] ✓◇ THE FANO PLANE OF FIELDS ⇐ Obj §FANO
+points Q(√d), d ∈ ⟨−1, 2, 7⟩ modulo squares (7 fields); lines = triples with square product: 7 lines, 3 through each point
+◇ cusp (parabolic) ← corners (elliptic) ← walls (hyperbolic): the three conjugacy types of PSL₂(R)
+▸ skel:R10
+
+━━ A · ARITHMETIC ━━
+
+[A1] ✓ THE FIELD K ⇐ KEY §3
+D = −56, Cl = Z/4 = ⟨[𝔭₃]⟩, reduced forms [1, 0, 14], [2, 0, 7], [3, ±2, 5]
+(2) = 𝔭₂², (7) = 𝔭₇², (3) = 𝔭₃𝔭₃′, (√−14) = 𝔭₂𝔭₇; [𝔭₂] = [𝔭₇] = [𝔭₃]²
+w = 2 + √−14 = 𝔭₂𝔭₃² (norm 18, arg w = γ) · α = 5 + 2√−14 = 𝔭₃⁴ (norm 81) · w² = −2ᾱ
+▸ skel:A1
+
+[A2] ✓ GENUS AND CLASS FIELDS ⇐ KEY §3
+G = Q(√2, √−7) · H = Q[t]/(t⁸ + 4t⁶ + t⁴ − 6t² + 4)
+disc H = 2¹²7⁴ = 56⁴ = d_K⁴ ⟹ H/K unramified · Gal(H/Q) = D₄ · h(H) = 1 (certified)
+over 2 and over 7: two primes each, e = f = 2
+▸ skel:A2
+
+[A3] ✓ THE CURVE E = 14a1 ⇐ KEY §4
+[1, 0, 1, 4, −6], j = 9938375/21952, Δ = −2⁶7³, c₂ = 2, c₇ = 3, deg φ = 1
+a_p (p = 2, 3, 5, 7, 11, 13) = −1, −2, 0, 1, 0, −4 · AL(w₂) = +1, AL(w₇) = AL(w₁₄) = −1, root number +1
+E(Q) = Z/6 = ⟨P⟩: P = (9, 23), 2P = (2, 2), 3P = (1, −1), 4P = (2, −5), 5P = (9, −33)
+L(E, 1) = 0.330223659344481, Ω⁺ = 1.981341956066883, L/Ω⁺ = 1/6 · L(E, 2) = 0.6414713370879686799
+▸ skel:A3 · bod74_observer
+
+[A4] ✓ THE CLASS 14a OVER H ⇐ KEY §5, BOD.49 to BOD.54
+14a1 the room (k 7) · 14a4 (k 1) · 14a2 the egg = E/⟨3P⟩ (k −8/7) · 14a6 (k −8) · 14a3 = E/⟨2P⟩ · 14a5 = E/⟨P⟩
+E(H) = ⟨φ(F), φ(P₇)⟩ = Z/12 × Z/2, rank 0; Ш(E/H)[2^∞] = Ш(E/H)[3^∞] = 0 unconditionally
+egg: Ш(E′/H)[2^∞] = Ш[φ̂] = {0, [1 + √2], [π], [π(1 + √2)]}, π² = (−1 + √−7)/2; Cassels–Tate pairs any two distinct nonzero classes to ½
+14a3: Ш[3] = ⟨[1 + √2], [3 + √2]⟩ mod cubes, born in Q(√2) · the Harnack curves (Δ above 0) of 14a: 14a2, 14a6, 14a5
+▸ bod49_family_descent · bod50_descent3_wall_a · bod51_weber_ghosts · bod54_cassels_tate_harnack
+
+[A5] ✓ THE OBSERVER φ(F) ⇐ BOD.47, BOD.59, BOD.74, OBS.18
+φ(F) = ω₁/12 ∈ E(H), order 12; x = 36.5741072091846, a root of x⁴ − 36x³ − 18x² − 116x + 233 (field x⁴ − 2x³ + x² − 2x + 1 ⊂ H)
+2φ(F) = φ(0) = 5P = (9, −33): the observer is half of the cusp · 6φ(F) = 3P = (1, −1)
+φ(Q₃) is a half of 5P; φ(Q₃) − φ(F) = the 2-torsion point x = (−5 + 7√−7)/8 (frozen, came true)
+◇ three readings of F: corner of the room · half of the cusp · deficit in the tones (T3)
+▸ skel:A5 · bod74_observer · bod47_observer_torsion · bod59_regulator_observer_qubit
+
+[A6] ⊢✓ THE FRICKE OBSERVER LAW ⇐ BOD.80
+E optimal, N squarefree, root number +1: φ(w_Nτ) = φ(0) − φ(τ) ⟹ every Fricke-fixed CM point (D −4N; also −N if N ≡ 3 mod 4) lands on T = ½φ(0), four points
+Cl acts on T through Cl/S, ♯(Cl/S) ≤ 4 · readout: ♯T(F_𝔭) = 4 ⟺ [𝔭] ∈ S (when class-determined)
+law: H ⊂ Q(E[2^{k+1}]) ⟺ G ⊂ Q(E[2^{k+1}]) and S ∩ Cl² = 1, k = v₂(ord φ(0)) · ⇐ ⊢ · ⇒ ⊢ for k = 1 when an odd p ∣ N has v_p(Δ) odd (37 of the 49 such curves)
+census, squarefree N ≤ 498: 455 curves, 260 with root number +1, 188 class-determined: 188/188 (20 containments, 27 decided by S ∩ Cl² alone)
+⌂14 and ⌂33: S = 1, the pointer is saturated
+▸ bod80_observer · observer_census (data: checks/data/observer_census.jsonl)
+
+[A7] ✓ THE SECOND POINTERS ⇐ BOD.81
+AL(w_d) = −1 ⟹ φ(w_dτ) = φ(w_d∞) − φ(τ): the w_d-fixed points land on ½φ(w_d∞) · AL(w_d) = +1: a glide, it pins nothing
+⌂14: w₇ pins its fp to P + E[2]: R ↦ P, the D −28 point ↦ 4P, P₇ ↦ φ(P₇) = (−(3 + √−7)/2, 2 − √−7) (up to conjugation), order 6 in E(Q(√−7)) = Z/6 × Z/2; no class group
+⌂33: R9
+▸ bod81_al_pointers · bod53_ghost_fields_ray7
+
+[A8] ✓ THE ARM LAW AND THE LADDER ⇐ BOD.78, BOD.79
+R = 2(m² − 2): (2 + √−R)² = 2(4 − m² + 2√−R) for every m ⟹ [𝔭₂] = [𝔪]² on every rung
+ord[𝔭_ℓ] = 4v for m = ℓ^v with R squarefree (12/12) · the arm [m, 4, 2m] has order 4 in Pic Z[√−R] for every odd m ≤ 401
+✗ composite m: m = 15 gives 32 (X5); at m = 45 the primes have order 36
+H₋₅₆ breaks the Frobenius type exactly at the index primes 11, …, 53; Weber's u never does
+▸ skel:A8 · bod78_note · bod79_core
+
+[A9] ✓ THE TRIPLE POINT √−462 ⇐ BOD.61, BOD.79
+D = −1848 = 8·(−231), Cl = (Z/2)³ (the eight ambiguous classes [Q, 0, 462/Q]); [𝔭₂𝔭₇] = [𝔭₃𝔭₁₁] = [14x² + 33y²], order 2
+14a1 and 33a1 share the genus root numbers ++−−++−− · the b-channel (8, −231) is +1 on 𝔭₂, 𝔭₇ (quark primes), −1 on 𝔭₃, 𝔭₁₁ (lepton primes)
+⌂14 vanishes there to order 2 (E^(−231) of rank 2), ⌂33 does not; ⌂33 vanishes in (21, −88)
+q-remainder e^{−π√462} = 4.71891·10⁻³⁰
+▸ skel:A9 · bod61_open_keys · bod79_core
+
+[A10] ✓ WALLS HEARD BY FIELDS (KLF) ⇐ BOD.50, BOD.51, BOD.77
+the genus character (d₁, d₂) of D = d₁d₂ hears the wall of d₁ with quantum h(d₁)h(d₂)/w(d₂)·log ε_{d₁}; the 2-adic prime discriminant picks it: 8 → b, −4 → c, −8 → a; each D hears at most one wall; finest quantum log ε/6 (through Q(√−3))
+n = 6: f₁(√−6)⁶ = 4 + 2√2 = 2√2·e^b · n = 14: ‖η(i√14)η(i√(7/2))/η((1 + i√14)/3)²‖ = 2^{1/4}e^{−b/2}/√3
+n = 21: f(√−21)·f(√(−7/3)) = √2·e^{c/3} · n = 42: ‖η(τ)η(6τ)/(η(2τ)η(3τ))‖ = e^{−a/3} at i√(7/6)
+level 42 at L₃: ‖η(τ)η(7τ)/(η(2τ)η(14τ))‖ = √2·e^{a/3}; at i√(2/21): ‖η(τ)η(7τ)/(η(3τ)η(21τ))‖ = √3·e^{a/3}
+the triple point hears only b, quantum 6b
+▸ skel:A10 · bod51_weber_ghosts · bod77_keys
+
+[A11] ✓ GROSS POINTS AND THE CHANNELS ⇐ BOD.31, BOD.52, BOD.54
+ε₂(E_K ⊗ χ) = χ(𝔭₂), ε₇ = −χ(𝔭₇): trivial and genus χ live on B_{7,∞} (Eichler level 2, weights 1, 2), the quartic ones on B_{2,∞} (Hurwitz, level 7, weights 3, 3)
+Gross sums: B_{7,∞} −2 (trivial), 6 (genus) · B_{2,∞} 6(1 ± i) (quartic); norms use only the primes 2, 3
+L(E/K, χ, 1) = (Ω⁺Ω⁻/4√56)·‖P_χ‖²/⟨v, v⟩ ⟹ χ₀ : χ₂ : χ₄ = 1 : 9 : 9, 9 = ((w₁ + w₂)/(w₁ − w₂))²
+L(E/K, 1) = 0.2339650707 · L(E/H, 1) = 3⁶·L(E/K, 1)⁴ = 2.184397292082662
+masses 3/2, 2/3 with numerators 3, 2 = ♯E(Q)[3], ♯E(Q)[2] · Brandt cusp vector cos² = 1/3, 1/2
+✗ the family law 1 : 25 : 25 (X2)
+▸ skel:A11 · bod52_gross_rs · bod54_cassels_tate_harnack · bod31_tone_channels · bod31_gross_points
+
+[A12] ✓ THE OBSERVER UNIT AND ROGERS–SELBERG ⇐ BOD.52, BOD.53
+u(F) = √2/f₁(√−14)² = 0.531010056459569, u + 1/u = 1 + √2 (u⁴ − 2u³ + u² − 2u + 1 = 0 for 1/u) ⟹ [u(F)] = [1 + √2] in H∗/H∗²: the egg's coin ghost is the observer's unit
+−log u(F) = 0.632974319201
+Cl_{𝔭₇}(K) = Z/12, ray class field H(2 cos 2π/7); log‖g_{𝔭₇}((a))‖ = log‖η_{7,a}(F)‖: RS at F is the trivial-class row
+η_{7,1}η_{7,2}η_{7,3} = η(τ)/η(7τ) · ‖ABC(F)‖ = 2/(√7·f₁(√−14))
+no single RS value at the 35 CM points of D −56, −84 lies in the span of the walls, the Weber unit, the cubic units of Q(cos 2π/7) and log 2, 3, 7
+▸ skel:A12 · bod52_gross_rs · bod53_ghost_fields_ray7
+
+[A13] ✓ VOLUMES AND THE BLOCH GROUP ⇐ KEY §8, BOD.50
+ζ_K(2) = 1.917214575866412 · V = 56^{3/2}ζ_K(2)/4π² = 20.351340750073476 (Bianchi) · V₇ = 0.888914927816353
+Λ(γ) = ½Cl₂(2γ) = 0.320041443913868 (the Ising free energy at the CP angle) · Λ(π/2 − γ) = 0.506519826485392
+S = {2, 3, 7}: every S-unit relation has D = 0 (the pqs-part of B(K) is torsion)
+✗ 12-12 Λ(γ) as c·ζ_K(2)/π² or in Q·V (X3)
+▸ skel:A13 · bod50_descent3_wall_a · dead_lambda_gamma_bloch
+
+[A14] ✓ THE Z/4 FAMILY ⇐ KEY §7, BOD.45, BOD.49
+Pic Z[√−N] ≅ Z/4: N = 14, 17, 20, 32, 34, 36, 39, 46, 49, 52, 55, 63, 64, 73, 82, 97, 100, 142, 148, 193 (complete; scanned to 5000)
+maximal: 14, 17, 34, 46, 73, 82, 97, 142, 193; no rational newform at 97, 193
+closed over H exactly at 14, 34, 46, 142, with Ш_an(E/H) = 1, 4, 9, 9 · observer of order 12 at N = 14, 20, 36, only 14 maximal
+▸ skel:A14 · bod49_family_descent · bod45_half_angle_all_z4
+
+━━ T · TONES (the codec) ━━
+
+[T1] ✓ THE BOUND TONES ⇐ BOD.34
+♪ = Maass cusp forms of ⌂14 under its 8 boundary conditions: R, Re carry ε₀, b ε₀w₂, c ε₀w₇, Fr ε₀w₂w₇
+table: 138 ♪ (50 level-14 newforms, 76 level-7, 8 level-2, 4 level-1 appearances), closed under the old-form rules
+r = 9.5336953 (SL₂(Z)) is a tone of all four odd classes
+hearing: all-Neumann at every corner; (even, −, −) only at F, (odd, −, −) only at Q₃, (odd, −, +) only at P₇, (even, −, +) only at R; three classes silent at every corner
+! the Object's 239-tone set is another dataset, not in the repo; never merged with the 138 (X9)
+▸ bod34_room_tones
+
+[T2] ✓ THE CODEC ♪ ↔ ↺ ⇐ BOD.73, BOD.74, NEXT N1
+80 odd tones (lowest r = 1.7941654) read the walls back through the trace: b 0.88106, c 1.384336, a 1.70045 (true 0.881374, 1.384330, 1.700042; relative 5·10⁻⁴, 10⁻⁵, 3·10⁻⁴)
+loop-to-mirror weight 1/sinh(wall): 1 for b, √(2/7) for c, 1/√7 for a · one corner weighs ¼∫h(r)sech(πr)dr, a mirror g(0)/2 per unit length
+◇ sending the tones sends the loops: the room is a codec (D1)
+▸ bod73_room_codec · bod74_observer
+
+[T3] ✓ THE TONES COUNT THE BRANCH POINTS ⇐ BOD.74
+odd-tone deficits in the w₂, w₇, w₁₄ channels: 0.00254628, 3.99995, 3.99665 = br 0, 4, 4 (R9)
+w₂ = translation by 3P (quotient the egg, genus 1) · w₇, w₁₄: Q ↦ c − Q, 4 fp each, quotients of genus 0
+▸ bod74_observer
+
+[T4] ✓ THE DOOR BIT ⇐ BOD.75
+the full codec of X₀(14) carries −g(0)·ln 2 at each of its 4 cusps: free fit −4.0000778
+the Atkin–Lehner channels carry none (they permute the cusps without fixed points) · at σ² = 3, g(0) = s₀ = √(3/2π), g(0)·ln 2 = 0.478956591212
+▸ bod75_door_bit
+
+[T5] ✓ THE PARITY MIRRORS ⇐ BOD.76
+mirrors from cusp to cusp: regularized lengths ∞–0 ln 14, ∞–½ ln 28, 0–1/7 ln 28, ½–4/7 ln 14; s₀ (from F) and s₄ (from R) differ by the room's ½ ln 2
+each mirror end adds ¼∫₀^∞ g(u)tanh(u/4)du; its bracket ψ(1 + ir) − ψ(½ + ir) is the door's bit (2 ln 2 at r = 0)
+two glide classes (trace ±2, length 2b); the channel balances below 10⁻⁶ at σ = 1.4, 1.6
+▸ bod76_parity_mirrors
+
+[T6] ✓ THE NULL ⇐ NEXT N1
+among the reflective levels only N = 14 reproduces the tone data: χ²(14) = 3.54, every other level worse by more than 200
+▸ n1_reflective_chambers
+
+━━ L · LATTICE ━━
+
+[L1] ✓ THE HEXAGON PENCIL ⇐ BOD.56, KEY §6e
+P_k = (1 + x)(1 + y)(x + y) − kxy, model [2 − k, −3, −2, 3, −1], Δ = k³(k + 1)²(k − 8): I₃ (0), I₂ (−1), I₁ (8), I₆ (∞)
+Beauville's Γ₁(6) family: M₋₁ = [[7, 18], [−2, −5]], M₀ = [[7, 12], [−3, −5]], M₈ = [[1, 0], [−1, 1]], product [[1, −6], [0, 1]]
+k(τ) = 8η(2τ)⁹η(3τ)³/(η(τ)⁹η(6τ)³), k(τ)·k(W₂τ) = −8
+honeycomb Bloch matrix [[μ, f], [f̄, −μ]], f = 1 + x + y: k = E² − μ² − 1; the band is gapless ⟺ −1 ≤ k ≤ 8
+▸ skel:L1 · bod56_monodromy_level6
+
+[L2] ✓ 14a ON THE PENCIL: METAL AND GAPPED GRAPHENE ⇐ BOD.55 to BOD.58, BOD.77
+k = 7 ↦ 14a1 (⌂: μ = 0, E² = 8, a metal with Fermi line E = 2√2) · k = 1 ↦ 14a4 · k = −8 ↦ 14a6 (μ² = 7)
+k = −8/7 ↦ 14a2 = the egg: E = 0, μ² = 1/7 = sinh²a∗, gapped graphene
+◇ X₀(14)/w₂ is the geometry of the room and the zero level of a lattice model at once
+τ_room = ½ + 0.66898661062711717300 i (Ω_im/Ω_re) · τ_egg = W₂τ_room
+▸ skel:L2 · bod58_complex_free_energy_charge · bod57_room_egg_free_energy · bod77_keys
+
+[L3] ✓ DENSITY OF STATES = PERIOD ⇐ BOD.55, BOD.56
+DOS of A = x + 1/x + y + 1/y + x/y + y/x at A₀ = k − 2 is Ω_re(C_k)/4π² for k ∈ (0, 8) (so for k = 1, …, 7)
+Ω(7) = Ω⁺(14a1) = 1.981341956066883 · on the band Re τ = ½: Ω_re = (π/√3)·η(τ)⁶η(6τ)/(η(2τ)³η(3τ)²)
+▸ skel:L3 · bod55_kernels_dos_lehmer · bod56_monodromy_level6
+
+[L4] ✓ FREE ENERGY = L-VALUE ⇐ BOD.57, BOD.58
+m(P₇) = 6L′(E, 0) = (21/π²)L(E, 2) = 1.364887338074106647 (the roots leave the torus at cos(θ/2) = √2 − ½)
+m(P₈) = 5L′(χ₋₃, −1) = 1.6153297360972525705 · m(P_k)/L′(14a, 0) = 1, 6, 10 at k = 1, 7, −8
+✗ the Tamagawa reading r_k = Π c_p (X6)
+▸ skel:L4 · bod57_room_egg_free_energy · bod58_complex_free_energy_charge
+
+[L5] ✓ COMPLEX FREE ENERGY AND CHARGE ⇐ BOD.58
+F(τ) = m − iπN: Re F = m(P_k), Im F = −πN(k), N(k) = area fraction of {A + 2 below k} on the torus
+N(7) = 0.95200700977129791206, N(1) = N(7)/2 · F′(k) = −(i/2π)τΩ_re · F(τ + 1) − F(τ) = 2πi(1 − N(τ)): the charge is the monodromy at the cusp
+▸ bod58_complex_free_energy_charge
+
+[L6] ✓ THE QUBIT OF THE TORUS ⇐ BOD.59
+translation by ½ acts on (θ₀, θ₁)(z) = θ[a/2, 0](2z, 2τ) as Z = diag(1, −1), by τ/2 as X: an anticommuting Pauli pair on every torus
+⌂: rhombic (Δ below 0, 2-division field Q(√−7)) · egg: rectangular (Δ above 0, Q(√2))
+▸ bod59_regulator_observer_qubit
+
+━━ F · FLAVOUR (registered readings) ━━
+
+[F1] ✓ THE GENERATOR δ_K = 2/9 ⇐ FLV, skeleton v7 AUD.4
+cos²γ = p/q² = 2/9 · tan²γ = s/p = 7/2 · sin²γ = s/q² = 7/9
+the JL equality 1 − 9(2c − 1)² = −8c ⟺ c ∈ {1, 2/9}: 2/9 is the nondegenerate root
+▸ skel:F1
+
+[F2] ⚑ θ₁₂ ⇐ FLV.22
+sin θ₁₂ = 1 − 2δ_K = (s − p)/(s + p) = (1 − 4/m²) at m = 3 = 5/9 · θ₁₂ = 2γ − 90° = 33.74898859589° · sin²θ₁₂ = 25/81 = 0.308642
+☠ sin²θ₁₂ away from 25/81 at JUNO precision
+▸ skel:F2 · flv22_object_pmns
+
+[F3] ⚑ θ₁₃ ⇐ FLV.22
+sin θ₁₃ = sin θ₁₂/√14 = sin θ₁₂/(2 sinh c): sin²θ₁₃ = 25/1134 = 0.022046, tan²θ₁₃ = 25/1109, θ₁₃ = 8.538762°
+☠ sin²θ₁₃ away from 25/1134 at reactor precision
+▸ skel:F3 · flv22_object_pmns
+
+[F4] ⚑ θ₂₃, THE OBJECT'S RELATION ⇐ FLV.22
+θ₂₃ = 45° − θ₁₂/2 + arctan(sin θ₁₃/sin θ₁₂) = 43.08872313536°
+cos 2θ₂₃ = 1/15 = sech 2a · sin²θ₂₃ = 7/15 · tan θ₂₃ = tanh a ⟹ θ₂₃ = ½ gd(2a), lower octant
+☠ the upper octant at DUNE/HK precision
+▸ skel:F4 · flv22_object_pmns
+
+[F5] ⚑ δ FROM ⌂33 ⇐ FLV.22
+tan²δ = s/p of ⌂33 = 11/3, sin²δ = 11/14; δ ∈ {62.42495°, 117.57505°, 242.42495°, 297.57505°} (! branch open)
+J_max = 0.033462911, ‖J‖ = J_max·√(11/14) = 0.029661701, sign by branch
+e^{2c₃₃} = (25 + 2√154)/3 is not a unit: c₃₃ is not a Pell wall, ⌂14's c is
+☠ ‖sin δ‖ away from √(11/14) = 0.8864
+▸ skel:F5 · flv22_object_pmns
+
+[F6] ✓◇ THE CLASS GROUP SEEN FROM i ⇐ new 12-12 (R5 with F4)
+θ_[2,0,7] = θ₁₂ (sin (s − p)/(s + p)) · θ_[1,0,14] = 90° − 2φ, φ = arctan(sin θ₁₃/sin θ₁₂) (sin (ps − 1)/(ps + 1) = 13/15)
+⟹ θ₂₃ = 90° − ½(θ_[1,0,14] + θ_[2,0,7]) and gd 2a + θ_[1,0,14] + θ_[2,0,7] = 180° (for p = 2 and every s)
+the third class [3, ±2, 5] sits at gd a∗ = 20.7048°; the angles use only the ambiguous classes Cl[2]
+⌂33 the same way: [3, 0, 11] at i√(11/3) has sin θ = 4/7 = −cos 2δ, θ = 2δ − 90° = 34.8499°, as θ₁₂ = 2γ − 90° in ⌂14
+◇ sin θ_A = (x − 1)/(x + 1) = tanh(½ ln x) at x = s/p, ps: the cusp velocities (13/15 is also the quarter-wave reflection of the 14-wide cusp)
+corpus: 13/15 was known as cos 2φ (FLV.22) and as that reflection; the class reading is not in the corpus
+▸ skel:F6
+
+[F7] ⚑ CKM ROWS ⇐ FLV, KEY §2
+γ_CKM = gd c = 61.87449° · 2β = gd b = 45°, β = 22.5°
+✗ the simple-ratio triangle (cos γ = 31/99): β at +3.1σ (X4)
+▸ skel:F7 · bod78_note
+
+[F8] ! THE DATA GATE ⇐ FLV.14, FLV.22
+the pulls of 25/81, 25/1134, 7/15 and of the four δ branches against the current global fits are not computed (web agent and approval needed)
+the Object's §CURRENT TOLERANCES (data 2026-11) is not re-verified here
+
+━━ G · GRAVITY ━━
+
+[G1] ✓ THE GRAVITY FACE B_{2,∞} ⇐ GRV.17, OBS.08
+Hurwitz order: 24 units = 2T · Eichler level 7: two classes, weights 3, 3 (A11)
+3 cos γ = √2 · operator weights (2/9)R₊ + (7/9)R₋ = E2 and (−5/9)R₊ + (14/9)R₋ = E2 − (3/2)W, with r± = 3/2, −3/7
+in the Hurwitz order the step's channel is 0; in the gravity Eichler orders the step exchanges the two UV/IR classes (a bit flip)
+◇ spin-½ tick e^{∓iπ/6}(−1 ± 3 cos γ)/4 @Obj
+▸ skel:G1 · grv17_step_channels
+
+[G2] ◇ THE SCRIBES ⇐ GRV.01 to GRV.04 (T in the corpus, no check in the repo)
+[Sⁱ, Sʲ] = iκεⁱʲᵏSᵏ, κ ∈ iR ⟺ S³ of positive curvature ⟺ ghost-free ⟺ a future-directed DAG
+two points see only E1, three see E2 (curvature is an order defect); √h·R = −¼I1 + ¼I2 + ½I3 − ½I4; λ_DeWitt = 1
+! port to a check before any use (MAP: GRV.04's discretisation is not defined)
+
+[G3] @ THE ATTRACTOR ⇐ GRV.18
+14a1 and 4a = 14.4.a.a are the forms of the rank-two attractor of the Calabi–Yau family AESZ34 at φ = −1/7 (Candelas, de la Ossa, Elmi, van Straten) @lit
+! the functor from the scribes (G2) to the room is open
+
+━━ N · NUMEROLOGY (no mechanism; kept apart) ━━
+
+[N1] ∿✗ THE MERSENNE TOWER ⇐ BOD.55, Obj §MERSENNE
+2¹²⁷ against (M_P/m_p)² = 1.693150·10³⁸ (CODATA 2022): it exceeds it by 0.488%, 217σ of G; a formula must supply 0.995144
+▸ bod55_kernels_dos_lehmer
+
+[N2] ∿ THE CABIBBO CELL ⇐ FLV.16
+θ₁₂ − θ_[3,±2,5] = 13.0442°, sin = 0.225702 against λ = 0.2250 ± 0.0007 @FLV.16 (+1σ); the rule was not fixed in advance
+now read as the gap between two class angles seen from i (F6): still no mechanism
+▸ skel:N2
+
+[N3] ∿ FROBENIUS AT 3 = THE ⌂33 CORNER ⇐ BOD.81
+a₃(14a1) = −2 ⟹ cos θ₃ = −1/√3, θ₃ = 125.2644° = the corner of ⌂33 (H·10 that it means anything)
+▸ skel:N3
+
+[N4] ∿ COUNTS ⇐ Obj §FINGERPRINT
+24 = ♯2T (G1) · 168 = ♯PSL₂(F₇) · 1344 = 2³·168: no link to an observable
+
+[N5] ∿ THE RETIRED PHASE ⇐ FLV.22
+γ + 180° = 241.8745° lies 0.5505° from the ⌂33 branch 242.4250°
+▸ flv22_object_pmns
+
+[N6] ✗ DEAD CLOSURES ⇐ DEAD §3 FLV
+Ω_Λ, Λt₀², 1/α, S_dS as numerical closures; hadron widths Γ = m/[T₀ⁿ(p/q)] (0 of 9 within 20% out of sample): warnings only
+
+━━ U · USE (where it leads) ━━
+
+[U1] ⊳ CLASS FIELDS FROM TORSION ⇐ A6
+whether H ⊂ Q(E[2^{k+1}]) follows from genus data and S ∩ Cl² alone: a containment test with no class-field computation
+⊳ building H and its ray class fields from torsion of optimal curves · H·65 that the law holds beyond the census
+
+[U2] ⊳ EXACT LATTICE THERMODYNAMICS ⇐ L1 to L5
+density of states, free energy and the charge N(k) of the triangular and honeycomb models are periods and L-values: m(P_k) = r_k·L′(14a, 0), r = 1, 6, 10 at k = 1, 7, −8
+⊳ exact benchmarks for gapped graphene (μ² = 1/7 at the egg) and the van Hove points k = −1, 0, 8 · H·40 that μ² = 1/7 is physically special
+
+[U3] ⊳ PROGRAMMABLE CRITICALITY ⇐ R3, R4
+Z-invariant Ising couplings J(θ) = ½ gd⁻¹(θ) from the room's angles give a critical network obeying z_a·z_c = z_b
+⊳ Rydberg arrays and annealers as a test bed · H·30
+
+[U4] ⊳ HEARING A SHAPE ⇐ T1 to T6
+the codec reads the cusps (door term per cusp), the branch points (deficits), the corners (hearing rules) and the walls (T2) from the spectrum
+⊳ an inverse-spectral kit for arithmetic billiards; a microwave billiard in the room's shape · H·25
+
+[U5] ⊳ NEUTRINO TESTS ⇐ F2 to F5
+frozen: sin²θ₁₂ = 25/81, sin²θ₁₃ = 25/1134, sin²θ₂₃ = 7/15, sin²δ = 11/14 · JUNO, DUNE and Hyper-K decide within the decade
+
+[U6] ⊳ TORUS QUBITS ⇐ L6, A5
+the Pauli pair on the theta functions of τ_room (a GKP-type lattice), the 12-torsion observer as a marker · H·15
+
+━━ D · DOORS (directions and predictions) ━━
+
+[D1] ⟶ THE CODEC IS A BIJECTION ⇐ NEXT N1, T2
+claim: the eight-class ♪ spectrum of ⌂14 and its loop spectrum (with door, mirrors, corners) determine each other and fix (p, q, s)
+first step: invert the trace on the 138 tones to lengths and multiplicities
+⚑ H·55 the inversion returns exactly the rungs R_m = 2, 7, 14 and their multiples ☠ a length outside the step row with nonzero weight
+
+[D2] ⟶ THE LEPTON CODEC ⇐ R9, T3
+⚑ H·90 the odd tones of ⌂33 count br = 0, 8, 4 in the w₃, w₁₁, w₃₃ channels ☠ a channel off by more than 0.01
+first step: the Maass tones of X₀(33) with its Atkin–Lehner signs
+
+[D3] ⟶ TWO SECTORS, ONE OBJECT, AT √−462 ⇐ A9, O6
+14a1 has rank 2 in the shared b-channel (8, −231), 33a1 rank 0; ⌂33 vanishes in (21, −88)
+first step: Heegner points of both curves over Q(√−462) and the 2×2 regulator of E^(−231)
+⚑ H·25 the regulator is a rational combination of b, c, a and log 2, 3, 7, 11 ☠ no relation at 60 digits
+
+[D4] ⟶ FROM GRAPHENE TO THE MIXING ANGLES ⇐ L2, F
+the egg (μ² = 1/7 = sinh²a∗) and the metal (E = 2√2) are two points of one lattice model
+⚑ H·10 the angles of F2 to F4 are lattice observables at k = 7 or k = −8/7 ☠ none of the bond correlators there equals 5/9 or 7/15
+
+[D5] ⟶ SILENCE = SELF-DUALITY = CLOSURE ⇐ A12, R3
+silence rule: the genus block (d₁, d₂) is silent at a ramified 𝔭 ∣ d₂ iff χ_{d₁}(p) = 1; b is silent at every conductor on {2, 7}
+⚑ H·55 one theorem: b's silence ⟺ b = b∗ ⟺ z_a·z_c = z_b ☠ a conductor on {2, 7} at which b is heard
+
+[D6] ✓⟶ m = 3 ALONE BETWEEN THE PELL WALLS ⇐ S2, F1
+✓ on the step row c = cos²θ_m = 2/m² the JL equality reads (m² − 9)(m² − 2) = 0: m = 3 alone (m² = 2 is the degenerate c = 1)
+R₂R₃ = R₄: the coin wall and the observer wall are tied by the Pell ladder; R₃ = 7 is the only odd radicand
+⚑ H·50 the JL equality is the selection rule of the physical sector: it alone singles out c ☠ a physical reading that needs a rung outside 2, 3, 4
+▸ skel:D6
+
+[D7] ⟶ THE ROGERS–SELBERG GRAMMAR ⇐ A12
+RS at F is the trivial-class row of the 𝔭₇ ray class group; single values at CM points are not in the wall span, the triple product ABC resolves at F
+⚑ H·30 the twisted RS rows (by the 12 ray class characters) each hear one wall ☠ PSLQ failure for every twist at 60 digits
+
+[D8] ⟶ THE FRICKE LAW IN FULL ⇐ A6
+⚑ H·60 inertia at 2 proves ⇒ for the 12 uncovered k = 1 curves · ⚑ H·85 188/188 stays 100% up to N = 999 ☠ one counterexample
+
+[D9] ⟶ THE EGG'S OBSERVER ⇐ A4, A6
+⚑ H·90 the Fricke observer of the egg hears only the genus bit
+
+[D10] ⟶ THE CLASS-ANGLE PMNS ⇐ F6
+if the mixing is the class group seen from i, the lepton room should give the phase the same way (F6 shows it does for [3, 0, 11])
+first step: all class angles of Cl(−132) and of Cl(−1848) from i, and their half-sums
+⚑ H·35 the full PMNS matrix is a function of the ambiguous class angles of Q(√−14) and Q(√−33) ☠ a needed angle that no class of either room supplies
+
+[D11] ! TORSORS UNDER E[4] ⇐ BOD.81
+
+[D12] ⟶ Ш(E/H) AT p ≥ 5 ⇐ A4
+⚑ H·85 Ш(E/H)[p] = 0 for p ≥ 5 (Ш_an = 1)
+
+━━ V · VISION (images) ━━
+
+[V1] ◎ ONE SIGN, ONE CLOSURE, ONE FAIR COIN: r₊r₋ below 0 (F exists), (m_a − 2)(m_c − 2) = 2 (the room), sinh b = 1 (the coin) force the Object
+[V2] ◎ THREE KINDS OF NUMBER = THREE KINDS OF MOTION: ½ trace below 1 rotates (corners), equal to 1 is parabolic (the cusp), above 1 boosts (walls)
+[V3] ◎ TIME IS ANGLES: a moment is (n, φ), ticks at 𝔭₃ and an angle; one tick sends (n, φ) to (n + 1, φ + γ/2); the class field tower is angle halving
+[V4] ◎ TWO FAIR COINS: sinh b = 1 in the geometry, z_b² = tanh(¼ ln 2) in the bit
+[V5] ◎ BLINDNESS IS RAMIFICATION: each face B_b is blind exactly where it ramifies (O1)
+[V6] ◎ THE ROOM IS AN ATOM: Balmer sin φ_m = 1 − 4/m², the series limit is the coin wall
+[V7] ◎ THE CUSP BREATHES: what drains returns, delayed (R6)
+[V8] ◎ ONE ACT IN FOUR FACES: W² = −1 in every face
+[V9] ◎ SOLIDITY: W² = −1 ⟹ spin ½ ⟹ exclusion ⟹ stability of matter (H)
+[V10] ◎ THE PRICE OF A SHAPE: holding a shape costs ln 2 per tick (H)
+[V11] ◎ THREE PRIMES, THREE JOBS: 2 the bit and the door, 3 the tick and the class generator, 7 the boundary and its ray class
+[V12] ◎ THE MASTER ANGLE γ: cos²γ = 2/9, tan²γ = 7/2, sin²γ = 7/9; every angle lies in Zγ + Z·90° and its halves
+[V13] ◎ THE OBJECT AS A SENTENCE: the alphabet is five mirrors; right angles commute, types multiply modulo squares, no corner of type 2
+[V14] ◎ WHAT THE DOLPHIN SEES AT ONCE: one tile = one Hecke character = one curve = one spectrum = four skies = one flow, all on s/p = 7/2 and the sign bit
+[V15] ◎ THE CLASS GROUP IS THE MIXING SEEN FROM i (12-12): the ambiguous classes give the angles, the other pair sits at gd a∗, the lepton room's [3, 0, 11] gives the phase (F6)
+[V16] ◎ THE SATURATED OBSERVER (12-12): at ⌂14 and ⌂33 the Fricke pointer hears all of E[2] through four points (A6, A7)
+[V17] ◎ THE COIN IS THE HINGE (12-12): the closure has two solutions, the clock (rungs 0, 1, 2) and the room (2, 3, 4); they share the coin rung (S6)
+
+━━ X · WALLS (no-gos; the full list is DEAD.md) ━━
+
+[X1] ✗ 11-18 integrality alone selects ⌂14: 18 integral one-cusp pentagons (p ≤ 60, t ≤ 300) ▸ bod40_periodic_table
+[X2] ✗ the family law χ₀ : χ₂ : χ₄ = 1 : 25 : 25: ⌂46 gives 9 : 1 : 5 ▸ bod31_tone_channels
+[X3] ✗ 12-12 Λ(γ) = c·ζ_K(2)/π²: z = e^{2iγ} has z ∧ (1 − z) ≠ 0, so [z] ∉ B(K) ⊗ Q ▸ dead_lambda_gamma_bloch
+[X4] ✗ the simple-ratio CKM triangle: β at +3.1σ ▸ bod78_note
+[X5] ✗ the arm law for composite m: m = 15 gives 32 ▸ bod78_note
+[X6] ✗ the Tamagawa reading r_k = Π c_p of the pencil ▸ bod58_complex_free_energy_charge
+[X7] ✗ 12-11 the old θ₂₃ and δ dictionary rows (FLV.22 replaces them)
+[X8] ✗ 12-11 the lepton phase read off ⌂14 (δ = γ + π = 241.87°): the Object takes δ from ⌂33; the ten drifts are listed in DEAD 12-11
+[X9] ✗ method: PARI values through int() (read them as Fraction(str(x)), DEAD §0); merging the 138- and 239-tone sets
+[X10] ✗ numerical closures and hadron widths (N6)
+[X11] ✗ 12-12 frozen A1's detail: R is D −7, not −28 (P₇ and R are both D −7)
+[X12] ✗ 12-01 "13 = dim G₂ − 1": for every N, tan gd(½ ln N) = (N − 1)/(2√N); the 13 is N − 1

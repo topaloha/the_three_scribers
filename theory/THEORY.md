@@ -649,6 +649,7 @@ Nine trails. In each, every line follows from the one before; block IDs are in b
 
 - `README.md` — entry point and reading order.
 - `theory/THEORY.md` — this master.
+- `theory/SKELETON.txt` — the skeleton σ1 (12-12): the object in 120 blocks, one block the unit of editing; only script-computed results carry ✓; numerology, uses, doors and vision kept apart.
 - `theory/STP_step.md` — STP: the step, selection, ticks, Klein, the tower.
 - `theory/LNS_lens.md` — LNS: lenses, the sector ladder, the Weil representation and clocks, charges and colour, codes, generations.
 - `theory/BOD_body.md` — BOD: curves, kaleidoscopes K and P, the quadrilateral and the view from F, Weyl vectors, reflective forms, tones, couplings, silence, light, M(2, 7).
