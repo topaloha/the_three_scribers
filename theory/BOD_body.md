@@ -867,7 +867,7 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 - (T) Brandt angles. Take the Brandt module with ⟨e_i, e_j⟩ = w_iδ_ij. The cusp eigenvector v = e₁ − e₂ (eigenvalue a₃ = −2 for B(3), unique up to scale) has cos²∠(v, e₁) = w₁/(w₁ + w₂): 1/3 on B_{7,∞} and 1/2 on B_{2,∞}. These are the two tri-bimaximal values (sin²θ₁₂ = 1/3, sin²θ₂₃ = 1/2), not arccos(5/9) (cos² = 25/81). The module is two-dimensional, so it has no third (μτ) direction.
 - (T) Real topology at 14, 20, 36.
   - In the class 14a, Δ > 0 exactly for the egg [1,0,1,−36,−70], for [1,0,1,−11,12] and for [1,0,1,−2731,−55146].
-  - For E with Δ < 0 and a rational 2-torsion point T, sign Δ(E/⟨T⟩) = sign(b) = |e|² > 0. So the egg is Harnack automatically.
+  - For E with Δ < 0 and a rational 2-torsion point T, sign Δ(E/⟨T⟩) = sign(b) = |e|² > 0. So the egg is Harnack automatically. [12-12: "Harnack" here means Δ > 0 (two real components, an M-curve). In the toric sense of Kenyon–Okounkov the egg's model in the hexagon pencil, P₋₈/₇, has no oval and is not Harnack; in that pencil only the members k > 8 are (BOD.77).]
   - Atkin–Lehner signs: w₂ = +1, w₇ = −1 at 14; w₄ = −1, w₅ = +1 at 20; w₄ = −1, w₉ = +1 at 36. The pair (non-Harnack X₀(N), Harnack translation quotient) occurs at all three levels, but only at 14 is the free involution the 2-part; at 20 and 36, X₀(N)/w₄ has genus 0.
   - H is totally imaginary, so no real place enters the local conditions of Ш(·/H). The real topology cannot cause the ghosts: 14a6 is Harnack with Ш_an(H) = 4 too, and 14a5 is Harnack with 36.
 - (T) The field of the second ghost. H(√π)/K is not Galois: σ(π)/π is a square only for σ = 1 in Gal(H/K). The conductor of H(√π)/H is 𝔓⁵𝔓′² over the two primes above 2 (norm 2¹⁴), and disc H(√π) = 2³⁸7⁸. There is no conductor over K, and 7 is not in the relative conductor.
@@ -1340,3 +1340,81 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
 - (S) Reading. The room's own ½ ln 2 is geometric: the heights of the two corners F and R where the vertical mirrors begin, heard as the difference of their lengths. The bit at the door is analytic and universal: once per cusp in the identity channel (ψ(1 + ir) + ln 2), once per mirror end in the parity channel (ψ(1 + ir) − ψ(½ + ir), worth 2 ln 2 at zero frequency). So the ln 2 of the old gap has two sources in the codec: the corners' heights and the door.
 
 ▷ Next from here: (i) the parity channel of the lepton room X₀(33): its real locus, arc lengths and ends; (ii) the room's own trace, all eight sign channels together (Neumann or Dirichlet on each of the five walls), to read the total ln 2 per room; (iii) whether the Object fixes the window g(0) (open since BOD.75). ◁
+
+**BOD.77 (T; S) The three keys: the room is a metal, not a dimer; the observer reads the Rédei (Borromean) symbol; Weber's invariant hears a genus channel only when the channel's odd member is inert at 2, so b is silent at the triple point and reaches the room only through its quartic layer.** *(new 12-12; `checks/bod77_keys.py`, 15 checks, seconds; answers the keys K1–K3 of 12-12; frozen 7761a4717ecb52dd, 4c7d8746d8d8adf6, 8e510fc3dd379269)*
+- (T, proof) Ovals of the pencil. P_k = (1 + x)(1 + y)(x + y) − kxy = (1 + x + y)(x + y + xy) − (1 + k)xy, and x²y²P_k(1/x, 1/y) = P_k.
+  - In log coordinates (u, v), Q = P_k/(xy) on the positive quadrant is 2cosh u + 2cosh v + 2cosh(u − v) + 2 − k: convex, with minimum 8 − k at u = v = 0.
+  - On each of the other three quadrants the gradient of Q vanishes only at u = v = 0, where the Hessian determinant is −4 (a saddle).
+  - A compact component of {Q = 0} would bound a region containing an extremum of Q. So P_k has a real oval in (R*)² only for k > 8.
+- (T; S) Harnack and dimers.
+  - A smooth Harnack curve of genus 1 has exactly one oval. So in this pencil only the members k > 8 can be Harnack.
+  - There, on T², P_k/(xy) = −(Δ + k − 8), with Δ = 6 − 2(cos α + cos β + cos(α − β)) ∈ [0, 9] the triangular Laplacian. This is the massive Laplacian with mass² k − 8: rooted spanning forests, a dimer model through Temperley's bijection (S, 90%).
+  - The pencil is Beauville's Γ₁(6) family. The four curves of the class 14a with a rational point of order 6 are its members k = 7 (14a1), 1 (14a4), −8 ([1, 0, 1, −11, 12]) and −8/7 (the egg), all below 8.
+  - By Kenyon–Okounkov, the spectral curves of bipartite dimer models with positive weights are exactly the Harnack curves. So none of these four members is a dimer spectral curve in this pencil.
+  - BOD.54's "the egg is Harnack" means Δ > 0. In the pencil, both real branches of the egg reach the toric boundary.
+- (T) The room is a metal.
+  - On T², P₇/(xy) = |1 + x + y|² − 8 = 1 − Δ is real. So the torus meets the curve along a closed loop: the Fermi line E = 2√2 of BOD.55's graphene, the triangular Laplacian at eigenvalue 1.
+  - A dimer liquid meets the torus in two conjugate points.
+  - The room's curve has a second real structure, (x, y) ↦ (1/x̄, 1/ȳ), whose real locus is this loop.
+- (T, proof) Slopes.
+  - Palindromy gives R(−B) = R(B) − 2(B_x + B_y) for the Ronkin function R of P_k. So the Kenyon–Okounkov–Sheffield height slope at zero field is ∇R(0) = (1, 1), the interior lattice point, for every k.
+  - N(k) of BOD.58 is not this slope. It is the slope of the three-variable Ronkin function of A(x, y) − t·xy (A = (1 + x)(1 + y)(x + y)) in the log t direction. By Jensen in t, ∂R₃/∂log t at log t = log k is |{|E| < k}|/4π², which equals N(k) for k ≥ 1.
+- (T) Mahler measures, by Jensen in x: m(P_k) = (2/π)∫₀^{π/2} arccosh⁺(|k − 4cos²t|/(4cos t)) dt.
+  - m(P₇) = 6L′(14a1, 0) and m(P₋₈) = 10L′ (BOD.58) are reproduced to 30 digits.
+  - The egg: m(P₋₈/₇) = 0.779174649023656644292572434391…, against L′(14a1, 0) = 0.227481223012351107894982314523….
+  - It has no integer relation with L′, ln 7 and ln 2 (coefficients ≤ 10⁶, 45 digits). It has none either with L′(χ₋₃, −1), L′(χ₋₇, −1) and L′(χ₋₄, −1) added (coefficients ≤ 10⁵, 60 digits).
+- (T) Cox and Rédei.
+  - For p split in K, x⁴ + 2x² − 7 (that is, (x² + 1)² ≡ 8) has a root mod p ⟺ p = x² + 14y² (400/400).
+  - The variant (x² + 1)² ≡ 8x² factors as (x² − 2x − 1)(x² + 2x − 1) and detects only the principal genus (400/400).
+  - On the principal genus, 2, 7 and p are pairwise unlinked: (2/7) = (2/p) = (p/7) = 1. The Rédei symbol [8, −7, p] is +1 at x² + 14y² and −1 at 2x² + 7y² (the Borromean class).
+- (T) #E(F_p) mod 16 by class (p < 30000; one table serves the whole class 14a):
+
+  | class of p | #E(F_p) mod 16 |
+  |---|---|
+  | x² + 14y² | {0: 238, 8: 159} |
+  | 2x² + 7y² | {0: 100, 4: 149, 8: 99, 12: 48} |
+  | 3x² ± 2xy + 5y² | {2: 194, 6: 200, 10: 215, 14: 210} |
+  | inert, (2/p) = 1 | {0: 204, 4: 201, 8: 211, 12: 203} |
+  | inert, (2/p) = −1 | {0: 199, 4: 210, 8: 207, 12: 196} |
+
+  - The count reads genus and order: 8 | #E on x² + 14y², and #E ≡ 2 (mod 4) on the order-4 classes (BOD.61). It does not read the Rédei symbol.
+- (T) The observer reads it. Roots mod p of the halving quartic x⁴ − 36x³ − 18x² − 116x + 233 (BOD.47):
+  - 4 at x² + 14y² (397/397);
+  - 0 at 2x² + 7y² (396/396) and on the order-4 classes (819);
+  - 2 at inert p with (2/p) = 1 (819), and 0 at inert p with (2/p) = −1 (812).
+  - So φ(F) ∈ E(F_p) ⟺ p = x² + 14y². On the principal genus the observer reduces ⟺ [8, −7, p] = +1 (Chebotarev in the D₄ field H).
+- (S) Linking.
+  - STP.37's sign law ε(ℓ) = [x² + 14y²]·[x² + 32y²] is a product of two Rédei symbols, [8, −7, ℓ]·[−4, 8, ℓ].
+  - In Morishita's dictionary the first is the mod-2 Milnor triple linking of (2, 7, ℓ).
+- (T) 4-ranks. Cl(−56) = Z/4 has one quartic (Borromean) layer. Cl(−132) = (Z/2)², Cl(−1848) = (Z/2)³ and Cl(−7392) = (Z/2)⁴ have none.
+- (T) Euler's list. There are 65 idoneal n ≤ 20000, the largest 1848 = 4·462.
+  - 14 is not idoneal; 33, 462 and 1848 are.
+  - The idoneal multiples of 14 are 28, 42, 70, 112, 168, 210, 280, 462, 840, 1848; those of 33 are 33, 165, 330, 462, 1320, 1848; those of 462 are 462 and 1848 only.
+- (T; frozen 8e510fc3dd379269, came true 15/15) Weber's channel rule. Let n ≡ 2 (mod 4) be squarefree and idoneal, D = −4n, and g_n = 2^{−1/4}q^{−1/24}∏(1 − q^{2k−1}) with q = e^{−π√n} (Ramanujan). Then
+  log g_n = (2/h(D)) Σ h(d₁)h(d₂)/w(d₂)·log ε_{d₁},
+  summed over the genus channels D = d₁d₂ (d₁ > 1 real, d₂ < 0) whose odd member is inert at 2. Channels whose odd member splits at 2 are silent.
+  - Verified to 150 digits at n = 2, 6, 10, 22, 30, 42, 58, 70, 78, 102, 130, 190, 210, 330, 462.
+  - n = 462 was fitted first, and g₁₀, g₂₂, g₅₈ were recalled from Ramanujan's table to fix the factor 2/h(D). The other eleven values were predicted.
+- (T) b in Weber's invariants. b's channel at n = 2m is (8, −m), present when m ≡ 3 (mod 4).
+  - So b is heard in g_{2m} exactly for m ≡ 3 (mod 8): n = 6, 22, 70, 102, with log g₆ = b/6 and log g₂₂ = b/2.
+  - It is silent for m ≡ 7 (mod 8): n = 30, 78, 190, 462.
+  - m ≡ 7 (mod 8) is BOD.04's congruence s ≡ 7 (mod 8). The room (m = 7) and the triple point (m = 231) both satisfy it.
+- (T) The triple point: 12 log g₄₆₂ = 3 log ε₂₁ + 3 log ε₄₂ + 3 log ε₇₇ + log ε₁₅₄ (300 digits).
+  - This is one quarter of BOD.51's quanta on the four channels (21, −88), (168, −11), (77, −24), (616, −3).
+  - The channels (8, −231) (b, quantum 6b), (33, −56) and (264, −7) are switched off at 2, because −231 ≡ 33 ≡ −7 ≡ 1 (mod 8). The two generating congruences, −7 ≡ 1 and 33 ≡ 1 (mod 8), come one from each room.
+- (T) The walls in Ramanujan's table.
+  - b appears at n = 6, 22, 70, 102; a at n = 42 (log g₄₂ = ¼ log ε₂₁ + a/6).
+  - The end of the list (300 digits): 48 log g₁₈₄₈ = 6 ln 2 + 12 log ε₃ + 12 log ε₇ + 6 log ε₁₁ + 12 log ε₆ + 6 log ε₁₄ + 6 log ε₂₂ + 6 log ε₂₁ + 6 log ε₇₇ + 6 log ε₄₂ + 2 log ε₁₅₄ + 6 log ε₂₃₁ + 3 log ε₄₆₂.
+  - It carries c/2, a/4 and the units of Q(√3) and Q(√11), but not b, ε₃₃ or ε₆₆.
+  - So, among the multiples of 462, only at 1848 do a and c meet the units of the lepton primes, and b stays silent there.
+- (T) The room's own invariant.
+  - g₁₄² + g₁₄⁻² = 1 + √2 = e^b, and g₁₄²·u(F) = 1 (u the η-quotient of OBS.30).
+  - Q(g₁₄²) is the observer's field, isomorphic to Cox's Q(√(2√2 − 1)).
+  - Its norm to Q(√2) is 1, so its genus part vanishes: b's genus channel (8, −7) is silent (−7 ≡ 1 mod 8). The room's class invariant carries b only through its quartic layer, as the trace g₁₄² + g₁₄⁻².
+- (S) Reading of the keys.
+  - K1. The room is a physical system, but a metal (graphene's Fermi line at E = 2√2), not a dimer liquid. The dimer chamber of its own pencil is k > 8, the massive Laplacian, and the class 14a never enters it.
+  - K2. The room's order-4 character is the Rédei symbol [8, −7, ·], the Borromean linking of p with 2 and 7. The instrument that reads it is the observer φ(F), not a point count.
+  - K2 and K3 are one statement about b. The room hears b only through its Borromean layer. The triple point is idoneal and has no such layer, and its b-channel is switched off by the same congruence, so g₄₆₂ has no b.
+  - BOD.51's "the triple point hears b" is the single genus character (8, −231), with quantum 6b. Weber's invariant weights each channel by the Euler factor at 2 and removes it.
+
+▷ Next from here: (i) the lepton room's G₃₃ and the rule for odd n (Weber's 𝔣), and whether ε₃₃ is silent there too; (ii) the quartic-character part of log g₁₄ (Stark units of H) as the carrier of b, against BOD.51's "quartic ↔ u(F)"; (iii) the gas chamber k > 8 as an honest dimer model: its slopes, and whether any member has an arithmetic Mahler measure. ◁

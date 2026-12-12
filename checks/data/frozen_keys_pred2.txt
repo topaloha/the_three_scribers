@@ -1,0 +1,4 @@
+Frozen 12-12 after the first K1/K2 run, before these computations.
+K1b (proof, T). P_k/(xy) is invariant under (x, y) -> (1/x, 1/y), so its Ronkin function is even in B and the Kenyon-Okounkov-Sheffield slope at zero field is the interior lattice point (1, 1) for every k: the KOS height slope cannot carry N(k).
+K1c (H 35%). The egg chamber is gapped graphene, P_k/(xy) = |1 + x + y|^2 - (1 + k), so the egg k = -8/7 is mass^2 = 1/7. Its Mahler measure (the KOS free energy of the egg, which is Harnack) satisfies m(P_{-8/7}) = r L'(14a1, 0) + s ln 7 + t ln 2 with rationals of height <= 60. (H 25%) s = t = 0.
+K1d (H 90%). The Jacobian of P_7 = 0 is 14a1 itself (Delta < 0, one real component); the Jacobian of P_{-8/7} has Delta > 0.

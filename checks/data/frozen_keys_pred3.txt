@@ -1,0 +1,9 @@
+Frozen 12-12, after g_462 and g_1848, before computing any other g_n.
+Rule W (H 75%). For squarefree idoneal n = 2 (mod 4), D = -4n fundamental, Ramanujan's g_n satisfies
+  log g_n = (2/h(D)) * sum over genus channels D = d1*d2 (d1 > 1 real, d2 < 0 imaginary fundamental discriminants)
+            whose ODD member is inert at 2 (kronecker(odd, 2) = -1) of  h(d1) h(d2)/w(d2) * log eps_{d1},
+with all signs +, and no ln 2 term. Channels whose odd member is split at 2 contribute nothing.
+Tested on n = 2, 6, 10, 22, 30, 42, 58, 70, 78, 102, 130, 190, 210, 330, 462 (g_462 itself was fitted, not predicted;
+g_10, g_22, g_58 were recalled from Ramanujan's table to fix the prefactor 2/h(D)).
+Consequence W1 (H 75%): the wall b = log(1 + sqrt2) is heard in g_{2m} (m odd squarefree, 2m idoneal) iff m = 3 (mod 8);
+it is silent for m = 7 (mod 8), the congruence s = 7 (mod 8) of BOD.04, which holds for m = 7 (the room) and m = 231 (the triple point).
