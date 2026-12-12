@@ -1392,7 +1392,7 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - The idoneal multiples of 14 are 28, 42, 70, 112, 168, 210, 280, 462, 840, 1848; those of 33 are 33, 165, 330, 462, 1320, 1848; those of 462 are 462 and 1848 only.
 - (T; frozen 8e510fc3dd379269, came true 15/15) Weber's channel rule. Let n ≡ 2 (mod 4) be squarefree and idoneal, D = −4n, and g_n = 2^{−1/4}q^{−1/24}∏(1 − q^{2k−1}) with q = e^{−π√n} (Ramanujan). Then
   log g_n = (2/h(D)) Σ h(d₁)h(d₂)/w(d₂)·log ε_{d₁},
-  summed over the genus channels D = d₁d₂ (d₁ > 1 real, d₂ < 0) whose odd member is inert at 2. Channels whose odd member splits at 2 are silent.
+  summed over the genus channels D = d₁d₂ (d₁ > 1 real, d₂ < 0) whose odd member is inert at 2. Channels whose odd member splits at 2 are silent. Probably classical (Kronecker's limit formula over genus characters, with the Euler factor at 2); the literature is not checked.
   - Verified to 150 digits at n = 2, 6, 10, 22, 30, 42, 58, 70, 78, 102, 130, 190, 210, 330, 462.
   - n = 462 was fitted first, and g₁₀, g₂₂, g₅₈ were recalled from Ramanujan's table to fix the factor 2/h(D). The other eleven values were predicted.
 - (T) b in Weber's invariants. b's channel at n = 2m is (8, −m), present when m ≡ 3 (mod 4).
