@@ -1,0 +1,6 @@
+Frozen 12-12, after building the optimal curves from newforms (levels 14, 33, 46, 94, 158, ...), before any observer computation on them.
+O1 (99%). For every optimal curve E of squarefree level N with root number +1 (f|w_N = -f): 2 phi(i/sqrt N) = phi(0), where phi(0) = ellztopoint(E, L(E,1)) and phi(tau) = ellztopoint(E, sum a_n/n q^n). (The Fricke involution forces the observer onto the halves of the cusp 0.)
+O2 (70%). Rung q = 5, N = 46, Cl(-184) = Z/4 = <arm>: if 46a1 has root number +1 and phi(0) has order with 2-part 2, the halving quartic of phi(0) generates the field of Weber's unit of disc -184 (polredabs of polclass(-184)); its reductions read the classes: 4 roots exactly at p = x^2 + 46y^2.
+O3 (55%). Rungs with h = 8 (N = 94: Cl(-376) = Z/8; N = 158: Cl(-632) = Z/8): the eight Fricke points collapse 2:1 onto the four halves of phi(0), and since Z/8 has one subgroup of order 2 the kernel is <[p2]> = <[arm]^2>: the observer reads Cl/<[p2]> = Z/4, in which the arm has order 2.
+O4. H(Q(sqrt-N)) in Q(E[4]) (local test: every p < 2e5 with E[4] in E(F_p) splits completely in H): yes at 14, 33, 46 (70%); no at 94, 158 (60%).
+O5 (70%). 33a1 = [1,1,0,-11,0]: root number +1; phi(0) = (11/4, -11/8), a rational 2-torsion point; x(phi(i/sqrt33)) = (11 + 3 sqrt33)/4 (2x^2 - 11x - 22 = 0); Q(E[4]) = Q(i, sqrt-3, sqrt-11) = H(Q(sqrt-33)).

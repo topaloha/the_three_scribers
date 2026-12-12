@@ -228,6 +228,12 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
   - The ladder (H ~35%). On every rung N = 2(q² − 2), 2 is the Borromean prime and b is genus-silent. Does b re-enter every rung's Weber invariant only through the quartic layer, as at 14? Kill: a rung whose Weber invariant has no trace relation with e^b.
   - CKM. Test the coherent branch (FLV) against |V_ts| and |V_td| with no new coefficient. The simple-ratio branch is dead on β.
   - Still open from the note: the torsion-class census (squarefree N < 500) and the third deck field.
+  - (12-12, BOD.80) The census is done: squarefree N < 500, 455 optimal curves. Its three mechanisms are one law (BOD.80). The third deck field is still open.
+- **The Fricke observer (BOD.80).** Root number +1 forces a pointer with four states, a coupling (Shimura reciprocity) and a Frobenius readout. The law H ⊂ Q(E[2^{k+1}]) ⟺ G ⊂ Q(E[2^{k+1}]) and S ∩ Cl² = 1 holds on all 188 class-determined readouts below 500. One direction is proved always, the other under an odd multiplicative prime with odd v_p(Δ).
+  - Necessity beyond that hypothesis (H ~70%): at p = 2 through the Serre–Tate parameter, and for k = 0, 2. Kill: a class-determined curve with G ⊂ Q(E[2^{k+1}]), S ∩ Cl² ≠ 1 and H ⊂ Q(E[2^{k+1}]).
+  - Root number −1 (H ~30%): the Heegner point replaces the torsor. Is there a capacity, and what plays S?
+  - A larger observer (H ~25%): w_N-fixed points on X₀(N)/⟨w_d⟩, or torsors under E[4], that hear the arm as a quartic class on the rungs q ≥ 7. Kill: capacity 4 for every forced torsor.
+  - Measurement without scale: the observer measures [𝔭] modulo S, and nothing in it carries a unit (BOD.79). The scale functor stays unbuilt.
 - **A listener model.** Parked as a side track in `neural_listener/README.md` (do not read unless needed; last resort, 11-03).
 
 - **The square root as a signature (11-04; BOD.32's Eisenstein twin).** In the room the bulk is coherent: Eisenstein windings grow ∝ √D = N_eff. The tone is incoherent: cusp periods grow ∝ D^{1/4} = √N_eff. The exponent ½ also sits in Hasse's |a_p| ≤ 2√p for 14a, at the critical line, at F = i/√N (the fixed point of an involution is a geometric mean), and in Selberg's ¼.

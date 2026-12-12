@@ -65,6 +65,12 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
   - [2, 0, 7] acts on b's channel u₂ by +1.
   - G₃₃ = ε₃^{1/4}ε₁₁^{1/12}.
   - The simple-ratio CKM triangle exists (cos γ = 31/99) and fails on β (+3.1σ).
+- The core (BOD.79). P is the halving quartic of φ(0) = (9, −33), with L/Ω = 1/6. The arm [m, 4, 2m] has order 4 in Pic(Z[√−2(m² − 2)]) for every odd m ≤ 401; at m = 45 the primes have order 36 there. j(flow) = 1728 against j(P) = 432/7. ζ₁₆ ∉ Q(E[8]).
+- The Fricke observer (BOD.80).
+  - T = ½φ(0), and |Cl/S| ≤ 4. S = 1 at 14, 33, 46, 17, 139; S = ⟨[𝔭₂]⟩ at 94, 158, 62; |S| = 8 at 446, with the arm inside.
+  - x(φ(F)) = 4 + 4√2, 1 + √2, √2 − 1, 1 + 2√2 at q = 5, 7, 9, 15, that is x(φ(0)) ± √b with b = 32, 2, 2, 8.
+  - The law: H ⊂ Q(E[2^{k+1}]) ⟺ G ⊂ Q(E[2^{k+1}]) and S ∩ Cl² = 1 (188/188 below 500).
+  - Room 33: the arc (11, 1, 1) is not a mirror, and cos² = 1/3 at both of its ends.
 
 ## 5. The isogeny class over H (the ghost map)
 

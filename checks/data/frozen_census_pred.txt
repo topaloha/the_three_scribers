@@ -1,0 +1,5 @@
+Frozen 12-12, after the census of squarefree N up to about 210 (106 curves), before analysing the levels still being built (158 <= N < 500).
+F1 (95%). For every optimal curve with root number +1 and 2-adic valuation k of ord phi(0), with observer kernel S trivial: H(Q(sqrt-N)) lies in Q(E[2^(k+1)]) iff Q(sqrt-N) does (local tests over p with E[2^(k+1)] in E(F_p)).
+F2 (99%). Capacity: for every curve with root number +1, the classes acting trivially on the halves of phi(0) form a subgroup S with |Cl/S| <= 4.
+F3 (50%). The last rung below 500, N = 446 (q = 15, Cl(-1784) = Z/32): every curve with root number +1 and even ord phi(0) reads Cl/S = Z/4 or smaller, with the arm class [15, 4, 30] inside S.
+F4 (70%). Every containment H in Q(E[4]) with h >= 2 on the new levels is accounted for by at least one of: (O) root number +1, v2(ord phi0) <= 1, S trivial and Q(sqrt-N) in Q(E[4]); (C) h in {3, 6} and core(Delta) = core(-N) (the 2-division cubic carries the 3-part); (G) Cl 2-elementary.

@@ -1,0 +1,4 @@
+Frozen 12-12, after the census readout at N = 446 (S of order 8, Cl/S = Z/4, arm [15,4,30] in S) and before computing the observer's coordinate there.
+R1 (40%). On the rung m = 15 (N = 446, the root-number-+1 curve [1,1,1,2,-5] with phi(0) of order 2), x(phi(i/sqrt 446)) lies in Q(sqrt 2), continuing 4e^b (m = 5), e^b (m = 7), e^-b (m = 9).
+R2 (75%). The four halves of phi(0) there have x-coordinates in one quadratic field (the halving quartic is a square), as at 46, 94, 158.
+R3 (60%). Refined observer law: for root number +1, v2(ord phi0) <= 1 and a class-determined readout, H in Q(E[4]) iff the genus field is in Q(E[4]) and S meets Cl^2 trivially; on the levels 236-499 no counterexample.
