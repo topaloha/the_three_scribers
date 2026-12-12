@@ -71,6 +71,7 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
   - x(φ(F)) = 4 + 4√2, 1 + √2, √2 − 1, 1 + 2√2 at q = 5, 7, 9, 15, that is x(φ(0)) ± √b with b = 32, 2, 2, 8.
   - The law: H ⊂ Q(E[2^{k+1}]) ⟺ G ⊂ Q(E[2^{k+1}]) and S ∩ Cl² = 1 (188/188 below 500).
   - Room 33: the arc (11, 1, 1) is not a mirror, and cos² = 1/3 at both of its ends.
+- The second pointers (BOD.81). Room 14: w₇ pins its fixed points to P + E[2] (R ↦ P = (9, 23), the D = −28 point ↦ 4P, P₇ ↦ P + e over Q(√−7)), no class group. Room 33: the cusps 1/3, 1/11, 0 ↦ (0, 0), (−4, 2), (11/4, −11/8) = E[2]; w₁₁ pins its fixed points to ½(0, 0) over Q(√−11); Cl(−44) = Z/3 silent; E(Q(i, √−3, √−11))_tors = (Z/4)².
 
 ## 5. The isogeny class over H (the ghost map)
 

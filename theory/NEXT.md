@@ -233,6 +233,7 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
   - Necessity beyond that hypothesis (H ~70%): at p = 2 through the Serre–Tate parameter, and for k = 0, 2. Kill: a class-determined curve with G ⊂ Q(E[2^{k+1}]), S ∩ Cl² ≠ 1 and H ⊂ Q(E[2^{k+1}]).
   - Root number −1 (H ~30%): the Heegner point replaces the torsor. Is there a capacity, and what plays S?
   - A larger observer (H ~25%): w_N-fixed points on X₀(N)/⟨w_d⟩, or torsors under E[4], that hear the arm as a quartic class on the rungs q ≥ 7. Kill: capacity 4 for every forced torsor.
+  - (12-12, BOD.81) The second pointers of the two rooms are class-blind: w₇ in room 14 reads only Q(√−7), and w₁₁ in room 33 only Q(√−11), with Cl(−44) silent. A second pointer reads the discriminants of its own involution, never the arm's group, so this route to a larger observer is closed. Torsors under E[4] stay open.
   - Measurement without scale: the observer measures [𝔭] modulo S, and nothing in it carries a unit (BOD.79). The scale functor stays unbuilt.
 - **A listener model.** Parked as a side track in `neural_listener/README.md` (do not read unless needed; last resort, 11-03).
 

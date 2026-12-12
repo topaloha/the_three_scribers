@@ -1,0 +1,5 @@
+Frozen 12-12, after reading the user's the_new_Object_2 and before computing the Atkin-Lehner pointers of the two rooms.
+For d || N with eps_d = -1: phi(w_d tau) = phi(w_d oo) - phi(tau), so every fixed point of w_d lands on T_d = 1/2 phi(w_d oo).
+A1 (95%). Room 14 (14a1): eps_7 = -1; the w_7-fixed points P7 = -1/4 + i sqrt7/28 and R = -1/2 + i sqrt7/14 (discriminants -7, -28, h = 1) land on T_7 = 1/2 phi(1/2) at rational points; the w_7 pointer reads no class group.
+A2 (85%). Room 33 (33a1): eps_11 = -1; the w_11-fixed points of discriminant -44 ((11 + i sqrt11)/33, (11 + i sqrt11)/132) and -11 ((11 + i sqrt11)/66) land on T_11 = 1/2 phi(1/3), and their images are defined over Q(sqrt-11) at most: the cubic class group Cl(-44) = Z/3 is silent to the w_11 pointer.
+A3 (80%). On the ladder levels 46, 94, 158, 446 the second pointer w_{N/2} (if eps_{N/2} = -1) reads discriminant -4(N/2) or -(N/2); the arm's class group Cl(-4N) is read only by the Fricke pointer, so no combination of pointers hears the arm as a quartic class on the rungs q >= 7.
