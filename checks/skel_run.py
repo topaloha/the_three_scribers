@@ -16,7 +16,7 @@ text = open(os.path.join(ROOT, 'theory', 'SKELETON.txt'), encoding='utf-8').read
 
 cites, block = {}, None
 for line in text.splitlines():
-    m = re.match(r'\[([^\]]+)\]', line)
+    m = re.match(r'\[([A-ZΩ][0-9]+[a-z]?)\]', line)
     if m:
         block = m.group(1)
     if '▸' not in line:
