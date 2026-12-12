@@ -1,0 +1,13 @@
+Frozen 12-12, before computing: the external note "arm theorem / class algebra / Pell automaton / CKM" (pasted 06:18).
+P1 (95%). The four roots mod 23 of the BOD.47 quartic x^4 - 36x^3 - 18x^2 - 116x + 233 are {7, 10, 20, 22}; r(X) = 3X/(2X + 7) sends 7 to 1, not a root; z0^2 = -9/14 = 1 mod 23 and f(20) = 1/20 = 15, not a root.
+P2 (97%). [5,4,10] has order 4 in Cl(-184) = Z/4 and represents 11; [3,2,6] has order 4 in Cl(-68) = Z/4 and represents 7; 11 is inert and 7 ramified in Q(sqrt-14).
+P3. polclass(-56) = (x + 1)^4 mod 7 (95%); four distinct linear factors mod 233 (97%); mod 41 (inert, (2/41) = +1) the root 0 is repeated (60%), the rest of the type 1+1+2 (70%).
+P4 (98%). The note's row "order-2 split: (1, -1, -identity)" is wrong: the Frobenius of [2,0,7] = g^2 acts on (u0, u2, plane) as (1, +1, -I), since [2,0,7] lies in the principal genus. H_-56 mod p has type 2+2 exactly for p = 2x^2 + 7y^2 and for inert p with (2/p) = -1, type 1+1+2 for inert p with (2/p) = +1, 4 for 3x^2 +- 2xy + 5y^2, 1+1+1+1 for x^2 + 14y^2 (p < 3000).
+P5 (95%). Arm law for prime powers m = l^v with R = 2(m^2 - 2) squarefree: the prime above l has class order exactly 4v, and H_{-4R} mod l has all irreducible factors of degree 4v. Tested at m = 3, 5, 7, 11, 13, 9, 25, 27, 49, 81, 121, 125 (where R is squarefree).
+P6 (97%). For composite odd m with R squarefree the note's "[P]^(4v) = 1 at every odd l | m" fails: at m = 15 (D = -1784) ord[p3] >= 6; at m = 21 (D = -3512) ord[p3] >= 7. What has order exactly 4 is the ideal m_ of norm m with conj(m_)^4 = (4 - m^2 + 2 sqrt(-R)).
+P7 (95%). m = 45 (R = 4046 = 14*17^2, K = Q(sqrt-14)): ord[p3] = ord[p5] = 4.
+P8 (97%). Cl(-199) = Z/9, [2,1,25] of order 9; H_-199 is irreducible of degree 9 mod 31 and mod 53 and splits into nine distinct linear factors mod 263.
+P9 (70% with n_0 = 1, n_1 = 7; 95% up to an index shift). For n_{k+2} = 6 n_{k+1} - n_k and u_k = (1 + n_k i)/(1 - n_k i) the note's order cycles at 19, 17, 23 and its zero-pole residues at 13 (k = 3, 10 mod 14) and 5 (k = 1, 4 mod 6) hold.
+P10 (99%, algebra). With the standard base |V_cd V_cb*| (Wolfenstein: A = (11/3)lambda, |V_ub| = (3/2)lambda^4, |V_td| = (7/2)lambda^4) the sides are R_b = 9/22, R_t = 21/22, R_b + R_t = 15/11 > 1: the triangle exists, cos(gamma) = 31/99, cos(beta) = 211/231. The note's rejection used |V_ub|/|V_cb| = lambda R_b.
+P11 (95%). On every rung N = 2(q^2 - 2), q odd, R squarefree: (2 + sqrt(-R)) = p2 * pq^2, so [p2] = [pq]^2 is a non-principal class of the principal genus (the Borromean class), and q^2 - 2 = 7 (mod 8), so b's genus channel (8, -(q^2 - 2)) is silent on every rung (q = 3, 5, ..., 21 with R squarefree).
+P12 (99%). checks/bod75_door_bit.py and checks/bod76_parity_mirrors.py reproduce (6/6, 9/9).

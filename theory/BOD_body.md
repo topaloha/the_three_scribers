@@ -1418,3 +1418,48 @@ e^{t(F)} = 5 + 2√−14 (Frobenius of the CM curve D = −56 over F₈₁), |e^
   - BOD.51's "the triple point hears b" is the single genus character (8, −231), with quantum 6b. Weber's invariant weights each channel by the Euler factor at 2 and removes it.
 
 ▷ Next from here: (i) the lepton room's G₃₃ and the rule for odd n (Weber's 𝔣), and whether ε₃₃ is silent there too; (ii) the quartic-character part of log g₁₄ (Stark units of H) as the carrier of b, against BOD.51's "quartic ↔ u(F)"; (iii) the gas chamber k > 8 as an honest dimer model: its slopes, and whether any member has an arithmetic Mahler measure. ◁
+
+**BOD.78 (T; S) An external note of 12-12, checked. Its operator dictionary was already dead (BOD.68). Its class algebra holds with one row corrected: the class of 𝔭₂ is +1 on b's channel. Its arm law holds for prime powers and fails for composite m. Its CKM rejection used the wrong base. Weber's 𝔭₂-selector answers its lepton question: G₃₃ hears Q(√3) and Q(√11) and is silent on Q(√33).** *(new 12-12; `checks/bod78_note.py`, 14 checks, seconds; frozen 2b7d160e63c6c7f5, 20ca9f30b3e43460)*
+- (T) Already settled.
+  - The note's first two items and its key K1 (an abstract D₄ bijection T with TfT⁻¹ = c) are answered by BOD.68. In τ = r/q the flow quadruple is {1/2, −1/7, F, F̄}: two cusps and one CM point. f = w₁₄ acts on the class orbit as the identity, and σ acts as c.
+  - The facts of its mod-23 test hold: the roots of the BOD.47 quartic are {7, 10, 20, 22}, r(7) = 1 and f(20) = 15. But r and f act on the flow coordinate, not on the Weierstrass x of those roots.
+  - Its Q(E[8]) test is BOD.68 too (neither ζ₁₆ nor cos(γ/2) lies in Q(E[8])).
+  - BOD.75 and BOD.76 reproduce (6/6, 9/9).
+- (T) Cross-room forms. [5, 4, 10] has order 4 in Cl(−184) = Z/4 and represents 11; [3, 2, 6] has order 4 in Cl(−68) = Z/4 and represents 7. 11 is inert and 7 ramified in Q(√−14). A prime alone is not a sector.
+- (T) H₋₅₆.
+  - polclass(−56) is (x + 1)⁴ mod 7, splits into four roots mod 233, and is x(x + 13)²(x + 38) mod 41: the double root is 28, not 0.
+  - Below 3000 its factor type departs from the Frobenius type exactly at the odd primes dividing the index of Z[j] in the ring of integers: 11, 17, 29, 31, 37, 41, 43, 47, 53 (and 7).
+  - Weber's unit u = g₁₄², with minimal polynomial x⁴ − 2x³ + x² − 2x + 1 (disc −2⁶·7), gives the Frobenius type at every p < 3000. It is the clean coordinate.
+- (T) The class algebra, with one row corrected. Order the classes (A, C, B, D) and let g = (A C B D) and c = (C D). The packages are u₀ (trivial), u₂ = (1, −1, 1, −1) and the plane ⟨v, w⟩.
+  - u₂ is b's channel: u₂(Frob_p) = (2/p).
+  - [2, 0, 7] = g² acts as (1, +1, −I), not as (1, −1, −I) as the note has it, because the class of 𝔭₂ lies in the principal genus.
+  - So type 2+2 of H mod p has two sources: p = 2x² + 7y² (u₂ = +1, plane −I), and inert p with (2/p) = −1 (u₂ = −1, the reflections gc and g³c). Type 1+1+2 is inert p with (2/p) = +1 (c and g²c).
+- (T) The arm law. For odd m let R = 2(m² − 2). Then α = 4 − m² + 2√−R has norm m⁴.
+  - For a prime power m = ℓ^v with R squarefree, the prime above ℓ has class order exactly 4v, and every factor of H_{−4R} mod ℓ has degree 4v. This holds in all 12 cases tested: m = 3, 5, 7, 11, 13 give 4; m = 9, 25, 49, 121 give 8; m = 27, 125 give 12; m = 81 gives 16. The cases m = 121 and 125 have D = −117112 (h = 72) and D = −124984 (h = 144).
+  - For composite m the note's "[P]^{4v} = 1 at every odd ℓ | m" fails. At m = 15 (Cl(−1784) = Z/32), ord[𝔭₃] = ord[𝔭₅] = 32. At m = 21 (Cl(−3512) = Z/20), ord[𝔭₃] = 20 and ord[𝔭₇] = 10.
+  - What has order exactly 4 is the arm ideal 𝔪 of norm m with 𝔪̄⁴ = (α), by the same norm argument (m^j ≤ m² < R for j ≤ 2). The candidate law ord(P) = gcd(4v, exp Cl(K)) gives 4 at m = 15 and is false.
+  - At the squareful m = 45, R = 4046 = 14·17², the field is Q(√−14), and ord[𝔭₃] = ord[𝔭₅] = 4.
+- (T) The ladder. For every q, (2 + √−R)² = 2(4 − q² + 2√−R).
+  - So on every rung N = 2(q² − 2) with R squarefree, (2 + √−R) = 𝔭₂𝔪̄², and [𝔭₂] = [𝔪]² is a non-principal class in the principal genus. The prime 2 is the Borromean prime of every rung (checked for q = 3, …, 21).
+  - Since q² − 2 ≡ 7 (mod 8), b's genus channel (8, −(q² − 2)) is silent on every rung (BOD.77).
+- (T) The odd room. Cl(−199) = Z/9, and [2, 1, 25] has order 9. As the note predicted, H₋₁₉₉ is irreducible of degree 9 mod 31 and mod 53 and splits completely mod 263.
+- (T) The Pell clocks. Take n₀ = 1, n₁ = 7, n_{k+2} = 6n_{k+1} − n_k and u = (1 + ni)/(1 − ni). The note's orders at 19, 17 and 23 and its zero-poles at 13 and 5 hold; the true periods are 10, 4, 11, 7 and 3.
+- (T) CKM.
+  - The note rejected the branch |V_ub| = (3/2)λ⁴, |V_td| = (7/2)λ⁴ (A = (11/3)λ) on sides "(9/22)λ and (21/22)λ". Those are |V_ub/V_cb| and |V_td/V_cb|.
+  - With the standard base |V_cd V*_cb| ≈ λ|V_cb| the sides are R_b = 9/22 and R_t = 21/22. Since R_b + R_t = 15/11 > 1, the triangle exists: cos γ = 31/99, cos β = 211/231, cos α = 19/189, that is γ = 71.752°, β = 24.018°, α = 84.230°.
+  - Against the data recorded in FLV it fails on β: +3.08σ against HFLAV's 22.63°, and sin 2β at +3.05σ. γ is at +1.98σ (HFLAV 66.4°) and α at +0.04σ.
+- (T; frozen 20ca9f30b3e43460, came true 18/18) Weber's rule for odd n. For squarefree idoneal n ≡ 1 (mod 4),
+  log G_n = (2/h(D)) Σ h(d₁)h(d₂)/w(d₂)·log ε_{d₁},
+  summed over the channels whose odd member is inert at 2. This is the same selector χ([𝔭₂]) = −1 as in BOD.77: G_n is the Δ-ratio across the class of 𝔭₂ = (2, 1 + √−n). Verified to 150 digits at n = 5, 13, 21, 33, 37, 57, 85, 93, 105, 133, 165, 177, 253, 273, 345, 357, 385, 1365. Probably classical; the literature is not checked.
+  - The lepton room: G₃₃ = ε₃^{1/4}ε₁₁^{1/12} (ε₃ = 2 + √3, ε₁₁ = 10 + 3√11). ε₃₃ is silent because 33 ≡ 1 (mod 8).
+  - c is heard at n = 21: log G₂₁ = ⅛ log ε₂₁ + c/6, consistent with BOD.51's "the hole in the Weber structure was c, at √−21".
+- (S) The note's lepton question is answered by the prime 2.
+  - Once [𝔭₂] ≠ 1, exactly half of the class characters have χ([𝔭₂]) = −1, and Weber's invariant hears exactly those.
+  - In the quark room they are the two quartic characters: one complex plane. Both real packages, the trivial one and b's u₂, are silent.
+  - In the lepton room they are two of the three genus characters, Q(√3) and Q(√11). The trivial package and Q(√33) are silent.
+  - So the projection that removes packages is fixed by the prime above 2. Nothing is discarded by hand.
+- (S, 80%) K5, the covariance with R_γ.
+  - R_γ fixes F with rotation angle 2γ ∉ {0, π}. The stabilizer of F in the normalizer Γ₀(14)⁺ is {1, w₁₄}, so R_γ does not act on the class orbit as a map of X₀(14).
+  - Its arithmetic shadow there is the Hecke correspondence of its tick 2 + √−14 = 𝔭₂𝔭₃². That ideal is principal, so the class action is trivial and the covariance test is empty.
+
+▷ Next from here: (i) the ladder's own Weber invariants g_{2(q²−2)} (not idoneal): does b enter every rung only through the quartic layer, as g₁₄² + g₁₄⁻² = e^b does at 14? (ii) the coherent CKM branch (FLV) against |V_ts| and |V_td|, with no new coefficient; (iii) the note's torsion-class census (squarefree N < 500) and its third deck field, not done here. ◁

@@ -58,6 +58,13 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 - The bit is the door: the full codec of X₀(14) carries Selberg's term −g(0)·ln 2 at each of its four cusps (fitted −4.0000778); the Atkin–Lehner channels carry none. The old gap's s₀ and ln 2 are the two factors of this term, g(0) = s₀ at σ² = 3 (BOD.75).
 - The parity channel: the vertical mirrors s₀ (from F) and s₄ (from R) reach the door with regularized lengths ½ ln 14 and ½ ln 28, whose difference is the room's own ½ ln 2; each mirror end adds ⅛∫g(u)tanh(|u|/4)du, whose bracket ψ(1 + ir) − ψ(½ + ir) is the door's bit in duplication form (BOD.76).
 - The keys (BOD.77). P_k has a real oval only for k > 8 (the massive triangular Laplacian); the class 14a sits at k = 7, 1, −8, −8/7; the room is a metal (Fermi line E = 2√2); the KOS slope at zero field is (1, 1). The observer's halves mod p: 4 at x² + 14y², 0 at 2x² + 7y² (the Rédei symbol [8, −7, p]). Weber: log g_n = (2/h(D))Σ h(d₁)h(d₂)/w(d₂)·log ε_{d₁} over the channels whose odd member is inert at 2; b is heard in g_{2m} ⟺ m ≡ 3 (mod 8); 12 log g₄₆₂ = 3 log ε₂₁ + 3 log ε₄₂ + 3 log ε₇₇ + log ε₁₅₄; g₁₄² + g₁₄⁻² = e^b.
+- The note (BOD.78).
+  - Arm law: ord[𝔭_ℓ] = 4v for m = ℓ^v with R = 2(m² − 2) squarefree (12/12). It is false for composite m (m = 15 gives 32).
+  - The ladder: (2 + √−R)² = 2(4 − q² + 2√−R), and [𝔭₂] = [𝔪]² on every rung.
+  - H₋₅₆ breaks the Frobenius type exactly at the index primes 11, …, 53; Weber's u never does.
+  - [2, 0, 7] acts on b's channel u₂ by +1.
+  - G₃₃ = ε₃^{1/4}ε₁₁^{1/12}.
+  - The simple-ratio CKM triangle exists (cos γ = 31/99) and fails on β (+3.1σ).
 
 ## 5. The isogeny class over H (the ghost map)
 

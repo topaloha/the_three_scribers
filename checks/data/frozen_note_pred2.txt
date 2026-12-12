@@ -1,0 +1,7 @@
+Frozen 12-12, after the note's checks, before computing any G_n.
+Rule W-odd (H 75%). For squarefree idoneal n = 1 (mod 4), D = -4n, Ramanujan's G_n = 2^(-1/4) q^(-1/24) prod (1 + q^(2k-1)), q = e^(-pi sqrt n), satisfies
+  log G_n = (2/h(D)) * sum over genus channels D = d1*d2 (d1 > 1 real, d2 < 0) whose ODD member is inert at 2 of h(d1) h(d2)/w(d2) * log eps_{d1},
+all signs +, no ln 2 term (the same selector chi([p2]) = -1 as Rule W: G_n is the Delta-ratio across the class of p2 = (2, 1 + sqrt-n)).
+Tested on n = 1, 5, 13, 21, 33, 37, 57, 85, 93, 105, 133, 165, 177, 253, 273, 345, 357, 385, 1365.
+Consequence (H 75%): the lepton room's G_33 = eps_3^(1/4) eps_11^(1/12) with eps_3 = 2 + sqrt3, eps_11 = 10 + 3 sqrt11; eps_33 is silent (33 = 1 mod 8).
+Counting (T once [p2] is non-principal): exactly half of the class characters have chi([p2]) = -1. In the quark room they are the two quartic characters (one complex plane); in the lepton room two of the three genus characters (two real lines).
