@@ -217,6 +217,7 @@ Grounding rule (the lightning rod): a direction counts only once it is a computa
 - **The door (H ~10%).** Only X₀(14) has a cusp, i.e. an asymptotic region where an S-matrix exists. X¹⁴ and the definite avatars are closed rooms with bound states only. If a measurement needs asymptotic states, the measuring observer is the modular avatar, and readings that use the exit (the aperture in θ₁₃) are measurement effects.
   - The door's wave at the listeners is partly known: at s = 1 its leading term at F is Im F = 1/√14, and its finite part is Kronecker's (BOD.31).
   - (12-11, BOD.75) The door's price is computed: in the full codec each door carries Selberg's term −g(0)·ln 2 (fitted −4.0000778 for the four doors of X₀(14)), and the Atkin–Lehner channels carry none. The bit is the door.
+  - (12-11, BOD.76) The parity channel answers the vertical mirrors: s₀ from F and s₄ from R reach the door with regularized lengths ½ ln 14 and ½ ln 28, differing by the room's own ½ ln 2, and each of the eight mirror ends carries the door's bit again (bracket ψ(1 + ir) − ψ(½ + ir), worth 2 ln 2 at zero frequency).
   - Its CP version, the CP tone heard at the phase listener, is dead as the 13-block phase: 63.84° against γ (DEAD 11-03).
 - **A listener model.** Parked as a side track in `neural_listener/README.md` (do not read unless needed; last resort, 11-03).
 

@@ -56,6 +56,7 @@ A reference sheet, so that sessions do not have to grep for constants. Everythin
 - Over H: E(H)_tors = Z/12 × Z/2. The observer point φ(F) has order 12, and 2φ(F) = φ(0) has order 6.
 - The tones count the branch points of the room's three Atkin–Lehner quotients: 0 for w₂ (the egg, genus 1), 4 for w₇ (the flavour corners, halves of 2P), 4 for w₁₄ (the observer's orbit, the halves of 5P = φ(0)); measured from the odd tones 0.0025, 3.99995, 3.99665 (BOD.74).
 - The bit is the door: the full codec of X₀(14) carries Selberg's term −g(0)·ln 2 at each of its four cusps (fitted −4.0000778); the Atkin–Lehner channels carry none. The old gap's s₀ and ln 2 are the two factors of this term, g(0) = s₀ at σ² = 3 (BOD.75).
+- The parity channel: the vertical mirrors s₀ (from F) and s₄ (from R) reach the door with regularized lengths ½ ln 14 and ½ ln 28, whose difference is the room's own ½ ln 2; each mirror end adds ⅛∫g(u)tanh(|u|/4)du, whose bracket ψ(1 + ir) − ψ(½ + ir) is the door's bit in duplication form (BOD.76).
 
 ## 5. The isogeny class over H (the ghost map)
 
