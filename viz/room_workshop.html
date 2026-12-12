@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Room Workshop</title>
+<meta name="claude:search" content="An interactive workbench of one mathematical object, the right-angled hyperbolic room of level 14, seen through ten instruments: the doubling clock, the pentagon, the step row, the Ising disk, the class-group clocks, the four quaternion faces, the torus of the curve 14a1, the graphene band, the tone codec and the scattering door. Each stage is a live picture with its own controls; double-tap a picture or one of its parts for an English note, swipe to turn. A companion to the Clock Workshop.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f3ec;--fg:#1d1b17;--muted:#7a7468;--line:#d9d3c4;--accent:#c2410c;--dot:#1d4ed8;--fa:rgba(194,65,12,.10);--fb:rgba(29,78,216,.09);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15130f;--fg:#efeae0;--muted:#9a9384;--line:#3a352c;--accent:#fb923c;--dot:#7aa2ff;--fa:rgba(251,146,60,.13);--fb:rgba(122,162,255,.12);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15130f;--fg:#efeae0;--muted:#9a9384;--line:#3a352c;--accent:#fb923c;--dot:#7aa2ff;--fa:rgba(251,146,60,.13);--fb:rgba(122,162,255,.12);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 Georgia,"Times New Roman",serif}
+main{max-width:780px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:26px;margin:0 0 4px}
+p.sub{color:var(--muted);margin:0 0 12px}
+.ctl{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.ctl input{flex:1;min-width:120px}
+button{background:none;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:7px 11px;font:inherit;font-size:15px;cursor:pointer;min-height:38px}
+button.on{border-color:var(--accent);color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#read{min-height:2.8em;margin:4px 0 10px;font-size:17px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;padding:6px;touch-action:manipulation}
+svg.big{display:block;min-width:620px;width:100%;user-select:none;-webkit-user-select:none}
+[data-n]{cursor:pointer}
+#extra{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.dial{text-align:center;font-size:12px;color:var(--muted);cursor:pointer;user-select:none;-webkit-user-select:none}
+.dial svg{display:block}
+#note{max-height:0;overflow:hidden;transition:max-height .45s ease}
+#note.open{max-height:1400px}
+#note div{border-left:2px solid var(--accent);padding:2px 0 2px 12px;margin:12px 0 4px;font-size:15px}
+#note b{font-weight:normal;color:var(--accent)}
+.hint{color:var(--muted);font-size:13px;margin-top:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>The Room Workshop</h1>
+<p class="sub">One object through ten instruments: (p, q, s) = (2, 3, 7), level N = 14, K = Q(√−14), Cl = Z/4, a right-angled pentagon of area π.</p>
+<div class="ctl" id="steps"></div>
+<div class="ctl" id="ctl"></div>
+<div id="read"></div>
+<div class="wrap" id="wrap"><svg class="big" id="v" viewBox="0 0 720 330" role="img" aria-label="stage picture"></svg></div>
+<div id="extra"></div>
+<div id="note" aria-live="polite"></div>
+<p class="hint">Double-tap or double-click a picture for its note, or one of its labelled parts for that part's note. Swipe sideways (or press ← →) to turn the stage; N opens and closes the note.</p>
+</main>
+<script>
+{
+const DATA={"tones":[[1.7941654,-1,1],[1.9246443,1,-1],[1.9246443,-1,-1],[2.9449532,-1,1],[3.0150496,1,1],[3.1908588,1,-1],[3.1908588,-1,-1],[3.7165485,1,-1],[3.9398583,-1,-1],[4.1190093,1,1],[4.1190093,-1,1],[4.2973122,-1,1],[4.5894059,1,-1],[4.7197165,1,-1],[4.7197165,-1,-1],[5.1014608,1,1],[5.1014608,-1,1],[5.2489795,1,1],[5.4173348,-1,1],[5.4173348,-1,-1],[5.4427392,1,-1],[5.4427392,-1,-1],[5.8292688,1,-1],[5.8292688,-1,-1],[6.0153395,-1,1],[6.1871464,1,1],[6.2575839,1,1],[6.2575839,-1,1],[6.3344832,1,-1],[6.3344832,-1,-1],[6.4925656,1,-1],[6.5919398,-1,1],[7.0503542,1,-1],[7.0503542,-1,-1],[7.0540701,1,1],[7.0540701,-1,1],[7.0652322,-1,-1],[7.220872,1,1],[7.220872,1,-1],[7.2229571,-1,1],[7.4314578,1,-1],[7.4314578,-1,-1],[7.7195623,1,1],[7.7195623,-1,1],[7.8203917,1,-1],[7.958452,1,1],[7.9647811,-1,-1],[8.0716187,1,-1],[8.0716187,-1,-1],[8.2517855,1,1],[8.2517855,-1,1],[8.2736659,-1,1],[8.2736659,-1,-1],[8.462365,1,1],[8.462365,-1,1],[8.6956143,1,-1],[8.8025116,1,-1],[8.8025116,-1,-1],[8.8070793,-1,1],[8.9449943,1,-1],[8.9449943,-1,-1],[8.9991598,1,-1],[8.9991598,-1,-1],[9.0122343,1,1],[9.1709917,-1,1],[9.2040772,1,1],[9.2040772,-1,1],[9.5264015,1,-1],[9.5336953,1,1],[9.5336953,1,-1],[9.5336953,-1,1],[9.5336953,-1,-1],[9.566897,-1,-1],[9.615741,-1,1],[9.8844683,1,-1],[9.9198717,1,1],[9.984297,1,-1],[9.984297,-1,-1],[9.9901641,1,1],[9.9901641,-1,1]],"door":{"t0":0.25,"dt":0.05,"arg":[3.13311,3.09755,3.04797,2.98449,2.90756,2.81784,2.71601,2.60275,2.47864,2.34417,2.19968,2.04539,1.88136,1.7075,1.52361,1.3293,1.12408,0.90732,0.67833,0.43633,0.18059,-0.08947,-0.37419,-0.6734,-0.9863,-1.31125,-1.64574,-1.98643,-2.32945,-2.67083,-3.00689,2.94851,2.63109,2.32523,2.03133,1.74919,1.47821,1.21752,0.96617,0.72315,0.48749,0.25828,0.03467,-0.1841,-0.3987,-0.60977,-0.81784,-1.02341,-1.22694,-1.42882,-1.62943,-1.8291,-2.02818,-2.22695,-2.4257,-2.62474,-2.82432,-3.02474,3.0569,2.85395,2.64927,2.44255,2.23344,2.02156,1.80651,1.58784,1.36505,1.1376,0.90486,0.66615,0.42068,0.16759,-0.09413,-0.36556,-0.64796,-0.94269,-1.25122,-1.57516,-1.91613,-2.27571,-2.65534,-3.0561,2.80464,2.36073,1.89647,1.41393,0.91607,0.40653,-0.11068,-0.63132,-1.15113,-1.66586,-2.17137,-2.66378,-3.13977,2.68639,2.24993,1.83469,1.44046,1.0664,0.71122,0.37335,0.05116,-0.257,-0.55271,-0.83744,-1.11253,-1.37921,-1.63859,-1.89166,-2.13934,-2.38244,-2.62173,-2.85792,-3.09166,2.95958,2.72881,2.49858,2.26823,2.03709,1.80441,1.56936,1.33101,1.08826,0.83978,0.584,0.31893,0.04208,-0.24972,-0.56051,-0.89546,-1.26103,-1.66484,-2.11484,-2.61688,3.11308,2.52143,1.91669,1.32851,0.77874,0.27591,-0.18204,-0.60236,-0.99353,-1.36341,-1.7187,-2.06494,-2.40668,-2.74766,-3.09099,2.84406,2.48927,2.12671,1.75612,1.3782,0.9947,0.6083,0.22233,-0.15959,-0.53404,-0.89823,-1.25015,-1.5887,-1.91356,-2.22501,-2.52374,-2.81072,-3.08703,2.92942,2.67117,2.4204,2.17616,1.93761,1.70397,1.47453,1.24868,1.02582,0.80544,0.58704,0.37017,0.1544,-0.06071,-0.27555,-0.49055,-0.70614,-0.92274,-1.14085,-1.36099,-1.58372,-1.80971,-2.03973,-2.27468,-2.51563,-2.7639,-3.02112,2.99387,2.71211,2.41349,2.09379,1.74761,1.36826,0.9479,0.47853,-0.04528,-0.62162,-1.23621,-1.86276,-2.47227,-3.0448,2.70942,2.22064,1.76411,1.33102,0.9134,0.50459,0.09936,-0.30619,-0.7146,-1.12715,-1.54378,-1.9632,-2.38313,-2.80066,3.07044,2.66649,2.27271,1.89022,1.51929,1.15943,0.80955,0.46813,0.13331,-0.197,-0.52515,-0.85372,-1.18566,-1.52435,-1.87385,-2.23906,-2.62596,-3.04178,2.78844,2.29024,1.74177,1.14605,0.51888,-0.11249,-0.71943,-1.28324,-1.79848,-2.26901,-2.70266,-3.10791,2.79079,2.42065,2.05955,1.70307,1.34751,0.98969,0.62686,0.25669,-0.1227,-0.51268,-0.91391,-1.32626,-1.74864,-2.17903,-2.61468,-3.0524,2.7941,2.36108,1.93354,1.5123,1.09727,0.68754,0.2816,-0.12248,-0.52686,-0.93377,-1.34534,-1.76343,-2.18947,-2.62424,-3.06773,2.76412,2.30665,1.84526,1.38229,0.91966,0.45832,-0.00208,-0.46345,-0.92942,-1.40538,-1.89846,-2.41716,-2.97029,2.71897,2.08516,1.42474,0.76329,0.12956,-0.45629,-0.98738,-1.46679,-1.90219,-2.30214,-2.67443,-3.02561,2.92212,2.59789,2.2811,1.9683,1.65629,1.3418,1.02135,0.69097,0.346,-0.01923,-0.41156,-0.83892,-1.30949,-1.8293,-2.39766,-3.0019,2.66644,2.07068,1.51598,1.01101,0.55392,0.13767,-0.24594,-0.60448,-0.94431,-1.27062,-1.5876,-1.89869,-2.20681,-2.51448,-2.82393,-3.13724,2.8269,2.50035,2.16474,1.81874,1.46144,1.09247,0.71219,0.32183,-0.07647,-0.47978,-0.88466,-1.28765,-1.68566,-2.07639,-2.4585,-2.83166,3.08678,2.7291,2.37655,2.02661,1.67623,1.32176,0.9588,0.58204,0.18504,-0.23983,-0.70102,-1.20628,-1.75918,-2.35385,-2.9711,2.70116,2.12373,1.59538,1.119,0.68964,0.29948,-0.0594,-0.39378,-0.70923,-1.01011,-1.29994,-1.58148,-1.85704,-2.12854,-2.39764,-2.66585,-2.9346,3.07789,2.80381,2.52478,2.23904,1.94458,1.63896,1.31924,0.98172,0.62178,0.23361,-0.18995,-0.6572,-1.17656,-1.75383,-2.38729,-3.06278,2.52886,1.84957,1.20158,0.59072,0.01334,-0.53821,-1.07179,-1.59373,-2.1083,-2.61782,-3.12309,2.65918,2.16287,1.67097,1.18226,0.69418,0.20261,-0.29825,-0.81587,-1.3591,-1.93708,-2.55659,3.06593,2.37679,1.68422,1.01675,0.39445,-0.17587,-0.69751,-1.17851,-1.62786,-2.05381,-2.46339,-2.86243,3.02743,2.63581,2.24258,1.84508,1.4413,1.03003,0.61092,0.18463,-0.24714,-0.68181,-1.11623,-1.54706,-1.97131,-2.38664,-2.79164,3.09743,2.71393,2.34012,1.97465,1.61584,1.2618,0.91045,0.55961,0.2069,-0.15028,-0.51481,-0.89001,-1.27973,-1.6886,-2.12223,-2.58744,-3.09233,2.63714,2.02572,1.35116,0.61662,-0.16134,-0.95449,-1.73315,-2.47722,3.10414,2.44365,1.81979,1.22681,0.65875,0.1095,-0.42757,-0.9599,-1.49603,-2.04559,-2.6188,3.05844,2.41559,1.74193,1.05711,0.38952,-0.23558,-0.80504,-1.31789,-1.78021,-2.20043,-2.58675,-2.94619,2.99875,2.67716,2.36861,2.07016,1.77938,1.49421,1.21284,0.9336,0.65489,0.37511,0.09254,-0.19468,-0.48871,-0.79212,-1.10806,-1.44045,-1.79422,-2.17552,-2.59177,-3.05112,2.72248,2.16035,1.5536,0.92345,0.29929,-0.29324,-0.841,-1.34306,-1.80553,-2.23693,-2.64566,-3.03901,2.86006,2.48014,2.10024,1.71696,1.32759,0.93015,0.52349,0.10735,-0.31752,-0.74943,-1.18595,-1.62428,-2.06179,-2.49644,-2.92726,2.92871,2.50352,2.07742,1.64611,1.2039,0.74363,0.2569,-0.26518,-0.8297,-1.43759,-2.07827,-2.72809,2.92554,2.33919,1.80591,1.32449,0.88809,0.48837,0.11755,-0.23089,-0.56228,-0.88088,-1.19016,-1.49303,-1.79199,-2.08932,-2.38717,-2.68771,-2.99323,2.9769,2.65334,2.3157,1.95959,1.57955,1.16884,0.71949,0.22303,-0.32739,-0.93265,-1.58234,-2.25322,-2.91647,2.73321,2.13809,1.57842,1.04495,0.52612],"delay":[0.5723,0.851,1.1318,1.406,1.6688,1.9178,2.153,2.3755,2.5872,2.7905,2.9883,3.1832,3.3783,3.5765,3.7806,3.9934,4.2175,4.455,4.7074,4.9751,5.2564,5.5474,5.8407,6.1251,6.3855,6.6043,6.764,6.8505,6.857,6.7857,6.647,6.4575,6.2353,5.9978,5.7589,5.5287,5.3135,5.117,4.9404,4.7837,4.6458,4.5256,4.4213,4.3316,4.2548,4.1896,4.1349,4.0896,4.0527,4.0237,4.0018,3.9865,3.9774,3.9743,3.977,3.9853,3.9991,4.0187,4.044,4.0753,4.1128,4.1571,4.2086,4.2679,4.3356,4.4128,4.5005,4.5997,4.7121,4.839,4.9825,5.1446,5.3276,5.534,5.7664,6.0275,6.3194,6.6436,7.0004,7.3878,7.801,8.2313,8.6656,9.0871,9.4766,9.8151,10.0869,10.2813,10.3927,10.4188,10.3595,10.2158,9.9913,9.6939,9.3372,8.9386,8.5177,8.0928,7.6791,7.2876,6.9251,6.595,6.2981,6.0336,5.7996,5.5939,5.4139,5.2571,5.1214,5.0046,4.9052,4.8215,4.7525,4.6971,4.6548,4.6251,4.608,4.6036,4.6125,4.6356,4.6743,4.7306,4.8071,4.9075,5.0367,5.2012,5.4099,5.6746,6.0106,6.4382,6.9815,7.6669,8.5129,9.5083,10.5723,11.5147,12.064,12.0221,11.4304,10.533,9.5889,8.7548,8.087,7.5861,7.2314,6.9986,6.866,6.8159,6.8339,6.9074,7.0243,7.1711,7.3322,7.4892,7.6216,7.7093,7.7356,7.6908,7.5743,7.3945,7.1662,6.9071,6.6341,6.3612,6.0989,5.8537,5.6292,5.4268,5.2464,5.0869,4.9471,4.8252,4.7195,4.6285,4.5509,4.4853,4.4307,4.3862,4.3512,4.3251,4.3074,4.2981,4.2971,4.3044,4.3204,4.3455,4.3806,4.4266,4.4849,4.5574,4.6464,4.755,4.8874,5.0489,5.2466,5.4899,5.7914,6.1673,6.6387,7.2307,7.9697,8.8725,9.9221,11.0259,11.9802,12.5122,12.4485,11.8642,11.0164,10.1554,9.4236,8.8675,8.4825,8.2446,8.1253,8.097,8.1332,8.2077,8.2941,8.3666,8.4024,8.3849,8.3061,8.1684,7.9826,7.7651,7.5337,7.3051,7.0929,6.9073,6.7558,6.644,6.5765,6.558,6.5946,6.694,6.8672,7.129,7.4991,8.0011,8.6595,9.4871,10.4595,11.4712,12.3048,12.6874,12.4675,11.7466,10.7894,9.8351,9.0131,8.3617,7.8739,7.5268,7.2964,7.1624,7.109,7.124,7.1981,7.3229,7.4901,7.6902,7.9111,8.1379,8.3525,8.5358,8.6706,8.7445,8.7539,8.7045,8.61,8.489,8.3609,8.2434,8.1509,8.0933,8.0773,8.1055,8.1779,8.2909,8.4375,8.6067,8.7842,8.9527,9.0948,9.1966,9.2509,9.2611,9.241,9.2137,9.2085,9.2584,9.3985,9.6639,10.0877,10.6905,11.4576,12.2984,13.0101,13.3179,13.0398,12.2406,11.172,10.0838,9.1194,8.3257,7.6984,7.2149,6.8501,6.5832,6.3983,6.285,6.2374,6.2539,6.3372,6.4941,6.7364,7.0813,7.5508,8.1691,8.9533,9.8912,10.9009,11.7916,12.2908,12.1992,11.5561,10.6044,9.6024,8.7062,7.9716,7.3982,6.9646,6.646,6.4202,6.2702,6.1832,6.15,6.1641,6.221,6.3174,6.4504,6.6168,6.8123,7.0307,7.2625,7.4951,7.7121,7.8953,8.0269,8.0937,8.0899,8.0191,7.8935,7.7312,7.5522,7.3758,7.2187,7.0948,7.0157,6.9921,7.0353,7.1583,7.3777,7.714,8.1914,8.8321,9.6425,10.5816,11.5166,12.2051,12.384,11.9587,11.0864,10.0401,9.0334,8.1678,7.4656,6.912,6.4819,6.1503,5.8968,5.7053,5.5642,5.4646,5.4007,5.3683,5.365,5.3897,5.4428,5.5257,5.6415,5.7947,5.9919,6.2425,6.5587,6.9573,7.4596,8.0912,8.879,9.8398,10.9556,12.1313,13.16,13.7696,13.7933,13.3135,12.5881,11.8603,11.2618,10.827,10.5374,10.3543,10.2361,10.1471,10.063,9.9728,9.88,9.8,9.7568,9.78,9.9021,10.1572,10.5774,11.1831,11.9605,12.8208,13.5638,13.9149,13.688,12.9424,11.9283,10.8975,9.9964,9.2741,8.7274,8.334,8.0686,7.9091,7.8373,7.8385,7.8995,8.0073,8.1478,8.3043,8.4579,8.5878,8.6743,8.702,8.6633,8.5599,8.4022,8.2065,7.9914,7.7742,7.5693,7.3876,7.2368,7.1219,7.0468,7.0142,7.0273,7.0899,7.2069,7.3854,7.6351,7.9691,8.4045,8.9635,9.6718,10.5548,11.6246,12.852,14.1219,15.2041,15.8165,15.8063,15.2724,14.4666,13.6112,12.8249,12.1487,11.5905,11.1521,10.8399,10.6675,10.6543,10.8232,11.1938,11.7661,12.4874,13.2078,13.6714,13.6222,12.9939,11.9665,10.8109,9.725,8.7966,8.0398,7.4365,6.9599,6.5848,6.2906,6.0612,5.8849,5.753,5.6596,5.6007,5.5742,5.5795,5.6176,5.6912,5.8047,5.965,6.1819,6.4687,6.8432,7.328,7.9489,8.7287,9.6702,10.7228,11.7374,12.4601,12.6434,12.2343,11.4236,10.4857,9.6185,8.9096,8.3749,7.9984,7.7562,7.6251,7.5856,7.6216,7.7186,7.8627,8.0386,8.2289,8.4143,8.5749,8.6933,8.7579,8.7664,8.7268,8.6561,8.5773,8.5166,8.501,8.5575,8.7138,8.9986,9.4402,10.0593,10.849,11.737,12.5444,13.0013,12.8886,12.2148,11.2074,10.1301,9.1509,8.3336,7.6814,7.1729,6.7825,6.4871,6.2683,6.1126,6.0105,5.9557,5.9447,5.9765,6.0526,6.1766,6.3554,6.5989,6.9212,7.3413,7.8829,8.5723,9.4304,10.4524,11.5694,12.6072,13.3004,13.4339,13.02,12.2924,11.5241,10.8949,10.4832,10.3098]},"zeros":[14.134725,21.02204,25.010858,30.424876,32.935062,37.586178,40.918719,43.327073,48.005151,49.773832,52.970321,56.446248,59.347044]};
+const NS='http://www.w3.org/2000/svg',$=i=>document.getElementById(i),V=$('v'),C=$('ctl'),EX=$('extra');
+const PI=Math.PI,R2D=180/PI,sqrt=Math.sqrt;
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function tx(p,x,y,s,a){const e=el('text',Object.assign({x:x,y:y,'font-size':13,fill:'var(--fg)'},a||{}),p);e.textContent=s;return e}
+function G(n,p){return el('g',n?{'data-n':n}:{},p||V)}
+function say(s){$('read').textContent=s}
+const f=(x,d)=>Number(x).toFixed(d);
+function btn(lab,on,cb){const b=document.createElement('button');b.textContent=lab;if(on)b.className='on';b.onclick=cb;C.appendChild(b);return b}
+function sld(id,lab,min,max,step,val,cb,dec){const s=document.createElement('span');s.textContent=lab;C.appendChild(s);const i=document.createElement('input');i.type='range';i.id=id;i.min=min;i.max=max;i.step=step;i.value=val;i.setAttribute('aria-label',lab);C.appendChild(i);const b=document.createElement('b');C.appendChild(b);const go=()=>{b.textContent=(+i.value).toFixed(dec);cb(+i.value)};i.oninput=go;return {i:i,b:b,go:go}}
+function arrowHead(p,x1,y1,x2,y2,col){const a=Math.atan2(y2-y1,x2-x1),h=8;el('path',{d:'M'+x2+' '+y2+'L'+(x2-h*Math.cos(a-0.4))+' '+(y2-h*Math.sin(a-0.4))+'L'+(x2-h*Math.cos(a+0.4))+' '+(y2-h*Math.sin(a+0.4))+'Z',fill:col},p)}
+function poly(pts){return pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('')}
+const asinh=Math.asinh,WB=asinh(1),WC=asinh(sqrt(3.5)),WA=asinh(sqrt(7)),AS=asinh(1/sqrt(7)),CS=asinh(sqrt(2/7));
+const gd=x=>Math.atan(Math.sinh(x))*R2D;
+
+const NOTE={
+seed:"The step z ↦ z² doubles every angle; its points of exact period 1, 2, 3 lie on μ₁, μ₃, μ₇, the clocks with 2ⁿ − 1 = 1, 3, 7 positions. So (p, q, s) = (2, 3, 7) is the doubling and its first two clocks: on clock 7 the step closes after three ticks, 1 → 2 → 4 → 1 and 3 → 6 → 5 → 3, and with the centre 0 it is the field F₈. With p = 2, q = 2ⁿ − 1, s = 2ⁿ⁺¹ − 1, the relation q² = p + s reads 2²ⁿ = 2ⁿ⁺², so n = 2: the triple is forced. Right: the flow β(r) = −r(2r − 3)(7r + 3)/(14r² + 9) pushes away from 0 toward r₊ = 3/2 and r₋ = −3/7 (β′ = +1, −1, −1, for every triple). Its poles ±z₀ satisfy z₀² = r₊r₋ = −9/14, so they sit off the axis at ±3i/√14, and z₀/3 = i/√14 is the room's corner F. Flip the sign bit and the poles fall onto the axis: that corner is gone.",
+room:"The room: a right-angled hyperbolic pentagon in the upper half-plane with one ideal vertex, the door at ∞. Corners F = i/√14, P₇ = ¼ + i/(4√7), Q₃ = ⅓ + i/(3√14), R = ½ + i/(2√7); area 3π − 4·π/2 = π. Walls: a on |τ| = 1/√14, b on |τ − 2/7| = 1/(7√2), c on |τ − ½| = 1/(2√7), with sinh²(a, b, c) = (7, 1, 7/2); the vertical sides are the mirrors Re τ = 0 and Re τ = ½. The geodesic from the door to 2/7 meets b at a right angle at H and cuts it into a* + c*, where sinh a* = 1/√7, sinh c* = √(2/7) and sinh(a* + c*) = 3/7 + 4/7 = 1: two Kramers–Wannier cells of area π/2 each. The corner fields alternate K, Q(√−7), K, Q(√−7).",
+rungs:"Rung m carries the right triangle with legs √2 and √(m² − 2) and hypotenuse m, so cos²θ_m = 2/m². Its Balmer line is sin φ_m = 1 − 4/m², zero at the base level m = 2 and tending to 1 as m → ∞; its multiplier is μ_m = (m² − 1) + m√(m² − 2) = e^{2ℓ_m}, cosh 2ℓ_m = m² − 1. The walls are the rungs m = 2, 3, 4 (b, c, a): μ = ε₈², ε₂₈, ε₅₆ in Q(√2), Q(√7), Q(√14), and R₂R₃ = R₄ for R_m = m² − 2. The loop closes at the door iff (m_a − 2)(m_c − 2) = 2: {3, 4}, the room, or {0, 1}, the clock. The product law R₂·R_{m_c} = R_{m_a} is the Pell equation m_a² − 2m_c² = −2 with the ladder (0, 1), (4, 3), (24, 17), (140, 99), …; closure keeps the first two. On the row the Jacquet–Langlands equality 1 − 9(2c − 1)² = −8c with c = 2/m² becomes (m² − 9)(m² − 2) = 0: m = 3 stands alone. Dark lines have m² − 2 a square mod 7 (m ≡ ±2, ±3).",
+coin:"In the Poincaré disk a point at hyperbolic distance x from the centre has radius z_x = tanh(x/2), the Ising variable. Kramers–Wannier duality x ↦ x*, e^{−x*} = z_x (equivalently sinh x·sinh x* = 1), acts on radii as z ↦ (1 − z)/(1 + z); its fixed circle is z = √2 − 1 = z_b. So the coin b (sinh b = 1, gd b = 45°, sech²b = ½) is the self-dual point. Closure is criticality: z_a·z_c = z_b, that is a* + c* = b: the radii multiply while the dual distances add along b. And z_b² = 3 − 2√2 = tanh(¼ ln 2): the coin squared sits at hyperbolic radius ½ ln 2, half a tick.",
+classes14:"Cl(Q(√−14)) = Z/4, generated by 𝔭₃: the hand runs [1, 0, 14] → [3, 2, 5] → [2, 0, 7] → [3, −2, 5]. Below, each prime ℓ is a small clock: 2 and 7 ramify (double ring), inert primes stay hollow, and a split prime points at the classes of its two ideals, C and C⁻¹; ℓ = x² + 14y² sits at noon. Seen from i, a class sits at the angle θ with sin θ = tanh d(i, τ): 13/15 for [1, 0, 14] (60.07°), 5/9 for [2, 0, 7] (33.75°), √2/4 for [3, ±2, 5] (20.70° = gd a*). The two ambiguous classes give the mixing angles: θ₁₂ = θ_[2,0,7]; θ₂₃ = 90° − ½(θ_[1,0,14] + θ_[2,0,7]), which is the Object's relation θ₂₃ = 45° − θ₁₂/2 + arctan(sin θ₁₃/sin θ₁₂); and sin θ₁₃ = sin θ₁₂·tan(45° − θ_[1,0,14]/2). Equivalently gd 2a + θ_[1,0,14] + θ_[2,0,7] = 180°: a flat triangle with sides 12√14 : 39 : 25 and circumdiameter 45.",
+classes33:"Cl(Q(√−33)) = (Z/2)²: [1, 0, 33], [2, 2, 17], [3, 0, 11], [6, 6, 7], every class of order at most 2. The class [3, 0, 11] sits at i√(11/3) with sin θ = 4/7 = −cos 2δ, so δ = (90° + θ_[3,0,11])/2 with tan²δ = 11/3: the same rule that gives γ = (90° + θ₁₂)/2 in the quark room. The lepton room supplies the phase.",
+classes462:"Q(√−462), D = −1848: Cl = (Z/2)³, the eight forms [Q, 0, 462/Q] with Q ∣ 462 and Q ≤ 21. A class is a set of ramified primes taken modulo {2, 3, 7, 11}, because 2·3·7·11 = 462 and (√−462) is principal. The vertex [14, 0, 33] is 𝔭₂𝔭₇ = 𝔭₃𝔭₁₁: the quark primes 2, 7 and the lepton primes 3, 11 are one class. At this point the q-remainder is e^{−π√462} = 4.7·10⁻³⁰.",
+faces:"One automorphic spectrum, that of 14a1, seen through four Q-forms B_b = (−14, b)_Q, b ∈ {1, −1, −3, 3}. They ramify at ∅, {7, ∞}, {2, ∞}, {2, 7}: exactly the even subsets of {2, 7, ∞}, a Klein four-group under symmetric difference. Each face lives on the trees of the places where it splits — T₃ at 2, T₄ at 3, T₈ at 7, the hyperbolic plane ℍ at ∞ — and is blind where it ramifies. T₄ is in every face because 3 splits in K. The tree speeds v_q = (q − 1)/(q + 1) = 1/3, 1/2, 3/4 satisfy v₃² = v₂v₇. Jacquet–Langlands carries the one spectrum through all four faces; the two definite ones, B_{7,∞} and B_{2,∞}, carry its Gross points.",
+observer:"The curve 14a1 = X₀(14) as a torus C/(Zω₁ + Zω₂), shape τ = ½ + 0.66899i (rhombic; drawn in the upper half-plane). Its real points form the bottom circle and carry E(Q) = Z/6 at multiples of ω₁/6: ω₁/6 ↦ 5P = (9, −33) = φ(0), the image of the door, and ω₁/2 ↦ 3P = (1, −1). The observer φ(F) = ω₁/12 is half of the door: 2φ(F) = φ(0). Since φ(w₁₄τ) = φ(0) − φ(τ), every Fricke-fixed point of discriminant −56 lands on a half of φ(0), the four points φ(F) + E[2]; in this room all four are reached (S = 1). The button ×2 applies the step to the point: 1/12 → 1/6 → 1/3 → 2/3 → 1/3.",
+lattice:"The hexagon pencil P_k = (1 + x)(1 + y)(x + y) − kxy is the band of the triangular and honeycomb lattices. On the torus x = e^{ik₁}, y = e^{ik₂}: A = x + 1/x + y + 1/y + x/y + y/x = 2cos k₁ + 2cos k₂ + 2cos(k₁ − k₂), and for graphene with mass μ, k = A + 2 = E² − μ² − 1. The density of states of A at A₀ = k − 2 equals Ω(k)/4π², the real period of the curve E_k, on the band 0 < k < 8: Ω(k) = 2∫₀^∞ dt/√(t⁴ + ((2 − k)² − 12)t²/4 + 1 + k). Dots: states counted on a 1000 × 1000 grid; line: the period. k = 7 is 14a1 itself: massless graphene at E² = 8, a metal, with Ω(7) = Ω⁺(14a1) = 1.98134. k = 1 is 14a4; k = −8 is 14a6 (μ² = 7); k = −8/7 is the egg 14a2 = X₀(14)/w₂: the zero level E = 0 of graphene with μ² = 1/7 = sinh²a*, inside the gap.",
+codec:"The room's 80 odd tones: Maass cusp forms of Γ₀(14) with spectral parameter r ≤ 10, each with signs on the walls — ε₀w₂ on b, ε₀w₇ on c, ε₀w₂w₇ on the Fricke arc a. The wave trace W_X(ℓ) = Σ_j (−sign) e^{−r_j²/2σ²} cos(r_jℓ) is what the room sends back. At ℓ = 0 each channel returns its own wall: W_X(0) = X·g(0) − E, with g(0) = σ/√(2π) and the corner term E = ∫₀^∞ e^{−t²/2σ²} sech(πt) dt for c and a (b meets no corner). So (W_X(0) + E)/g(0) reads the wall back from the tones alone. In channel b the loop of length 2b returns at ℓ = 2b with weight b/sinh b = b: since sinh b = 1 the echo is as loud as the mirror. In c and a the echo at 2X is mixed with other loops. Sending the tones sends the walls: the room is a codec.",
+door:"The door scatters with φ⁺(s) = Λ(2s − 1)/Λ(2s) · Π_{p=2,7} (1 + p^{1−s})/(1 + p^s), Λ(s) = π^{−s/2}Γ(s/2)ζ(s). On the line s = ½ + it it has modulus 1: a clock hand turning with t. Its angular speed is the time delay −(d/dt) arg φ⁺. The resonances of the door are the poles of φ⁺: ¼ + iγ_n/2 for the Riemann zeros ½ + iγ_n (orange ticks at γ_n/2) and i(2k + 1)π/ln p for the level primes p = 2, 7 (blue ticks). The fine jaggedness comes from the primes themselves: on the line, Λ′/Λ(1 + 2it) is a sum over prime powers n^{−1−2it}. What drains into the door returns, delayed."};
+
+const EN={
+r7:['Clock 7','μ₇ with the centre 0 is the field F₈. Doubling j ↦ 2j mod 7 splits the six moving positions into two cycles of length 3, {1, 2, 4} and {3, 6, 5}: 2 has order 3 modulo 7. The three primes of the object meet in one line: 2 drives clock 7 with period 3.','clock 7: 2 has order 3 mod 7'],
+r3:['Clock 3','μ₃: doubling swaps its two moving positions (2 ≡ −1 mod 3). Its size 3 = 2² − 1 is q.','clock 3 = 2² − 1'],
+r1:['Clock 1','μ₁ = {1}: the fixed point of the step; every clock keeps its noon.','the fixed point'],
+flow:['The flow','β(r) = −r(pr − q)(sr + q)/(psr² + q²) with (p, q, s) = (2, 3, 7). Fixed points 0, q/p, −q/s with slopes +1, −1, −1 for every triple, so 1/β = 1/r − 1/(r − r₊) − 1/(r − r₋) and the flow time is t(r) = ln[r/((r − r₊)(r − r₋))].','β′ = +1, −1, −1 at 0, 3/2, −3/7'],
+poles:['The poles','z₀² = r₊r₋ = −q²/(ps) = −9/14. The product of the two attractors is negative, so the poles are imaginary, ±3i/√14. This sign is one bit; flipping it puts the poles on the real axis.','z₀ = 3i/√14'],
+F0:['The corner F','F = z₀/q = i/√14, fixed by τ ↦ −1/(14τ): the observer of the room (stage 7).','F = z₀/3 = i/√14'],
+F:['F = i/√14','Discriminant −56, fixed by the Fricke involution τ ↦ −1/(14τ). Its image on the curve, φ(F) = ω₁/12, has order 12 and is half of the door’s image φ(0) = 5P (stage 7).','F = i/√14 · D −56 · the observer'],
+P7:['P₇ = (1 + i/√7)/4','Discriminant −7 (the form [14, −7, 1]), fixed by w₇; cosh d(F, P₇) = 2√2 = cosh a.','P₇ · D −7'],
+Q3:['Q₃ = (1 + i/√14)/3','The Heegner point of the form [3, 2, 5], discriminant −56; d(P₇, Q₃) = b. Its image φ(Q₃) is a half of 5P.','Q₃ · the form [3, 2, 5]'],
+R:['R = ½ + i/(2√7)','Discriminant −7 (the form [7, −7, 2]), the second corner fixed by w₇, which sends its image to P = (9, 23); d(Q₃, R) = c.','R · D −7'],
+door:['The door','The cusp ∞, the only ideal vertex. What drains into it returns: its scattering coefficient is unitary on Re s = ½ (stage 10).','the door ∞'],
+wa:['Wall a','sinh a = √7, e^{2a} = 15 + 4√14 = ε₅₆, the unit of Q(√14); the Fricke arc, on |τ| = 1/√14.','a: sinh²a = 7'],
+wb:['Wall b','sinh b = 1, e^b = 1 + √2 = ε₈: the coin, self-dual under Kramers–Wannier (b* = b), gd b = 45°.','b: sinh²b = 1, the coin'],
+wc:['Wall c','sinh c = √(7/2), e^{2c} = 8 + 3√7 = ε₂₈; γ = gd c = 61.87449°.','c: sinh²c = 7/2'],
+H:['H = 2/7 + i/(7√2)','Where the door’s geodesic meets b at a right angle; P₇H = a*, HQ₃ = c*.','b = a* + c*'],
+lines:['The step row as a spectrum','Lines at sin φ_m = 1 − 4/m², m = 2, 3, 4, …: Balmer’s formula, base level m = 2, limit m → ∞. The room holds m = 2, 3, 4; m = 3 gives sin φ = 5/9 = sin θ₁₂.','Balmer: sin φ_m = 1 − 4/m²'],
+tri:['The rung triangle','Legs √2 and √(m² − 2), hypotenuse m. At m = 2 it is the half-square (45°, the coin); at m = 3 the angle is γ = 61.87449°, cos²γ = 2/9.','legs √2, √(m² − 2), hypotenuse m'],
+pell:['Closure and the Pell ladder','(m_a − 2)(m_c − 2) = 2 has the integer solutions {3, 4} and {0, 1}. Both sit on the ladder m_a² − 2m_c² = −2, at k = 0 and 1 of √2(1 + √2)^{2k}; (24, 17) and beyond do not close. The coin rung m = 2 is shared by the clock (0, 1, 2) and the room (2, 3, 4).','closure keeps k = 0, 1'],
+disk:['The disk','Circles at radii z_a, z_b, z_c (solid) and z_{a*}, z_{c*} (dashed). The duality z ↦ (1 − z)/(1 + z) exchanges each solid circle with its dashed partner and fixes b.','radius z_x = tanh(x/2)'],
+dline:['Distances','On the line of distances the duals a* and c* add to b exactly. a* is also the class angle of 𝔭₃ seen from i: gd a* = 20.70° (stage 5).','a* + c* = b'],
+gauge:['Seen from i','Each class [a, b, c] has its point τ = (−b + i√|D|)/(2a) in the upper half-plane; its needle stands at θ with sin θ = tanh d(i, τ), which is (y² − 1)/(y² + 1) when τ = iy. Accent needles are read off the others: θ₂₃ and θ₁₃ in the quark room, δ in the lepton room.','sin θ = tanh d(i, τ)'],
+tri14:['The mixing triangle','Angles gd 2a = 86.18°, θ_[1,0,14] = 60.07° and θ₁₂ = 33.75° sum to 180°. Their sines are 4√14/15, 13/15, 5/9; at circumdiameter 45 the sides are 12√14, 39 and 25.','sides 12√14 : 39 : 25'],
+cg:['The class group','The classes as a clock (Z/4), a square ((Z/2)²) or a cube ((Z/2)³); edges are multiplication by the generators.','the class group'],
+f1:['B₁ · body','(−14, 1)_Q = M₂(Q), split everywhere: the modular curve X₀(14) on T₃ × T₄ × T₈ × ℍ.','body X₀(14)'],
+fm1:['B₋₁ · flavour sky','(−14, −1)_Q, ramified at 7 and ∞: a definite algebra on T₃ × T₄. Its Gross points carry the trivial and genus characters (Eichler level 2, weights 1, 2).','flavour B_{7,∞}'],
+fm3:['B₋₃ · gravity sky','(−14, −3)_Q, ramified at 2 and ∞: a definite algebra on T₄ × T₈ with the Hurwitz order, 24 units (2T). Its Gross points carry the quartic characters (level 7, weights 3, 3).','gravity B_{2,∞}'],
+f3:['B₃ · Shimura curve X¹⁴','(−14, 3)_Q, ramified at 2 and 7: indefinite, a Shimura curve on T₄ × ℍ.','X¹⁴'],
+t2:['T₃ at 2','Valence 3, speed v = 1/3, κ = −2/3.','T₃: v = 1/3'],
+t3:['T₄ at 3','Valence 4, speed 1/2, κ = −1. The prime 3 splits in K, so every face sees this tree.','T₄: v = 1/2'],
+t7:['T₈ at 7','Valence 8, speed 3/4, κ = −3/2; κ₂κ₇ = 1.','T₈: v = 3/4'],
+tinf:['ℍ at ∞','The hyperbolic plane: the room itself lives here in the faces split at ∞.','ℍ'],
+v4:['The Klein four-group of faces','Ramification sets under symmetric difference, e.g. {7, ∞} Δ {2, ∞} = {2, 7}. Each edge is labelled by the places that change.','V₄ of faces'],
+torus:['The torus','The lattice Zω₁ + Zω₂ with ω₁ = 1.98134 the real period and τ = ½ + 0.66899i up to conjugation.','τ = ½ + 0.66899i'],
+eq:['E(Q) = Z/6','The six rational points on the real circle: O, 5P = (9, −33), 4P = (2, −5), 3P = (1, −1), 2P = (2, 2), P = (9, 23).','E(Q) = Z/6'],
+obs:['φ(F) = ω₁/12','A point of order 12 defined over the Hilbert class field H; its x-coordinate is a root of x⁴ − 36x³ − 18x² − 116x + 233.','the observer, order 12'],
+halves:['The four halves of φ(0)','φ(F) + E[2]: the images of the four Fricke-fixed CM points of discriminant −56. The class group acts on them through Cl/S; here S = 1, so all four are reached.','½φ(0) = φ(F) + E[2]'],
+e2:['E[2]','The 2-torsion 0, ω₁/2 = 3P, ω₂/2, (ω₁ + ω₂)/2; only ω₁/2 is real.','E[2]'],
+bz:['The Brillouin zone','The torus (k₁, k₂) ∈ [0, 2π)². Blue: the level line A = k − 2 at the chosen k; orange: the room’s line k = 7 (E² = 8).','Fermi line A = k − 2'],
+dos:['Counted states and the period','Dots: the share of the torus with A in each bin, divided by the bin width. Line: Ω(k)/4π². They agree across the band 0 < k < 8, and both diverge at k = 0 (van Hove).','DOS = Ω/4π²'],
+strip:['The tones','Ticks at the spectral parameters r of the 80 odd tones; orange where the chosen channel counts the tone +, blue where −.','80 odd tones'],
+wave:['The wave trace','W_X(ℓ) for the chosen channel and width σ. The value at ℓ = 0 is the mirror; the dashed line marks the loop at ℓ = 2X.','W_X(ℓ)'],
+clock:['The door’s clock','The point φ⁺(½ + it) on the unit circle; the faint trail shows its last moves.','φ⁺(½ + it), modulus 1'],
+delay:['The delay','−(d/dt) arg φ⁺(½ + it), computed with mpmath for 0.25 ≤ t ≤ 30 in steps of 0.05.','time delay'],
+ticks:['Ticks','Orange: γ_n/2 for the first 13 Riemann zeros. Blue: (2k + 1)π/ln 2 and (2k + 1)π/ln 7.','Riemann zeros and level primes'],
+dials:['Primes as clocks','Each prime reads the field: ramified (double ring), inert (hollow), or split, pointing at the classes C and C⁻¹ of its two ideals. Tap a prime for the form that represents it.','primes as clocks']};
+
+// ---------- 1 seed
+const SD={n:0,start:1,flip:false};
+function seed(){
+  btn('tick',false,()=>{SD.n++;drawSeed()});btn('reset',false,()=>{SD.n=0;drawSeed()});
+  const b1=btn('from 1',SD.start===1,()=>{SD.start=1;SD.n=0;b1.className='on';b3.className='';drawSeed()});
+  const b3=btn('from 3',SD.start===3,()=>{SD.start=3;SD.n=0;b3.className='on';b1.className='';drawSeed()});
+  const fb=btn('flip the sign bit',SD.flip,()=>{SD.flip=!SD.flip;fb.className=SD.flip?'on':'';drawSeed()});
+  drawSeed()}
+function drawSeed(){
+  while(V.firstChild)V.removeChild(V.firstChild);
+  const cx=175,cy=165,P=(r,j,m)=>[cx+r*Math.sin(2*PI*j/m),cy-r*Math.cos(2*PI*j/m)];
+  [[1,30,'r1'],[3,70,'r3'],[7,120,'r7']].forEach(([m,r,key])=>{const g=G(key);
+    el('circle',{cx:cx,cy:cy,r:r,fill:'none',stroke:'var(--line)','stroke-width':2},g);
+    for(let j=0;j<m;j++){const q=P(r,j,m),to=(2*j)%m;
+      if(to!==j){const t=P(r,to,m),col=m===7?([1,2,4].includes(j)?'var(--accent)':'var(--dot)'):'var(--muted)';
+        const mx=(q[0]+t[0])/2*0.82+cx*0.18,my=(q[1]+t[1])/2*0.82+cy*0.18;
+        el('path',{d:'M'+q[0]+' '+q[1]+'Q'+mx+' '+my+' '+t[0]+' '+t[1],fill:'none',stroke:col,'stroke-width':1.3,opacity:.75},g);
+        arrowHead(g,mx,my,t[0],t[1],col)}
+      el('circle',{cx:q[0],cy:q[1],r:j===0?6:4.5,fill:j===0?'var(--fg)':'var(--bg)',stroke:'var(--fg)','stroke-width':1.5},g);
+      if(m>1){const l=P(r+15,j,m);tx(g,l[0],l[1]+4,String(j),{'text-anchor':'middle','font-size':12,fill:'var(--muted)'})}}
+    tx(g,cx-r-6,cy+4,'μ'+(m===1?'₁':m===3?'₃':'₇'),{'text-anchor':'end','font-size':12,fill:'var(--muted)'})});
+  el('circle',{cx:cx,cy:cy,r:3,fill:'var(--muted)'},V);
+  const pos=(SD.start*Math.pow(2,SD.n%3))%7,h=P(120,pos,7);
+  el('line',{x1:cx,y1:cy,x2:h[0],y2:h[1],stroke:'var(--accent)','stroke-width':3,'stroke-linecap':'round'},V);
+  el('circle',{cx:h[0],cy:h[1],r:9,fill:'var(--accent)'},V);
+  // flow panel
+  const X=r=>390+(r+1)*100,Y=im=>175-im*100,g=G('flow');
+  el('line',{x1:380,y1:175,x2:705,y2:175,stroke:'var(--fg)','stroke-width':1.2},g);
+  el('line',{x1:X(0),y1:40,x2:X(0),y2:300,stroke:'var(--line)'},g);
+  tx(g,700,192,'r',{'text-anchor':'end',fill:'var(--muted)'});
+  const fp=SD.flip?[0,1.5,3/7]:[0,1.5,-3/7];
+  if(!SD.flip){[[-1.0,-0.6,1],[-0.3,-0.12,-1],[0.4,0.9,1],[1.9,1.65,-1]].forEach(([a,b])=>{el('line',{x1:X(a),y1:175,x2:X(b),y2:175,stroke:'var(--dot)','stroke-width':2.5},g);arrowHead(g,X(a),175,X(b),175,'var(--dot)')})}
+  fp.forEach((r,i)=>{el('circle',{cx:X(r),cy:175,r:6,fill:i===0?'var(--bg)':'var(--dot)',stroke:'var(--dot)','stroke-width':2},g);
+    tx(g,X(r),200,i===0?'0':(r===1.5?'3/2':(r>0?'+3/7':'−3/7')),{'text-anchor':'middle',fill:'var(--muted)'})});
+  const z0=3/sqrt(14),gp=G('poles');
+  const pl=SD.flip?[[X(z0),175],[X(-z0),175]]:[[X(0),Y(z0)],[X(0),Y(-z0)]];
+  pl.forEach(([x,y],i)=>{el('path',{d:'M'+(x-7)+' '+(y-7)+'L'+(x+7)+' '+(y+7)+'M'+(x+7)+' '+(y-7)+'L'+(x-7)+' '+(y+7),stroke:'var(--accent)','stroke-width':2.5},gp);
+    tx(gp,x+11,y-8,(SD.flip?(i?'−':'+')+'3/√14':(i?'−':'')+'3i/√14'),{fill:'var(--accent)','font-size':12})});
+  const gf=G('F0');
+  if(!SD.flip){el('circle',{cx:X(0),cy:Y(1/sqrt(14)),r:6,fill:'var(--accent)'},gf);tx(gf,X(0)+10,Y(1/sqrt(14))+4,'F = z₀/3 = i/√14',{fill:'var(--accent)','font-size':12})}
+  else tx(gf,X(0)+10,Y(0.27),'no F: the poles sit on the axis',{fill:'var(--muted)','font-size':12});
+  tx(V,395,58,SD.flip?'flipped: z₀² = +9/14':'β(r) = −r(2r − 3)(7r + 3)/(14r² + 9)',{'font-size':13});
+  tx(V,395,312,'z₀² = r₊r₋ '+(SD.flip?'= +9/14 > 0':'= −9/14 < 0'),{'font-size':13,fill:'var(--muted)'});
+  say('tick '+SD.n+': on clock 7, '+SD.start+' ↦ '+pos+' (×2 each tick; 2³ ≡ 1 mod 7, so the step closes after 3 ticks).')}
+
+// ---------- 2 room
+const RM={cells:false};
+function room(){const b=btn('Kramers–Wannier cells',RM.cells,()=>{RM.cells=!RM.cells;b.className=RM.cells?'on':'';drawRoom()});drawRoom();
+  say('The room: four right angles, one door at ∞, area π. Tap a corner or a wall.')}
+function drawRoom(){
+  while(V.firstChild)V.removeChild(V.firstChild);
+  const X=re=>40+re*860,Y=im=>300-(im-0.075)*860,TOP=0.4;
+  const arc=(x0,r,r1,r2,n)=>{const t1=Math.acos((r1-x0)/r),t2=Math.acos((r2-x0)/r),o=[];for(let k=0;k<=n;k++){const t=t1+(t2-t1)*k/n;o.push([X(x0+r*Math.cos(t)),Y(r*Math.sin(t))])}return o};
+  const ra=1/sqrt(14),rb=1/(7*sqrt(2)),rc=1/(2*sqrt(7)),xb=2/7;
+  const A=arc(0,ra,0,0.25,40),B=arc(xb,rb,0.25,1/3,30),Cc=arc(0.5,rc,1/3,0.5,40),Bl=arc(xb,rb,0.25,xb,20),Br=arc(xb,rb,xb,1/3,20);
+  [[0,ra],[xb,rb],[0.5,rc]].forEach(([x0,r])=>el('path',{d:poly(arc(x0,r,x0-r+1e-9,x0+r-1e-9,80)),fill:'none',stroke:'var(--line)','stroke-dasharray':'3 4'},V));
+  const room=[[X(0),Y(TOP)]].concat(A,B,Cc,[[X(0.5),Y(TOP)]]);
+  if(RM.cells){el('path',{d:poly([[X(0),Y(TOP)]].concat(A,Bl,[[X(xb),Y(TOP)]]))+'Z',fill:'var(--fa)'},V);el('path',{d:poly([[X(xb),Y(TOP)]].concat(Br,Cc,[[X(0.5),Y(TOP)]]))+'Z',fill:'var(--fb)'},V)}
+  else el('path',{d:poly(room)+'Z',fill:'var(--fb)'},V);
+  el('line',{x1:X(0),y1:Y(TOP),x2:X(0),y2:Y(ra),stroke:'var(--muted)','stroke-width':1.5},V);
+  el('line',{x1:X(0.5),y1:Y(TOP),x2:X(0.5),y2:Y(rc),stroke:'var(--muted)','stroke-width':1.5},V);
+  [['wa',A,'var(--dot)'],['wb',B,'var(--accent)'],['wc',Cc,'var(--dot)']].forEach(([k,pts,col])=>{const g=G(k);el('path',{d:poly(pts),fill:'none',stroke:col,'stroke-width':4,'stroke-linecap':'round'},g);
+    const m=pts[Math.floor(pts.length/2)];tx(g,m[0]+(k==='wb'?0:-4),m[1]+(k==='wb'?24:-10),k[1],{'text-anchor':'middle','font-size':17,fill:col})});
+  const H=[xb,rb];
+  if(RM.cells){el('line',{x1:X(xb),y1:Y(TOP),x2:X(xb),y2:Y(rb),stroke:'var(--accent)','stroke-dasharray':'5 4','stroke-width':1.5},V);
+    const g=G('H');tx(g,X(0.268),Y(0.084)+16,'a*',{'text-anchor':'middle',fill:'var(--accent)','font-size':12});tx(g,X(0.31),Y(0.084)+16,'c*',{'text-anchor':'middle',fill:'var(--accent)','font-size':12});
+    el('circle',{cx:X(H[0]),cy:Y(H[1]),r:4,fill:'var(--accent)'},g);tx(g,X(xb)+6,Y(rb)-8,'H',{'font-size':12,fill:'var(--accent)'})}
+  const pts={F:[0,1/sqrt(14)],P7:[0.25,1/(4*sqrt(7))],Q3:[1/3,1/(3*sqrt(14))],R:[0.5,1/(2*sqrt(7))]};
+  const lab={F:['F',-14,4,'end'],P7:['P₇',-8,-10,'end'],Q3:['Q₃',8,-10,'start'],R:['R',12,4,'start']};
+  for(const k in pts){const g=G(k),x=X(pts[k][0]),y=Y(pts[k][1]);el('circle',{cx:x,cy:y,r:6.5,fill:'var(--fg)'},g);
+    const L=lab[k];tx(g,x+L[1],y+L[2],L[0],{'text-anchor':L[3],'font-size':16})}
+  const gd_=G('door');tx(gd_,X(0.25),Y(TOP)+22,'↑  the door ∞',{'text-anchor':'middle','font-size':15,fill:'var(--muted)'});
+  const pr=[['wa','sinh²a = 7 · e^{2a} = 15 + 4√14'],['wb','sinh²b = 1 · e^{b} = 1 + √2'],['wc','sinh²c = 7/2 · e^{2c} = 8 + 3√7'],[null,'area = 3π − 4·π/2 = π'],['H','b = a* + c* · 3/7 + 4/7 = 1']];
+  pr.forEach(([k,s],i)=>{const g=k?G(k):V;tx(g,500,90+i*30,s,{'font-size':14,fill:k==='wb'?'var(--accent)':'var(--fg)'})})}
+
+// ---------- 3 rungs
+const RG={m:3};
+function sqf(n){let k=1,r=n;for(let d=2;d*d<=r;d++)while(r%(d*d)===0){r/=d*d;k*=d}return [k,r]}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a}
+function rungs(){const s=sld('m','rung m',2,30,1,RG.m,v=>{RG.m=v;drawRungs()},0);s.go()}
+function drawRungs(){
+  while(V.firstChild)V.removeChild(V.firstChild);const m=RG.m,X=s=>40+s*640;
+  const gl=G('lines');tx(gl,40,24,'sin φ_m = 1 − 4/m²',{'font-size':13,fill:'var(--muted)'});
+  for(let k=60;k>=2;k--){const s=1-4/(k*k),ok=[2,3,4,5].includes(k%7),hi=k<=4,sel=k===m;
+    el('line',{x1:X(s),y1:40,x2:X(s),y2:130,stroke:sel?'var(--dot)':(hi?'var(--accent)':(ok?'var(--fg)':'var(--line)')),'stroke-width':sel?3.5:(hi?2.5:1.2),opacity:sel||hi?1:(ok?.55:1)},gl)}
+  [[2,'b'],[3,'c'],[4,'a']].forEach(([k,w])=>tx(gl,X(1-4/(k*k)),148,w+' · m='+k,{'text-anchor':k===2?'start':'middle','font-size':13,fill:'var(--accent)'}));
+  tx(gl,X(1),148,'m → ∞',{'text-anchor':'end','font-size':12,fill:'var(--muted)'});
+  // triangle
+  const gt=G('tri'),L1=sqrt(2),L2=sqrt(m*m-2),sc=Math.min(120/L2,110/L1),ox=60,oy=312,ax=ox+L1*sc,by=oy-L2*sc;
+  el('path',{d:'M'+ox+' '+oy+'L'+ax+' '+oy+'L'+ox+' '+by+'Z',fill:'var(--fb)',stroke:'var(--fg)','stroke-width':1.5},gt);
+  el('path',{d:'M'+(ox+10)+' '+oy+'L'+(ox+10)+' '+(oy-10)+'L'+ox+' '+(oy-10),fill:'none',stroke:'var(--muted)'},gt);
+  const th=Math.acos(L1/m);el('path',{d:'M'+(ax-22)+' '+oy+'A22 22 0 0 1 '+(ax-22*Math.cos(th))+' '+(oy-22*Math.sin(th)),fill:'none',stroke:'var(--accent)','stroke-width':2},gt);
+  tx(gt,(ox+ax)/2,oy+15,'√2',{'text-anchor':'middle','font-size':12,fill:'var(--muted)'});
+  tx(gt,ox-6,(oy+by)/2,'√'+(m*m-2),{'text-anchor':'end','font-size':12,fill:'var(--muted)'});
+  tx(gt,(ax+ox)/2+10,(oy+by)/2-4,String(m),{'font-size':13});
+  // panel
+  const [k1,r1]=sqf(m*m-2),root=(k1>1?k1:'')+(r1>1?'√'+r1:''),mu=(m*m-1)+m*sqrt(m*m-2),g1=gcd(m*m-4,m*m);
+  const partner=(m===3?4:m===4?3:null),sq7=[2,3,4,5].includes(m%7);
+  const rows=[['R_m = m² − 2 = '+(m*m-2)+(m<=4?'  (wall '+(m===2?'b':m===3?'c':'a')+')':'')],
+    ['θ_m = '+f(Math.acos(L1/m)*R2D,5)+'°, cos²θ_m = 2/'+(m*m)],
+    ['sin φ_m = '+((m*m-4)/g1)+'/'+(m*m/g1)+' = '+f(1-4/(m*m),6)],
+    ['μ_m = '+(m*m-1)+' + '+(m*k1===m?'':'')+(m*(k1>1?k1:1))+(r1>1?'√'+r1:'')+' = '+f(mu,4)+(m===2?' = ε₈²':m===3?' = ε₂₈':m===4?' = ε₅₆':'')],
+    ['closure partner: '+(partner?'(m_a − 2)(m_c − 2) = 2 with '+partner:'none: 2/(m − 2) is not an integer')],
+    ['JL on the row: (m² − 9)(m² − 2) = '+((m*m-9)*(m*m-2))+(m===3?'  — m = 3 alone':'')],
+    ['m² − 2 mod 7 is '+(sq7?'a square':'not a square')]];
+  rows.forEach(([s],i)=>tx(V,250,180+i*20,s,{'font-size':13.5,fill:i===5&&m===3?'var(--accent)':'var(--fg)'}));
+  const gp=G('pell');tx(gp,250,322,'Pell ladder m_a² − 2m_c² = −2: (0, 1), (4, 3), (24, 17), (140, 99), … · closure keeps the first two',{'font-size':12,fill:'var(--muted)'});
+  say('rung m = '+m+': the triangle (√2, √'+(m*m-2)+', '+m+'), Balmer line sin φ = '+f(1-4/(m*m),6)+'.')}
+
+// ---------- 4 coin
+const CN={x:WA};
+function coin(){const s=sld('x','distance x',0.05,3,0.01,CN.x,v=>{CN.x=v;drawCoin()},2);
+  [['a*',AS],['c*',CS],['b',WB],['c',WC],['a',WA]].forEach(([n,v])=>btn(n,false,()=>{s.i.value=v;s.go()}));s.go()}
+function drawCoin(){
+  while(V.firstChild)V.removeChild(V.firstChild);
+  const cx=165,cy=165,R=140,z=x=>Math.tanh(x/2),gdk=G('disk');
+  el('circle',{cx:cx,cy:cy,r:R,fill:'var(--fb)',stroke:'var(--fg)','stroke-width':1.5},gdk);
+  const circ=[['a',WA,'var(--dot)',''],['c',WC,'var(--dot)',''],['b',WB,'var(--accent)',''],['a*',AS,'var(--dot)','4 4'],['c*',CS,'var(--dot)','4 4']];
+  circ.forEach(([n,x,col,da],i)=>{el('circle',{cx:cx,cy:cy,r:R*z(x),fill:'none',stroke:col,'stroke-width':n==='b'?3:1.6,'stroke-dasharray':da},gdk);
+    const ang=-PI/2-0.35-i*0.33;tx(gdk,cx+R*z(x)*Math.cos(ang)-4,cy+R*z(x)*Math.sin(ang),n,{'font-size':12,fill:col,'text-anchor':'end'})});
+  const x=CN.x,zx=z(x),zd=(1-zx)/(1+zx),xd=Math.log(1/Math.tanh(x/2)),ang=-0.55;
+  el('line',{x1:cx,y1:cy,x2:cx+R*Math.cos(ang),y2:cy+R*Math.sin(ang),stroke:'var(--muted)'},V);
+  el('circle',{cx:cx+R*zx*Math.cos(ang),cy:cy+R*zx*Math.sin(ang),r:7,fill:'var(--dot)'},V);
+  el('circle',{cx:cx+R*zd*Math.cos(ang),cy:cy+R*zd*Math.sin(ang),r:7,fill:'none',stroke:'var(--accent)','stroke-width':2.5},V);
+  // distance line
+  const X=t=>350+t*110,gl=G('dline'),y0=70;
+  el('line',{x1:X(0),y1:y0,x2:X(3),y2:y0,stroke:'var(--fg)'},gl);
+  [['a*',AS],['c*',CS],['b',WB],['c',WC],['a',WA]].forEach(([n,v])=>{el('line',{x1:X(v),y1:y0-6,x2:X(v),y2:y0+6,stroke:'var(--fg)'},gl);tx(gl,X(v),y0-12,n,{'text-anchor':'middle','font-size':12})});
+  el('rect',{x:X(0),y:y0+14,width:X(AS)-X(0),height:9,fill:'var(--accent)'},gl);el('rect',{x:X(AS),y:y0+14,width:X(AS+CS)-X(AS),height:9,fill:'var(--dot)'},gl);
+  tx(gl,X(AS+CS)+6,y0+23,'a* + c* = b',{'font-size':12,fill:'var(--muted)'});
+  el('circle',{cx:X(x),cy:y0,r:6,fill:'var(--dot)'},gl);if(xd<=3.2)el('circle',{cx:X(Math.min(xd,3)),cy:y0,r:6,fill:'none',stroke:'var(--accent)','stroke-width':2.5},gl);
+  const za=z(WA),zc=z(WC),zb=z(WB);
+  const rows=['z_x = tanh(x/2) = '+f(zx,6),'x* = ln coth(x/2) = '+f(xd,6),'z_{x*} = (1 − z)/(1 + z) = '+f(zd,6),'sinh x · sinh x* = '+f(Math.sinh(x)*Math.sinh(xd),12),
+    'closure: z_a·z_c = '+f(za*zc,9)+' = z_b','coin: sinh b = 1, gd b = 45°, sech²b = ½','z_b² = 3 − 2√2 = '+f(zb*zb,9)+' = tanh(¼ ln 2)'];
+  rows.forEach((s,i)=>tx(V,350,130+i*25,s,{'font-size':13,fill:i===4?'var(--accent)':'var(--fg)'}));
+  say('x = '+f(x,4)+' and its dual x* = '+f(xd,4)+(Math.abs(x-WB)<0.006?': the coin, self-dual.':'.'))}
+
+// ---------- 5 classes
+function red(a,b,c){const D=b*b-4*a*c;for(let it=0;it<500;it++){if(a>c){const t=a;a=c;c=t;b=-b;continue}if(b>a||b<=-a){const k=Math.floor((a-b)/(2*a));b=b+2*a*k;c=(b*b-D)/(4*a);continue}break}if(a===c&&b<0)b=-b;return [a,b,c]}
+function forms(D){const o=[],A=Math.floor(sqrt(-D/3));for(let a=1;a<=A;a++)for(let b=-a+1;b<=a;b++){if((b*b-D)%(4*a))continue;const c=(b*b-D)/(4*a);if(c<a||(b<0&&a===c))continue;o.push([a,b,c])}return o}
+function ang(fm,D){const [a,b]=fm,re=-b/(2*a),im=sqrt(-D)/(2*a),ch=1+((re*re)+(im-1)*(im-1))/(2*im);return Math.asin(sqrt(1-1/(ch*ch)))*R2D}
+const FS=s=>'['+s.join(', ')+']';
+const ROOMS={
+ 14:{D:-56,order:['1,0,14','3,2,5','2,0,7','3,-2,5'],pos:i=>[150+85*Math.sin(i*PI/2),165-85*Math.cos(i*PI/2)],edges:[[0,1],[1,2],[2,3],[3,0]],kind:'clock',ram:[2,7]},
+ 33:{D:-132,order:['1,0,33','2,2,17','3,0,11','6,6,7'],pos:i=>[[80,95],[220,95],[80,235],[220,235]][i],edges:[[0,1],[2,3],[0,2],[1,3]],kind:'square',ram:[2,3,11]},
+ 462:{D:-1848,order:['1,0,462','2,0,231','3,0,154','6,0,77','7,0,66','14,0,33','21,0,22','11,0,42'],pos:i=>[[60,130],[180,130],[60,250],[180,250],[115,70],[235,70],[115,190],[235,190]][i],edges:[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]],kind:'cube',ram:[2,3,7,11]}};
+const CL={room:'14',hand:0};
+function classes(){
+  const bs=[['14','⌂14 · Q(√−14)'],['33','⌂33 · Q(√−33)'],['462','√−462 · both']].map(([k,l])=>btn(l,CL.room===k,()=>{CL.room=k;CL.hand=0;bs.forEach((b,i)=>b.className=['14','33','462'][i]===k?'on':'');drawClasses()}));
+  btn('× 𝔭₃ in ⌂14',false,()=>{CL.hand=(CL.hand+1)%4;drawClasses()});
+  drawClasses()}
+function primeRead(D,l,rm){
+  if(rm.ram.includes(l))return {kind:'ram'};
+  let leg=1;{let e=(l-1)/2,b=((D%l)+l)%l,r=1;while(e){if(e&1)r=r*b%l;b=b*b%l;e>>=1}leg=r===1?1:-1}
+  if(leg<0)return {kind:'inert'};
+  let bb=-1;for(let b=0;b<2*l;b++)if(((b*b-D)%(4*l)+4*l)%(4*l)===0){bb=b;break}
+  const f1=red(l,bb,(bb*bb-D)/(4*l)),f2=red(l,-bb,(bb*bb-D)/(4*l));
+  const ix=fm=>rm.order.indexOf(fm.join(','));
+  let rep=null;const [a,b,c]=f1;for(let x=-40;x<=40&&!rep;x++)for(let y=-40;y<=40;y++)if(a*x*x+b*x*y+c*y*y===l){rep=[x,y];break}
+  return {kind:'split',i:[ix(f1),ix(f2)],f:f1,rep:rep}}
+function drawClasses(){
+  while(V.firstChild)V.removeChild(V.firstChild);EX.innerHTML='';
+  const rm=ROOMS[CL.room],D=rm.D,list=rm.order.map(s=>s.split(',').map(Number)),gc=G('cg');
+  rm.edges.forEach(([i,j])=>{const p=rm.pos(i),q=rm.pos(j);el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'var(--line)','stroke-width':2},gc)});
+  if(rm.kind==='clock'){el('circle',{cx:150,cy:165,r:85,fill:'none',stroke:'var(--line)','stroke-width':2},gc);const p=rm.pos(CL.hand);el('line',{x1:150,y1:165,x2:p[0],y2:p[1],stroke:'var(--accent)','stroke-width':3.5,'stroke-linecap':'round'},gc)}
+  list.forEach((fm,i)=>{const p=rm.pos(i),hit=(CL.room==='462'&&fm[0]===14)||(CL.room==='33'&&fm[0]===3)||(rm.kind==='clock'&&i===CL.hand);
+    el('circle',{cx:p[0],cy:p[1],r:7,fill:hit?'var(--accent)':'var(--fg)'},gc);
+    const ox=rm.kind==='clock'?(i===1?12:i===3?-12:0):(p[0]<150?-10:10),oy=rm.kind==='clock'?(i===0?-14:i===2?24:5):-11;
+    tx(gc,p[0]+ox,p[1]+oy,FS(fm),{'text-anchor':rm.kind==='clock'?(i===1?'start':i===3?'end':'middle'):(p[0]<150?'end':'start'),'font-size':12,fill:hit?'var(--accent)':'var(--fg)'})});
+  // gauge
+  const gx=295,gy=300,GR=165,gg=G('gauge');
+  el('path',{d:'M'+(gx+GR)+' '+gy+'A'+GR+' '+GR+' 0 0 0 '+gx+' '+(gy-GR),fill:'none',stroke:'var(--line)','stroke-width':2},gg);
+  el('line',{x1:gx,y1:gy,x2:gx+GR+8,y2:gy,stroke:'var(--line)'},gg);el('line',{x1:gx,y1:gy,x2:gx,y2:gy-GR-8,stroke:'var(--line)'},gg);
+  for(let d=0;d<=90;d+=15){const a=d/R2D;el('line',{x1:gx+(GR-6)*Math.cos(a),y1:gy-(GR-6)*Math.sin(a),x2:gx+GR*Math.cos(a),y2:gy-GR*Math.sin(a),stroke:'var(--muted)'},gg)}
+  const needle=(deg,lab,col,w,len)=>{const a=deg/R2D,L=len||GR;el('line',{x1:gx,y1:gy,x2:gx+L*Math.cos(a),y2:gy-L*Math.sin(a),stroke:col,'stroke-width':w},gg);
+    tx(gg,gx+(L+6)*Math.cos(a),gy-(L+6)*Math.sin(a),lab,{'font-size':12,fill:col,'text-anchor':deg>80?'middle':'start'})};
+  const seen={};let A1=0,A2=0,A3=0;
+  list.forEach(fm=>{const t=ang(fm,D),key=f(t,4);if(seen[key])return;seen[key]=1;const hl=(CL.room==='462'&&fm[0]===14)||(CL.room==='33'&&fm[0]===3);
+    const lab=(CL.room==='14'&&fm[0]===3?'[3, ±2, 5]':CL.room==='462'&&!hl?'Q = '+fm[0]:FS(fm))+' '+f(t,2)+'°';needle(t,lab,hl?'var(--accent)':'var(--dot)',hl?2.5:1.6,GR*0.98);
+    if(CL.room==='14'){if(fm[0]===1)A1=t;if(fm[0]===2)A2=t;if(fm[0]===3)A3=t}
+    if(CL.room==='33'&&fm[0]===3)A3=t});
+  let msg='';
+  if(CL.room==='14'){const t23=90-(A1+A2)/2,t13=Math.asin(Math.sin(A2/R2D)*Math.tan((45-A1/2)/R2D))*R2D;
+    needle(t23,'θ₂₃ '+f(t23,4)+'°','var(--accent)',2.5,GR*0.62);needle(t13,'θ₁₃ '+f(t13,4)+'°','var(--accent)',2,GR*0.62);
+    tx(gg,gx,gy+20,'θ₁₂ = θ_[2,0,7] = '+f(A2,4)+'°',{'font-size':12,fill:'var(--muted)'});
+    const gt=G('tri14'),A3t=180-A1-A2,s=2.65,bx=588,by=165,P=[bx,by],Q=[bx+s*45*Math.sin(A3t/R2D),by],Ap=[bx+s*25*Math.cos(A1/R2D),by-s*25*Math.sin(A1/R2D)];
+    el('path',{d:'M'+P[0]+' '+P[1]+'L'+Q[0]+' '+Q[1]+'L'+Ap[0]+' '+Ap[1]+'Z',fill:'var(--fa)',stroke:'var(--accent)','stroke-width':1.5},gt);
+    tx(gt,P[0]-4,P[1]+15,f(A1,2)+'°',{'font-size':11,'text-anchor':'start'});tx(gt,Q[0]+2,Q[1]+15,f(A2,2)+'°',{'font-size':11,'text-anchor':'end'});tx(gt,Ap[0],Ap[1]-6,'gd 2a = '+f(A3t,2)+'°',{'font-size':11,'text-anchor':'middle'});
+    tx(gt,(P[0]+Q[0])/2,P[1]+30,'12√14',{'font-size':11,'text-anchor':'middle',fill:'var(--muted)'});tx(gt,(P[0]+Ap[0])/2-6,(P[1]+Ap[1])/2,'25',{'font-size':11,'text-anchor':'end',fill:'var(--muted)'});tx(gt,(Q[0]+Ap[0])/2+6,(Q[1]+Ap[1])/2,'39',{'font-size':11,fill:'var(--muted)'});
+    msg='θ₁₂ = '+f(A2,4)+'°, θ₂₃ = 90° − ½('+f(A1,2)+'° + '+f(A2,2)+'°) = '+f(t23,4)+'°, θ₁₃ = '+f(t13,4)+'°.'}
+  else if(CL.room==='33'){const dl=(90+A3)/2;needle(dl,'δ '+f(dl,4)+'°','var(--accent)',2.5,GR*0.62);msg='δ = (90° + θ_[3,0,11])/2 = '+f(dl,4)+'°, tan²δ = '+f(Math.tan(dl/R2D)**2,6)+' = 11/3.'}
+  else msg='The class [14, 0, 33] = 𝔭₂𝔭₇ = 𝔭₃𝔭₁₁ sits at '+f(ang([14,0,33],D),4)+'° (sin θ = 19/47).';
+  say(msg);
+  // prime dials
+  const primes=[];for(let k=2;primes.length<26;k++){let ok=true;for(let d=2;d*d<=k;d++)if(k%d===0){ok=false;break}if(ok)primes.push(k)}
+  primes.forEach(l=>{const r=primeRead(D,l,rm),d=document.createElement('div');d.className='dial';
+    const s=el('svg',{width:52,height:52,viewBox:'-30 -30 60 60'},d);
+    el('circle',{r:26,fill:'none',stroke:r.kind==='inert'?'var(--line)':'var(--muted)','stroke-width':r.kind==='ram'?1.2:2},s);
+    if(r.kind==='ram')el('circle',{r:21,fill:'none',stroke:'var(--muted)','stroke-width':1.2},s);
+    if(r.kind!=='inert'&&r.kind!=='ram'){
+      const mp=i=>{const p=rm.pos(i);return rm.kind==='clock'?[(p[0]-150)/85*18,(p[1]-165)/85*18]:rm.kind==='square'?[(p[0]-150)/70*14,(p[1]-165)/70*14]:[(p[0]-148)/88*16,(p[1]-160)/90*16]};
+      list.forEach((fm,i)=>{const q=mp(i),hit=r.i.includes(i);el('circle',{cx:q[0],cy:q[1],r:hit?4.2:2.4,fill:hit?'var(--accent)':'var(--muted)'},s);if(hit&&rm.kind==='clock')el('line',{x1:0,y1:0,x2:q[0],y2:q[1],stroke:'var(--accent)','stroke-width':2.2},s)})}
+    d.appendChild(document.createTextNode(String(l)));
+    d.onclick=()=>say(l+': '+(r.kind==='ram'?'ramified':r.kind==='inert'?'inert':'split, class '+FS(r.f)+(r.rep?' — '+l+' = '+r.f[0]+'·'+r.rep[0]+'² '+(r.f[1]?(r.f[1]<0?'− ':'+ ')+Math.abs(r.f[1])+'·'+r.rep[0]+'·'+r.rep[1]+' ':'')+'+ '+r.f[2]+'·'+r.rep[1]+'²':'')));
+    d.ondblclick=()=>openKey('dials');EX.appendChild(d)})}
+
+// ---------- 6 faces
+const FC=[['f1','B₁ · body X₀(14)',[]],['fm1','B₋₁ · flavour sky',[7,0]],['fm3','B₋₃ · gravity sky',[2,0]],['f3','B₃ · Shimura X¹⁴',[2,7]]];
+const PLC=[[2,'t2','T₃','v 1/3'],[3,'t3','T₄','v 1/2'],[7,'t7','T₈','v 3/4'],[0,'tinf','ℍ','∞']];
+let FSel=-1;
+function faces(){drawFaces();say('Four faces, one spectrum: tap a face to see where it is blind.')}
+function tree(g,x,y,q,col){const n=q+1;for(let i=0;i<n;i++){const a=2*PI*i/n,x1=x+13*Math.cos(a),y1=y+13*Math.sin(a);el('line',{x1:x,y1:y,x2:x1,y2:y1,stroke:col,'stroke-width':1.4},g);
+  for(let j=0;j<q;j++){const b=a+(j-(q-1)/2)*(1.6/q);el('line',{x1:x1,y1:y1,x2:x1+7*Math.cos(b),y2:y1+7*Math.sin(b),stroke:col,'stroke-width':1},g)}}el('circle',{cx:x,cy:y,r:2.5,fill:col},g)}
+function drawFaces(){
+  while(V.firstChild)V.removeChild(V.firstChild);
+  const x0=200,y0=70,w=74,h=60;
+  PLC.forEach(([p,k,t,v],j)=>{const g=G(k);tx(g,x0+j*w+w/2,32,p?String(p):'∞',{'text-anchor':'middle','font-size':16});tx(g,x0+j*w+w/2,50,t+' · '+v,{'text-anchor':'middle','font-size':11,fill:'var(--muted)'})});
+  FC.forEach(([k,lab,ram],i)=>{const g=G(k),y=y0+i*h,sel=FSel===i;
+    el('rect',{x:20,y:y,width:x0+4*w-20,height:h-6,rx:8,fill:sel?'var(--fa)':'none',stroke:'var(--line)'},g);
+    tx(g,32,y+h/2+1,lab,{'font-size':13.5,fill:sel?'var(--accent)':'var(--fg)'});
+    PLC.forEach(([p],j)=>{const cx=x0+j*w+w/2,cy=y+h/2-3,blind=ram.includes(p);
+      if(blind){el('circle',{cx:cx,cy:cy,r:10,fill:'none',stroke:'var(--muted)','stroke-dasharray':'3 3'},g);tx(g,cx,cy+22,'blind',{'text-anchor':'middle','font-size':10,fill:'var(--muted)'})}
+      else if(p===0){el('path',{d:'M'+(cx-16)+' '+(cy+9)+'A16 16 0 0 1 '+(cx+16)+' '+(cy+9),fill:'none',stroke:'var(--dot)','stroke-width':1.6},g);el('line',{x1:cx-20,y1:cy+9,x2:cx+20,y2:cy+9,stroke:'var(--dot)'},g)}
+      else tree(g,cx,cy,p,'var(--dot)')});
+    g.addEventListener('click',e=>{e.stopPropagation();FSel=i;drawFaces();say(EN[k][2]+': ramified at '+(ram.length?ram.map(p=>p?p:'∞').join(', '):'nowhere')+'; it lives on '+PLC.filter(([p])=>!ram.includes(p)).map(x=>x[2]).join(' × ')+'.')})});
+  // V4
+  const gv=G('v4'),V4=[[560,95,'∅'],[690,95,'{7, ∞}'],[560,235,'{2, ∞}'],[690,235,'{2, 7}']],E4=[[0,1,'{7,∞}'],[0,2,'{2,∞}'],[1,3,'{2,∞}'],[2,3,'{7,∞}']];
+  E4.forEach(([i,j,l])=>{const p=V4[i],q=V4[j];el('line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:'var(--line)','stroke-width':2},gv);tx(gv,(p[0]+q[0])/2+(p[0]===q[0]?6:0),(p[1]+q[1])/2+(p[1]===q[1]?-6:4),l,{'font-size':10,fill:'var(--muted)','text-anchor':p[0]===q[0]?'start':'middle'})});
+  el('line',{x1:560,y1:95,x2:690,y2:235,stroke:'var(--line)','stroke-dasharray':'4 4'},gv);el('line',{x1:690,y1:95,x2:560,y2:235,stroke:'var(--line)','stroke-dasharray':'4 4'},gv);
+  tx(gv,625,170,'{2, 7}',{'font-size':10,fill:'var(--muted)','text-anchor':'middle'});
+  V4.forEach(([x,y,l],i)=>{el('circle',{cx:x,cy:y,r:8,fill:FSel===i?'var(--accent)':'var(--fg)'},gv);tx(gv,x,y+(y<150?-14:24),l,{'text-anchor':'middle','font-size':12,fill:FSel===i?'var(--accent)':'var(--fg)'})});
+  tx(gv,625,300,'ramification sets: a Klein four-group',{'text-anchor':'middle','font-size':11,fill:'var(--muted)'})}
+
+// ---------- 7 observer
+const TAU=[0.5,0.66898661062711717];
+const OB={z:[1/12,0],trail:[]};
+function observer(){btn('× 2  (the step)',false,()=>{OB.trail.push(OB.z.slice());let u=2*OB.z[0],v=2*OB.z[1];v=v-Math.floor(v+1e-12);u=u-Math.floor(u+1e-12);OB.z=[u,v];drawObserver()});
+  btn('reset',false,()=>{OB.z=[1/12,0];OB.trail=[];drawObserver()});drawObserver()}
+function drawObserver(){
+  while(V.firstChild)V.removeChild(V.firstChild);
+  const S=370,ox=60,oy=285,M=(u,v)=>[ox+S*(u+v*TAU[0]),oy-S*v*TAU[1]],gt=G('torus');
+  el('path',{d:poly([M(0,0),M(1,0),M(1,1),M(0,1)])+'Z',fill:'var(--fb)',stroke:'var(--muted)','stroke-width':1.2},gt);
+  el('line',{x1:M(0,0)[0],y1:oy,x2:M(1,0)[0],y2:oy,stroke:'var(--fg)','stroke-width':3},gt);
+  tx(gt,M(0,1)[0],M(0,1)[1]-8,'τ',{'font-size':13,fill:'var(--muted)'});tx(gt,M(1,0)[0]+6,oy+4,'ω₁',{'font-size':13,fill:'var(--muted)'});
+  const ge=G('e2');[[0.5,0.5],[0,0.5]].forEach(([u,v])=>{const p=M(u,v);el('circle',{cx:p[0],cy:p[1],r:7,fill:'none',stroke:'var(--dot)','stroke-width':2},ge)});
+  tx(ge,M(0,0.5)[0]-10,M(0,0.5)[1]+4,'ω₂/2',{'font-size':11,fill:'var(--dot)','text-anchor':'end'});tx(ge,M(0.5,0.5)[0]+10,M(0.5,0.5)[1]-8,'(ω₁+ω₂)/2',{'font-size':11,fill:'var(--dot)'});
+  const gq=G('eq'),nm=['O','5P','4P','3P','2P','P'];
+  for(let k=0;k<6;k++){const p=M(k/6,0);el('circle',{cx:p[0],cy:p[1],r:6,fill:'var(--fg)'},gq);tx(gq,p[0],oy+20,nm[k],{'text-anchor':'middle','font-size':12})}
+  const gh=G('halves');[[1/12,0],[1/12+0.5,0],[1/12,0.5],[1/12+0.5,0.5]].forEach(([u,v],i)=>{const p=M(u,v);el('circle',{cx:p[0],cy:p[1],r:10,fill:'none',stroke:'var(--accent)','stroke-width':1.8,'stroke-dasharray':i?'3 2':''},gh)});
+  tx(gh,M(1/12+0.5,0)[0],oy-16,'½φ(0)',{'font-size':12,fill:'var(--accent)','text-anchor':'middle'});
+  const go_=G('obs'),pF=M(1/12,0);el('circle',{cx:pF[0],cy:pF[1],r:4,fill:'var(--accent)'},go_);tx(go_,pF[0]+4,oy-16,'φ(F) = ω₁/12',{'font-size':12,fill:'var(--accent)'});
+  const tr=OB.trail.concat([OB.z]);for(let i=1;i<tr.length;i++){const p=M(...tr[i-1]),q=M(...tr[i]);el('path',{d:'M'+p[0]+' '+p[1]+'Q'+((p[0]+q[0])/2)+' '+(Math.min(p[1],q[1])-40)+' '+q[0]+' '+q[1],fill:'none',stroke:'var(--accent)','stroke-dasharray':'4 3'},V)}
+  const pz=M(...OB.z);el('circle',{cx:pz[0],cy:pz[1],r:8,fill:'var(--accent)'},V);
+  ['2φ(F) = φ(0) = 5P = (9, −33)','6φ(F) = 3P = (1, −1)','four Fricke points ↦ φ(F) + E[2]','here S = 1: all four reached'].forEach((s,i)=>tx(V,470,215+i*24,s,{'font-size':13.5,fill:i===3?'var(--accent)':'var(--fg)'}));
+  const u=OB.z[0],v=OB.z[1],k6=Math.round(u*6);let w='';
+  if(v<1e-9&&Math.abs(u*6-k6)<1e-9)w=' = '+nm[k6%6]+(k6%6===1?' = φ(0), the door':'');else if(v<1e-9&&Math.abs(u*12-Math.round(u*12))<1e-9)w=': a half of φ(0)';
+  say('point ω₁·'+f(u,4)+(v>1e-9?' + τ·'+f(v,2):'')+w+'  (steps taken: '+OB.trail.length+')')}
+
+// ---------- 8 lattice
+const LT={k:7,hist:null};
+const Afn=(a,b)=>2*Math.cos(a)+2*Math.cos(b)+2*Math.cos(a-b);
+function period(k){const be=((2-k)**2-12)/4,ga=1+k,n=600;let s=0;for(let i=0;i<=n;i++){const u=(PI/2)*i/n*0.99999,t=Math.tan(u),w=(i===0||i===n)?1:(i%2?4:2);s+=w/(Math.cos(u)**2*sqrt(t**4+be*t*t+ga))}return 2*s*(PI/2*0.99999/n)/3+2/Math.tan(PI/2*0.99999)}
+function histo(){if(LT.hist)return LT.hist;const N=1000,bw=0.05,nb=Math.round(9/bw),h=new Float64Array(nb);
+  const c=new Float64Array(N);for(let i=0;i<N;i++)c[i]=Math.cos(2*PI*i/N);
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){const k=c[i]+c[j]+c[(i-j+N)%N];const A=2*k+2;const bi=Math.floor((A+1)/bw);if(bi>=0&&bi<nb)h[bi]++}
+  for(let i=0;i<nb;i++)h[i]/=N*N*bw;return LT.hist={h:h,bw:bw}}
+function contour(lvl,n,x0,y0,sz){const g=[];for(let i=0;i<=n;i++){g[i]=[];for(let j=0;j<=n;j++)g[i][j]=Afn(2*PI*i/n,2*PI*j/n)-lvl}
+  let d='';const P=(i,j)=>[x0+sz*i/n,y0+sz*(1-j/n)];
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){const C4=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]],v=C4.map(([a,b])=>g[a][b]),pts=[];
+    for(let e=0;e<4;e++){const a=e,b=(e+1)%4;if((v[a]>0)!==(v[b]>0)){const t=v[a]/(v[a]-v[b]),pa=P(...C4[a]),pb=P(...C4[b]);pts.push([pa[0]+t*(pb[0]-pa[0]),pa[1]+t*(pb[1]-pa[1])])}}
+    for(let q=0;q+1<pts.length;q+=2)d+='M'+pts[q][0].toFixed(1)+' '+pts[q][1].toFixed(1)+'L'+pts[q+1][0].toFixed(1)+' '+pts[q+1][1].toFixed(1)}return d}
+function lattice(){const s=sld('k','k',-1.4,8.4,0.01,LT.k,v=>{LT.k=v;drawLattice()},2);
+  [['the room 7',7],['14a4 1',1],['the egg −8/7',-8/7]].forEach(([l,v])=>btn(l,false,()=>{s.i.value=v;s.go()}));s.go()}
+function drawLattice(){
+  while(V.firstChild)V.removeChild(V.firstChild);const k=LT.k,H=histo();
+  const gb=G('bz'),bx=20,by=35,bs=260;
+  el('rect',{x:bx,y:by,width:bs,height:bs,fill:'var(--fb)',stroke:'var(--muted)'},gb);
+  el('path',{d:contour(5,110,bx,by,bs),fill:'none',stroke:'var(--accent)','stroke-width':1.4,'stroke-dasharray':'4 3'},gb);
+  if(k>-1&&k<8)el('path',{d:contour(k-2,110,bx,by,bs),fill:'none',stroke:'var(--dot)','stroke-width':2.2},gb);
+  tx(gb,bx,by-10,'(k₁, k₂) ∈ [0, 2π)²',{'font-size':12,fill:'var(--muted)'});
+  const gd2=G('dos'),X=t=>330+(t+1.4)*(370/9.8),Y=r=>295-r*1000;
+  el('line',{x1:X(-1.4),y1:295,x2:X(8.4),y2:295,stroke:'var(--fg)'},gd2);
+  for(let i=0;i<H.h.length;i++){const kk=-1+(i+0.5)*H.bw;if(H.h[i]>0)el('circle',{cx:X(kk),cy:Math.max(30,Y(H.h[i])),r:2,fill:'var(--dot)',opacity:.65},gd2)}
+  let d='';for(let t=0.03;t<7.99;t+=0.03){const y=Math.max(30,Y(period(t)/(4*PI*PI)));d+=(d?'L':'M')+X(t).toFixed(1)+' '+y.toFixed(1)}
+  el('path',{d:d,fill:'none',stroke:'var(--accent)','stroke-width':1.8},gd2);
+  [[-1,'−1 Dirac'],[0,'0 van Hove'],[1,'1 · 14a4'],[7,'7 · 14a1'],[8,'8 top']].forEach(([t,l],i)=>{el('line',{x1:X(t),y1:295,x2:X(t),y2:300,stroke:'var(--fg)'},gd2);tx(gd2,X(t),314+(i%2)*13,l,{'text-anchor':'middle','font-size':11,fill:'var(--muted)'})});
+  el('circle',{cx:X(-8/7),cy:295,r:4,fill:'none',stroke:'var(--accent)','stroke-width':2},gd2);tx(gd2,X(-8/7)-3,286,'egg',{'text-anchor':'end','font-size':11,fill:'var(--accent)'});
+  el('line',{x1:X(k),y1:40,x2:X(k),y2:295,stroke:'var(--dot)','stroke-dasharray':'3 3'},V);
+  tx(V,X(-1.4),36,'density of states of A and Ω(k)/4π²',{'font-size':12,fill:'var(--muted)'});
+  const fi=(k+1)/H.bw-0.5,bi=Math.max(0,Math.min(H.h.length-2,Math.floor(fi))),fu=fi-bi,cnt=(k>=-1&&k<=8)?H.h[bi]*(1-fu)+H.h[bi+1]*fu:0;
+  let s='k = '+f(k,3)+' · A₀ = '+f(k-2,3);
+  if(k>=-1&&k<=8){s+=' · massless band E = '+f(sqrt(k+1),4)+' · counted '+f(cnt,4);if(k>0&&k<8){const om=period(k);s+=' · Ω/4π² = '+f(om/(4*PI*PI),5)+' · Ω = '+f(om,5)+(Math.abs(k-7)<0.005?' = Ω⁺(14a1)':'')}}
+  else s+=(Math.abs(k+8/7)<0.006?' · the egg: E = 0 with μ² = 1/7, inside the gap':' · outside the band');
+  say(s)}
+
+// ---------- 9 codec
+const CD={ch:'b',sg:2.5};
+const sgn=(ch,w2,w7)=>ch==='b'?-w2:ch==='c'?-w7:-w2*w7;
+function Wt(ch,sg,l){let s=0;for(const [r,w2,w7] of DATA.tones)s+=sgn(ch,w2,w7)*Math.exp(-r*r/(2*sg*sg))*Math.cos(r*l);return s}
+function corner(sg){const n=2000,L=14;let s=0;for(let i=0;i<=n;i++){const t=L*i/n,w=(i===0||i===n)?1:(i%2?4:2);s+=w*Math.exp(-t*t/(2*sg*sg))/Math.cosh(PI*t)}return s*L/n/3}
+function codec(){
+  const bs=['b','c','a'].map(c=>btn('channel '+c,CD.ch===c,()=>{CD.ch=c;bs.forEach((b,i)=>b.className=['b','c','a'][i]===c?'on':'');drawCodec()}));
+  const s=sld('sg','σ',2,3.5,0.1,CD.sg,v=>{CD.sg=v;drawCodec()},1);s.go()}
+function drawCodec(){
+  while(V.firstChild)V.removeChild(V.firstChild);const ch=CD.ch,sg=CD.sg,Xw=ch==='b'?WB:ch==='c'?WC:WA;
+  const gs=G('strip'),xr=r=>40+(r-1)*(640/9);
+  el('line',{x1:40,y1:62,x2:680,y2:62,stroke:'var(--line)'},gs);
+  DATA.tones.forEach(([r,w2,w7])=>{const s=sgn(ch,w2,w7);el('line',{x1:xr(r),y1:s>0?36:62,x2:xr(r),y2:s>0?62:88,stroke:s>0?'var(--accent)':'var(--dot)','stroke-width':1.6},gs)});
+  [1,4,7,10].forEach(r=>tx(gs,xr(r),102,'r = '+r,{'text-anchor':'middle','font-size':11,fill:'var(--muted)'}));
+  const gw=G('wave'),xl=l=>40+l*128,yw=w=>215-w*48;
+  el('line',{x1:40,y1:yw(0),x2:680,y2:yw(0),stroke:'var(--line)'},gw);
+  let d='';for(let i=0;i<=500;i++){const l=5*i/500;d+=(i?'L':'M')+xl(l).toFixed(1)+' '+yw(Wt(ch,sg,l)).toFixed(1)}
+  el('path',{d:d,fill:'none',stroke:'var(--fg)','stroke-width':1.8},gw);
+  el('line',{x1:xl(2*Xw),y1:120,x2:xl(2*Xw),y2:315,stroke:'var(--accent)','stroke-dasharray':'5 4'},gw);
+  tx(gw,xl(2*Xw)+5,130,'loop 2'+ch+' = '+f(2*Xw,3),{'font-size':12,fill:'var(--accent)'});
+  for(let l=0;l<=5;l++)tx(gw,xl(l),325,'ℓ = '+l,{'text-anchor':'middle','font-size':11,fill:'var(--muted)'});
+  const g0=sg/sqrt(2*PI),E=ch==='b'?0:corner(sg),W0=Wt(ch,sg,0),rb=(W0+E)/g0;
+  el('circle',{cx:xl(0),cy:yw(W0),r:5,fill:'var(--accent)'},gw);tx(gw,xl(0)+10,yw(W0)-4,'mirror',{'font-size':12,fill:'var(--accent)'});
+  let s='channel '+ch+', σ = '+f(sg,1)+': wall read back (W(0) + E)/g(0) = '+f(rb,6)+', true '+f(Xw,6);
+  if(ch==='b'){const we=Wt('b',sg,2*WB);el('circle',{cx:xl(2*WB),cy:yw(we),r:5,fill:'var(--accent)'},gw);s+=' · echo W(2b) = '+f(we,4)+' against −b·g(0) = '+f(-WB*g0,4)}
+  say(s)}
+
+// ---------- 10 door
+const DR={t:7.05,trail:[]};
+function door(){const s=sld('t','t',0.25,30,0.05,DR.t,v=>{DR.t=v;drawDoor()},2);
+  const pb=btn('▶',false,()=>{if(timer){clearInterval(timer);timer=null;pb.textContent='▶';return}pb.textContent='❚❚';
+    timer=setInterval(()=>{let v=+s.i.value+0.05;if(v>30)v=0.25;s.i.value=v;s.go()},60)});
+  btn('γ₁/2',false,()=>{s.i.value=DATA.zeros[0]/2;s.go()});s.go()}
+function dval(arr,t){const D=DATA.door,x=(t-D.t0)/D.dt,i=Math.max(0,Math.min(arr.length-2,Math.floor(x))),u=x-i;return arr[i]*(1-u)+arr[i+1]*u}
+function drawDoor(){
+  while(V.firstChild)V.removeChild(V.firstChild);const t=DR.t,D=DATA.door;
+  const gc=G('clock'),cx=150,cy=165,R=110;
+  el('circle',{cx:cx,cy:cy,r:R,fill:'var(--fb)',stroke:'var(--fg)','stroke-width':1.5},gc);
+  for(let i=1;i<=30;i++){const tt=t-i*0.05;if(tt<D.t0)break;const a=dval(D.arg,tt);el('circle',{cx:cx+R*Math.cos(a),cy:cy-R*Math.sin(a),r:3,fill:'var(--dot)',opacity:(1-i/31)*0.6},gc)}
+  const a=dval(D.arg,t);el('line',{x1:cx,y1:cy,x2:cx+R*Math.cos(a),y2:cy-R*Math.sin(a),stroke:'var(--accent)','stroke-width':3.5,'stroke-linecap':'round'},gc);
+  el('circle',{cx:cx+R*Math.cos(a),cy:cy-R*Math.sin(a),r:8,fill:'var(--accent)'},gc);
+  tx(gc,cx,cy+R+26,'φ⁺(½ + it)',{'text-anchor':'middle','font-size':13,fill:'var(--muted)'});
+  const gl=G('delay'),X=v=>300+v*13.3,Y=v=>290-v*15;
+  el('line',{x1:X(0),y1:290,x2:X(30),y2:290,stroke:'var(--fg)'},gl);
+  let d='';D.delay.forEach((v,i)=>{d+=(i?'L':'M')+X(D.t0+i*D.dt).toFixed(1)+' '+Y(v).toFixed(1)});el('path',{d:d,fill:'none',stroke:'var(--fg)','stroke-width':1.6},gl);
+  tx(gl,X(0),40,'delay −d arg φ⁺/dt',{'font-size':12,fill:'var(--muted)'});
+  for(let v=0;v<=30;v+=5)tx(gl,X(v),322,'t = '+v,{'text-anchor':'middle','font-size':11,fill:'var(--muted)'});
+  const gk=G('ticks');DATA.zeros.forEach(g=>{el('line',{x1:X(g/2),y1:291,x2:X(g/2),y2:301,stroke:'var(--accent)','stroke-width':2.2},gk)});
+  [2,7].forEach(p=>{for(let k=0;;k++){const v=(2*k+1)*PI/Math.log(p);if(v>30)break;el('line',{x1:X(v),y1:301,x2:X(v),y2:308,stroke:'var(--dot)','stroke-width':2},gk)}});
+  el('line',{x1:X(t),y1:45,x2:X(t),y2:290,stroke:'var(--accent)','stroke-dasharray':'3 3'},V);
+  let near=DATA.zeros.reduce((b,g,i)=>Math.abs(g/2-t)<Math.abs(DATA.zeros[b]/2-t)?i:b,0);
+  const sub=n=>String(n).replace(/\d/g,c=>'₀₁₂₃₄₅₆₇₈₉'[c]);say('t = '+f(t,2)+' · delay '+f(dval(D.delay,t),3)+' · nearest zero: γ'+sub(near+1)+'/2 = '+f(DATA.zeros[near]/2,4)+' (ρ = ½ + '+f(DATA.zeros[near],4)+'i)')}
+
+// ---------- frame
+const STAGES=[['seed','1 Seed',seed],['room','2 Room',room],['rungs','3 Rungs',rungs],['coin','4 Coin',coin],['classes','5 Classes',classes],['faces','6 Faces',faces],['observer','7 Observer',observer],['lattice','8 Lattice',lattice],['codec','9 Codec',codec],['door','10 Door',door]];
+let si=0,timer=null,noteKey=null,touchDbl=0;
+function openNote(title,text){const n=$('note');n.innerHTML='';const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=title;s.textContent=text;d.appendChild(b);d.appendChild(document.createElement('br'));d.appendChild(s);n.appendChild(d);n.classList.add('open');noteKey=title}
+function closeNote(){$('note').classList.remove('open');noteKey=null}
+function stageNote(){const k=STAGES[si][0],key=k==='classes'?'classes'+CL.room:k,title=STAGES[si][1].replace(/^\d+ /,'');if(noteKey===title)closeNote();else openNote(title,NOTE[key])}
+function openKey(k){if(!EN[k])return;if(noteKey===EN[k][0])closeNote();else openNote(EN[k][0],EN[k][1])}
+function dbl(target){const g=target&&target.closest?target.closest('[data-n]'):null;if(g)openKey(g.getAttribute('data-n'));else stageNote()}
+const SB=STAGES.map(([k,l],i)=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>go(i);$('steps').appendChild(b);return b});
+{const b=document.createElement('button');b.textContent='note';b.onclick=stageNote;$('steps').appendChild(b)}
+function go(i){si=(i+STAGES.length)%STAGES.length;if(timer){clearInterval(timer);timer=null}
+  SB.forEach((b,k)=>b.className=k===si?'on':'');closeNote();C.innerHTML='';EX.innerHTML='';while(V.firstChild)V.removeChild(V.firstChild);
+  V.setAttribute('aria-label',STAGES[si][1]);STAGES[si][2]();const h='#'+STAGES[si][0];if(location.hash!==h){try{location.hash=h}catch(e){}}}
+V.addEventListener('click',e=>{const g=e.target.closest('[data-n]');if(g){const k=g.getAttribute('data-n');if(EN[k])say(EN[k][2])}});
+V.addEventListener('dblclick',e=>{e.preventDefault();if(Date.now()-touchDbl<700)return;dbl(e.target)});
+let T0=null,lastTap=0,sl0=0;const W=$('wrap');
+W.addEventListener('touchstart',e=>{const p=e.changedTouches[0];T0={x:p.clientX,y:p.clientY,t:Date.now(),tg:e.target};sl0=W.scrollLeft},{passive:true});
+W.addEventListener('touchend',e=>{if(!T0)return;const p=e.changedTouches[0],dx=p.clientX-T0.x,dy=p.clientY-T0.y,dt=Date.now()-T0.t;
+  if(Math.abs(dx)>60&&Math.abs(dx)>1.6*Math.abs(dy)&&dt<800&&Math.abs(W.scrollLeft-sl0)<2){go(si+(dx<0?1:-1));lastTap=0}
+  else if(Math.abs(dx)<14&&Math.abs(dy)<14&&dt<350){const now=Date.now();if(now-lastTap<330){touchDbl=now;dbl(T0.tg);lastTap=0;if(e.cancelable)e.preventDefault()}else lastTap=now}
+  T0=null});
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')go(si+1);else if(e.key==='ArrowLeft')go(si-1);else if(e.key==='n'||e.key==='N')stageNote()});
+window.addEventListener('hashchange',()=>{const i=STAGES.findIndex(s=>'#'+s[0]===location.hash);if(i>=0&&i!==si)go(i)});
+window.RW={forms:forms,red:red,ang:ang,primeRead:(D,l,room)=>primeRead(D,l,ROOMS[room]),period:period,histo:histo,Wt:Wt,corner:corner};
+const start=STAGES.findIndex(s=>'#'+s[0]===location.hash);go(start>=0?start:0);
+}
+</script>
+</body>
+</html>

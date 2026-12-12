@@ -112,7 +112,7 @@ period 7: m² − 2 is a square mod 7 ⟺ m ≡ ±2, ±3 (mod 7)
 [S7] ✓ THE STEP ROW (2, m, m² − 2) ⇐ BOD.36, Obj §STEP ROW
 cos²θ_m = 2/m² · Balmer sin φ_m = 1 − 4/m² · μ_m = (m² − 1) + m√(m² − 2) · cosh 2ℓ_m = m² − 1 · sinh²ℓ_m = R_m/2
 m = 2, 3, 4: θ = 45°, 61.87449°, 69.29519° · sin φ = 0, 5/9, 3/4 · μ = ε₈², ε₂₈, ε₅₆ · cosh 2ℓ = 3, 8, 15
-the series limit m = 2 is the coin wall (sin φ = 0)
+the base level m = 2 is the coin wall (sin φ = 0); the series limit is m → ∞ (sin φ → 1)
 ▸ skel:S7 · bod36_room_in_pencil
 
 ━━ R · THE ROOM ⌂14 ━━
@@ -523,7 +523,7 @@ first step: all class angles of Cl(−132) and of Cl(−1848) from i, and their 
 [V3] ◎ TIME IS ANGLES: a moment is (n, φ), ticks at 𝔭₃ and an angle; one tick sends (n, φ) to (n + 1, φ + γ/2); the class field tower is angle halving
 [V4] ◎ TWO FAIR COINS: sinh b = 1 in the geometry, z_b² = tanh(¼ ln 2) in the bit
 [V5] ◎ BLINDNESS IS RAMIFICATION: each face B_b is blind exactly where it ramifies (O1)
-[V6] ◎ THE ROOM IS AN ATOM: Balmer sin φ_m = 1 − 4/m², the series limit is the coin wall
+[V6] ◎ THE ROOM IS AN ATOM: Balmer sin φ_m = 1 − 4/m²; its base level m = 2 is the coin wall, its limit m → ∞ (the hologram calls m = 2 the series limit)
 [V7] ◎ THE CUSP BREATHES: what drains returns, delayed (R6)
 [V8] ◎ ONE ACT IN FOUR FACES: W² = −1 in every face
 [V9] ◎ SOLIDITY: W² = −1 ⟹ spin ½ ⟹ exclusion ⟹ stability of matter (H)
