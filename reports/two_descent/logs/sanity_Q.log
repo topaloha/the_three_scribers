@@ -1,0 +1,32 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+curves: 203 ; dim Sel_2 agrees with ellrank: 203 ; images of ellrank points in Sel_2: True
+distribution of dim Sel_2: {2: 72, 3: 111, 4: 20}
+cases with Sha[2] != 0 (ellrank r1 < r2 or s > 0, i.e. C > 2 + r1): 8
+   x^3-17^2x dim 4 ellrank [0, 0, 2]
+   x^3-73^2x dim 4 ellrank [0, 0, 2]
+   x^3-82^2x dim 4 ellrank [0, 0, 2]
+   x^3-89^2x dim 4 ellrank [0, 0, 2]
+   x^3-97^2x dim 4 ellrank [0, 0, 2]
+   x^3-113^2x dim 4 ellrank [0, 2, 0]
+   x(x-79)(x-6) dim 4 ellrank [0, 0, 2]
+   x^3-113^2x dim 4 ellrank [0, 2, 0]
+  x(x-2586)(x+1520): ours 5, ellrank C = 5 [1, 1, 2], ellrank points in Sel: True
+  x(x-1796)(x-712): ours 5, ellrank C = 5 [1, 1, 2], ellrank points in Sel: True
+  x(x-2394)(x+1089): ours 5, ellrank C = 5 [3, 3, 0], ellrank points in Sel: True
+  x(x+2449)(x+1290): ours 6, ellrank C = 6 [4, 4, 0], ellrank points in Sel: True
+  x(x+17)(x-884): ours 5, ellrank C = 5 [1, 1, 2], ellrank points in Sel: True
+  x(x-920)(x-2669): ours 5, ellrank C = 5 [3, 3, 0], ellrank points in Sel: True
+  x(x+1632)(x+87): ours 5, ellrank C = 5 [3, 3, 0], ellrank points in Sel: True
+  x(x+2306)(x-2411): ours 5, ellrank C = 5 [3, 3, 0], ellrank points in Sel: True
+  x(x+2305)(x-2937): ours 5, ellrank C = 5 [1, 1, 2], ellrank points in Sel: True
+  x(x-1881)(x-885): ours 5, ellrank C = 5 [3, 3, 0], ellrank points in Sel: True
+  x(x+1723)(x-1494): ours 5, ellrank C = 5 [1, 1, 2], ellrank points in Sel: True
+  x(x-753)(x-2426): ours 5, ellrank C = 5 [1, 1, 2], ellrank points in Sel: True
+  x(x-1985)(x+2968): ours 5, ellrank C = 5 [3, 3, 0], ellrank points in Sel: True
+  x(x-2071)(x-2940): ours 5, ellrank C = 5 [3, 3, 0], ellrank points in Sel: True
+  x(x+1678)(x-2786): ours 5, ellrank C = 5 [1, 1, 2], ellrank points in Sel: True
+higher-rank batch: 15 curves with C >= 5, all agree: True
+
+real	0m3.243s
+user	0m3.184s
+sys	0m0.024s

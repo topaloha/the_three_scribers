@@ -1,0 +1,213 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+  D=  2  x(x-10)(x+23): dim Sel2(E/K)=3  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 3, w=-1
+        BSD over K: rank 1, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 1.00000000, v_2 = 0 ; Sel_2 gives dim Sha[2] = 0 OK
+  D=  2  x(x+29)(x-17): dim Sel2(E/K)=2  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+        BSD over K: rank 0, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 1.00000000, v_2 = 0 ; Sel_2 gives dim Sha[2] = 0 OK
+  D=  2  x(x+13)(x+15): dim Sel2(E/K)=4  rk E(Q) in [1,1], rk E^D(Q) in [1,1], span of known images 4, w=+1
+  D=  2  x(x+16)(x+22): dim Sel2(E/K)=3  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 3, w=-1
+        BSD over K: rank 1, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 1.00000000, v_2 = 0 ; Sel_2 gives dim Sha[2] = 0 OK
+  D=  2  x(x-17)(x+24): dim Sel2(E/K)=4  rk E(Q) in [0,0], rk E^D(Q) in [2,2], span of known images 3, w=+1
+  D=  2  x(x-13)(x-17): dim Sel2(E/K)=4  rk E(Q) in [0,0], rk E^D(Q) in [2,2], span of known images 3, w=+1
+  D=  2  x(x-27)(x-4): dim Sel2(E/K)=4  rk E(Q) in [1,1], rk E^D(Q) in [1,1], span of known images 3, w=+1
+  D=  2  x(x+25)(x-7): dim Sel2(E/K)=3  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 2, w=-1
+        BSD over K: rank 1, E(K)_tors [2, 2], point halved 1 times, |Sha(E/K)|_an = 1.00000000, v_2 = 0 ; Sel_2 gives dim Sha[2] = 0 OK
+  D=  2  x(x+3)(x+28): dim Sel2(E/K)=3  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 3, w=-1
+        BSD over K: rank 1, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 1.00000000, v_2 = 0 ; Sel_2 gives dim Sha[2] = 0 OK
+  D=  2  x(x+29)(x+25): dim Sel2(E/K)=3  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 3, w=-1
+        BSD over K: rank 1, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 1.00000000, v_2 = 0 ; Sel_2 gives dim Sha[2] = 0 OK
+  D=  2  x(x+17)(x+16): dim Sel2(E/K)=2  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+        BSD over K: rank 0, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 1.00000000, v_2 = 0 ; Sel_2 gives dim Sha[2] = 0 OK
+  D=  2  x(x-2)(x-8): dim Sel2(E/K)=2  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+        BSD over K: rank 0, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 1.00000000, v_2 = 0 ; Sel_2 gives dim Sha[2] = 0 OK
+  D=  2  x(x+29)(x-5): dim Sel2(E/K)=3  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 3, w=-1
+        BSD over K: rank 1, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 1.00000000, v_2 = 0 ; Sel_2 gives dim Sha[2] = 0 OK
+  D=  2  x(x+18)(x-15): dim Sel2(E/K)=4  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+        BSD over K: rank 0, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 4.00000000, v_2 = 2 ; Sel_2 gives dim Sha[2] = 2 OK
+  D=  2  x(x-11)(x-14): dim Sel2(E/K)=3  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 3, w=-1
+        BSD over K: rank 1, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 1.00000000, v_2 = 0 ; Sel_2 gives dim Sha[2] = 0 OK
+  D=  2  x(x-4)(x+4): dim Sel2(E/K)=2  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 1, w=+1
+        BSD over K: rank 0, E(K)_tors [4, 2], point halved 0 times, |Sha(E/K)|_an = 1.00000000, v_2 = 0 ; Sel_2 gives dim Sha[2] = 0 OK
+  D=  2  x(x+16)(x+2): dim Sel2(E/K)=3  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 1, w=-1
+        BSD over K: rank 1, E(K)_tors [4, 2], point halved 1 times, |Sha(E/K)|_an = 1.00000000, v_2 = 0 ; Sel_2 gives dim Sha[2] = 0 OK
+  D=  2  x(x-7)(x+13): dim Sel2(E/K)=3  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 3, w=-1
+        BSD over K: rank 1, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 1.00000000, v_2 = 0 ; Sel_2 gives dim Sha[2] = 0 OK
+  D=  2  x(x-21)(x-25): dim Sel2(E/K)=3  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 2, w=-1
+        BSD over K: rank 1, E(K)_tors [4, 2], point halved 0 times, |Sha(E/K)|_an = 1.00000000, v_2 = 0 ; Sel_2 gives dim Sha[2] = 0 OK
+  D=  2  x(x+30)(x-18): dim Sel2(E/K)=2  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+        BSD over K: rank 0, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 1.00000000, v_2 = 0 ; Sel_2 gives dim Sha[2] = 0 OK
+  D=  2  e=(0, -y + 6, -875*y - 1236): dim Sel2=3 (model 2: 3), P in Sel2: True, w(E/K)=-1
+  D=  2  e=(0, -2*y + 3, -11*y + 11): dim Sel2=4 (model 2: 4), P in Sel2: True, w(E/K)=+1
+  D=  2  e=(0, -2*y + 2, -45*y - 120): dim Sel2=5 (model 2: 5), P in Sel2: True, w(E/K)=-1
+  D=  2  e=(0, 4*y - 6, 95*y - 140): dim Sel2=4 (model 2: 4), P in Sel2: True, w(E/K)=+1
+  D=  2  e=(0, -2*y, -29*y - 42): dim Sel2=4 (model 2: 4), P in Sel2: True, w(E/K)=+1
+  D=  2  e=(0, -2*y + 4, -107*y + 123): dim Sel2=4 (model 2: 4), P in Sel2: True, w(E/K)=+1
+D = 2: {'bc': 20, 'bc_pts': 20, 'bc_par': 20, 'bc_rank_known': 20, 'bc_rank_eq': 19, 'pt': 6, 'pt_in': 6, 'pt_par': 6, 'mi': 6, 'clS': 0, 'bsd': 16, 'bsd_ok': 16, 'bsd_eq': 16}
+  D= 42  x(x-4)(x-16): dim Sel2(E/K)=4  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+        BSD over K: rank 0, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 4.00000000, v_2 = 2 ; Sel_2 gives dim Sha[2] = 2 OK
+  D= 42  x(x+15)(x+20): dim Sel2(E/K)=7  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 3, w=-1
+        BSD over K: rank 1, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 16.00000000, v_2 = 4 ; Sel_2 gives dim Sha[2] = 4 OK
+  D= 42  x(x+1)(x+6): dim Sel2(E/K)=5  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 3, w=-1
+        BSD over K: rank 1, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 4.00000000, v_2 = 2 ; Sel_2 gives dim Sha[2] = 2 OK
+  D= 42  x(x+13)(x-29): dim Sel2(E/K)=4  rk E(Q) in [0,0], rk E^D(Q) in [2,2], span of known images 4, w=+1
+  D= 42  x(x-10)(x-14): dim Sel2(E/K)=5  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 3, w=-1
+        BSD over K: rank 1, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 4.00000000, v_2 = 2 ; Sel_2 gives dim Sha[2] = 2 OK
+  D= 42  x(x-5)(x+16): dim Sel2(E/K)=5  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 3, w=-1
+        BSD over K: rank 1, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 4.00000000, v_2 = 2 ; Sel_2 gives dim Sha[2] = 2 OK
+  D= 42  x(x-13)(x+10): dim Sel2(E/K)=7  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 3, w=-1
+        BSD over K: rank 1, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 16.00000000, v_2 = 4 ; Sel_2 gives dim Sha[2] = 4 OK
+  D= 42  x(x-23)(x-19): dim Sel2(E/K)=6  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+        BSD over K: rank 0, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 16.00000000, v_2 = 4 ; Sel_2 gives dim Sha[2] = 4 OK
+  D= 42  x(x-19)(x+27): dim Sel2(E/K)=6  rk E(Q) in [1,1], rk E^D(Q) in [1,1], span of known images 4, w=+1
+  D= 42  x(x+16)(x-22): dim Sel2(E/K)=3  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 3, w=-1
+        BSD over K: rank 1, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 1.00000000, v_2 = 0 ; Sel_2 gives dim Sha[2] = 0 OK
+  D= 42  x(x+28)(x-21): dim Sel2(E/K)=3  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 3, w=-1
+        BSD over K: rank 1, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 1.00000000, v_2 = 0 ; Sel_2 gives dim Sha[2] = 0 OK
+  D= 42  x(x+10)(x+5): dim Sel2(E/K)=7  rk E(Q) in [1,1], rk E^D(Q) in [2,2], span of known images 5, w=-1
+  D= 42  x(x+13)(x+26): dim Sel2(E/K)=5  rk E(Q) in [1,1], rk E^D(Q) in [2,2], span of known images 5, w=-1
+  D= 42  x(x+17)(x-28): dim Sel2(E/K)=5  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 3, w=-1
+        BSD over K: rank 1, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 4.00000000, v_2 = 2 ; Sel_2 gives dim Sha[2] = 2 OK
+  D= 42  x(x-30)(x-6): dim Sel2(E/K)=6  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+        BSD over K: rank 0, E(K)_tors [2, 2], point halved 0 times, |Sha(E/K)|_an = 16.00000000, v_2 = 4 ; Sel_2 gives dim Sha[2] = 4 OK
+  D= 42  x(x-26)(x-15): dim Sel2(E/K)=5  rk E(Q) in [1,1], rk E^D(Q) in [2,2], span of known images 5, w=-1
+  D= 42  x(x+10)(x+17): dim Sel2(E/K)=4  rk E(Q) in [1,1], rk E^D(Q) in [1,1], span of known images 4, w=+1
+  D= 42  x(x-11)(x-1): dim Sel2(E/K)=6  rk E(Q) in [1,1], rk E^D(Q) in [1,1], span of known images 4, w=+1
+  D= 42  x(x+5)(x-26): dim Sel2(E/K)=6  rk E(Q) in [0,0], rk E^D(Q) in [2,2], span of known images 4, w=+1
+  D= 42  x(x-28)(x-11): dim Sel2(E/K)=4  rk E(Q) in [0,0], rk E^D(Q) in [2,2], span of known images 4, w=+1
+  D= 42  e=(0, 2*y - 3, 6*y - 15): dim Sel2=3 (model 2: 3), P in Sel2: True, w(E/K)=-1
+  D= 42  e=(0, -5*y - 6, 9*y + 246): dim Sel2=4 (model 2: 4), P in Sel2: True, w(E/K)=+1
+  D= 42  e=(0, -3*y - 3, 28*y - 192): dim Sel2=3 (model 2: 3), P in Sel2: True, w(E/K)=-1
+  D= 42  e=(0, y - 3, -36*y - 300): dim Sel2=4 (model 2: 4), P in Sel2: True, w(E/K)=+1
+  D= 42  e=(0, 3*y - 2, 82): dim Sel2=6 (model 2: 6), P in Sel2: True, w(E/K)=+1
+  D= 42  e=(0, y + 5, -42*y - 253): dim Sel2=5 (model 2: 5), P in Sel2: True, w(E/K)=-1
+D = 42: {'bc': 20, 'bc_pts': 20, 'bc_par': 20, 'bc_rank_known': 20, 'bc_rank_eq': 7, 'pt': 6, 'pt_in': 6, 'pt_par': 6, 'mi': 6, 'clS': 0, 'bsd': 11, 'bsd_ok': 11, 'bsd_eq': 11}
+  D=  3  x(x-5)(x+28): dim Sel2(E/K)=4  rk E(Q) in [1,1], rk E^D(Q) in [1,1], span of known images 4, w=+1
+  D=  3  x(x+1)(x+25): dim Sel2(E/K)=2  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 1, w=+1
+  D=  3  x(x+10)(x+14): dim Sel2(E/K)=5  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 3, w=-1
+  D=  3  x(x+10)(x+23): dim Sel2(E/K)=2  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+  D=  3  x(x-19)(x+5): dim Sel2(E/K)=3  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 3, w=-1
+  D=  3  x(x-25)(x-2): dim Sel2(E/K)=3  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 3, w=-1
+  D=  3  x(x-22)(x+30): dim Sel2(E/K)=4  rk E(Q) in [2,2], rk E^D(Q) in [0,0], span of known images 4, w=+1
+  D=  3  x(x-12)(x-25): dim Sel2(E/K)=3  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 3, w=-1
+  D=  3  x(x-4)(x+1): dim Sel2(E/K)=2  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+  D=  3  x(x+4)(x+27): dim Sel2(E/K)=2  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 1, w=+1
+  D=  3  x(x+18)(x-3): dim Sel2(E/K)=3  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 3, w=-1
+  D=  3  x(x+7)(x-9): dim Sel2(E/K)=2  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 1, w=+1
+  D=  3  e=(0, y + 4, -61*y - 102): dim Sel2=4 (model 2: 4), P in Sel2: True, w(E/K)=+1
+  D=  3  e=(0, 6*y + 3, 40*y + 18): dim Sel2=3 (model 2: 3), P in Sel2: True, w(E/K)=-1
+  D=  3  e=(0, -4*y + 4, -19*y - 11): dim Sel2=4 (model 2: 4), P in Sel2: True, w(E/K)=+1
+  D=  3  e=(0, y + 1, 4*y - 14): dim Sel2=3 (model 2: 3), P in Sel2: True, w(E/K)=-1
+  D=  3  e=(0, 2*y + 3, -300*y - 693): dim Sel2=3 (model 2: 3), P in Sel2: True, w(E/K)=-1
+  D=  3  e=(0, 6*y - 1, 144*y - 162): dim Sel2=4 (model 2: 4), P in Sel2: True, w(E/K)=+1
+D = 3: {'bc': 12, 'bc_pts': 12, 'bc_par': 12, 'bc_rank_known': 12, 'bc_rank_eq': 11, 'pt': 6, 'pt_in': 6, 'pt_par': 6, 'mi': 6, 'clS': 0}
+  D=  5  x(x+12)(x-16): dim Sel2(E/K)=2  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+  D=  5  x(x+11)(x-23): dim Sel2(E/K)=3  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 3, w=-1
+  D=  5  x(x-12)(x-1): dim Sel2(E/K)=3  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 2, w=-1
+  D=  5  x(x-25)(x+21): dim Sel2(E/K)=5  rk E(Q) in [2,2], rk E^D(Q) in [1,1], span of known images 4, w=-1
+  D=  5  x(x+2)(x-4): dim Sel2(E/K)=3  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 3, w=-1
+  D=  5  x(x+9)(x-5): dim Sel2(E/K)=4  rk E(Q) in [1,1], rk E^D(Q) in [1,1], span of known images 3, w=+1
+  D=  5  x(x-18)(x-4): dim Sel2(E/K)=4  rk E(Q) in [1,1], rk E^D(Q) in [1,1], span of known images 4, w=+1
+  D=  5  x(x+6)(x+1): dim Sel2(E/K)=3  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 2, w=-1
+  D=  5  x(x-29)(x+10): dim Sel2(E/K)=2  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+  D=  5  x(x-25)(x+18): dim Sel2(E/K)=3  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 3, w=-1
+  D=  5  x(x-14)(x+15): dim Sel2(E/K)=2  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+  D=  5  x(x-6)(x+6): dim Sel2(E/K)=4  rk E(Q) in [1,1], rk E^D(Q) in [1,1], span of known images 4, w=+1
+  D=  5  e=(0, y + 2, -592*y - 1320): dim Sel2=5 (model 2: 5), P in Sel2: True, w(E/K)=-1
+  D=  5  e=(0, 4*y, -67*y - 133): dim Sel2=4 (model 2: 4), P in Sel2: True, w(E/K)=+1
+  D=  5  e=(0, 4*y - 1, 144*y + 36): dim Sel2=3 (model 2: 3), P in Sel2: True, w(E/K)=-1
+  D=  5  e=(0, -5*y, 320*y - 720): dim Sel2=3 (model 2: 3), P in Sel2: True, w(E/K)=-1
+  D=  5  e=(0, 3, 112*y - 281): dim Sel2=4 (model 2: 4), P in Sel2: True, w(E/K)=+1
+  D=  5  e=(0, 6*y - 6, -16*y + 46): dim Sel2=5 (model 2: 5), P in Sel2: True, w(E/K)=-1
+D = 5: {'bc': 12, 'bc_pts': 12, 'bc_par': 12, 'bc_rank_known': 12, 'bc_rank_eq': 12, 'pt': 6, 'pt_in': 6, 'pt_par': 6, 'mi': 6, 'clS': 0}
+  D= 17  x(x+20)(x+26): dim Sel2(E/K)=2  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+  D= 17  x(x+2)(x-30): dim Sel2(E/K)=4  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+  D= 17  x(x+8)(x-7): dim Sel2(E/K)=3  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 3, w=-1
+  D= 17  x(x+11)(x-10): dim Sel2(E/K)=4  rk E(Q) in [0,0], rk E^D(Q) in [2,2], span of known images 4, w=+1
+  D= 17  x(x+3)(x-14): dim Sel2(E/K)=4  rk E(Q) in [1,1], rk E^D(Q) in [1,1], span of known images 3, w=+1
+  D= 17  x(x+14)(x+1): dim Sel2(E/K)=3  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 2, w=-1
+  D= 17  x(x-24)(x+11): dim Sel2(E/K)=4  rk E(Q) in [1,1], rk E^D(Q) in [1,1], span of known images 4, w=+1
+  D= 17  x(x+18)(x+6): dim Sel2(E/K)=2  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+  D= 17  x(x+24)(x+15): dim Sel2(E/K)=3  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 3, w=-1
+  D= 17  x(x+6)(x-6): dim Sel2(E/K)=4  rk E(Q) in [1,1], rk E^D(Q) in [1,1], span of known images 3, w=+1
+  D= 17  x(x+8)(x-6): dim Sel2(E/K)=4  rk E(Q) in [1,1], rk E^D(Q) in [1,1], span of known images 3, w=+1
+  D= 17  x(x+12)(x-14): dim Sel2(E/K)=4  rk E(Q) in [1,1], rk E^D(Q) in [1,1], span of known images 3, w=+1
+  D= 17  e=(0, 2*y - 1, -54*y - 162): dim Sel2=5 (model 2: 5), P in Sel2: True, w(E/K)=-1
+  D= 17  e=(0, -y + 4, -51*y - 138): dim Sel2=5 (model 2: 5), P in Sel2: True, w(E/K)=-1
+  D= 17  e=(0, -4*y - 4, 30*y + 218): dim Sel2=4 (model 2: 4), P in Sel2: True, w(E/K)=+1
+  D= 17  e=(0, y - 5, 25*y - 345): dim Sel2=4 (model 2: 4), P in Sel2: True, w(E/K)=+1
+  D= 17  e=(0, -4*y + 3, 190*y + 702): dim Sel2=3 (model 2: 3), P in Sel2: True, w(E/K)=-1
+  D= 17  e=(0, -2*y + 4, -69*y + 289): dim Sel2=4 (model 2: 4), P in Sel2: True, w(E/K)=+1
+D = 17: {'bc': 12, 'bc_pts': 12, 'bc_par': 12, 'bc_rank_known': 12, 'bc_rank_eq': 11, 'pt': 6, 'pt_in': 6, 'pt_par': 6, 'mi': 6, 'clS': 0}
+  D= 34  x(x+26)(x+25): dim Sel2(E/K)=3  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 3, w=-1
+  D= 34  x(x-23)(x+25): dim Sel2(E/K)=5  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 3, w=-1
+  D= 34  x(x+25)(x+3): dim Sel2(E/K)=2  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+  D= 34  x(x+24)(x-17): dim Sel2(E/K)=4  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+  D= 34  x(x-17)(x+7): dim Sel2(E/K)=4  rk E(Q) in [1,1], rk E^D(Q) in [1,1], span of known images 3, w=+1
+  D= 34  x(x-5)(x+27): dim Sel2(E/K)=2  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+  D= 34  x(x-7)(x-5): dim Sel2(E/K)=3  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 3, w=-1
+  D= 34  x(x-5)(x+9): dim Sel2(E/K)=3  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 3, w=-1
+  D= 34  x(x-12)(x+23): dim Sel2(E/K)=5  rk E(Q) in [1,1], rk E^D(Q) in [2,2], span of known images 5, w=-1
+  D= 34  x(x+4)(x+8): dim Sel2(E/K)=4  rk E(Q) in [0,0], rk E^D(Q) in [2,2], span of known images 3, w=+1
+  D= 34  x(x-25)(x-12): dim Sel2(E/K)=4  rk E(Q) in [0,0], rk E^D(Q) in [2,2], span of known images 4, w=+1
+  D= 34  x(x-30)(x-18): dim Sel2(E/K)=4  rk E(Q) in [1,1], rk E^D(Q) in [1,1], span of known images 3, w=+1
+  D= 34  e=(0, -3, -1260*y - 7923): dim Sel2=6 (model 2: 6), P in Sel2: True, w(E/K)=+1
+  D= 34  e=(0, -4*y - 2, 13*y + 72): dim Sel2=3 (model 2: 3), P in Sel2: True, w(E/K)=-1
+  D= 34  e=(0, y + 3, 23*y - 413): dim Sel2=5 (model 2: 5), P in Sel2: True, w(E/K)=-1
+  D= 34  e=(0, -3*y - 5, 12*y): dim Sel2=4 (model 2: 4), P in Sel2: True, w(E/K)=+1
+  D= 34  e=(0, y - 4, 3*y - 68): dim Sel2=5 (model 2: 5), P in Sel2: True, w(E/K)=-1
+  D= 34  e=(0, 3*y - 3, 69*y + 957): dim Sel2=3 (model 2: 3), P in Sel2: True, w(E/K)=-1
+D = 34: {'bc': 12, 'bc_pts': 12, 'bc_par': 12, 'bc_rank_known': 12, 'bc_rank_eq': 10, 'pt': 6, 'pt_in': 6, 'pt_par': 6, 'mi': 6, 'clS': 1}
+  D= -1  x(x+22)(x-24): dim Sel2(E/K)=4  rk E(Q) in [1,1], rk E^D(Q) in [1,1], span of known images 4, w=+1
+  D= -1  x(x+26)(x+2): dim Sel2(E/K)=4  rk E(Q) in [1,1], rk E^D(Q) in [1,1], span of known images 3, w=+1
+  D= -1  x(x+19)(x-27): dim Sel2(E/K)=3  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 3, w=-1
+  D= -1  x(x-15)(x+2): dim Sel2(E/K)=3  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 2, w=-1
+  D= -1  x(x+25)(x-21): dim Sel2(E/K)=4  rk E(Q) in [0,0], rk E^D(Q) in [2,2], span of known images 4, w=+1
+  D= -1  x(x-13)(x-24): dim Sel2(E/K)=4  rk E(Q) in [1,1], rk E^D(Q) in [1,1], span of known images 3, w=+1
+  D= -1  x(x+10)(x-12): dim Sel2(E/K)=4  rk E(Q) in [0,0], rk E^D(Q) in [2,2], span of known images 4, w=+1
+  D= -1  x(x+8)(x-15): dim Sel2(E/K)=3  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 3, w=-1
+  D= -1  x(x+26)(x-5): dim Sel2(E/K)=2  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+  D= -1  x(x-4)(x+12): dim Sel2(E/K)=2  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 1, w=+1
+  D= -1  x(x-27)(x+11): dim Sel2(E/K)=3  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 3, w=-1
+  D= -1  x(x-24)(x+20): dim Sel2(E/K)=2  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+  D= -1  e=(0, 4*y + 5, 10): dim Sel2=4 (model 2: 4), P in Sel2: True, w(E/K)=+1
+  D= -1  e=(0, -4*y + 6, 113*y - 61): dim Sel2=5 (model 2: 5), P in Sel2: True, w(E/K)=-1
+  D= -1  e=(0, y - 1, -36*y - 50): dim Sel2=3 (model 2: 3), P in Sel2: True, w(E/K)=-1
+  D= -1  e=(0, 5*y, 89*y + 208): dim Sel2=3 (model 2: 3), P in Sel2: True, w(E/K)=-1
+  D= -1  e=(0, -4*y - 5, 63*y - 84): dim Sel2=4 (model 2: 4), P in Sel2: True, w(E/K)=+1
+  D= -1  e=(0, -4*y - 1, -62*y + 276): dim Sel2=4 (model 2: 4), P in Sel2: True, w(E/K)=+1
+D = -1: {'bc': 12, 'bc_pts': 12, 'bc_par': 12, 'bc_rank_known': 12, 'bc_rank_eq': 12, 'pt': 6, 'pt_in': 6, 'pt_par': 6, 'mi': 6, 'clS': 0}
+  D=-14  x(x+22)(x+3): dim Sel2(E/K)=5  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 3, w=-1
+  D=-14  x(x-2)(x-28): dim Sel2(E/K)=3  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 3, w=-1
+  D=-14  x(x-25)(x+27): dim Sel2(E/K)=4  rk E(Q) in [1,1], rk E^D(Q) in [1,1], span of known images 4, w=+1
+  D=-14  x(x-23)(x+23): dim Sel2(E/K)=5  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 3, w=-1
+  D=-14  x(x-3)(x+21): dim Sel2(E/K)=3  rk E(Q) in [1,1], rk E^D(Q) in [0,0], span of known images 3, w=-1
+  D=-14  x(x+11)(x+20): dim Sel2(E/K)=5  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 3, w=-1
+  D=-14  x(x+20)(x+10): dim Sel2(E/K)=4  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+  D=-14  x(x-29)(x-15): dim Sel2(E/K)=3  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 3, w=-1
+  D=-14  x(x+16)(x+8): dim Sel2(E/K)=3  rk E(Q) in [0,0], rk E^D(Q) in [1,1], span of known images 3, w=-1
+  D=-14  x(x-3)(x-27): dim Sel2(E/K)=4  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+  D=-14  x(x+12)(x-24): dim Sel2(E/K)=4  rk E(Q) in [1,1], rk E^D(Q) in [1,1], span of known images 4, w=+1
+  D=-14  x(x+25)(x+14): dim Sel2(E/K)=4  rk E(Q) in [0,0], rk E^D(Q) in [0,0], span of known images 2, w=+1
+  D=-14  e=(0, -2*y + 2, 42*y + 318): dim Sel2=4 (model 2: 4), P in Sel2: True, w(E/K)=+1
+  D=-14  e=(0, -3*y + 1, -36): dim Sel2=5 (model 2: 5), P in Sel2: True, w(E/K)=-1
+  D=-14  e=(0, 3*y - 1, 9*y + 251): dim Sel2=4 (model 2: 4), P in Sel2: True, w(E/K)=+1
+  D=-14  e=(0, -1, 10*y + 349): dim Sel2=3 (model 2: 3), P in Sel2: True, w(E/K)=-1
+  D=-14  e=(0, -5*y - 4, 49*y - 355): dim Sel2=3 (model 2: 3), P in Sel2: True, w(E/K)=-1
+  D=-14  e=(0, -y - 3, -82*y + 267): dim Sel2=6 (model 2: 6), P in Sel2: True, w(E/K)=+1
+D = -14: {'bc': 12, 'bc_pts': 12, 'bc_par': 12, 'bc_rank_known': 12, 'bc_rank_eq': 6, 'pt': 6, 'pt_in': 6, 'pt_par': 6, 'mi': 6, 'clS': 2}
+
+SUMMARY
+Q(sqrt   2): 20 base changes (known points in Sel 20, parity 20, ranks pinned 20 of which dim-2 = rk sum 19); 6 constructed (P in Sel 6, parity 6, model-invariant 6); K(S,2) with class element in 0
+      BSD over K (analytic rank <= 1): 16 curves, v_2|Sha|_an >= dim Sha[2] (and even) in 16, equality in 16
+Q(sqrt  42): 20 base changes (known points in Sel 20, parity 20, ranks pinned 20 of which dim-2 = rk sum 7); 6 constructed (P in Sel 6, parity 6, model-invariant 6); K(S,2) with class element in 0
+      BSD over K (analytic rank <= 1): 11 curves, v_2|Sha|_an >= dim Sha[2] (and even) in 11, equality in 11
+Q(sqrt   3): 12 base changes (known points in Sel 12, parity 12, ranks pinned 12 of which dim-2 = rk sum 11); 6 constructed (P in Sel 6, parity 6, model-invariant 6); K(S,2) with class element in 0
+Q(sqrt   5): 12 base changes (known points in Sel 12, parity 12, ranks pinned 12 of which dim-2 = rk sum 12); 6 constructed (P in Sel 6, parity 6, model-invariant 6); K(S,2) with class element in 0
+Q(sqrt  17): 12 base changes (known points in Sel 12, parity 12, ranks pinned 12 of which dim-2 = rk sum 11); 6 constructed (P in Sel 6, parity 6, model-invariant 6); K(S,2) with class element in 0
+Q(sqrt  34): 12 base changes (known points in Sel 12, parity 12, ranks pinned 12 of which dim-2 = rk sum 10); 6 constructed (P in Sel 6, parity 6, model-invariant 6); K(S,2) with class element in 1
+Q(sqrt  -1): 12 base changes (known points in Sel 12, parity 12, ranks pinned 12 of which dim-2 = rk sum 12); 6 constructed (P in Sel 6, parity 6, model-invariant 6); K(S,2) with class element in 0
+Q(sqrt -14): 12 base changes (known points in Sel 12, parity 12, ranks pinned 12 of which dim-2 = rk sum 6); 6 constructed (P in Sel 6, parity 6, model-invariant 6); K(S,2) with class element in 2
+failures: 0
+
+real	0m5.712s
+user	0m5.612s
+sys	0m0.060s
