@@ -1,0 +1,95 @@
+SECTION 1. THE OPERATOR
+
+P_k(x,y) = (1+x)(1+y)(x+y) − kxy
+C_k : [2−k, −3, −2, 3, −1], Δ(C_k) = k³(k+1)²(k−8), monodromy Γ₁(6)
+singular fibres: k = −1 (I₂), 0 (I₃), 8 (I₁), ∞ (I₆)
+s(k) = (k+1, −k); 2s = (1,0) of order 3; 3s = (0,1) of order 2 ⟹ s of exact order 6 at every smooth fibre
+3-isogeny C₁ → C₇: φ(x) = x(x−2)²/(x−1)², real degree 3
+split-at-7 (7-integral k): Δ ≡ 0 (mod 7) only at k ≡ 0,1,6 (mod 7); c₆ ≡ 6 (mod 7) at all three residues ⟹ −c₆ a square ⟹ every bad fibre at 7 splits
+
+SECTION 2. THE WEIGHT LADDER
+
+weight 1 — response.
+4π²·DOS(A) = ω₁(C_{A+2}) for −2 < A < 6 (algebraic core kernel-checked; coarea is analysis)
+slice correction (−3 < A < −2, Δ > 0): 4π²·DOS(A) = 2·(bounded-oval period) = 2∫₀^{r₂} ds/√P(s), P(s) = 4s³ + (A²−12)s² + 4(A+3)s
+ρ_A(−1) = 3·ρ_A(5) exactly; in literal per-E energy ρ_E(√2)/ρ_E(2√2) = 3/2
+
+the seven rows (4π²·DOS = ω₁, torsion Z/6, rank 0, L/ω₁ = Πc_p/36):
+k=1, cond 14, Δ=−28, ω₁ = 5.9440258682006497025087150302110277957, L/ω₁ = 1/18, Πc = 2
+k=2, cond 36, Δ=−432, ω₁ = 4.2065463159763627835250572371508824064, 1/6, 6
+k=3, cond 30, Δ=−2160, ω₁ = 3.3519482592414964494482281339442434877, 1/6, 6
+k=4, cond 20, Δ=−6400, ω₁ = 2.8243751419591137994837895490434281234, 1/6, 6
+k=5, cond 90, Δ=−13500, ω₁ = 2.4599353711739409903500357625799684210, 1/3, 12
+k=6, cond 84, Δ=−21168, ω₁ = 2.1903171091656005322743142679265687589, 1/2, 18
+k=7, cond 14, Δ=−21952, ω₁ = 1.9813419560668832341695716767370092652, 1/6, 6
+
+charge column (pocket filling), dN/dk = DOS to 1e−26 on every row, N(1) = N(7)/2 to 80 digits:
+N(1) = 0.47600350488564895603 · N(2) = 0.60136717579435815500 · N(3) = 0.69609664337034701201 · N(4) = 0.77386238194032493673 · N(5) = 0.84053610876397349780 · N(6) = 0.89927620250526904765 · N(7) = 0.95200700977129791206
+N(9/2) = 0.80834899697174761169 · N(13/3) = 0.79712801783277586794 · N(63/10) = 0.91565909817784614515 · N(7/5) = 0.53144505445467062259
+
+weight 0 — the gap.
+sinh²m(k) = −1 − k on [−4, −1]
+geometric-fibre theorem: at the singular fibres |1+x+y|² = 0,1,9; the shifted triple μ², 1+μ², 9+μ² is a geometric progression iff (1+μ²)² = μ²(9+μ²) ⟺ 7μ² = 1 ⟺ μ² = 1/7, unique. Egg k = −8/7, near-node E² = 1/7 : 8/7 : 64/7 = 1 : 8 : 64. Independent modular check U(τ₁₄) = −1/63.
+
+weight 2 — free energy. L′(14a1,0) = 0.22748122301235110789
+m(P₁) = L′ · m(P₇) = 6L′ = 1.364887338074106647 · m(P₋₈) = 10L′ · m(P₈) = 5L′(χ₋₃,−1) = 1.6153297360972525705 · m(P₇) − m(P₈) = −0.2504423980231459
+egg tempered: m₀ = 0.779174649023656644292572434390572
+second doors (unused when named, each an exact multiple of its own curve's L′):
+k = −7 ↦ 630a1 (Δ = 2²·3³·5·7³, split I₃ at 7): m(P₋₇) = 2.163020518434534504681833340403 = L′(630a1,0)/6
+k = 49 ↦ 2870c1 (Δ = 2²·5⁴·7⁶·41, split I₆ at 7): m(P₄₉) = 3.848746034422816712010606621727 = L′(2870c1,0)/12
+δ₇ = 0 at both doors (the x,y divisors cancel on every component class); the egg's δ₇ = ±1/36 remains the only obstruction at 7 in the sweep
+
+weight 3 — ambient, marked classical: V = 56^{3/2}ζ_K(2)/(4π²) = 20.351340750073476 (Bianchi)
+
+SECTION 3. THE WALLS, SPOKEN BY FIELDS
+
+b = ln(1+√2), 2c = ln(8+3√7), 2a = ln(15+4√14)
+Lindemann block: no |G_p| = q·wall possible; at N = 14 the 2-adic toric period is rational in Z[1/2] on all 8192 cells (observer cell = 1) ⟹ no wall equality there either
+surviving invariant, classical: wall = τ(χ_D)·L(1,χ_D)/2h, so b = τ(χ₈)L(1,χ₈)/2, 2c = τ(χ₂₈)L(1,χ₂₈)/2, 2a = τ(χ₅₆)L(1,χ₅₈)/2, h = 1 all three, 77 digits
+the observer's field hears exactly one wall: L(1,χ₈) = b/√2 through the genus character (8, −7) of Cl(−56) = Z/4; 2c and 2a are not attached to −56 at all (−56 = 8·(−7) is its only splitting into fundamental discriminants)
+
+SECTION 4. THE FRICKE OBSERVER LAW
+
+Ψ(τ) = Σ_{n≥1} (a_n/n) e^{2πinτ} unreduced; Ψ(w_Nτ) = −εΨ(τ) + L(E,1); at F = i/√N, (1+ε)Ψ(F) = L(E,1)
+root +1: P = exp_E(L(E,1)/2), λ = L(E,1)/ω₁ = A/o in lowest terms
+ord P = o if A even, 2o if A odd; P = O ⟺ λ ∈ 2Z
+verification: 582/582 squarefree optimal curves N ≤ 1000, root +1 (367 of order 2o, 43 of order o, 172 zero); 223 101 curves, no exception
+14a1: λ = 1/6 → ord 12 · 11a1: 1/5 → 10 · 37b1: 2/3 → 3 · 58b1: 2/5 → 5 · 26b1: 1/7 → 14 · 130c1: λ = 4 → P = O, winding 2
+root −1: Ψ = c₁ω₁ + c₂ω₂; ν = 0 (c ∉ Q²) infinite; ν = 1 (c ∈ Q²∖Z²) torsion of order lcm(denominators); ν = 2 (c ∈ Z²) exact zero, winding k = c
+three known exact zeros: 5538p1, 1600b1, 26202h1, all winding 1
+the twins prove fate is relational: t = 0.21381667323970824973… appears on both 1600b1 and 1600d1; one orientation dead, one alive, same curve over Q(i), same L-data
+
+SECTION 5. THE LOCAL–GLOBAL ENGINE
+
+ĥ(e_αP) = C_N · F(α) · Σ_{χ∈α} L^{(c)}(E/K, χ, 1)
+C_N = √|D| / (4·area·h²), area = |Im(ω̄₁ω₂)|, u = 1; fixed by classical Gross–Zagier at 1600 (−31, −39), 2496 (−23, −95), 3520 (−79), 4032 (−47, −143), 36288 (−47) to 40–60 digits
+F(α) = ∏_{p|c} κ_p · ∏_{p|N} ρ_p, c the order conductor, −4N = d_K·c²
+κ_p = I_p²/p^n, I_p = [O_{K,p}^× : O_{c,p}^×] = p^{n−1}(p − (d_K/p)), n = v_p(c) ⟹ κ_p = p^{n−2}(p − (d_K/p))²
+ρ_p = J_p · L(1,η_{K,p})/L(1,η_{K′,p}), J_p = exact finite sum over the local torus of the newvector matrix coefficients
+J_p tables (all exact):
+ 2 ramified wild, n = 3 (1600): κ₂ = 8; even j one character with J₂ = 2, odd j eight characters with J₂ = 1/4
+ 2 split, n = 4 (3520, 2496, 4032, 36288): κ₂ = 4; J₂ = 2 at the even live orientation, 1/4 at odd j
+ 5 split, n = 1, conductor 25 (1600): κ₅ = 16/5; j ≡ 0 (mod 5): J₅ = 1 on 5-unramified χ, 0 on ramified; j ≢ 0: J₅ = 1/16 unramified, 5/16 ramified
+ 3 inert, n = 1, π₃ = St ⊗ ξ (4032): κ₃ = 16/3
+ 3 inert, n = 2 (36288): κ₃ = (3+1)² = 16; T = (O_K/9)^×/(Z/9)^× cyclic of order 12; four types A3, A6, B3, B6 (principal series and depth-one supercuspidal); Σ_a J₃(a,j) = 1 by Parseval (normalization, not a law)
+sign rule: ε(χ) = −∏_p ε_p(χ_p), ε_p = +1 exactly on the union of the J_p supports (Tunnell–Saito dichotomy); reproduces the non-coset 6-of-16 at 1600 and the tables at 3520, 2496, 4032, 36288
+convention: the engine's L′ is the incomplete L^{(c)} (Euler factors at p | c removed); on a = 4,8 cells the complete L′ is exactly 3/4 of it; confirmed by heights at 36288 to 35–39 digits, all six cells
+fate: alive ⟺ F(α) ≠ 0 ∧ ε(α) = −1 ∧ Σ L^{(c)} ≠ 0
+degeneracy: exact zero ⟺ winding vector w(α) = Ω⁻¹·R(α) ∈ Λ; nonzero torsion ⟺ w ∈ (1/m)Λ, m > 1; every dead cell at all five levels has w ∈ Λ; no torsion cell met; the additive ℓ+a rule stays discarded (it fails at 1600b1 τ₀: ℓ = 1, a = 1, exact zero)
+validated: 1600 (800 cells, 40 orientations, both twins), 2496 (256 cells, odd-j correction), 3520 (64 cells, live heights 5.448438529284807545767792607522, κ = 4, 37 digits), 4032 (960 cells predicted first, 14 heights, κ₃ρ₃ = (16/3)·J₃/2 ∈ {16/3, 8/3}), 36288 (5760 cells, 80 signs, 16 absolute heights to 32–33 digits, 128 live per twin)
+the named local death: 1600b1 τ₀ carries (40,−40): T₂ = 1, ε = −1, L′ = 3.7608153040390153307 ≠ 0, T₅ = 0 — the only cell where a 5-adic kill is decisive; the twin 1600d1 τ₀ carries (8,−8), unramified at 5, and lives
+
+SECTION 6. THE BOUNDARY — NAMED, NOT HIDDEN
+
+the one place the engine is not local: global zeros of odd order ≥ 3.
+5538p1 (N = 2·3·13·71, squarefree): one survivor orbit, order 8, L′ = 0 triple zeros, L‴ ≈ 720
+26202h1 (N = 2·3·11·397, squarefree): one survivor orbit, order 16, all eight L′ = 0, exactly order 3, L‴ = 831.0597, 1239.0351, 1211.8624, 1556.4979
+4368j1 (non-squarefree): triple L-zero at [−7,156], L‴ = 560.13, identical local data to the live twin 4368k1
+17850cb1 (non-squarefree, w = 3): genus channel (−51,56) with L-orders 2+1
+both squarefree deaths sit in one cell: shape 2·3·p·q, signs a = +,+,-,- at 2,3,p,q, one Galois survivor orbit — but the shape alone is not a cause: 8953 curves of that shape above 500000 keep the observer alive; no third squarefree death below 500000
+the 156 zeros below 50000: 40 local, 75 global, 31 open at last count; gluing lemma (A30): no split place in N·f and no extra unit ⟹ every death GLOBAL, depth irrelevant; the two exits are a split place and an extra unit
+J_p at inert p > 3 with n = 2: not derived (p = 5, torus of order 30); types A3, A6, B6 computed locally, not run at any global level
+Pic(O_c) orientation action: at orbit 611 of 36288g1 the class shift is not the Galois action — it moves embeddings at p | (c,N); this is the mechanism candidate behind per-orientation death and twin transport
+t = 0.21381667323970824973… at 1600: no relation to any catalog number (lirec engine, 0 null hits in 94 345 runs); still unexplained
+A/B, N(7), m(D), m(E): m(E) = log(139 + 15√85) exact; m(D) = logs + G_D/2π + two elliptic-log×log terms at points over Q(√51), Q(√141); A/B and t still dark
+
