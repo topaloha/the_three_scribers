@@ -1,0 +1,394 @@
+ENGINE E1.6 · Theory of Distinction · built from SKELETON σ2.6u · 2026-12-19
+
+HEEGNER CELLS, SHIMURA CURVES AND THE LOCAL–GLOBAL HEIGHT FORMULA
+The engine of the Theory of Distinction: a structured summary of SKELETON σ2.6u
+
+ABSTRACT
+This file collects the results of SKELETON σ2.6u on the pencil P_k(x,y) = (1+x)(1+y)(x+y) − kxy, its fibre 14a1, and the arithmetic of Heegner points attached to orbits of ring-class characters ("cells"). Sections 1–3 treat the pencil: monodromy, periods, Mahler measures, and the regulators of Q(√2), Q(√7), Q(√14). Sections 4–6 treat the Fricke point φ(i/√N) and its extension to a family of Shimura curves X^Σ: a local–global height formula ĥ(e_αP) = C_N·F(α)·ΣL′ with an explicit finite local factor F, a criterion for the fate of a cell that uses no L-value, and the identification of the multipliers n with coefficients of weight-3/2 forms in Kohnen's plus space. Section 7 classifies cells in a table, Section 8 states structural conjectures, Section 9 lists errata to an earlier summary, and Section 10 isolates the four statements K1–K4 on which the classification rests. The file contains no claim that is not in SKELETON; it collects, labels and cross-references.
+
+CONVENTIONS
+ Sources. ⟨A38 §2⟩ = SKELETON block and part · ▸name = entry of CHECKS.py (run: python3 CHECKS.py <name> | index) · Vn = section n of VAULT.txt. Claims are stated in SKELETON.txt, data are stored in VAULT.txt, scripts in CHECKS.py.
+ Status labels (exactly one per line that states a result):
+  [PROVED]    a proof is written in this file or in the SKELETON block named; it may rely on the cited theorems of §0.4
+  [COMPUTED]  digits or counts produced by a script; the ▸ entry reproduces them
+  [CITED]     a theorem of the literature, used as stated and not re-derived here
+  [OPEN]      an open problem; the expected answer is stated, with the cheapest test that would decide it
+  A line without a label is notation or a definition.
+ Strength of an expectation inside [OPEN]: "conjecture" = the stated answer is considered likely · "expected" = the stated answer is favoured, with weaker support · "undecided" = no preference · "question … expected answer: no" = the stated possibility is considered unlikely.
+ Terminology. A cell is a triple (curve, orientation, Galois orbit α of ring-class characters). A cell is alive if its Heegner point has infinite order and dead otherwise. The observer is the Fricke point φ(i/√N) and, more generally, the Heegner point of a cell. ⌂14 ("the room") denotes the level-14 configuration: 14a1 = the fibre k = 7 of the pencil, K = Q(√−14), Cl(−56) = Z/4. "The egg" is the fibre k = −8/7 (14a2, μ² = 1/7). "The earlier summary" is the text from which E1.0 was assembled; its discrepancies with the files are listed in §9.
+ Version rule. The version is on line 1; the file name does not change; the change log is at the end.
+
+CONTENTS
+ §0 Summary of results · §1 The operator · §2 The weight ladder · §3 Regulators and fields · §4 The Fricke observer law · §5 The local–global engine · §6 Results and open problems at the boundary · §7 Classification of cells · §8 Structural conjectures · §9 Errata to the earlier summary · §10 Core statements (K1–K4) · References · Change log
+
+
+━━ §0 · SUMMARY OF RESULTS ━━
+
+0.1 New results (to the author's knowledge)
+A statement or constant is listed here if it was first written in SKELETON. Literature check of 2026-12-19: web search and the texts listed in 0.2. Each item states which part is already in the literature, and points to its SKELETON block and CHECKS entry.
+
+Constants (each exact, tested with 0 misfits, normalization stated)
+ O1 (root −1, the Kohnen curve). For E of squarefree N, put P_E = {q | N : a_q = +1}. The Kohnen plus form c_E of level 4N is the Heegner series of the Shimura curve X^{P_E}, with ρ/c_E² = 4·∏_{q∈P}c_q·∏_{q∉P}c_q²/|E(Q)_tors|² (c_E primitive; X₀(N) exactly when P_E = ∅). Verified at 369 discriminants at 6 two-prime curves and 1417 cells at 38 three-prime curves, 0 misfits (35 of 38 on the Tamagawa term; the other 3 are N13: a factor 2, never more)   ⟨A43 §14, §15⟩ ▸kohnen_curve, n11_hodge. Literature: Waldspurger's packet and Yuan–Zhang–Zhang 2009 give the shape; the constant with Πc_q and |tors|² was not found in the texts consulted.
+ O2 (root +1). ρ₊/(Πv·m_D²) = 2/|E(Q)_tors|² against Gross's integral Brandt series m_D, 17 of 17 prime levels to 353; the primitive Kohnen form differs by content(m)², which equals 2 only at 37 (two ideal classes of one type)   ⟨A43 §15, §16⟩ ▸brandt_x210. Literature: Gross 1987 has the formula with its own constant; the BSD-normalized form and the content rule for colliding types were not found in the texts consulted.
+ O3 (index of the other curves). X^Σ carries the packet member S = Σ Δ P_E (symmetric difference), odd under w_q for q ∈ S, so no scalar form of level 4N holds it; this explains why the X^{91} numbers of 91a1 are not at level 364   ⟨A43 §14⟩ ▸kohnen_curve. Literature: the packet is Waldspurger's; the explicit index and the w_q-oddness argument are not in Beneish–Darmon–Gehrmann–Roset (arXiv 2403.18688, checked 2026-12-19), which states no sign criterion and no constant.
+ O4 (GKZ constant on X₀(N)). P_D = λ·u_D·2^{μ(D)}·c(|D|)·G, μ = #{q | (N, D)}; the factor 2^μ/|A| = 2 comes from genus theory; |λ| = 1, ½, ¼ (¼ only at curves with 2-torsion)   ⟨A43 §13⟩ ▸gkz. Literature: the theorem is Gross–Kohnen–Zagier 1987; summing over all classes instead of a fixed r mod 2N is a choice of normalization.
+ O5 (height rule on X^Σ). n²·ĥ(G) = C_N·L′/∏_{q∈Σ}v_q(Δ) at 1940 of 1940 live genus cells with N ≤ 1000; with Tamagawa numbers in place of v_q the rule fails 304 times. The same n are obtained by constructions that use no L-value: 91a1, 203b1 (n = 4), 210d1 (n = 8, |Σ| = 4)   ⟨A43 §11, §12, §16⟩ ▸shimura_sigma, shimura_mumford, brandt_x210. Literature: the rule is the composition of Cai–Shu–Tian with Ribet–Takahashi; the constructions and the comparison v_q versus c_q are new.
+ O6 (engine constant and local table). C_N = √|D|/(4·area·h²) and the local table F = ∏κ_p·∏ρ_p with κ_p = p^{n−2}(p − (d_K/p))², the J_p tables (2 wild n = 3, 2 split n = 4, 3 inert n = 1, 2, 5 split cond 25), the imprimitive Hecke factor H_p, B_q ∈ {0, 2}, and the incomplete-L convention (complete = ¾ at a = 4, 8)   ⟨A35–A38, A43 §4–§9⟩ ▸kappa_local, jp_local, lc_height, imprimitive. Literature: each piece is a case of the local integrals of Yuan–Zhang–Zhang and Tian–Yuan–Zhang; the tables at these conductors, checked by heights to 30–118 digits, are new.
+
+Laws and certificates
+ O7 (K1, one curve per cell at every squarefree N). |Σ_fin(χ)| ≡ #{q : a_q = +1} (mod 2), so the odd-|Σ| row is empty   ⟨A43 §13⟩. Literature: a five-line consequence of ∏𝔮 = (√−N) and Saito–Tunnell; new only as a formulation.
+ O8 (fate without L′). Life is decided by the Heegner cell with no conjecture; death is certified by Mordell–Weil (rank^χ ≥ 2 by points) together with Kolyvagin and Bertolini–Darmon; blind test on 24 curves, 274 cells   ⟨A43 §3, §5⟩ ▸engine_blind. Literature: the ingredients are standard. The certified deaths 5538p1 (six points over M₄, Reg 66489.68) and 26202h1 (12 points over M₈, Reg 611957329178.14) are the first two squarefree root −1 Fricke points proved dead.
+ O9 (Fricke observer law). Root +1 ⟹ P = exp_E(L(E,1)/2), with ord P determined by λ = L(E,1)/ω₁ (582/582); root −1 ⟹ P may be torsion (184 of 110543 curves to 50000, only at 6 | N, 4 | N, 9 | N); integer windings 0, 1, 2, 3, 5, 7   ⟨A24, A26, A27⟩ ▸mirror_lockA, winding_census. Literature: the w_N identity is Birch's; the order rule and the census are new.
+ O10 (the egg and its symbol). μ² = 1/7 is the unique geometric fibre; 3m(T) = 6L′ + 2m₀; L′ = (5A − 4B)/12, m₀ = A + B; δ₇ = ±1/36 is the only obstruction at 7   ⟨L1, L9, L10⟩ ▸pencil_v2, proof_check, delta. Literature: the Γ₁(6) family is due to Beauville, Boyd and Mellit; these identities were not found in Boyd, Mellit, or Brunault–de Jeu–Liu–Rodriguez Villegas.
+ O11 (second doors). m(P₋₇) = L′(630a1, 0)/6, m(P₄₉) = L′(2870c1, 0)/12 (100 digits)   ⟨L4⟩ ▸pencil_doors. Literature: of Boyd type; Boyd's tables may contain them (not checked).
+ O12 (room law). ⟨Γ₀(N)⁺, J⟩ is a reflection group ⟺ X₀(N)⁺ has genus 0 and every cusp and elliptic point is real; at squarefree N this implies Cl(−4N)² ⊂ H ⊂ Cl[2]; blind test 246/246   ⟨Ω7, R13⟩ ▸rooms. Literature: the literature on reflective Fricke groups was not searched.
+ O13 (distribution row, σ2.6u). Among 1329 rank-3 trivial cells at squarefree N < 5·10⁵, 105 have order 5 and none order ≥ 7; the share is flat at about 8% (a = 0.05, 95% interval [−0.20, 0.275]; ¼ excluded outside the odd-Cl stratum), and factors as P(2-Selmer bound ≥ 2) ≈ 1/3 × P(rank 2 | bound) ≈ 1/4   ⟨A43 §17⟩ ▸distribution · V63. Literature: no such census was found; heuristics of Bhargava–Kane–Lenstra–Poonen–Rains type cover single twist families, not this one.
+
+0.2 Results from the literature used (cited; read or re-read where marked)
+ Gross–Zagier 1986 with Cai–Shu–Tian's constants (arXiv 1408.1733, read) · Yuan–Zhang–Zhang 2013 in Tian–Yuan–Zhang's form (arXiv 1411.4728 Thm A.8, read) · Waldspurger 1981/1991 (packets) · Saito 1993, Tunnell 1983 (ε-dichotomy) · Gross–Kohnen–Zagier 1987 · Kohnen 1980/1985, Kohnen–Zagier 1981 · Gross 1987 (Brandt series, prime level) · Yuan–Zhang–Zhang, Compositio 2009 (GKZ on Shimura curves, title only) · Beneish–Darmon–Gehrmann–Roset, arXiv 2403.18688 (X^Σ series at Γ₀(4N), read 2026-12-19) · Ribet–Takahashi (degree ratio = ∏v_q(Δ)) · Čerednik–Drinfeld · Kolyvagin, Bertolini–Darmon · Gross / Perrin-Riou (norm relation) · Pacetti–Tornaría (composite levels) · Conrey–Keating–Rubinstein–Snaith 2002 (twist vanishing, heuristic) · Beauville, Boyd, Rodriguez Villegas, Mellit 2011 (Mahler measures of the family) · BSD (only where a death branch must terminate)
+
+0.3 Conjectures with numerical predictions (each a number or a sign that can be checked independently)
+ P1 (conjecture; N10). The flipped packet member of 91a1 (S = {7, 13}) is a weight-3/2 form of level 33124 = 4·91², trivial character, with |coefficients| n(−8) = n(−11) = n(−15) = 1, n(−67) = 4, n(−123) = 0, n(−148) = 3, n(−723) = 7.
+ P2 (conjecture; N1 / E7). There is no trivial cell of order ≥ 7 (rank E = 3, rank E^K = 4) at squarefree N < 10⁶; 0 of 1383 below 5·10⁵ (§10c).
+ P3 (conjecture; N7). There is no nonzero-torsion cell (winding in (1/m)Λ, m > 1) at any level below 50000.
+ P4 (expected). The order-5 share of rank-3 trivial cells at squarefree N in (5·10⁵, 10⁶] stays in [0.06, 0.10]: a positive density, not a ¼ decay (the ¼ decay was conjectured before the run of §10c and was refuted by it). The test needs the LMFDB curves above 5·10⁵.
+ P5 (expected; N13′). At 1311b1 and 1443e1 the cell gcd is twice ∏_{q∉P}c_q, because of the 2-part of coker(E(Q) → ⊕Φ_q).
+ P6. t = 0.21381667323970824973 (1600, Fricke point) has no closed form in L-values, logs and Clausen values (conjecture); A/B = 5.01370418232020007348 has none either (conjecture); N(7) = 0.95200700977129791206 has one, a Clausen value at an angle of ⌂14 (expected).
+ P7 (conjecture). The F = 48 order-6 heights at 14784 are 22.386183962614925754 and 21.871085709113279468.
+ P8 (question). Does a third squarefree root −1 death (P = O on X₀(N)) below 10⁶ sit in a cell that already holds a live partner? Expected answer: no, with weak support.
+ P9 (conjecture). At every |Σ| = 4 cell the Čerednik–Drinfeld construction gives n with n² = ρ/Πv (210d1: 8 built; 330e1 (−264, 5): 8; 390a1 (−312, 5): 4 predicted).
+
+0.4 Standing assumptions (the full wording is in SKELETON lines 31–33)
+  Cited, read in the original texts: Yuan–Zhang–Zhang in Tian–Yuan–Zhang's form (arXiv 1411.4728 Thm A.8, any test vector, Waldspurger-normalized toric integrals) · classical Gross–Zagier with Cai–Shu–Tian's constants 2^{−μ(N,D)}, u (arXiv 1408.1733 Thm 1.1) · the incomplete convention L^{(c)} × unnormalized J_p = complete L × normalized β
+  Cited, not re-read: Tunnell–Saito ε-dichotomy (as stated inside CST and TYZ) · Waldspurger at p ∤ N · Gross–Prasad test vectors · Kolyvagin and Bertolini–Darmon at ring class characters (used at orders 6, 8, 16) · the Heegner norm relation Tr_{H_c/H_c′}P_c = a_pP_c′ − … (Gross, Perrin-Riou) · Manin–Drinfeld · Agashe–Ribet–Stein (congruence number = modular degree, squarefree N) · Agashe–Stein visibility (odd ℓ prime to N) · Kramer / Mazur–Rubin Selmer comparison of E and E^d · Cai–Shu–Tian on Shimura curves X^Σ (deg f_Σ in place of deg φ_N) · Ribet–Takahashi deg φ_N/deg f_Σ = ∏_{q∈Σ} v_q(Δ) · Čerednik–Drinfeld, Manin–Drinfeld/Gerritzen Abel–Jacobi on Mumford curves, Shimura reciprocity on the p-adic side, Tate's parametrization · Skinner, W. Zhang, Skinner–Urban rank-one converse (genus χ only) · Hermite–Lindemann, Gelfond · Deninger, Rodriguez Villegas, Mellit (Mahler measures) · Beauville (Γ₁(6) family) · Ramanujan for π_E
+  Assumed (not proved here): BSD where a death branch must terminate (or finite Sha^χ plus a rank-one converse at ring class χ of order ≥ 3) · the ⟹ half of the squarefree observer law (the test vector is nonzero; conjecture) · t at 1600 and A/B irrational (no relation found; this is not a proof) · Sel₂ = 6 over M₄ at 5538 (an external computation conditional on GRH, not reproduced here)
+  Software: PARI 2.15/2.19 (apt pari-gp pari-elldata pari-galdata), pip cypari2 mpmath sympy python-flint scipy · two known gp pitfalls (A43 §10): gp drops the rest of a line after default(parisize…), and the rest of a read() file after default(parisizemax); cypari2 methods on exact input run at 128 bits
+
+0.5 Reproducibility
+ Spot check of 2026-12-19 in a fresh container: ▸ delta, skel_core, selmer5538, shimura_sigma, imprimitive, n_two_power, engine_blind, sigma_law, shimura_mumford, pencil_v2, toric14 all reproduce their expect lines · the seven ω₁ of §2 were recomputed by AGM to 40 digits and agree with the earlier summary · every ▸ name below exists in python3 CHECKS.py index (107 entries)
+
+━━ SECTION 1 · THE OPERATOR ━━
+
+P_k(x,y) = (1+x)(1+y)(x+y) − kxy · C_k : [2−k, −3, −2, 3, −1] · Δ(C_k) = k³(k+1)²(k−8)   [COMPUTED ⟨L1⟩ ▸pencil_v2; Δ recomputed here for k = 1..7]
+monodromy Γ₁(6): M₋₁ = [[7,18],[−2,−5]], M₀ = [[7,12],[−3,−5]], M₈ = [[1,0],[−1,1]], product [[1,−6],[0,1]]   [CITED Beauville, matrices ✓ ⟨L1⟩ ▸skel_core]
+k(τ) = 8η(2τ)⁹η(3τ)³/(η(τ)⁹η(6τ)³), k(τ)·k(W₂τ) = −8   [COMPUTED ⟨L1⟩ ▸skel_core]
+singular fibres: k = −1 (I₂), 0 (I₃), 8 (I₁), ∞ (I₆)   [COMPUTED ⟨L1⟩ ▸pencil_v2]
+s(k) = (k+1, −k); 2s = (1,0) of order 3; 3s = (0,1) of order 2 ⟹ s of exact order 6 at every smooth fibre   [PROVED ⟨L1, L4 σ2.6a⟩ (two lines of group law)]
+3-isogeny C₁ → C₇: φ(x) = x(x−2)²/(x−1)², real degree 3, φ′(x)²P₁(x) = P₇(φ(x)) exactly, ω₁(C₁) = 3ω₁(C₇)   [PROVED ⟨L3 σ2.6b⟩ (sympy identity) ▸pencil_v2]
+split-at-7 (7-integral k only): Δ ≡ 0 (mod 7) only at k ≡ 0, 1, 6 (mod 7); c₆ ≡ 6 (mod 7) at all three residues ⟹ −c₆ a square ⟹ every bad fibre at 7 splits; with 7 in the denominator of k rescale first   [PROVED ⟨L1 σ2.6b⟩ ▸pencil_v2]
+the honeycomb reading: Bloch matrix [[μ, f], [f̄, −μ]], f = 1 + x + y, k = E² − μ² − 1; the band is gapless ⟺ −1 ≤ k ≤ 8   [PROVED ⟨L1⟩]
+the room on the pencil: k = 7 ↦ 14a1 (μ = 0, metal, Fermi line E = 2√2) · k = 1 ↦ 14a4 · k = −8 ↦ 14a6 · k = −8/7 ↦ 14a2 = the egg (gapped graphene, μ² = 1/7)   [COMPUTED ⟨L2⟩ ▸skel_core]
+
+
+━━ SECTION 2 · THE WEIGHT LADDER ━━
+
+weight 1 — response
+4π²·DOS(A) = ω₁(C_{A+2}) for −2 < A < 6   [PROVED for the algebraic core, kernel-checked in Lean in an external development (tod/; not rechecked here); COMPUTED to 20 digits at A = 5, −1, −1.9 ⟨L3⟩ ▸pencil_v2; the coarea step is analysis, not in Lean]
+slice correction (−3 < A < −2, Δ > 0): 4π²·DOS(A) = 2·(bounded-oval period) = 4∫₀^{r₂} ds/√P(s) = 2ω₁(C_{A+2}), P(s) = 4s³ + (A²−12)s² + 4(A+3)s   [PROVED substitution identity (sympy), COMPUTED DOS/(2∫) = 2 to 19 digits at 8 points ⟨L3 σ2.6b, G-8⟩ ▸pencil_v2] · Erratum (§9, item 1): the earlier summary writes "= 2∫₀^{r₂}": short by the exact factor 2 (the coarea weight: θ₁ and −θ₁ give one c; two Fermi pockets K, K′)
+ends of the slice: A → −2⁻ log divergence (the oval pinches), A → −3⁺ 4π²DOS → 4π/√3   [COMPUTED ⟨L3⟩]
+ρ_A(−1) = 3·ρ_A(5) exactly; in literal per-E energy ρ_E(√2)/ρ_E(2√2) = 3/2   [PROVED from the 3-isogeny of §1 ⟨L3⟩]
+the seven rows (4π²·DOS = ω₁, torsion Z/6, rank 0, L/ω₁ = Πc_p/36 = Πc_p/|T|², i.e. BSD with Ш = 1, not a new law):   [COMPUTED ⟨L11 §5⟩ ▸pencil_v2; ω₁ recomputed here by AGM to 40 digits, all seven agree]
+  k=1, cond 14, Δ=−28, ω₁ = 5.9440258682006497025087150302110277957, L/ω₁ = 1/18, Πc = 2
+  k=2, cond 36, Δ=−432, ω₁ = 4.2065463159763627835250572371508824064, 1/6, 6
+  k=3, cond 30, Δ=−2160, ω₁ = 3.3519482592414964494482281339442434877, 1/6, 6
+  k=4, cond 20, Δ=−6400, ω₁ = 2.8243751419591137994837895490434281234, 1/6, 6
+  k=5, cond 90, Δ=−13500, ω₁ = 2.4599353711739409903500357625799684210, 1/3, 12
+  k=6, cond 84, Δ=−21168, ω₁ = 2.1903171091656005322743142679265687589, 1/2, 18
+  k=7, cond 14, Δ=−21952, ω₁ = 1.9813419560668832341695716767370092652, 1/6, 6
+charge column (pocket filling), N(k) = (1/2π)∫(1 − arccos(c)/π)da, dN/dk = DOS to 1e−26 on every row (two ways), N(1) = N(7)/2 to 80 digits:   [COMPUTED ⟨L5 σ2.6a⟩ ▸pencil_doors · V43; every digit below matches SKELETON L5]
+  N(1) = 0.47600350488564895603 · N(2) = 0.60136717579435815500 · N(3) = 0.69609664337034701201 · N(4) = 0.77386238194032493673 · N(5) = 0.84053610876397349780 · N(6) = 0.89927620250526904765 · N(7) = 0.95200700977129791206
+  N(9/2) = 0.80834899697174761169 · N(13/3) = 0.79712801783277586794 · N(63/10) = 0.91565909817784614515 · N(7/5) = 0.53144505445467062259
+  N(1) = N(7)/2 reads as DOS(1) = 3·DOS(7) integrated, but one is an integral and the other a pointwise ratio: no proof that one implies the other   [OPEN · expected: an exact reason via the 3-isogeny acting on the pocket area · test: write N(1) − N(7)/2 as an integral of DOS(k) − 3DOS(7k′) under φ and check it is an identity, symbolic, under an hour]
+complex free energy F(τ) = m − iπN, F′(k) = −(i/2π)τΩ_re, F(τ+1) − F(τ) = 2πi(1 − N): the charge is the monodromy at the cusp   [CITED Rodriguez Villegas ⟨L5, G-4⟩; the monodromy line not tested here]
+
+weight 0 — the gap
+sinh² m(k) = −1 − k on [−4, −1] (gap rapidity; never m(P_k)); μ² = −1 − k is a parametrization (the zero mode at E = 0), not a theorem   [PROVED definition ⟨L1 C7⟩]
+geometric-fibre theorem: at the singular fibres |1+x+y|² = 0, 1, 9; the shifted triple μ², 1+μ², 9+μ² is a geometric progression iff (1+μ²)² = μ²(9+μ²) ⟺ 7μ² = 1 ⟺ μ² = 1/7, unique · egg k = −8/7, near-node E² = 1/7 : 8/7 : 64/7 = 1 : 8 : 64   [PROVED ⟨L1 σ2.6b⟩ ▸pencil_v2]
+massive bandwidth: gap 2μ = 2/√7, E_top = 8/√7, gap/(2E_top) = 1/8 exactly (massless convention gives 1/(3√7), not a rival)   [PROVED ⟨L1 G-7⟩ ▸pencil_v2]
+independent modular check U(τ₁₄) = −1/63   [OPEN: not found in SKELETON, VAULT or SHADOW; a value from the earlier summary, not rechecked here · conjecture: it holds for the function intended there · test: write U's definition into L1 and evaluate at τ₁₄ to 40 digits, minutes]
+
+weight 2 — free energy · L′ = L′(14a1, 0) = 0.22748122301235110789   [COMPUTED ⟨Ω3⟩ ▸lirec]
+m(P₁) = L′ · m(P₇) = 6L′ = (21/π²)L(E,2) = 1.364887338074106647 · m(P₋₈) = 10L′   [CITED Mellit (Beilinson for X₀(14)) for m(P₇); the ratios 1, 6, 10 COMPUTED ⟨L4⟩ ▸skel_core]
+m(P₈) = 5L′(χ₋₃, −1) = 1.6153297360972525705   [COMPUTED ⟨L4⟩ ▸skel_core]
+m(P₇) − m(P₈) = −0.2504423980231459   [COMPUTED here as the difference of the two lines above (−0.25044239802314592)]
+egg tempered: m₀ = m(7P₋₈/₇) − log 7 = 0.779174649023656644292572434390572, m₀/L′ = 3.4252262173803738769, no rational r   [COMPUTED ⟨L4, L10⟩ ▸lirec]
+the egg in the room's unit: 3m(T) = 6L′ + 2m₀, m(T) = 0.97441221204047331198501291864, T the tempered C³/Z₃ model with λ = (8/7)^{2/9}   [PROVED ⟨L9⟩ on Deninger/RV and the distribution relation of D ▸proof_check, tempered_tri]
+the rational-torsion plane: A = (3/π)D_Q(ζ₃) = 0.649608141360315541323, B = (3/π)D_Q(pζ₆) = 0.129566507663341102969 · L′ = (5A − 4B)/12 · m₀ = A + B · m(T) = 3A/2 · m₀ ∈ QL′ ⟺ A/B ∈ Q   [PROVED ⟨L10⟩ ▸lirec]
+δ₇: room P₇ integral (δ₇ = 0), egg δ₇ = ±1/36; a symbol x[2g] + y[g] has δ₇ ∝ 4x + 5y, zero exactly on the L′ line   [COMPUTED ⟨L10⟩ ▸delta (rerun 12-19: room 0, egg −1/36, +1/36)]
+second doors (unused when named, each an exact multiple of its own curve's L′):   [COMPUTED 100 digits, Boyd-type ⟨L4 σ2.6a⟩ ▸pencil_doors · V43]
+  k = −7 ↦ 630a1 (Δ = 2²·3³·5·7³, split I₃ at 7): m(P₋₇) = 2.163020518434534504681833340403 = L′(630a1,0)/6
+  k = 49 ↦ 2870c1 (Δ = 2²·5⁴·7⁶·41, split I₆ at 7): m(P₄₉) = 3.848746034422816712010606621727 = L′(2870c1,0)/12
+  against 14a1: m/L′ = 9.5085672997155161419, 16.918961413416740748, no relation to height 10¹²   [COMPUTED ⟨L4⟩]
+δ₇ = 0 at both doors (the x, y divisors cancel on every component class); the egg's δ₇ = ±1/36 remains the only obstruction at 7 in the sweep   [PROVED component bookkeeping ⟨L10 σ2.6a⟩ ▸pencil_doors]
+m(E) = log(139 + 15√85) exactly · m(D) = logs + G_D/2π + two elliptic-log × log terms at points over Q(√51), Q(√141)   [COMPUTED 150 digits, Jensen 90–130 ⟨L7, Ω6 σ2.5y⟩ ▸lirec_geo · V40]
+
+weight 3 — ambient, classical: V = 56^{3/2}ζ_K(2)/(4π²) = 20.351340750073476 (Bianchi volume of Q(√−14), not a period of the pencil)   [CITED Humbert/Bianchi volume formula ⟨L11 C8⟩]
+
+
+━━ SECTION 3 · REGULATORS AND FIELDS (THE WALLS) ━━
+
+b = ln(1+√2), 2c = ln(8+3√7), 2a = ln(15+4√14) (regulators of Q(√2), Q(√7), Q(√14); rungs m = 2, 3, 4)   [definition ⟨Ω3⟩]
+KLF: the genus character (d₁, d₂) of D hears the wall of d₁ with quantum h(d₁)h(d₂)/w(d₂)·log ε_{d₁}; the 2-adic prime discriminant picks it: 8 → b, −4 → c, −8 → a; each D hears at most one wall   [CITED Kronecker limit formula; the η-quotient instances COMPUTED ⟨A10⟩ ▸skel_core]
+Lindemann block (Gauss sums): no |G_p| = q·wall or arg G_p = q·wall is possible; closest approach √7 − 3b = 0.00163   [PROVED ⟨A10 σ2.6a⟩ on Hermite–Lindemann, Gelfond]
+Lindemann block (toric periods): at N = 14 the 2-adic toric period is in Z[1/2] on all 8192 cells (observer cell = 1), so no wall equality there either; the 7-adic table is the p-uniform Steinberg theorem (12348 + 144060 blind cells), the same block   [PROVED closed form (Steinberg = sign character of the Iwahori–Hecke algebra) + COMPUTED ⟨A10 σ2.6b, σ2.6f⟩ ▸toric14 (rerun 12-19), toric7 · V44, V48]
+p-uniform Steinberg form (p ∥ N, K_p ramified): m = 0: α = (1 + εχ(ϖ))/2 unramified, 0 ramified · m ≥ 1: α = p^{2−4m}(1 + εχ(ϖ))/2 unramified, (p+1)/2·p^{d+1−4m} at character order p^d, else 0 · Σ_χ α = 1   [PROVED ⟨A10 σ2.6f⟩ ▸toric7]
+surviving invariant, classical: wall = τ(χ_D)·L(1,χ_D)/2h, so b = τ(χ₈)L(1,χ₈)/2, 2c = τ(χ₂₈)L(1,χ₂₈)/2, 2a = τ(χ₅₆)L(1,χ₅₆)/2, h = 1 all three, 77 digits   [CITED Dirichlet class number formula; COMPUTED 77 digits ⟨A10 σ2.6a⟩ ▸pencil_doors]
+the observer's field hears exactly one wall: L(1,χ₈) = b/√2 through the genus character (8, −7) of Cl(−56) = Z/4; 2c and 2a are not attached to −56 at all (−56 = 8·(−7) is its only splitting into fundamental discriminants)   [PROVED ⟨A10 σ2.6b⟩]
+b reaches the genus channel through the genus field's ζ residue, not through the L-value: L(E/K, χ_gen, 1) = L(E^(8),1)L(E^(−7),1) = 3·area(Λ_E)/√14 = 2.1056856366902993881518569538570464891, ratio 9 to L(E/K,1), and L(E/K,χ_gen,1)/(b/√2) = 3.3786912035470575391 with no algebraic relation of degree ≤ 4   [COMPUTED 57 digits ⟨A10 σ2.6f P2⟩ ▸toric7]
+each character of Cl(−56) dies at exactly one of 2, 7 (2-adic kills the quartic χ, 7-adic the trivial and genus), and this death is LOCAL only: the genus period lives on the definite algebra B_{7,∞}, where it is nonzero   [PROVED ⟨A10 σ2.6b/f, A11⟩ ▸toric14] · in the language of §5: the genus cell of 14a1 has Σ_fin = {7} on X₀(14)'s frame, i.e. it is a hidden cell held by the curve of B_{7,∞}
+
+
+━━ SECTION 4 · THE FRICKE OBSERVER LAW ━━
+
+Ψ(τ) = Σ_{n≥1} (a_n/n) e^{2πinτ} unreduced (a complex number, not mod Λ); φ = exp_E ∘ Ψ, Manin constant 1   [definition ⟨A26⟩]
+Ψ(w_Nτ) = −εΨ(τ) + L(E,1); at F = i/√N, (1+ε)Ψ(F) = L(E,1), and Ψ(F) is real   [PROVED ⟨A26⟩]
+root +1: P = exp_E(L(E,1)/2), λ = L(E,1)/ω₁ = A/o in lowest terms · ord P = o if A even, 2o if A odd; P = O ⟺ λ ∈ 2Z   [PROVED ⟨A26⟩ given Manin–Drinfeld (λ rational)]
+verification: 582/582 squarefree optimal curves N ≤ 1000, root +1 (367 of order 2o, 43 of order o, 172 zero); ord P | #E(F_l) at 12 split l every time   [COMPUTED ⟨A26⟩ ▸mirror_lockA, arith_check · V12]
++1 half of the observer law: ε(E) = +1 ⟹ 2P = φ(0), torsion; 223 101 curves, no exception   [PROVED ⟨A24⟩; COMPUTED census ⟨A24, A32⟩ ▸observer_full, observer_scan]
+14a1: λ = 1/6 → ord 12 · 11a1: 1/5 → 10 · 37b1: 2/3 → 3 · 58b1: 2/5 → 5 · 26b1: 1/7 → 14 · 130c1: λ = 4 → P = O, winding 2   [COMPUTED ⟨A5, A26⟩ ▸observer, mirror_lockA]
+the room's observer: φ(F) = ω₁/12 ∈ E(H), order 12, x a root of x⁴ − 36x³ − 18x² − 116x + 233 = the class polynomial of the room seen through φ; 2φ(F) = φ(0) = 5P   [COMPUTED ⟨A5⟩ ▸skel_core]
+the Fricke-law content at squarefree N (class fields from torsion): H ⊂ Q(E[2^{k+1}]) ⟺ G ⊂ Q(E[2^{k+1}]) and S ∩ Cl² = 1; 188/188 class-determined curves   [PROVED ⇐ half, ⇒ for k = 1 when an odd p | N has v_p(Δ) odd ⟨A6⟩; COMPUTED census ▸observer_full · V12]
+root −1: Ψ(F) = c₁ω₁ + c₂ω₂ with c₂ = 0 at F, so the winding is one real number w = Ψ(F)/ω₁ · w ∉ Q infinite · w ∈ Q∖Z torsion of order den(w) · w ∈ Z exact zero   [PROVED ⟨A26⟩]
+the Fricke axis carries no winding at root −1 (Ψ real on the whole Fricke semicircle, the Fricke geodesic's period is exactly 0)   [PROVED ⟨A27⟩ ▸winding_axis]
+size bound |w| ≤ B = (1/ω₁)Σ|a_n|/n·e^{−2πn/√N}; 0 violations in 42207 curves N ≤ 20000   [PROVED triangle inequality ⟨A27⟩; COMPUTED ▸winding_scale]
+the exact zeros are not three: census to N ≤ 20000 has 100 integer windings: w = 0 at 3 (5808x1, 11152h1, 11232i1) · w = 1 at 86 (5538p1, 1600b1, 26202h1 among them) · w = 2 at 8 (2352m1, 8112ba1, 8262a1, 8262i1, 9600bc1, 16416c1, 17472dc1, 19152a1) · w = 3 at 17850cb1 · w = 5 at 5040bm1 · w = 7 at 5808t1   [COMPUTED ⟨A26, A27⟩ ▸winding_census, winding_verify · V26, V27] · Erratum (§9, item 2): the earlier summary's "three known exact zeros, all winding 1" names three tracked cases, not the census
+twin law: χ primitive quadratic mod m, a_p = 0 at p | m ⟹ Ψ_{E⊗χ}(z) = g(χ)⁻¹Σχ(j)Ψ_E(z + j/m); 7 at 5808t1 = −Σ(−11/j)c₂^{u1}(F + j/11)   [PROVED Gauss sum ⟨A27⟩; COMPUTED 38 digits ▸winding_twins, winding_seven]
+the twins prove fate is relational: t = 0.21381667323970824973… appears on both 1600b1 (at F + ¼, coordinates (t, −2t)) and 1600d1 (at F, (t, 0)); one orientation dead, one alive, same curve over Q(i), same L-data   [PROVED the identity Ψ_{d1}(F) = −iΨ_{b1}(F + ¼) (3·10⁻⁷⁷) ⟨A26⟩ ▸mirror_twin1600]
+which integer: the twin law says which combination of a layer the integer is, the death says that it is an integer; nothing gives the integer itself   [OPEN · conjecture (A27): the integer carries no arithmetic beyond the death and the scale B · test: regress w on B over the 100 deaths against random lattice points at scale B, 5 min ▸winding_census data]
+the observer is a family (σ2.6o, the main change since the earlier summary): each ring-class character χ of a root −1 curve has its Heegner point on exactly one Shimura curve X^Σ, Σ ∪ {∞} = the places where Saito–Tunnell puts π′; X₀(N) = the member Σ = ∅ · Σ_fin(χ) = {q | N : χ(𝔮) = a_q}   [CITED Saito–Tunnell + YZZ; COMPUTED Σ_ST = Σ_fin ∪ {∞} at 15016 of 15016 genus cells ⟨A43 §11⟩ ▸shimura_sigma (rerun 12-19) · V57]
+parity: w(E/K⊗χ) = −(−1)^{|Σ_fin|} at every genus cell, 15016 cells, 0 exceptions   [COMPUTED ⟨A43 §10⟩ ▸sigma_law (core rerun 12-19: 2136 cells, 0 violations), sigma_law:parity · V56]
+every cell on exactly one curve: N squarefree ≡ 3 mod 4, root −1, c ∈ {1,2}: ∏𝔮 = (√−N) principal ⟹ |Σ_fin| even, 2^{ω(N)−1} curves X^Σ   [PROVED ⟨A43 §11⟩]
+
+
+━━ SECTION 5 · THE LOCAL–GLOBAL ENGINE ━━
+
+5a · the height identity (a theorem inside the boundary B, A38)
+ĥ(e_αP) = C_N · F(α) · Σ_{χ∈α} L^{(c)}′(E/K, χ, 1)   [PROVED ⟨A38 §1–2⟩ modulo YZZ (TYZ form) and classical Gross–Zagier for calibration; 12 steps, each marked]
+C_N = √|D| / (4·area·h²), area = |Im(ω̄₁ω₂)|, u = 1   [PROVED step 3 (ratio kills every global constant) ⟨A38⟩]
+C_N fixed by classical Gross–Zagier at 1600 (−31, −39), 2496 (−23, −95), 3520 (−79), 4032 (−47, −143), 36288 (−47), 14784 (−167, −215, −479) to 40–60 digits; at d = −87, −143 with a ramified q the ratio is exactly 1/2 = 2^{−μ}, μ = 1: CST's constant is the engine's B_q = 2   [COMPUTED ⟨A34, A35, A36, A38 §2.4⟩ ▸height1600:gz, kappa_local:gz, jp_local, engine14784:gz]
+F(α) = ∏_{p|c} F_p(α) · ∏_{p|N} ρ_p(α), c the order conductor, −4N = d_K·c²
+F_p = κ_p for χ primitive at p · κ_p = I_p²/p^n, I_p = [O_{K,p}^× : O_{c,p}^×] = p^{n−1}(p − (d_K/p)), n = v_p(c) ⟹ κ_p = p^{n−2}(p − (d_K/p))²   [PROVED volume ratio ⟨A35 §1⟩ ▸kappa_local]
+F_p = κ_p·H_p(χ)²/I_p² for χ of smaller p-conductor (imprimitive): H_p = a_p (inert), a_p − χ(𝔭) − χ(𝔭̄) (split), a_p − χ(𝔭) (ramified) — the norm relation of Heegner points; found by the blind test, A35's "κ_p for every χ" was wrong there   [CITED Gross / Perrin-Riou norm relation; COMPUTED as points class by class at 8 frame curves to 10⁻¹³², height ratio 1 to 118 digits ⟨A43 §4, §8, §9⟩ ▸imprimitive (rerun 12-19), imprimitive_chi · V54, V55]
+the frame boundary: "p | c, p ∤ N" in −4N = c²d_K is exactly {p = 2, n = 1, N ≡ 3 mod 4}, 2 inert or split   [PROVED ⟨A43 §8⟩]
+ρ_p = J_p · L(1,η_{K,p})/L(1,η_{K′,p}), J_p = exact finite sum over the local torus of the newvector matrix coefficients; at p ∥ N ramified ρ_p = B_q = 1 − a_qχ(𝔮) ∈ {0, 2}   [PROVED finite sums ⟨A35, A36⟩ ▸kappa_local, jp_local]
+J_p tables (all exact):   [COMPUTED exact ⟨A35, A36⟩ ▸kappa_local, jp_local · V36, V37]
+  2 ramified wild, n = 3 (1600): κ₂ = 8; even j one character with J₂ = 2, odd j eight characters with J₂ = 1/4
+  2 split, n = 4 (3520, 2496, 4032, 14784, 36288): κ₂ = 4; J₂ = 2 at the even live orientation, 1/4 at odd j (36288 live cells meet J₂ ∈ {1/4, 1/2, 3/2, 2})
+  5 split, n = 1, conductor 25 (1600): κ₅ = 16/5; j ≡ 0 (mod 5): J₅ = 1 on 5-unramified χ, 0 on ramified; j ≢ 0: J₅ = 1/16 unramified, 5/16 ramified
+  3 inert, n = 1, π₃ = St ⊗ ξ (4032): κ₃ = 16/3; j ≡ 0: J₃ = 1/2 at a = 1, 3, 0 at a = 0, 2 · j ≢ 0: J₃ = 1/2 at a = 0, 1/4 at a = 1, 3, 0 at a = 2 · κ₃ρ₃ = (16/3)(J₃/2) ∈ {4/3, 2/3}; the engine reading F/(B·T₂) = (32/3)·J₃ ∈ {16/3, 8/3}
+  3 inert, n = 2 (36288): κ₃ = (3+1)² = 16; T = (O_K/9)^×/(Z/9)^× cyclic of order 12; four types A3, A6 (principal series), B3, B6 (depth-one supercuspidal); Σ_a J₃(a,j) = 1 (finite Fourier inversion on T: the normalization is a theorem, not an extra law); 36288g1/ca1 are type B3
+  p ∥ N, Steinberg, K_p ramified, any p: the p-uniform table of §3   [PROVED ⟨A10 σ2.6f⟩]
+sign rule: ε(χ) = −∏_p ε_p(χ_p), ε_p = +1 exactly on the union of the J_p supports; reproduces the non-coset 6-of-16 at 1600 and the tables at 3520, 2496, 4032, 36288   [PROVED modulo Tunnell–Saito ⟨A36 §2⟩ ▸jp_local]
+convention: the engine's L′ is the incomplete L^{(c)} (Euler factors at p | c removed); on the a = 4, 8 cells of 36288 the complete L′ is exactly 3/4 of it; confirmed by heights to 37–39 digits, all six cells; at 14784 (a = 16 cells) no extra factor   [CITED Waldspurger normalization (TYZ (A.3)); COMPUTED ⟨A37, A38 §2.7⟩ ▸lc_height, engine14784]
+
+5b · fate
+fate: alive ⟺ F(α) ≠ 0 ∧ Σ L^{(c)}′ ≠ 0 — two clauses, not three: F ≠ 0 forces ε = −1 (Tunnell–Saito)   [PROVED ⟨A38 (II), step 8⟩]
+no cancellation inside a cell: F constant on the orbit and ĥ ≥ 0 ⟹ every L′(χ) ≥ 0; a cell is all alive or all dead (Galois rigidity)   [PROVED ⟨A38 steps 9, 10⟩]
+the exception: the cells with F ≠ 0 that die are exactly those where every χ ∈ α has ord_{s=1} odd and ≥ 3 (complete and incomplete orders agree)   [PROVED ⟨A38 (III), step 12⟩]
+degeneracy: exact zero ⟺ winding vector w(α) = Ω⁻¹·R(α) ∈ Λ; nonzero torsion ⟺ w ∈ (1/m)Λ, m > 1; every dead cell at all engine levels has w ∈ Λ; no torsion cell met; the additive ℓ+a rule stays discarded (fails at 1600b1 τ₀)   [COMPUTED ⟨A35 §5, A38 Q3⟩ ▸kappa_local, engine14784:w]
+integral w is proved where G_H = gcd #E(F_p) over split p = x² + Ny² is 1 (1600, 4368j1, 5538p1); observed elsewhere   [PROVED ⟨A38 Q3⟩]
+F ≠ 0, ε = −1, L′ ≠ 0 and P = O is impossible (no third kind)   [PROVED ⟨A38 Q1⟩]
+twin transport and the class action intertwine through one quadratic character: σ_c ∘ T = γ(c)·T ∘ σ_c, γ = χ₋₄∘N   [PROVED ⟨A38 Q2⟩ ▸engine14784]
+
+5c · validated levels (fates written first, then L′ and heights)   [COMPUTED, each ▸ listed]
+  1600: 800 cells, 40 orientations, both twins; 36 even live cells absolute, odd cells through 160 exact lattice relations   ⟨A34, A35⟩ ▸height1600, kappa_local:heegner · V35, V36
+  2496: 256 cells, odd-j correction; odd absolute height ĥ = 2.8886866273472429353526690678 to 20 digits   ⟨A35⟩ ▸odd2496 · V48
+  3520: 64 cells, live heights 5.448438529284807545767792607522, κ = 4, 37 digits   ⟨A33⟩ ▸height3520 · V34
+  4032: 960 cells predicted first, 14 heights to 28 digits, κ₃ρ₃ = (16/3)·J₃/2; the earlier value κ = 4/3 is refuted (the failing factor is 3-adic)   ⟨A35⟩ ▸kappa_local · V36
+  36288: 5760 cells, 80 signs, 16 absolute heights to 33–41 digits, 128 live per twin; the 611 point found (F = 6)   ⟨A36, A37⟩ ▸jp_local, lc_height · V37, V38
+  14784a1 / co1 (σ2.6c, new since the earlier summary): 768 cells, live = the 28 F ≠ 0 cells exactly, 16 of 16 absolute heights (genus 15.195448680142747263828605191015 to 30 digits)   ⟨A38 §4⟩ ▸engine14784 · V45
+  the blind test (σ2.6k, new): 24 fresh curves, 274 cells, fates written before any L-value; the kill fired once (κ_p at imprimitive χ), repaired by a recalled theorem, not a fit; then stage 1 + stage 2 = the L′ fate on all 54 compared cells   ⟨A43 §5⟩ ▸engine_blind (core rerun 12-19) · V53
+a local death: 1600b1 τ₀ carries (40,−40): T₂ = 1, ε = −1, L′ = 3.7608153040390153307 ≠ 0, T₅ = 0 — the only cell where a 5-adic kill is decisive; the twin 1600d1 τ₀ carries (8,−8), unramified at 5, and lives   [COMPUTED ⟨A34, A28⟩ ▸height1600, toric5]
+Pic(O_c) orientation action: at orbit 611 of 36288g1 the class shift is not the Galois action — it moves embeddings at p | (c,N); this is the mechanism behind per-orientation death and twin transport   [COMPUTED ⟨A37⟩ ▸lc_height; with A38 Q2 the twin half is PROVED]
+
+5d · the engine without L′ (σ2.6k, A43): life is decided with no conjecture, death is certified by Mordell–Weil
+STAGE 1 (local, exact, finite): F(α) as in 5a · F = 0 by some B_q (Σ_fin ≠ ∅) ⟹ INVISIBLE on X₀(N): the cell lives on X^{Σ_fin} · F = 0 by H_p or J_p with Σ_fin = ∅ ⟹ DEAD on X₀(N) (a test-vector death) · F ≠ 0 ⟹ ε = −1   [PROVED ⟨A43 §3, §11⟩]
+STAGE 2, LIFE: P_k = Σa_nq^n/n with tail |a_n| ≤ d(n)√n; G_H bounds E(H)_tors by reduction; dist(g·R_α, Λ) > error for every g ≤ G_H ⟹ infinite ⟹ ALIVE, then rank^χ = 1 exactly; always terminates   [PROVED elementary + Kolyvagin–BD ⟨A43 §3⟩]
+STAGE 2, DEATH: a numerical zero is only a candidate (a reduction certifies non-torsion only; proving torsion from an approximation needs a height bound = L′); the certificate is rank^χ ≥ 2, then P_χ torsion by Kolyvagin–BD; ranks by 2-descent on twists (n ≤ 2) or by points over the reflection field + evenness + T_ρ (n ≥ 3)   [PROVED ⟨A40 §4, A43 §3⟩]
+termination of the death branch rests on BSD (or finite Sha^χ + rank-one converse, known for genus χ only) — LIFE decidable, DEATH semi-decidable; under BSD the engine decides fate with L′ nowhere; L′ still gives the numbers (heights, Sha·index²), not the fates   [PROVED reading ⟨A43 §3⟩; the termination is ASSUMED, listed in §0.4]
+
+5e · the hidden cells on X^Σ (σ2.6n–p, new)
+two mechanisms of a dead X₀(N) cell with L′ ≠ 0: Σ-hiding (|Σ_fin| ≥ 2, no X₀(N) test vector sees χ: 1615c1 (−19,85), 1615b1 ×3, 91a1 (−7,13), 143a1 (−11,13); rank^χ = 1 by ellrank there) and test-vector death (Σ_fin = ∅, H₂(χ) = 0: 1615b1 [3,0], 1651a1 [0],[6],[12], 1615c1 [6,1], 12279a1 [10],[30])   [COMPUTED ⟨A43 §10⟩ ▸sigma_law (core rerun 12-19) · V56]
+local zero rule on points: P₁(𝔞𝔮) = −a_q·P₁(𝔞) at q | N (the Atkin–Lehner w_q), so e_χR ≠ 0 forces χ(𝔮) = −a_q: this IS B_q read on points   [COMPUTED class by class at 1615c1, q = 5, 17, 19 ⟨A43 §9⟩ ▸imprimitive_chi]
+height rule on X^Σ: n²·ĥ(G) = C_N·L′/∏_{q∈Σ} v_q(Δ), n ∈ Z, G the saturated generator of the rank-1 twist; at 1940 of 1940 live genus cells N ≤ 1000 (|Σ| = 0: 558, 2: 1345, 4: 37); with Tamagawa numbers in place of v_q(Δ) it fails 304 times   [CITED CST on X^Σ + Ribet–Takahashi; COMPUTED ⟨A43 §11⟩ ▸shimura_sigma:scan · V57]
+1615c1 (−19,85), Σ = {5,17}: L′ = 50.022444311348209788, ρ = 128 exactly, Πv = 2, the X^{85}_0(19) Heegner point at χ is 8G   [COMPUTED (as a consequence of the recalled formula; the point not built) ⟨A43 §11⟩ ▸shimura_sigma]
+the point built with no Gross–Zagier, no degree formula, no L-value: 91a1 (−7,13) on X^{91} at 13 (genus 7, definite algebra (−1,−7), Bruhat–Tits tree, cocycle by Hecke, 13-adic multiplicative integral): π(P − σP) = 4G mod 13⁴ · second build 203b1 (−7,29) on X^{203} at 29 (v₇(Δ) = 2): n = 4 = √(32/2)   [COMPUTED on CITED Čerednik–Drinfeld etc. ⟨A43 §12⟩ ▸shimura_mumford (core rerun 12-19) · V58]
+why n is a power of 2 (mostly): n = |A|·2^{[E(Q)[2]=0]}·(BSD part), A = ⟨𝔮 : q | (N, d_K)⟩; |A| | n at 1879 of 1902, the 23 others one 2 short, all with E(Q)[2] ≠ 0; odd part = √Sha of the rank-0 twist (7 of 7 sampled)   [PROVED the |A| factor (Atkin–Lehner on Heegner points) ⟨A43 §12⟩; COMPUTED the rest ▸n_two_power (rerun 12-19)]
+n is a coefficient (σ2.6q): on X₀(N) the Heegner trace P_D = λ·u_D·2^{μ(D)}·c(|D|)·G, c = the coefficients of the one weight-3/2 form g_E in Kohnen's plus space S⁺_{3/2}(4N) with Shimura lift f_E, μ(D) = #{q | (N, D)}, u_D = 3, 2 at D = −3, −4; λ = ±1 (−½ at 65a1, E(Q)_tors = Z/2); 963 discriminants |D| ≤ 1500 at 37a1, 57a1, 58a1, 65a1, 91a1, 143a1, 0 misfits, P_D = 0 exactly where c = 0 · the engine's C_N = 2^{μ−2}√|d_K|/area is this normalization (seven built traces of 91a1 to 40 digits), so one curve's cells are the column D = d_K of g_E   [CITED Gross–Kohnen–Zagier, Kohnen; the constant COMPUTED ⟨A43 §13⟩ ▸gkz, gkz:all · V59]
+the Kohnen curve (σ2.6r): put P_E = {q | N : a_q = +1}; the one Kohnen plus form c_E of level 4N is the Heegner series of the Shimura curve X^{P_E}, not of X₀(N) in general: ρ/(Πv·c²) = 4/|E(Q)_tors|² at every D of the X^P cell (q ∈ P inert, q ∉ P split) at 91a1 (P = ∅), 91b1 ({7, 13}), 123a1 ({3, 41}), 141a1 ({3, 47}), 203b1 ({7, 29}), 209a1 ({11, 19}), 369 discriminants, 0 misfits; GKZ on X₀(N) is the case P = ∅ · every other curve X^Σ carries the packet member S = Σ Δ P_E, odd under w_q for q ∈ S (91b1 on X₀(91): P(w₇β) = −P(β)), so no scalar form of level 4N holds it · root −1 ⟺ |P| even ⟺ B_P indefinite; root +1 ⟺ |P| odd ⟺ B_{P∪∞} definite (Gross's prime-level case)   [COMPUTED ⟨A43 §14⟩ ▸kohnen_curve, kohnen_curve:all · V60; the packet structure CITED Waldspurger; X^Σ at level 4N CITED Beneish–Darmon–Gehrmann–Roset 2024]
+the Hodge class (σ2.6s): X^P has no cusp, so a CM point alone has no image in E; the honest divisors D_ℓ = T_ℓτ − (ℓ+1)τ do, and D_ℓ ↦ (a_ℓ − ℓ − 1)·P_ξ with P_ξ the Hodge-normalized point in E(K) ⊗ Q. Built at 91b1 on X^{91} at 13 (K = Q(√−2)): the torus is q(91b1)^Z, n = 1, 2, 3, 4 = (ℓ+1−a_ℓ)/3 at ℓ = 2, 3, 5, 11 (4 digits), so P_ξ = −G/3 and the rule's fractional n is exact; its denominator is gcd_ℓ |Ẽ(F_ℓ)| = |E(Q)_tors|   [COMPUTED ⟨A43 §15⟩ ▸n11_hodge, n11_hodge:deep · V61 part 1; T_ℓξ = (ℓ+1)ξ CITED]
+three primes and the root +1 side (σ2.6s): c(D) = √(ρ·|tors|²/(4Πv)) is an integer at 1417 of 1417 nonzero cell discriminants over 38 curves (32 at N = pqr, 28 with |P| = 2); with c_E primitive the constant reads ρ/c_E² = 4·∏_{q∈P}c_q·∏_{q∉P}c_q²/|tors|² at 35 of 38 (the ∏_{q∉P} part is 1 at every two-prime curve) · root +1 (|P| odd, definite): ρ₊ = √|D|·L(E,1)L(E^D,1)/area gives ρ₊/(Πv·c_E²) = 2/|tors|² at 9 of 10 prime levels, 37b1 four times that   [COMPUTED ⟨A43 §15⟩ ▸n11_hodge, n11_hodge:wide · V61 parts 2, 3; proportionality CITED Kohnen–Zagier; the root −1 shape CITED Yuan–Zhang–Zhang 2009 (title seen)] · σ2.6t: 37b1's 4 is the content of Gross's integral Brandt series (two classes of one type at 37, e = (2, −1, −1)); against g_e itself ρ₊/(Πv·m_D²) = 2/|tors|² at 17 of 17 prime levels to 353   [COMPUTED ⟨A43 §16⟩ ▸brandt_x210, brandt_x210:scan · V62 part 1]
+the extra 2 is genus theory: ∏_{q|N}𝔮 = (√−N) is the only relation among the μ ramified classes, so |A| = 2^{μ−1} and 2|A| = 2^μ; E(Q)[2] = 0: 2^μ | n at 1138 of 1138 · E(Q)[2] ≠ 0: v₂(n) ≥ μ − 2 at 764 of 764 (|λ| ∈ {1, ½, ¼})   [PROVED genus theory ⟨A43 §13⟩; COMPUTED |A| = 2^{μ−1} at 1902 of 1902 ▸gkz:mu]
+on X^Σ the same rule at every K with 7, 13 inert (91a1, Σ = {7, 13}, μ = 0) gives n(D) ∈ Z at 76 of 76 discriminants |D| ≤ 1200 (odd n occur: 1, 3, 5, 7); the form that carries them is not in S_{3/2}(364, χ) for χ trivial or quadratic   [COMPUTED ⟨A43 §13⟩ ▸gkz:xsigma · V59; the form is open problem N10] · σ2.6r: why — w₇ and w₁₃ act on 91a1's part of X^{91} by a_q = −1, so the unoriented level-364 series (it exists, and its degree part is in M_{3/2}(364)) has zero 91a1-part; the n are orientation-odd traces   [COMPUTED ⟨A43 §14⟩ ▸kohnen_curve · V60 parts 3, 4]
+
+
+━━ SECTION 6 · RESULTS AND OPEN PROBLEMS AT THE BOUNDARY ━━
+
+6a · results obtained since the earlier summary
+the four known exceptions are all certified dead by Mordell–Weil + Kolyvagin–BD, L′ nowhere:   [PROVED under the assumptions of §0.4 ⟨A40 §3–§5, A43 §8⟩]
+  4368j1 (non-squarefree): genus (−7,156) = 2 + 1, rank(E⊗−7) = 2, also (−56,312), (−728,24); partner 4368k1 rank 0 with Sha_an 9   ▸descent_stage2 · V47
+  17850cb1 (non-squarefree, w = 3, π₅ supercuspidal outside B): genus (−51,56) 2 + 1, rank(E⊗−51) = 2; order-6 channel [4,0,1,1] L′ = 0 to 18 digits; partner ce1 rank 0, Sha 4   ▸descent_stage2, engine14784:17850 · V45, V47
+  5538p1 (squarefree, order 8): six independent points on E^α(M₄), Reg 66489.68, rank 2m even unconditionally ⟹ m ≥ 3; BSD over M₄ gives Sha·index² = 0.99999997   ▸selmer5538 (core rerun 12-19: 0.999999969587) · V51
+  26202h1 (squarefree, order 16): three sieve points on E^w(M₈) × T_ρ (acts by 2cos(πk/8)) = twelve independent, Reg 611957329178.14 ⟹ m ≥ 3; BSD Sha·index² = 1.00000001   ▸selmer26202 · V52
+  1615c1 [2,1] (order 6, from the blind test): four points on E⊗5 over the cubic F₃ ⟹ m_χ ≥ 3; index 2, saturated at 2, 3, 5, 7   ▸imprimitive:points1615, imprimitive_chi:sat1615 · V54, V55
+the triple zeros as numbers: 5538p1 order-8 survivors L‴ ≈ 717.3, 730.9 · 26202h1 all eight order-16 L′ = 0, every zero of order exactly 3, L‴ = 831.0597, 1239.0351, 1211.8624, 1556.4979; trivial χ also a triple zero (E^K rank 2), L‴ = 2998.250659   [COMPUTED ⟨A24, A31⟩ ▸rankin_5538, rankin_26202 · V14, V32]
+Erratum (§9, item 5): the earlier summary's "4368j1: triple L-zero at [−7,156], L‴ = 560.13": in the files 560.13 belongs to 11152h1 [2,1,1] (order 4, a winding-zero curve) ⟨A29⟩; 4368j1's channel is a 2 + 1 factorization (L(E⊗−7) order 2 · L′(E⊗156) = 7.33908252405303) and no L‴ is recorded for it
+no local signature: each exception has a same-level live partner with the same π_v at every bad place (5538o1, 26202g1, 4368k1, 17850ce1), so no function of local data separates the class; 2118 levels hold equal-local-data curves   [PROVED inside the recalled frame ⟨A39⟩ ▸exception_local · V46]
+the squarefree cell: shape 2·3·p·q with a = +,+,−,− and ONE survivor Galois orbit holds both squarefree deaths; 8953 curves of shape 2·3·p·q with a₂ = a₃ = +1 between 50000 and 500000 keep the observer alive; no third squarefree death below 500000 (255569 curves)   [COMPUTED ⟨A32, A39 §5⟩ ▸observer_scan · V33] · Erratum (§9, item 4): the earlier summary says "above 500000"; the scan stops at 500000
+visibility (conjectured in A42): every exception has a receiver A_f ⊂ J₀(N) with A_f[λ] ≅ E[ℓ]   [OPEN · conjecture: the statement holds at every exception · the cheapest test: A_f's χ-part at 5538 mod 7 (needs a_p of the Q(ζ₇)⁺ form to ~10⁸ terms) — no cheap test exists; the cheap one is K2 at 26202: does the 29-orbit's χ-part carry Sha mod 11 (equally heavy)]
+  receivers found: R rational at 4368 (k1, ℓ = 3) and 17850 (ce1, ℓ = 2), the transfer seen: rank 2 on one side = dim Sha[ℓ] = 2 on the other   [COMPUTED ⟨A42 §6⟩ ▸visibility · V50]
+  R at 5538 mod 2 (o1): 6 + 0 at p1 against 2 + 4 at o1 over M₄ (extra rank 4 = dim Sha[2] 4)   [COMPUTED here + an external Sel₂ computation (conditional on GRH, not reproduced here) ⟨A42 §5⟩ ▸selmer5538]
+  NR non-rational at 5538 mod 7 (3-dim orbit, Hecke field Q(ζ₇)⁺, rank 1 per conjugate) and at 26202 mod 11 and 3 (one 29-dim Galois orbit of new forms, h1's AL signs, also meets g1 mod 3)   [COMPUTED with a dedicated mod-q modular-symbols program ⟨A41, A42 §4–5⟩ ▸congruence_vis, visibility:26202 · V49, V50]
+  4368 (ℓ = 3 | N) and 17850 (ℓ = 2) are outside Agashe–Stein as recalled: consistent, not proved
+m = 3 is the smallest odd value, not a law: every known curve-level death has m = 3; at cell level (squarefree N ≤ 10⁵, rank-3 trivial cells) 162 of type 3 + 0 and 14 of order 5 (3 + 2), none ≥ 7; 13 of the 14 certified with no L′   [COMPUTED ⟨A43 §6⟩ ▸m5_census · V53]
+the order-5 lean is a 2-Selmer floor: odd Cl(K) ⟺ N prime ≡ 3 mod 4; there Sel₂(E^K) ∈ {2, 4}, else {0, 2}; inside a Selmer stratum no tilt (p = 0.20)   [CITED Kramer / Mazur–Rubin; COMPUTED ⟨A43 §10⟩ ▸m5_selmer, m5_sort · V55, V56]
+the death ledger at the 184 root −1 failures below 50000 (156 zeros + 28 nonzero torsion): by orbits LOCAL 66 · GLOBAL 80 · UNDET 0 · not reached 38; with the gluing lemma LOCAL 66 · GLOBAL 95 · open 23 (all above 21000) — the earlier summary's 40 / 75 / 31 is the σ2.5n count   [COMPUTED ⟨A29⟩ ▸observer_sort, undet24 · V29, V49]
+gluing lemma: O_K^× = ±1 and no split place in N·f ⟹ every τ₀ death GLOBAL; the two exits are a split place and an extra unit; depth plays no part   [PROVED modulo the recalled frame ⟨A30⟩ ▸gluing · V31]
+order-12 channels: 40 of 43 open closed (21 tv, 19 eps), no triple zero; 3 left (28728m1 ×2, 34608q1)   [COMPUTED ⟨A29 σ2.6h⟩ ▸visibility:order12 · V50]
+
+6b · open problems
+t = 0.21381667323970824973 at 1600: no relation in the relation engine (0 null hits in 29 451 core + 59 894 heavy + 1080 geometric control runs)   [OPEN · conjecture: t is a new period with no closed form in the present base · test: add the 1600b1 periods at F + j/40 and L′ of its 16 channels to the lirec base and rerun core, 35 s ▸lirec] · Erratum (§9, item 6): the earlier summary's "94 345 runs" is not in the files; they record 90 425
+A/B = 5.01370418232020007348, no rational to height 10¹²; m₀/L′ the same question   [OPEN · conjecture: irrational · no test settles it (a Beilinson-type statement); cheapest evidence: PSLQ at 300 digits, 1 min ▸lirec]
+N(7) = 0.95200700977129791206 in closed form   [OPEN · expected: N(7) = (1/π)·(a log-sine or Clausen value at an angle of the room) · test: add Cl₂(kπ/6), Cl₂(2γ), log-sine integrals at γ = arctan√(7/2) to the lirec base, 1 min]
+m(D)'s G_D (the D_E pairing of (x)⋄(y)) as an L-value   [OPEN · question: is it an L-value? expected answer: no (one test at 150 digits failed) · test: richer base with L(E′⊗χ, 2) for χ of Q(√51)·Q(√141), 5 min]
+the extra 2 in n: closed σ2.6q: it is 2^μ/|A| = 2 (genus theory) inside the Gross–Kohnen–Zagier constant u·2^μ; an explanation by complex conjugation is refuted   [PROVED ⟨A43 §13⟩ ▸gkz:mu]
+the 125 hidden L′ = 0 cells on X^Σ (and 55 visible L′ = 0 cells on X₀(N)), N ≤ 1000: the exception class on the other curves   [OPEN · expected: the built point is torsion and the χ-part has rank 3 = 1 + 2 · test: a Čerednik–Drinfeld build (▸shimura_mumford machinery) at the smallest hidden L′ = 0 cell, a single computation]
+a |Σ| = 4 build (|A| = 4 or 8)   [OPEN · conjecture: matches the rule n²ĥ = C_N·L′/Πv · test: smallest |Σ| = 4 live cell of V57 on its Mumford curve, a single computation]
+J_p at p inert ≥ 5 with n = 2 (p = 5: torus of order 30); types computed locally, never at a global level   [OPEN · conjecture: the Fourier-inversion law Σ_a J_p = 1 carries over verbatim, and F has the shape (p+1)²·J_p/2 · test: the smallest optimal root −1 curve with 5² ∥ N, 5 inert in K and 5 | c, table first then heights, a single computation]
+J₅ for the depth-zero supercuspidal at p | c (would put 17850cb1 inside B)   [OPEN · conjecture: its support is A28's 5-adic finite-model weights (order 1 → 1 at e = 6 split) · test: J₅ on the GL₂(F₅) cuspidal model against the order-5 torus, an hour]
+the F = 48 order-6 heights at 14784 (point not found at 210 digits) and the order-12 heights (x of degree 12)   [OPEN · conjecture: predicted 22.386183962614925754 and 21.871085709113279468 hold · test: search 96S on a degree-6 model with a larger box, an hour ▸engine14784:heights]
+two order-12 L′ at 1506b1, 1615b1 never finish in lchi2 (both cells alive by the Heegner cell, no L′ needed)   [OPEN · conjecture: both order 1 · test: order-12 L′ by the degree-4 route of A29 σ2.6g, 1 to 100 s each]
+the integer winding itself (which integer, A27)   [OPEN · conjecture: no arithmetic beyond death + scale · test as in §4]
+a torsion cell of order prime to h (the only door to a fractional w)   [OPEN · conjecture: none exists at N ≤ 50000 · test: scan G_H against h(−4N) at every torsion observer in V16, 10 min]
+the 38 levels above 21000 in the ledger (23 open after gluing)   [OPEN · expected: the GLOBAL share stays near half · test: ▸observer_sort on them, about an hour per curve]
+G-4 (charge monodromy), G-5 (K₂ regulator rank of the family at k = 7)   [OPEN, deferred: G-4 classical (Rodriguez Villegas), G-5 a long separate build]
+the Sturm run to 9552 at 26202, 26202 mod 2, 5538 mod 2 K2, g1's ψ-side generators (~ĥ 56)   [OPEN, deferred; existence + uniqueness already prove the 26202 congruences]
+a third squarefree death below 10⁶   [OPEN · question (A39): does it sit in a cell that already holds a live partner? expected answer: no, weakly · test: extend ▸observer_scan past Cremona's 500000 with curves from LMFDB]
+
+━━ SECTION 7 · CLASSIFICATION OF CELLS ━━
+
+Table 7.1. Rows: the observer curve that holds the cell and the order of χ · columns: its fate on that curve
+columns: A alive (rank^χ = 1, point non-torsion) · T test-vector death (Σ = ∅, F = 0 by H_p or J_p, L′ ≠ 0) · S sign death (ε = +1) · H hidden here (Σ_fin ≠ ∅, held by X^Σ) · E3 exception m = 3 · E5 exception m = 5 · E7 m ≥ 7 · τ nonzero-torsion cell
+entry = an example and its label (P proved or certified by points, C computed, N open problem below) · ▢ = an empty cell, see the open problems N1–N13 · · = occurs or may occur, no example singled out in the files
+
+                     │ A                     │ T                       │ S                 │ H                        │ E3                          │ E5                    │ E7          │ τ
+─────────────────────┼───────────────────────┼─────────────────────────┼───────────────────┼──────────────────────────┼─────────────────────────────┼───────────────────────┼─────────────┼──────────────
+X₀(N) χ trivial      │ 43a1…851a1 (7) C      │ 1651a1 [0], 53a1 c=5 C  │ every root +1 P   │ 91b1, 123a1… (38) C      │ 162 rank-3 cells (3+0) C    │ 14 cells (3+2) C, 13 P│ ▢ N1        │ ▢ N7
+X₀(N) χ genus        │ 1615c1 (17,−95) C     │ 1615c1 [6,1]* C         │ A29 eps orbits C  │ 1615c1 (−19,85) C        │ 4368j1, 17850cb1 P          │ ▢ N2                  │ ▢           │ ▢ N7
+X₀(N) χ order 3–6    │ 14784 order 4, 6 C    │ 1615b1 [3,0] C          │ A29 eps orbits C  │ V53 Arm I cells C        │ 1615c1 [2,1] P; 8262a1/i1 C │ ▢ N2                  │ ▢           │ ▢ N7
+X₀(N) χ order 8      │ 5538o1 C              │ 6400t1 (tv) C           │ ·                 │ ·                        │ 5538p1 P                    │ ▢ N3                  │ ▢           │ ▢ N7
+X₀(N) χ order 12     │ 14784 order 12 C      │ A29 tv (21) C           │ A29 eps (19) C    │ ·                        │ ▢ N4                        │ ▢                     │ ▢           │ ▢ N7
+X₀(N) χ order 16     │ 26202g1 C             │ ·                       │ ·                 │ ·                        │ 26202h1 P                   │ ▢ N3                  │ ▢           │ ▢ N7
+X₀(N) χ order ≥ 32   │ 3385 curves C         │ ·                       │ ·                 │ ·                        │ ▢ N5                        │ ▢                     │ ▢           │ ▢
+X^Σ, |Σ| = 2         │ 1345 cells; 91a1,     │ ▢ N6                    │ —                 │ (this row is where       │ 125 hidden L′ = 0 ▢ N8      │ ▢                     │ ▢           │ ▢
+                     │ 203b1 built C         │                         │                   │  the H column lands)     │                             │                       │             │
+X^Σ, |Σ| = 4         │ 37 cells C; 210d1 C ✓ │ ▢ N6                    │ —                 │                          │ ▢ N8                        │ ▢                     │ ▢           │ ▢
+X^Σ, |Σ| odd         │ empty by theorem (squarefree N ≡ 3 mod 4: |Σ_fin| even, A43 §11) — the excluded row
+* 1615c1 [6,1] is both: H₂ = 0 at c = 2 and a 1 + 2 exception at c′ = 1
+Open problems attached to the empty cells of Table 7.1
+  N1 (trivial cell of order 7): a trivial cell of order 7 (a rank-5 or rank-3 + rank-4 twist curve) · question: does one exist below 10⁶? expected answer: no · test: ▸m5_census:scan extended to rank-5 curves of LMFDB, 1 h
+  N2 (genus cell of order 5): a genus cell of order 5 = 2 + 3 or 4 + 1 · undecided: one exists below 10⁵ · test: in V29's genus channels, twists E⊗d with rank 3 against E⊗d′ rank 2, ellrank sweep, 15 min
+  N3: a high-order (8, 16) channel with m = 5 · question: does one exist below 10⁶? expected answer: no · test: none cheap (needs a whole Galois orbit at rank 5)
+  N4 (order-12 exception): an order-12 channel with a triple zero · question: does one exist below 10⁵? expected answer: no (none in 40 closed) · test: the remaining 3 order-12 orbits of V29, minutes each
+  N5: a death with survivor orbit order ≥ 32 · question: does one exist below 10⁶? expected answer: no (0 of 3385 to 500000) · test: none cheap
+  N6: a test-vector death on X^Σ (the local factor at a q ∈ Σ vanishing on the definite side) · undecided: one exists, at |Σ| = 2 with p² | N · test: a non-squarefree hidden cell in V57 with Πv ≠ 0 but the CD-build giving 0, a single computation
+  N7: a nonzero-torsion cell (w ∈ (1/m)Λ, m > 1) · conjecture: none at N ≤ 50000 · test: G_H against h(−4N), 10 min
+  N8: the exception class on X^Σ · expected: the constructed point is torsion, rank 3 = 1 + 2 · test: one CD-build at the smallest of the 125
+  N9: a |Σ| = 4 build · conjecture: it matches the rule · the number: n = 8 at 210d1 (−168, 5), Σ = {2, 3, 5, 7}, ρ/Πv = 64 (then 330e1 (−264, 5) n = 8, 390a1 (−312, 5) n = 4; V60 part 5) · test: one CD-build · CONSTRUCTED σ2.6t: X^{210} at 5 (Čerednik–Drinfeld, no CST, no Ribet–Takahashi): P_χ ↦ Tate(G)^{−8}, n = 8 ✓; pure genus, 8 = |Cl(−840)| times 1   [COMPUTED ⟨A43 §16⟩ ▸brandt_x210:deep · V62 part 2]
+  N10 (form on X^Σ; σ2.6q, restated σ2.6r): the flipped packet member S = Σ Δ P_E (here S = {7, 13}) whose |coefficients| are the X^{91} multipliers of 91a1, n(−8) = n(−11) = n(−15) = 1, n(−67) = 4, n(−123) = 0, n(−148) = 3, n(−723) = 7 (V59 part 2) · reason it is not at level 364: it is odd under w₇ and w₁₃ (A43 §14) · conjecture: it is a scalar form of level 4N·∏_{q∈S}q = 4·91² = 33124, trivial character, coefficients ±n(D) · the signs are the new numbers it would predict · test: S_{3/2}(33124) is about 2500-dimensional (heavy for PARI); cheaper: build the w-odd component of the vector-valued Borcherds series on the lattice O⁰ of V60 part 4, or the same test at 57a1's X^{57} (level 4·57² = 12996, about 1100-dimensional), a single computation
+  N11 (torsion factor on the Kohnen curve, σ2.6r) · CLOSED σ2.6s: it is the Hodge class, not an isogeny; 91b1 constructed on X^{91} lands on 91b1 itself (torus q(91b1)^Z) with D_ℓ ↦ (ℓ+1−a_ℓ)/3·G + 3-torsion, P_ξ = −G/3; the alternative (another curve of the isogeny class) is refuted; no V57 number changes   [COMPUTED ⟨A43 §15⟩ ▸n11_hodge · V61]
+  N12 (root +1 factor at 37b1, σ2.6s): ρ₊/(Πv·c²) = 8/9 = 4 × 2/9 where nine other prime-level curves give 2/|tors|² · the expectation was that the definite side's optimal curve is 37b2 or 37b3 (the opposite of the N11 outcome) · test: the Brandt-module (Gross) construction for the definite algebra at 37, degree of the 37b-quotient, under an hour · CLOSED σ2.6t: the factor is the content of Gross's integral series (classes 2 and 3 of one type), not the optimal curve (the expectation is refuted); against g_e the constant is 2/|tors|² at 17 of 17
+  N13 (cell gcd at three primes, σ2.6s): ∏_{q∉P} c_q fits 35 of 38; 645e1, 645f1 (gcd 2, product 1) and 455a1 (gcd 4, product 2) do not · conjecture: a 2-adic congruence of the cell, the form's content is 1 · test: the Kohnen form at level 2580 or 1820 (heavy in PARI: mfinit at level 1092 did not finish in 10 min) · RESULT σ2.6t (122 curves to N 1500): the defect is exactly 2 at 9, never more; |P| = 2, trivial torsion, generator even at both primes of P: doubled 5 of 5; P = ∅: doubled ⟺ four-curve 2-isogeny class (2 of 2); open N13′: 1311b1, 1443e1 (expected: the 2-part of coker(E(Q) → ⊕Φ_q) covers all nine)   [COMPUTED ⟨A43 §16⟩ ▸brandt_x210:n13 · V62 part 3]
+  the S column is closed by theorem at squarefree N (ε(E/K⊗χ) = ε(E)ε(E^K) for all χ); outside squarefree N the eps orbits are local and need no gap
+
+Remark 7.2 (reading the table). The A and T columns are filled wherever a computation has been carried out, so they are local and complete · the H column moves X₀(N) cells into the X^Σ rows: a hidden cell is not a dead cell · the E3 column is filled at every order up to 16 on X₀(N) and empty on X^Σ: the exceptional class has not yet been observed on the other curves · the E5 column contains only trivial cells so far · E7 and τ are empty everywhere; these are the two sharpest predictions (P2, P3)
+
+
+━━ SECTION 8 · STRUCTURAL CONJECTURES ━━
+
+Remark 8.0 (overview). Sections 1–6 describe one construction at six scales. Sections 1–3 study one level (14a1 on its pencil) through its physical interpretation; Sections 4–6 study the Fricke point φ(i/√N) at every level. The engine is the explicit Gross–Zagier–Waldspurger formula arranged as a table that can be filled without L-values: a finite local part F (the J_p tables, B_q, κ_p, H_p), a choice of curve (Σ, fixed by local root numbers), and one global integer, the order of vanishing (= rank^χ under BSD).
+
+Conjecture 8.1. The map χ ↦ (Σ(χ), F(χ), rank^χ) determines the cell: Σ chooses the curve, F says whether that curve's test vector sees the cell, and rank^χ − 1 ∈ {0, 2, 4, …} is the only global datum. Every local ingredient is determined or finite; what remains is the distribution of rank^χ − 1.
+
+Conjecture 8.2 (expected). The distribution of rank^χ − 1 obeys a law of Selmer-floor type: the exceptions (rank^χ − 1 = 2, 4) follow statistics of Poonen–Rains / Bhargava–Kane–Lenstra–Poonen–Rains type, per character, and the order-5 excess (a one-step Selmer floor at odd Cl(K)) is its first visible instance · cheapest test: the m5 census stratified by Sel₂(E^K) to 10⁶ against the BKLPR prediction for Sel₂ = 4 → rank 2, an hour · status σ2.6u: confirmed in shape (the share is flat and factors as Selmer floor × conversion); the BKLPR numbers have not yet been compared.
+
+Statement 8.3 (now a theorem on X₀(N)). The multipliers n of the height rule are Fourier coefficients: for one curve and its genus cells, n(d) up to |A|, and the extra 2 is √(c(|d|)²·…) for the weight-3/2 form of Waldspurger / Gross–Kohnen–Zagier, so all the X^Σ points of one curve form one modular generating series · test: for 91a1 or 1615c1, tabulate n over all live genus cells in the range of V57 and compare n_odd with |c(d)| of the Shimura-lift form (PARI mfshimura), minutes · status σ2.6q: on X₀(N) this is Gross–Kohnen–Zagier (1987), with the exact constant u·2^μ determined here at 963 discriminants of 6 curves; on X^Σ the n are integers and the form is not yet located (N10) · status σ2.6r: on X^{P_E} the n are the Kohnen form's coefficients divided by |E(Q)_tors|; on any other X^Σ they belong to the flipped member S = Σ Δ P_E.
+
+Question 8.4. Is ⌂14 the seed of the table, its Fricke point being ω₁/12 because Cl(−56) = Z/4 is the smallest class group in which every character dies at exactly one of two places (2 and 7)? Expected answer: no · test: list the levels at which each character of Cl(−4N) dies at exactly one place; if 14 is the first, the answer is yes.
+
+Remark 8.5 (periodicity). The organizing principle of Table 7.1 is the recurrence of the same three-way fate (A / T / H) at every level, with the exceptional class as a rare family. A complete description would predict from Selmer data alone, before any L-value, which cell is exceptional.
+
+Remark 8.6. The Fricke point is no longer a single point on X₀(N). Since σ2.6o every X₀(N) cell that is dead while L′ ≠ 0 is either a test-vector death (rare, H₂ = 0) or a cell that lives on another Shimura curve. The relational fate of the 1600 twins (§4) is the same phenomenon at one level; at the level of the family, the fate of a cell is the choice of curve.
+
+8.7 Predictions recorded before the tests above: no E7 cell below 10⁵ (conjecture) · no nonzero-torsion cell below 50000 (conjecture) · the first hidden-exception construction gives torsion (expected) · the GKZ test at 91a1 matches n_odd coefficient by coefficient (question; σ2.6q: confirmed on X₀(N), open on X^Σ) · ⌂14 is the first level with the one-place death property (question; expected answer: no)
+
+
+━━ SECTION 9 · ERRATA TO THE EARLIER SUMMARY ━━
+
+E1.0 was assembled from an earlier summary of the theory. Its numbers were checked against the files: every number of §2 (the seven ω₁ recomputed by AGM to 40 digits; Δ for k = 1..7; L/ω₁ = Πc/36; the 11 charge values against L5; m(P₇), m(P₈), their difference; m₀; both doors; V; the 1600 L′; the height at 3520; t; the L‴ values at 26202) agrees with the files or with the recomputation, with the following exceptions:
+  1 · slice: "= 2∫₀^{r₂} ds/√P" should be 4∫ (= 2ω₁); the summary's own "2·(bounded-oval period)" is correct (L3 σ2.6b, G-8)
+  2 · "three known exact zeros, all winding 1": the census has 100 integer windings to 20000 (w = 0, 1, 2, 3, 5, 7); the three are w = 1 members (A26, A27)
+  3 · κ₃ρ₃ at 4032: "(16/3)·J₃/2 ∈ {16/3, 8/3}" mixes two readings: (16/3)(J₃/2) ∈ {4/3, 2/3}; (32/3)·J₃ ∈ {16/3, 8/3} is F/(B·T₂) (A35 §4)
+  4 · "8953 curves … above 500000": the scan is 50000 < N ≤ 500000 (A32)
+  5 · "4368j1 … L‴ = 560.13": 560.13 is 11152h1 [2,1,1] in A29; the channel of 4368j1 is 2 + 1 (A39 §6)
+  6 · "0 null hits in 94 345 runs": the files record 29 451 + 59 894 + 1080 = 90 425 (Ω6)
+  7 · "U(τ₁₄) = −1/63": not found in any file (kept, labelled OPEN)
+  minor: 36288 heights are 33–41 digits in A36 (summary: 32–33) · "the 156 zeros: 40 local, 75 global, 31 open" is the σ2.5n count (now 66 / 80 / 0) · "Σ_a J₃ = 1 by Parseval (normalization, not a law)": A36 proves it as finite Fourier inversion, so it is a theorem about the normalization
+No digit of the summary was changed in §1–§5; the corrections are placed next to the original lines.
+
+
+━━ SECTION 10 · CORE STATEMENTS (σ2.6q) ━━
+
+Selection rule. A statement is included if the classification of §7 depends on it and a route to a proof exists that needs at most one further computation; every other statement is kept as an open problem carrying a number or a sign that can be checked independently. Order: dependence divided by cost.
+
+10a · the four core statements
+K1 (one curve per cell, every squarefree N). For a ring-class χ of K = Q(√−N), |Σ_fin(χ)| ≡ #{q | N : a_q = +1} (mod 2); root −1 ⟹ |Σ_fin| even (an indefinite X^Σ carries a Heegner point), root +1 ⟹ odd (a definite algebra carries a central value) · the excluded row of §7 is empty at every squarefree N, not only N ≡ 3 mod 4 · role: determines the rows of Table 7.1 · status: proved   [PROVED ⟨A43 §13⟩: every q | N ramifies in K; 𝔮² = (q) gives χ(𝔮) = ±1; ∏_{q|N}𝔮 = (√−N) is principal, so ∏χ(𝔮) = 1 and #{χ(𝔮) = −1} is even; |Σ_fin| = #{χ(𝔮) = a_q} ≡ #{a_q = +1} + #{χ(𝔮) = −1} ≡ #{a_q = +1}; ε(E) = −∏(−a_q) = −(−1)^{#{a_q = +1}}]
+K2 (locality). F(α) is a finite exact local sum at every place of the frame; the one type not yet tabulated is p inert ≥ 5 with n = 2 (with its depth-zero supercuspidal partner at p | c, J₅ at 17850cb1) · role: the A and T columns become a theorem ("everything local is finite") · route: the Fourier inversion of A36 on the cyclic torus (O_K/p²)^×/(Z/p²)^× of order p(p+1) is uniform in p, so Σ_a J_p(a, j) = 1 for every p; the four type tables from the newvector, p = 5 first, then heights at one global level · effort: a single computation   [OPEN; the next statement to prove · conjecture: F = (p+1)²·J_p/2, as at p = 3]
+K3 (the weight-3/2 law, exact). P_D = λ_E·u_D·2^{μ(D)}·c_E(|D|)·G on X₀(N) · role: the cells of each curve become one modular form, the table of the engine is its column D = d_K, and the n are no longer raw data · new part: the constant u·2^μ (computed; the genus-theory factor proved) and |λ| (computed: 1, ½; ¼ seen at 23 cells with 2-torsion) · route for |λ|: Gross's normalization of g_E (coefficients with gcd 1) against the index of the Heegner trace in E(Q)/E(Q)_tors, one reading of GKZ §II plus one lemma on 2-torsion, a single computation   [CITED Gross–Kohnen–Zagier; COMPUTED ▸gkz · the guess |λ| = 1/2^k with 2^k | #E(Q)_tors is refuted as worded (σ2.6r): |λ| = 1/|E(Q)_tors| on X^P at Z/3 and Z/5 too] · σ2.6r widens K3: the same law holds on X^{P_E} (P_E = {q : a_q = +1}) with c the same level-4N form, so K3 reads "the Kohnen form is the Heegner series of the Kohnen curve" · conjecture: |λ| = 1/|E(Q)_tors| at every curve, on the curve where the trace is integral (N11)   [COMPUTED ⟨A43 §14⟩ ▸kohnen_curve:all] · σ2.6s: the |tors| denominator is the Hodge class (P_ξ = −G/3 constructed at 91b1), the conjecture |λ| = 1/|tors| is confirmed on the curve itself, and K3 now has both sides with constants: root −1 4·Πv·∏_{q∉P}c_q²/|tors|² (38 curves, 35 clean), root +1 2·Πv/|tors|² (9 of 10)   [COMPUTED ⟨A43 §15⟩ ▸n11_hodge] · σ2.6t: the root +1 constant is 2·Πv/|tors|² against Gross's g_e at 17 of 17 (the factor 4 at 37b1 = content(g_e)²); the root −1 gcd defect is a single 2 at 9 of 122   [COMPUTED ⟨A43 §16⟩ ▸brandt_x210]
+K4 (fate). Alive ⟺ F ≠ 0 ∧ L′ ≠ 0; the exceptional class = every χ of odd order ≥ 3; life is decided with no conjecture, death is certified by points · role: the columns E3, E5, E7 · status: proved; termination of the death branch = BSD, listed in §0.4   [PROVED ⟨A38 (II), (III); A43 §3⟩]
+Table 7.1 depends only on K1–K4 and on the assumptions of §0.4; no statement below carries weight.
+
+10b · statements kept open (each with a number or sign that can be checked independently)
+constants: t = 0.21381667323970824973 (conjecture: a new period) · A/B = 5.01370418232020007348 (conjecture: irrational) · N(7) = 0.95200700977129791206 (expected: a Clausen value at an angle of ⌂14) · G_D (question: an L-value? expected answer: no) · U(τ₁₄) = −1/63 (conjecture) · N(1) = N(7)/2 through the 3-isogeny on the pocket (expected) · the integer winding (conjecture: no arithmetic beyond death and scale)   [OPEN, §2, §4, §6b]
+cells: N1 (question; expected answer: no) · N2 (undecided) · N3 (question; expected answer: no) · N4 (question; expected answer: no) · N5 (question; expected answer: no) · N6 (undecided) · N7 (conjecture: none below 50000) · N8 (expected: torsion, rank 3 = 1 + 2) · N9 (constructed σ2.6t: n = 8 ✓ on X^{210}) · N10 (conjecture: level 4N·∏_{q∈S}q = 33124 at 91a1, S = Σ Δ P_E) · N11 (closed σ2.6s: the Hodge class, P_ξ = −G/3 at 91b1) · N12 (closed σ2.6t: the content of Gross's series) · N13 (result σ2.6t: defect 2 at 9 of 122) · N13′ (expected: 1311b1, 1443e1 follow the 2-adic cokernel rule) · the F = 48 heights at 14784: 22.386183962614925754, 21.871085709113279468 (conjecture) · order-12 L′ at 1506b1, 1615b1 of order 1 (conjecture) · the 38 levels above 21000: GLOBAL share near ½ (expected) · a third squarefree death below 10⁶, in a cell with a live partner (question; expected answer: no, weakly) · visibility A42 at every exception (conjecture)   [OPEN, §6b, §7]
+deferred: G-4, G-5, the Sturm run to 9552, 26202 mod 2, 5538 mod 2 K2, generators of g1
+
+10c · the distribution row (the one global datum, rank^χ − 1 ∈ {0, 2, 4, …})
+first point: 176 rank-3 trivial cells with F(2) ≠ 0, squarefree N ≤ 10⁵ (V53 part 4); order-5 share by N quarter 3/15, 5/48, 4/50, 2/63 (0.20, 0.10, 0.08, 0.03); share ∝ N^{−a}: a = 0.70, 95% profile interval [0, 1.03]; order-5 cells at lower N than random, one-sided p = 0.024   [COMPUTED ⟨A43 §13⟩ ▸gkz:dist · V59]
+interpretation: an order-5 cell needs the root +1 twist E^K (|D_K| ≈ N to 4N) to reach rank 2; the twist law makes that ∝ |D|^{−1/4} up to logs: a = ¼ lies inside the interval, a constant share at its edge   [CITED Conrey–Keating–Rubinstein–Snaith, as a heuristic]
+expected: the exceptional class has no law of its own: its share = a Selmer floor (odd Cl ⟺ N prime ≡ 3 mod 4, §6a) × the |D|^{−1/4} twist decay · test: the same census to 10⁶ with rank-3 curves from LMFDB, a = ¼ ± 0.1 decides, a single computation   [OPEN; σ2.6u: the Selmer floor is confirmed (≈ 1/3, flat); the |D|^{−1/4} decay is refuted]
+second point (σ2.6u, the run to 5·10⁵; the Cremona tables are complete there, LMFDB was not reachable from the container, so not 10⁶): 1329 cells with F(2) ≠ 0, 105 of order 5, 0 of order ≥ 7 · share by bins 3/15, 5/48, 6/113, 21/286, 18/269, 28/297, 24/301 · a = 0.050, 95% [−0.200, 0.275] · outside N prime ≡ 3 mod 4: a = −0.15 [−0.425, 0.125], ¼ and 7/24 excluded · inside: 13/78, a = 0.80 [0.30, 0.85]   [COMPUTED ⟨A43 §17⟩ ▸distribution:fit · V63]
+the factorization: P(2-Selmer bound on E^K ≥ 2) ≈ 0.30–0.37 and P(order 5 | bound ≥ 2) ≈ 0.21–0.27 in every 10⁵ bin, both flat; the decrease at the first point came from small numbers and the thinning of the odd-Cl stratum   [COMPUTED ⟨A43 §17⟩ ▸distribution:fit]
+expected: the exceptional class has a positive density, about 8% of rank-3 trivial cells, a Selmer floor times a conversion rate, with no decay in N · test: the same census on the LMFDB curves in (5·10⁵, 10⁶], a share in [0.06, 0.10] decides · conjecture: still no order-7 cell below 10⁶   [OPEN]
+
+10d · summary
+The list of core statements is short: K1 is proved in five lines (2026-12-19), K4 is proved, K3 is a theorem of 1987 with the constant determined here, and K2 needs one further computation. The classification therefore reads: Table 7.1 is one weight-3/2 form per curve (K3), read at D = d_K, distributed onto curves by local signs (K1), filtered by finite local sums (K2), and decided by one global integer (K4) whose distribution is row 10c. The open frontier is on X^Σ: the form that carries the Shimura-curve n (N10). σ2.6r: the frontier has moved: the Kohnen form already lives on X^{P_E} (its own Shimura curve, X₀(N) only when every a_q = −1), and the open part is the flipped members (N10), which are odd under the Atkin–Lehner signs and need level 4N·∏q².
+
+
+━━ REFERENCES ━━
+ Agashe–Ribet–Stein (modular degree and congruence number) · Agashe–Stein (visibility)
+ Beauville (the Γ₁(6) family)
+ Beneish, Darmon, Gehrmann, Roset, arXiv 2403.18688 (2024)
+ Bertolini–Darmon; Kolyvagin (Euler systems of Heegner points)
+ Bhargava–Kane–Lenstra–Poonen–Rains; Poonen–Rains (Selmer heuristics)
+ Birch (the w_N identity)
+ Boyd; Brunault–de Jeu–Liu–Rodriguez Villegas; Deninger; Mellit 2011; Rodriguez Villegas (Mahler measures)
+ Cai, Shu, Tian, arXiv 1408.1733 (explicit Gross–Zagier, Thm 1.1)
+ Čerednik; Drinfeld (p-adic uniformization); Gerritzen; Manin–Drinfeld; Tate (parametrization)
+ Conrey–Keating–Rubinstein–Snaith 2002 (vanishing in twist families)
+ Gross 1987 (Brandt series, prime level); Gross–Prasad (test vectors); Gross / Perrin-Riou (norm relation)
+ Gross–Kohnen–Zagier 1987; Gross–Zagier 1986
+ Hermite–Lindemann; Gelfond
+ Kohnen 1980, 1985; Kohnen–Zagier 1981
+ Kramer; Mazur–Rubin (Selmer comparison of E and E^d)
+ Pacetti–Tornaría (composite levels)
+ Ribet–Takahashi (degree ratio)
+ Saito 1993; Tunnell 1983 (ε-dichotomy)
+ Skinner; Skinner–Urban; W. Zhang (rank-one converse)
+ Tian, Yuan, Zhang, arXiv 1411.4728 (Thm A.8)
+ Waldspurger 1981, 1991
+ Yuan–Zhang–Zhang 2013 (Gross–Zagier on Shimura curves); Yuan–Zhang–Zhang, Compositio 2009 (GKZ on Shimura curves)
+ Data: Cremona's tables (complete to 500000); LMFDB · Software: PARI/GP 2.15/2.19, cypari2, mpmath, sympy, python-flint, scipy
+
+
+change log: E1.0 (2026-12-19) first collection from σ2.6p · SKELETON gains one pointer line (line 2) · nothing else changed in SKELETON, SHADOW, VAULT, CHECKS · E1.1 (2026-12-19, σ2.6q) §5e three lines (n is a coefficient, the extra 2 is genus theory, X^{91} n integral) · §6b the extra 2 closed · §7 gap N10 · §8 statement 8.3 confirmed · new §10 the core statements (K1–K4), the statements kept open, the first distribution point · E1.2 (2026-12-19, σ2.6r) §5e the Kohnen curve line and the reason for N10 · §7 N9 gets its number (n = 8), N10 restated (S = Σ Δ P_E, level 4N∏q), N11 new (torsion factor) · §8 note on 8.3 · §10 K3 widened, the |λ| guess refuted as worded, 10b and 10d updated · E1.3 (2026-12-19, σ2.6s) §5e two lines (the Hodge class, three primes and the root +1 side) · §7 N11 closed, N12 and N13 new · §10 K3 gets its two constants · E1.4 (2026-12-19, σ2.6t) §5e root +1 line (the content of Gross's series) · table: |Σ| = 4 constructed · §7 N9 constructed, N12 closed, N13 result, N13′ new · §10 K3 root +1 constant against g_e · E1.5 (2026-12-19, σ2.6u) new §0 (13 new results, the cited list, 9 predictions) · §10c the distribution row to 5·10⁵: the order-5 share is flat (≈ 8%), the ¼ twist decay fails outside the odd-Cl stratum · §8 statement 8.2 status · E1.6 (2026-12-19) document layout: title, abstract, conventions, contents, numbered and labelled statements, references; first-person, personal and informal wording removed; the novelty percentages of §0 and the probability estimates of [OPEN] statements replaced by the words conjecture / expected / undecided / question; tags NAMED → OPEN, RECALLED → CITED; WALLS → §0.4 standing assumptions; no mathematical statement, number, SKELETON block, VAULT section or CHECKS entry changed
