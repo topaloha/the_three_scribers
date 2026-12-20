@@ -1,0 +1,212 @@
+=== 2026-12-20 00:40:33 | z-ai/glm-5.3-flash | stop=length ===
+EXTRACTION FROM THE FULL LOG — EVERYTHING THE MODELS WROTE AS FINDINGS, SORTED BY EYE INTO THREE BUCKETS. NO VERIFICATION, NO RE-DERIVATION. PLAIN TEXT ONLY.
+
+=====================================================
+CATEGORY 1 — NUMEROLOGY / HIGH PROBABILITY OF COINCIDENCE
+=====================================================
+
+FLAVOR DICTIONARY NUMBERS (all exact rationals, no mechanism shown):
+- sin²θ₁₂ = 25/81 = 0.308642; θ₁₂ = 33.74899°
+- sin²θ₁₃ = 25/1134 = 0.022046; ratio sin²θ₁₂/sin²θ₁₃ = 14 exactly
+- sin²θ₂₃ = 7/15 = 0.4667; cos 2θ₂₃ = 1/15; tan²θ₂₃ = 7/8; θ₂₃ = 43.0887°
+- tan²δ = 11/3; sin²δ = 11/14; cos²δ = 3/14; |sin δ| = √(11/14) = 0.8864; branch δ = 242.42495° (data-informed); other branches 62.42°, 117.58°, 297.58°
+- J_max = 20√1109/19683 = 0.033838; J = −(20/19683)√(12199/14) = −0.029994 (later flagged: corpus had 0.0334629/0.0296617 from an extra cos θ₁₃ bug, correction 1.1%)
+- γ_CKM = gd(c) = arctan √(7/2) = 61.87449°; cos²γ = 2/9; sin²γ = 7/9; cos 2γ = −5/9
+- 2γ − θ₁₂ = 90° exact (data 93.0 ± 4.5, +0.7σ)
+- 2β = 45°, β = 22.5°, sin 2β = 1/√2 = 0.7071
+- α_CKM = 95.6255° = 112.5° − θ₁₂/2 (+3.1σ vs HFLAV direct, live tension)
+- γ-free form sin θ₁₃ = ½ tan θ₁₂ (1 − sin θ₁₂); cap sin²θ₁₃ ≤ (5√5−11)/8 = 0.0225425 = 1/(4φ⁵) at sin θ₁₂ = 1/φ (golden ratio appears); rival cap (3−2√2)/4 = 0.042893 — two versions circulating
+- θ₂₃ sum rule θ₂₃ = 45° − θ₁₂/2 + arctan(sin θ₁₃/sin θ₁₂)
+- TM1 distance 6σ, TBM 15σ at JUNO 6-year precision projection
+- sin²θ₂₃ forks: 19/32 = 0.59375 (old skeleton), 9/16 = 0.5625, 45°, arcsin(3/4) = 48.59° — mutually exclusive alternatives, hashes D5b 71b2f0f91954faf9, M 272637179785124e
+- δ_K = 2/9 (Koide/Brannen prior art, input not prediction); A = √2; m_τ = 1776.969 MeV (+0.4σ); A = √2 and δ_K = 2/9 not simultaneously exact
+- Q_quark = m_c²m_s²/(m_u m_d m_b m_t) = 2 exactly vs fork 2e^{ln²2/14} = 2.0698 (data 2.058 ± 2.4%, +1.2σ / +0.24σ)
+- R = Δm²₃₁/Δm²₂₁ = (1+√2)⁴ = 17+12√2 = 33.9705627485 (−0.3σ); m₃/m₂ = (1+√2)² = 3+2√2
+- m₁ = 0, m₂ = 8.595 meV, m₃ = 50.097 meV, Σm_ν = 58.693 meV, m_ββ ∈ [1.490, 3.699] meV, m_β ≈ 8.88 meV
+- e^{2c} = 8+3√7 ≈ 15.937 vs m_τ/m_μ = 16.817 (5% off, dead); e^{4b} = 33.97 mass ratio reading
+- cos δ = −3/7, cos 2δ = −3/8 (old skeleton δ = 236°, retired)
+- Majorana phases α₂₁ = arctan(4/3), α₃₁ = ½ arccos(−5/27) — geometry only, flagged not derived
+- δK² + sin²θ₁₃ = 1/14 (4/81 + 25/1134 = 81/1134)
+- 25/81 and 25/1134 both numerator 25; denominators 81 = 3⁴, 1134 = 2·3⁴·7
+
+STANDARD MODEL / HEEGNER-NUMBER MATCHES:
+- SM one-loop beta numerators {7, 19, 41}: b₁ = 41/10, b₂ = −19/6, b₃ = −7 mapped to Frobenius modes {ramified, split-generator, inert} of H₋₅₆
+- 7 + 19 + 41 = 67 (Heegner number); 3/7 ≡ 67 mod 233
+- 19 = 2·7 + 5, 41 = 2·19 + 3 (alphabet 3, 5)
+- 41 = 2·21 − 1, 19 = 21 − 2, 56 = 41 + 19 − 4 (21 = det A)
+- denominators: 10 = tr A, 6 = 2·λ_min, 10 − 6 = 4 = λ_max − λ_min
+- ord₁₉(A) = 18 = 3·6, ord₄₁(A) = 5, 10 = 2·5
+- ord₁₉ + ord₄₁ = 23 = smallest principal prime > 14
+- 6 + 10 = 16 = discriminant of char poly of A
+- forward predictions 43/42, 59/58 with no physical slot
+- 7 = 14/2, 19 = 14+5, 41 = 14+27 = 14+3³
+- k = 5, 3, 2 quotients in 7λ_p − 3 = kp for p = 19, 41, 233
+
+PLANCK / COSMOLOGY / MASS NUMEROLOGY (mostly marked dead or vacuous):
+- log₂(M_Pl/m_p) = 63.4965 vs 127/2 = 63.5 (0.0035 bit); 2^127 tower; Catalan-Mersenne 4, 14, 194, 37634, 1416317954
+- 137 = 3+7+127 = 9² + 14·2²; 127 = 1² + 14·3²; α⁻¹ = 137 + 1/28 (dead); α⁻¹ = 128 − ln2/14 (dead); Parker-Rhodes 1836.15 (dead)
+- 66 = C(12,2) = N_proton = ||R_Schw||²; 204 + 1/12 universe size; N_time = 168·2⁹ + 146
+- hadron widths Γ = m/Σ ln(3N_i) (14 states 0.71% in-sample, 0/9 out-of-sample)
+- G_N = 2/(45πκ⁴) model parameter; H₀ = 67.4 and Ω_Λ = 0.68934 registered vacuous
+- 2πΔE_vac = 3.07318 vs 3 (2.44% gap); s₀ = √(3/(2π)) vs ln2 (0.31%); K(e) = 0.6782 vs ln2 (2.15%)
+- sin²θ_W candidates 2/9, 3/13, 3/8, 1−b² = 0.22318 (0.14σ, m_W/m_Z = b); m_H/m_W = e^{b/2} (0.17%)
+- m_t/m_c = 4(1+√2)⁴ = 135.88; log₂(M_Pl/m_p) = 66 − 5/2; M_min = 1.090 M_Pl; Hawking 2N(1−√(1−1/N))
+- A₁₁ mass spectrum N_proton = 66, N_electron = 223/3, N_W = 177, N_Z = 210, N_Higgs = 253, neutrino fails
+- Z.79f resonance rule, Kerr, Yang-Mills, proton decay, E10, EPRL, Borcherds — dead preprint layer
+- 49/4 = (7/2)² eigenvalue ratio = f'' ratio = class order reading; 142857 cyclic digits; 196 = 14²; 15+4√14 ≈ 29.966 vs 30
+
+CONSTANTS WITHOUT CLOSED FORM (raw numbers, no algebraic identification):
+- t = 0.21381667323970824973... shared by 1600b1/d1, 0 hits in 90425 relation-engine runs
+- m₀/L′ = 3.4252262173803738769, no rational to height 10¹²
+- A/B = 5.01370418232020007348, CF [5, 72, 1, 32, 1, 4, 3, 4, 3, 66, ...]
+- A = 0.6496081413603155, B = 0.1295665076633411
+- N(7) = 0.95200700977129791206; N(1) = N(7)/2 to 80 digits (integral identity proven, closed form not)
+- 1.6062817968233781 field constant at 3520; orbit ratio 111/110 = 1 − 1/√2 to 18 digits
+- κ = 128/5 at 1600 vs κ = 4 at 3520/2496/4032 (ratio 32 unexplained); κ₃ = 16/3 vs 16
+- L‴ values 717.3, 730.9, 831.0597, 1239.0351, 1211.8624, 1556.4979, 2998.250659, ≈720, 255.08, 560.13
+- j(−8/7) = 4956477625/941192; j(2) = −256; j(4) = 21296/25; j(7) = 9938375/21952; j(k=3) = 357911/2160 etc.
+- 582 = 2·3·97, 223101, 110543, 42207, 255569, 8953, 2118, 3385, 1417, 1940, 1902, 15016, 963, 369, 76, 122 — census counts without structural law
+- U(τ₁₄) = −1/63 (present, never rechecked); −9U = 1/7 reading
+- sinh²a₄₆ = 12167 = 23³ perfect power (breaks at 94: 1071647 = 151²·47)
+- 233 gives 4 linear factors (principal), 239 prediction confirmed 4 linear
+- 14 appearing simultaneously as level, ratio, dim G₂, ps, wall index; 28 = 4N = 2 dim G₂; 168 = |PSL(2,7)|; 1344; 1848 = 4·462 last idoneal
+- 462 = 14·33 triple point; 966 control reproduces junction (generic)
+- GOE spacings, κ-saturation, 462 junction, walls = unit logs — all killed as generic by nulls
+- C(12,2) = 66 proton claim; f'(1/6) claimed (12/13)² but actual 64800/28561 (contradiction noted)
+- ω² = 64551/38809 vs 387/233 claimed 0.014% but actually 0.1418%; three normalizations NORM-A/B/C drift
+- κ_A⁴ = 2/(45π), κ_B⁴ = 3/(8π), κ_QU⁴ = 2ln2/(45π) — three different "4"s and three different κ's conflated
+- 2/9 = cos²γ = δ_K = p/(p+s) = |E[2]|/2 reading — one number, four hats
+
+ERRORS AND CONTRADICTING CORRECTIONS IN THE LOG ITSELF:
+- cube of (5+√21)/2: one correction says = 55 + 12√21 (i.e. original right), another says = 55 + 69√21/4 — both corrections present, disputed
+- β'(r₋) = 59/81 claimed, corrected to −1
+- res β(∞) = −|z₀|² corrected to −2|z₀|²
+- res β(z₀) = −9/14 sign corrected to +9/14 real part
+- a₃ = 8479 corrected to 6079; U = 122, det = 158 corrected to 111, 75
+- "0.1% null" for neutrino pair called double counting, honest 2.3–2.9σ
+- J_max extra cos θ₁₃ bug (0.03346 vs 0.033838)
+- 560.13 attributed to 4368j1 but belongs to 11152h1
+- "three exact zeros all winding 1" — census actually has 100 integer windings
+- "above 500000" scan actually stops at 500000; "94345 runs" actually 90425
+- cap (5√5−11)/8 vs (3−2√2)/4 both used at different times
+- 33 called compact pentagon, later half-decagon with two cusps
+- "when root −1 observer has infinite order every time" — false, 184 counterexamples
+- "imaginary Heegner point of Q(√−14) we already have" — false, E^(−56) rank 0 torsion Z/2
+
+=====================================================
+CATEGORY 2 — ROUGHLY PROVEN / LOOKS SOLID ON ITS FACE
+=====================================================
+
+THE PENCIL AND DOS CORE (Lean kernel-checked, 178 then 388 theorems, 0 sorry):
+- P_k = (1+x)(1+y)(x+y) − kxy, Weierstrass [2−k, −3, −2, 3, −1], monodromy Γ₁(6)
+- Δ(k) = k³(k+1)²(k−8); singular fibres k = −1 (I₂), 0 (I₃), 8 (I₁), ∞ (I₆)
+- s(k) = (k+1, −k) exact order 6 on every fibre; 2s = (1,0) order 3, 3s = (0,1) order 2
+- 3-isogeny C₁ → C₇, φ(x) = x(x−2)²/(x−1)², φ′(x)²P₁(x) = P₇(φ(x)) exactly, ω₁(C₁) = 3ω₁(C₇)
+- k(τ) = 8η(2τ)⁹η(3τ)³/(η(τ)⁹η(6τ)³), k(τ)k(W₂τ) = −8
+- DOS = period: 4π²·DOS(A) = ω₁(C_{A+2}) for −2 < A < 6, verified to 10⁻¹⁷ at 9/2, 13/3, 63/10, 7/5
+- slice correction (−3 < A < −2): 4π²·DOS = 2ω₁ = 4∫₀^{r₂} ds/√P(s), 19+ digits at 8 points; ends: log divergence at −2⁻, 4π/√3 at −3⁺
+- seven-row table exact ω₁ to 40 digits (k=1: 5.9440258682006497... down to k=7: 1.9813419560668832...), L/ω₁ = Πc_p/36 with Πc = 2, 6, 6, 6, 12, 18, 6, torsion Z/6, rank 0, BSD with Sha = 1 all rows
+- DOS(1) = 3·DOS(7) exact; in E-variable ρ_E(√2)/ρ_E(2√2) = 3/2
+- honeycomb band gapless ⟺ −1 ≤ k ≤ 8; k = E² − μ² − 1
+- split-at-7: Δ ≡ 0 mod 7 only at k ≡ 0, 1, 6; c₆ ≡ 6 mod 7 at all three ⟹ every bad fibre at 7 split multiplicative
+- geometric-fibre theorem: (1+μ²)² = μ²(9+μ²) ⟺ 7μ² = 1 unique; egg k = −8/7, near-node E² = 1 : 8 : 64; gap/(2E_top) = 1/8 massive convention (1/(3√7) massless, not a rival)
+- gap law sinh²m = −1−k on [−4, −1]; sinh²m = k(k−8)/16 on k ≥ 8 (claimed)
+- charge column: dN/dk = DOS to 1e−26 two ways; N(k) values for k = 1..7 and 9/2, 13/3, 63/10, 7/5 all reproduced
+- room/egg mapping: k=7 ↦ 14a1, k=1 ↦ 14a4, k=−8 ↦ 14a6, k=−8/7 ↦ 14a2
+
+WEIGHT 2 FREE ENERGY (Mellit/Deninger class):
+- m(P₁) = L′, m(P₇) = 6L′ = (21/π²)L(E,2) = 1.364887338074106647, m(P₋₈) = 10L′, m(P₈) = 5L′(χ₋₃,−1) = 1.6153297360972525705
+- echo m(P₇) − m(P₈) = −0.2504423980231459
+- m₀ = 0.77917464902365664429; 3m(T) = 6L′ + 2m₀, m(T) = 0.97441221204047331198, T the tempered C³/Z₃ model with λ = (8/7)^{2/9}
+- rational-torsion plane: L′ = (5A−4B)/12, m₀ = A+B, m(T) = 3A/2, m₀ ∈ QL′ ⟺ A/B ∈ Q
+- δ₇: room P₇ integral (0), egg ±1/36; symbol defect δ₇ ∝ 4x+5y, zero exactly on the L′ line; δ₇ = 0 at both second doors
+- second doors: m(P₋₇) = L′(630a1,0)/6 = 2.1630205184345345...; m(P₄₉) = L′(2870c1,0)/12 = 3.8487460344228167...; no relation to 14a1 to height 10¹²
+- m(E) = log(139+15√85) exact; m(D) closed with G_D/2π and elliptic-log×log terms
+- pair identity m(P_k) + 2m(P₋₈/k) = (9/2)A′ holds at k = 1, 2, 5, 7 to 1e−17..1e−19
+- Bianchi volume V = 56^{3/2}ζ_K(2)/(4π²) = 20.351340750073476 (classical)
+
+WALLS / CLASSICAL READINGS:
+- b = ln(1+√2), 2c = ln(8+3√7), 2a = ln(15+4√14) = regulators of Q(√2), Q(√7), Q(√14), h = 1
+- wall = τ(χ_D)L(1,χ_D)/2h, 77 digits all three
+- L(1,χ₈) = b/√2 through genus character (8,−7) of Cl(−56) = Z/4
+- Lindemann blocks: no |G_p| = q·wall, no toric period wall equality (2-adic period ∈ Z[1/2] on 8192 cells); closest approach √7 − 3b = 0.00163
+- p-uniform Steinberg table Σ_χ α = 1 (12348 + 144060 blind cells)
+- genus channel: L(E/K, χ_gen, 1) = L(E^(8),1)L(E^(−7),1) = 3·area(Λ_E)/√14 = 2.1056856..., ratio 9 to L(E/K,1)
+- each character of Cl(−56) dies at exactly one of 2, 7;
+
+---
+
+=== 2026-12-20 00:54:46 | z-ai/glm-5.3-flash | stop=length ===
+CATEGORY 1 — NUMEROLOGY / HIGH PROBABILITY OF COINCIDENCE
+
+Mixing-angle fits (data-informed, no mechanism):
+- sin²θ₁₂ = 25/81 = 0.308642 (pulls +0.06σ to +0.79σ depending on JUNO dataset)
+- sin²θ₁₃ = 25/1134 = 0.022046; ratio sin²θ₁₂/sin²θ₁₃ = 14 exactly — but 14 is the level itself, circular
+- sin²θ₂₃ = 7/15 = 0.4667, cos 2θ₂₃ = 1/15, tan²θ₂₃ = 7/8 (lower octant, dataset-dependent, bimodal without SK)
+- tan²δ = 11/3, sin²δ = 11/14, |sinδ| = √(11/14) = 0.8864, branch δ = 242.42495° chosen from NuFIT window (data-informed); alternative branch 241.87° retired
+- γ_CKM = arctan√(7/2) = 61.87449°, identity 2γ − θ₁₂ = 90°
+- β = 22.5° = π/8, sin 2β = 1/√2; α = 95.6255° (+3.1σ tension with HFLAV direct, live stress)
+- all angles drawn only from primes {2,3,7,11}; both neutrino fractions have numerator 25
+- lepton/quark packages share sinθ₁₂ = −cos2γ (dependence, not two predictions)
+- cap sin²θ₁₃ ≤ (5√5−11)/8 = 1/(4φ⁵) ≈ 0.022542, golden ratio appears; rival cap (3−2√2)/4 = 0.042893 also circulated (weaker, vacuous)
+- reactor cap discrepancy and two competing formulas never reconciled
+
+Mass sector fits:
+- Δm²₃₁/Δm²₂₁ = (1+√2)⁴ = 17+12√2 = 33.97056 vs data 33.79±0.6 (−0.3σ)
+- m₃/m₂ = (1+√2)² = 5.828; m₂ = 8.595 meV, m₃ = 50.097 meV, Σ = 58.693 meV, m_ββ ∈ [1.490, 3.699] meV (windows derived from inputs)
+- e^{4b} = 33.9706 = mass ratio; e^{2c} = 8+3√7 = 15.937 vs m_τ/m_μ = 16.817 (5% off, dead)
+- m₂/m₁ = e^{2c} (H·3%)
+- Koide δ_K = 2/9 (Brannen prior art), A = √2, m_τ = 1776.969 MeV (A=√2 and δ_K=2/9 cannot both be exact)
+- Q_quark = 2 vs data 2.058±2.4%, alternative 2e^{ln²2/14} = 2.0698 (fork unresolved)
+- cos²γ = 2/9 = δ_K (unit mismatch flagged, same number two roles)
+- J_max normalization bug: 0.0334629 published vs 0.0338383 correct (1.1% error propagated); J = −0.029994 vs −0.02966
+- J_max = 20√1109/19683 with √1109 appearing ad hoc
+- sin²θ_W candidates 2/9, 3/13, √7/3, √2/3 (dead); m_W/m_Z = b = 0.881374 (0.14σ, FCC-ee test)
+- α⁻¹ = 137 + 1/28 (dead, 13500σ); α⁻¹ = 128 − ln2/14 (dead); 137 = 3+7+127 = 9²+14·2² (selection on known target)
+- m_p/m_e = 1836.15150 Parker-Rhodes form (dead, 200kσ)
+- m_t/m_c = 4(1+√2)⁴ = 135.88 (scale-dependent, light-degree-0 violation)
+- Higgs from noon angles 125.25 GeV (no mechanism)
+- muon g−2 as 1/858 (858 not in alphabet)
+
+Mersenne / cosmological numerology (mostly dead):
+- log₂(M_Pl/m_p) = 63.4965 vs 127/2 = 63.5 (0.0035 bit); (M_Pl/m_p)² ≈ 2^127 (0.488% off, 217σ of G)
+- Mersenne tower μ² = 1/(2ⁿ−1) at n = 2,3,5,7 with conductor cofactors 28, 2, 70, 286
+- Catalan-Mersenne sequence 4, 14, 194, 37634, 1416317954, s₅ ≡ 0 (mod 127)
+- universe size 204 + 1/12 = 3·66 + 6 + 1/12; R = l_P·2^204.0833; N_time = 204 = 12·17, twin 202, magn 6.006, h = 12
+- H₀ = 67.4 (vacuous hit), Ω_Λ = tanh²(√(9π/20)) = 0.6893448 (vacuous), family-test killed
+- 66 = C(12,2) proton root count; R_Schw norm 66; N_proton = 66
+- 49/4 = (2j₀+1)² = glue eigenratio = f″ ratio; ω² = 64551/38809; 387/233 vs 64551/38809 drift 0.14% (claimed 0.014%, wrong)
+- s₀ = √(3/2π) = 0.690988 vs ln2 (0.31% gap); K(e) = 0.6782 vs ln2 (2.15%); 2πΔE_vac = 3.07318 vs 3 (2.44% gap); f′(1/6) = 64800/28561 (claimed (12/13)² false)
+- ΔE_vac = 405/392 + (9/14)ln(7/2) − (45√14/392)π = 0.4891120 (exact formula but physical meaning quarantined)
+- hadron widths Γ = m/Σln(3N_i): 14 states within 1.8% in-sample, 0/9 out-of-sample
+- Kerr, Yang-Mills gap, proton decay, GUT ladders, EPRL, Yang-Baxter claims (dead)
+- G_N = 2/(45πκ⁴) (model parameter, not the measured constant)
+- 168 = 24·7 tones; 1344 = 168·8; 336, 840, 56, 28 rung ladder labels
+- G₂ dimension 14 = p·s; Im(O) dimension 7 = s (label coincidences)
+- 12 = ord φ(F) at 14 vs dim A₁₁ = 12 (coincidence; 46 has order 4)
+
+Level/integer coincidences:
+- 14 appearing as level, ratio, conductor, wall index simultaneously (three survivors Z2, T6, Z6 share only the integer 14 — corpus verdict: no mechanism)
+- 7+19+41 = 67 (Heegner number); 3/7 ≡ 67 (mod 233)
+- SM beta numerators {41, 19, 7} = {first inert prime with odd Hecke order, first split generator, ramified}; denominators 10 = 2·ord₄₁(A), 6 = ord₁₉(A)/3; forward predictions 43/42, 59/58 with no slot
+- 233 = 3²+14·4² principal, 239 = 15²+14 (four linear factors "confirmed" on one prime)
+- sinh²a₁₄ = 7¹, sinh²a₄₆ = 23³ perfect powers; breaks at 94 (1071647 = 151²·47)
+- 582 = 2·3·97 (no reason); 223101 curves; 535 = 582 − 47
+- 5538 = 2·3·13·71, 26202 = 2·3·13·337, shape 2·3·p·q; 1849 = 43² idoneal chain, 1848 = 4·462
+- 13 reflective rooms, only 14 passes tone fit χ² = 3.54 (others >200)
+- 23 symmetry-breaking curves; 52 curves in cell below 50000 with 50 false positives
+- 8953 curves of shape 2·3·p·q above 50000 all alive; 2118 levels with equal-local-data pairs
+- κ = 128/5 at 1600 vs 4 at 3520 (ratio 32/5 unexplained); 3/4 incomplete-L factor; 611 point F = 6
+- 50016 orientation shift 12504; 41958be1; winding values only 0,1,2,3,5,7 (no composites — small-N artifact suspected)
+- 1.6062817968233781 at 3520 unidentified; 1 − 1/√2 orbit ratio (single level)
+- 5.4484385292848075 height (37-digit match with four tuned constants — overfit risk)
+- 37-digit κ=4 at 3520; 24√|D|/(π²(f,f)h²) with 24 = 4!
+- t = 0.21381667323970824973 (no catalog match, 0 hits in 90425 relation runs)
+- A/B = 5.01370418232020007348 (no closed form); m₀/L′ = 3.4252262173803738769 (no rational to 10¹²)
+- N(7) = 0.95200700977129791206 (no closed form); N(1) = N(7)/2 to 80 digits
+- m₀ = 0.77917464902365664429; L′ = 0.22748122301235110789; m(P₇) − m(P₈) = −0.2504423980231459
+- echo identities, C_N values, L‴ values 717.3/730.9/831.06/560.13 (specific decimals, no structure)
+- arithmetic errors caught and propagated: 55+12√21
+
+---
+
