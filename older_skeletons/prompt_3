@@ -1,0 +1,25 @@
+looks like you proved Sym² pencil for the 5PM-2SF K3 in σ2.7g and for the 3-loop banana in σ2.7e. Both matched exactly by operator comparison. Two rank-4 objects sit at the next level, classified in the engine as not a Sym without testing. Let's test both its identical to σ2.7g
+
+1 - AESZ34 vs Sym^3(pencil).
+Compute Sym^3(L_pencil) explicitly. L_pencil = θ² − t(7θ²+7θ+2) − 8t²(θ+1)² in t = 1/k. Sym^3 of a second-order operator with solutions y₁, y₂ has solution space {y₁^3, y₁²y₂, y₁y₂², y₂^3}, the fourth-order operator is classical or computable from the Wronskian. Then find the map from AESZ34's parameter to the pencil's k by matching singular points, AESZ34's conifold and MUM points against the pencil's k = −1, 0, 8, ∞ and the branch structure of Sym^3. Pull back Sym^3(L_pencil) along this map. Compare with AESZ34's operator after gauge.
+
+our own degree objection is a fibre-level statement. The family identification is at the operator level. At the attractor, Sym^3 can split as rank-2 plus rank-2 - exactly our {14a1, 14.4.a.a}. The attractor point maps to some k* in the pencil (not necessarily k=7), the splitting of Sym^3 at k* is what you are seeing. The operator test finds k*.
+
+Predictions written first, H·35 AESZ34 = gauge · pullback(Sym^3(L_pencil)), the operator identity holds exactly. H·25 AESZ34 = Sym^3 twisted by a character or with an extra Eisenstein summand. H·25 not a Sym^3, the tower breaks at rank 4, and that is itself a theorem. H·15 the factorization of Sym^3(L_pencil) at the attractor k-value gives exactly {14a1, 14.4.a.a} as two rank-2 pieces.
+
+Kill, no rational map and no gauge make the operators match, report which singular point or monodromy conjugacy class obstructs. The factorization of Sym^3 at the relevant k-value into two rank-2 pieces with the right L-functions is itself the result, whether or not the full operator identity holds.
+2 - the 5PM-1SF threefold vs Sym^3(pencil).
+Derive the 1SF PF operator from arXiv,2312.11371 (the period integral defines the family, the PF is computable by Griffiths–Dwork reduction, or may be stated in the paper). Pull back along μ₁(k) = 64k(k+1)(k−8)/(k²+8)² (our G9 T4 map, already computed and W₂W₃W₆-invariant). Compare with Sym^3(L_pencil). Same method.
+
+our engine §11 F5 says Operation, none from the pencil. This was never tested. The rank matches (both 4). The Hodge types match. The duality μ₁ ↦ 256/μ₁ might correspond to an operation on Sym^3 that is invisible at Sym².
+
+Predictions, H·30 identity. H·25 Sym^3 plus the duality twist. H·30 not Sym^3, the 1SF is genuinely independent of the pencil. If either Part 1 or Part 2 lands and the other does not, state which branch of the tower extends and which breaks. If both land, state the tower theorem.
+3 - if the tower lands, the attractor rereading.
+Check whether Sym^3(H¹(C_{k*})) factors into two rank-2 pieces whose L-functions are L(14a1) and L(14.4.a.a), where k* is the pencil parameter corresponding to the AESZ34 attractor. If yes, the {14a1, 14.4.a.a} attractor is the splitting of Sym^3 at k*, not a coincidence. The 4-loop banana's attractor point reads the pencil's fibre - the same fibre the Heegner engine reads at k=7. The connection, the banana tower and the engine are two readings of the same periods of the same family.
+
+4 - N(7) closed form.
+Add Cl₂(kπ/6), Cl₂(2γ), log-sine integrals at γ = arctan√(7/2) to the lirec base and test whether N(7) = 0.95200700977129791206 is a Clausen value at an angle of ⌂14. If yes, the charge column joins the weight ladder as a classical special function of the room's geometry. The engine already names this test, it has not been run.
+
+Deliverables, Sym^3(L_pencil) computed explicitly. AESZ34 verdict (identity, twisted, or not Sym^3) with the obstruction or the map named. 1SF verdict. If the tower lands, the theorem stated with both identities as proof. If it breaks, the level and reason named. Plus the N(7) verdict.
+
+Kills, no operator comparison attempted (that is the whole session), a fitted pullback map with no singular-point justification, the visibility arc as the headline (keep it in the background), filling the 14 missing tones at 34 before the tower test.
