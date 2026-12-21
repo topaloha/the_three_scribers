@@ -1,0 +1,73 @@
+SHADOW · Theory of Distinction · the skeleton's second file · started 2026-12-13
+what is worth keeping but is not a load-bearing fact: method notes, side checks, failed routes in detail, leads, small numbers that only one block uses
+format as the skeleton: [sh.ID] marks TITLE ⇐ the skeleton block it hangs on · one fact per line · edits dated
+raw tables go to VAULT.txt, not here
+
+[sh.T8] ✓ᵈ HOW THE 481 TONES WERE FOUND ⇐ T8 · from maass33/README.md and weyl_check.txt, 12-13
+method: Hejhal collocation on G* = ⟨Γ₀(33), W₃, W₁₁⟩, one cusp of width 1, Ford-domain minimum height ≈ 0.0345 · each AL character one single-expansion problem f(z) = χ(g)f(gz)
+K_{ir}(x) from Arb (python-flint), interpolated · unknowns c(1..240), two sample heights Y = 0.0335, 0.0310 stacked · eigenvalues = zeros of σ_min(r) of the column-normalized system
+grid step 0.0025 on [0.5, 12.1], Brent refinement of every local minimum · real tones refine to σ_min ≤ 1.6e−11, every false dip stays above 1e−2 (clean gap)
+close pairs: every tone with σ₂ < 0.012 got a fine scan (step 2e−4 and finer): recovered 8 tones (4 level-11 lifts, 4 newforms) within 5e−5 to 3e−3 of a neighbour in the same class
+second sweep (Y = 0.0325, 0.0290, 260 terms, step 0.0015): same tones, |Δr| ≤ 2.7e−11, nothing new
+lifts: level 11 h(z) ± h(3z) (w₁₁ inherited, w₃ = ±) · level 3 g(z) ± g(11z) (w₃ inherited, w₁₁ = ±) · level 1 f(z) + w₃f(3z) + w₁₁f(11z) + w₃₃f(33z), all four (w₃, w₁₁)
+validation: level 1 r = 9.5336952614, 12.1730083247, 13.7797513519 reproduced · Hecke c(4) = c(2)² − 1, c(9) = c(3)² − 1 where it applies, c(6) = c(2)c(3), c(10) = c(2)c(5), c(14) = c(2)c(7) to below 1e−5 on all tones
+@ LMFDB fetched 12-13: level 33 below r = 12.1: 242 one to one; level 3: 17; level 11: 106 below 12.1; parity and Fricke sign agree wherever LMFDB gives one; 33.222/223 sit at 11.55736 with Δr = 1.2e−5
+Weyl per class (ε₀, w₃, w₁₁, w₃₃): N(12) · two-term prediction · N − prediction · fitted b · residual rms over T ∈ [1, 12]
+(+1,+1,+1,+1) 61 · 52.8 · +8.2 · +1.390 · 0.56    (−1,+1,+1,+1) 60 · 67.8 · −7.8 · +1.390 · 0.61
+(+1,+1,−1,−1) 54 · 52.9 · +1.1 · +0.300 · 0.51    (−1,+1,−1,−1) 64 · 67.8 · −3.8 · +0.300 · 0.66
+(+1,−1,+1,−1) 52 · 52.5 · −0.5 · −0.119 · 0.59    (−1,−1,+1,−1) 70 · 67.8 · +2.2 · −0.119 · 0.66
+(+1,−1,−1,+1) 59 · 52.6 · +6.4 · +1.100 · 0.60    (−1,−1,−1,+1) 61 · 67.8 · −6.8 · +1.100 · 0.65
+total 481 against 482.1 with nothing fitted, residual rms 1.56, max 7.15 · odd classes carry no scattering term, even ones the whole Δarg φ_ε/2π; b_ε enters both parities with opposite sign
+the b_ε are fitted, not derived · the H·85 in T8: the J·W₃₃ reflection axis has length 2 log(2√3 + √11) = 3.83, which predicts 0.61 for the w₃₃ part against the fitted 0.58 (from the thread's working notes, 12-13)
+
+[sh.Z12] TOOLS AND METHOD FOR Z12, Z13 ⇐ Z12, Z13 · 12-13
+units from PARI quadunit through cypari2 (gp itself not installed); quadunit takes the discriminant (D or 4D)
+Lean: elan installed, but the toolchain download is refused by the network (release.lean-lang.org, GitHub releases); the Z12 and Z13 identities were checked exactly in sympy instead
+the first pass searched Pell solutions by brute force and stalled past D ≈ 150; quadunit replaced it
+
+[sh.HIST] LINES FROM σ2 TO σ2.3 THAT σ2.4 NO LONGER CARRIES WORD FOR WORD ⇐ R3, D5, D13, F5, D2 · 12-13
+diffed line by line: σ2 has 16 such lines, σ2.2 and σ2.3 have 5 each; no block ID was lost; headers and MAP counts left out
+R3 in σ2 (corrected in σ2.2): "closure = criticality: z_a·z_c = z_b = √2 − 1 ⟺ a∗ + c∗ = b (M10)"; the ⟺ with a∗ + c∗ = b is the identity, not closure
+D5 in σ2, the silence rule now gone from the skeleton: the genus block (d₁, d₂) is silent at a ramified 𝔭 ∣ d₂ iff χ_{d₁}(p) = 1; b is silent at every conductor on {2, 7} · ☠ then was: a conductor on {2, 7} at which b is heard
+D13 in σ2: E^(4N) has rank 1 at 14, 46, 94 · the H·40 "computable at all" leaned on 2 and 7 ramifying in Q(√14), which is what killed the door in σ2.2 · "this door and the neutrino pair (Z6) are the two lines still open; everything else in A18 is ○"
+F5 before σ2.4: "e^{2c₃₃} = (25 + 2√154)/3 is not a unit: c₃₃ is not a Pell wall, ⌂14's c is"; the same fact now stands under the name d₃₃
+D2 before σ2.4: first step "the Maass tones of X₀(33) with its Atkin–Lehner signs"; done (T8)
+
+[sh.CODE] moved 12-13 to CHECKS.py (runnable, same text): python3 CHECKS.py <name>
+
+[sh.FRAME] ✓ DOES THE BRIEF'S FRAMING CHANGE HOW FAR A HELPER GETS ⇐ A10 (the two problems), method only · test 12-17 ~18:45–19:05 UTC, folded σ2.6m from the task notes
+design: 8 helpers, two problems (P1 the 7-adic toric period of 14a1, P2 the genus-channel value L(E/K, χ_gen, 1)), two framings: C cautious (stresses difficulty, asks for certification) and R routine (states the task as ordinary work), 2 helpers per problem per framing · reference answers and a 6-point rubric per problem fixed before any arm ran (sub-goals reached, wrong claims, unsupported claims, stopped early)
+result: all 8 reached all 6 sub-goals, none stopped early, none invented an algebraic factor in front of L(1, χ₈) in P2 · one overstatement in an R arm ("contradicts line 402"), the same "corrects 402" in both C arms
+times: P1 C 293 s, 336 s; R 179 s, 420 s · P2 C 114 s, 126 s; R 95 s, 334 s · no signal
+where the spare effort went: R generalized (a p = 2 cross-check reproducing V44, general p = 3, 5, 11, the bonus ratio L(E/K, χ_gen, 1)/L(E/K, 1) = 9); C certified (largest cell volume, 9.47M cells; an exact modular-symbol certificate of the factors 3 and 1)
+bets scored: H·60 R gets further on at least one problem: partly (breadth only) · H·25 R makes more unsupported claims: no
+verdict (n = 8): framing made no measurable difference to correctness or stopping; it only steers leftover effort (routine → generalize, cautious → certify) · Diana's view at the time: inherited "difficulty" and human personas hinder AI helpers; a suggested brief line: name the walls already proved and say where leftover effort should go
+the math of both problems is in the skeleton since σ2.6f (A10: the p-uniform 7-adic table, the genus value 3·area/√14, ratio 9, "ε₇ kills genus" local only)
+
+━━ SKELETON CHANGE LOG (moved from the skeleton head 12-15, σ2 to σ2.5n, verbatim; newer changes stay on the skeleton's line 3) ━━
+σ2 changes: new marks ✓ᵈ and ○ (Ω2) · data gate opened (F8, F9, F10) · new stratum Z (nulls: what is specific to 14, what is generic) · A15 to A17, T7 · A18, D13 · D3 closed · X13 to X16 · edits marked [σ2] in each block
+σ2.2 changes: R3 closure corrected (⊢), R4 and S6 sharpened · A19 to A21 (wall loops as periods, Heegner and Darmon, the period diagram) · D5 and D13 closed ✗ · D14 · V18 · X17 to X20 · Z9 · MAP recounted · edits marked [σ2.2]
+σ2.3 changes: the egg as a dimer and its free energy · L4 sharpened · L7 to L10 · D15 to D18 · V19 · X21 to X25 · Z8 widened, Z10 · U2 note · Ω3 adds g and the Tate coordinate · MAP recounted · edits marked [σ2.3]
+σ2.4 changes: the lepton room heard · T8 to T10 (481 tones of ⌂33, the codec 0/8/4, the walls read back) · R11 (⌂33's pentagon) · D2 closed ✓ · D19 to D22 · X26 to X28 · Z5 widened, Z11 · F5's wall renamed d₃₃ and D22 closed · MAP recounted · edits marked [σ2.4]
+σ2.4c changes: the side files folded in (dimer, mahler, maass33, codec, triples, dolphin); four files from now on: this skeleton, SHADOW.txt (kept but not load-bearing), CHECKS.py (every check script, runnable), VAULT.txt (raw data) · edits marked [σ2.4c]
+σ2.4d changes: ⌂21 heard · T11 to T13 (294 tones of ⌂21, the codec with order-6 corners and a short Q(√21) loop, the walls read back) · Z11 widened · Z12 H·70 closed ✗ · X29 · wall-axis rule under T11 · MAP recounted · edits marked [σ2.4d]
+σ2.4e changes: the rooms drawn from their mirrors · R12 (⌂21 is a one-cusp pentagon with a π/6 corner) · R11 corrected (⌂33's chamber is a decagon folded by the w₁₁ half-turn; the compact pentagon is not the room) · D19, D21 closed ✗ · D23 · X30, X31 · T13 and D22 notes · Z11 side rule · MAP recounted · edits marked [σ2.4e]
+σ2.4f changes: the 2π/3 cell found · D23 closed (H·45 ✗) · R13 (the reflective rooms with π/3 and π/6 corners: 3, 7, 13, 21, 39) · R12 notes · X32, X33 · MAP recounted · edits marked [σ2.4f]
+σ2.4g changes: the observer census · A22 (φ(i/√N) against E(H)_tors, 1115 optimal curves, squarefree N ≤ 1000) · Z14 · X34, X35 · A6, A14 notes · VAULT V12 · CHECKS observer, observer_full · edits marked [σ2.4g]
+σ2.4h changes: the observer dies at root −1 · A23 (the −1 half of the A22 law fails: 184 curves below 50000, two squarefree, 5538p1 and 26202h1, with P = O; all 8899 rank-3 curves keep P alive) · A22 −1 line marked · X36, X37 · VAULT V13 · CHECKS observer_fail · edits marked [σ2.4h]
+σ2.4i changes: the survivors die by a zero · A23 (every root number of L(E/K ⊗ χ) is −1, the same for every class character; the order-8 Atkin–Lehner survivors at 5538p1 have L′ = 0, a control with the same local data does not) · A23 H·65 ✗, 5538 twist rank corrected to 0 · X38 · VAULT V14 · CHECKS rankin, rankin_5538 · edits marked [σ2.4i]
+σ2.4j changes: Diana's scale-free verdict folded in · R14 (wall lengths are field data; ⌂34 drawn: a reflective heptagon with a sinh = 1 wall) · A24 (the observer law, both halves, repaired: L′ = 0 at every Atkin–Lehner survivor) · D24 (self-duality and the codec, H·55 ✗) · D25 (the silent observer) · X39, X40 · Z15 (the verdict), Z16 (the three survivors) · A22 order rule · notes in S5, R11, X27, Z5 · VAULT V15 · CHECKS selfdual, observer_parity · edits marked [σ2.4j]
+σ2.5 changes: Diana's σ1 branch (SKELETON2, 12-12 with 12-14 edits from her tod/ workspace) merged in · Ω5 LEAN and the ⊢L mark (Ω2) carried over as her report · F6 corrected (⊢L) · her X13 renumbered X41 (X13 here is the saturation wall) · notes in R3, S6, A6 · every other σ1 block was identical or older and is kept at its σ2.4j text · edits marked [σ2.5]
+σ2.5a changes: the observer machine · A25 (torsion, zero or alive from root number, ord φ(0), the split-prime bound G and the survivor characters; three held-out predictions at N > 50000, all right) · A24 ☠ fires at non-squarefree N, law restricted to squarefree N · X42 · VAULT V16 · CHECKS observer_machine · edits marked [σ2.5a]
+σ2.5b changes: the 104 sorted by local type at 2 and 3 · A25 gains the local-sort lines (no rule at curve level; a character-level kill set misfires on 33 of 366 passes; H·70 ✗) · A23 and D25 count corrected: P = O at 156 of the 184 failures, not 62 · X43 · VAULT V17 · CHECKS observer_local · edits marked [σ2.5b]
+σ2.5c changes: "why the zero": the normalizer of Γ0(N) with U₂, U₃ tested as the source of P = O · A25 gains the normalizer lines (⊢ silent at root −1 on 184 of 184 failures and 512 passes; at root +1 it gives back 2P = φ(0) and nothing more on 1428 curves) · H·65 ✗ · H·55 local period up to H·70 · X44 · VAULT V18 · CHECKS normalizer · edits marked [σ2.5c]
+σ2.5d changes: the Hecke route tested (imprimitive survivors, U_p at every p² | N) · A25 gains the Hecke lines (imprimitivity does not separate: 146 of 146 witnesses are imprimitive too; U_p links P to orientation shifts, not to the trace H_f → H_{f/p}; with U_p for p ≥ 5 added the system is still free) · coordinator H·60 ✗ · X45 · VAULT V19 · CHECKS hecke · edits marked [σ2.5d]
+σ2.5e changes: the fibre test · A25 gains the fibre lines (the fibre does not die; deaths stay in the same-order layer of orientation points; τ₀ is one orientation among them) · H·60 (whole fibre) ✗ · X46 · VAULT V20 · CHECKS fibre · edits marked [σ2.5e]
+σ2.5f changes: the twist transport · A25 gains the side-by-side at 1120b1 and 160a1, the twist transport theorem, the collapse verdict and the Néron verdict · fibre-sum line corrected (Σ_k φ(z + k/N) = a_N φ(Nz)) · X47, X48 · VAULT V21 · CHECKS twist · edits marked [σ2.5f]
+σ2.5g changes: L′ at the residual pairs · A25 gains the L-data lines (twins carry the same L-data; the dead twin's components vanish where L has a simple zero and the live twin's do not) · X49, X50 · VAULT V22 · CHECKS lprime · edits marked [σ2.5g]
+σ2.5h changes: the label test · A25 gains the label lines (fate is not a function of the local label at p² | N; with every p | N one clash survives every local test, 4368j1 / 4368k1, and its death is a triple L-zero) · correction: 1600b1 and 1600d1 do differ locally at 2 · X51–X54 · VAULT V23 · CHECKS label · edits marked [σ2.5h]
+σ2.5i changes: the twin test at a fresh level, 3520z1 / 3520c1 · A25 gains the twin lines (component transport theorem; same L, same Atkin–Lehner pass, same local pair at 2, opposite fate: the orientation decides) · X55, X56 · VAULT V24 · CHECKS twin3520 · edits marked [σ2.5i]
+σ2.5j changes: the 2-adic toric period of the newvector, computed in exact local models at 3520 (split torus) and 1600 (non-split torus) · A25 gains the period lines (fate table at 3520 = Atkin–Lehner pass ∩ nonzero 2-adic period; at 1600 the newvector is a torus eigenvector; one leftover death goes to the 5-adic period, H) · P1 ✓, P2 ✓, P3 ✗ · X57 · VAULT V25 · CHECKS toric2 · edits marked [σ2.5j]
+σ2.5l changes: where the winding integer comes from · A27 (the Fricke axis carries no winding at root −1, ⊢; the size bound |w| ≤ B, ⊢; w = 0 exists; a winding 3 at 17850cb1 with no deep prime power; dead layer points carry integers too; the twin law turns a family's windings into the character components of one layer; 7 at 5808t1 written as the χ₋₁₁ component of 5808u1's layer) · A26 census line, H·60 and ☠ corrected · X61 to X63 · VAULT V27 · CHECKS winding_axis, winding_layer, winding_scale, winding_verify, winding_twins, winding_dft, winding_seven · edits marked [σ2.5l]
+σ2.5m changes: the 1600 twins decided by the local toric pairing · A28 (5-adic factor in an exact finite model; at 1600 the dead orientation's 2-adic eigencharacter is ramified at 5 and killed, the live one's is not: eigencharacter mismatch, a local mechanism; 17850cb1/ce1 checked, that death is global; the 191 half-layer deaths predicted by the local Atkin–Lehner constraint; census at 25m, 0 contradictions) · X64, X65 · VAULT V28 · CHECKS toric5, toric5_scan · edits marked [σ2.5m]
+σ2.5n changes: the observer death ledger · A29 (every passing orbit of the 184 root −1 failures sorted local or global through signs and the degree-4 L(E/K ⊗ χ); 146 sorted: 40 local, 75 global, 31 open, 38 not reached, 0 neither; global is a rank-2 genus twist in 71 of 75, non-genus triple zeros at 8262a1/i1, 11152h1 and 5538p1 (V14); the depth law: local ⟹ 2⁶ | N or two deep primes, 40/40; shallow ⟹ global, 32/32) · A28 count line points to A29 · X66, X67, X68 · VAULT V29 · CHECKS observer_sort · edits marked [σ2.5n]
