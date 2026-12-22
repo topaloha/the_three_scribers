@@ -1,0 +1,549 @@
+BRIDGES σ3.0 · The Three Scribers Theory, skeleton 2 of 3 · 2026-12-22
+every connector between the Engine (the pencil P_k, the fibre 14a1, the room ⌂14, Heegner cells) and a field outside it: what goes to what, the map in one line, what it carries over, what would break it
+companions: NUMEROLOGY.txt · FRONTIER.txt · ENGINE.txt E1.33 · SKELETON.txt σ2.7z · CHECKS3.py · SHADOW3.txt · sk3.py · PLAN3.txt
+growth rule as in NUMEROLOGY.txt (python3 sk3.py put br <stratum>); a bridge block names two ends and one map: ⇄ line · ▸ the script · ⊳ what it carries over · ? what would break it
+◆ marks a bridge found in this session (checked in CHECKS3.py; the literature was not searched online here, the project corpus was) · a bridge already in the corpus carries its block ID
+↳ 2026-12-22 (round 4): companions now SCRIBERS.txt (the umbrella; SC.11 the whole in one screen, SC.12 the sources) and CHECKS3.py (the checks and the insert command: python3 CHECKS3.py sk put <key> <stratum> <file>, sk amend, sk kill, sk verify against the manifest at the end of CHECKS3.py); sk3.py, SHADOW3.txt, PLAN3.txt, ANCHORS3.json, LIT3.txt and the DELTA files are retired (SCRIBERS.txt SC.1 ↳ round 4); ENGINE.txt and SKELETON.txt are the read-only files ENGINE_23.txt (E1.33) and SKELETON_54.txt (σ2.7z)
+
+━━ BR.H · HEAD (what a bridge is, the three-scribes reading) ━━
+how bridges are written and how the three skeletons read as the three scribes of the Engine
+
+[BR.H1] ◇ HOW A BRIDGE IS WRITTEN, AND THE THREE-SCRIBES READING ⇐ SCRIBERS.txt
+a bridge block names two ends (an Engine object, an outside field) and one map: marks ✓ (script in CHECKS3.py named in a ▸ line), ✓ᵈ (data in the corpus, ID given, not recomputed here), ◇ and H·n (readings, with the estimate), ∿ (numerology, null stated), ○ (generic), ! (open) · @ marks a literature statement from memory, unchecked · ⊳ what the bridge carries over · ⟶ the door it opens
+reading (◇, H·25 as a navigation device, not a claim about the world): the three skeletons are the three scribes of the corpus's own language of tones ↔ loops ↔ cells: NUMEROLOGY writes the numbers (tones), BRIDGES the connections (loops), FRONTIER what is open (cells); the Engine's three descriptions of one object (spectrum, geodesics, arithmetic cells) are the template, and the Engine itself (ENGINE.txt E1.33: the arithmetic of the pencil and the fibre 14a1) is the object the three scribes write about
+what a bridge is not: an analogy without a map; every ✓ bridge carries a script or a corpus ID, every unmapped analogy is ◇ or H
+test of the whole reading: the three files should be nearly orthogonal in content (a fact belongs to one of them): sk3.py xref lists the cross-links; a fact that needs all three at once is the sign of a place where the object is seen whole (BR.I1, BR.G2, BR.P1 are the three candidates)
+↳ 2026-12-22: mark @w added: literature read online as an extract and not re-derived (FR.H2, LIT3.txt); @ keeps its meaning (recalled from memory, unchecked); a ✓ block may carry @w lines, each tied to a CHECKS3.py entry that re-derives its numbers
+
+[BR.H2] ◇ THE BRIDGE GRAPH: FIELD → BLOCKS → ENGINE OBJECT ⇐ this file
+Engine objects: P the pencil P_k · E the fibre 14a1 / class 14a · R the room ⌂14 · H the Heegner cells over Q(√−14) · N the charge N(k) · M the Mahler ladder
+lattice models and dimers: BR.I3 BR.L6 BR.L9 → P, N
+mirror symmetry, local dP₃, 5d E₃: BR.L7 BR.L8 BR.I4 → P, N, M
+scattering amplitudes (sunrise, banana, 5PM K3, gravity order): BR.G1 BR.G2 BR.G3 → P, E, R
+modular forms, L-functions, Mahler measures: BR.A1 BR.A5 BR.I2 BR.I5 → E, M
+Heegner points, Gross–Zagier, Shimura curves: BR.A2 BR.A3 BR.A4 BR.A9 → H, E
+class fields, Rogers–Selberg, Mersenne: BR.A6 BR.A7 → R, H
+hyperbolic geometry, Selberg trace formula, rooms: BR.S1 BR.S2 BR.S3 BR.S5 → R
+statistical mechanics (Ising, Z-invariance): BR.S4 BR.P1 → R
+conformal field theory, minimal models, flows: BR.L1 BR.L2 BR.L4 BR.L10 BR.P5 → R
+knots, 3-manifolds, mock thetas: BR.L5 BR.M3 → R, E (H, unverified)
+finite groups, moonshine: BR.M1 BR.M2 BR.M4 → E, R
+particle phenomenology: BR.P1 BR.P2 BR.P3 BR.P4 → R
+hubs: BR.I1 (the pencil, every face), BR.S2 (the walls, five roles: regulators, geodesics, rapidities, Ising couplings, pentagon sides), BR.P1 (the only bridge to data)
+↳ added after insertion: BR.I6 (random walks: the charge as the distribution function of the 3-step walk) → P, N; probability theory joins the list of fields
+↳ added after insertion: BR.G4 (the conifold period A(τ_c) as a Chowla–Selberg value of Q(√−6)) → P, R
+↳ links to the FRONTIER stratum: BR.I6 ↔ FR.O1 (proof route), FR.F10 (Z/3), FR.D2 (roots); BR.I3 ↔ FR.F1 (flux); BR.G4 ↔ FR.D7, FR.F9, FR.F11; BR.L1 ↔ FR.D3, FR.F7; BR.A1 ↔ FR.D1, FR.O5, FR.F3; BR.A6 ↔ FR.O7, FR.F6, FR.F8; BR.A3 ↔ FR.F2, FR.O8; BR.L7, BR.L8 ↔ FR.F5; BR.P1 ↔ FR.F4; BR.P3, BR.P4 ↔ FR.V3, FR.D4
+↳ 2026-12-22 (round 6): lattice models: BR.L13 (the three scribers as dualities of the honeycomb Green function; the phase of G is τ; loops give tones) → P, R, N
+
+━━ BR.I · INTERNAL (the pencil as the common base) ━━
+bridges between faces of the same object: pencil, honeycomb, charge, free energy, 3-isogeny
+
+[BR.I1] ✓ THE PENCIL AS ONE OBJECT WITH FIVE NAMES ⇐ EN:§1, EN:§11.0, dp3_mirror, pencil_j
+P_k(x, y) = (1+x)(1+y)(x+y) − kxy = (a+b+c)(ab+bc+ca) − (k+1)abc at (a, b, c) = (1, x, y) · P_k/(xy) = W + 2 − k with W = x + 1/x + y + 1/y + x/y + y/x · |1+x+y|² = 3 + W
+one family, five names: honeycomb (|1+x+y|² = k+1 = E² − μ²) · triangular-lattice hopping W = k − 2 ∈ [−3, 6] · equal-mass sunrise graph polynomial with t = p²/m² = k+1 · hexagon Laurent polynomial = mirror curve of local dP₃ at u = k − 2 (BR.L7) · Seiberg–Witten curve of the 5d E₃ theory at zero masses (BR.L8, H)
+discriminant Δ = k³(k+1)²(k−8) = (t−1)³ t² (t−9) · fibres I₆ (k = ∞), I₃ (k = 0, t = 1 pseudo-threshold), I₂ (k = −1, t = 0), I₁ (k = 8, t = 9 threshold): Euler numbers 6+3+2+1 = 12 · j(k) = (k−2)³(k³−6k²−12k−8)³/(k³(k−8)(k+1)²) · monodromy Γ₁(6) · section s(k) = (k+1, −k) of exact order 6
+band: gapless ⟺ −1 ≤ k ≤ 8 ⟺ 0 ≤ t ≤ 9 ⟺ −3 ≤ W ≤ 6; the torus slice carries the lattice, the positive-orthant slice carries the sunrise: two real cycles of one family (the torus locus is t ∈ [0, 9], the positive real locus t ≥ 9, since (a+b+c)(ab+bc+ca) ≥ 9abc)
+▸ CHECKS3.py dp3_mirror · CHECKS3.py pencil_j
+⊳ every face of EN:§11 (BR.I2) is this object read in a variable; the table above is the dictionary
+↳ provenance: 'honeycomb' and 'hexagon pencil' are the corpus's own names (SK:L1); 'sunrise with t = k + 1' is SK:G4; new in this file: the local dP3 mirror curve with integral genus-0 numbers (BR.L7) and the 5d E3 reading (BR.L8, H)
+
+[BR.I2] ✓ᵈ THE PERIOD MAP: NINE FACES, TWELVE TRANSITIONS ⇐ EN:§11 (σ2.7c), index only
+base X = X₀(6), Hauptmodul k(τ) = 8η(2τ)⁹η(3τ)³/(η(τ)⁹η(6τ)³), W₂: k ↦ −8/k, W₆: k ↦ 8(k+1)/(k−8), W₃: k ↦ (8−k)/(k+1) · X⁺ = X/⟨W₂, W₃, W₆⟩ with Hauptmodul γ² (Lorentz factor squared)
+faces: F1 honeycomb (4π²DOS = ω₁) · F2 weight ladder (N, m(P_k), F = m − iπN) · F3 sunrise/banana (t = k+1) · F4 5PM second self-force K3 (z = (k−8)/(k(k+1))) · F5 5PM first self-force threefold (parameter only, not a Sym³) · F6 weight-4 attractor AESZ34 (t = −7, 14.4.a.a) · F7 the fibre 14a1 = X₀(14) (observer, Heegner engine) · F8 gravity order (level-7 Eichler order in B_{2,∞}) · F9 the rooms
+transitions T1–T12 (substitutions; W₂ read on every face; T7: W₆ is a χ₋₃ twist up to isogeny; T11: the Fricke point i/√14 is the corner J ∩ Fricke of ⌂14; T12: the conifold of F4 at γ = 3 = cosh 2b, 1/z = e^{4b})
+open in EN:11.7: the Sym² statement for F4; m(P_k), F, q₀(2, ·) as Eichler integrals of Eisenstein series of level 6 (BR.I3 computes the shape for N)
+⊳ nothing here is recomputed; BR.I1, I3, I5, L6, L7 add what the table does not contain
+
+[BR.I3] ✓ THE CHARGE N(k) IS THE INTEGRATED DENSITY OF STATES OF THE TRIANGULAR LATTICE ⇐ EN:§2, ids_triangular
+W = 2cos θ + 4|cos(θ/2)| cos(φ − φ₀(θ)) on the torus: for fixed θ the φ-average of 1[W < u] is 1 − arccos(c)/π with c = (u − 2cos θ)/(4|cos(θ/2)|) (clamped to 0 and 1 outside |c| ≤ 1): N(k) = (1/2π)∫(1 − arccos c/π) dθ is exactly Prob_torus(W < k − 2) = Prob(P_k/(xy) < 0)
+N(1) = 0.4760035048856489560315 and N(7) = 0.9520070097712979120631 reproduce the Engine table to 5·10⁻²¹ (34-digit quadrature) · a 1500 × 1500 torus grid gives 0.476016 and 0.952004 · N(7) − 2N(1) = −2.4·10⁻³⁵ at 34 digits (−5.8·10⁻¹¹¹ in NU.W3)
+reading: the Engine's law is IDS_W(5) = 2·IDS_W(−1) for the triangular lattice: at the energy u = 5 the occupied fraction of the Brillouin torus is exactly twice its value at u = −1; the fraction above u = 5 is 1 − N(7) = 0.0479929902287
+F = (1/4π²)∫∫ log(W − u − i0) = m − iπN: Re F is the Mahler measure, Im F = −π × the occupied fraction; above the band (k > 8) N = 1 and Im F = −π: the sign that BR.L7 needs
+Eisenstein form: N = 1 + (6√3/π)Λ(q), Λ(q) = Σ aₙqⁿ/n, aₙ = Σ_{d|n} ψ(d)(n/d)², ψ = (−3|·) on odd d: weight-3 Eisenstein series with U₃E = 9E (NU.W3); the second zero of N(3y) = 2N(y) is NU.W3
+▸ CHECKS3.py ids_triangular · CHECKS3.py charge_hecke
+⊳ FR.O1 (proof of N(7) = 2N(1)), FR.O2 (the second root)
+↳ provenance: the one-dimensional integral for N(k) and the digits N(1) = N(7)/2 are the Engine's own (EN:§2, SK:L5 'pocket filling'); this block adds the lattice variable W (u = k − 2), the identification N = Prob over the Brillouin torus of W < u, and an independent 34-digit recomputation of the table
+↳ see BR.I6: the same N is the distribution function of the 3-step planar random walk, with N(0) = 1/4 and the modular parametrization dN = (√3/π) a(q²) dk/(k+4)
+
+[BR.I4] ◇ H·70 F = m − iπN IS THE COMPLEXIFIED MIRROR MAP OF LOCAL dP₃ ⇐ BR.I3, BR.L7
+for k > 8: m(P_k) = log u − Σ aₙ/(n uⁿ) = −t(z), z = 1/u, t = log z + Σ aₙzⁿ/n (series verified against 96 × 96 quadrature at k = 14: difference 1.4·10⁻¹⁶, dp3_mirror) · F = m − iπ there, so e^{−F} = −z·exp(Σ aₙzⁿ/n) = Q′, the variable in which the genus-0 numbers of BR.L7 are integers: the B-field offset iπ of the Engine's N = 1 region is the sign (−1)^{K·β} of local dP₃
+inside the band N varies continuously: F is the analytic continuation of t along the real k axis through the cusp k = 8 and below, with Im t = −πN(k) the B-field
+@ the identification Re t = −m for these polynomials is Rodriguez Villegas' (cited in EN:F2); the content added here is the sign twist and the integrality (BR.L7)
+test: continue t(z) numerically to k ∈ (−1, 8) and compare −π Im t with N(k) of the table (≥ 20 digits) · ✗ if it differs by anything but monodromy
+▸ CHECKS3.py dp3_mirror
+⟶ FR.F5 (read the Engine's weight ladder as the (1, t, ∂F) triple of local dP₃)
+
+[BR.I5] ✓ THE 3-ISOGENY AND THE ISOGENY SQUARE OF THE CLASS 14a ⇐ EN:§1, EN:F3, isog_square
+the four pencil members k = 1, 7, −8, −8/7 are four of the six curves of the isogeny class 14a (all of conductor 14): pairwise cyclic isogeny degrees 1↔7: 3 · −8↔−8/7: 3 · 1↔−8: 2 · 7↔−8/7: 2 · 1↔−8/7: 6; class positions in PARI's ellisomat order: k = 7: 0, 1: 1, −8/7: 3, −8: 4 (14a1, 14a4, 14a2, 14a6 as in EN:F3)
+W₂: k ↦ −8/k is the 2-isogeny edge, φ(x) = x(x−2)²/(x−1)² (φ′² P₁ = P₇∘φ) the 3-isogeny edge: the pencil realizes the 2 × 2 sub-square of the 2 × 3 isogeny graph of 14a (the 9-isogeny node is not a pencil member)
+numbers on the square: m(P_k)/L′ = 1, 6, 10 at k = 1, 7, −8 · N(7)/N(1) = 2 · ρ_A(−1)/ρ_A(5) = 3 · ω₁(C₁) = 3ω₁(C₇)
+▸ CHECKS3.py isog_square
+⊳ the Engine's whole numerics sits on one isogeny square: FR.O1 asks which relation among N, m, ω₁ the square forces
+
+[BR.I6] ✓ THE CHARGE IS THE DISTRIBUTION FUNCTION OF THE 3-STEP PLANAR RANDOM WALK, WITH A MODULAR PARAMETRIZATION ⇐ BR.I3, walk3_cdf, psi_cubic
+identity: |1 + x + y|² = 3 + W, so with (x, y) uniform on the torus 1 + x + y is the endpoint S₃ of a three-step unit-length planar walk (first step fixed) and N(k) = P(|S₃|² < k + 1): the sunrise variable is the squared radius, t = r²
+✓ N(0+) = 1/4 to 7·10⁻⁴⁰: the Engine's charge at the pseudo-threshold k = 0 is the classical value P(|S₃| < 1) = 1/4 (@ recalled: Pearson-type result) · N(8) = 1 (the radius 3 is the maximum) · N(−1) = 0
+✓ density: dN/dk = p₃(√(k+1))/(2√(k+1)) with the recalled closed form p₃(x) = (2√3/π)·x/(3 + x²)·₂F₁(1/3, 2/3; 1; ψ), ψ = x²(9 − x²)²/(3 + x²)³ (@ recalled: Borwein–Straub–Wan–Zudilin), agreement 2.5·10⁻³² at x = 1.5, 2, 2.5, 2.8; ψ has a log singularity at x = 1 (t = 1, the pseudo-threshold I₃ fibre)
+✓ modular form of the density: with t = k(τ) + 1 on X₀(6), ψ(t) = c(q²)³/a(q²)³ (Borwein cubic theta functions at 2τ; the degree-3 map X₀(6) → X₀(3)) to 2.7·10⁻³⁰ at four τ, so ₂F₁(1/3, 2/3; 1; ψ) = a(q²) = Σ q^{2(m²+mn+n²)} and
+  dN = (√3/π)·a(q²)·dk/(k + 4): a weight-3 integrand (weight-1 theta × weight-2 logarithmic differential), the Eichler integral of weight 3 for χ₋₃ that EN:E1.32 writes as 1 + (6√3/π)Λ(q) (BR.I3); the pole at k = −4 is a fixed point of W₃ (γ = 0, BR.G2)
+✓ N(7) = 2N(1) is the only integer relation of height 10⁴ among 1, N(1), …, N(7) (PSLQ at 45 digits): the isolated coincidence is the 3-isogeny pair 14a4 (k = 1) ↔ 14a1 (k = 7), not a pattern of the whole column
+in the random-walk language: P(|S₃|² < 8) = 2·P(|S₃|² < 2), P(|S₃| < 1) = 1/4
+▸ CHECKS3.py walk3_cdf · CHECKS3.py psi_cubic
+⊳ FR.O1 (route to a proof through the cubic map and the Hecke relation a_{3n} = 9aₙ) · FR.D2 · BR.G1 (the banana integrals at τ = 0 are the walk's moments W₃(s); the sunrise at p² = t m² is the walk's density at radius √t)
+↳ the integrand is Eisenstein: a(q²)·q dk/dq/(k + 4) = 6·Σ s(n)qⁿ with s(n) = sg(n) + sg(n/2), sg(n) = Σ_{d|n} χ(n/d)d², χ = (·/3): exact to q⁸⁹ (c₃ₙ = 9cₙ, multiplicative), i.e. 6[E(τ) + E(2τ)] with E the weight-3 Eisenstein series of level 3, character χ₋₃. Hence in closed form, with q = e^{2πiτ} and τ = 1/2 + iy on the physical band: N(k(τ)) = 1 + (6√3/π)·Σ_{m≥1} (χ(m)/m)·[q^m/(1−q^m)² + ½q^{2m}/(1−q^{2m})²], agreeing with the walk CDF to 40 digits at four y; k(y₁) = 1 at y₁ = 0.2229955368757057243345235 and k(3y₁) = 7 exactly (3y ↔ q³), N(3y₁) − 2N(y₁) = −4.6·10⁻⁴¹ ▸ CHECKS3.py charge_lambert
+↳ Sturm-type remark: the Sturm bound of weight 3 on Γ₀(6) (index 12) is 3, far below the 89 coefficients matched; the identity is a theorem of modular forms provided a(q²)·Dk/(k + 4) has no pole on H or at the cusps, and the only candidate, k = −4 (W₃ fixed point, t = k + 1 = −3, ψ = ∞), is cancelled by the zero of a(q²) there (c³/a³ = ψ = ∞ ⟹ a(q²) = 0) · H·90 that the identity is exact ▸ CHECKS3.py charge_lambert
+↳ 2026-12-22 prior art (BR.I7): the modular parametrization of the density, the Lambert series of the distribution function and the hypergeometric closed form of p₃ are published (Borwein–Straub–Wan–Zudilin arXiv:1103.2995 and arXiv:1508.04729 §4.2; Straub–Zudilin arXiv:1801.06002; @w), so the recalled marks on p₃ above are upgraded from @ to @w; the Engine's form is the W₂-conjugate chart covering k ∈ (0, 8), the published one covers k ∈ (−1, 0) ▸ CHECKS3.py lit_walk
+
+[BR.I7] ✓ THE CHARGE'S LAMBERT FORM IS PUBLISHED IN THE x < 1 CHART; THE ENGINE'S CHART IS ITS W₂ CONJUGATE ⇐ BR.I6, BR.I3, lit_walk, charge_translate_pair
+@w Straub–Zudilin (arXiv:1801.06002, read as an extract): the endpoint radius x of the 3-step walk has the modular parametrization x(τ) = 3η(τ)²η(6τ)⁴/(η(2τ)⁴η(3τ)²) on Γ₀(6); the density p₃ = (2√3/π)η(2τ)²η(6τ)²/(η(τ)η(3τ)) is a weight-1 η-quotient; P₃(x) = ∫₀ˣp₃ = (3√3/π)[S(q) − 4S(q²)] with S(q) = Σ_{m,n≥1} χ₋₃(m)(n/m)q^{mn}, an antiderivative of the weight-3 Eisenstein series E(τ) − 8E(2τ), E = η(3τ)⁹/η(τ)³
+✓ the square radius of the published parametrization is the Engine's Hauptmodul in the chart conjugated by W₂ = [[2,1],[6,4]]: x²(τ) = 9η(τ)⁴η(6τ)⁸/(η(2τ)⁸η(3τ)⁴) = k(W₂τ) + 1, maximal residual 5.7·10⁻³⁰ at six complex τ; the same function is the 3-loop banana Hauptmodul of arXiv:2502.15326 (@w, BR.G6)
+✓ the published modular density equals the hypergeometric density of BR.I6 at six y (9.1·10⁻²⁷) and the published Lambert series equals ∫₀ˣp₃ at y = 0.2, 0.5, 0.8 (5.7·10⁻³¹); on τ = iy the radius covers x ∈ (0, 1) only (x(0.02i) = 1.0 at the cusp 0), so the published chart is the logarithmic side k ∈ (−1, 0) of the Van Hove point; the extract's statement that the axis covers (0, 3) was wrong (recorded in LIT3.txt)
+✓ the Engine's form (BR.I6) in the same S is N = 1 + (3√3/π)[2S(q) + S(q²)] on Re τ = 1/2, q = −e^{−2πy}: the chart 1 < x < 3, k ∈ (0, 8), where N(7) = 2N(1) lives; at τ = W₂(iy) the same form has real part −2P₃(x(iy)) (1.7·10⁻³⁰) and a nonzero imaginary part (0.0547, 0.1800, 0.2777, 0.3078 at y = 0.3, 0.5, 0.8, 1.5): the Eichler integral continued through the cusp 1/2 carries a period and is not a probability
+✓ reformulation at the Hecke translates (not a proof): at τ₁ = 1/2 + iy₁, y₁ = 0.222995536875705724334523496075 (k = 1 and k(3τ₁) = 7) the points τ₁ + 1/3 and τ₁ + 2/3 have k = −10 ∓ 9√3 i, the roots of k² + 20k + 343 (product 343 = 7³); with N(τ) + N(τ + 1/3) + N(τ + 2/3) = 9N(3τ) − 6 the identity N(7) = 2N(1) is equivalent to N(τ₁ + 1/3) + N(τ₁ + 2/3) = 17N(1) − 6, and N(τ₁ + 1/3) = 1.0460297915280161263 − 1.0000450280562748393 i, whose real part is (17N(1) − 6)/2 (45 digits)
+verdict: the Eisenstein–Lambert form, its weight-3 integrand and the modular parametrization of the walk are prior art; the sheets read in round 1 do not contain (a weak negative, 15 sheets): the chart k ∈ (0, 8), the identity N(7) = 2N(1), the translate law with the lattice identification of N (BR.I3)
+▸ CHECKS3.py lit_walk · CHECKS3.py charge_translate_pair
+⊳ FR.O1 · BR.I6 (↳ prior art) · NU.W3 (↳) · BR.G6
+↳ 2026-12-22 (hecke3_modular_equation, ✓): the level-3 modular equation of the Hauptmodul is exact: for K = k(3τ) the three translates X_j = k(τ + j/3), j = 0, 1, 2, are the roots of Φ(X, K) = X(X − 8)² − 9KX(X − 8) + 9K²X(X + 1) − K³(X + 1)² = 0, with e₁ = K³ − 9K² + 9K + 16, e₂ = −2K³ + 9K² + 72K + 64, e₃ = K³ (relative residual 1.4·10⁻⁶⁰ at 24 values); disc_X Φ = −243K²(K − 8)²(K + 1)²(K² − 4K − 8)² and disc_K Φ = −27X²(X − 8)²(X + 1)²(X² + 20X − 8)²; K = 0, 8, −1 are cusps, and K = 2 + 2√3 is the value of k at τ = (1 + i)/2 (checked; the conjugate value is not located); H·65: the cover of the K-line by X₀(18) is cyclic of degree 3 with two branch points, so the remaining zeros of the discriminant are double points of the image curve ▸ CHECKS3.py hecke3_modular_equation
+↳ 2026-12-22 (round 2, LIT3.txt LT.R2): a further search (ten results) and the fetched papers contain nothing on N(7) = 2N(1) or on the pair k = 1, 7 in the tables of Straub–Zudilin (a weak negative); the chart 1 < x < 3 of the W₂-conjugate parametrization is not in the extract of arXiv:1801.06002, and the extract again states that the p₃ axis maps onto (0, 3), which the script refutes (x(iy) → 1 as y → 0, the axis covers (0, 1)): misextracted range or misread path, unresolved; the value N(0) = 1/4 is Rayleigh's published theorem for n = 3 (P(|S_n| ≤ 1) = 1/(n + 1), arXiv:1007.4870, @w)
+
+[BR.I8] ✓ THE PENCIL AS GENERATING OBJECT: THE SEED IS ITS ARITHMETIC GROUND STATE, THE WALLS AND THE SECOND RELATION OF THE DICTIONARY ARE ITS KINEMATICS ⇐ BR.I5, BR.P1, BR.G7, NU.C1, hub_seed, hub_dictionary, hub_quark2
+pencil P_k = (1 + x)(1 + y)(x + y) − kxy over X₀(6); z = (k − 8)/(k(k + 1)) (BR.G7), t = |z|, x = √z, γ_kin = (x + 1/x)/2
+✓ ground state: conductors of the fibres at 11 730 rational k of height ≤ 40 (pari): least 14, only at k = 1, 7, −8, −8/7 (class 14a, BR.I5); then 20 at −2, 4 · 30 at −1/3, 3, −8/3, −8/9, 9, 24 · 34 at −1/2, 16 · 36 at the W₃ points 2, −4; every fibre has a point of order 6 and 11 is the only conductor below 14 (@ recalled, Cremona; torsion 1 or 5): 14 is the least conductor of any fibre, so the seed N = ps = 14 is the arithmetic ground state of the pencil
+✓ rooms: the room of a rational k is (p, s) = (denominator, numerator) of |z|, tan²γ = |z|, N = ps; a coprime pair occurs iff p² + 34ps + s² is a square (Apéry form), the roots of sk² + (s + p)k − 8p = 0 being k and W₆(k); by N: 1, 5, 10, 14 = (2, 7), 21, 56, 60, 66, 70, 105, 114, 130; (2, 7) is the first with p > 1 (81 + 32·14 = 23²), at k = 1 and −16/7 = W₆(1); √(1 − 34z + z²) = (k² − 16k − 8)/(k(k + 1)) is rational · the cusp distances (k + 1), (8 − k) add to 9 = 3² for every k and equal (2, 7) at k = 1 (they differ from the |z|-reading by the factor k: agreement at k = 1 only, no coincidence claimed)
+✓ controls: rooms with N ≤ 39 (1, 5, 10, 14, 21) are all reflective levels (chance 0.2 %, 1.2 %, 12.6 % by pool: no claim) · the shape q = p + 1, s = p² + p + 1 is a room only at p = 2 for p ≤ 10⁶ (chance about 12 % at p = 2) · rooms with p + s = q² occur at q = 3, 9, 11, 11, 17, …: the pencil alone does not select q = 3
+✓ walls: z = −7/2, −2/7, −56, −1/56 at k = 1, −8, −8/7, 7 equal −(sinh²c, 1/sinh²c, sinh²a cosh²a, 1/(sinh²a cosh²a)) for sinh²(a, b, c) = (7, 1, 7/2); sinh b = 1 = |x| at the fixed points of W₂, W₃ (±2√2 i; 2, −4): the walls of ⌂14 are values of |x| at the ground-state fibres and the Atkin–Lehner corners · W₂, W₃: z ↦ 1/z, W₆ fixes z, two fixed points each, swapped by the other two (CM −8, −3, −24, FR.D7); X₀(6)/⟨W₂, W₃, W₆⟩: three cone points of order 2, one cusp, area π = 2 · area ⌂6 (area_ratios)
+✓ k = 1 (t = 7/2): tan γ = |x|; θ₁₂ = gd ρ, ρ = ½ ln t (the second free relation w = ln sinh c of BR.P1); tan θ₁₂ = |γ_kin| = 5/(2√14); Koide phase cos²γ = 1/(1 + t) = k(k + 1)/(k² + 8) = 2/9; sin θ₁₂ = (t − 1)/(t + 1) = 1 − 2δ = 5/9; sin θ₁₃ = sin θ₁₂/(2√t), so sin²θ₁₂/sin²θ₁₃ = 4t = 14; R4 (2γ − 90° = θ₁₂) is the Gudermannian identity in t (10⁻⁵¹ at five t)
+✓ W₆ point k = 8 + 6√2: γ_kin = 3, z = 17 − 12√2, ρ_c = arccosh 3 = 2b, e^{2ρ_c} = (1 + √2)⁴ = 17 + 12√2, tan 2β = sinh(ρ_c/2) = 1; closures of the corpus: α = 180° − β − γ = 95.6255°, θ₂₃ = 45° − θ₁₂/2 + arctan(sin θ₁₃/sin θ₁₂) = 43.0887° (R3, sin²θ₂₃ = 7/15)
+✓ data: Koide phase 0.222239 ± 4·10⁻⁵ gives k = 1.00006 ± 0.00014, sin²θ₁₂ = 0.3036 ± 0.0064 gives k = 1.008 ± 0.010; of 29 680 rational Euclidean points of height ≤ 60, 2 lie within 3σ of the Koide phase, 839 of sin²θ₁₂, 1 282 of sin²θ₁₃, and the same two (k = 1, −16/7) within 3σ of all three (functions of one t: uniqueness, not a chance level)
+✓ post hoc (room looked up after the PDG 2026 apex, FR.D9): the room (1, 5), |z| = 5 at k = −2 (conductor 20, next after 14) and 4/5; tan²γ = 5, β = 22.5°: ρ̄ = 0.1563, η̄ = 0.3495, α = 91.595°, pulls −0.14, −0.89 (CKMfitter), +0.02, −1.34 (UTfit), χ² = 0.8, 1.8 against 12.3, 16.2 of the registered apex; direct γ −0.18σ, direct α +2.03σ (registered −1.62σ, +3.12σ); apex tan²γ = 5.09 ± 0.63, 5.28 ± 0.63: one of seven rooms with N ≤ 60 in [4.7, 5.5] (chance 24 %); price: R4 across the sectors fails (θ₁₂ = 41.81°, sin²θ₁₂ = 0.444 against 0.3036 ± 0.0064, 22σ); (3, 11) of δ_PMNS is not a rational point (1252 is not a square)
+H·35 that the seed is structure and not coincidence: the lepton point is the arithmetic ground state of the pencil; of the twelve contents of NU.P1–P7 (θ₁₂, θ₁₃, the ratio 14, θ₂₃, R3, δ_PMNS, mass ratio, γ, 2β, α, R4, Koide phase) 8 are generated by one function family at k = 1 and the W₆ point (θ₁₂, θ₁₃, 14, γ, R4, mass ratio, 2β, Koide phase), 3 more through the closures (α, θ₂₃, R3), δ_PMNS is the orphan; the six assignments of functions to observables (δ, θ₁₂, θ₁₃, γ, ratio, 2β) are not derived, only relocated from five rapidities of the room to functions of one point; the ledger of this reading: FR.F4
+H·12 that the quark side sits at the room (1, 5) instead of the seed (decided by a direct γ with σ ≤ 1°: 65.91° against 61.87°) · H·10 that conductor rank labels the sectors (14 lepton, 20 quark apex), the next being conductor 30 at t = 12/5 (k = 3, −8/3; γ-type angle 57.17°) with no observable known for it
+▸ CHECKS3.py hub_seed · CHECKS3.py hub_dictionary · CHECKS3.py hub_quark2
+⊳ FR.F4 (count, ledger) · FR.F7 (the identities hold at every t, the seed-specific content is k = 1) · NU.C1 · BR.P1 · NU.P7 · FR.V4; open: a mechanism that puts flavour on the Euclidean band of the 5PM variable, the reason for the ground state, δ_PMNS off the pencil, the six assignments
+↳ 2026-12-22 (round 3, caveat on the data line): the Koide phase of the data is Brannen's angle δ in radians (0.222239 ± 4·10⁻⁵ rad) and the pencil quantity is the pure number cos²γ = 1/(1 + t); their equality at 2/9 is the identification of NU.P7 (H·25), not a result on the pencil; the localisation of k that does not use it is the one from sin²θ₁₂ (k = 1.008 ± 0.010, 839 points of height ≤ 60 inside 3σ), and the uniqueness of k = 1 and −16/7 rests on the Koide window ▸ CHECKS3.py hub_dictionary
+↳ 2026-12-22 (round 4, rotation and boost): γ_kin² − 9 = (k² − 16k − 8)²/(4k(k + 1)(k − 8)), so the sign of k(k + 1)(k − 8) splits the real pencil: on the Euclidean band (z < 0) γ_kin is imaginary, a rotation, with γ_kin² = −25/56 = −tan²θ₁₂ at k = 1; on the physical band (z > 0) γ_kin ≥ 3, a boost, with equality only at the W₆ points k² − 16k − 8 = 0; the twelve contents by writer: rotation at k = 1: γ, θ₁₂, θ₁₃, the ratio 14, the Koide phase · boost at the W₆ edge: 17 + 12√2 and 2β (the same point is γ = 3 of the 5PM K3′, BR.G7) · identity of the kinematics: R4 · closures: α, θ₂₃, R3 · orphan: δ_PMNS (NU.P4 ↳ round 4) ▸ CHECKS3.py scribers
+
+[BR.I9] ✓ THE THREE PAIRINGS: EACH ATKIN–LEHNER INVOLUTION PAIRS THE FOUR CUSPS AND OWNS ONE HARMONIC ORBIT ⇐ BR.I8, NU.C1, BR.G7, pairings
+⇄ the Klein group {1, W₂, W₃, W₆} of X₀(6) ⇄ three orbits of points of the pencil, one per involution, read by the dictionary of BR.P1
+✓ cusps I₁, I₂, I₃, I₆ at k = 8, −1, 0, ∞ (widths 1, 2, 3, 6): W₂ pairs {I₁, I₂}, {I₃, I₆}; W₃ pairs {I₁, I₃}, {I₂, I₆}; W₆ pairs {I₁, I₆}, {I₂, I₃}
+✓ the four harmonic conjugates of a cusp with respect to the opposite pair form one orbit of the Klein group: W₂: {1, −8, 7/2, −16/7}, z = −7/2 (the room (2, 7) of the seed) · W₃: {−2, 4, −10, 4/5}, z = −5 (the room (1, 5)) · W₆: {−1/2, 16, 17, −8/17}, z = 34 = z_c + 1/z_c with z_c = 17 − 12√2, γ_kin² = 9 + 1/136, just past the conifold
+✓ least conductors 14, 20, 34, each at two points of its orbit, the other two points 9 times as large (126, 180, 306); null: orbits of points of the same heights hold a conductor ≤ 36 with probability 1.0, 0.81, 0.76 (0.62 for all three), so the conductors are no evidence
+✓ the orbit acts on the dictionary only by t ↦ 1/t (γ ↦ 90° − γ, sin θ₁₂ ↦ −sin θ₁₂, Koide phase ↦ sin²γ) and fixes no assignment
+◇ the three scribers read as the three involutions: W₂ owns the room of the Object (⌂14), W₃ owns the room (1, 5), where the quark apex of the fits sits (BR.I8, hub_quark2), W₆ owns z = 34, the rational shadow of the boost point 17 + 12√2 (the ratio 34 against 33.97056, β = 22.477° against 22.5°: not separable by present data)
+▸ CHECKS3.py pairings
+⊳ the two sectors of SK:O6 as two pairings of one set of cusps: fork (A)/(B) of FR.F4 ↳ round 5; the Object keeps ⌂14 for the quark side until a direct γ with σ ≤ 1° decides
+? a harmonic orbit whose room carries no observable in either reading, or a quark angle that settles at 61.87° (then the W₃ orbit is idle)
+↳ 2026-12-22 (round 6): the three involutions act on one physical lattice as exact dualities of the honeycomb Green function (BR.L13): W₂ metal ↔ insulator, W₃ and W₆ dispersion ↔ absorption inside the two half-bands, fixed energies √3e^{−b}, √3, √3e^{b}
+
+━━ BR.A · ARITHMETIC (L-values, heights, modular forms, Mersenne) ━━
+Mahler measures to L-values, Heegner heights to L-derivatives, the eta product, Rogers-Selberg, Lucas-Lehmer
+
+[BR.A1] ✓ MAHLER MEASURE ⇄ L-VALUE: THE BEILINSON LADDER ⇐ NU.W1, EN:O11, mahler_table
+bridge: the regulator of the symbol {x, y} on the torus cycle of E_k (the Mahler measure, BR.I3) equals a rational multiple of L′(E_k, 0), the shape of Beilinson's conjecture for K₂ of an elliptic curve
+numbers: 79 rationals r_k (NU.W1) at 10⁻³⁵, among them the Engine's doors k = −7 (630a1, 1/6) and k = 49 (2870c1, 1/12); the three conductor-14 members k = 1, 7, −8 carry r = 1, 6, 10; m(P₈) = 5L′(χ₋₃, −1) at the van Hove point
+known: m(P₁) = L′(14a1, 0) and the k = 7, −8 cases are Mellit's theorem (cited in EN:§2, read there); the integer-k ladder is Boyd-type (Boyd 1998 not opened here)
+open: the law of r_k: no pattern against Tamagawa product or torsion; denominators up to 402 (k = −39: 1/402 at conductor 69654)
+▸ CHECKS3.py mahler_table · CHECKS3.py mahler
+⊳ FR.D1 (the table as data for the amplitude and mirror-symmetry readers: at integer k the real part of the complexified Kähler parameter is r_k·L′) · FR.O5
+↳ 2026-12-22 (BR.A10): three rows of the ladder are theorems of Rogers–Zudilin type, k = 2 (r = 1/2 at conductor 36), k = 4 (2 at 20) and k = −2 (3 at 20), reproduced by ✓ lit_rz; with the conductor-14 cases k = 1, 7, −8 six of the 79 rows are proved and 73 remain of Boyd type; the pencil is also the Γ₁(6) surface of Brunault–Neururer (BR.A11) ▸ CHECKS3.py lit_rz
+
+[BR.A2] ✓ᵈ HEEGNER POINTS, GROSS–ZAGIER, KOHNEN, GKZ: THE ARITHMETIC CORE ⇐ EN:O1–O6, §5–§7, §10
+the Engine's constants are claims of the form "ratio of a height or a Fourier coefficient to an L-value equals a normalization": O1 the Kohnen plus form of level 4N is the Heegner series of the Shimura curve X^{P_E}, ρ/c_E² = 4∏_{q∈P}c_q∏_{q∉P}c_q²/|E(Q)_tors|² (369 discriminants at 6 two-prime curves, 1417 cells at 38 three-prime curves, 0 misfits) · O2 root +1: ρ₊/(Πv·m_D²) = 2/|E(Q)_tors|² at 17 of 17 prime levels to 353 · O4 GKZ constant λ = 1, ½, ¼ · O5 n²ĥ(G) = C_N L′/∏v_q(Δ) at 1940 of 1940 live genus cells N ≤ 1000 · O6 C_N = √|D|/(4·area·h²) with a local table
+status in EN:0.1: 9 PARTLY KNOWN, 3 NOT FOUND, 0 KNOWN in place; the known parts are Gross–Zagier (with Cai–Shu–Tian constants), Yuan–Zhang–Zhang (Tian–Yuan–Zhang form), Waldspurger, Tunnell–Saito, Gross–Kohnen–Zagier, Kohnen–Zagier, Ribet–Takahashi, Čerednik–Drinfeld
+at K = Q(√−14) (2 and 7 ramify, so the Heegner hypothesis fails): the genus period lives on the definite algebra B_{7,∞}, the point side on X₀(14) and on the Shimura curve X^{7}
+⊳ nothing recomputed here; this is the pointer from the Engine to modular and quaternionic arithmetic · ⟶ FR.O6
+↳ precision on O1: the Tamagawa term holds on 35 of the 38 three-prime curves; the other 3 differ by a factor 2, never more (EN:O1, N13)
+
+[BR.A3] ✓ᵈ THE FRICKE OBSERVER LAW AND THE TUNNELL–SAITO PARITY ⇐ EN:§4, O7, O9
+root +1: P = exp_E(L(E,1)/2), λ = L(E,1)/ω₁ = A/o in lowest terms, ord P = o (A even) or 2o (A odd): 582 of 582 squarefree optimal curves N ≤ 1000; the +1 half 223101 curves, no exception · 14a1: λ = 1/6, order 12 · 11a1: 1/5, 10 · 37b1: 2/3, 3
+root −1: Ψ(F) = c₁ω₁ with c₂ = 0 at F: winding w real; w ∈ Z exact zero (100 integer windings 0, 1, 2, 3, 5, 7 to N ≤ 20000), w ∈ Q∖Z torsion, w ∉ Q infinite; twin law (Gauss sum), 1600b1/1600d1 share t = 0.21381667323970824973 at F + ¼ and F
+parity: |Σ_fin(χ)| ≡ #{q : a_q = +1} (mod 2) (Tunnell–Saito with the global root number: EN:O7, KNOWN); w(E/K⊗χ) = −(−1)^{|Σ_fin|} at 15016 of 15016 genus cells
+⊳ the 'observer' language of the corpus (SK:F7, U1) is this law · open: which integer (EN:§4) · the sector levels through it: BR.A9
+
+[BR.A4] ✓ᵈ ČEREDNIK–DRINFELD AND THE HIDDEN CELLS ⇐ EN:O5, O8, P9, §5
+each ring-class character χ of a root −1 curve has its Heegner point on exactly one Shimura curve X^Σ (Σ_ST = Σ_fin ∪ {∞} at 15016 of 15016 genus cells); Čerednik–Drinfeld uniformizes X^Σ p-adically (Mumford curves), the construction used for n at |Σ| = 4 (210d1: n = 8) and the first two squarefree root −1 deaths 5538p1 and 26202h1 (certified by Mordell–Weil, Kolyvagin, Bertolini–Darmon)
+@ Hodge-class reading of the Σ-curves (Beilinson–Bloch for the Heegner cycle): not in the corpus per search; H·20 that a Hodge-theoretic statement explains the constants 4, 8, 2^μ
+⊳ pointer · open in EN:P8, P9
+
+[BR.A5] ✓ THE ETA PRODUCT η(τ)η(2τ)η(7τ)η(14τ) = 14a1 ⇐ NU.W6, EN:§1, eta14
+the q-series of the weight-2 newform of level 14 is the eta product of the Frame shape 1·2·7·14 (600 coefficients); a₇ = +1: the split multiplicative prime 7 carries the exceptional zero of the p-adic L-function of 14a1 (Mazur–Tate–Teitelbaum, @ recalled): FR.F2
+M24: the class 14A has cycle shape 1·2·7·14, the same shape (BR.M1)
+▸ CHECKS3.py eta14
+⊳ BR.M1 · FR.F2
+
+[BR.A6] ✓ ROGERS–SELBERG TONES AT THE FRICKE POINT ⇐ NU.W4, SK:L, rs_tones
+the three level-7 theta quotients η_{7,a} (the characters of M(2,7), BR.L4) at F = i/√14: log|η_{7,a}(F)| = −0.466353677233, 0.184269270787, 0.45207478411; orbit sum ¼ log 7 + ½ log u, u + 1/u = 1 + √2 (50 digits): the sum of the three tones is an algebraic unit of the class field of K
+bridge: the CM point of the room (the Fricke corner, BR.S5) evaluated on the characters of the minimal model of the same seed (BR.L1): exact L-function values at CM points are available (project note: Rogers–Selberg contains exact L-function values at CM points)
+▸ CHECKS3.py rs_tones
+⊳ ! the individual tones (not only their sum) in closed form: FR.O7
+↳ correction: ∏_a |η_{7,a}(F)| = 7^{1/4}·√u with u a unit of the real quartic subfield of the Hilbert class field of K (u + 1/u = 1 + √2); 'sum' above means the sum of the logarithms
+
+[BR.A7] ✓ LUCAS–LEHMER, MERSENNE AND Q(√−14) ⇐ NU.C4, NU.C5, lucas, cox14_mersenne
+s₁ = 14 = tr(2+√3)² in the Lucas–Lehmer sequence 4, 14, 194, 37634, … (NU.C4) · every Mersenne prime M_n (n ≡ 1 mod 6, n ≥ 7) is x² + 14y² (Jacobi chain + Cox's criterion; known: LN11), 2¹²⁷ − 1 = x² + 14y² with x = 10229855171020855649, y = 2162856025860368397
+bridge: the corpus's Mersenne tower (NU.C2) enters the Engine's number field: M_n splits in K iff n ≡ 1 (mod 3) and is a principal norm then; this closes the 'Mersenne bet' (NU.C5) and gives the only mechanism in which the tower touches Cl(−56) = Z/4
+▸ CHECKS3.py lucas · CHECKS3.py cox14_mersenne
+⊳ H·25 that the principality has a physical reading (no mechanism found)
+
+[BR.A8] ✓ᵈ THE RELATION ENGINE: NULL RESULT ⇐ EN:P6, §9, §12
+the lirec engine (PSLQ over a base of L-values, logs, Clausen values, periods) found 0 null hits in 29451 core + 59894 heavy + 1080 geometric control runs (90425 recorded; the earlier "94345" is an erratum of EN:§9) for t = 0.21381667323970824973, A/B = 5.01370418232020007348, and m₀/L′ = 3.4252262173803738769
+bridge role: the three constants have no expression in the Engine's current alphabet: they are the places where a new field's constants would have to enter (FR.O4)
+⊳ the cheapest evidence step: PSLQ at 300 digits (1 minute, EN:§9)
+
+[BR.A9] ✓ THE FIVE SECTOR LEVELS THROUGH THE ENGINE ⇐ sector_fricke, SK:R9, SK:ca. line 571, NU.P4
+the corpus assigns the sectors the levels N = 3 (neutrino), 14 (quark), 33 (lepton), 55 (bridge), 91 (gauge); the Engine's observer law applied to the optimal curve of conductor N:
+14a1: root number +1, rank 0, torsion 6, λ = L(E,1)/ω₁ = 1/6, Fricke point of order 12
+33a1: +1, rank 0, torsion 4, λ = 1/2, order 4 (agrees with SK: "⌂33: P of order 4, E(H)_tors = Z/4 × Z/4")
+55a1: +1, rank 0, torsion 4, λ = 1/2, order 4
+91a1 (torsion 1) and 91b1 (torsion 3): root number −1, analytic rank 1: the Fricke point is not forced torsion; 91a1 is the Engine's flagship for the Shimura curve X^{7,13} (EN:O1, O3, O5, P1)
+N = 3: X₀(3) has genus 0 and no elliptic curve
+▸ CHECKS3.py sector_fricke
+null: the root number is −1 for about half of the squarefree levels, so one root −1 among four curve levels carries no weight; the point is only that the five levels are inside the Engine's range and that the gauge level 91 = 7·13 = imO·F7 is the one the Engine singles out for Σ = {7, 13}; H·10 that this is more than a coincidence of the integers 7 and 13
+⊳ ! what the order 12, 4, 4 might measure (a count of observer states?) is not known: FR.O8
+
+[BR.A10] ✓ THE ROGERS–ZUDILIN FUNCTIONAL EQUATION HOLDS ON THE PENCIL; THREE LADDER ROWS ARE THEOREMS ⇐ BR.A1, NU.W1, lit_rz
+@w Rogers–Zudilin (arXiv:1012.3036, Compositio 2012; extract): for g(α) = m((1+X)(1+Y)(X+Y) − αXY), which is the Engine's pencil with α = k, g(4p(1+p)) + g(4(1+p)/p²) = 2g(2(1+p)²/p) for (√3 − 1)/2 ≤ p ≤ 1 (Theorem 6); and g(2) = (9/(2π²))L(E₃₆, 2), g(4) = (10/π²)L(E₂₀, 2), g(−2) = (15/π²)L(E₂₀, 2)
+✓ the functional equation holds on the pencil at p = 0.37, 0.5, 0.7, 0.9, 1 (residuals 1.0·10⁻²⁵ to 0, the quadrature precision of Jensen's formula, BR.A1); exact structure with t = k + 1 and x = √t: x₁ = 2p + 1, x₂ = (p + 2)/p, t₃ = x₁x₂ so t₃² = t₁t₂, (x₁ − 1)(x₂ − 1) = 4, k₁k₂ = 8k₃ (p = 1/2: k = 3, 24, 9; p ↦ 1/p swaps k₁, k₂); since P_k/(xy) = t − s with t = |1+x+y|² and s = k + 1, g is the logarithmic potential of the distribution of t, and the relation is a two-term to one-term relation of that potential at geometric-mean points
+✓ the three evaluations equal the ladder rows r₂ = 1/2 (conductor 36), r₄ = 2 (20), r₋₂ = 3 (20) of NU.W1 (differences 0, −1·10⁻³¹, 0 in g(k) − c·L(E,2)/π² with c = 9/2, 10, 15): these rows are theorems; with Mellit's conductor-14 cases (k = 1, 7, −8; BR.A1) six of the 79 rows are proved and 73 remain of Boyd type
+@w the method: the cusp form of the curve is written as a product of two weight-1 Eisenstein series, the involution τ ↦ −1/τ is applied to one factor and the variables of the L-value integral are changed; the same method evaluates the three-variable measure of BR.A11
+reading ◇ H·25: the method yields integrals between two cusps, while N(7) = 2N(1) is a point value at the transcendental τ₁ (FR.O1 ↳)
+▸ CHECKS3.py lit_rz
+⊳ FR.O1 · BR.A1 (↳) · NU.W1 (↳) · BR.A11
+
+[BR.A11] ✓ THE PENCIL IS THE Γ₁(6) ELLIPTIC MODULAR SURFACE OF BRUNAULT–NEURURER; THE CIRCLE AVERAGE OF ITS MAHLER FUNCTION IS 7ζ(3)/π² ⇐ BR.I3, BR.I6, BR.A1, lit_bn
+@w Brunault–Neururer (arXiv:1710.04602, "Mahler measures of elliptic modular surfaces", two reads): the Γ₁(6) surface is P₆(x, y, s) = s − (x+y+1)(1/x+1/y+1), three variables, with cusp values s(0) = ∞, s(1/2) = 1, s(1/3) = 0, s(∞) = 9, and m(P₆) = 7ζ(3)/π² (Theorem 9.5); other surfaces Γ₁(8), Γ₁(4)∩Γ₀(8), Γ₁(6)∩Γ(2), Γ(4); method: the measure is the integral of a Deligne 2-form over a 2-cycle, evaluated by the Rogers–Zudilin method; hypotheses: the horizontal divisors of X and Y are torsion sections, Z is a modular unit real on the Deninger cycle, fibred between two cusps
+✓ P₆ is the Engine's pencil: (x+y+1)(1/x+1/y+1) = 3 + W and P_k/(xy) = W + 2 − k (symbolic), so P₆ = −P_k/(xy) at k = s − 1; the four cusp values are the Engine's k = (∞, 0, −1, 8) shifted by one, s = k + 1 = (∞, 1, 0, 9) at the cusps (0, 1/2, 1/3, ∞) (numerically 1.2·10⁹, 1.0002, −0.004 + 0.007i at Im τ = 0.05 and 9.0000005 at Im τ = 3); the hypotheses of the cited theorem hold for P₆ and therefore for the pencil
+✓ the value: by Jensen in s, m(P₆) = E log⁺|1+x+y|² = ∫₁³ 2 log x · p₃(x) dx = 0.85255679763501158184704285319233 = 7ζ(3)/π² (difference 1·10⁻⁴¹ from the closed-form density with the logarithmic point x = 1 handled by the connection series; direct torus quadrature on 6000² points gives 0.8525567976350109); this is twice Smyth's m(1+x+y+z) = 7ζ(3)/(2π²) (@ recalled: Smyth 1981): the value is classical, what the modular proof adds is the route
+✓ moments of the walk: E log|S₃| = m(1+x+y) = (3√3/(4π))L(χ₋₃, 2) = 0.32306594721945051409363651072381 (difference 6·10⁻⁴²) and E log⁻|S₃| = 7ζ(3)/(2π²) − m(1+x+y) = 0.10321245159805527682988491587236; by Fubini ∫₀⁸ (1 − N(k))/(1 + k) dk = 7ζ(3)/π²
+✓ Ronkin reading (Jensen, analytic): for |s| = ρ the average m_ρ = E max(log ρ, log f), f = |1+x+y|², has ∂m_ρ/∂log ρ = P(f < ρ) = N(ρ − 1): the Engine's charge is the s-slope of the Ronkin function of P₆, and 7ζ(3)/π² is that function at ρ = 1; the circle |k + 1| = 1 passes through k = 0 (the Van Hove cusp) and k = −2 (ladder row r₋₂ = 3 at conductor 20)
+reading ◇ H·40: the same curve X₀(6) carries ζ(3) twice, here as a circle average and in BR.G5 as the growth constant of the K3's Apéry numbers
+▸ CHECKS3.py lit_bn
+⊳ FR.O1 · BR.A10 · BR.G5 · BR.I3 (N as integrated density of states is the Ronkin slope of the same polynomial)
+
+━━ BR.S · SPECTRAL AND GEOMETRIC (the codec) ━━
+tones, loops, cells; walls as regulators; class-sum law; Ising
+
+[BR.S1] ✓ᵈ THE CODEC: TONES ⇄ LOOPS ⇄ CELLS ⇐ SK:T, EN:F9, §11.2
+the room ⌂14 is a hyperbolic polygon of area π with one cusp; its Laplace spectrum (Maass tones, with the door term of the cusp) and its closed geodesics (loops, lengths = regulators of real quadratic orders) are two descriptions of one object by the Selberg trace formula; the third description is the arithmetic cells (Heegner classes over K)
+computed in the corpus: at ⌂34 the 540 odd Maass tones of ⟨Γ₀(34), W₂, W₁₇⟩ below r = 12 (Hejhal) read the three walls b, 2 log(4+√17), log(35+6√34) to 9–10 digits and the corners to ≤ 4·10⁻¹⁰ (EN:F9, E1.29); tones of ⌂14, ⌂33 in SK:T1–T10
+the project's reading: "sending the tones sends the loops; the room is a codec" (loops ↔ tones is a bijection in the trace formula, cells are the third face)
+⊳ ! what the codec transmits that physics reads: FR.F6 (which tone or loop carries which mixing angle?)
+
+[BR.S2] ✓ WALLS ARE REGULATORS: b = log ε₈, 2c = log ε₂₈, 2a = log ε₅₆ ⇐ EN:§3, walls
+ε₈ = 1+√2 (norm −1), ε₂₈ = 8+3√7, ε₅₆ = 15+4√14 (norm +1): the fundamental units of Q(√2), Q(√7), Q(√14); sinh²(b, c, a) = (1, 7/2, 7); wall = τ(χ_D)L(1,χ_D)/(2h) with h = 1 for all three (class number formula, 77 digits in EN:§3)
+the observer's field hears exactly one wall: L(1, χ₈) = b/√2 through the genus character (8, −7) of Cl(−56) = Z/4; 2c and 2a are not attached to −56 (−56 = 8·(−7) is its only splitting)
+▸ CHECKS3.py walls
+⊳ the walls are the closed geodesics of BR.S1 and the rapidities of BR.P1: one number, three roles
+
+[BR.S3] ✓ THE CLASS-SUM LAW AND THE θ₂₃ RULE ⇐ NU.P3, SK:F6, LN10, th23
+gd(2a) + θ[1, 0, 14] + θ[2, 0, 7] = 180° with θ[1,0,14] = arcsin(13/15), θ[2,0,7] = θ₁₂ = arcsin(5/9) (script residual < 10⁻⁵⁰): the wall a, with the two reduced forms of discriminant −56 in the principal genus, closes a triangle
+LN10 (claude/LEAN.txt, ⊢L): the class-sum law forces (2, 3, 7)
+▸ CHECKS3.py th23
+⊳ H·40 that the sum rule is the angle sum of a hyperbolic or spherical triangle with these three angles (a geometric derivation of R3 would turn NU.P3 from a data match into a consequence)
+
+[BR.S4] ✓ ISING, KRAMERS–WANNIER, THE Z-INVARIANT RULE ⇐ SK:R3, U3, NU.C10, cosh_walls
+b = arsinh 1 = 2K_c is the critical square-lattice Ising coupling; sinh b·sinh b = 1 is the self-duality; z_a z_c = z_b with z = tanh(x/2): the three walls form a Z-invariant critical network (SK:U3: J(θ) = ½ gd⁻¹(θ))
+@ recalled: for the Z-invariant Ising model on an isoradial graph (Baxter), the critical coupling on an edge whose rhombus has half-angle θ is J = ½ log((1 + sin θ)/cos θ) = ½ gd⁻¹(θ): angle = gd(rapidity) is the rhombus-angle dictionary of that model (cos 2θ-type relations)
+reading (H·35): the flavour dictionary of BR.P1 is this dictionary applied to the room: the five angles are rhombus angles of one isoradial network built on ⌂14 (and ⌂33); what is missing is the assignment of angles to edges (NU.G6, FR.F4)
+▸ CHECKS3.py cosh_walls
+⊳ FR.F4
+
+[BR.S5] ◇ THE ROOM AS A DISC WITH ONE CUSP ⇐ EN:O12, F9, SK:R
+⌂14: sides a, b, c with sinh²(a, b, c) = (7, 1, 7/2), four right angles and one cusp (angle 0): Gauss–Bonnet area = (5 − 2)π − 4·(π/2) − 0 = π ✓ (the corpus wording "right-angled pentagon of area π" would give π/2; the pentagon has one ideal vertex)
+room law (O12): ⟨Γ₀(N)⁺, J⟩ is a reflection group ⟺ X₀(N)⁺ has genus 0 and every cusp and elliptic point is real; at squarefree N then Cl(−4N)² ⊂ H ⊂ Cl[2] (blind test 246/246): 13 reflective levels 1, 2, 3, 5, 6, 7, 10, 13, 14, 21, 30, 34, 39 (NU.C12)
+⌂33 is not a reflection room: half of a decagon with a w₁₁ half-turn (SK:σ2.4e): the lepton sector uses a room-like object outside the room law
+⊳ H·20 that the five sectors are the five ways a level can sit relative to the room law (reflective, half-decagon, ...): FR.F5
+↳ qualifier: the 13 listed levels are the squarefree reflective levels (EN:F9); the script of BR.L10 also finds the non-squarefree level N = 18 reflective
+
+━━ BR.L · LATTICE, CFT, STRING ━━
+honeycomb dispersion, minimal models, theta quotients, Klein quartic, local dP3, quantum curves
+
+[BR.L1] ✓ ROOM ⇄ MINIMAL MODEL: N = ps ⇄ M(p, s) ⇐ BOD_body, NU.C13, rooms_mm
+for a room of level N = ps with a unique factorization into coprime p < s: sin θ_N = (s − p)/(s + p) is the Coulomb-gas ratio of M(p, s), tan²γ_N = s/p, c = 1 − 6(s−p)²/(ps) = 1 − 24 tan²θ_N
+N : model : c : h_min : c_eff : #primaries : sin θ_N — 6 : M(2,3) : 0 : 0 : 0 : 1 : 1/5 · 10 : M(2,5) : −22/5 : −1/5 : 2/5 : 2 : 3/7 · 14 : M(2,7) : −68/7 : −3/7 : 4/7 : 3 : 5/9 · 21 : M(3,7) : −25/7 : −5/28 : 5/7 : 6 : 2/5 · 34 : M(2,17) : −658/17 : −28/17 : 14/17 : 8 : 15/19 · 39 : M(3,13) : −187/13 : −33/52 : 11/13 : 12 : 5/8
+lepton level 33 = 3·11 (not a reflection room, BR.S5): M(3,11), c = −117/11, tan²δ = 11/3, sin(2δ − 90°) = 4/7 = (11−3)/(11+3)
+the identification is algebra (the Coulomb-gas parametrization α₊ = √(s/p), α₋ = −√(p/s)); the content is that the corpus's mixing angle θ₁₂ is the Coulomb-gas ratio of the minimal model of the same seed, and that its central charge is −68/7
+▸ CHECKS3.py rooms_mm · CHECKS3.py m27_flow
+⊳ BR.L2 (the flow), BR.L10 (which levels are rooms), FR.F7 (controls)
+
+[BR.L2] ✓ H·15 THE FLOW OF THE PENCIL AND THE LOWEST WEIGHT OF M(2,7) ⇐ NU.C14, m27_flow
+β(r) = −r(pr − q)(sr + q)/(psr² + q²), zeros r₊ = q/p = 3/2, r₋ = −q/s = −3/7, 0
+r₋ = h_min(M(2,s)) = −(s−1)(s−3)/(8s) for p = 2, q² = 2 + s ⟺ (s − 7)(s + 1)(s² − 2s + 17) = 0: only s = 7 among positive s; the other two matches (c_eff = 1 + r₋, #primaries = q) are restatements of q = 3 and s = 7
+reading: the negative zero of the flow of the pencil is the vacuum weight of the minimal model whose central charge is the angle's Coulomb-gas ratio: one independent coincidence of chance ≈ 1/9
+▸ CHECKS3.py m27_flow
+⊳ FR.F7 (a second room with its own flow tests it)
+
+[BR.L3] ✓ THE KLEIN QUARTIC AND THE ROGERS–SELBERG TRIPLE ⇐ NU.W5, rs_klein
+the three level-7 theta quotients x, −y, −z satisfy x³y + y³z + z³x = 0 at four values of τ (≤ 2·10⁻⁶¹); at τ = i/√14: (y/x)⁷ = −95.0459668483, (z/y)⁷ = 6.51846287816 (corpus values −95.04596685, 6.51846288 ✓)
+bridge: X(7), Klein's quartic with Aut = PSL₂(F₇) (order 168 = the Hurwitz bound 84(g − 1) at g = 3), is the target of the triple; the Engine's Fricke point of level 14 is a point of X(7) with these coordinates
+@ classical (Klein; Ramanujan's level-7 theta identities) · not new
+▸ CHECKS3.py rs_klein
+⊳ BR.M2 (the groups) · BR.L5 (the level 42)
+
+[BR.L4] ✓ THE CHARACTERS OF M(2,7) AS THETA QUOTIENTS OF LEVEL 4ps = 56 ⇐ NU.C15, weil_theta
+∏_{n ≢ 0, ±s (7)}(1 − qⁿ)⁻¹ = q^{−(7−2s)²/56}(θ_{14,2s−7} − θ_{14,2s+7})/(q; q)_∞ at nine tests (s = 1, 2, 3 at three τ), max defect 8·10⁻⁵¹
+numbers: lattice (Z, 14x²) of index 14, theta level 56 = |D_K| (a definition: D = −4N for N ≡ 2 mod 4) · the three weights h − c/24 = 17/42, 5/42, −1/42
+bridge: Weil representation of the minimal-model characters (level 4N, weight 1/2 theta quotients) ⇄ Kohnen's plus space of level 4N (EN:O1): the same level 4N = 56 appears as the level of the Heegner series of the Engine and as the theta level of the characters; whether this is more than the definition D = −4N is the question
+▸ CHECKS3.py weil_theta
+⊳ H·20 that the match is structural: FR.F6 asks for the Weil-representation intertwiner between the two spaces
+
+[BR.L5] ◇ H·30 THE LEVEL 42: T OF M(2,7), THE TRIANGLE GROUP (2,3,7), THE BRIESKORN SPHERE Σ(2,3,7) ⇐ NU.C15, NU.C3
+T-exponents of M(2,7): 17/42, 5/42, −1/42; Hurwitz triangle area π/42; |PSL₂(F₇)| = 168 = 4·42; pqs = 42 · false-theta exponents of Brieskorn spheres have the form n²/(4·pqs): for (2,3,7) n²/168
+@ recalled, not re-read here: Lawrence–Zagier: the Witten–Reshetikhin–Turaev invariants of the Poincaré sphere Σ(2,3,5) are values of a false theta of level 120 = 4·30 and are tied to the Rogers–Ramanujan functions, i.e. to M(2,5); Hikami and successors treat Σ(2,3,6n ± 1) (Eichler integrals of weight-3/2 theta functions, mock and false theta functions, the (2,7) analogues tied to the order-7 mock theta functions and to T(2,5), the torus knot whose Kashaev invariant carries the Andrews–Gordon characters of M(2,7)); umbral moonshine at lambency 7 has the order-7 mock theta functions as McKay–Thompson series
+reading (H·30): the seed (2,3,7) is the signature of three structures that share the number 42: the Hurwitz group of Klein's quartic, the Brieskorn sphere Σ(2,3,7), the minimal model M(2,7); the Engine adds a fourth: the CM point i/√14 of the room whose Rogers–Selberg tones (BR.A6) are the characters of the third
+test: build the false theta Ψ₄₂ of Σ(2,3,7) at the Fricke point and compare with the three tones (needs the exact definition from the literature, not in this file) · ✗ if no algebraic relation to the tones at 30 digits
+⟶ FR.F8
+
+[BR.L6] ✓ᵈ THE HONEYCOMB AND TRIANGULAR LATTICE: DOS, DIMERS, VAN HOVE ⇐ SK:L1–L5, EN:F1, BR.I3
+W-band [−3, 6] with log van Hove singularity at W = −2 (k = 0) and band edges at k = −1, 8; 4π²DOS = ω₁ for −2 < A < 6 and 2ω₁ on the slice −3 < A < −2; DOS ρ_A(−1) = 3ρ_A(5)
+dimers: m(1 + x + y) = (3√3/4π)L(χ₋₃, 2) is the entropy of lozenge tilings of the honeycomb (@ Kenyon; recalled); in the Engine m(P₈) = 5L′(χ₋₃, −1) = 1.6153297360972525705 is the free energy at the van Hove point and the egg's 3m(T) = 6L′ + 2m₀ is a dimer free energy in the room's unit (SK:U2)
+gapped graphene: k = −8/7 (the egg, μ² = 1/7): gap 2μ = 2/√7, E_top = 8/√7, gap/(2E_top) = 1/8 (NU.C9)
+⊳ exact benchmarks for graphene and triangular-lattice models (SK:U2, H·40 that μ² = 1/7 is physically special)
+
+[BR.L7] ✓ THE PENCIL IS THE MIRROR FAMILY OF LOCAL dP₃ AT THE MASSLESS POINT; ITS GENUS-0 NUMBERS ⇐ dp3_mirror
+W = x + 1/x + y + 1/y + x/y + y/x is the hexagon Laurent polynomial of local dP₃ (del Pezzo of degree 6, toric diagram a hexagon with one interior point), u = k − 2 its complex-structure modulus at the symmetric (massless) point; closed-walk numbers CT(Wⁿ) = 1, 0, 6, 12, 90, 360, 2040, 10080, 54810, 290640, …
+Picard–Fuchs: n²aₙ = n(n−1)aₙ₋₁ + 24(n−1)²aₙ₋₂ + 36(n−1)(n−2)aₙ₋₃, leading symbol (1−6z)(1+3z)(1+2z): singularities at u = 6, −3, −2 (k = 8, −1, 0) ✓
+mirror map t = log z + Σ aₙzⁿ/n (z = 1/u), Q′ = −e^{t}; second solution by Frobenius (exact rationals), ∂²F₀ = κ(t + R): genus-0 numbers n_d with n₁ = 6, κ = −6
+n_d, d = 1..18: 6, −6, 6, −12, 30, −84, 252, −816, 2790, −9930, 36498, −137928, 533442, −2103822, 8438190, −34346304, 141618942, −590645970: all integers (with Q instead of −Q they fail: n₂ = 9/2)
+d = 1: the six (−1)-curves; d = 2: three conic classes with n = −2 each; d = 3: the line class (n = 3) and the cubic class 2H − E₁ − E₂ − E₃ (n = 3): the first three numbers are the geometry of the hexagon of exceptional curves
+▸ CHECKS3.py dp3_mirror
+status: the integrality is computed here; that these are the standard genus-0 Gopakumar–Vafa numbers of local dP₃ (summed over classes of equal anticanonical degree) is @ recalled for d ≤ 3 (6, −6, 6 by the geometry above) and not compared beyond; H·75 that the whole sequence is the standard one
+⊳ BR.I4, BR.L8 · FR.F5 (what the Engine's arithmetic says about BPS invariants) · FR.D1
+
+[BR.L8] ◇ H·55 THE PENCIL AS THE MASSLESS SEIBERG–WITTEN CURVE OF THE 5d E₃ THEORY ⇐ BR.I1, BR.L7
+fibres (I₆, I₃, I₂, I₁) at (k = ∞, 0, −1, 8), Euler numbers 6 + 3 + 2 + 1 = 12: a rational elliptic surface with I_{9−n} at infinity for n = 3
+@ recalled, not re-read: for the 5d N = 1 E_n theories (Seiberg 1996; Morrison–Seiberg 1996) the Seiberg–Witten geometry on a circle is a rational elliptic surface with fibre I_{9−n} at infinity, whose remaining singular fibres are BPS loci; local dP_n is its M-theory/string geometry; E₃ has flavour SU(3)×SU(2): at zero masses the six conifold points merge into I₃ (SU(3)), I₂ (SU(2)) and I₁
+reading: k is the Coulomb-branch parameter, Re F the (regularized) volume and −πN the B-field of the Kähler class of dP₃; the GV numbers of BR.L7 are BPS degeneracies by degree; the Engine's rooms k = 1, 7, −8, −8/7 (BR.I5) are Coulomb-branch points where the curve is a conductor-14 curve, and the Mahler ladder (BR.A1) says that at integer k the central-charge combination Re F = r_k L′(E_k, 0)
+test: nothing computable here without the massive deformation; the sharp question is whether BPS central charges at integer Coulomb parameter are L-values only for the Z₆-symmetric slice (FR.F5)
+⟶ FR.F5
+↳ 2026-12-22 @w (BR.L11): Closset–Magureanu (arXiv:2203.03755; abstract of arXiv:2107.03509) state the massless E₃ U-plane as the Γ₀(6) curve with fibres (I₆, I₃, I₂, I₁), Z₆ torsion and flavour A₂ ⊕ A₁: the geometric statement of this block is literature and its @ recalled mark is upgraded to @w for the geometry; the identification of k with the Coulomb parameter and the BPS reading remain ◇ H·55
+↳ 2026-12-22 (round 2, BR.L12): the Closset–Magureanu Hauptmodul of class 6E satisfies f∘W₆ = k − 8 (✓ lit_cm_u), so a Hauptmodul with its pole at the I₆ cusp is affine in k and the k ↔ U map is fixed up to two constants by the configuration (I₆, I₃, I₂, I₁); the identification of k with the Coulomb parameter H·55 → H·80 (own estimate, old value named); the BPS charges of the three massless cusps factor the I₆ monodromy (✓) ▸ CHECKS3.py lit_cm_u
+
+[BR.L9] ! THE QUANTUM CURVE: HOFSTADTER ON THE TRIANGULAR LATTICE ⇐ FR.F1
+quantizing W with xy = e^{iħ}yx gives the triangular-lattice Harper–Hofstadter Hamiltonian, which is the quantum mirror curve of local dP₃ (@ recalled: Kashaev–Mariño–Zakany; Grassi–Hatsuda–Mariño; Hatsuda for dP₃ type operators, not re-read)
+the Engine's classical data (DOS, N, m, the Mahler ladder) are the ħ → 0 limit: DOS = ω₁/4π², N = IDS, m = Re F
+unknown: whether N(7) = 2N(1) deforms to a statement at rational flux (ħ = 2πp/q: Chern numbers and band counting)
+⟶ FR.F1
+↳ 2026-12-22 @w (BR.L11): Hatsuda–Sugimoto–Xu (arXiv:1701.01561) write the lattice operator T_x + T_x† + T_y + T_y† + e^{−iφ/2}T_xT_y + e^{iφ/2}T_y†T_x† as the quantum mirror curve of local B₃ with φ ↔ −ħ, and give the exact band polynomials F_{1/2}(E) = E² − 6 and F_{1/3}(E) = E³ − 9E − 6 and the density ρ(E) = (1/π)|Im ∂t/∂E|; the recalled attribution of this block is not contradicted; the unknown stated above (the deformation of N(7) = 2N(1)) remains open
+
+[BR.L10] ✓ THE LEE–YANG SERIES OF ROOMS ⇐ rooms_mm
+for N = 2s: M(2, s) has a reflective room at N = 6, 10, 14, 18, 30, 34 (s = 3, 5, 7, 9, 15, 17) and not at 22, 26, 38, 42, 46 (s = 11, 13, 19, 21, 23): the minimal models M(2, s) whose room exists form a finite-looking set {3, 5, 7, 9, 15, 17}
+note: 18 is non-squarefree (the squarefree levels of EN:F9 are 1, 2, 3, 5, 6, 7, 10, 13, 14, 21, 30, 34, 39)
+▸ CHECKS3.py rooms_mm
+⊳ H·25 that the finiteness is the room law (genus-0 and real-corner conditions) and not an accident; the seed s = 7 sits in the middle of the list: FR.F7
+
+[BR.L11] ◇ THE LATTICE AND STRING SIDE IN THE LITERATURE: THE E₃ U-PLANE, THE B₃ LATTICE OPERATOR, THE QUANTUM A-PERIOD ⇐ BR.L7, BR.L8, BR.L9, FR.F1, FR.F5
+@w Closset–Magureanu (arXiv:2203.03755, extract; arXiv:2107.03509, abstract): the massless U-plane of the rank-one 5d E₃ theory is the modular curve Γ₀(6) with fibres (I₆, I₃, I₂, I₁), Z₆ torsion and flavour A₂ ⊕ A₁, the Engine's pencil with fibres at k = ∞, 0, −1, 8; the other members: E₀ Γ₀(9) (I₉, 3I₁) · E₁ Γ₀(8) (I₈, I₂, 2I₁) · E₄ Γ₁(5) (2I₅, 2I₁) · E₅ Γ₀(4) ∩ Γ(2) · E₆ Γ(3) (4I₃); E₂, E₇, E₈ not stated in the extract; no Atkin–Lehner or Fricke statement found
+@w Hatsuda–Sugimoto–Xu (arXiv:1701.01561, extract): the triangular-lattice Hamiltonian T_x + T_x† + T_y + T_y† + e^{−iφ/2}T_xT_y + e^{iφ/2}T_y†T_x† is the quantum mirror curve of local B₃ (= dP₃) with flux φ ↔ −ħ; at φ = 2πa/b there are b bands, F_{1/2}(E) = E² − 6 and F_{1/3}(E) = E³ − 9E − 6; the density of states is ρ(E) = (1/π)|Im ∂t/∂E|; as ħ → 0 all eigenvalues tend to E = 6, the I₁ conifold k = 8; local P² has no such electron interpretation
+@w arXiv:2412.21128 (extract): the quantum A-period of local B₃ is the signed-area enumeration of closed triangular-lattice walks (conjectural, verified to z¹²); a classical-limit statement on Mahler measures or level 6 was not found
+reading ◇: with E = k − 2 (BR.I3) the four fibres are the four singular energies of the lattice problem: k = 8 the band top E = 6, k = −1 (I₂) the bottom E = −3, k = 0 (I₃) the Van Hove energy E = −2, k = ∞ (I₆) infinite energy
+the sheets do not contain: the Mahler ladder at integer k, the isogeny pair (k = 1, 7) with N(7) = 2N(1), the charge as the integrated density of states with the isolated identity; BR.L8 stays ◇ for the physical identification of k with the Coulomb parameter
+⊳ BR.L8 (↳) · BR.L9 (↳) · FR.F1 (↳) · FR.F5 (↳)
+↳ 2026-12-22 (round 2, BR.L12): the table of massless E₃ data is completed by the BPS charges (1, 0), 3 × (−1, 2), 2 × (1, −3) at the cusps I₁, I₃, I₂ (@w, with the monodromy product ✓ lit_cm_u) and by the Hauptmodul f = η(τ)⁵η(3τ)/(η(6τ)⁵η(2τ)) (class 6E), which is k − 8 composed with W₆; the explicit massless g₂, g₃ in U and the massive discriminants were not usable (BR.L12) ▸ CHECKS3.py lit_cm_u
+
+[BR.L12] ✓ THE CLOSSET–MAGUREANU HAUPTMODUL OF CLASS 6E IS THE PENCIL'S k UP TO W₆ AND A SHIFT: f = 72/(k − 8) AND f∘W₆ = k − 8 ⇐ BR.L8, BR.L11, BR.I1, lit_cm_u
+✓ with f(τ) = η(τ)⁵η(3τ)/(η(6τ)⁵η(2τ)) (the Hauptmodul of Γ₀(6) in Table 1 of arXiv:2203.03755 as extracted, class 6E) and W₆: τ ↦ −1/(6τ): f = 72/(k − 8) = k(W₆τ) − 8 and f(W₆τ) = k(τ) − 8 at five random τ (residual 10⁻⁵⁹), with k(W₆τ) = 8(k + 1)/(k − 8) = η(2τ)³η(3τ)⁹/(η(τ)³η(6τ)⁹); the discriminant of the pencil is Δ = k³(k + 1)²(k − 8), with fibres I₃ at k = 0, I₂ at k = −1, I₁ at k = 8 and I₆ at k = ∞ (3 + 2 + 1 + 6 = 12): the configuration (I₆, I₃, I₂, I₁) of the massless E₃ theory
+✓ in the local parameter of the I₆ cusp, k(W₆τ) = q⁻¹ + 3 + 6q + O(q²) (at τ = 3i the remainder over q² is 4): k − 3 has no constant term, so U = k − 3 is the natural Coulomb coordinate if the expansion Ũ = q^{−1/6} + … of the paper has none (not visible in the extract), and the finite fibres of the massless theory would sit at U = 5 (I₁), −3 (I₃) and −4 (I₂)
+✓ the BPS charges of the extract multiply to the I₆ monodromy: the monodromy of n hypermultiplets of charge (p, q) being [[1 − npq, np²], [−nq², 1 + npq]], the product for (1, 0) × 1, (−1, 2) × 3 and (1, −3) × 2 is [[1, 0], [6, 1]]; the charges (1, 0), (−1, 2), (1, −3) with multiplicities 1, 3, 2 at k = 8, 0, −1 are a consistent factorization (a script test of an extract detail, passed)
+@w Closset–Magureanu (arXiv:2203.03755, extract): massless E₃ has the configuration (I₆, I₃, I₂, I₁), Z₆ torsion and flavour A₂ ⊕ A₁; Γ₀(6) has no elliptic points; the massless cusps (I₁, I₃, I₂) lie at τ = 0, 2, 3 in the frame of the paper, with BPS charges (1, 0), 3 × (−1, 2), 2 × (1, −3); Ũ(τ) = q^{−1/6} + … at the I₆ cusp and α_E₃ = (M₁M₂λ²)^{1/6}
+not found in the extract: the explicit g₂, g₃ and j of the massless curve in U and the explicit relation of U to the Hauptmodul; the massive discriminant Δ(U) = ¼(U − 5)(U + 1)²(U + 3)² given for (I₆, III, I₂, I₁) has degree 5, whereas a rational elliptic surface with I₆ at infinity needs degree 6, so an exponent was dropped in the extraction (a type III fibre needs order 3) and the expression is not entered
+observation ◇ H·30, recorded and not claimed: with the exponent 3 restored, the factors U − 5 and U + 3 of that massive discriminant coincide with the positions of the I₁ and I₃ fibres under U = k − 3, so that the mass deformation would move only the I₂ fibre (−4 → −1)
+reading ◇ H·80 (BR.L8 had H·55): the pencil is the massless E₃ Seiberg–Witten geometry, since a rational elliptic surface with fibres (I₆, I₃, I₂, I₁) is unique (@ recalled: Miranda–Persson) and a Hauptmodul with its simple pole at the I₆ cusp is affine in k; the k ↔ U map is fixed up to two constants, and what remains open is the physical meaning (central charge, BPS spectrum) of the Engine's special points k = 1, 7 and −8 on the E₃ Coulomb branch
+▸ CHECKS3.py lit_cm_u
+⊳ BR.L8 (↳) · FR.F5 (↳) · BR.L11 (↳)
+
+[BR.L13] ✓ THE THREE SCRIBERS ACT ON THE HONEYCOMB GREEN FUNCTION: W₂ CARRIES THE METAL TO THE GAPPED LATTICE, W₃ AND W₆ EXCHANGE DISPERSION AND ABSORPTION INSIDE THE TWO HALF-BANDS, AND THE PHASE OF G IS τ ⇐ BR.I9, BR.L6, BR.I6, BR.I7, BR.G2, BR.G7, scriber_dualities
+⇄ the Klein group {1, W₂, W₃, W₆} of X₀(6) ⇄ exact relations between the dispersive part Re G and the absorptive part πρ of the on-site Green function G = Re G − iπρ of the honeycomb lattice (unit hopping, E > 0, E² = k + 1, SK:L1); lower half-band (0, 1): Dirac point I₂ to van Hove point I₃; upper half-band (1, 3): van Hove point to band top I₁
+✓ the phase of G is the modular coordinate: G(E) = −2iπρ(E)·τ(E), with τ = ½ + iy, E² = k(τ) + 1 on the upper half-band and τ = iy, E² = x²(τ) (the walk chart of BR.I7) on the lower one (seven energies, 10⁻⁴⁰); at the room E = 2√2 (14a1) Re G/πρ = 1.337973221254234346 = 2·Im τ_room (SK:L2, 20 digits; arg G = −36.774°), at its twin E = √2 (14a4) one third of it (y₁ of BR.I6): the shape of the room is a measured ratio of two parts of a lattice response
+✓ W₃ (E ↦ 3/E) on the upper half-band: Re G(3/E) = πρ(E)/√3 and πρ(3/E) = √3·Re G(E), a constant multiplier (four energies, 10⁻⁴⁰); it exchanges the van Hove point and the band top and fixes E = √3, the zero of the triangular hopping (A = 0, k = 2, j = 0: CM by Z[ω], the ring of the lattice itself), where Re G/πρ = 1/√3, arg G = −60° and ρ(√3) = 3Γ(1/3)³/(2^{10/3}π³)
+✓ W₃ also carries the lower half-band to E′ = 3/E > 3, where G(E′) = Σₙ aₙE′^{−2n−1} converges (aₙ = Σⱼ C(n, j)²C(2j, j) = 1, 3, 15, 93, 639, …, the closed walks of length 2n): πρ(E) = √3·G(3/E) = (E/√3)·Σₙ aₙ(E/3)^{2n} on 0 < E < 1 (three energies, 10⁻⁴⁰); the loops give the tones, and the van Hove divergence at E = 1 is the radius of convergence of aₙ ~ 9ⁿ
+@w the series form is implicit in Borwein–Straub–Wan–Zudilin (arXiv:1103.2995, search extract): p₃ and the generating function of the even moments carry the same ₂F₁(1/3, 2/3; 1; ·) at the same argument; the reading as W₃ and the exchange of Re G and πρ were not found in one literature search
+✓ W₆ (E′² = 9(1 − E²)/(9 − E²)) on the lower half-band: Re G(E′) = −(2/√3)m(E)·πρ(E) and πρ(E′) = −√3·m(E)·Re G(E), m(E) = √((9 − E²)(1 − E²))/(4E), 2m(E)m(E′) = 1 (three energies, 10⁻⁴⁰); it exchanges the Dirac point and the van Hove point and fixes E* = √6 − √3 = √3·e^{−b} (k = 8 − 6√2, D = −24, the conifold γ = 3 of BR.G2 and BR.G7), where Re G/πρ = −√(2/3) and ρ(E*) = 3^{1/4}(Γ(1/24)Γ(5/24)Γ(7/24)Γ(11/24))^{1/2}/(2^{7/2}π^{5/2}), the Chowla–Selberg period of Q(√−6)
+✓ W₂ carries the upper half-band to the gapped lattice (Dirac mass μ, μ² = (9 − E²)/(E² − 1), SK:L2): −G(0; μ) = [√((9 − E²)(E² − 1))/(2E)]·Re G(E) (four energies, 10⁻⁴⁰); it exchanges the van Hove point with infinite mass and the band top with the massless point; its fixed fibres k = ±2√−2 (j = 8000, D = −8, γ = 1) lie off the real energy line
+✓ the real fixed energies of W₆, W₃, W₆ form the ladder √3e^{−b}, √3, √3e^{b} (W₃ exchanges the two W₆ points); the fixed fibres have D = −3 and −12 (W₃), −8 (W₂), −24 (W₆), the points γ² = 0, 1, 9 of BR.G2
+◇ inside the band W₃ and W₆ are dispersion–absorption dualities (Re G ↔ πρ), the shape of an electric–magnetic duality; the open question of claude/vision_handoff_2026-11-23.md (the bit as electromagnetic duality, since it swaps the real and the imaginary side) is settled for this lattice: inside the band the swap is made by W₃ (upper half) and W₆ (lower half), while W₂ maps the metal to the insulator and swaps nothing
+◇ H·15 the γ = 3 divergences of the potential (conservative, dispersive) and memory (radiative, absorptive) regions of the 5PM second self force cancel (BR.G7); W₆, which exchanges dispersion and absorption and fixes the same CM point, reads the two regions as the two parts of one W₆-covariant pair (FR.F14 ↳ round 6)
+∿ the Green phase at the seed point E = √2 is 65.9636° (Re G/πρ = 2y₁), 0.06° from arctan√5 and −0.16σ from the direct γ_CKM = 66.4 (+2.7 −2.8); a 1σ window is 6.1% of a quadrant and four natural angles were computed here (65.96°, 36.77°, 60°, 50.77°), so one such hit has chance 22%: no evidence (NU.P6 ↳ round 6)
+▸ CHECKS3.py scriber_dualities
+⊳ FR.F13 (the lattice note, one script per claim) · FR.F14 ↳ round 6 · the codec N1 of NEXT.md (loops ↔ tones) on one lattice · artificial honeycomb lattices (cold atoms, photonic waveguides, electric circuits, where a two-point impedance is a lattice Green function) can display every relation; next-nearest hopping t′ breaks them at first order in t′/t
+? inside the mathematics nothing can fail (identities at 10⁻⁴⁰); the physical claim fails if a realization with t′/t below its error shows Re G/πρ ≠ 1/√3 at E = √3·t
+
+━━ BR.G · GRAVITY AND AMPLITUDES ━━
+sunrise and banana integrals, 5PM Apery K3, Eichler orders
+
+[BR.G1] ✓ᵈ THE SUNRISE AND BANANA COLUMN: p² = t·m² ON THE PENCIL ⇐ SK:G4 (σ2.6v), EN:§11 F3
+the equal-mass sunrise curve at p² = t·m² is C_{t−1}, so the pencil parameter is k = t − 1; Euclidean τ = −t; banana integrals q_k(l, τ) = ∫ x J₀(√τ x) I₀(x)^k K₀(x)^{l+1−k} dx are Bessel moments
+class 14a at t = 8 (14a1, the room), 2 (14a4), −7 (14a6), −1/7 (14a2, the egg); W₂ reads (t − 1)(t′ − 1) = −8
+l = 2: q₁(2, τ) = Ω_re(C_{−τ−1})/6 at ten rational τ (20 to 77 digits) · q₀(2, −8) = 2·q₀(2, −2) at 77 digits (the room against 14a4) · l = 4 at τ = 7: q₁ = L(14.4.a.a, 3) (116 digits), q₂ = L(14.4.a.a, 2)/2 (66 digits); q₀ is not a Q-combination of L-values and periods at 110 digits
+@ recalled in SK:G4 from Bönisch–Fischbach–Klemm–Nega–Safari: at s = −1/7 the maximal cut is a rational matrix in the periods and quasi-periods of the weight-4 and weight-2 forms and the complete integral is not
+⊳ nothing recomputed here · BR.I1 is the same family seen as a lattice and a mirror curve · ! the physical meaning of q₀ not in the alphabet: FR.O4
+↳ 2026-12-22 @w (BR.G6): Duhr–Maggio (arXiv:2502.15326, extract): the equal-mass 3-loop banana period is a weight-2 form for Γ₀(6) whose Hauptmodul t = 9η(τ)⁴η(6τ)⁸/(η(2τ)⁸η(3τ)⁴) equals k(W₂τ) + 1 on the pencil (✓ BR.I7); the maximal cut of the three-mass banana is a product of two sunrise maximal cuts, weight (1,1) for (Γ₁(6), Γ₁(6)); CM, Atkin–Lehner and special-value statements were not found in the extract (absence in the extract, not in the paper)
+
+[BR.G2] ✓ THE 5PM K3 SECTOR: KINEMATICS ON X₀(6) AND THE THREE ATKIN–LEHNER LOCI ⇐ SK:G8 (σ2.7b), SK:σ2.7q, g8_kinematics
+map z = (k − 8)/(k(k + 1)) from the pencil base to the Apéry K3 variable (SK:G8, 120 terms in q); γ = (x + 1/x)/2, z = x²: γ² = (z + 1)²/(4z) = (k + 4)²(k − 2)²/(4k(k + 1)(k − 8))
+γ² − 1 = (k² + 8)²/D · γ² − 9 = (k² − 16k − 8)²/D, D = 4k(k + 1)(k − 8) · γ²(−8/k) = γ²(k) (W₂-invariant, exchange of the two roots of γ)
+Atkin–Lehner fixed loci of X₀(6) in k and γ: W₂: k = ±2√−2, γ = 1 (static limit) · W₃: k = 2, −4, γ = 0 · W₆: k = 8 ± 6√2, γ = 3 (the conifold z² − 34z + 1 = 0, z = (√2 ∓ 1)⁴, velocity v = 2√2/3)
+the W₆ point is a CM point: j(C_{8±6√2}) = 2417472 ± 1707264√2, minimal polynomial x² − 4834944x + 14670139392 = polclass(−24): CM by Z[√−6], τ_c = i/√6 (already SK:σ2.7q: this is its independent recomputation); γ = 3 = cosh 2b with sinh b = 1 (EN:T12)
+reading ◇ H·35: the conifold velocity of the 5PM conservative K3 is fixed by the product pq = 6 of the seed and by the critical Ising wall b; the Fricke point of the Engine is the product ps = 14: two of the three pairwise products of (2, 3, 7) are CM walls of the two physical sectors (gravity, quarks) (BR.M4)
+▸ CHECKS3.py g8_kinematics
+⊳ FR.F9 asks for the third product qs = 21 (D = −84) as a wall of a third sector
+↳ 2026-12-22 (BR.G5, BR.G6): z = (k − 8)/(k(k + 1)) is Beukers' Hauptmodul t(τ) of Γ₀(6)+6 and A(τ) = Σ b_n z(k(τ))ⁿ with the Apéry ζ(3) numbers b_n (✓ lit_apery); the W₆ locus z² − 34z + 1 = 0 is the singular locus of the Apéry operator, and in the literature (@w: Klemm–Nega–Sauer–Plefka, arXiv:2401.07899) the Apéry-type K3′ of the 5PM second self-force carries this factor: the '5PM K3 sector' of this block is K3′, whereas the 4PM and 5PM first-self-force K3 is of Legendre type with singular points z = 0, 1, ∞
+↳ 2026-12-22 (round 2, BR.G7): the W₆ locus γ = 3 (v = 2√2/3) is a published physical point: the K3 period of the 5PM second-self-force potential region generates a spurious divergence there (@w arXiv:2601.16256), cancelled against the memory region; at γ = 1 (W₂, static limit) and γ = 0 (W₃) the K3′ operator is regular (✓ BR.G6) ▸ CHECKS3.py lit_klemm
+
+[BR.G3] ✓ᵈ THE GRAVITY ORDER: ONE TERNARY LATTICE, WEIGHTS 2, 4, 6 ⇐ SK:G6 (σ2.6x), EN:F8
+setting: the Eichler order of level 7 in the Hurwitz order of B_{2,∞}; the Gross lattice S of rank 3 (trace-zero part of Z + 2O); u = 2ζ − 1 (u² = −3); zonal harmonics P₀ = 1, P₁(b) = ⟨u, b⟩, P₂(b) = ⟨u, b⟩² − N(u)N(b)/3
+law (computed in the corpus): |D|^{k−1/2}·L(f, k)·L(f ⊗ χ_D, k) = R_k·π^{2k}(f, f)·m(D)²/u_D², with R₁ = 288 (14a1), R₂ = 768 (14.4.a.a and 14.4.a.b), R₃ = 768 (the a₂ = ±4 newforms of level 14, weight 6): 153 of 153 cell discriminants to |D| 3587 at weights 2 and 4, every cell to |D| 720 at weight 6
+the same lattice carries the sunrise (weight 2), the banana (weight 4) and the next sector (weight 6): the one place where the Engine's arithmetic and the amplitude column share a lattice, not only a curve
+⊳ ! the amplitude reading of m(D)²: FR.O6 · FR.F9
+
+[BR.G4] ✓ THE CONIFOLD PERIOD OF THE 5PM K3 IN CLOSED FORM: A CHOWLA–SELBERG VALUE OF Q(√−6) ⇐ BR.G2, conifold_period
+at the conifold γ = 3 (v² = 8/9), τ_c = i/√6, CM by Z[√−6] (BR.G2), the holomorphic Apéry-K3 period A(τ) = (η(2τ)η(3τ))⁷/(η(τ)η(6τ))⁵ of SK:G8 takes the value
+A(τ_c) = Γ(5/24)²·Γ(7/24)²·(1 + √2)²·√(2 + √3) / (2^{11/2}·π³) = 1.473024273124728230125880183576763095668…
+verified to 3·10⁻¹¹¹ after a PSLQ over {ln A, lnΓ(1/24), lnΓ(5/24), lnΓ(7/24), ln π, ln 2, ln 3, ln(1 + √2), ln(2 + √3)} at 110 digits (coefficients ≤ 11; the Γ(a/24) are linearly dependent through the reflection/multiplication relations, so Γ(1/24) is dropped: the first PSLQ found that dependence, not a relation for A)
+equivalently A(τ_c) = (1 + √2)^{7/3}·Im τ_c·|η(τ_c)|⁴ (Im τ_c = 1/√6), the Chowla–Selberg form of the CM period of Q(√−6) times the unit (1 + √2)^{7/3}
+@ recalled: Chowla–Selberg expresses |η|⁴·Im τ at CM points through ∏Γ(a/|D|)^{χ(a)·w/(2h)}; for D = −24 (h = 2) these are Γ(1/24), Γ(5/24), Γ(7/24), Γ(11/24), reduced above to Γ(5/24)Γ(7/24) times algebraic
+not in the corpus (grep: SK σ2.7i and σ2.7q treat the static point x = 1, CM −8, and the wall τ_c = i/√6 only through its j-invariant)
+▸ CHECKS3.py conifold_period
+⊳ the amplitude data of the K3 sector at the two physical CM points: static limit γ = 1 (D = −8) and conifold γ = 3 (D = −24): both are Chowla–Selberg periods, so the CM fibres of the pencil are the places where amplitude data become Γ-products · FR.O6 · FR.F9
+↳ scope correction: only the conifold value is computed here; for the static point (D = −8) the Chowla–Selberg form follows from CM theory (@ recalled) and has not been evaluated by this script; the two-point statement in ⊳ is therefore a reading (H·85), not a result
+↳ static point now computed (static_period): at τ_s = 1/3 + i/(3√2) (W₂ fixed point, k = 2√2·i, CM −8) the modulus is |A(τ_s)| = √3·Γ(1/8)²Γ(3/8)²/(32π³) = 0.55677…, PSLQ at 110 digits with coefficients ≤ 10, verified; the phase arg A/π = 0.30408672398469636… is not a rational number (height 10⁵): so both physical CM points of the K3 sector (static γ = 1, conifold γ = 3) carry Chowla–Selberg values; the earlier 'H·85' reading is replaced by this result for the modulus ▸ CHECKS3.py static_period
+↳ the third Atkin–Lehner point is now computed (w3_period): W₃ fixed point τ₃ = 1/2 + i/(2√3) (3τ² − 3τ + 1 = 0, CM −3), k = 2, γ = 0, A(τ₃) is real and equals 3Γ(1/3)⁶/(2^{14/3}π⁴) = 0.4482203943883814321163854500174852…, PSLQ at 110 digits, coefficients ≤ 18, verified. So all three Atkin–Lehner loci of the K3 sector carry Chowla–Selberg periods: W₃ (γ = 0, D = −3, Γ(1/3)⁶), W₂ (γ = 1, D = −8, Γ(1/8)²Γ(3/8)²), W₆ (γ = 3, D = −24, Γ(5/24)²Γ(7/24)²); the three discriminants satisfy D(W₆) = D(W₂)·D(W₃)/1 up to sign (24 = 3·8), the three fields Q(√−3), Q(√−2), Q(√−6) being the imaginary quadratic fields attached to the pairs of AL involutions; the earlier 'H·85' reading for a static-point Chowla–Selberg statement is now a computed result at all three points ▸ CHECKS3.py w3_period
+↳ 2026-12-22 (BR.G5): the three Chowla–Selberg values of A(τ) are values of the analytic continuation of Apéry's generating function Σ b_n zⁿ at z = −1 (W₃, D = −3), z = 1 (W₂, D = −8) and z = 17 − 12√2 (W₆, D = −24); the last lies on the circle of convergence and the series itself converges there: the sum to 4·10⁵ terms with a fitted tail is 1.4730242730753, against A(τ_c) = 1.4730242731247 above (difference 4.9·10⁻¹¹) ▸ CHECKS3.py lit_apery
+↳ 2026-12-22 (round 2, BR.G7): A(τ_c) is the K3′ period at the physical point γ = 3, and the square-root edge there is a = −(17 + 12√2)/(2^{5/4}π) (✓ lit_apery_edge); a Γ-product for A(τ_c) was not found in the 5PM literature read (absence in the extracts) ▸ CHECKS3.py lit_apery_edge
+
+[BR.G5] ✓ THE K3 BASE z(k) IS BEUKERS' HAUPTMODUL AND A(τ) IS APÉRY'S ζ(3) GENERATING FUNCTION ⇐ BR.G2, BR.G4, lit_apery
+✓ with b_n = Σ_k C(n,k)²C(n+k,k)² = 1, 5, 73, 1445, 33001, 819005, 21460825, … (exact recurrence (n+1)³u_{n+1} = (34n³ + 51n² + 27n + 5)u_n − n³u_{n−1} over 61 steps; characteristic polynomial x² − 34x + 1 with roots 17 ± 12√2 = (1 ± √2)⁴): z(k) = (k − 8)/(k(k + 1)) equals t(τ) = (η(τ)η(6τ)/(η(2τ)η(3τ)))¹², the Hauptmodul of Γ₀(6)+6 (difference 1.1·10⁻⁴⁶ at five τ), and A(τ) = (η(2τ)η(3τ))⁷/(η(τ)η(6τ))⁵ = Σ_{n≥0} b_n z(k(τ))ⁿ (difference 1.1·10⁻⁴⁵, 130 terms): the "Apéry K3 variable" of BR.G2 is Apéry's own variable and the Engine's K3 period is the generating function of the numbers that prove ζ(3) irrational
+✓ z is W₆-invariant (symbolic), so the K3 base is X₀(6)/W₆; the Atkin–Lehner loci of BR.G2 sit at z = −1 (W₃, k = 2 and −4, γ = 0), z = 1 (W₂, k = 2√2 i, γ = 1) and z = 17 ∓ 12√2 (W₆, k = 8 ± 6√2, γ = 3); the two finite singular points of the Apéry operator are the W₆ conifold, while z = ±1 are regular points of the operator and CM points (D = −3, −8)
+✓ the conifold value as a series: at the radius of convergence z_c = 17 − 12√2 the series converges (terms of order n^{−3/2}); the sum to 4·10⁵ terms plus a fitted tail is 1.4730242730753, against A(τ_c) = 1.4730242731247 of BR.G4 (difference 4.9·10⁻¹¹): the generating function of the Apéry numbers has the Chowla–Selberg value A(τ_c) = Γ(5/24)²Γ(7/24)²(1+√2)²√(2+√3)/(2^{11/2}π³) at its singularity
+@w prior-art search (one query, 2026-12-22): the modular origin of the Apéry equation is published (Beukers; Yang arXiv:0709.1968; arXiv:2102.11839); no Γ-product for the value at z_c was found; the value is a special case of CM evaluation at an elliptic point, so no novelty is claimed beyond the explicit instance
+reading ◇ H·40: the registered ratio 17 + 12√2 of Q3 (NU.P5) is the Apéry growth constant (b_{n+1}/b_n → 33.97056) and the W₆ singular point of K3′ (BR.G6): one algebraic unit (1 + √2)⁴ in three readings, not three degrees of freedom; the geometric content is that the unit is the CM point of discriminant −24 on X₀(6)
+▸ CHECKS3.py lit_apery
+⊳ BR.G6 · BR.G4 (↳) · NU.P5 (↳) · BR.A11
+↳ 2026-12-22 (round 2, BR.G7): the Apéry operator of the 5PM literature is the recurrence of this block exactly (✓ lit_klemm: L zⁿ = zⁿ[n³ − z(34n³ + 51n² + 27n + 5) + z²(n + 1)³]); the edge of the series at z_c is A(τ) − A(τ_c) = a (z_c − z)^{1/2} + O(z_c − z) with a = −(1 + √2)⁴/(2^{5/4}π), the transfer of b_n ~ (1 + √2)^{4n+2}/(2^{9/4}π^{3/2}n^{3/2}) (✓ lit_apery_edge) ▸ CHECKS3.py lit_klemm · lit_apery_edge
+
+[BR.G6] ✓ THE K3 SECTOR IN THE LITERATURE: THE 3-LOOP BANANA AND THE FIVE-POST-MINKOWSKIAN K3′ ARE TWO CHARTS OF X₀(6) ⇐ BR.G1, BR.G2, BR.G5, lit_k3, lit_walk
+@w Klemm–Nega–Sauer–Plefka (arXiv:2401.07899, extract): with γ = v₁·v₂, x = γ − √(γ² − 1) and z = x², the K3 operators at 4PM and at 5PM first self-force are symmetric squares of a Legendre-type curve (singular at z = 0, 1, ∞), and the Apéry-type K3′ at 5PM second self-force has the singular factor z²(z² − 34z + 1) (Eq. 14 and Appendix A as extracted): the factor of the Apéry operator of BR.G5
+✓ z(k) at the W₆ points k = 8 ± 6√2 is 17 ∓ 12√2, z² − 34z + 1 = 0 exactly, γ² = (z + 1)²/(4z) = 9 (x = 3 − 2√2, γ = 3) and (1 + √2)⁴ = 17 + 12√2: the singular points of K3′ are the Engine's W₆ conifold, the CM point of D = −24 with the Chowla–Selberg period of BR.G4; at γ = 1 (W₂) and γ = 0 (W₃) the operator K3′ is regular, whereas the Legendre-type K3 is singular at z = 1 (γ = 1)
+@w Duhr–Maggio (arXiv:2502.15326, extract): the equal-mass 3-loop banana period is a weight-2 form for Γ₀(6) with Hauptmodul t = 9η(6τ)⁸η(τ)⁴/(η(2τ)⁸η(3τ)⁴), and the maximal cut of the three-mass banana is a product of two sunrise maximal cuts, weight (1,1) for (Γ₁(6), Γ₁(6)); this t equals x² of the walk and k(W₂τ) + 1 (✓ BR.I7)
+consequence: the pencil, the banana K3 and K3′ are one curve X₀(6) in three presentations: the pencil in τ, the banana in the W₂-conjugate chart (t = k(W₂τ) + 1, ✓), K3′ as the W₆ quotient (z, ✓ BR.G5); the "5PM K3" of BR.G2 is K3′
+open: whether the physical 5PM second-self-force amplitude has a singularity or a distinguished value at γ = 3 (v = 2√2/3) is not in the extract; the banana mirror map z = t/(t − 3)² of the extract was not verified (it appears inconsistent with the known banana singularities) and is not entered
+▸ CHECKS3.py lit_k3 · CHECKS3.py lit_walk
+⊳ FR.F9 · FR.F11 (↳) · FR.D7
+↳ 2026-12-22 (round 2, BR.G7): the open item of this block is answered by the literature: the 5PM second-self-force potential region has a spurious divergence at γ = 3 (v = 2√2/3) from the K3 period, cancelled against the memory region (@w arXiv:2601.16256); the banana mirror map remark above stays unverified; a second-order operator printed in the extract of arXiv:2401.07899 for the symmetric-square structure does not reproduce 1, 5, 73 when squared and is not entered (✓ lit_klemm, extraction error) ▸ CHECKS3.py lit_klemm
+
+[BR.G7] ✓ THE K3′ CONIFOLD IS A PUBLISHED PHYSICAL POINT: THE SPURIOUS γ = 3 DIVERGENCE OF THE 5PM SECOND-SELF-FORCE POTENTIAL REGION ⇐ BR.G2, BR.G4, BR.G5, BR.G6, lit_klemm, lit_apery_edge
+✓ the operator of the literature is Apéry's recurrence: with θ = z d/dz, L = θ³ + z²(θ + 1)³ − z(2θ + 1)(17θ² + 17θ + 5) (Eq. 14 of arXiv:2401.07899 as extracted) acts on zⁿ as zⁿ[n³ − z(34n³ + 51n² + 27n + 5) + z²(n + 1)³] (symbolic, residual 0), so its holomorphic solution is A(z) = Σ b_n zⁿ of BR.G5; the leading coefficient is z³(z² − 34z + 1) and the local exponents at z_c = 17 − 12√2 are 0, 1/2, 1, the signature of a node of a K3 family (symmetric square of the exponents 0, 1/2)
+✓ in the variables of the literature, z = x² and γ = (x + 1/x)/2: γ² − 9 = (z² − 34z + 1)/(4z) and r(x)² = −1 + 34x² − x⁴ = 4z(9 − γ²) (both residual 0), so the singular factor of the operator, the square root r(x) and the factor 9 − γ² of the coefficient tables are one object; γ = 3 ⟺ x = 3 − 2√2 ⟺ z = z_c, v = 2√2/3, v² = 8/9; the published exponent −15/2 is −8 + 1/2, an integer pole times the local exponent 1/2
+✓ the edge of the period at the conifold: A(τ) − A(τ_c) = a (z_c − z)^{1/2} + O(z_c − z) with a = −(17 + 12√2)/(2^{5/4}π) = −4.5463762475228446 (relative difference from the numerical limit along the imaginary axis 6·10⁻²⁷, seven-point extrapolation); this is the transfer of the asymptotics b_n ~ (1 + √2)^{4n+2}/(2^{9/4}π^{3/2}n^{3/2}), which the script confirms by extrapolation in 1/n to n = 4000 (difference below 10⁻¹²); τ_c = i/√6 is the fixed point of W₆ on X₀(6), z − z_c = O((τ − τ_c)²) (dz/dτ = 0 and d²z/dτ² = 1.2597 at τ_c) and A is analytic in τ there with A′(τ_c) = 3.6082 i: the half-integer powers of z_c − z are the odd powers of τ − τ_c (W₆-odd), the integer powers the even ones; the unit (1 + √2)⁴ is the coefficient of the edge, a fourth reading of one number after BR.G5
+@w Driesse–Jakobsen–Mogull–Nega–Plefka–Sauer–Usovitsch (arXiv:2601.16256, extract): the conservative potential-region contribution at 5PM second self-force contains iterated integrals with a K3 period that generate a spurious velocity divergence at v/c = √8/3 (γ = 3); the divergence is cancelled by the radiative-memory region, whose dimensional-regularization pole cancels against the radiative-tail region; with Feynman i0 the memory integral I₂^(M) behaves as (γ − 3)^{−15/2}; a conservative propagator prescription (retarded propagators towards the middle point, averaged over two causality routings, labelled 'γ − 3') is proposed; the coefficient functions carry (9 − γ²) denominators; the scattering angle satisfies all available post-Newtonian checks (to 4PN, and to 5PN with the memory term); the K3 operator of the paper (Eq. 6) is singular at x = 3 − 2√2 and r(x) shares the singularity
+@w the walls: Bern–Jackman–Mansfield–Ruf (arXiv:2603.15383v1, extract) argue that complete elliptic and Calabi–Yau integrals are absent from the conservative classical dynamics at 5PM (they occur in intermediate steps and cancel; Heun-type integrals are not covered by the argument); Bern et al. (arXiv:2509.17412, extract) find that the symmetric-square K3 (Heun-type) and Calabi–Yau coefficients in the N = 8 supergravity second-self-force potential region vanish to high order in ε and do not contribute to the angle; the Calabi–Yau operator of the 5PM second self force (Eq. 17 of arXiv:2401.07899 as extracted) is a Hadamard product with singular points z = 0 and z = 1/2¹⁰, not a symmetric power of the Apéry operator; whether the K3 period itself survives in the final observable is not settled by the extracts
+not found in the sources read (absence in the extracts, not in the papers): the value of the K3′ period at γ = 3, any CM, Atkin–Lehner or Chowla–Selberg statement for it, the radius of convergence 8/9 in v² of the potential-region series as a stated result, a modular group for the Calabi–Yau of the second self force, the Heun equation of the N = 8 paper as a modular curve
+reading ◇ H·60: the closed form A(τ_c) = Γ(5/24)²Γ(7/24)²(1 + √2)²√(2 + √3)/(2^{11/2}π³) of BR.G4 is the exact value of the K3′ period at the physical point γ = 3, with the edge coefficient a above: both are data of a point that the literature treats as a spurious divergence
+wall (own estimate H·12 that the Engine yields a checked new number in gravitational scattering, 25% before): the reach of this bridge is the intermediate steps of the 5PM computation (the periods and the point γ = 3 of the integrals); one group argues that the final conservative observable is free of complete elliptic and Calabi–Yau integrals, the other keeps K3-period integrals in the function space of the potential region and reports the divergence cancelled between regions
+▸ CHECKS3.py lit_klemm · CHECKS3.py lit_apery_edge
+⊳ FR.F14 · FR.F11 (↳) · BR.G6 (↳) · BR.G2 (↳)
+
+━━ BR.P · PHYSICS AND FLAVOUR ━━
+angles as Gudermannians of rapidities, Koide and the lepton room, unitarity triangle, neutrino spectrum
+
+[BR.P1] ✓ THE DICTIONARY: EVERY MIXING ANGLE IS A GUDERMANNIAN OF A RAPIDITY OF THE ROOM ⇐ SK:F1–F6, dictionary, pentagon_walls
+table: γ = gd c (sinh c = √(7/2), 61.874494297944°) · θ₁₂ = gd w (e^w = sinh c = tan γ, e^{2w} = 7/2, 33.748988595889°) · θ₂₃ = ½ gd 2a (43.088723135363°) · 2β = gd b (sinh b = 1, 45°) · δ_PMNS = gd d₃₃ (sinh² d₃₃ = 11/3, 62.424952289523°) · sin θ₁₃ = sin θ₁₂/(2 sinh c) = 5/(9√14)
+gd t = arctan sinh t: sin gd t = tanh t, cos gd t = sech t, tan gd t = sinh t, gd t = 2 arctan e^t − 90°; R4 (2γ − θ₁₂ = 90°) is this identity at e^w = sinh c: the content of R4 is the single relation w = ln sinh c between two rapidities
+duals: gd t* = 90° − gd t = Π(t) (angle of parallelism of the distance t) with sinh t·sinh t* = 1: the corpus's starred rapidities (SK:R4, a*, c*; b = a* + c* in every one-cusp right-angled pentagon, re-derived by Gram-rank elimination in pentagon_walls) are the angles of parallelism of the walls: gd a* = Π(a) = 20.7048110546° (the third class [3, ±2, 5]), gd c* = Π(c) = 90° − γ = 28.1255057021°; tan β = e^{−b} gives β = Π(b)/2
+@ recalled: for the Z-invariant Ising model on an isoradial graph (Baxter), the critical coupling of an edge with rhombus half-angle θ satisfies sinh 2J = tan θ up to θ ↔ 90° − θ, so 2J = gd⁻¹(θ): "angle = gd(rapidity)" is that relation read on the room (BR.S4)
+status: five angles and the identification of their rapidities with wall data are computed; WHY these rapidities carry mixing angles is not derived (NU.G6, FR.F4); in particular the assignment w = ln sinh c (not a wall) is a second free relation
+▸ CHECKS3.py dictionary · CHECKS3.py pentagon_walls
+⊳ the dictionary is a translation, not a mechanism: its description-length cost is NU.G3 (net −93 bits); the one rule that would pay is FR.F4
+↳ 2026-12-22 (round 3, BR.I8): the second free relation of the dictionary, w = ln sinh c, is the real part of the 5PM rapidity at the fibre of least conductor, ρ = ½ ln|z(1)| = ½ ln(7/2), with θ₁₂ = gd ρ and tan θ₁₂ = |γ_kin| = 5/(2√14); the walls a, b, c are values of |x| = √|z| at the 14a fibres and at the W₂, W₃ fixed points, so five rapidities of the room reduce to one function at three kinds of points (the room (3, 11) of δ_PMNS is not a rational point of the pencil) ▸ CHECKS3.py hub_dictionary
+
+[BR.P2] ✓ THE LEPTON ROOM ⌂33 AND THE KOIDE PHASE ⇐ SK:F1, F5, R9, NU.P4, NU.P7, rooms_mm
+⌂33 (level 3·11): the class [3, 0, 11] at i√(11/3), M(3,11), c = −117/11, δ = arctan√(11/3) = 62.42495°, sin(2δ − 90°) = 4/7 = (11 − 3)/(11 + 3): the same function of (p, s) that gives θ₁₂ = 2γ − 90° at (2, 7)
+Koide: cos²γ = p/q² = 2/9 (NU.P7, the one physical entry with net +1.4 bits); Brannen's δ = 2/9 is prior art; the room reading is the corpus's
+bridge statement: the quark angle γ (⌂14) and the lepton angle δ (⌂33) are one function of the room's pair (p, s); the PMNS branch of δ is data-informed (NU.P4)
+⌂33 is a half-decagon with a w₁₁ half-turn, not a reflection room (BR.S5): the lepton sector uses a room-like object outside the room law; the optimal curve 33a1 has root number +1, λ = 1/2, Fricke point of order 4 (BR.A9)
+▸ CHECKS3.py rooms_mm · CHECKS3.py sector_fricke
+⊳ H·15 that the lepton level is forced by a rule rather than chosen: FR.F5 (what selects 33 among the levels 3·s?)
+
+[BR.P3] ✓ THE UNITARITY TRIANGLE FROM TWO WALLS, AND ITS EXPOSED EDGE ⇐ NU.P9, NU.P8, ut_shape
+β = Π(b)/2 = arctan(√2 − 1) = 22.5° (tan β = e^{−b}), γ = gd c: α = 180° − β − γ = 95.62551°; R_u = sin β/sin α = 0.384535, R_t = sin γ/sin α = 0.886185, ρ̄ = tan β/(tan β + tan γ) = 0.181272, η̄ = ρ̄ tan γ = 0.339128 (identities R_u² = ρ̄² + η̄², R_t² = (1 − ρ̄)² + η̄² to 10⁻⁴⁰)
+exposure: the register's own pulls (NU.P8): γ against LHCb −0.60σ and HFLAV −1.62σ, α against Belle II ρρ +0.67σ and against the HFLAV direct average +3.12σ (the single row above 1.7σ), sin 2β −0.26σ
+@ recalled, not looked up: global CKM fits place ρ̄ near 0.16 and η̄ near 0.35 (about ±0.01); against these the targets ρ̄ = 0.181 would sit about +2σ and η̄ = 0.339 about −1σ: the quark sector's weakest edge is α (equivalently ρ̄), not γ; the comparison belongs to FR.D4 and uses data not entered here (project rule)
+▸ CHECKS3.py ut_shape
+⊳ ☠ if the global-fit ρ̄ stays below 0.17 at ±0.005 the quark registration fails through α; this is the first test that can fail before JUNO or DUNE (FR.V3, FR.V4)
+
+[BR.P4] ✓ NEUTRINO MASSES: THE TWO NUMBERS AGAINST COSMOLOGY AND NEUTRINOLESS DOUBLE BETA ⇐ NU.M1, masses
+registered spectrum: m₁ = 0, m₂ = 8.5953 meV, m₃ = (3 + 2√2) m₂ = e^{2b} m₂ = 50.097 meV, Σ = (4 + 2√2) m₂ = 58.69 ± 0.31 meV, Δm²₃₁ = 2.5097·10⁻³ eV², m_ββ ∈ [1.490, 3.699] meV (Majorana phases free)
+Σ equals the smallest sum a normal ordering allows for these splittings, √Δm²₂₁ + √Δm²₃₁ ≈ 58.7 meV: the content beyond m₁ = 0 is the ratio (1 + √2)² = e^{2b}
+@ recalled, not verified here: cosmological upper limits on Σ from CMB + BAO in ΛCDM have been drifting down toward 0.06–0.07 eV (95 %), at the edge of the normal-ordering minimum; a limit below 58.7 meV would exclude every normal-ordering spectrum, not only this one (it would hit the neutrino sector of the theory and of everything else together); an inverted ordering at ≥ 3σ kills it (NU.M1)
+@ recalled: m_ββ of a few meV is beyond the present half-life sensitivities (tens of meV): the window [1.49, 3.70] meV is a statement for a later generation and carries no kill date
+▸ CHECKS3.py masses
+⊳ H·45 that Σ ≳ 58.7 meV stays allowed to the end of the decade (recall-based; the cosmology data are outside the project) · FR.V3 holds the kill dates
+
+[BR.P5] ✓ THE FLOW OF THE SEED AND THE POLE OF t(r) ⇐ SK:S1, BR.L2
+β(r) = −r(pr − q)(sr + q)/(psr² + q²), zeros 0, r₊ = q/p, r₋ = −q/s with β′ = +1, −1, −1 for every (p, q, s); t(r) = ln[r/((r − r₊)(r − r₋))]; poles ±z₀, z₀² = r₊r₋ = −q²/(ps)
+identity: z₀ = i q/√(ps) = q·F with F = i/√N, N = ps, the Fricke point of the room (q = 3: z₀ = 3i/√14): the pole of the flow, which puts it off the real axis (SK:S1 "the diagonals cross ⟹ F exists"), is q times the observer point
+bridge: the flow is the algebraic skeleton on which BR.L2 (r₋ = h_min of M(2,7)) and BR.L1 (c, h_min, c_eff) live; physical RG meaning of r not established (the corpus uses the flow as a seed, not as an RG)
+⊳ H·20 that β is a beta function of a physical coupling (the coupling is not identified): FR.O7
+↳ ▸ CHECKS3.py m27_flow (the zeros r₊ = 3/2, r₋ = −3/7 of the flow; z₀² = r₊r₋ = −9/14 and z₀ = 3F are one line of algebra from them)
+
+━━ BR.M · MOONSHINE AND FINITE GROUPS ━━
+M24 class 14A, PSL(2,7), Klein quartic, the triangle group (2,3,7), Hikami
+
+[BR.M1] ✓ THE M24 CLASS 14A AND THE ETA PRODUCT OF 14a1 ⇐ NU.W6, BR.A5, eta14
+η(τ)η(2τ)η(7τ)η(14τ) = Σ aₙqⁿ, the newform of 14a1 (600 coefficients, a₂ = −1, a₇ = +1): a multiplicative eta quotient of weight 2 and level 14
+@ recalled: the Mathieu group M24 has a class 14A of cycle shape 1·2·7·14 (conjugate pair 14A/14B); a Frame shape gives an eta product η_g = ∏η(mτ)^{a_m}; for 1·2·7·14 it is the weight-2 form above (Mason); that the weight-2 newform of level 14 is an eta quotient is also in Martin's finite list of multiplicative eta quotients (@ recalled), which is the null for any moonshine reading
+null: the list of multiplicative eta quotients is finite and short, so "level 14 has one" carries little weight; "level 14 AND Frame shape of M24 14A AND the seed (2, 3, 7)" is the part with no mechanism
+▸ CHECKS3.py eta14
+⊳ H·10 that the M24 reading is more than the finite-list coincidence; mathieu moonshine (K3 elliptic genus) has zero corpus hits (not searched in the literature here)
+
+[BR.M2] ✓ PSL₂(F₇), THE HURWITZ BOUND AND THE KLEIN QUARTIC ⇐ NU.C3, BR.L3
+the automorphism group of Klein's quartic X(7) (genus 3) is PSL₂(F₇) of order 168 = 84(g − 1), the Hurwitz maximum, a quotient of the triangle group Δ(2, 3, 7); 168 = 4·42 = 4pqs; the Hurwitz triangle has area π/42 and the room ⌂14 has area π = 42 triangles (NU.C12: a count with no tiling meaning, since Δ(2,3,7) is not commensurable with Γ₀(N))
+@ recalled: Δ(2,3,7) is an arithmetic triangle group (Takeuchi), arising from a quaternion algebra over the cubic field Q(cos 2π/7) (discriminant 49, ramified at two of three real places): see BR.M3
+▸ CHECKS3.py hurwitz · CHECKS3.py rs_klein
+⊳ the link to the Engine is the level-7 structure (X(7), the Eichler order of level 7 in B_{2,∞}), not the group order
+
+[BR.M3] ◇ H·20 TWO ARITHMETIC WORLDS MEET AT THE PRIME 7 ⇐ BR.M2, BR.G3, EN:F8
+rational world: Γ₀(14)⁺ with the Fricke involution, K = Q(√−14), the definite algebra B_{2,∞} (Hurwitz order) with the Eichler order of level 7 (EN:F8, BR.G3): everything over Q
+cubic world: the triangle group Δ(2, 3, 7) ⊂ units of an order of a quaternion algebra over Q(ζ₇)⁺ (@ recalled), the Klein quartic, PSL₂(F₇), the minimal model M(2, 7) and the false thetas of level 42 (BR.L5)
+the two worlds touch at 7: 7 | D_K (D = −56 = −8·7), 7 ramified in the cubic field (disc 49), X(7) a congruence quotient of both (X₀(7) ← X(7)), and the same triple (2, 3, 7)
+what would be new: a map carrying the Engine's constants (L′(14a1), the Fricke point's height, the walls) to invariants of the cubic world (e.g. the regulator of Q(√14) = 2a is also a period of the Hilbert modular surface of Q(√14)... not computed)
+test: none cheap; FR.F10 (the shortest route is the Hecke eigenvalue of 14a1 at the prime 7, a₇ = +1, against the local Weil group of the cubic field at 7) · ✗ if the local data at 7 are unrelated at the level of eigenvalues
+⟶ FR.F10
+
+[BR.M4] ∿ H·10 THE SEED'S DIVISORS AND PAIRWISE PRODUCTS ARE ROOMS ⇐ rooms_seed42
+the seven proper divisors of pqs = 42, namely 1, 2, 3, 6, 7, 14, 21, are all among the 13 reflective squarefree levels and 42 is not; the three pairwise products 6 = pq, 14 = ps, 21 = qs are the rooms of M(2,3) (c = 0), M(2,7) (c = −68/7), M(3,7) (c = −25/7) with class groups Cl(−24) = Z/2, Cl(−56) = Z/4, Cl(−84) = (Z/2)²: all 2-groups (the room law, BR.S5)
+null: post hoc chance 0.0026 if 13 of the 26 squarefree levels ≤ 39 were random and the 7 divisors named in advance; the small-number bias of the reflective list (1, 2, 3, 5, 6, 7 are small) raises it, and 15 | 30 shows that closure under divisors is false (15 is not reflective); no mechanism
+the part with a mechanism: ⌂6 (W₆ conifold of the 5PM K3, CM −24, BR.G2) and ⌂14 (the Fricke point, CM −56) are both physical walls; ⌂21 (CM −84) is the third pairwise product and has its own tones (SK:T11) but no physical sector assigned
+▸ CHECKS3.py rooms_seed42
+⊳ FR.F9 (a third sector at qs = 21)
+
+━━ BR.F · FORMAL (what is proved, what is checked, what can be Lean-checked next) ━━
+status register of the bridges above and the cheapest formalizations
+
+[BR.F2] ○ THE CHEAPEST FORMALIZATIONS ⇐ claude/LEAN.txt (LN1–LN11), pentagon_walls, g8_kinematics
+statements of this file that a proof assistant can close in one step (exact algebra over Q(√2), Q(√7), Q(√14), no analysis): (1) cosh b·sinh a·sinh c = cosh a·cosh c + 1 at sinh² = (7, 1, 7/2), equivalently b = a* + c* (BR.S5, BR.P1) · (2) 17 + 12√2 = (3 + 2√2)² = e^{4b} (NU.P5) · (3) γ² − 9 = (k² − 16k − 8)²/(4k(k+1)(k−8)) and the two companions (BR.G2) · (4) j at k = 8 ± 6√2 is a root of x² − 4834944x + 14670139392 (BR.G2; the identification with polclass(−24) needs the class-polynomial table, not a one-liner) · (5) cos 2θ₂₃ = 1/15 = sech 2a (NU.P3)
+not formalizable cheaply: the integrality of the genus-0 numbers (BR.L7), the 34-digit identity N(7) = 2N(1) (BR.I3; it is numerical evidence, not a proof), anything with L-values
+status: ○ nothing here has been run in Lean; LEAN.txt of the corpus holds the proofs already done (⊢L)
+⊳ H·90 that (1) to (3) go through with norm_num/field_simp/nlinarith; value: three more ⊢L marks at the cost of an hour
+
+[BR.F1] ✓ᵈ STATUS REGISTER OF THE BRIDGES ⇐ sk3.py stats at insertion
+counts of the BRIDGES strata at insertion time (the live source is python3 sk3.py stats): internal 5, arithmetic 9, spectral/geometric 5, lattice/CFT/string 10, gravity 3, physics/flavour 5, groups 4, formal 1
+evidence classes: computed in CHECKS3.py and new here: BR.I3 (the identification and 34-digit table), BR.I5, BR.L7, BR.A9, BR.P1 (pentagon cross-check), BR.G2 (K3 kinematics and CM −24 cross-check, SK:σ2.7q already has the CM point), BR.M4 · computed earlier in the session and kept: BR.A1, A5, A6, A7, L1–L4, L10, P5 · pointers to corpus results with their IDs: BR.I2, A2–A4, A8, S1, S3, L6, G1, G3 · readings with H·n: BR.I4 (70), L5 (30), L8 (55), L9 (open), M3 (20), M4 (10)
+what the bridges do NOT show: a derivation of any physical number; the physical stratum (NU.P) is carried by the dictionary alone (BR.P1) and its cost (NU.G3) is untouched by the bridges
+@ everything marked @ is memory of the literature, not checked here (no online access by rule): Rodriguez Villegas, Mellit, Boyd, Baxter, Seiberg–Witten E_n, Hikami, Lawrence–Zagier, Takeuchi, Mason, Martin, Kashaev–Mariño–Zakany
+⊳ the order of trust for a reader: ✓ (script) > ✓ᵈ (corpus data) > ◇/H·n > @ (memory)
+↳ count correction: the formal stratum holds 2 blocks (BR.F1, BR.F2), the header stratum 2 (BR.H1, BR.H2), 45 blocks in all
+↳ after insertion BR.I6 and BR.G4 were added: BRIDGES holds 47 blocks; BR.I6 (random walk) and BR.G4 (conifold period) are computed here and new to the corpus
+↳ status after the FRONTIER stratum was written (live source: python3 sk3.py stats): NUMEROLOGY 51 blocks (NU.C18 added), BRIDGES 47, FRONTIER 31 (head 1, open 8, data 7, fields 11, vision 4); new to the corpus and computed in CHECKS3.py in this construction: the Eisenstein closed form of the charge and its translate relation (charge_lambert, charge_translates), the two roots of N(3y) = 2N(y) (charge_zeros), the three Atkin–Lehner K3 periods (conifold_period, static_period, w3_period), the room table by factorization (rooms_mm_all), the ladder prime and torsion statistics (mahler_primes), the torsion ladder of Tate families (tate_ladder), the compression ledger of the finds (mdl_bridges), the register hash (register_hash) and the charge nulls (charge_nulls)
+
+[BR.F3] ○ THE AI LANE: PUBLISHED RESULTS BY AI SYSTEMS ON OBJECTS AND METHODS ADJACENT TO THE ENGINE ⇐ BR.F2, FR.F12, FR.H2
+@w amplitudes: GPT-5.2 Pro conjectured a closed formula for half-collinear single-minus gluon tree amplitudes, a scaffolded model proved it and the authors verified it analytically (arXiv:2602.12176, February 2026; extension to gravitons, March 2026): a pipeline conjecture → proof → expert check on a closed form; adjacent to the column BR.G and to FR.O1, FR.F4 as a pipeline pattern, not as an object
+@w modularity: Fan–Jejjala–Lei, "Machine learning modularity" (arXiv:2601.01779): a transformer simplifies elliptic-gamma and q-θ expressions through SL(2,Z) and SL(3,Z) identities: a canonicalizer for η-quotient and Eisenstein identities of the kind used in BR.I7, BR.G5; related titles: arXiv:2603.11164, "Learning the simplicity of scattering amplitudes" (not read)
+@w statistics: murmurations of elliptic-curve coefficients were found by data analysis (He–Lee–Oliver–Pozdnyakov, arXiv:2204.10140), explained in part (Sawin–Sutherland, arXiv:2504.12295) and reviewed as a case of AI-assisted mathematics (arXiv:2603.09680): a candidate object is the integer family E_k of the ladder (FR.F12)
+@w search and formalization (a list of AI-assisted results, stored copy of 2026-12-21; single source): a counterexample to the Jacobian conjecture in dimension 3 (July 2026, verified by several mathematicians); elliptic curves of rank ≥ 30 and ≥ 31 (August 2026); the proven share of zeta zeros on the critical line raised from 41.6% to 67.25% (August 2026, reviewed); an Erdős–Rankin gap bound formalized in Lean (August 2026); a Lean-checked proof of Fermat's last theorem of about 13 million lines (September 2026); AlphaEvolve (arXiv:2506.13131); none of these is on an Engine object; the pattern shared by all is generation followed by an exact verifier
+@w Mahler measures: machine learning on Mahler measures (arXiv:2212.06553) and a report that an AI solved a FrontierMath Tier 5 problem on Littlewood polynomials with large normalized Mahler measure (arXiv:2611.26974; verification not stated): methods for FR.O5, the open law of the ladder
+@w flavour: modular-flavour models with fixed points and CM values (Ding–King–Liu–Lu arXiv:1910.03460; Kashav–Patel arXiv:2410.00565) are the closest published relatives of the dictionary of NU.P and have free parameters; the Engine's claim has none, which is why the controls of FR.F7 are the first test
+@w claimed and not used as premise: a manuscript on modularity of all elliptic curves over imaginary quadratic fields (October 2026, OpenAI, graded "claimed" in the list); a Beal/FLT working paper (unverified)
+status: nothing here is an Engine result; each entry enters a plan (FR.F12) as a tool, and any pipeline output on an Engine object enters as @w until a CHECKS3.py entry reproduces it
+⊳ FR.F12 · BR.F2 · FR.H2
+
+━━ END ━━
