@@ -1,0 +1,216 @@
+2026-12-21T22:58:17Z | INIT | NUMEROLOGY.txt | c155177b65e90486ac97ae08f0fac15b28e33ca9baeb1c69a2518290c31f9a79 | 29
+2026-12-21T22:58:17Z | INIT | BRIDGES.txt | a46de742ffc10944d1dfe163bc3f117bbe862a75463802aec1b73b6f693aba3a | 35
+2026-12-21T22:58:17Z | INIT | FRONTIER.txt | 158adff36aea5e50b42d9d74c2c760a2a122c4a4a4912e25e7e2e6627a97b7b8 | 23
+2026-12-21T23:02:27Z | PUT | NU.H1 | NUMEROLOGY.txt | b2d252fa88582d1eb6a4bae414e3e4984f525abd6075f8f2ed5c8fd5840cb5ab | 6
+2026-12-21T23:02:27Z | PUT | NU.H2 | NUMEROLOGY.txt | 5267ab3025cc00c54b1a69a4f1bfd6e7ba6dbbd15f052012bd041f1ed7ade006 | 7
+2026-12-21T23:02:27Z | PUT | NU.H3 | NUMEROLOGY.txt | a5e42e28561f12b58c6e05d49cd6308589db1ff1f54cfe8203781edffd4102d2 | 7
+2026-12-21T23:02:27Z | PUT | NU.C1 | NUMEROLOGY.txt | 65c7525ca1882b2b2d13d64d3b302ddafd0ed40fd0d6a299556ed642b39f6da4 | 8
+2026-12-21T23:02:27Z | PUT | NU.C2 | NUMEROLOGY.txt | 619e3c46a55478de5868e2ebe1053011f288d5ec94538cf8dfa18ad7c8b7323a | 8
+2026-12-21T23:02:27Z | PUT | NU.C3 | NUMEROLOGY.txt | 2f3f519cb60ab63f87926f83d9665a55252b3208a8e2942a60037ff8e0ea029c | 7
+2026-12-21T23:02:27Z | PUT | NU.C4 | NUMEROLOGY.txt | bd0e4b5104c502dc049cdf80cb04d42b6c985f92ffc8bbc84af30987c1079d06 | 7
+2026-12-21T23:02:27Z | PUT | NU.C5 | NUMEROLOGY.txt | f00eef9cccceb0f4495219b43da2d08e8883409efa37e96b36f1dc268979e074 | 8
+2026-12-21T23:02:27Z | PUT | NU.C6 | NUMEROLOGY.txt | 7364f1471e47d2e48b6283d9bd0fa23500c30551f03d6a10cc8e263c8b5f3a8e | 6
+2026-12-21T23:02:27Z | PUT | NU.C7 | NUMEROLOGY.txt | a63c2259c9abb2a6cadf4f6bdbc98fb6b0d252b2b18712655f02fb71d718f782 | 6
+2026-12-21T23:02:27Z | PUT | NU.C8 | NUMEROLOGY.txt | 42ab65cb764f4e80a97203dec78f08e1fd205efbbffbde236f6ecacb2ce8be3a | 5
+2026-12-21T23:02:27Z | PUT | NU.C9 | NUMEROLOGY.txt | 6c001d16036724dd0e5627f16bce2c305abaa6cc0b36e782bc3be1caabfed73b | 7
+2026-12-21T23:02:27Z | PUT | NU.C10 | NUMEROLOGY.txt | f3f7e5961c19931a7054d015099f43bd6379d61903b26ac5bd9bb33e0399e5cc | 7
+2026-12-21T23:02:27Z | PUT | NU.C11 | NUMEROLOGY.txt | a5ca63ac4beebe20fd1404c84f72b3610d248cc8b531b5a23492e6d878b8b19c | 6
+2026-12-21T23:02:27Z | PUT | NU.C12 | NUMEROLOGY.txt | 1a2c9fd417b83a0e4d0720baae6708965ae57909e834aaba4ff358699eceeb80 | 7
+2026-12-21T23:02:27Z | PUT | NU.C13 | NUMEROLOGY.txt | 3162206c83b0fe999527a2dab221b6e685e2e986299e3e439d9acdcca6d51240 | 7
+2026-12-21T23:02:27Z | PUT | NU.C14 | NUMEROLOGY.txt | 3111c74bd92ed0fcc7276e810fa8ffe88857985b70e847f724cfddfbdf9ede54 | 7
+2026-12-21T23:02:27Z | PUT | NU.C15 | NUMEROLOGY.txt | 18e018852bf5dbd201e132e2e0bd5b46274590457d43753df339161bb4207eb6 | 6
+2026-12-21T23:02:27Z | PUT | NU.C16 | NUMEROLOGY.txt | c4683ca93c5cf36f6ece144f35a5fc95c8937353277ce023af0cf2373ee5f7d6 | 6
+2026-12-21T23:02:27Z | PUT | NU.C17 | NUMEROLOGY.txt | 4e0c9bd4b6f6d2032e4ccc936231c0dabd9aab665e4e9d9ce8f2e8ff273bc44e | 5
+2026-12-21T23:03:59Z | AMEND | NU.C15 | NUMEROLOGY.txt | cded3b6c1e7827a4b5762da08058b24934c1795f95e64ef412fc9143a17393cc | ↳ correction of the null line above: the denominator 42 is 24ps/8 reduced (c/24 = (ps − 6(s−p)²)/(24ps) = −136/336 = −17
+2026-12-21T23:04:13Z | PUT | NU.P1 | NUMEROLOGY.txt | e5b0f2c370d0cdf79f480c808d623796426305d9aa67301dacba13ab2a7d036d | 7
+2026-12-21T23:04:13Z | PUT | NU.P2 | NUMEROLOGY.txt | 856b0c2e450c756aaa8140cf09fe390c86d4a85dbefc2c52a97bebf7b72bbfb1 | 7
+2026-12-21T23:04:13Z | PUT | NU.P3 | NUMEROLOGY.txt | 1ac2ed923baa1026af1583156fdd7074d8d0f47316ac4d0685fc06b777621299 | 8
+2026-12-21T23:04:13Z | PUT | NU.P4 | NUMEROLOGY.txt | e534b272def0d711d84cf46793a268c0262cfd746c8f0b6136115090c2d88eae | 9
+2026-12-21T23:04:13Z | PUT | NU.P5 | NUMEROLOGY.txt | b61590ce22cd7d94b65c29f7ea734220d10ee7a346da8c964f61fffe639c5f6d | 7
+2026-12-21T23:04:13Z | PUT | NU.P6 | NUMEROLOGY.txt | 767a1b42e6f032bc11bd682af684504b1f572514475205c8fc3ad01791118d3a | 8
+2026-12-21T23:04:13Z | PUT | NU.P7 | NUMEROLOGY.txt | c8e2624b5f35fa7e44b530d8efcf8a1c35a44d01bdbfe2abea67783e5328b80d | 7
+2026-12-21T23:04:13Z | PUT | NU.P8 | NUMEROLOGY.txt | a8a148cac64e9abbbac10db1cc7c0915cc60dd4505b6c8cf5d1083b901cc80a9 | 16
+2026-12-21T23:04:13Z | PUT | NU.P9 | NUMEROLOGY.txt | 0d4c78e7265048341e295b3bbb84c03c4362b2f880539e868c33127975a44ed5 | 6
+2026-12-21T23:04:13Z | PUT | NU.M1 | NUMEROLOGY.txt | ffec7d41fd6cbfdf279ef04912019b01b9512dee59e17d1c1e09ff12ca5e04fa | 8
+2026-12-21T23:04:13Z | PUT | NU.M2 | NUMEROLOGY.txt | 51eafcb4b6aabf9613c32e5989de81b621bf58985d61ca43d7a2a1b01c1a1cf7 | 5
+2026-12-21T23:07:16Z | PUT | NU.W1 | NUMEROLOGY.txt | e8ac346a3c1a8cb369d955e9d09c4ab1f1e56b977d26003c1c61e402642505f7 | 8
+2026-12-21T23:07:16Z | PUT | NU.W2 | NUMEROLOGY.txt | 69d69a92f3cd74ae236a73bda5e2f2957ed99d5a72d2b613c8dcd62bfdac7865 | 7
+2026-12-21T23:07:16Z | PUT | NU.W3 | NUMEROLOGY.txt | 1ff28083b0494b11e4ff36328f291e2c34d94fced15398748f938bf6fa5e8a59 | 10
+2026-12-21T23:07:16Z | PUT | NU.W4 | NUMEROLOGY.txt | 70caf3df32dfe89ff9ad24eab0ea892ef438a2c3aff500b00daa7e11fee509c4 | 6
+2026-12-21T23:07:16Z | PUT | NU.W5 | NUMEROLOGY.txt | a35c581bb364dfb93564223d899f707fa9abd26010bd858044022632e8c13d58 | 6
+2026-12-21T23:07:16Z | PUT | NU.W6 | NUMEROLOGY.txt | 5d46d5c74b08bc00eac475939b4847775e78806edd8616b8523d5a9a3ed6e210 | 7
+2026-12-21T23:07:16Z | PUT | NU.W7 | NUMEROLOGY.txt | 5ee7ea387bcabcb595691aee7903946f9f4e34bb89b6480026bcaf0462677f7a | 4
+2026-12-21T23:07:16Z | PUT | NU.W8 | NUMEROLOGY.txt | 5dbeb99dc18a5b727d9bb4b921a62bb4637d197f3d788e6438250ea350ccb930 | 6
+2026-12-21T23:07:41Z | PUT | NU.G1 | NUMEROLOGY.txt | 3e2a2bf7de9dbd854b8af26a4edb1cf793723110988735c9aaabb24bae7bcf49 | 7
+2026-12-21T23:07:41Z | PUT | NU.G2 | NUMEROLOGY.txt | cf24afc2371a5d73ca50e9d5826c27fac061929448043aa594361d91d21191fc | 6
+2026-12-21T23:07:41Z | PUT | NU.G3 | NUMEROLOGY.txt | 565785bb5f3ba03ecceb8a63d48f31be94ab499d918175143055c7ffa0261925 | 7
+2026-12-21T23:07:41Z | PUT | NU.G4 | NUMEROLOGY.txt | e151b760c5130c2ee78e007bb8c8fdd440ef783a9e223762f0f39b941fb2c81f | 7
+2026-12-21T23:07:41Z | PUT | NU.G5 | NUMEROLOGY.txt | 3a6f9ffe8c2bd3a88b6f5a3f13a871d49ae4802274007b076a6df84956ec18b5 | 6
+2026-12-21T23:07:41Z | PUT | NU.G6 | NUMEROLOGY.txt | 9576842c4c83c470eed6bfb313df48d8e8eb3b63e08e0f570eb7c3edeac866d0 | 6
+2026-12-21T23:08:01Z | AMEND | NU.G6 | NUMEROLOGY.txt | e0e0e007def5601a8b8a545c4cc5b30ff4f63420c86b1c2577aaa47f8a7e77f6 | ↳ correction of the parenthesis above: the walls are functions of the seed (sinh²b = 1, sinh²c = s/p, sinh²a = s), so th
+2026-12-21T23:08:01Z | PUT | NU.D1 | NUMEROLOGY.txt | 5da33596e2609cf053ab6a814e03e09447e70a4c955ca86721726da36179d99b | 5
+2026-12-21T23:08:01Z | PUT | NU.D2 | NUMEROLOGY.txt | 2dfcdd52006057f602e6972470d1a6f589ee9631273c06fbc93f1f9ea4403cb8 | 5
+2026-12-21T23:08:01Z | PUT | NU.D3 | NUMEROLOGY.txt | b5b1d0636c6cbf82ee762d7e5c4caf6887be99fd9d709c2c1927f64fe2028fa7 | 5
+2026-12-21T23:08:01Z | PUT | NU.D4 | NUMEROLOGY.txt | 1b8e895dafecd59df78582546db1f26630af564989e228f60bd705c1d2bf057c | 8
+2026-12-21T23:08:01Z | PUT | NU.D5 | NUMEROLOGY.txt | 274835cf5255e2ca33367a344ab8f298e17110a74b9ac6815c8d59ed3af0c21f | 4
+2026-12-21T23:08:43Z | AMEND | NU.D1 | NUMEROLOGY.txt | 8ff9c24785f3b0e7930ef1986c614b1cc9d848fe4984ef2d6f1feef008fcffed | ↳ correction of the last null line: the window is two-sided, ±0.488 % over the spacing ln 2 of powers of 2, so the chanc
+2026-12-21T23:21:01Z | PUT | BR.I1 | BRIDGES.txt | 0b2106fe7a197f8d26325c558219d5e064f5437b95034da96882363c729c8275 | 7
+2026-12-21T23:21:01Z | PUT | BR.I2 | BRIDGES.txt | d59e3e61999ddadcf0a83546f23698a0878d14c1b7f3e720aa453bae06b05679 | 6
+2026-12-21T23:21:01Z | PUT | BR.I3 | BRIDGES.txt | c73a264dd6720602680f57bd4fc246a456cea9df60e8103a6c6751d6d298a896 | 8
+2026-12-21T23:21:01Z | PUT | BR.I4 | BRIDGES.txt | 3063f215b3e8c69985022b2be45950f418d92ec4ad14e67aa6c90fc4b29d58e8 | 7
+2026-12-21T23:21:01Z | PUT | BR.I5 | BRIDGES.txt | 206769df0b798b445bbeee7912e3ac9eb4f2005fbb137ef19362439751c9342d | 6
+2026-12-21T23:21:33Z | PUT | BR.A1 | BRIDGES.txt | 23b2ff514093418920b60878e450510ce9ef5b3d9779373f03afefe2db5d0380 | 7
+2026-12-21T23:21:33Z | PUT | BR.A2 | BRIDGES.txt | 49a7c697e8ba50c202c7e21fe8017706466ee1b399507ab04dfae5d8d27b8e9b | 5
+2026-12-21T23:21:33Z | PUT | BR.A3 | BRIDGES.txt | 0ae9223bde32202bea7aa1747124769245542700c5ce3db2b4f6edd7480a24a0 | 5
+2026-12-21T23:21:33Z | PUT | BR.A4 | BRIDGES.txt | e8b14503398a9b2de51c5a2a1f0176efc4f9f8f13cbcee0298feaea835aedbcb | 4
+2026-12-21T23:21:33Z | PUT | BR.A5 | BRIDGES.txt | c05138e59f6fd72d70a3f52d800447c887d34fda7a0e5d45014733f102be0eef | 5
+2026-12-21T23:21:33Z | PUT | BR.A6 | BRIDGES.txt | 12fd7a61662a7210ba9b6dfa7157af5c82b3a887ea87d49838dcc99d06632e75 | 5
+2026-12-21T23:21:33Z | PUT | BR.A7 | BRIDGES.txt | 8a3e10944f594984b564dac053369f4b33fee6c39bc02681eb14e0ba033991e9 | 5
+2026-12-21T23:21:33Z | PUT | BR.A8 | BRIDGES.txt | 391518b0fe6f3804aef67984c1479beb95f685e13e3ee9e9c887a4ecfcf8c288 | 4
+2026-12-21T23:21:33Z | PUT | BR.A9 | BRIDGES.txt | ca53722b112f64fbd325fcd0b7b0606fb8ef55680facb7de5dbb479b16e1894a | 10
+2026-12-21T23:22:06Z | AMEND | NU.W4 | NUMEROLOGY.txt | 02d43f9316d91e6929433efbe37f2b291f4634ec2da5ba76135a5c54eff9cc44 | ↳ correction of the null line: it is the product of the three tones, not their sum, that is algebraic: ∏ |η_{7,a}(F)| = 
+2026-12-21T23:22:06Z | AMEND | BR.A6 | BRIDGES.txt | 3ee3a45dbf914dbfda83e7803117daac3db3924ababa3aee02e99566e8fb6031 | ↳ correction: ∏_a |η_{7,a}(F)| = 7^{1/4}·√u with u a unit of the real quartic subfield of the Hilbert class field of K (
+2026-12-21T23:22:06Z | AMEND | BR.A2 | BRIDGES.txt | 20699eb467359e6ca1c9c1df8d50ae0c68fee5b5367d633edf7dc4dca6b4b121 | ↳ precision on O1: the Tamagawa term holds on 35 of the 38 three-prime curves; the other 3 differ by a factor 2, never m
+2026-12-21T23:22:06Z | PUT | BR.S1 | BRIDGES.txt | 70f0af64e5fa236f66c1a5c231c9f646e6c6e1fd4c803a403b038281823a6385 | 5
+2026-12-21T23:22:06Z | PUT | BR.S2 | BRIDGES.txt | aedc0c4654c78a487c1905b713503ad9ff07a8f6bc4a2b20b4d182577198f1c9 | 5
+2026-12-21T23:22:06Z | PUT | BR.S3 | BRIDGES.txt | 04688fd2670d5351238a9e83ed124e2b51382de6becc1504e006fa6fdcad35d2 | 5
+2026-12-21T23:22:06Z | PUT | BR.S4 | BRIDGES.txt | 6fdb93a6830e376a68d293811f93d98cc05443910e478f114ea6319af4480c40 | 6
+2026-12-21T23:22:06Z | PUT | BR.S5 | BRIDGES.txt | 10636f0835503a978399b5c335533f0f8ddcd948e5e0260c23da5b296a63fccc | 5
+2026-12-21T23:23:03Z | AMEND | BR.S5 | BRIDGES.txt | 86bb9865ba402b2664e58e28ead49b6bc2b6ebc3934525e99436ead26dce35c9 | ↳ qualifier: the 13 listed levels are the squarefree reflective levels (EN:F9); the script of BR.L10 also finds the non-
+2026-12-21T23:23:03Z | PUT | BR.L1 | BRIDGES.txt | b8d24a7937165adf6048da94e86c984b97ca5182e3deedda848151e799bee9ec | 7
+2026-12-21T23:23:03Z | PUT | BR.L2 | BRIDGES.txt | e1991c508b059312ff1eee7139f15de226a405cb22e6479b843055551850edb0 | 6
+2026-12-21T23:23:03Z | PUT | BR.L3 | BRIDGES.txt | 26ea80940c828f921ca225c8db6352b80edeab678c9c9fbd6dd0b3247de7f535 | 6
+2026-12-21T23:23:03Z | PUT | BR.L4 | BRIDGES.txt | 0b24ed8147f6b78cebace8fa2afe708850b9152d9f95595ca6c5b4f5d754059e | 6
+2026-12-21T23:23:03Z | PUT | BR.L5 | BRIDGES.txt | a2568edcc956e27839edc8ac23a77d4f308cff64b1516575bfec9a43b512d04e | 6
+2026-12-21T23:23:03Z | PUT | BR.L6 | BRIDGES.txt | 5eb85abab2d2ed3c6424ef6375e29fee412b228e1a5b964e30b17e45094bcc8f | 5
+2026-12-21T23:23:03Z | PUT | BR.L7 | BRIDGES.txt | 6c6d54db0aa64f882369d32fb10d3885ba9b608d788d413f49f7a4562d23ff0a | 9
+2026-12-21T23:23:03Z | PUT | BR.L8 | BRIDGES.txt | a86cdbaf34ebd3753d9887025ac32fd1519e6180afa68c8da2559db109d17ca8 | 6
+2026-12-21T23:23:03Z | PUT | BR.L9 | BRIDGES.txt | 9a283588f156ac0eba5f7812c7963c1df6b9eae3b36444af39627e0a095f7a85 | 5
+2026-12-21T23:23:03Z | PUT | BR.L10 | BRIDGES.txt | 25fb44bf9ab88a8c8043869a1a9122826aa154a1cfbafb8fb9d5b8d5e53156ee | 5
+2026-12-21T23:28:41Z | AMEND | BR.I1 | BRIDGES.txt | 4f931d80c49654b4713e0c984c7d5ac7b24c96ce6d3c27eb0ae455bbcd54734b | ↳ provenance: 'honeycomb' and 'hexagon pencil' are the corpus's own names (SK:L1); 'sunrise with t = k + 1' is SK:G4; ne
+2026-12-21T23:28:41Z | AMEND | BR.I3 | BRIDGES.txt | f57d2574d3fff78e87170037697899a9d2b82bdd5833dfd4006ac549ce6dbaf4 | ↳ provenance: the one-dimensional integral for N(k) and the digits N(1) = N(7)/2 are the Engine's own (EN:§2, SK:L5 'poc
+2026-12-21T23:28:41Z | PUT | BR.G1 | BRIDGES.txt | 850c5c2758593a7f3c5674a4691c8c5b8ba0bfd57e7810d12dc8f6c9b2f1a429 | 6
+2026-12-21T23:28:41Z | PUT | BR.G2 | BRIDGES.txt | e430ee038f919e32606c78bd8dbc950618cb74541e334b36d3529aacfad5f4d9 | 8
+2026-12-21T23:28:41Z | PUT | BR.G3 | BRIDGES.txt | d89bc909072ba36133519d547aab2db34b3815933f226a3b3618ff23d3aa5e22 | 5
+2026-12-21T23:29:39Z | PUT | BR.P1 | BRIDGES.txt | 8d0ce3db9d1784558f66e4e086d44fe4e0bbac807939ac4c2919d92b1713fbb1 | 8
+2026-12-21T23:29:39Z | PUT | BR.P2 | BRIDGES.txt | 1954d9bde9c64327b603776e9ae939ec1d2e07fa8c04c10cdebb8eace8bfbfeb | 7
+2026-12-21T23:29:39Z | PUT | BR.P3 | BRIDGES.txt | 58123b69e57785083b9e25d6e0cab73805e5319f1cd89b1856dd18faa9cb80e8 | 6
+2026-12-21T23:29:39Z | PUT | BR.P4 | BRIDGES.txt | 842ea5eb52d76b78c94fb8ae8df8268211214f918b4f318a9f013d6747fc9bce | 7
+2026-12-21T23:29:39Z | PUT | BR.P5 | BRIDGES.txt | 0918cb665c5d012a2ea674acaf2705244018cc460f45b09fae75d3aecf6640e3 | 5
+2026-12-21T23:30:12Z | PUT | BR.M1 | BRIDGES.txt | c9b354ca2df3e6e57d675ab26a6960514834879f6623c6899ff9916d47eaa269 | 6
+2026-12-21T23:30:12Z | PUT | BR.M2 | BRIDGES.txt | 915b301b391f8e582cbff9fa347e3507cf2d81d0304030e7d7e34437c3a26891 | 5
+2026-12-21T23:30:12Z | PUT | BR.M3 | BRIDGES.txt | 72cd421f0b2cc7f0943ed1bb66413e9e79da14011ffcdf8c1664fb7c6c52b007 | 7
+2026-12-21T23:30:12Z | PUT | BR.M4 | BRIDGES.txt | 10117788de3eec7c2329d8d0a52b306edf0f8e2c67922b17171e3565c5441be4 | 6
+2026-12-21T23:30:30Z | PUT | BR.F2 | BRIDGES.txt | 2657519f939b973c0ad8d3f9948b15e94c65864dfbdaf796d9016f0247f20e14 | 5
+2026-12-21T23:30:30Z | PUT | BR.F1 | BRIDGES.txt | 8e39b741694200a1eb3f6361efa26dd18fbafe66e6cdfd80eeced1ebd0702ef9 | 6
+2026-12-21T23:30:52Z | PUT | BR.H1 | BRIDGES.txt | fb9d8fb632a4f8fa0a29440e5f247389d26cc40124abec3ed522a72efa699c5c | 5
+2026-12-21T23:30:52Z | PUT | BR.H2 | BRIDGES.txt | 37657a65a03ece8e86c4325a888ac16bfc873100ced5741f9005eae3a371307e | 15
+2026-12-21T23:30:52Z | AMEND | BR.F1 | BRIDGES.txt | 57719909c60cae2d40e87aaf91bd78f793dfafe2c89605d2f91db43c5ec1d85a | ↳ count correction: the formal stratum holds 2 blocks (BR.F1, BR.F2), the header stratum 2 (BR.H1, BR.H2), 45 blocks in 
+2026-12-21T23:33:51Z | PUT | BR.I6 | BRIDGES.txt | a6e1d5f519962e15ec9f0fb3f56bf197515e692df253b092e3270f2a9be0be9e | 10
+2026-12-21T23:33:51Z | AMEND | BR.I3 | BRIDGES.txt | f0e9ae98188fec6c773e4dcc71b12ab090c03d94b9318924188383f114a0151c | ↳ see BR.I6: the same N is the distribution function of the 3-step planar random walk, with N(0) = 1/4 and the modular p
+2026-12-21T23:33:51Z | AMEND | BR.H2 | BRIDGES.txt | c4c4136a8e9966fad0a418bf8118d7a00b2ce5436c169ca1e0536d46609a6e0a | ↳ added after insertion: BR.I6 (random walks: the charge as the distribution function of the 3-step walk) → P, N; probab
+2026-12-21T23:34:08Z | AMEND | BR.P5 | BRIDGES.txt | aa56d1bcbec818c435d410a94038aea0096ebd0a4007c2e4f0d127ee0b9f1f97 | ↳ ▸ CHECKS3.py m27_flow (the zeros r₊ = 3/2, r₋ = −3/7 of the flow; z₀² = r₊r₋ = −9/14 and z₀ = 3F are one line of algeb
+2026-12-21T23:38:57Z | PUT | BR.G4 | BRIDGES.txt | 920e579f728dc2616a215ceeb4a56f5faf53b1a0427656fc4b8cc959db0a0ac4 | 9
+2026-12-21T23:38:57Z | AMEND | BR.F1 | BRIDGES.txt | b1d292f956cefd4e59bd2d8e467aaad4755abc7f4c864d51a2ad297ab05962fc | ↳ after insertion BR.I6 and BR.G4 were added: BRIDGES holds 47 blocks; BR.I6 (random walk) and BR.G4 (conifold period) a
+2026-12-21T23:38:58Z | AMEND | BR.H2 | BRIDGES.txt | 2ec401684eb4bc8c85bf247f91fc2ddd685edf4f0c9d707eb12e8afaaf4c06f4 | ↳ added after insertion: BR.G4 (the conifold period A(τ_c) as a Chowla–Selberg value of Q(√−6)) → P, R
+2026-12-21T23:39:04Z | AMEND | BR.G4 | BRIDGES.txt | 97155ed75f7d9024e6450928aff4167dd5738676a9f7c8288b227f35d35ffdae | ↳ scope correction: only the conifold value is computed here; for the static point (D = −8) the Chowla–Selberg form foll
+2026-12-21T23:42:53Z | AMEND | BR.G4 | BRIDGES.txt | 3df290c5f61a43575dc93bcac1c3b59d0b4354f469ae6c2d64d02250df4e5fd5 | ↳ static point now computed (static_period): at τ_s = 1/3 + i/(3√2) (W₂ fixed point, k = 2√2·i, CM −8) the modulus is |A
+2026-12-21T23:43:33Z | PUT | FR.H1 | FRONTIER.txt | 121e09c1d23b543f805aab7e3fc398d65967dd8a236141c16e43923861bd4307 | 5
+2026-12-21T23:43:33Z | PUT | FR.O1 | FRONTIER.txt | caeccde3428c383428b52eeed7ac30ff838bebdd5af3dfa707fc2457bda3895c | 8
+2026-12-21T23:43:33Z | PUT | FR.O2 | FRONTIER.txt | cab9521cb092b65973f3750fb6c32bbc9caef1cafa8141ffa222007d3ce0e858 | 5
+2026-12-21T23:43:33Z | PUT | FR.O3 | FRONTIER.txt | 16133a1d5cda2cf4fcc5444d56b5cb33a30db7d33a1b77197fcca8d0a2db1716 | 5
+2026-12-21T23:43:33Z | PUT | FR.O4 | FRONTIER.txt | 67de36605eb500990124c27cb2677d5346fa41b77a2296db79e89ef50b8ce4b1 | 6
+2026-12-21T23:43:33Z | PUT | FR.O5 | FRONTIER.txt | e84c7c2bfac3c50208dbb321fd6e3f1067722c1a2150c25130c239c4c91728d7 | 7
+2026-12-21T23:43:33Z | PUT | FR.O6 | FRONTIER.txt | 91fee521e50440ad8d06f7a32e4ce5b657d7309954edaf88529469cd5aec8c4c | 6
+2026-12-21T23:43:33Z | PUT | FR.O7 | FRONTIER.txt | bd3bd28fdfd588df2051bfd935a58e803a32a247a12f999e16e944c47f04bd39 | 5
+2026-12-21T23:43:33Z | PUT | FR.O8 | FRONTIER.txt | f2ea5d4f64faf5e5b33e0b28811278bef42f8c81b644d17d7ab15c049263acfa | 5
+2026-12-21T23:47:30Z | AMEND | BR.I6 | BRIDGES.txt | daf60be4814eb2fc9a8846b793a037faead7588d0cc9b9ddac0135b6554db1f1 | ↳ the integrand is Eisenstein: a(q²)·q dk/dq/(k + 4) = 6·Σ s(n)qⁿ with s(n) = sg(n) + sg(n/2), sg(n) = Σ_{d|n} χ(n/d)d²,
+2026-12-21T23:47:30Z | AMEND | FR.O1 | FRONTIER.txt | b27931f8a8e392cb995100a92f33d6800e78b36fdda49a27b0ba917b9895aee5 | ↳ UPDATE (charge_lambert): route (a) is now concrete. N = 1 + C·F(q), C = 6√3/π, F(q) = Σ s(n)qⁿ/n, an Eisenstein primit
+2026-12-21T23:55:21Z | AMEND | FR.O5 | FRONTIER.txt | 34b9e366c1fb3f7e654cfec1761df674b0412101011433a0c667dfd5155cb225 | ↳ CORRECTION AND PRECISION (mahler_primes): 23 of 79 rows carry a prime outside the primes of conductor·k(k+1)(k−8), but
+2026-12-21T23:55:21Z | AMEND | BR.I6 | BRIDGES.txt | b82f2f50d865a9705616f39539efc47fcb547954711ca757e151d3f29b9bb477 | ↳ Sturm-type remark: the Sturm bound of weight 3 on Γ₀(6) (index 12) is 3, far below the 89 coefficients matched; the id
+2026-12-21T23:56:44Z | AMEND | BR.G4 | BRIDGES.txt | 00e19efc31353bde2c8f76ee99c47176e579b200a61ab1457b87dd7c5a2769d9 | ↳ the third Atkin–Lehner point is now computed (w3_period): W₃ fixed point τ₃ = 1/2 + i/(2√3) (3τ² − 3τ + 1 = 0, CM −3),
+2026-12-21T23:57:23Z | PUT | FR.D1 | FRONTIER.txt | e5357173e34582abff704e788d07b3594031bed5d573a3d6462e00395ad673a7 | 9
+2026-12-21T23:57:23Z | PUT | FR.D2 | FRONTIER.txt | d5ec6ecb5bde8386c424b3c0a9cc8a5be825381b351bf891b22b7ffded80ea32 | 8
+2026-12-21T23:57:23Z | PUT | FR.D3 | FRONTIER.txt | 2f001cb1bb505133ad2283c4028ec8c8cb221e0fc2e79ead4852b581f03b4784 | 14
+2026-12-21T23:57:23Z | PUT | FR.D4 | FRONTIER.txt | 292edaceb3d512de131f7bb8d509ed8f89a03487e3209d31a2f9ced31d41aa89 | 8
+2026-12-21T23:57:23Z | PUT | FR.D5 | FRONTIER.txt | d1f7f78ac133eea376925a6d675b07d02210ad4308a4dab67df91d42343bde60 | 10
+2026-12-21T23:57:23Z | PUT | FR.D6 | FRONTIER.txt | fd42a63e6d6d63ad65a98fe6d4be8573e9ed571122cf24515bf5595cff5616b7 | 10
+2026-12-21T23:57:23Z | PUT | FR.D7 | FRONTIER.txt | d52103ccebcb0883336cb9023d9da4c02567307782841fa62d73e795fe14f387 | 10
+2026-12-22T00:01:09Z | PUT | FR.F1 | FRONTIER.txt | fccf74bca5b4d27aa35c228d38378116f33954c761861e2a860bd4987023a59b | 6
+2026-12-22T00:01:09Z | PUT | FR.F2 | FRONTIER.txt | f999ecfa333056652e22f6f47481b5ab86f914a42ebbd0820e65e026082d6293 | 5
+2026-12-22T00:01:09Z | PUT | FR.F3 | FRONTIER.txt | ca5c7d78e62e3c5e0cf91f56b31cf537c7fed9ceb9ff3deb1181e50f746918c0 | 5
+2026-12-22T00:01:09Z | PUT | FR.F4 | FRONTIER.txt | 74ae8c8c1c872dff9bd591784ca1f59c9f731a5f913eb6734f670f1ffa269b7d | 5
+2026-12-22T00:01:09Z | PUT | FR.F5 | FRONTIER.txt | c10e20823da898a0fbba8a4f505e3a785ee3385a060d69e57e7ebc807d6fe58d | 7
+2026-12-22T00:01:09Z | PUT | FR.F6 | FRONTIER.txt | c05c32fa94f49cb5ccd389381c40064f2744a4bf0f37cb2067d165f27cec0e6a | 5
+2026-12-22T00:01:09Z | PUT | FR.F7 | FRONTIER.txt | 7b38151ef2bd4eab8b6acaf84d3f3e48bf6458c4b61c1de9cf918ed4463ecc9a | 8
+2026-12-22T00:01:09Z | PUT | FR.F8 | FRONTIER.txt | 3dfa2533f2f93e62fcd86336af47ed44d0dbcce7640a62acee87d07247e30fa7 | 5
+2026-12-22T00:01:09Z | PUT | FR.F9 | FRONTIER.txt | 10f593b2c8cd137bda06ae7c54c060dec262b4eb5fb9e64aa9aab2f6dcfe16f1 | 4
+2026-12-22T00:01:09Z | PUT | FR.F10 | FRONTIER.txt | ac69a15d57e939043004cbc89c5a7ba2996f55d0f0b780667114cde67bce05f9 | 5
+2026-12-22T00:01:09Z | PUT | FR.F11 | FRONTIER.txt | 3544dc7074f0ccfc948a1e5bf7b237ee222369f0577975ffb8c0329bc0e540fc | 5
+2026-12-22T00:01:26Z | AMEND | FR.F10 | FRONTIER.txt | 1b14a56fe073846b114896774df01bf323fb849d3db1b9f4d27c37e75858aaa6 | ↳ the translate sum N(τ) + N(τ+1/3) + N(τ+2/3) = 9N(3τ) − 6 is verified at four complex τ to 10⁻⁴⁰ (so it is an identity
+2026-12-22T00:04:24Z | PUT | FR.V1 | FRONTIER.txt | 12793ff9e5a951b8b8e7ed3050d9e89e9eb8f4a09806cc7843b2003655d227ff | 12
+2026-12-22T00:04:24Z | PUT | FR.V2 | FRONTIER.txt | 97f1b87d6fcb593742a40c5bc8288f1e5806e0ae3d795f7091b90acb4321e1b1 | 17
+2026-12-22T00:04:24Z | PUT | FR.V3 | FRONTIER.txt | 4be7218898852ce815ec4157259a7d1819a3086e0583c623a92ed3b68a3b3364 | 22
+2026-12-22T00:04:24Z | PUT | FR.V4 | FRONTIER.txt | 4de5ba1a18e7be57c3a88e8f26144e844340d2f4945ae3993722d674ff4729dc | 6
+2026-12-22T00:05:17Z | PUT | NU.C18 | NUMEROLOGY.txt | e293e4ba32351bc3b3871cd4b0908a6e9562c3da2d5703c76e429ca2f410962f | 6
+2026-12-22T00:05:17Z | AMEND | NU.W8 | NUMEROLOGY.txt | 0f927c1459830cc7015d4d2878dce447f241af0f9ee3c09067c8d674ffa80596 | ↳ pentagon link (pentagon_split): the same 4/7 is cosh a*·sinh c* in the pentagon split sinh b = sinh a*·cosh c* + cosh 
+2026-12-22T00:05:17Z | AMEND | BR.F1 | BRIDGES.txt | 60e7fcbfefc4886bb9ab7120fdfb6d892ef544cd1386bbc879cee7170f20f0ac | ↳ status after the FRONTIER stratum was written (live source: python3 sk3.py stats): NUMEROLOGY 51 blocks (NU.C18 added)
+2026-12-22T00:05:17Z | AMEND | BR.H2 | BRIDGES.txt | 0f68b14ac4f6a4fd5988bfb9f030ed74cff658a4ce7ec236ad66b465134cd36c | ↳ links to the FRONTIER stratum: BR.I6 ↔ FR.O1 (proof route), FR.F10 (Z/3), FR.D2 (roots); BR.I3 ↔ FR.F1 (flux); BR.G4 ↔
+2026-12-22T05:00:37Z | PUT | BR.I7 | BRIDGES.txt | 5e4e233de0cb730b0e55da6ac13824ef814362d45d34d5591d337213ab124a6f | 9
+2026-12-22T05:00:37Z | PUT | BR.A10 | BRIDGES.txt | 60046c8dae18f0d7a7a08bcd2a809bcbbf4053e9ecf5b659db53073e149c5aa7 | 8
+2026-12-22T05:00:37Z | PUT | BR.A11 | BRIDGES.txt | 4400369445cd9d719e926116cd14b41f78217bc542ab07f59f22f68df27404e0 | 9
+2026-12-22T05:00:37Z | PUT | BR.G5 | BRIDGES.txt | 1464fb49180d5ef9b25d96a507bbd99ffd774aace2fdd82977b57a2391c89b26 | 8
+2026-12-22T05:00:37Z | PUT | BR.G6 | BRIDGES.txt | f338c000c5a83881a04b2ca279bbb5b66b7455b736bd0372e070aae78bdceb4d | 8
+2026-12-22T05:00:37Z | PUT | BR.L11 | BRIDGES.txt | 69cc59dbc22df57a22b200c7c9f3c17a135e8e17e542da3aec41b5c2f742eadb | 7
+2026-12-22T05:00:37Z | PUT | BR.F3 | BRIDGES.txt | 4c57ffb1e69c763ea836f1bc0ea932033dee1fe1d80ce6782181598171d45ba5 | 10
+2026-12-22T05:01:43Z | PUT | FR.H2 | FRONTIER.txt | 1ab7ef135e2ceaecaa9bf23daedea82316e901a05975040fd99a3779592ca4fa | 11
+2026-12-22T05:01:43Z | PUT | FR.D8 | FRONTIER.txt | 8d0bd4e336aa7866d856268304d424ad42d93b7691799e8097972bfb15d38bc7 | 7
+2026-12-22T05:01:43Z | PUT | FR.F12 | FRONTIER.txt | 8416d453ba164deef311e53b633becbeade487a2dd1dbfae905b5fd2210ec7b3 | 6
+2026-12-22T05:01:43Z | PUT | FR.F13 | FRONTIER.txt | e9f3bdceb8295c754a960e1cba0019915360ba242cf314ab41b4e283a2840f20 | 7
+2026-12-22T05:02:53Z | AMEND | BR.I6 | BRIDGES.txt | 624a1412d9368349378138c2926b477c6ec28fdd5106b8f51f241a96a8bef7c4 | ↳ 2026-12-22 prior art (BR.I7): the modular parametrization of the density, the Lambert series of the distribution funct
+2026-12-22T05:02:53Z | AMEND | BR.L8 | BRIDGES.txt | 6cfe194adf191800d390b55230e587f75c6c44ea3de7837454e93ebc3d2d032d | ↳ 2026-12-22 @w (BR.L11): Closset–Magureanu (arXiv:2203.03755; abstract of arXiv:2107.03509) state the massless E₃ U-pla
+2026-12-22T05:02:53Z | AMEND | BR.G1 | BRIDGES.txt | 9c393de0b3ea6277154b8dbfbfad77891a62ca6945ad7cb1a52a3ccd22f4d60f | ↳ 2026-12-22 @w (BR.G6): Duhr–Maggio (arXiv:2502.15326, extract): the equal-mass 3-loop banana period is a weight-2 form
+2026-12-22T05:02:53Z | AMEND | BR.G2 | BRIDGES.txt | 5c8518599d6743d9e46d2ae5217a46cb6bc930f6d822ee91572dcb07bd1f3d23 | ↳ 2026-12-22 (BR.G5, BR.G6): z = (k − 8)/(k(k + 1)) is Beukers' Hauptmodul t(τ) of Γ₀(6)+6 and A(τ) = Σ b_n z(k(τ))ⁿ wit
+2026-12-22T05:02:53Z | AMEND | BR.G4 | BRIDGES.txt | 8cb9385fa07efee698b3ba5f1a01d67336a72294a2e3af9630a4c479dbd8ceb4 | ↳ 2026-12-22 (BR.G5): the three Chowla–Selberg values of A(τ) are values of the analytic continuation of Apéry's generat
+2026-12-22T05:02:53Z | AMEND | BR.A1 | BRIDGES.txt | 3b5c6a1532ca975916a2dd6fc20d4f6a6a2fde2d82326ab97943662921f72596 | ↳ 2026-12-22 (BR.A10): three rows of the ladder are theorems of Rogers–Zudilin type, k = 2 (r = 1/2 at conductor 36), k 
+2026-12-22T05:02:53Z | AMEND | BR.L9 | BRIDGES.txt | 9af5b88ef4271c96abeee2f602a8c81ec1a247bb88b9e65cc68bd7308d4e0904 | ↳ 2026-12-22 @w (BR.L11): Hatsuda–Sugimoto–Xu (arXiv:1701.01561) write the lattice operator T_x + T_x† + T_y + T_y† + e^
+2026-12-22T05:02:53Z | AMEND | FR.D4 | FRONTIER.txt | 84f27feedf26f8900fa1f69e479743e210f3ee3a61f2bcc28e1ecdd08b610e54 | ↳ 2026-12-22: the recalled CKM line above is superseded by data (FR.D8): UTfit 2025 gives ρ̄ = 0.159 ± 0.009 (derived 0.
+2026-12-22T05:02:53Z | AMEND | FR.V3 | FRONTIER.txt | 7543bb6188399a77a7c867f38d0280ce6b14887a84221bed88e7fe57a3aec257 | ↳ 2026-12-22 supersession (FR.D8, ✓ lit_data): Q1 H·35 → H·15, old value named: UTfit 2025 (@w) gives ρ̄ = 0.159 ± 0.009
+2026-12-22T05:02:53Z | AMEND | FR.O1 | FRONTIER.txt | 08a9bf355a93f488bc6b1ed5cee3629362d7452561cd8f368475cc81044ccdc0 | ↳ 2026-12-22 (BR.A10, BR.A11, BR.I7): the Rogers–Zudilin method (@w: the cusp form of the curve as a product of two weig
+2026-12-22T05:02:53Z | AMEND | FR.F1 | FRONTIER.txt | 9e37870bb048adc5931a1afc57a52c309045ff844f563192731eaff4bd8d652a | ↳ 2026-12-22 @w (BR.L11): the exact band polynomials F_{1/2}(E) = E² − 6 and F_{1/3}(E) = E³ − 9E − 6 and the density ρ(
+2026-12-22T05:02:53Z | AMEND | FR.F5 | FRONTIER.txt | 175abb08049c7f80c794939b3ac639d63da6c6b10e715862b5856abf9aa499b6 | ↳ 2026-12-22 @w (BR.L11): Closset–Magureanu list the massless modular curves of the 5d E_n theories: E₀ Γ₀(9), E₁ Γ₀(8),
+2026-12-22T05:02:53Z | AMEND | FR.F11 | FRONTIER.txt | fb18277c8b6eb0b1244627d92aeec0e902360cd742814dfb856d80574f588514 | ↳ 2026-12-22 (BR.G5, BR.G6, BR.I7): the first link of the chain is now established and no longer a reading: the 3-loop b
+2026-12-22T05:02:53Z | AMEND | FR.V4 | FRONTIER.txt | ebf41529ab64e3032d5b315457ea3e0d2525fdbc8460edd6082f5ceb878c92ee | ↳ 2026-12-22 (round 1 of the online harvest, LIT3.txt): carry-vector additions: (a) hub fact: X₀(6) carries as published
+2026-12-22T05:02:53Z | AMEND | NU.P8 | NUMEROLOGY.txt | fc87c2f922d6c8ab0b5f25ef50684fa04258117858c8002b5665b6825bba4081 | ↳ 2026-12-22: rows added from harvested data (FR.D8, ✓ lit_data): sin²θ₁₂ −0.06 (JUNO first, 59.1 d) and −0.02 (NuFIT 6.
+2026-12-22T05:02:54Z | AMEND | NU.P5 | NUMEROLOGY.txt | 40e8ab574b1d2a7bc39e514281d7278d0c8c61a277bd6469b33eceb6290fd46b | ↳ 2026-12-22 (BR.G5): 17 + 12√2 = (1 + √2)⁴ is also the growth constant of the Apéry numbers (b_{n+1}/b_n → 33.97056, th
+2026-12-22T05:02:54Z | AMEND | NU.W1 | NUMEROLOGY.txt | 16a5d9a5420b49ec64cae36b072adac145ce64fa8f4ba1c50018bb429223ff88 | ↳ 2026-12-22 (BR.A10): the rows k = 2 (1/2 @ 36), 4 (2 @ 20) and −2 (3 @ 20) are Rogers–Zudilin theorems, reproduced by 
+2026-12-22T05:02:54Z | AMEND | NU.W3 | NUMEROLOGY.txt | 31e11351f19542a36d8d574ab90583c044a17114effefa61d5c4c0cec1cce6a0 | ↳ 2026-12-22 (BR.I7): prior art: the Lambert form is that of Straub–Zudilin in the W₂-conjugate chart; reformulation at 
+2026-12-22T05:02:54Z | AMEND | FR.H1 | FRONTIER.txt | f6315302cd311629b7d119649fe21e12a020d1bd87b66f94593c4bd2918169bc | ↳ 2026-12-22: mark @w added: literature read online as an extract and not re-derived (FR.H2, LIT3.txt); @ keeps its mean
+2026-12-22T05:02:54Z | AMEND | BR.H1 | BRIDGES.txt | 7932121ff9f379ea21e58a8f19bf3ea314dd1c152022d689d786853d9f1504aa | ↳ 2026-12-22: mark @w added: literature read online as an extract and not re-derived (FR.H2, LIT3.txt); @ keeps its mean
+2026-12-22T05:02:54Z | AMEND | NU.H1 | NUMEROLOGY.txt | 1689e2ca8a65744a4c7bb766143c90612edf5fa736ee148581c2feb8788b8d91 | ↳ 2026-12-22: a literature number enters a numerology block only through a CHECKS3.py entry (FR.H2); the mark @w (read o
+2026-12-22T05:10:05Z | AMEND | BR.I7 | BRIDGES.txt | e940a088e3aaf6d5d3d7c94fb46521ec280f8e67d73c02e3466b90a14a94c0cd | ↳ 2026-12-22 (hecke3_modular_equation, ✓): the level-3 modular equation of the Hauptmodul is exact: for K = k(3τ) the th
+2026-12-22T05:10:05Z | AMEND | NU.W3 | NUMEROLOGY.txt | 389314dc18e46e63cb25eff77eca834bc6a6f0bb0ec0cfe35bf4ed1122175441 | ↳ 2026-12-22 (hecke3_modular_equation): 343 = 7³ has no numerological content: the product of the three Hecke translates
+2026-12-22T05:10:05Z | AMEND | FR.O1 | FRONTIER.txt | c4ed67137905f82ec527cb9454898943b543f85d68d572b6a2a0a67d9e3f1b9c | ↳ 2026-12-22 (hecke3_modular_equation): the point identity N(7) = 2N(1) is a statement at the rational point (X, K) = (1
+2026-12-22T05:12:32Z | AMEND | FR.O1 | FRONTIER.txt | 26d63498656d918c2c1f7e67853963c0f987307b6fc9c7aa3e4badd893cba86b | ↳ 2026-12-22 (charge_second_root): the other root of N(3y) = 2N(y) on 0.03 ≤ y ≤ 2, k* = 0.01229181934628058567741096383
+2026-12-22T06:01:41Z | PUT | BR.G7 | BRIDGES.txt | 7ca51a25c11254b3c1e8c82d26670af461261d77970fa05d01aeec6aac8fa48e | 11
+2026-12-22T06:01:41Z | PUT | BR.L12 | BRIDGES.txt | f3a4df3a505b392f75a5e299b5d39b4d59b917d9a7a9a9bdfc838af8c812751b | 10
+2026-12-22T06:01:41Z | PUT | FR.D9 | FRONTIER.txt | de5b283feb77b34feeb092822af3439f23de072145b356583e27fddc1ddf5155 | 9
+2026-12-22T06:01:41Z | PUT | FR.F14 | FRONTIER.txt | a3a966ce0d11cbbaad5696b5919fe49e98921e0353ddd3f82f3a0ab407b1c176 | 6
+2026-12-22T06:03:06Z | AMEND | FR.V3 | FRONTIER.txt | 6f781870a3d9d623fb66235b6e20f0f94ecc151e2e1d2f2373b3bdc52064fff7 | ↳ 2026-12-22 supersession (round 2, FR.D9, ✓ lit_data2): Q1 H·15 → H·5, old value named: PDG 2026 gives CKMfitter ρ̄ = 0
+2026-12-22T06:03:06Z | AMEND | FR.D8 | FRONTIER.txt | 262d918536b3887738f5eb4805d68efc5ca1241a1f3e5ef099a08cf0e83e20bd | ↳ 2026-12-22 (round 2, FR.D9, ✓ lit_data2): the single-source quark rows are confirmed by two further fits in the PDG 20
+2026-12-22T06:03:06Z | AMEND | NU.P8 | NUMEROLOGY.txt | 0407e15a427bd4aeb6f0a7455f967804cf68fc0268575b7a213ec390c59e1c4a | ↳ 2026-12-22 (round 2, FR.D9, ✓ lit_data2): second sources from the PDG 2026 reviews: ρ̄ +2.57 and η̄ −2.39 (CKMfitter),
+2026-12-22T06:03:07Z | AMEND | NU.P5 | NUMEROLOGY.txt | aaeb7922115bd3b51862456de3f997a8ba7be83f06e1918b96a8afa7239832c2 | ↳ 2026-12-22 (round 2, BR.G7, FR.D9): the unit (1 + √2)⁴ = 17 + 12√2 is also the coefficient of the square-root edge of 
+2026-12-22T06:03:07Z | AMEND | BR.G2 | BRIDGES.txt | e9cadbc0067bfdb34501fb84b559724fdfdf96d6c8a9dcea656d473ba10691f5 | ↳ 2026-12-22 (round 2, BR.G7): the W₆ locus γ = 3 (v = 2√2/3) is a published physical point: the K3 period of the 5PM se
+2026-12-22T06:03:07Z | AMEND | BR.G4 | BRIDGES.txt | 86a970b8130c1f8496478ca546026ba8fc7413f125b52254c0da3c94e9261cbc | ↳ 2026-12-22 (round 2, BR.G7): A(τ_c) is the K3′ period at the physical point γ = 3, and the square-root edge there is a
+2026-12-22T06:03:07Z | AMEND | BR.G5 | BRIDGES.txt | 1cb744689df59e7c63ab2de800511804fb77806e9c0c5347cab88730a5c03016 | ↳ 2026-12-22 (round 2, BR.G7): the Apéry operator of the 5PM literature is the recurrence of this block exactly (✓ lit_k
+2026-12-22T06:03:07Z | AMEND | BR.G6 | BRIDGES.txt | 334aa71b81afdaeb8d37ceff1404d23ab2920f089be2597ae0e9ac95ae81b565 | ↳ 2026-12-22 (round 2, BR.G7): the open item of this block is answered by the literature: the 5PM second-self-force pote
+2026-12-22T06:03:07Z | AMEND | FR.F11 | FRONTIER.txt | 1df2b3c052daa57b6f6fc5f7bab2b3e89a3a6f9f9d3dce0e2528fea3ba8e9b3f | ↳ 2026-12-22 (round 2, BR.G7): the Calabi–Yau operator of the 5PM second self force is a Hadamard product with singular 
+2026-12-22T06:03:07Z | AMEND | BR.L8 | BRIDGES.txt | 2cf55017c07343b8011036361137beea7e1ffcacc619ad7c90df102683229fe2 | ↳ 2026-12-22 (round 2, BR.L12): the Closset–Magureanu Hauptmodul of class 6E satisfies f∘W₆ = k − 8 (✓ lit_cm_u), so a H
+2026-12-22T06:03:07Z | AMEND | BR.L11 | BRIDGES.txt | 2a6e9c0d22fa540e392b883aa0e483b3245c72450f482a7a3daa13a996e3d571 | ↳ 2026-12-22 (round 2, BR.L12): the table of massless E₃ data is completed by the BPS charges (1, 0), 3 × (−1, 2), 2 × (
+2026-12-22T06:03:07Z | AMEND | FR.F5 | FRONTIER.txt | 3fb6f80649baac8a0006a2ad2468e0db139e9d9265a0f7141da0119b00cbaffb | ↳ 2026-12-22 (round 2, BR.L12): for n = 3 the level assignment is the literature's (Γ₀(6)), the Coulomb coordinate is af
+2026-12-22T06:03:07Z | AMEND | BR.I7 | BRIDGES.txt | e91c12d3a57d630f699266c453fd6b3009cf47c5d851954d3e0816dd60c5a9ed | ↳ 2026-12-22 (round 2, LIT3.txt LT.R2): a further search (ten results) and the fetched papers contain nothing on N(7) = 
+2026-12-22T06:03:07Z | AMEND | FR.F13 | FRONTIER.txt | 6bba4d51c434487b27605f4f239229b53ab49389f46ba12b4e07fba9cd32ec11 | ↳ 2026-12-22 (round 2): claims added to the note: C9 the identity of the literature's K3′ operator with Apéry's recurren
+2026-12-22T06:03:07Z | AMEND | FR.H2 | FRONTIER.txt | e4f13da9aef46b36360db5c9263d17bea1d8b50e6aaed47f9c0d0730ed74a85f | ↳ 2026-12-22 (round 2): extract details tested by script: six passed (the Apéry operator, the singular points, γ = 3 at 
+2026-12-22T06:03:07Z | AMEND | FR.F9 | FRONTIER.txt | b7fc5baa12e0f00c4ea597a036250faaf11f59eede5bd9e828d2b20f9509721b | ↳ 2026-12-22 (round 2, BR.G7): the first CM point of amplitude data is physical: γ = 3 (D = −24, Q(√−6)); the coefficien
+2026-12-22T06:03:07Z | AMEND | FR.V4 | FRONTIER.txt | 9f746a26009f7a1a7d8ce6ac667de849b7dada997952b5f2f8dee8d01daf082b | ↳ 2026-12-22 (round 2 of the online harvest, LIT3.txt LT.R2): carry-vector additions: (a) γ = 3 is a physical point of t
+2026-12-22T06:07:02Z | AMEND | NU.P5 | NUMEROLOGY.txt | 43e9a7f7850fcaea55c37c9c72526b3b5781f3d049e396b87bdfd7ebf6b81df1 | ↳ 2026-12-22 (round 2, BR.G7): ∿ the unit is also the relativistic Doppler factor (1 + v)/(1 − v) = e^{2η} at the conifo
