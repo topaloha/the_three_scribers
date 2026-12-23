@@ -1,0 +1,483 @@
+NUMEROLOGY σ3.1 · The Three Scribers Theory, skeleton 1 of 3 · 2026-12-22 (consolidated)
+every number the corpus holds without a proved mechanism, in one place: value, hit, degrees of freedom, null, bridge · numbers that failed stay here, dated
+companions: SCRIBERS.txt (read first) · BRIDGES.txt · FRONTIER.txt · under_one_umbella_the_theory.txt · CHECKS3.py (every script below; the sk command and the manifest) · HISTORY.txt (superseded statements and the round log) · base documents, read-only: ENGINE.txt E1.38 (the arithmetic engine) · SKELETON.txt σ2.8e (the object)
+growth rule: append-only between consolidation passes: blocks are inserted (python3 CHECKS3.py sk put nu <stratum> <file>), amended by one appended line (sk amend) or killed by one dated line (sk kill); python3 CHECKS3.py sk verify re-hashes every block against the manifest; WRITER_INSTRUCTION.txt
+status: the numerology search is closed by its own verdict (NU.G7, NU.G8: open pairs of measured constants coincide at the chance rate); a new reading enters only with a mechanism candidate
+only what an entry of CHECKS3.py computes enters as ✓ · a number whose search had free symbols is not evidence until its null is written next to it · reading order: SCRIBERS.txt, then this file
+
+━━ NU.H · HEAD (format, evidence rules, alphabet) ━━
+blocks H1 to H3: the fields of a numerology block, the three kinds of evidence, the symbols
+
+[NU.H1] ◇ FORMAT AND FIELDS OF A NUMEROLOGY BLOCK
+[ID] marks TITLE ⇐ source · SK:id = SKELETON block (σ2.8e) · EN:id = ENGINE item (E1.38) · other sources are corpus file names
+val: the number or identity, to the digits a script prints · hit: against what, by how much (σ, ppm, exact) · dof: what was free in the search (alphabet, operations, size)
+null: the chance of the hit under a stated null, with the script · why: the bridge that would give it a mechanism (BR.xn) or none
+▸ CHECKS3.py name (the script) · ⊳ use · ☠ kill condition (only for ⚑) · H·n the author's estimate that it means anything · ✗ date reason (appended by sk kill)
+a block without a null is not evidence · a block without a script is not ✓ · a ✓ certifies the arithmetic, never the meaning · a literature number enters only through a CHECKS3.py entry (FR.H2); the mark @w (read online as an extract, unchecked) is a body mark
+
+[NU.H2] ◇ THE THREE KINDS OF EVIDENCE
+one: a number fixed before the data it meets (⚑ with ☠); full value only with the date of registration set against the date of the data (NU.G5)
+two: a relation among the theory's own numbers that no alphabet reaches (sin²θ₁₃ = sin²θ₁₂/14, θ₂₃ sum rule, c = 1 − 24 tan²θ₁₂); counted by independent contents, not by digits
+three: precision beyond the saturation of the grammar: Koide 2/9 at 10⁻⁴ against a size-4 formula (p = 0.36 %, NU.G1) · arithmetic hits at 10⁻⁵⁰ to 10⁻¹¹⁰ (NU.W3, BR.L4)
+everything else, a single match at formula size ≥ 6 at today's precision, has chance ≈ 1 (NU.G1) and is carried as ∿ or ○, never as ✓ of meaning
+cost rule: a formula pays for itself only if −log₂(chance of its window) exceeds tokens × log₂ 10 (NU.G3)
+⊳ read every ✓ below with the kind it belongs to
+
+[NU.H3] ◇ ALPHABET OF THIS FILE
+(p, q, s) = (2, 3, 7) · q² = p + s · N = ps = 14 · pqs = 42 · K = Q(√−14), D = −56, Cl = Z/4
+walls b = arsinh 1, c = arsinh √(7/2), a = arsinh √7 · e^b = 1 + √2, e^{2c} = 8 + 3√7, e^{2a} = 15 + 4√14 · gd Gudermannian
+γ = gd c = 61.8745° · θ₁₂ = 2γ − 90° · ⌂14 the reflection room of level 14 (area π) · ⌂33 the lepton room (3, 11)
+corpus alphabet (cpp_all_blocks): M = 2, d = 3, Cat = 5, imO = 7, dGd = 11, F7 = 13, Mer = 127
+L′ = L′(14a1, 0) = 0.227481223012351107894982314523 · P_k = (1+x)(1+y)(x+y) − kxy · E_k its Jacobian · P_k/(xy) = W + 2 − k
+SK = SKELETON.txt σ2.8e · EN = ENGINE.txt E1.38 · LN = claude/LEAN.txt · BOD, FLV, cpp, chain, mir = corpus files by name
+
+━━ NU.C · INTEGERS AND EXACT IDENTITIES (no free parameter) ━━
+exact statements about integers, units, rooms, L-values; each reproduced by a script to the digits shown; what stays open is whether it means anything
+
+[NU.C1] ✓ THE SELECTION THEOREM (2, 3, 7) ⇐ SK:S1, LN S1 to S7
+p + 2, s + 2, ps + 2 are consecutive squares a², (a+1)², (a+2)² ⟺ a(a − 2)(a + 2)² = 0 ⟹ a = 2: p = 2, s = 7, ps = 14, q² = p + s = 9
+Catalan: q² − p³ = 1 has only (q, p) = (3, 2) for p < 3000, then s = q² − p = 7
+Sylvester: pqs − (pq + qs + ps) = 1 only at (2, 3, 7) for p ≤ q ≤ s ≤ 400 · 1/2 + 1/3 + 1/7 + 1/42 = 1
+three independent conditions pick one triple: the seed is selected, not fitted
+the hub writes the seed (a fourth reading of the selection, not a fourth independent condition): in the coordinate fixed by the fibre types (I₆ at ∞, I₃ at 0, I₂ at −1) the I₁ cusp sits at 8, so the cusp cross-ratio is −8 and 1 − (−8) = 9: 3² − 2³ = 1, the d² − M³ = 1 of NU.C2, as a property of X₀(6); the four cusps are rational with good reduction outside 2 and 3, so the cross-ratio solves the {2, 3}-unit equation x + y = 1, whose 21 solutions (exponents ≤ 24) fall into four orbits, and the hub takes the Catalan orbit {−8, 9, 1/9, 8/9, −1/8, 9/8}; the harmonic conjugate of the I₂ cusp with respect to the I₃ and I₆ cusps is k = 1, the fibre of least conductor (14 = 2·7) among all rational fibres, at distances 2 and 7 from I₂ and I₁ (so (p, s) = (2, 7) add to the cusp separation 9 = q² for every k); the Atkin–Lehner orbit {1, −8, 7/2, −16/7} of k = 1 is the set of the four harmonic conjugates of a cusp with respect to the opposite pair (conductors 14, 14, 126, 126); the seed shape q = p + 1 lies on the pencil only at p = 2 (p ≤ 10⁶, chance about 12 % at p = 2); reading: 2 and 3 are the level, 9 = q² is the cusp gap I₁ − I₂, 7 is the distance from the harmonic point to I₁
+▸ CHECKS3.py selection · CHECKS3.py hub_seed · CHECKS3.py scribers
+⊳ this is a statement about the seed, not about nature; the physics enters only through the dictionary (BR.P1)
+? what would break it: a second triple satisfying all three (none found in the ranges above)
+
+[NU.C2] ✓∿ THE TOWER 2, 3, 7, 127 AND THE CORPUS ALPHABET ⇐ cpp_all_blocks, chain_11_22
+tower: M = 2, d = 2^M − 1 = 3, imO = 2^d − 1 = 7, Mer = 2^imO − 1 = 127 · 2¹²⁷ − 1 is prime (Lucas)
+Cat = M² + 1 = 5, dGd = M³ + M + 1 = 11, F7 = M⁴ − M − 1 = 13 · tree: Cat = 2M + 1, dGd = 2Cat + 1, F7 = 2imO − 1
+Catalan: d² − M³ = 1 · imO = d² − M · F7 = d² + M² · partitions: d² = M + imO, M⁴ = Cat + dGd, Cat² = d² + M⁴, d³ = dGd + M⁴
+cos 2θ = 2c − 1 at c = M/d², Cat/M⁴, d²/Cat², dGd/d³: −5/9, −3/8, −7/25, −5/27
+▸ CHECKS3.py alphabet (all eight groups True)
+null: no mechanism; with seven integers below 14 (and 127) a handful of sums and products landing in the same set is the expected harvest; the identities all follow from M = 2, d = 3 and the rules Cat = 2M+1, dGd = 2Cat+1
+⊳ kept as the corpus's alphabet; a reading enters only through a bridge (BR.M2, BR.L1)
+
+[NU.C3] ✓∿ SYLVESTER, HURWITZ, 168, 42 ⇐ SK:S2, hurwitz
+Hurwitz triangle area/π = 1 − 1/2 − 1/3 − 1/7 = 1/42 · Sylvester: 2, 3, 7, 43 and 1/2 + 1/3 + 1/7 + 1/42 = 1 · 127 − 43 = 84 = M²·d·imO
+|PSL₂(F₇)| = 168 = 84·2 · 1344 = 8·168 · ψ(14) = 14·(3/2)(8/7) = 24
+area(⌂14)/area(Hurwitz) = π/(π/42) = 42 = pqs
+why three letters: the Mersenne step x ↦ 2^x − 1 and the Sylvester step x ↦ x² − x + 1 agree exactly at x = 1, 2, 3 (2^x = x² − x + 2; from x = 3 on the gap 2^x − x² + x − 2 is 0, 2, 10, 32, 84, … and grows), so both orbits of 2 read 2, 3, 7 and part at the fourth letter, 127 against 43; q² = p + s holds on the first window of each orbit and on no later window; neither rule alone singles out a fourth letter
+▸ CHECKS3.py hurwitz · CHECKS3.py scribers
+null: 42 is a ratio of areas, not a tile count: the (2,3,7) triangle group is arithmetic over the cubic field Q(cos 2π/7) and not commensurable with Γ₀(14)⁺; no mechanism for "42 tiles"
+⊳ the useful content is the Weil-representation reading of 42 (BR.L5, BR.M2)
+
+[NU.C4] ✓∿ LUCAS–LEHMER AND 14 ⇐ chain_11_22, lucas
+s₀ = 4, s₁ = 14, s₂ = 194, s₃ = 37634, s₄ = 1416317954, s₅ = 2005956546822746114 · s_{k+1} = s_k² − 2 · s_k = ω^{2^k} + ω^{−2^k}, ω = 2 + √3, so s₁ = tr (2+√3)² = 14
+certificates M_p | s_{p−2}: 7 | 14, 31 | 37634 (= 31·1214), 127 | s₅
+127 = 1 + 14·3² · 137 = 9² + 14·2² · 2¹²⁷ − 1 = x² + 14y² with x = 10229855171020855649, y = 2162856025860368397 (exact)
+▸ CHECKS3.py lucas
+null: 14 appears only as s₁ (14 ∤ 194 = 2·97); the match "s₁ = ps" is one small coincidence, no mechanism
+⊳ the real bridge is BR.A7 (Mersenne primes and Q(√−14))
+
+[NU.C5] ✓⊢ MERSENNE PRIMES IN Q(√−14) ⇐ LN11 (known, ⊢L modulo Cox), chain §10 to §11
+(−14 | M_n) = +1, 0, −1 for n ≡ 1, 0, 2 (mod 3), n ≥ 3: M_n splits in K iff n ≡ 1 (mod 3) (n ≥ 5); M_3 = 7 ramifies; M_2 = 3 splits and is not principal (it generates Cl = Z/4)
+principal at every split one: J(2^t − 1 | 2ⁿ − 1) = +1 for n ≡ 1 (mod 6), t = (n+3)/2, by Euclid on the exponents (signs −, −, −, J(3|7) = −1); then x² = 2^t − 1 gives (x² + 1)² = 2^{n+3} ≡ 8 (mod M_n), so M_n = x² + 14y² by Cox's criterion
+Cox's criterion (p = x² + 14y² ⟺ (−14|p) = 1 and x⁴ + 2x² − 7 has a root mod p): 8947 split primes below 2·10⁵, 0 mismatches, 2229 principal (24.9 % ≈ 1/4 for Cl = Z/4)
+Jacobi table, n odd in [7, 3001], by (n mod 6, value): (1, +1) ×499, (3, 0) ×499, (5, −1) ×499 · explicit x for the 12 Mersenne primes n = 7 … 4423 (all ≡ 1 mod 6)
+prior art: this chain is LN11 in claude/LEAN.txt (found by search before writing this block); here only an independent recomputation
+▸ CHECKS3.py cox14_mersenne
+⊳ closes the corpus's "60 % Mersenne bet" as a theorem; the one named axiom left is Cox's criterion
+
+[NU.C6] ✓○ CP PARTITIONS, PYTHAGOREAN QUARTET, SPLICE ⇐ cpp_all_blocks
+Pythagorean: 3² + 4² = 5² · Cat² + (M²d)² = F7² (25 + 144 = 169) · imO² + (M³d)² = (Cat²)² (49 + 576 = 625) · (d²)² + (M³Cat)² = 41² (81 + 1600)
+splice: d + dGd = 3 + 11 = 14 = M·imO · d + Cat = 8 = M³ · Cat + dGd = 16 = M⁴
+▸ CHECKS3.py alphabet
+null: the four triples are the first four of the family (2m+1, 2m²+2m, 2m²+2m+1), m = 1..4: generic; the sums land on prime powers of 2 and on 14 because the numbers are 3, 5, 11 with M = 2: no mechanism
+⊳ none; kept so that it is not rediscovered as a finding
+
+[NU.C7] ✓○ THE F₂ VECTORS OF THE FIVE SECTORS ⇐ cpp_all_blocks
+sector discriminants 3, 14, 33, 55, 91 as parity vectors over the primes (2, 3, 5, 7, 11, 13): rank 5 over F₂ (group of order 32)
+every sector discriminant contains an even number of the primes {M, imO, F7} = {2, 7, 13}: 14 = 2·7, 91 = 7·13, 3, 33, 55 contain none
+▸ CHECKS3.py alphabet
+null: five independent vectors in F₂⁶ always have a one-dimensional annihilator, so a vanishing parity functional exists for any five; its support has weight 3 with chance 20/63 = 0.32 (63 nonzero functionals, 20 of weight 3): generic
+⊳ none
+
+[NU.C8] ✗ THE cpp.08 SLIP ⇐ cpp.08, alphabet
+the corpus line "127 + 43 = 170 = M·Cat·F7" is arithmetically false: M·Cat·F7 = 2·5·13 = 130 and 170 = 2·5·17
+what stays true: 127 − 43 = 84 = M²·d·imO (NU.C3)
+▸ CHECKS3.py alphabet (flags the slip and passes)
+✗ 2026-12-22 arithmetic slip in cpp.08; any reading resting on "127 + 43 = M·Cat·F7" falls (none found in SK or EN)
+
+[NU.C9] ✓ THE EGG PROGRESSION 1 : 8 : 64 ⇐ EN:§2 weight 0, SK:L1
+singular fibres of the honeycomb band: |1 + x + y|² = 0, 1, 9; shifted by μ²: (μ², 1 + μ², 9 + μ²) is geometric ⟺ (1+μ²)² = μ²(9+μ²) ⟺ 7μ² = 1: unique μ² = 1/7 (the egg, k = −8/7)
+7·(μ², 1 + μ², 9 + μ²) = (1, 8, 64) = (8⁰, 8¹, 8²) · gap/(2E_top) = (2/√7)/(16/√7) = 1/8
+▸ CHECKS3.py egg
+dof: the geometric-progression condition is imposed; what is found is that the common ratio is the integer 8 = M³ (a rational ratio would not have been integral in general)
+null: not computed (one condition, one solution, ratio integral by luck); H·10 that 8 = M³ means anything
+why: BR.I1
+
+[NU.C10] ✓ WALL ARITHMETIC AND THE ISING POINT ⇐ SK:S4 to S6, EN:§3
+cosh a : cosh c : cosh b = 4 : 3 : 2 (cosh a = 2√2, cosh c = 3/√2, cosh b = √2) · sinh a = √2 sinh c · z_a z_c = z_b with z_x = tanh(x/2), z_b = √2 − 1
+critical square-lattice Ising: sinh 2K_c = 1, so 2K_c = arsinh 1 = b and K_c = ½ ln(1+√2) = 0.44068679350977151262; b is Kramers–Wannier self-dual (sinh b · sinh b = 1)
+▸ CHECKS3.py cosh_walls
+dof: closure z_a z_c = z_b on the rung ladder holds only at (m_a, m_c) = (4, 3) and (0, 1) (SK:S6, ⊢L), so the ratio 4:3:2 is a consequence, not a second coincidence
+null: b = arsinh 1 is the critical Ising coupling by definition of arsinh 1; the finding is the pair a, c with b (BR.S4)
+why: BR.S2, BR.S4
+
+[NU.C11] ✓ CONDUCTORS 14, 36, 30, 20, 90, 84, 14 AND THE j-MAP ⇐ EN:§2, SK:L1
+Jacobians of P_k, k = 1..7: conductors 14, 36, 30, 20, 90, 84, 14 · discriminants −28, −432, −2160, −6400, −13500, −21168, −21952 (Δ = k³(k+1)²(k−8) up to the model)
+j(k) = (k−2)³(k³ − 6k² − 12k − 8)³ / (k³ (k−8) (k+1)²): pole orders 3, 2, 1 at k = 0, −1, 8 and 6 at ∞ ⟹ I₃, I₂, I₁, I₆, total 12 = [PSL₂(Z) : Γ₁(6)] · 17 PARI fits and 11 fresh rationals, 0 mismatches
+▸ CHECKS3.py conductors · CHECKS3.py pencil_j
+null: small k gives small |Δ| and so small conductors; the conductor list is a consequence of Δ, not a finding · ○
+why: BR.I1
+
+[NU.C12] ○ ROOM AREAS, THE NUMBER 42, THE 2-GROUP CONDITION ⇐ SK:Z2, hurwitz, rooms_cl
+area/π of the 13 rooms: 1: 1/6, 2: 1/4, 3: 1/3, 5: 1/2, 6: 1/2, 7: 2/3, 10: 3/4, 13: 7/6, 14: 1, 21: 4/3, 30: 3/2, 34: 9/4, 39: 7/3 · only N = 14 has area exactly π
+in units of the Hurwitz triangle (π/42): 7, 21/2, 14, 21, 21, 28, 63/2, 49, 42, 56, 63, 189/2, 98 · integral at 10 of the 13 levels (1, 3, 5, 6, 7, 13, 14, 21, 30, 39)
+Cl(−4N) is a 2-group at all 13 rooms and at 43 of the 60 levels N ≤ 60 (30 of the 43 are not rooms): necessary, not selective
+▸ CHECKS3.py area_ratios · CHECKS3.py rooms_cl · CHECKS3.py hurwitz
+null: integrality of the Hurwitz ratio at 10 of 13 levels; the 2-group filter passes 72 % of levels: neither singles out 14; what does (SK:Z2): only 14 has Cl = Z/4 together with N ≢ 3 mod 4 at two primes and an irreducible halving quartic
+⊳ area π is the only single-level fact here
+
+[NU.C13] ✓ THE M(2,7) NUMBERS ⇐ BOD_body, EN:§1
+M(2,7): c = 1 − 6(s−p)²/(ps) = −68/7 · weights {0, −2/7, −3/7} · c_eff = c − 24h_min = 4/7 · (p−1)(s−1)/2 = 3 primaries
+flow β(r) = −r(pr − q)(sr + q)/(psr² + q²): zeros r₊ = q/p = 3/2, r₋ = −q/s = −3/7, 0
+Coulomb gas: α₊ = tan γ = √(s/p) = 1.87082869338697, α₋ = −cot γ = −0.534522483824849, α₀ = (α₊ + α₋)/2 = tan θ₁₂ = (s−p)/(2√(ps)) = 0.668153104781061, c = 1 − 24α₀² = 1 − 24 tan²θ₁₂ = −68/7 (exact, 10⁻⁵⁹)
+▸ CHECKS3.py m27_flow
+reading: α₀ = tan θ₁₂ and sin θ₁₂ = (s−p)/(s+p) = (α₊ + α₋)/(α₊ − α₋) are one identity (rewriting of the Coulomb-gas ratio); the content is that the corpus's flavour angle θ₁₂ is the Coulomb-gas ratio of M(p,s) (BR.L1)
+null: algebra, no coincidence · the coincidences are in NU.C14
+
+[NU.C14] ✓ H·15 THE COINCIDENCE r₋ = h_min(M(2,s)) ⇐ m27_flow
+for p = 2 and q² = 2 + s: r₋ = −q/s equals the lowest weight h_min(M(2,s)) = −(s−1)(s−3)/(8s) ⟺ (q² − 3)(q² − 5) = 8q ⟺ (s − 7)(s + 1)(s² − 2s + 17) = 0: only s = 7 (q = 3) among positive s
+the two further matches at s = 7 are restatements, not new coincidences: c_eff = 1 − 3/s = 1 + r₋ ⟺ q = 3; #primaries (s−1)/2 = q ⟺ s = 7
+▸ CHECKS3.py m27_flow
+null: q = 3 happens to solve a given quartic: chance 1/9 for q uniform in 2..10; one independent coincidence, not three
+H·15 that the flow of the pencil is the renormalization flow of M(2,7); the zero of the flow at the vacuum weight is the only evidence
+why: BR.L2 · ⟶ FR.F7 (to test: does a second room of the family M(p,s) with its own flow zeros reproduce a minimal weight?)
+
+[NU.C15] ✓○ THE THETA-QUOTIENT NUMBERS 56, 14, 42 ⇐ BOD_body, weil_theta
+characters of M(2,7): ∏_{n ≢ 0, ±s (7)} (1 − qⁿ)⁻¹ = q^{−(7−2s)²/56} (θ_{14,2s−7} − θ_{14,2s+7})/(q; q)_∞, θ_{14,a} = Σ_{n ≡ a (28)} q^{n²/56}: max defect 8·10⁻⁵¹ over 9 tests (s = 1, 2, 3 at three τ)
+numbers: theta level 4ps = 56 = |D_K| · lattice (Z, 14x²) of index 14 · T exponents h − c/24 = 17/42, 5/42, −1/42 with c/24 = −17/42, denominator 42 = pqs
+▸ CHECKS3.py weil_theta
+null: 4ps = |D_K| holds for every N = ps ≡ 2 mod 4 (D = −4N): a definition, not a coincidence; the denominator 42 is 24ps/8 reduced (c/24 = (ps − 6(s−p)²)/(24ps) = −136/336 = −17/42 at (2,7)), i.e. 3ps here: generic for M(p,s), no mechanism in the value 42 · the character formula itself is classical
+⊳ bridge BR.L4, BR.L5 (the content is the match of the level with the Kohnen level of EN:O1)
+
+[NU.C16] ✓ THE ANGLE RAPIDITIES AND THE GUDERMANNIAN IDENTITY ⇐ SK:F1 to F5, dictionary
+γ = gd c, sinh²c = s/p = 7/2 · θ₁₂ = gd w, e^w = tan γ = sinh c = √(7/2), sinh w = tan θ₁₂ = 5/(2√14) · θ₂₃ = ½ gd(2a), cosh 2a = 15 · 2β = gd b = 45°, sinh b = 1 · δ_PMNS = gd d₃₃, sinh²d₃₃ = 11/3 (lepton room)
+R4: 2γ − θ₁₂ = 90° is the Gudermannian identity gd w = 2 arctan e^w − 90° at e^w = tan γ (1.99·10⁻⁵⁹): inside the dictionary it is an identity; as a statement of nature it links γ_CKM to θ₁₂_PMNS
+R2: sin θ₁₃ = ½ tan θ₁₂ (1 − sin θ₁₂) = sin θ₁₂/√14, both 0.148478468: R2 and R1 are one content; 2 sinh c = √14 exactly
+▸ CHECKS3.py dictionary · CHECKS3.py pulls
+⊳ five angles from five rapidities (c, w, a, b, d₃₃): the list is what NU.G6 and FR.F4 try to compress into one rule
+
+[NU.C17] ! CORPUS NUMEROLOGY NOT YET INGESTED ⇐ project docs
+not read here in full: cpp_all_blocks (alphabet blocks) · chain_11_22.md (Lucas–Lehmer, Mersenne, combinatorial hierarchy, Bohr–Dirac, Ising rhombi) · mir0_clean, mir1_all_blocks_clean_compressed (CKM numerology; K(2/9), ω₁ = 2.40652, K′/K = 1.32224) · gappp_clean (Fibonacci and Lucas readings: F(13) = 233, ε = 10/233, 387 = d²·43) · weil_widths_blocks (LN: Weil representation of SL(2, F_s), s = 3, 7, 11) · BOD_body.md · v4_theorem · FLV_flavour.md · DEAD.md · the 147 project docs of project_info
+status: indexed, not tested · next: one script that extracts every numeric claim of those files, classifies it (identity, data match, closure) and runs it through grammar, evidence and mdl of CHECKS3.py
+first sampling: two arithmetic slips in two places looked at (NU.C8, NU.D4)
+⟶ H·60 that at least one further slip or false closure sits in the unread files
+↳ 2026-12-23 π, ln and e part closed: a sweep of the whole corpus (747 files of GH:main, GH:v12, GH:v12-restructure; search/find_pi_ln_e.py) finds every π, ln and e reading in the core, in GH:v12 DEAD.md, or dead by ▸ pi_ln_e_sweep: gd(ln 4) − γ = 0.0530° is forced by cosh 2c = 8; the π-beat forms of the walls are exact only as the classical class invariants g₆⁶ = g₂₂² = e^b and G₉³ = e^{b₃₃} (Ramanujan–Weber; c, a, c₃₃, a₃₃ are none for n ≤ 600); m_H/M_W = e^{b/2} at +2.9σ; 127 + 48√7 = (8 + 3√7)²; the corpus muon formula at 141σ; still open here: readings without π, ln or e, and sources outside the repository
+↳ 2026-12-23 the PC scan of the external workspace (GH:main/older_skeletons/formulas.txt, 5982 formulas): 916 code lines, 3622 symbolic lines with no number to test, 413 readings whose numbers are in the core or the dead lists, 393 whose numbers are in the swept corpus, and of the 638 left 47 stand as text in the core or the dead lists and 429 in the swept corpus; the last 162 are dead families (ε₂ and 2π ln²2, s₀ ≈ ln 2, LQG γ₀, widths with ln 198, ln(2/ln 2) ≈ π/3, Λt₀² and 9π/20, 11/16, 4/(3π): 40), outputs of an old density null (22), generic physics and data tables (37) and intermediate values or exact identities (63); against the wall function the printed numbers give 15 hits for 7.6 expected by chance, 9 of them units of real quadratic fields as the Kronecker law requires and 6 printed to 6 digits only; no surviving reading ▸ pc_formulas_sort
+
+[NU.C18] ∿ THE KOIDE PHASE 2/9 AS THE SQUARED HALF-VELOCITY OF THE 5PM CONIFOLD ⇐ g8_kinematics, pentagon_split
+the 5PM conifold (W₆ fixed point of the K3 sector, Lorentz factor γ_L = 3) has velocity v = √(1 − 1/γ_L²) = 2√2/3 = tanh 2b (cosh 2b = 3); the registered phase is cos²γ = p/q² = 2/9 = (v/2)², i.e. 2cos γ = v
+in seed terms γ_L = q = 3 and the identity is q² − 1 = 4p, i.e. q² = 4p + 1; among the seeds q = p + 1 this holds only at p = 2 ((p+1)² = 4p + 1 ⟺ p(p − 2) = 0), so the identity selects (2, 3) among them, and (2, 3, 7) is already selected by NU.C1
+null: no mechanism links the Lorentz factor of a gravitational conifold with the phase of a lepton-mass relation (the Koide phase is prior work, cited not claimed); the K3 sector has level 6 = pq and its W₆ point has γ_L = 3 independent of the seed, so the coincidence is between the level-6 geometry and the number cos²γ = 2/9 of the level-14 room; H·10 that it is more than the arithmetic of 4p + 1 = q²
+▸ CHECKS3.py pentagon_split
+⊳ BR.G2 (kinematics) · BR.P2 (lepton room, Koide) · FR.D7
+
+━━ NU.P · PHYSICAL MATCHES (registered numbers against data) ━━
+each number is compared with a measurement: pull, chance probability, kill window; only values fixed before the data are predictions (⚑)
+
+[NU.P1] ⚑ sin²θ₁₂ = 25/81 ⇐ SK:F2, predictions_register_v1 (2026-12-15)
+val: sin θ₁₂ = (s − p)/(s + p) = 5/9, sin²θ₁₂ = 25/81 = 0.308642, θ₁₂ = 33.74898859589° = 2γ − 90°
+hit: JUNO 207.2 d, sin²θ₁₂ = 0.3036 ± 0.0064: pull +0.79 (facing the prediction) · JUNO 59 d 0.3092 ± 0.0087: +0.06σ (SK:F2)
+dof: 8 tokens in the grammar (NU.G1: some size-8 formula lands in any 1σ window, chance ≈ 1); chance for a value fixed beforehand 0.0128 (NU.G2)
+why: BR.P1 (θ₁₂ = gd w), BR.L1 (the Coulomb-gas ratio of M(2,7))
+▸ CHECKS3.py pulls
+☠ sin²θ₁₂ outside 0.3006–0.3166 at JUNO six-year precision (SK:F2)
+
+[NU.P2] ⚑ sin²θ₁₃ = 25/1134 (R1, R2) ⇐ SK:F3, register
+val: sin θ₁₃ = sin θ₁₂/√14 = sin θ₁₂/(2 sinh c) · sin²θ₁₃ = 25/1134 = 0.022045855379 · θ₁₃ = 8.538762° · R2: sin θ₁₃ = ½ tan θ₁₂ (1 − sin θ₁₂), the same number (0.148478468)
+hit: NuFIT 6.1 NO with SK-atm 0.02248 +0.00055 −0.00059: pull −0.74 · ratio sin²θ₁₂/sin²θ₁₃ = 13.51 ± 0.45 against 14: +1.09
+dof: 12 or more tokens (beyond the enumeration of NU.G1: saturated); one independent content beyond θ₁₂, the identification 14 = 4 sinh²c = ps; chance fixed beforehand 0.0022 (NU.G2)
+why: BR.P1
+▸ CHECKS3.py pulls · CHECKS3.py dictionary
+☠ sin²θ₁₃ away from 25/1134 at reactor precision (SK:F3)
+
+[NU.P3] ⚑ θ₂₃: THE SUM RULE R3 AND sin²θ₂₃ = 7/15 ⇐ SK:F4, register
+val: θ₂₃ = 45° − θ₁₂/2 + arctan(sin θ₁₃/sin θ₁₂) = 43.08872313536° · cos 2θ₂₃ = 1/15 = sech 2a · sin²θ₂₃ = 7/15 = 0.466667 · tan θ₂₃ = tanh a (the three forms agree to 20 digits) · gd 2a + θ[1,0,14] + θ[2,0,7] = 180° (class-angle sum, SK:F6)
+hit: NuFIT 6.1 NO with SK-atm 0.47 +0.017 −0.014: pull −0.24 · with measured θ₁₂ (JUNO) and θ₁₃ (NuFIT) the sum rule gives sin²θ₂₃ = 0.4739 ± 0.0070 (register), consistent with 0.47: R3 is tested as a relation among measured numbers, not only as a value
+caution: the NO fit without SK-atm (0.561) and the IO fits (0.550 to 0.562) sit in the upper octant: the octant is the test
+rival readings (umbrella Seam 3): the fair coin 45° (sin² = 1/2, +1.76σ from the lower minimum) and the doubling map 2gd(a) − 90° = 48.590° (Balmer m = 4, sin² = 9/16, at the upper-octant minimum), which the Mendeleev table reads uniformly on all three walls (umbrella §7); holding the three is a trial factor 3, and the register keeps R3; the octant decides between the register and the table
+dof: R3 is one formula; 7/15 at size 7 (NU.G1); chance fixed beforehand 0.031 (NU.G2)
+why: BR.S3 (class-sum law), BR.P1
+▸ CHECKS3.py th23 · CHECKS3.py pulls · CHECKS3.py umbrella · CHECKS3.py mendeleev
+☠ the upper octant at DUNE/HK precision (SK:F4)
+
+[NU.P4] ⚑ δ_PMNS AND THE LEPTON ROOM ⇐ SK:F5, register
+val: tan²δ = s/p of ⌂33 = 11/3, sin²δ = 11/14, cos²δ = 3/14 = q/(ps) · δ ∈ {62.42495°, 117.57505°, 242.42495°, 297.57505°}; registered branch 242.42495° (data-informed) · J_max = 0.033462911 (SK:F5)
+⌂33 as a minimal model: M(3,11), c = −117/11, −cos 2δ = 4/7 = (11 − 3)/(11 + 3) (CHECKS3.py rooms_mm)
+the letter 11: in the Object it is written by the seed, 11 = ps − q (level 33 = q(ps − q), SK:O6, SK:R9); it is also the least conductor of the Tate family with a point of order 5 (at t = ±1, 11, −1/11, height ≤ 12; @ the least conductor of any elliptic curve over Q), as 14 is that of the family with a point of order 6 (the hub at k = 1, 7, −8, −8/7); X₁(5) and X₁(6) are the only X₁(N) with four cusps; ∿ sin²δ = 11/14 as the ratio of the two least conductors (null: two small conductors and one ratio among many; no mechanism); ◇ the level-5 sister family is a second writer of 11 and is not needed
+on the hub: (3, 11) is no rational room (9 + 34·33 + 121 = 1252 is not a square); the rational rooms with 11 | ps begin (6, 11), (5, 33); the points of (6, 11) are k = −3, 8/3 (conductor 66) and 16/11, −11/2 (conductor 198); δ read at (6, 11) would be 233.55232° (pull +0.83 against 212 +26), but 16 of the 24 room angles with ps ≤ 130 lie inside 212 ± 26°, so the present data cannot choose a room
+clock angles: with α = (√p + √−s)² = p − s + 2√(−ps), the quark phase γ is half the argument of (−5 + 2√−14) = 𝔭₃⁴ in Q(√−14) (𝔭₃ of order 4 = h), the lepton phase δ half the argument of (−4 + √−33) = 𝔭₇² in Q(√−33) (𝔭₇ of order 2 in Cl = (Z/2)²), and fork B's arctan √5 half the argument of (−2 + √−5) = 𝔭₃² in Q(√−5); each room is clocked through the other (2 + 7 = 3², 3 + 11 = 2·7), a reading held at H·25 because the lepton room was chosen with the data; the separatrix 56.251° of the umbrella document is 180° − 2γ
+analogy: γ = arctan√(7/2) = 61.8745° at ⌂14 and δ = arctan√(11/3) = 62.42495° at ⌂33 · γ + 180° = 241.8745° lies 0.5505° from the registered branch (SK:N5, retired as a reading)
+hit: NuFIT 6.1 δ = 212 +26 −36: pull +1.17, not independent evidence (the branch was chosen with the data in view)
+dof: one branch choice; the value |δ| comes from the second room (3, 11); not counted in NU.G2
+why: BR.P2
+▸ CHECKS3.py rooms_mm · CHECKS3.py pulls · CHECKS3.py scribers · CHECKS3.py one_whole
+☠ δ outside the registered branch at DUNE/HK precision; the other three branches stay open until then
+
+[NU.P5] ⚑ THE MASS-SPLITTING RATIO 17 + 12√2 ⇐ register
+val: m₁ = 0, m₃/m₂ = (1 + √2)² = 3 + 2√2 = e^{2b}, Δm²₃₁/Δm²₂₁ = (3 + 2√2)² = 17 + 12√2 = 33.97056
+hit: JUNO 207.2 d: 33.96 ± 0.51: pull +0.02, a consistency only (the ratio was entered after this result existed); four analyses of the PDG 2026 review (JUNO not included) give 33.05 to 34.35 with pulls +0.15, +0.46, −0.49, +0.96; the independent test is the six-year precision of JUNO
+dof: size 6 (NU.G1: post hoc chance ≈ 1); chance fixed beforehand 0.013 (NU.G2)
+one unit, several readings, no separate degrees of freedom: e^b = 1 + √2 is the wall b, the critical Ising coupling 2K_c (NU.C10), so m₃/m₂ = e^{2b}; (1 + √2)⁴ is the growth constant of the Apéry numbers (b_{n+1}/b_n → 33.97056, the root of x² − 34x + 1), the W₆ singular point of the K3′ operator, and the coefficient of the square-root edge of the K3′ period at its conifold, a = −(1 + √2)⁴/(2^{5/4}π)
+∿ the unit is also the relativistic Doppler factor (1 + v)/(1 − v) = e^{2η} at the conifold velocity v = 2√2/3 (γ = cosh η = 3, e^η = (1 + √2)²): the registered ratio equals 1/z_c = e^{2η_c} of the 5PM variable z = x² = e^{−2η} (algebra only); no mechanism makes a ratio of squared mass differences a kinematic factor of a two-body scattering, H·3 that it is more
+no mechanism for m₁ = 0 beyond the dictionary (BR.P4)
+▸ CHECKS3.py pulls · CHECKS3.py masses · CHECKS3.py lit_apery · CHECKS3.py lit_apery_edge · CHECKS3.py lit_data2 · CHECKS3.py lit_klemm
+☠ the ratio measured farther than 3σ from 33.97 with σ ≤ 0.2 (the author's window, editable)
+
+[NU.P6] ⚑ γ, 2β, α, R4 AND R4′ ⇐ SK:F7, register
+val: γ = gd c = 61.87449° = arctan√(7/2) · 2β = 45° (sin 2β = 1/√2, β = ½ gd b = 22.5°) · α = 180° − β − γ = 95.62551° · R4′: the wall b gives both 2β = gd b and m₃/m₂ = e^{2b}, so Δm²₃₁/Δm²₂₁ = cot⁴β exactly
+hit: γ: LHCb Runs 1–3 63.2 +2.3 −2.2 → −0.60; HFLAV 2025 66.4 +2.7 −2.8 → −1.62 · sin 2β: HFLAV 2025 0.71 ± 0.011 → −0.26 · α: Belle II ρρ 92.6 +4.5 −4.7 → +0.67; HFLAV direct average 84.1 +3.7 −3.0 → +3.12, the one miss above 1.7σ in the ledger
+R4 against data: 2γ_LHCb − θ₁₂_JUNO = 92.96° ± 4.52° against 90°: pull −0.66; with the direct γ 66.4 (+2.7 −2.8) and sin²θ₁₂ = 0.3036 ± 0.0064: 2γ − θ₁₂ = 99.4 ± 5.6°, pull +1.7
+R4′ against data: the JUNO ratio 33.96 ± 0.51 gives β = 22.502 ± 0.076° against β = 22.62 ± 0.45° from sin 2β = 0.710 ± 0.011: pull −0.25
+reading (B) of FR.F4: the room (1, 5) of the W₃ orbit read as the quark angle gives γ = arctan√5 = 65.905° (direct pull −0.18, apex χ² 0.81 and 1.79 against 12.32 and 16.23 for 61.87°), breaks R4 (98.06°) and keeps R4′
+∿ the phase of the honeycomb Green function at the seed point E = √2 (k = 1) is 65.9636° (Re G/πρ = 2y₁, BR.L13), 0.06° from arctan√5 and −0.16σ from the direct γ_CKM; four natural angles were computed and one 1σ hit has chance 22%: a coincidence, no reading (null)
+dof: tan²γ = 7/2 is a size-3 expression; sin 2β = 1/√2 is size 4 (post hoc chance 51 %, NU.G1); chance fixed beforehand: γ 0.025, 2β 0.0099 (NU.G2)
+note: the direct-α miss is not counted in NU.G2; if it persists at higher precision the registered α fails, and with β and γ the registered triangle
+▸ CHECKS3.py pulls · CHECKS3.py dictionary · CHECKS3.py pairings · CHECKS3.py hub_quark2 · CHECKS3.py scriber_dualities
+☠ γ_CKM outside 61.87° ± 1° at LHCb Upgrade II precision, or direct α outside 95.6° ± 3° once the isospin averages are redone (the author's windows, editable)
+
+[NU.P7] ✓● THE KOIDE PHASE 2/9 ⇐ SK:F1 (prior art: Brannen)
+val: cos²γ = p/q² = 2/9 = 0.2222222 · the Koide phase from PDG lepton masses δ = 0.222239 ± 0.000040 (SK:F1): pull −0.42; with PDG 2024 m_τ the phase is 0.2222248 ± 6.3·10⁻⁶ (spread from m_τ alone)
+on the pencil: cos²γ = 1/(1 + |z|) = k(k + 1)/(k² + 8), equal to 2/9 at k = 1 (k² + 8 = 9); the measured 0.222239 ± 4·10⁻⁵ gives k = 1.00006 ± 0.00014, and of 29 680 rational Euclidean points of height ≤ 60 only k = 1 and W₆(1) = −16/7 lie within 3σ of it together with sin²θ₁₂ and sin²θ₁₃; typing: the data value is Brannen's angle in radians and the pencil value a pure number, so the localisation is conditional on the identification of this block (H·25)
+the pair: 2/9 holds separately, and the pair with A = √2 fails jointly by 7.8805(18)·10⁻⁷ in δ, or 2.1319(5)·10⁻⁷ in A, i.e. m_μ/m_e at +442σ; no c·e^{−π√D} reading of the residue survives the count (NU.G8)
+as an electroweak value: θ_W = 90° − γ, i.e. M_W/M_Z = sin γ = √7/3 and on-shell sin²θ_W = cos²γ = 2/9, gives M_W = 80.4203 GeV: +3.84σ against PDG 2024 (80.3692 ± 0.0133 GeV, without CDF), −1.41σ against CDF (80.4335 ± 0.0094 GeV), +12.9σ against the 2025 SM fit (80.3560 ± 0.0050 GeV); as a zero-parameter identity δ_Brannen = 1 − M_W²/M_Z² stands at +3.7σ; a cost-4 formula with expected count 0.075 (NU.G7), so a hit would have carried about 3.7 bits; a miss unless the CDF value is right, and then the Standard Model fit itself fails
+dof: size 4 (2 3 sq /): grammar density 10 per unit ln x, chance of a formula of size ≤ 4 in the window 0.36 % (NU.G1)
+cost: 14.7 bits of data compressed against 13.3 bits to write the formula: net +1.4 bits, the only physical entry that pays for itself (NU.G3)
+prior art: Brannen's δ = 2/9 is his; the reading cos²γ = 2/9 is the corpus's (SK:F1); the neighbouring Pendleton–Ross reading is dead (NU.D3)
+▸ CHECKS3.py pulls · CHECKS3.py grammar · CHECKS3.py mdl · CHECKS3.py hub_dictionary · CHECKS3.py numerology_counted
+⊳ the single entry of the physical stratum that sits at evidence kind three; H·25 that it is more than the 1/(~280) event it looks like (post hoc chance 0.36 % times the freedom of choosing which number to test, here ≳ 10)
+
+[NU.P8] ✓ THE PULLS LEDGER ⇐ predictions_register_v1 data table
+pull = (registered − measured)/σ facing the prediction · value | measured | pull | source
+sin²θ₁₂ 0.308642 | 0.3036 ± 0.0064 | +0.79 | JUNO 207.2 d · also −0.06 (JUNO first, 59.1 d), −0.02 (NuFIT 6.1), +0.14, +0.05, +0.40, +0.29 (four PDG 2026 analyses)
+sin²θ₁₃ 0.02204586 | 0.02248 +0.00055 −0.00059 | −0.74 | NuFIT 6.1 NO with SK-atm
+sin²θ₁₂/sin²θ₁₃ 14 | 13.51 ± 0.45 | +1.09 | JUNO and NuFIT
+sin²θ₂₃ 0.4666667 | 0.47 +0.017 −0.014 | −0.24 | NuFIT 6.1 · also −0.26 and −0.49 against the two lower-octant PDG 2026 analyses; the two upper-octant analyses have a bimodal profile for which a Gaussian pull is not meaningful
+δ_PMNS 242.4249° | 212 +26 −36 | +1.17 | NuFIT 6.1 (branch data-informed)
+Δm²₃₁/Δm²₂₁ 33.97056 | 33.96 ± 0.51 | +0.02 | JUNO 207.2 d · also +0.15 (NuFIT 6.0, 33.83) and +0.15, +0.46, −0.49, +0.96 (four PDG 2026 analyses)
+γ 61.87449° | 63.2 +2.3 −2.2 | −0.60 | LHCb Runs 1–3 · 66.4 +2.7 −2.8 | −1.62 | HFLAV 2025 · −1.53 (UTfit input), −2.94 (UTfit fit prediction)
+sin 2β 0.7071068 | 0.71 ± 0.011 | −0.26 | HFLAV 2025 · +0.47 (UTfit input)
+α 95.62551° | 92.6 +4.5 −4.7 | +0.67 | Belle II ρρ · 84.1 +3.7 −3.0 | +3.12 | HFLAV direct · +0.08 (UTfit input), +2.80 (UTfit fit prediction)
+ρ̄, η̄ 0.18127, 0.33913 | +2.47, −1.73 (UTfit 2025) · +2.57, −2.39 (CKMfitter, PDG 2026) · +2.86, −2.84 (UTfit, PDG 2026)
+Koide δ 0.2222222 | 0.222239 ± 0.00004 | −0.42 | PDG lepton masses
+R4: 2γ − θ₁₂ = 90°: 92.96° ± 4.52° | −0.66
+reading: the neutrino rows stay within 1σ; the outliers are all on the quark side, as one displacement in the (ρ̄, η̄) plane, and the direct α at +3.12 is the one outlier of the original rows (eleven rows and R4 had rms 0.81, 1 ± 0.2 expected for correct values and honest errors)
+▸ CHECKS3.py pulls · CHECKS3.py lit_data · CHECKS3.py lit_data2
+
+[NU.P9] ✓ THE UNITARITY TRIANGLE FROM THE TWO REGISTERED ANGLES ⇐ derived, ut_shape
+β = 22.5°, γ = 61.87449°, α = 180° − β − γ = 95.62551° (95.6255057021°)
+R_u = sin β/sin α = 0.3845354081 · R_t = sin γ/sin α = 0.8861850938 · ρ̄ = tan β/(tan β + tan γ) = 0.1812717298 · η̄ = ρ̄ tan γ = 0.3391283534 (R_u² = ρ̄² + η̄² and R_t² = (1 − ρ̄)² + η̄² to 10⁻⁴⁰)
+hit: not compared (no global-fit values are entered in this file by rule) · the comparison is the first thing to do with CKMfitter or UTfit numbers (FR.V4)
+▸ CHECKS3.py ut_shape
+⊳ two registered angles fix the whole triangle: ρ̄, η̄, R_u, R_t are four targets from two numbers
+
+━━ NU.M · MASSES AND SCALES (numbers with a unit) ━━
+derived from a registered ratio and one measured input; a closure that fails is moved to D
+
+[NU.M1] ⚑ THE NEUTRINO SPECTRUM ⇐ register, masses
+inputs: m₁ = 0, m₃/m₂ = (1 + √2)², Δm²₂₁ = 7.388·10⁻⁵ eV² ± 0.078·10⁻⁵ (JUNO 207.2 d)
+m₂ = √Δm²₂₁ = 8.5953 meV · m₃ = (3 + 2√2) m₂ = 50.097 meV · Σm_ν = (4 + 2√2) m₂ = 58.69 ± 0.31 meV · Δm²₃₁ = 2.5097·10⁻³ eV²
+m_ββ = |A e^{iφ₂} + B e^{iφ₃}|, A = m₂(1 − sin²θ₁₃) sin²θ₁₂ = 2.594 meV, B = m₃ sin²θ₁₃ = 1.104 meV: m_ββ ∈ [|A − B|, A + B] = [1.490, 3.699] meV (Majorana phases free)
+Σ = 58.69 meV is the smallest value a normal ordering allows for these splittings (m₁ = 0): the prediction is m₁ = 0 itself
+▸ CHECKS3.py masses
+☠ inverted ordering established at ≥ 3σ, or Σm_ν measured above 70 meV at ≥ 3σ; the m_ββ window is not testable below the 4 meV sensitivity (the author's windows, editable; sensitivities recalled, not looked up)
+⊳ BR.P4
+
+[NU.M2] ! WHAT IS NOT YET A NUMBER: THE ABSOLUTE SCALE ⇐ register
+the dictionary fixes ratios and angles from (2, 3, 7) and two room-level numbers (3, 11); it gives no absolute mass, no coupling, no scale: m₂ is an input (JUNO Δm²₂₁), the Koide phase 2/9 fixes a shape not a size, the walls fix rapidities not energies
+no closure of the type "Planck mass from 2¹²⁷" survived (NU.D1); no closure of m_p/m_e survived (NU.D2)
+status: the theory has no unit; the one place where a unit could enter is a period of the room (L′ = 0.2274812230123511 is dimensionless) or the Fricke point's height ĥ (EN:§5), neither tied to a mass
+⟶ FR.V4 asks for it: which quantity of ⌂14 carries a dimension?
+
+━━ NU.W · ENGINE WITNESS NUMBERS (what the Engine computes and no closed form explains) ━━
+tables and constants produced by the Engine or by the scripts here; each is a target for the relation engine and a witness for a bridge
+
+[NU.W1] ✓ THE INTEGER-k MAHLER LADDER ⇐ EN:O11, mahler_table
+m(P_k) = r_k L′(E_k, 0) with r_k rational for 79 values of k: the 78 integers in [−40, 40] other than 0, −1, 8, and k = 49 · worst relative error 1.2·10⁻³⁵ · denominators of r_k in {1, 2, 4, 6, 12, 16, 18, 24, 30, 36, 42, 48, 66, 72, 84, 108, 168, 174, 180, 216, 246, 288, 324, 342, 402}
+rows k : r_k @ conductor: 1 : 1 @ 14 · 7 : 6 @ 14 · −8 : 10 @ 14 · 2 : 1/2 @ 36 · 3 : 1 @ 30 · 4 : 2 @ 20 · 5 : 1/2 @ 90 · 6 : 1/2 @ 84 · 9 : 3 @ 30 · 16 : 3 @ 34 · 24 : 5 @ 30 · −2 : 3 @ 20 · −4 : 2 @ 36 · −7 : 1/6 @ 630 · 49 : 1/12 @ 2870 · −35 : 1/246 @ 51170 · −39 : 1/402 @ 69654 · 37 : −1/174 @ 40774
+the Engine's second doors k = −7 (630a1, 1/6) and k = 49 (2870c1, 1/12) are two members of this ladder; torsion of E_k is 6 for every k in the table except k = 9 (12); no pattern of r_k against the Tamagawa product or the torsion was found (scratch t5)
+proved rows: k = 2 (1/2 @ 36), 4 (2 @ 20) and −2 (3 @ 20) are Rogers–Zudilin theorems (BR.A10); with Mellit's conductor-14 cases six of the 79 rows are proved
+▸ CHECKS3.py mahler_table · CHECKS3.py lit_rz
+null: rationality of a 35-digit match with denominator ≤ 402 has chance ≲ 402²·10⁻³⁵ per value; the pattern "Mahler measure = rational multiple of L′(E, 0)" is the Boyd-type pattern for tempered families (generic, expected, MDL +103 bits at NU.G3); not specific to the Engine; unchanged for the 73 unproved rows
+prior art: Boyd 1998 and its successors were not opened here (EN:O11 records the same); the table is an independent numeric one
+⊳ BR.A1 (the bridge) · FR.D1 (the table as data) · FR.O5 (the open law of r_k)
+
+[NU.W2] ✓ L′ AND THE PERIOD OF 14a1 ⇐ EN:§2, conductors, mahler
+L′ = L′(14a1, 0) = 14 L(14a1, 2)/(4π²) = 0.227481223012351107894982314523
+m(P₁) = L′ · m(P₇) = 6L′ = 1.36488733807410664737 · m(P₋₈) = 10L′ = 2.27481223012351107895: the three integers of conductor 14 carry r = 1, 6, 10
+τ(14a1) = 1/2 + 0.66898661062711717300357048822487751500644 i = 1/2 + i y₇ · y₁ = y₇/3 = 0.2229955368757057 (the 3-isogenous curve of conductor 14)
+▸ CHECKS3.py conductors · CHECKS3.py mahler
+null: none needed for the values; the ratios 1 : 6 : 10 are three rationals of the ladder (NU.W1); no mechanism known for 1, 6, 10 beyond the ladder
+⊳ the one dimensionless period of the Engine: every constant below is read in units of L′
+
+[NU.W3] ✓ THE CHARGE COLUMN N(k) AND THE LAW N(7) = 2N(1) ⇐ EN:§2 and E1.32, charge_hecke
+N(τ) = 1 + (6√3/π) Λ(q) at τ = 1/2 + iy, q = −e^{−2πy}, Λ(q) = Σ_{d odd} ψ(d) qᵈ/(d(1 − qᵈ)²), ψ(d) = (−3 | d) = Σ_{n} aₙqⁿ/n with aₙ = Σ_{d|n} ψ(d)(n/d)²; prior art: this Lambert form is that of Straub–Zudilin in the W₂-conjugate chart (BR.I7)
+N(7) = 0.95200700977129791206309963056 · N(1) = 0.47600350488564895603154981528 · N(7) − 2N(1) = −5.8·10⁻¹¹¹ (110 digits)
+N(k), k = 1..7: 0.47600350488564895603, 0.60136717579435815500, 0.69609664337034701201, 0.77386238194032493673, 0.84053610876397349780, 0.89927620250526904765, 0.95200700977129791206 at y_k = 0.22299553687571, 0.28867513459481, 0.34558770652868, 0.40259616459158, 0.46601068589296, 0.54555529137116, 0.66898661062712 (y₂ = 1/(2√3) to the printed digits)
+limits: N(y = 0.01) = 0.25 (k → 0) · N(y = 2) = 0.999988464 (k → 8)
+Hecke: a_{3n} = 9aₙ for n < 400 (U₃E = 9E, E weight 3) ⟹ Λ = Λ′ + 3Λ(q³) with Λ′ the part over 3 ∤ n; the law N(7) = 2N(1) reads 1 + 2cΛ(q₁) = cΛ(q₁³), c = 6√3/π
+at the Hecke translates: N(τ₁ + 1/3) + N(τ₁ + 2/3) = 17N(1) − 6 at k = −10 ∓ 9√3 i, equivalent to N(7) = 2N(1) through the translate law; the fibre polynomial over K = 7 is Φ(X, 7) = (X − 1)(X² + 20X + 343); 343 = 7³ has no numerological content: the product of the three Hecke translates of k equals k(3τ)³ for every τ, and the sum −20 is e₁(7) − 1 with e₁(K) = K³ − 9K² + 9K + 16
+G(y) = N(3y) − 2N(y): exactly two sign changes on a grid of 392 points in (0.04, 2): y* = 0.08076678649957084796 (k* = 0.012291819346280585677 with 3-isogenous partner k′ = 1.26684283240867507643972431236 at 3y*; no algebraic relation of low height, FR.O1) and y₁ = y₇/3 (k = 1, k′ = 7); G < 0 for y < y*, > 0 on (y*, y₁), < 0 for y > y₁
+▸ CHECKS3.py charge_hecke · CHECKS3.py charge_translate_pair · CHECKS3.py hecke3_modular_equation
+null: 110 digits of coincidence has no null (10⁻¹¹⁰); what is open is the proof (FR.O1) and the meaning of the second root (FR.O2); the pair (k*, k′) is a second solution of the same equation, which is evidence that N(3y) = 2N(y) is not a fact about the room alone
+⊳ BR.I3 (N as an Eichler integral) · BR.I5 (the 3-isogeny)
+
+[NU.W4] ✓ THE TONE ORBIT PRODUCT AT THE FRICKE POINT ⇐ SK:L, rs_tones
+the three Rogers–Selberg tones η_{7,a}, a = 1, 2, 3, at the Fricke point F = i/√14: log|η_{7,a}(F)| = −0.466353677233, 0.184269270787, 0.45207478411 · sum of the logarithms 0.1699903776633546012 = ¼ log 7 + ½ log u
+so the product of the three tones is algebraic: ∏ |η_{7,a}(F)| = 7^{1/4}·√u, u(F) = √2/f₁² with f₁ = Re[η(i√14/2)/η(i√14)] = 0.531010056459569 · u + 1/u = 1 + √2 (50 digits): u = (1 + √2 − √(2√2 − 1))/2, an algebraic unit of the real quartic subfield Q(√2, √(2√2−1)) of the Hilbert class field of K
+▸ CHECKS3.py rs_tones
+null: classical CM evaluation of a modular unit at a Heegner point (the product over a Galois orbit is an algebraic unit); the content is that the unit lies in Q(√(2√2−1)), the class field of K = Q(√−14); no mechanism for a physical meaning
+⊳ BR.A6
+↳ 2026-12-23 the walls themselves are CM values of one modular unit: with T = η(τ)η(7τ)/(√2·η(2τ)η(14τ)) at level-14 Heegner forms, e^b = |T| at [14, 0, 5] (D = −280), e^c = |T|³ at [14, 14, 5] (D = −84), e^a = |T|³ at [14, 0, 3] (D = −168), and e^{c₃₃} = |T|³ at [14, 6, 3] (D = −132), each to 150 digits; every D = d₁d₂ with d₁ the discriminant of the wall's field (8, 28, 56, 44) and the exponent w(d₂)/2 (d₂ = −35, −3, −3, −3); @ the mechanism is Kronecker's limit formula for a genus character (Kronecker's solution of the Pell equation), so the content is the single function T, not the existence; Weber: f(√−7) = √2 and e^c = f₁(√−7)⁴, so cosh 2c = 8 is Weber's f⁸ = f₁⁸ + f₂⁸ at √−7 ▸ walls_cm_values, walls_cm_scan (search counted: 3556 level-14 and level-33 Heegner points, 21342 PSLQ tests at 80 digits, chance relation below 10⁻⁵⁰ per test; a never a Weber value at √−n or (1 + √−n)/2, n ≤ 2000)
+↳ 2026-12-23 the function and the law: for a room (p, s), N = ps, put T_N = η(τ)η(sτ)/(√p·η(pτ)η(Nτ)); T₁₄³ and T₃₃ are modular functions on Γ₀(N) with simple zeros at the cusps 0, 1/s and simple poles at 1/p, ∞, fixed by W_s and inverted by W_p, so T₁₄³ is a Hauptmodul of the genus-0 curve X₀(14)/w₇ and T₃₃ of X₀(33)/w₁₁ (the wall function T above is T₁₄); exponent law, proved from the cited Kronecker limit formula for a genus character: at each wall point the four points τ, sτ, pτ, Nτ fill the four classes of Cl(D) with the genus character of D = d₁d₂ in the sign pattern of T, so 2 log|T_N(τ)| = ±Σ_A χ(A) log(√y_A |η(τ_A)|²) = ∓(2h(d₁)h(d₂)/w(d₂)) log ε_{d₁}, i.e. |T_N|^{w(d₂)/(h(d₁)h(d₂))} = ε_{d₁}^{±1} (b: h(−35) = 2 gives exponent 1; d₂ = −3 gives 3); the lepton room's own T₃₃ carries b₃₃ (D = −84, −228, −288, −468) and a₃₃ (D = −627, −792, −1683) but not c₃₃ for |D| ≤ 4000, which T₁₄ carries at D = −132 ▸ walls_kronecker
+↳ Rooms (2026-12-23): the wall function T_N of a room (p, s) reaches eps_d at fundamental D = d1 d2 with Cl(D) = (Z/2)^2 when p, s are not inert, [p_p], [p_s] are independent and the genus character of d1 is +1 on p_s, -1 on p_p (exponent law). Scans of |T_N| (|D| <= 1500) and this condition agree at rooms 6, 10, 14, 21, 33, 34, 39: only rooms 6 (T with p = 3: X2 at -120, X3 at -84, X6 at -168) and 14 reach all three walls from one T_N; room 10 gives X5, X10 or X2, X10; room 21 X3, X21; room 33 X3, X33; room 34 X2 or X17; room 39 X13. c33 is not a CM value of T_33: the fundamental idoneal D = 44 d2 are -132 (classes [p_3], [p_11] dependent, (sqrt -33) principal) and -1012 (3 inert); T_14 reaches c33 at -132, where [p_2], [p_7] are independent. The T_14 wall points lie on one anti-involution line each (b, a on Re tau = 0; c on Re tau = -1/2), are not elliptic points of X0(14)/w7 (those are the w7-fixed points, D = -7, -28), and the c33 point lies on no anti-involution line (normalizer entries <= 12). CHECKS3 rooms_kronecker.
+↳ Complete rooms (2026-12-23): with the general Kronecker condition (h(D) in {2, 4}, p and s not inert, genus character of d1 equal to +1 on p_s and -1 on p_p, [p_s] nontrivial when h(D) = 4), which matches every PSLQ hit of |T_N| at fundamental D at seven rooms, the rooms N = ps whose own T_N has all three walls as CM values are exactly 6 (p = 3), 14 (p = 2) and 209 = 11 * 19 (p = 11). The list is exhaustive because h(D) <= 4 forces |D| <= 1555 (Watkins), so disc(ps) <= 518. Each complete room uses one auxiliary field for its first wall points: Q(sqrt -7) at 6 (D = -56, -84, -168), Q(sqrt -3) at 14 (-24, -84, -168) and at 209 (-132, -228, -627); at 209, |T|^3 = e^X at all three walls (60 digits). T_6^4 is the Hauptmodul of X0(6)/w2; T_209^3 has degree 25 on X0(209)/w19 (genus 8), so completeness is a class-group property, not a Hauptmodul property; T_N^k is a Hauptmodul exactly when (p-1)(s+1) divides 24. CHECKS3 rooms_complete.
+↳ Cross walls (2026-12-23): applied to every squarefree d (|D| <= 1555 exhaustive), the Kronecker condition gives T_6 (p = 3): X2, X3, X6, X17, X33, X57, X177; T_14 (p = 2): X2, X7, X14, X11; T_209 (p = 11): X11, X19, X209, X7, X17, X73, X161. T_209 reaches c = X7 at D = -84, where T_14 reaches it, and T_14 reaches c33 = X11 at D = -132, where T_209 reaches it: the two complete rooms 14 and 209 exchange the c walls. T_6 reaches b, b33 and a33. Together the three complete rooms reach all six walls of rooms 14 and 33. 209a1 (a11 = a19 = +1) lives on X0(209)/w209, not on X0(209)/w19 where T_209^3 lives; the traces of its parametrization over the wall discriminants -132, -228, -627 are torsion. The X11 wall of T_209 is the genus character chi_44 chi_-3 of Q(sqrt -33), and L(209a1/K, chi) = L(209a1 x chi_44) L(209a1 x chi_-3) vanishes to order 2 + 1 = 3, with the same chi_44 factor and order as the cell (-19, 44); the X19 and X209 walls give order 2. CHECKS3 rooms_cross.
+↳ X34 (2026-12-23): the second wall function of room 6, T_6b = eta(t) eta(3t)/(sqrt2 eta(2t) eta(6t)), reaches X3, X7, X10, X13, X19, X21, X31 and X34 (D = -408 = 136(-3)), the wall missed by both wall functions of room 34. The two wall functions of room 6 together reach all three walls of rooms 21 and 34. X39 is reached by no T_N with N <= 2000. CHECKS3 rooms_cross.
+↳ Ranking and twists (2026-12-23): counting the 14 stack walls (walls of rooms 6, 10, 14, 21, 33, 34, 39) reached by the two wall functions of each room ps <= 520, the maximum is 10, at rooms 6 and 502 = 2 * 251; room 6 is the smallest room at the maximum; stack rooms reach 6: 10, 14: 9, 34: 8, 33: 7, 10: 6, 21: 6, 39: 4. Wall-field twists of the optimal curves: 14a1 ranks 0, 1, 1 (d = 2, 7, 14), 33a1 0, 0, 1 (3, 11, 33), 209a1 2, 1, 1 (11, 19, 209); the Fricke genus characters have orders 0 (14a1), 0, 2, 0 (33a1), 3, 1, 1 (209a1). The single rank-2 wall twist (209a1 over Q(sqrt 11)) is the single order-3 cell; the parity of the orders follows the rank of the curve, so the link of a rank-2 wall twist with a hidden cell is parity bookkeeping, not a separate law. CHECKS3 rooms_rank.
+↳ Mirror segments (2026-12-23): the walls of room 14 are segment lengths of the mirror lines of its own wall function T_14. |T_14| = 1 is the mirror of W2 o conj and W14 o conj; from the Fricke point (CM -56, T_14^3 = 1) to the W7 fixed point (CM -7, right-angle corner) its length is exactly a, and from that corner along the W2 mirror to the second CM -56 point (T_14^3 = -1) it is exactly b. T_14^3 is real on the W7 mirror, and from its top (CM -12, T_14^3 = -1/sqrt2) to the CM -24 b-wall point (T_14^3 = -(1 + sqrt2)) its length is exactly c. Each is a quarter of the closed Atkin-Lehner geodesic (codec rule L/4 = wall). The same holds at room 6 (BR.G2): the |T_6| = 1 loop is made of segments X6 and X3 = b33. CHECKS3 arc_t14.
+↳ Mirror rule (2026-12-23): a wall X_d of room N is a segment of the mirror lines of T_N exactly when W_d has a mirror, i.e. d is a square modulo N/d. Missing mirrors: W2 at 6 and 10, W3 at 21, W11 at 33 (the codec w11 deficit), W19 at 209; only room 14 among the complete rooms has all three walls as segments. Room 209: from the Fricke point the W209 mirror reaches a CM -19 corner at distance X209, and the W11 mirror runs from there to a CM -1672 point at distance X11; but T_209 (degree 25, not a Hauptmodul) is not +-1 at those points, and the half loop of |T| = 1 from T = 1 to T = -1 has length X_p + X_N only at rooms 6 and 14, where T_N is a Hauptmodul. CHECKS3 arc_t209.
+
+[NU.W5] ✓ THE KLEIN QUARTIC VALUES ⇐ SK:L, rs_klein
+x, −y, −z (the Rogers–Selberg triple) satisfy x³y + y³z + z³x = 0 to 10⁻⁶¹ at 4 values of τ
+at τ = i/√14: (y/x)⁷ = −95.0459668483, (z/y)⁷ = 6.51846287816
+▸ CHECKS3.py rs_klein
+null: level-7 theta quotients parametrize Klein's quartic (classical); the check confirms the triple and the evaluation point, not a new relation · MDL +162.8 bits is the cost of the 61 digits, not a physical finding
+⊳ BR.L3
+
+[NU.W6] ✓ THE ETA PRODUCT η(τ)η(2τ)η(7τ)η(14τ) = THE NEWFORM 14a1 ⇐ EN:§1, eta14
+q∏(1 − qⁿ)(1 − q²ⁿ)(1 − q⁷ⁿ)(1 − q¹⁴ⁿ) = q − q² − 2q³ + q⁴ + 2q⁶ + q⁷ − q⁸ + q⁹ − 2q¹² + … equals the q-series of 14a1 for 600 coefficients (a₅ = a₁₀ = a₁₁ = 0)
+a₂ = −1 (non-split multiplicative at 2) · a₇ = +1 (split multiplicative at 7)
+Frame shape of the Mathieu class 14A of M24: 1·2·7·14, the same product
+▸ CHECKS3.py eta14
+null: standard (weight-2 eta products of squarefree level 14 and the M24 class 14A are classical); the use here is a₇ = +1: the split multiplicative prime 7 is the one where 14a1 has an exceptional zero of its p-adic L-function (FR.F2)
+⊳ BR.A5 · BR.M1
+
+[NU.W7] ! CONSTANTS WITHOUT A CLOSED FORM ⇐ EN:P6, §9, §12
+t = 0.21381667323970824973 (Fricke point of 1600b1/1600d1, appears at F + ¼ on 1600b1 and at F on 1600d1) · A/B = 5.01370418232020007348 (no rational to height 10¹²) · m₀/L′ = 3.4252262173803738769 (egg tempered, m₀ = 0.779174649023656644292572434390572, no rational r) · relations: L′ = (5A − 4B)/12, m₀ = A + B, 3m(T) = 6L′ + 2m₀
+status: quoted from the Engine, not recomputed here; the Engine's relation engine found 0 null hits in 29 451 + 59 894 + 1 080 control runs (EN:§9 erratum: 90 425 runs recorded in the files)
+⟶ FR.O4: PSLQ at 300 digits (1 min, EN:§9) and the 1600b1 periods added to the base
+
+[NU.W8] !∿ THE TWO UNANCHORED FRACTIONS 1/36 AND 1/63 ⇐ EN:O10, §6
+δ₇ = ±1/36 is the only obstruction at 7 in the Engine's sweep (egg; room 0) [computed in the Engine, EN:L10]
+U(τ₁₄) = −1/63: no definition in the Engine, SKELETON, VAULT or SHADOW (EN:§6 item 7); not usable as evidence until U is defined
+the pair: 36 = 4·9, 63 = 7·9, |U|/δ₇ = 4/7; 4/7 is also c_eff of M(2,7) and −cos 2δ of the lepton room (11 − 3)/(11 + 3)
+pentagon link: the same 4/7 is cosh a*·sinh c* in the pentagon split sinh b = sinh a*·cosh c* + cosh a*·sinh c* = 3/7 + 4/7 with 3/7 = −h_min = −r₋ and 4/7 = c_eff of M(2,7); the algebra is (−h_min) + c_eff = 1 + ((s − p)² − 25)/(4ps), equal to 1 exactly when s − p = 5, which the seed satisfies (2, 7): the 4/7 is a geometric number of the room, not a bare coincidence ▸ CHECKS3.py pentagon_split
+null: the pair (δ₇, U) is unlinked until U is defined; H·10 that |U|/δ₇ = 4/7 is this 4/7
+⟶ FR.O3 (write down U and evaluate at τ₁₄, minutes)
+
+━━ NU.G · GRAMMAR, NULLS, THE COST OF A FORMULA ━━
+controls: how many numbers a small grammar reaches, the chance of each registered hit, the description-length ledger, what survives
+
+[NU.G1] ✓ THE FORMULA GRAMMAR AND ITS SATURATION ⇐ grammar
+grammar: RPN expressions over the leaves {1, 2, 3, 7} with the operations + − × ÷ square, square root; the number of distinct values at exactly n tokens, n = 1..9: 4, 7, 28, 128, 453, 1976, 8800, 38973, 185746 · distinct values up to 9 tokens: 188036
+cumulative density of values at x = 0.3086 up to size n = 3..9: 4, 14, 39, 136, 610, 2736, 12963 per unit ln x (growth ≈ ×4.5 per token)
+post hoc chance that some expression of the stated size lands in the 1σ window of the measurement: Koide 2/9 (size 4, 2 3 sq /): 0.0036 · sin 2β = 1/√2 (size 4): 0.51 · ratio 14 (size 3): 0.28 · Δm₃₁²/Δm₂₁² = 17 + 12√2 (size 6): 0.99 · sin θ₁₂ = 5/9 (size 7): ≈ 1 · sin²θ₂₃ = 7/15 (size 7): ≈ 1 · tan²δ = 11/3 (size 6): ≈ 1 · sin²θ₁₂ = 25/81 (size 8): ≈ 1 · sin²θ₁₃ = 25/1134 needs ≥ 12 tokens (saturated)
+for 1% chance at today's windows the formula size must stay below the entry τ for p = 1%: Koide 5·10⁻⁴ (window 1.8·10⁻⁴: passes), all others fail by factors 10 to 10⁴
+▸ CHECKS3.py grammar
+⊳ every match of NU.P at size ≥ 6 is explained by saturation of the grammar if it is considered post hoc; their evidential weight sits wholly in the pre-registration (NU.G5) and in relations among the contents (NU.P2, NU.P3, NU.C16)
+
+[NU.G2] ✓ THE CHANCE OF EACH REGISTERED NUMBER FIXED BEFORE THE DATA ⇐ evidence
+chance that a number guessed beforehand lands in the 1σ window of the measurement (priors: sin²θ₁₂ uniform; sin²θ₁₃ Haar 2(1 − s); sin²θ₂₃ uniform; ratio log-uniform on [10, 100]; 2β uniform on [0°, 180°]; γ uniform on [0°, 180°]): sin²θ₁₂ 0.0128 (6.29 bits) · sin²θ₁₃ 0.0022 (8.81) · sin²θ₂₃ 0.0310 (5.01) · Δm ratio 0.0130 (6.26) · 2β 0.0099 (6.66) · γ 0.0250 (5.32, tested as R4, not a sixth content)
+joint of the five independent contents: 1.14·10⁻¹⁰ (33.0 bits) · with γ as a sixth hit 2.86·10⁻¹² · trial factors for the freedom of the dictionary T = 10², 10⁴, 10⁶: 1.14·10⁻⁸, 1.14·10⁻⁶, 1.14·10⁻⁴
+lepton-anchored form (NU.G8): the five contents anchored on the measured charged-lepton masses instead of √2 and 2/9, with γ and direct α entered as quantities: joint χ² 13.60 or 2.10 for 7 by dataset; the open pair search finds monomial coincidences between measured constants at the chance rate, which calibrates the flat-density model used here
+not counted: δ_PMNS (branch data-informed) · direct α (HFLAV) at +3.1σ · the second octant of θ₂₃ and the inverted ordering as ways to fail
+▸ CHECKS3.py evidence · CHECKS3.py identity_chain
+⊳ the number to quote is 1.1·10⁻⁸ to 1.1·10⁻⁴ if and only if the registration preceded the data (NU.G5); otherwise the post hoc column of NU.G1 applies
+
+[NU.G3] ✓ THE COST LEDGER: WHAT COMPRESSES AND WHAT DOES NOT ⇐ mdl
+cost of a formula = tokens × log₂ 10; saved = −log₂(chance of its window); net = saved − cost
+physics: Koide 2/9: 4 tokens, 13.3 bits, saved 14.7, net +1.4 · sin²θ₁₂: 8, 26.6, 6.3, −20.3 · sin²θ₁₃: 12, 39.9, 8.8, −31.0 · sin²θ₂₃: 7, 23.3, 5.0, −18.2 · Δm ratio: 6, 19.9, 6.3, −13.7 · 2β: 4, 13.3, 6.7, −6.6 · γ: 3, 10.0, 5.3, −4.6 · total cost 146.2, saved 53.0, net −93.1 bits · break-even needs 4.0 more decimal digits (13.3 bits) per observable
+arithmetic: N(7) = 2N(1) at 110 digits: net +338.8 · theta identity at 50 digits (9 tests): +99.7 · Klein quartic at 61 digits: +162.8 · c = 1 − 24 tan²θ₁₂ = −68/7 at 59 digits: +162.8 · 78 Boyd ratios at 35 digits: +103.0
+reading: the arithmetic of the Engine compresses by hundreds of bits, the flavour dictionary does not at today's precision; realistic future precision cannot repair it by data alone (JUNO final ≈ +0.5 digit on θ₁₂, none on δ in the near term): only a rule or a mechanism can (NU.G6, FR.F4)
+▸ CHECKS3.py mdl
+⊳ H·70 that the physical stratum cannot be raised to evidence by precision alone; H·45 that a single generating rule would lift the five flavour contents from net −93 to ≥ 0 bits
+
+[NU.G4] ◇ WHAT SURVIVES EVERY NULL
+arithmetic identities at ≥ 35 digits (NU.W1, W3, W4, W5, C13, C15): survive, they are exact facts about the Engine; their meaning is the bridge's business
+Koide phase 2/9 (NU.P7): survives post hoc (0.36 %), net +1.4 bits, one entry; prior art on the number (Brannen)
+five flavour contents (NU.P1 to P6): survive as pre-registered claims, not as post hoc matches; weight 33 bits before trial factors (NU.G2); in the cost ledger net −93 bits (NU.G3)
+relations that no alphabet reaches: R1 (θ₁₃ from θ₁₂ and 14), R3 (sum rule), R4 (2γ − θ₁₂ = 90°, an identity of the dictionary and a test of nature at −0.66σ), M(2,7) Coulomb-gas ratio (an identity, NU.C13)
+everything in NU.C2, C3, C4, C6, C7, C12 is ○ or ∿: stays in the file so that it is not rediscovered
+⊳ the file's own count: 5 physical contents, 1 Koide hit, ≥ 5 arithmetic identities; 6 dead or retired (NU.D)
+
+[NU.G5] ! THE REGISTRATION-DATE PROBLEM ⇐ predictions_register_v1
+the register is dated 2026-12-15; JUNO's first release (59 d) preceded it, the 207.2 d value is the one quoted in NU.P1; NuFIT 6.1, the LHCb and HFLAV values quoted in NU.P6 and NU.P8 are public numbers of 2025 to 2026
+what the register can claim: numbers computed from the seed before the latest dataset; what it cannot: independence from all earlier data (θ₁₂, θ₁₃, γ, Δm ratio were known to the author at all times)
+the five contents are therefore evidence of class two (relations that fit data known earlier) unless the dictionary was fixed with no data in view: the corpus contains no timestamped statement of the rule (SK:F1 to F5 record the formulas, not the days)
+test available: the next dataset not yet public: JUNO six-year θ₁₂, DUNE/HK octant and δ, LHCb Upgrade II γ, KATRIN/cosmology Σ (kill dates in NU.P1 to P6, NU.M1)
+⟶ FR.V3: write the register with a hash and a date of the day the kill conditions were made
+
+[NU.G6] H·25 ONE RULE INSTEAD OF SIX FORMULAS ⇐ dictionary, mdl
+angles of the dictionary (NU.C16): γ = gd c, θ₁₂ = gd w, θ₂₃ = ½ gd 2a, 2β = gd b, δ = gd d₃₃, from rapidities with sinh² = 7/2, e^{2w} = 7/2, 7 (a), 1 (b), 11/3 (d₃₃): all functions of s/p = 7/2, s = 7, 1 and the second room (3, 11)
+a rule "angle = gd(rapidity), rapidity = a wall or a half-wall of the room's flow" with 5 assignments costs about 5 tokens of assignment, plus the seed (3 tokens): ≈ 8 tokens beyond the formulas of the walls, i.e. ≈ 27 bits against 33 to 38 bits saved: net ≈ +6 to +11 bits; the walls are functions of the seed (sinh²b = 1, sinh²c = s/p, sinh²a = s), so they are free once the seed is counted; the assignment cost of 5 tokens (16.6 bits) is an upper bound, since a bijection of 5 angles to 5 rapidities costs log₂ 5! = 6.9 bits; the estimate is a design target, not a result
+what is needed: a derivation that gives which rapidity belongs to which angle (the assignment is what is paid for), e.g. a map from the corners of the room to the three mixing angles of each sector
+▸ CHECKS3.py dictionary · CHECKS3.py mdl
+H·25 that the assignment follows from a corner map of ⌂14 and ⌂33 (FR.F4) · the rule is the cheapest door in the file: no new data, no new theory, one derivation
+
+[NU.G7] ✓ THE PRECISE CONSTANTS OUTSIDE THE DICTIONARY, COUNTED: 22 TARGETS AGAINST THE SEED GRAMMAR, ONE CANDIDATE, NO EVIDENCE ⇐ NU.G1, NU.P7, numerology_counted
+grammar, fixed by the alphabet of the theory (seed and walls), not by blindness (the values were known): monomials 2^{k₂/2}3^{k₃/2}7^{k₇/2}·e^{n_b b}e^{n_c c}e^{n_a a}·π^{k_π} (b, c, a the walls, sinh² = 1, 7/2, 7), cost |k₂| + |k₃| + |k₇| + |n_b| + |n_c| + |n_a| + 2|k_π|; 1 966 053 formulas up to cost 14 (1, 12, 74, 316, 1058, 2972, … at cost 0, 1, 2, …)
+targets: on-shell sin²θ_W (PDG 2024 M_W/M_Z and CODATA 2022), M_W/M_Z, sin²θ_eff (measured and the 2025 SM fit), MS-bar sin²θ̂ (recalled), m_H/M_Z, m_H/v, m_t/v, α_s, 1/α, m_μ/m_e, m_τ/m_μ, m_p/m_e, m_s/m_ud (FLAG), m_c/m_s, m_b/m_c, m_u/m_d, |V_us|, |V_cb|, |V_ub| and the quark invariant Q of EPI.23
+✓ rule: for each target the first cost at which a formula falls inside 1σ, and the number of such formulas expected from the local density of the grammar (±25% window); 18 of 22 targets have a first hit whose chance is 0.3 to 1.0 (noise); 1/α, m_μ/m_e and m_p/m_e have no formula within 1σ up to cost 12 (best relative misses 5.9·10⁻⁶, 5.2·10⁻⁶, 2.8·10⁻⁵): the grammar does not reach the most precise constants
+✓ the one candidate: m_b/m_c = √21 = √(qs) at cost 2 (4.5826 against 4.578 ± 0.008, +0.57σ, expected 0.056 formulas, chance 5.4%), the third pairwise product of the seed (FR.F9); across the 22 targets the expected number of cost ≤ 2 hits is 3.9 and 3 are observed (√21, m_u/m_d, Q), so it is not evidence; m_c/m_s = π√14 = π√(ps) (cost 4, −0.39σ, chance 59%) and m_b/m_s = 7π√6 follow it only as numerology
+✓ two more grammars give the same verdict: plain fractions (p/q)^{1 or 1/2}·π^k with p, q ≤ 300 (547 950 values) and the room's periods (Ω_re, Ω_im, L(14a1, 2), Γ(1/3) with seed monomials, 55 168 values): every target with σ ≥ 10⁻⁴ of its value is matched about as often as the density predicts
+✓ the corpus CKM formulas sin(π·19/263), sin(π·7/525), sin(π·1/840) (F2.05) have 10, 44 and 16 competing fractions within 1σ at the same or smaller denominators: no evidence
+✓ the Planck anchor log₂(M_Pl/m_p) = 127/2 of the umbrella document is not an identity: 63.496489 ± 0.000017 against 63.5, a shortfall of 0.0035 bits at 212σ, and 61.171 with the reduced Planck mass
+reading: the alphabet that writes the flavour angles has no grip on the precise constants; the precise number the theory holds is the lepton pair Koide A = √2 with δ = 2/9 (EPI.24, NU.P7), known since 1981 and 2006 and not exact as a pair (FLV.08)
+▸ CHECKS3.py numerology_counted · CHECKS3.py umbrella
+⊳ NU.P7 (the natural electroweak value and its failure) · FR.F9 · FR.V4
+? a formula of cost ≤ 4 within 1σ of a target known to 10⁻⁴ (expected count ≤ 0.07) would be evidence; none exists today
+
+[NU.G8] ✓ THE TEST BY IDENTITIES: THE CHARGED-LEPTON MASSES FIX THE TWO WALLS, THE WALLS FIX SIX FLAVOUR OBSERVABLES; OPEN PAIRS OF CONSTANTS COINCIDE AT THE CHANCE RATE ⇐ NU.G2, NU.G7, NU.P7, FR.F4, identity_chain
+anchor: Koide's amplitude and phase from (m_e, m_μ, m_τ) (CODATA; PDG 2024 m_τ = 1776.93 ± 0.09 MeV): A = 1.4142089 ± 1.1·10⁻⁵, δ = 0.2222248 ± 6.3·10⁻⁶ (spread from m_τ, which moves A and δ together); the dictionary reads A = coth b and δ = sech²c (FLV.08), so the masses fix the walls b and c and no number is left free
+chain, each link a zero-parameter identity between measured quantities: sin 2β = 1/A (β = 22.50009°) · γ = arccos √δ (61.87432°, spread 4.3·10⁻⁴° from m_τ) · α = 180° − β − γ (95.62559°) · sin θ₁₂ = 1 − 2δ (sin²θ₁₂ = 0.308636) · sin²θ₁₃ = sin²θ₁₂·δ/(4(1 − δ)) (0.0220458) · Δm²₃₁/Δm²₂₁ = cot⁴β (33.96993) · sin²θ₂₃ = 1/(2 + sinh²(b − c*)) with sinh b = tan 2β and sinh c* = √(δ/(1 − δ)) (0.4666665; pentagon b = a* + c*)
+✓ pulls, prediction minus measurement: sin²θ₁₂ +0.79 (JUNO) · sin²θ₁₃ −0.74 (NuFIT 6.1) · sin²θ₂₃ −0.24 (lower octant) · Δm² ratio +0.02 (JUNO) · sin 2β −0.26 · γ −1.62 (HFLAV) or −0.60 (LHCb 63.2) · α +3.12 (direct 84.1) or +0.67 (Belle II ρρ 92.6) · apex (ρ̄, η̄) = (0.18127, 0.33913) against the global fit (0.1576, 0.3556): +2.6σ and −2.4σ (correlated, not added)
+✓ joint χ² of the seven direct quantities: 13.60 for 7 (p = 0.059) with HFLAV γ and direct α, 2.10 (p = 0.954) with LHCb γ and Belle II α; the reading γ_CKM = arctan √5 = 65.905° (fork (B) of FR.F4, chosen after the data) gives 5.42 (p = 0.61) and 2.72 (p = 0.91); the difference sits in γ_CKM alone, α following by closure
+✓ the lepton pair holds separately and fails jointly: Q − 2/3 = −2.2·10⁻⁶ (−0.43σ), δ − 2/9 = +2.5·10⁻⁶ (+0.40σ); with A = √2 imposed, m_μ/m_e gives 1 − δ/(2/9) = 7.8805(18)·10⁻⁷ and m_τ = 1776.96903 MeV; with δ = 2/9 imposed, 1 − A/√2 = 2.1319(5)·10⁻⁷ and m_τ = 1776.96651 MeV; the exact pair predicts m_μ/m_e = 206.770316 against 206.7682830(46), +442σ; the residue is not of the form c·e^{−π√D} (c among 14 seed fractions, D ≤ 400: best (1/3)e^{−π√17} at 0.87σ, e^{−π√20} at 1.8σ, 0.25 hits expected within 1σ)
+✓ open pair search, menu fixed before the run: 26 measured quantities (the charged-lepton pair counted once; on-shell and effective θ_W not paired with each other), angles read as sin², cos², tan², sin, radians and /π, numbers as r, 1/r, √r, 1/√r and r²: 142 readings, 9505 relations between different quantities; within 1σ 383 (421.6 expected from the density of log-ratios at zero, an upper bound for wide windows), within 2σ 594 (770.9); of the 1564 relations known to better than 0.2%, 0 within 2σ (0.97 expected); of the 3192 better than 1%, 9 within 2σ (6.43 expected, tail 0.20; readings related by inversion repeat a relation, so the 9 entries are 7 coincidences, and the expectation counts the same way)
+✓ the closest, dismissed by the count: sin θ_C = sin²θ_W on-shell (+1.3σ); cos²β = (m_H/M_Z)^{−1/2} (−0.24σ), which at β = π/8 reads m_H/M_Z = sec⁴(π/8) = 8e^{−2b} = 24 − 16√2 = 1.372583 (−0.34σ), cost 8 in the NU.G7 grammar where m_H/M_Z is already matched at cost 5 with chance 0.60
+reading: monomial coincidences between measured constants occur at the chance rate, which calibrates the flat-density chance model of NU.G2; the structure the Object claims is of another kind (1 − 2δ, cot⁴β, sinh of a wall difference) and is tested as the chain; the chain holds in the neutrino sector (four quantities within 0.8σ) and in sin 2β, and strains in one number, γ_CKM
+the decision: γ_CKM = 61.874° (A, fixed by m_τ) against 65.905° (B), 4.03° apart; LHCb projections σ(γ) = 1.5° at 23 fb⁻¹ and 0.35° at 300 fb⁻¹ give separations of 2.7σ and 11.5σ @w
+▸ CHECKS3.py identity_chain
+⊳ FR.F4 ↳ round 8 · FR.V4 ↳ round 8 · NU.G2 ↳ round 8 · NU.P7 ↳ round 8
+? γ_CKM within 1σ of 61.874° at σ ≤ 1° makes the lepton–quark link δ_K = cos²γ_CKM the sharpest confirmed number of the theory; 65.9° ± 1° retires reading (A) for quarks and leaves the lepton–neutrino half
+
+━━ NU.D · DEAD AND RETIRED ━━
+numerology that failed or was retired; kept with its date so it is not found again
+
+[NU.D1] ✗ ∿ THE 2¹²⁷ PLANCK CLOSURE ⇐ SK:N1, chain_11_22, dead_numbers
+(2¹²⁷ − 1) G m_p²/(ħc) = 1.0048793 · with m_n: 1.0076515 · CODATA 2018 constants as recalled: G = 6.67430·10⁻¹¹ with 22 ppm uncertainty: the closure misses by 4880 ppm = 0.488 %, 220 times its uncertainty
+▸ CHECKS3.py dead_numbers
+✗ 2026-12-22 dead by size: 2¹²⁷ exceeds (M_P/m_p)² by +0.488 %; the corpus already records this (SK:N1); this block only restates the number
+null: a tower of Mersenne exponents reaching the Planck ratio to 0.5 % has no mechanism; (M_P/m_p)² = 2¹²⁷/1.00488 ≈ 1.69·10³⁸; the window is two-sided, ±0.488 % over the spacing ln 2 of powers of 2, so the chance that some 2ⁿ − 1 lies this close to a random number near 10³⁸ is 2·0.00488/0.693 = 0.014 per number; no mechanism
+
+[NU.D2] ✗ ∿ THE PARKER–RHODES PROTON-TO-ELECTRON RATIO ⇐ chain_11_22, dead_numbers
+137π / ((3/14)(1 + 2/7 + 4/49)(4/5)) = 1836.15150 · CODATA m_p/m_e = 1836.15267344 · relative miss 6.41·10⁻⁷, the measured ratio is known to 6·10⁻¹¹
+▸ CHECKS3.py dead_numbers
+✗ 2026-12-22 dead as an exact closure: the miss is 10⁴ times the measurement uncertainty; the formula uses the integer 137, not the measured 137.036; prior art (Parker-Rhodes, as recorded in the corpus)
+null: a six-factor formula in the alphabet reaching 0.64 ppm has the grammar's chance ≈ 1 (NU.G1 saturates at size ≥ 8); no mechanism
+
+[NU.D3] ✗ ∿ PENDLETON–ROSS 2/9 ⇐ weil_widths_blocks, dead_numbers
+the infrared fixed point y_t²/g₃² = 2/9 = 0.2222 against the physical top value ≈ 0.66 (corpus value, not recomputed here)
+▸ CHECKS3.py dead_numbers
+✗ 2026-12-22 dead: the one-loop fixed point is not reached by the physical top Yukawa; the number 2/9 in the Koide phase (NU.P7) is independent of this reading
+null: the coincidence of two 2/9's has no mechanism; the Koide reading is the corpus's cos²γ = p/q² = 2/9
+
+[NU.D4] ✗ 233 = F(13) DIVIDES THE j-INVARIANT OF Q(√−14) ⇐ gappp_clean, hclass56
+claim in the corpus file gappp_clean (Russian): F(13) = 233 divides j(i√14) or the class polynomial constant H₋₅₆(0) = 2⁶·3³·23·41·53·89·233·9767·756683
+recomputed: the constant term of the class polynomial of discriminant −56 is 10064086044321563803648 = 2²⁴·11⁶·17³·41³ (233 does not divide it) · j(i√14) = 16220257532.0595026974529… is irrational of degree 4 over Q (the real root of H₋₅₆; roots 128104.319…, 16220257532.0595…, −562.189 ± 2127.762 i)
+what 233 is: floor(e^{2π√14}) = 16220256788 = 2²·23·233·756683, and e^{2π√14} = 16220256788.05949055929…, j(i√14) = e^{2π√14} + 744 + 196884 e^{−2π√14} + … = 16220257532.0595…; the integer part of the leading exponential has the factor 233, the j-value does not
+true and kept: 233 = 3² + 14·4² (233 is represented by the principal form of K) · 233 = F(13)
+▸ CHECKS3.py hclass56
+✗ 2026-12-22 the divisibility is false; no reading resting on "233 | j" survives (found in the corpus file; no use in SK or EN)
+null: the numbers 233, 23, 756683 were read off the integer part of a transcendental exponential, whose factorization carries no arithmetic meaning
+
+[NU.D5] ◇ POINTERS TO THE DEAD AND RETIRED BLOCKS OF THE SKELETON ⇐ SK:N1 to N6
+N1 ✗∿ Mersenne tower +0.488 % (restated at NU.D1) · N2 Cabibbo cell · N3 Frobenius at 3 · N4 counts 24 / 168 / 1344 (|PSL₂(F₇)| = 168 and 8·168 = 1344 are rechecked at NU.C3) · N5 retired phase γ + 180° = 241.8745°, 0.5505° from the ⌂33 branch 242.4250° (restated at NU.P4) · N6 dead closures
+not rechecked in this file: N2, N3, N6 (kept in the skeleton as written)
+⊳ the dead list of the corpus (DEAD.md) is not ingested (NU.C17)
+
+━━ END ━━
