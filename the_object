@@ -1,0 +1,178 @@
+═══ THE OBJECT ═══
+
+One elliptic pencil over one modular curve:
+
+  P_k(x, y) = (1 + x)(1 + y)(x + y) − k·x·y
+
+fibered over X₀(6) by the Hauptmodul
+
+  k(τ) = 8η(2τ)⁹η(3τ)³ / (η(τ)⁹η(6τ)³),
+
+discriminant Δ = k³(k+1)²(k−8), singular fibres I₆ at ∞, I₃ at 0, I₂ at −1, I₁ at 8, monodromy Γ₁(6). Three involutions act on the parameter:
+
+  W₂: k ↦ −8/k,   W₃: k ↦ (8−k)/(k+1),   W₆: k ↦ 8(k+1)/(k−8)
+
+and on odd-weight modular forms they satisfy W² = −1 pairwise anticommuting: the quaternion group Q₈, spin ½ built into the base.
+
+This is the one thing. Every number below is produced by applying one of five operations to this pencil. The pencil is not one object among many: the lattice, the L-values, the gravity amplitude, the hyperbolic room, the mixing angles and the class numbers are all projections of it, and the projections compose.
+
+═══ THE FIVE OPERATIONS ═══
+
+O₁ — PERIOD. Integrate the holomorphic differential ω₁ along the vanishing cycle of the fibre C_k at parameter k. Produces: the band structure, the density of states, the sunrise maximal cut, the seven-row period table.
+
+O₂ — REGULATE. Form the elliptic dilogarithm D_E of the symbol {x, y} on the torus cycle; split into real part (Mahler measure m) and imaginary part (charge N). Together they form one complex free energy F = m − iπN.
+
+O₃ — SPECIALIZE. Fix k = k₀ rational, read the fibre's arithmetic: its conductor, its Heegner points over Q(√−N₀), the class group, the Fricke observer, the Selmer groups.
+
+O₄ — REFLECT. Act by the normalizer of Γ₀(N): the scribers W₂, W₃, W₆ on the base; the Atkin–Lehner group and the reflection J on the fibre's own upper half-plane. Produces the rooms, the walls, the codec.
+
+O₅ — SCATTER. Pull the Picard–Fuchs operator back along z = (k−8)/(k(k+1)), take Sym². Or pull back along the first-self-force map and take the Hadamard square. Produces the gravity sectors.
+
+A sixth map — the GUDERMANNIAN, defined by sin(gd t) = tanh t — converts rapidities to angles. It is not an operation on the pencil but the canonical function that turns the output of O₄ into physical observables.
+
+═══ THE FACES ═══
+
+Each face is what one operation (or a named composition of operations) sees of the Object.
+
+FACE BAND (O₁ at real k): 4π²·DOS(A) = ω₁(C_{A+2}) for A = k−2 in (−2, 6). Gapless on k ∈ [−1, 8]. The 3-isogeny C₁ → C₇ gives DOS(k=1) = 3·DOS(k=7). The egg k = −8/7 is the unique massive fibre with geometric singular levels 1 : 8 : 64.
+
+FACE LADDER (O₂, real part): m(P_k) = r_k · L′(E_k, 0), r_k rational at 79 parameter values, denominators ≤ 402. At the conductor-14 class k = 1, 7, −8: r = 1, 6, 10. Six rows are theorems (Mellit conductor-14, Rogers–Zudilin at k = 2, 4, −2).
+
+FACE CHARGE (O₂, imaginary part): N(7) = 2·N(1) to 110 digits. One hit among 19 306 isogeny pairs. The charge divisor is the difference of two parallel-line relations whose B-sums are 2π/3 and π/3, leftover −π/3 = the angle of ζ₆. The slope rule: charge slope = Mahler ratio × (isogeny degree on B)/(isogeny degree on D). Three instances: 2, 5, 4/7.
+
+FACE WALLS (O₄ on the fibre at k = 7): the curve 14a1 = X₀(14) has its own reflection chamber ⌂14, a right-angled pentagon of area π. One function T₁₄ = η(τ)η(7τ)/(√2 η(2τ)η(14τ)) carries all walls as CM values: e^b = |T₁₄| at D = −280; e^c = |T₁₄|³ at D = −84; e^a = |T₁₄|³ at D = −168. Exponent w(d₂)/(h(d₁)h(d₂)) by Kronecker's limit formula. The walls are the regulators: b = ln(1+√2), 2c = ln(8+3√7), 2a = ln(15+4√14). sinh²(b, c, a) = (1, 7/2, 7). Closure: b = a* + c*, split 3/7 + 4/7. sinh b = 1: the self-dual wall.
+
+FACE ENGINE (O₃ at k = 7, arithmetic): the Heegner cells at each level form one weight-3/2 form c_E. The height identity ĥ = C_N·F(local)·ΣL′ holds inside an explicit boundary. Life is decided by points with no conjecture; death is certified by Mordell–Weil. The 2-adic lemma: at prime conductor N, Δ = −N, 2 totally ramified in Q(E[2]): the strict 2-Selmer dimension = the 2-rank of the class group of Q(E[2]). The codec: every wall, loop and corner of the twisted trace is h(D₀)·∏λ_p·log ε(D₀) — class numbers and units, no tones needed. Complete rooms: 6, 14, 209 = 11·19, exhaustive. Room 14 is the only complete room whose every wall is also a mirror segment.
+
+FACE GRAVITY (O₅): the 5PM second-self-force K3's Picard–Fuchs operator IS Sym² of the pencil's (proved as an operator identity after gauge). Conifold γ = 3 at CM −24; ζ(2) period constant; ζ(3) extension class through B − ζ(3)A; √2π² the wall constant. The 5PM rapidity η = −6 log T₆: room 6's wall function IS the gravity velocity. Velocity range length = X₆ exactly (the codec rule L/4 = wall). The first-self-force threefold: Hadamard square of Legendre (Landen duality). Sym³ breaks at rank four.
+
+FACE DICTIONARY (O₆ ∘ Walls): every mixing angle is a Gudermannian of a wall:
+  γ_CKM = gd(c), tan²γ = 7/2
+  θ₁₂ = 2γ − 90°, sin²θ₁₂ = 25/81
+  2β = gd(b) = 45°, sinh b = 1
+  θ₂₃ = ½gd(2a), sin²θ₂₃ = 7/15
+  δ_PMNS = gd(d₃₃), sinh²d₃₃ = 11/3
+  sin θ₁₃ = sin θ₁₂ / √14
+The mass ratio: e^{4b} = 17 + 12√2 = Apéry's growth constant. The phases are class-group points: γ = ½ arg 𝔭₃⁴ in Q(√−14); δ = ½ arg 𝔭₇² in Q(√−33).
+
+═══ THE COMPOSITION TABLE ═══
+
+Each row: the named operation, applied to the output of the operation in the column header, that produces the face in the leftmost entry. A reader navigates from any face to any other by walking this table.
+
+```
+              │  Period       │  Regulator    │  Specialize   │  Reflect      │  Scatter
+──────────────┼───────────────┼───────────────┼───────────────┼───────────────┼─────────────
+  Band        │  identity     │  dN/dk = ω₁   │  ω₁(k=7)=Ω⁺   │               │  Sym² root
+  Ladder      │  Regulate     │  identity     │  m=r·L′       │               │
+  Charge      │  ∫ Band       │  identity     │  residue law  │               │
+  Walls       │               │               │  Kronecker    │  identity     │  rapidity read
+  Engine      │               │               │  identity     │  codec = same │
+  Codec       │               │               │  same h(D₀)   │  identity     │
+  Gravity     │  Sym²(ω₁²)   │               │               │  η = −6logT₆ │  identity
+  Dictionary  │               │               │               │  gd ∘ walls   │
+```
+
+The non-trivial compositions, stated precisely:
+
+C1. Regulator ∘ Period: dN/dk = ω₁/4π². The charge's derivative IS the period. Equivalently: the charge is the free energy's cusp monodromy F(τ+1) − F(τ) = 2πi(1−N).
+
+C2. Scatter ∘ (Period)²: A(z(k)) = k(k+1)/6 · (ω₁/2π)². The gravity K3's holomorphic solution is the square of the Band's period, up to an algebraic prefactor.
+
+C3. Reflect ∘ Specialize(k=7): the fibre at k=7 is X₀(14); its reflection chamber is the room ⌂14; the walls are its mirror lengths, which equal the regulators of Q(√2), Q(√7), Q(√14).
+
+C4. Specialize(k=7) ∘ Regulator: m(P₇) = (21/π²)·L(14a1, 2). The Regulator at the room's fibre IS the Engine's L-value.
+
+C5. Reflect ∘ Specialize (codec): the twisted trace formula and the Kronecker limit formula produce the same class numbers and units from opposite directions. The codec formula and the wall theorem are one theorem read from two sides.
+
+C6. Scatter ∘ Walls: the gravity rapidity is η = −6 log T₆. Room 6's wall function T₆ IS the Lorentz coordinate: γ = (3/2)(T₆² + T₆⁻²). The conifold γ = 3 sits at cosh 2b. The physical velocity range has length exactly X₆.
+
+C7. Gudermannian ∘ Walls: sin(gd t) = tanh t. Each angle = gd(wall rapidity).
+
+═══ THE DICTIONARY AS CONSEQUENCE ═══
+
+The chain is:
+
+  Period → Regulator → Specialize(k=7) → Reflect(walls) → Gudermannian → Angles
+
+Each arrow is a named operation:
+
+  Period → Regulator: two components of one elliptic dilogarithm. [exact]
+  Regulator → Specialize: evaluate at Heegner points. [exact]
+  Specialize → Reflect: the room of the k=7 fibre. [exact]
+  Reflect → Gudermannian: sin(gd t) = tanh t. [exact]
+
+So every mixing angle is the terminal point of a composition chain that starts at one Period of one pencil. The chain produces the algebraic relations among the angles automatically: R4 (2γ − θ₁₂ = 90°) is the Gudermannian doubling identity at e^w = sinh c; R1/R2 are the same content; R3 (the θ₂₃ sum rule) is the class-angle sum law of the room's three forms. The mass ratio row e^{4b} = 17 + 12√2 is forced by C6 (the conifold of the Sym² pullback sits at the W₆ point whose rapidity is 2b, and Apéry's growth rate is the inverse position of the nearest singularity, which is that same conifold).
+
+What the chain does NOT force: the assignment of which wall-rapidity maps to which observable-angle. The chain produces six or more walls (b, c, a of room 14; d₃₃, b₃₃, a₃₃ of room 33) and six or more angles, but does not determine WHICH wall feeds WHICH angle. This is the one relocation in the theory. It is the difference between "the angles are functions of the walls" (proved: every internal relation among the angles follows from the composition) and "THIS angle is THAT wall" (assigned: the bijection between the wall set and the observable set is not derived from the composition law).
+
+What blocks it: the assignment requires knowing which corner of the room "listens" to which observable. The phase walls b and c meet at the corner Q₃; the amplitude wall a carries the alternatives the data disfavour. This is a reading of the room's embedding geometry, not a derivation from the composition chain.
+
+The object that would unblock it: a rule on the Atkin–Lehner orbit {1, −8, 7/2, −16/7} — the harmonic orbit of W₂, at z = −7/2, the room (2, 7) of the seed — that fixes the assignments at derivation depth ≤ 2. The orbit is the Object's own: it is the W₂-orbit of the seed fibre k = 1. If such a rule exists and places ≥ 9 of 12 flavour numbers as Gudermannians of room rapidities, the dictionary becomes a theorem and the mixing angles are derived from the same Period that gives the DOS.
+
+The seed (2, 3, 7) is not postulated. It is written three times by the Object:
+- the cusps write it (cross-ratio −8, gap 9 = 3² − 2³, the Catalan orbit);
+- the harmonic point writes it (k = 1 at distances 2 and 7 from the cusps, fibre of least conductor 14);
+- the orbits write it (the Mersenne step 2^x − 1 and the Sylvester step x² − x + 1 agree only on 1, 2, 3).
+
+═══ THE OPEN SEAMS ═══
+
+SEAM 1 — The residue lemma (Charge).
+
+Statement: for every relation among points of E[N] (mod inversion and conjugation) whose D-sum (the Bloch–Wigner component) vanishes, the B-sum (the argument × log-radius component) lies in (2π/N²)ℤ.
+
+Status: verified on all relations for N = 5 to 12 and 18, on three curves, zero exceptions. Six routes to a proof are closed: CM transcendence (τ₁ is not CM), loop regulators (always a multiple of (2πi)²), tame symbols (trivial), the Weil pairing (changes sign under conjugation, B does not), cut crossings (contribute exactly zero), and Brunault's weight-0 angle (comes out 0 on both of Mellit's relations). The needed result is a weight-2 analogue of Bloch's theorem, which does not exist in the literature.
+
+Kill condition: find one D-relation with B-sum ∉ (2π/N²)ℤ. If found, the charge law falls from conditional theorem to coincidence.
+
+If proved: N(7) = 2N(1) becomes unconditional, the slope rule becomes a theorem, and the theory owns its first result that is genuinely new mathematics beyond the object.
+
+SEAM 2 — The assignment rule (Dictionary).
+
+Statement: there exists a rule, covariant under Q₈, assigning the six room rapidities to the six flavour observables at derivation depth ≤ 2, so that the dictionary becomes a derivation rather than a relocation.
+
+Status: the candidate orbit is {1, −8, 7/2, −16/7}. The information ledger sits between +15.0 bits (if the rule exists) and −93.1 bits (if the assignments stay relocated). The chain is proved; only the final bijection is open.
+
+Kill condition: count how many of the twelve flavour numbers are Gudermannians of room rapidities under the candidate orbit rule, with the trial factor charged. If fewer than 9 of 12, or if more than one rule of the same token size passes, the dictionary stays a dictionary: the theory's physical predictions remain statistical, not structural.
+
+SEAM 3 — The master level (Engine).
+
+Statement: the object is one at the master level 462 = 14·33 = 2·3·7·11, with 11 = ps − q written by the seed, the Atkin–Lehner group F₂⁴ carrying Legendre-symbol signs, both rooms inside it.
+
+Status: the sign law is checked at six levels. The Fricke point of 462 is the triple point √−462 where Cl(−1848) = (Z/2)³ and [𝔭₂𝔭₇] = [𝔭₃𝔭₁₁] = [14x² + 33y²]; 1848 is the largest idoneal number.
+
+Kill condition: run the count of every two-factor split of 462 — 2·231, 3·154, 6·77, 7·66, 11·42, 14·33, 21·22 — against the rivals 210, 546, 2310, with the trial factor charged on clock angles, walls, class counts and the scriber-sign table under every quadratic character. A rival that reproduces the full pattern demotes 462 to a container and moves the core to the family level.
+
+SEAM 4 — The codec bijection (Engine/Codec).
+
+Statement: the tone spectrum and the geometric side determine each other.
+
+Status: the direction tones → geometry is proved at five levels (the read-back closes to 10⁻¹⁰). The converse works as a prediction: room 209's walls were computed from class numbers alone, then confirmed by 904 tones.
+
+Kill condition: a room where the read-back fails — geometric terms computed from class numbers that the tones do not return.
+
+SEAM 5 — The gravity form (Gravity).
+
+Statement: the 5PM first-self-force threefold's H³ at the golden wall X₅ is induced from Q(√5), the shape of a weight-[2,4] Hilbert modular form.
+
+Status: the Frobenius traces split into conjugate pairs with traces in Z[(1+√5)/2] at split primes and vanish at inert primes. The Hilbert form is unnamed.
+
+Kill condition: the traces match no Hilbert newform of any level. Either way the face stands; the seam is its name.
+
+═══ WHAT A READER HOLDS ═══
+
+One eta quotient k(τ) on Γ₀(6). One pencil P_k. One group Q₈.
+
+Five operations: Period, Regulate, Specialize, Reflect, Scatter. One canonical converter: the Gudermannian.
+
+Seven faces: Band, Ladder, Charge, Walls, Engine, Gravity, Dictionary. Each is a projection of the same pencil through named operations. The composition table says which operation applied to which output gives which other face. A reader navigates by following arrows.
+
+The dictionary follows from the chain Period → Regulate → Specialize → Reflect → gd, with every arrow proved. The one gap is the assignment of walls to angles.
+
+Five seams, each with a kill condition that decides the theory's shape:
+1. If the residue lemma falls, the charge law becomes coincidence.
+2. If the assignment rule fails, the dictionary stays statistical.
+3. If a rival of 462 wins the count, the core moves to a family.
+4. If the codec read-back fails at some room, the spectral bridge breaks.
+5. If the Q(√5) form matches nothing, the gravity face has a new unnamed object.
+
+If all five survive, the theory is: one pencil, five operations, seven faces, one dictionary derived from the composition up to one assignment, and the mixing angles of the Standard Model are Gudermannians of the regulators of three real quadratic fields generated by the number 14 = 2·7, which is the conductor of the fibre where the pencil's own cusps write the seed (2, 3, 7).
