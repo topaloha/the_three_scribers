@@ -1,0 +1,179 @@
+PLAN · The Three Scribers Theory · the working plan · 1.2 · 2026-12-25
+what this file is: the order in which open questions are tried, why in that order, what kills each one, and where the work stands;
+layer meta (theory/MAP.txt): a view, never a source and never a pointer target; results go to the shelf (SKELETON, PROOFS, VAULT,
+CHECKS, then one LEDGER line), and an item that is done or dead leaves this file in the same pass (its text to VAULT, its result to
+the shelf, one line to §6); companions: theory/WHOLE.txt (the theory as one object), theory/RETHINK.txt (strategy, file guide)
+how to resume: read §2 top down; before a run, freeze its kill condition here (holds · dead · data); after it, write the result to the
+shelf by HOWTO §2, strike the item and add one line to §6
+marks: H·n = prior that the item holds, n percent, an estimate, editable; cost: min · h (hours) · d (days) · wk (weeks); P-numbers
+are never reused; the session plan of 2026-12-25 (versions 1–6, with its DONE and DEAD items and its log) is VAULT V117 part 1; its
+item names are kept in brackets
+principle: value × cheapness × reach (the number of faces a positive result would join); a physics test reachable from public data
+comes first; walls not to hammer: more digits of flavour numbers, numerology without a map (NU.G7, NU.G8), the rank-3 converse (R4)
+
+━━ §1 · STATE IN ONE SCREEN ━━
+ the gravity core is closed as a theorem: the W₆-odd part of the 5PM second-self-force angle cancels block by block, potential against
+ memory, on the conifold observer's line, with λ = a₀(f₂) = 5 rational because 3 splits in Q(√−2) (SK:A56); the CM data of every
+ Eisenstein Eichler integral obey one law, √|D|·k = ∂_y(y·ℰ_f), even data Dirichlet, odd data weight-3 CM (SK:A57); the hub X₀(6) is
+ the sign group of two velocities (SK:A55); the δ fork is one bit and waits for data (SK:A58)
+ what is missing: a test of the region reading outside its source paper (P15; the radius test P1 died as frozen, SK:A56), a name for the real odd constants (P21; their
+ imaginary partners are weight-3 CM values, SK:A57 σ2.9a), the free cusp values (P22), the dissipative sector (published data, P11), the fork (data, P14)
+ since 1.1: the threefold of SK:G9, G10 is the 2SF CY3′, and at 5PM the conservative angle keeps only the geometry that avoids
+ the static point (SK:A59); the thirteen observer constants are exact and λ = a₀ comes from one parabolic matrix (SK:A60)
+
+━━ §2 · THE ORDER (open items only; kill conditions frozen) ━━
+ P15 the potential region of an independent calculation [new] · claim: the 2SF series of arXiv:2512.23654 equals, order by order to
+    (σ − 1)²², the potential(+tail) part of ancillary.m of arXiv:2601.16256 (Zenodo record 10.5281/zenodo.18340333) expanded at the static
+    point, so that the region attribution of SK:A56 (potential odd part ≠ 0, memory its negative) is checked on a second calculation
+    · H·85 · min with the data · holds: agreement of every coefficient · dead: a coefficient off · data: ancillary.m cannot be fetched
+    from this machine (zenodo.org refused, 2026-12-25); a copy in the project folder unblocks P15 and the four CHECKS entries s4, s10,
+    s11, s13 · reach: the region split of SK:A56 outside its source paper
+ P5 Lean [G6, D7] · the identity √|D|k = ∂_y(yℰ_f) as a finite Fourier computation, the gradient lemma, the lemma of PR.A57.1 as cocycle
+    algebra, the three coefficient relations of PR.A56.3, PR.A56.4 as polynomial identities; Mathlib has what they need, the L-value
+    identities stay the GAP5 of LEAN.txt · H·60 · min–h · dead: a step that needs a missing Mathlib theory
+ P6 three-variable Mahler measures [G3] · claim: a three-variable lift of the pencil P_k has measure a rational multiple of
+    L(12.3.c.a, 3)/π² or L(8.3.d.a, 3)/π² · H·35 · min (literature) + h · dead: none among the lifts of height ≤ 2 at 30 digits
+ P7 the room's weight-4 data and the tone channels [G5 = F5] · claim: the even data of the four W₁₄-fixed points, ζ_K(2) ± the genus
+    product of χ₋₇χ₈, are the χ₂-channel of the 1 : 9 : 9 channels of 14a/K (BOD.31) · H·30 · min · dead: no rational ratio of height ≤ 100
+ P8 the Fermi-line constant [E5] · claim: d m(P_k)/dk at k = 2 is a period of 36a (the DOS = period law, KEY §6d) · H·50 · min · dead: no
+    relation of height ≤ 100 at 30 digits
+ P9 a preprint of the gravity core [S5] · the hub as two velocities (SK:A55), the parity identity as a theorem and λ = a₀(f₂) = 5 as an
+    exceptional zero (SK:A56), the datum law (SK:A57), each statement with its CHECKS entry; for machine readers: exact constants,
+    runnable checks · H·60 that it stands as written · d
+ P10 the exceptional zero as a p-adic statement [N10 write-up] · claim: the factor (1 − χ(𝔭)) of SK:A57 is the trivial-zero factor of a
+    Katz p-adic L-function of the CM field (arXiv:1609.06687 §2.6, arXiv:2202.07286) · H·45 · h (literature) · dead: the interpolation
+    property puts the factor elsewhere
+ P11 watch, nothing to compute until published [D5, N9, N3; SK:A56.O1, SK:A56.O3] · the dissipative 5PM-2SF sector decides: the
+    conifold's dissipative face absent under γ-3 and −2·odd(P) under PB (H·60), the source F₋ (H·30), its constant λ₋ (base τ₁) or
+    −5(1 + 3iL′(χ₋₃, −1)/π) (base τ₃) (H·20 for either), boundary constants not rational (H·25); a 6PM K3 or Calabi–Yau sector decides
+    the region pairing at a new order (H·45)
+ P12 the 15 of I₁ᴹ [N11] · claim: 15 = 3λ, equivalent to the normalization κ = 240 (E₄'s) between I₁ᴹ(8π)⁴ε and the memory coefficient
+    16 · H·25 · h–d · needs the boundary vector of arXiv:2601.16256 (not in the files)
+ P13 the 1SF rank-two attractor at γ = 0 as the W₃ point's face [E2] · reading · H·35 · min · the threefold is the 2SF CY3′ (SK:A59), so the face is the 2SF one (P17)
+ P14 the δ fork [RC5; SK:A58] · 232.24° (room 15) against 242.42° (room 33); decided by a measurement with σ(δ) ≤ 3.4° · H·55 that
+    a measured δ lies nearer 232.24°
+ P16 CY3′ in the 5PM-2SF dissipative observables [branch register R1 P4; SK:A59.O1] · claim: the 2SF threefold CY3′ (arXiv:2401.07899
+    eq. (17)) enters the 5PM-2SF radiated energy, recoil or dissipative angle, as the 1SF threefold enters the 5PM-1SF ones · H·45 ·
+    watch · dead: a published 5PM-2SF radiated energy or recoil whose non-polylogarithmic functions are K3 periods only
+ P17 the weight-2 piece at the crossing point [branch RC21; SK:A59] · claim: the H¹(32a)(−1) of SK:G10 at γ = 0 is in CY3′, seen
+    through the rank-4 Frobenius or the Hadamard description of arXiv:2401.07899 (Π(z) = (1 + 2¹⁰z)^{−1/2}·Π_Had(z/(1 + 2¹⁰z)²)) ·
+    holds: the weight-2 piece 32a is there · dead: it is not · H·50 · h–d
+ P18 the Fricke-point defect [branch RC22; SK:A60] · claim: δ = −((N − 6)a₀ + 5Nσ_χ)/(3N) follows from the level-1 cocycle on the
+    matrices B_d of T · holds: a proof · dead: a sector where the closed form fails (beyond the 54) · H·70 · h
+ P19 a geometric reason for the anharmonic triangle [branch RC23; SK:A59] · claim: the two threefolds against the sunrise and banana
+    families under the value match γ² = t = k + 1 realize the S₃ · dead: no such map within the cited families · H·20 · h
+ P20 the log(v/2) coefficients of the 5PM-1SF radiation [branch RC24; SK:A59] · claim: the threefold and K3 parts of the odd-tail
+    coefficients contribute to the log(v/2) terms · dead: only the polylogarithmic part does · H·50 · h · data: functionExpansions.txt
+    (361 MB) and observables.m of the Zenodo record 10.5281/zenodo.14604438 (not reachable from this machine on 2026-12-25; part (e)
+    of the check b31_1sf_radiation_periods needs the second)
+ P21 the real odd constants [SK:A57 σ2.9a] · claim: λ₋, a₃, ν₆, A₆ (the α + γ̄ side, VAULT V119) are rational combinations of
+    products of two weight-2 or weight-3 periods of their CM field over powers of π (a Rankin–Selberg or Petersson-type value, the next
+    shape after single L-values and Ω⁴) · H·25 · h · dead: no relation of height ≤ 10⁴ at 100 digits with the frozen product basis
+    (to be written before the run)
+ P22 the free cusp values [SK:A57 σ2.9a] · claim: at an ε = +1 fixed point the free value ℰ_f(e) is a multiple of √|D|·L(f, 3)/π³
+    exactly when the CM cycle of e is torsion (Abel–Jacobi reading of the Eichler integral at CM points; five such points at levels 6
+    and 14, VAULT V119 part 4) · H·40 · h · holds: the five points are those where the class-group-twisted central derivative vanishes
+    · dead: a period value at a point whose twisted derivative is non-zero · data: twists by χ_D with D | N need a Rankin–Selberg
+    computation (PARI lfuntwist refuses non-coprime conductors)
+ parked (no work planned): the closed formula of the constants 22/5, 135/13, … as generalized Dedekind sums [RC14] (the constants are exact since SK:A60; a closed form along a general g stays open); a closed form of v*
+ through the AESZ34 periods [N5]; the 5PN memory term −4864/135 from ancillary.m [RC1b]; the 6PM tests [N3] until published
+
+━━ §3 · THE STACK'S OWN FRONTS (moved here verbatim on 2026-12-25 from theory/MAP.txt and theory/RETHINK.txt 1.4 §6) ━━
+from MAP:
+arithmetic (SK:A43§24–§28, ENGINE §12.7–§12.11, §6b, §10b)
+ 1 the converse of 12.7.3 is dead (SK:A43§28); its rate is the share of 2-rank 3 in Cl(Q(E[2])) (SK:A43§29); open: a
+   proof of dim Sel_str = r₂, the limit of the share; ε closed at composite N, 2p up to κ_E
+ 2 the E7 column on (5·10⁵, 10⁶]: needs the LMFDB rank-3 curves (the API answered a check page; census coverage 0.62)
+ 3 a proof of codim₂ = dim E[2]^{I₂} at ramified 2 (computed, SK:A43§28); 4-descent at the 9 rank-2 cells; form side at rank 3
+ 4 the integer winding rule (SK:A27); the undecided N8 cells; X^209-optimal curve; closed forms of t, A/B, N(7) (EN:P6)
+scribers (FR.V2, cheap and informative first)
+ 1 FR.V3 predictions with kill conditions · 2 the master level 462 count (done: a container, SK:A48) · 3 FR.F14 at γ = 3 (PROVED at function level 2026-12-24, BR.G8) · 4 UM:Seam10
+ 5 FR.F4 ledger for forks (A) and (B) · 6 FR.F7 controls on rooms (done, A45) · 7 FR.O5 fit of log r_k · 10 FR.O1 proof of N(7) = 2N(1)
+from RETHINK 1.4 §6 (item 1 is done: SKELETON A56; item 6 is P14):
+ 1 the observer as a physical quantity. Four runs on 2026-12-25 (SK:A51 to SK:A54; each block keeps its kills): the observer's
+   datum on the kinematic line is the coefficient of the conifold vanishing period, and physics is the route average (A51); every
+   K3 function of the 2SF result is r-graded, and the prescription averages two causality routings (A52); the only routing number
+   c_M sits in the W₆-trivial sector (A53); the W₆-odd part of the K3 sector vanishes identically on the arc, blockwise
+   ({O20}, {E10, O22}, {E13, O8, O23}), with no c_M and no other boundary datum (A54, four points, about 20 digits). What stands:
+   gravity fixes the odd sector by a parity identity, with no free number. Next: question, a symbolic proof of the three blocks
+   through the odd line O; question, whether the blocks are the potential and memory regions (needs region-tagged data);
+   question, whether 6PM or third self force puts a free number in front of an r-kernel. Otherwise item 1 rests here.
+ 2 the dead section (15620 lines of corpus readings killed earlier) mined for seams: a finished result waits for review in the
+   task "Mine the dead claims for seams". Cheap.
+ 3 outside mathematics on π, ln and e (new results on period identities and AI-found formulas): never searched outside the corpus
+   (NU.C17, search/). Cheap: a literature pass with a kill list.
+ 4 a proof of the codec formula by optimal embeddings of quadratic orders (SK:T15): the one PROVED item that would turn the room
+   face into a theorem. Days.
+ 5 where the pencil itself appears in physics, given that electrodynamics does not carry it at O(α⁴), O(α⁵): undecided; first
+   test, the first self-force at 4PM (the elliptic K(1 − x²)) read as the pencil at the W₆ points.
+ 6 the δ_PMNS fork 242.42° against 232.24°: a choice of field, Q(√−33) against Q(√−15), not a sign (|cos δ|² 3/14 against
+   3/8); each room's residual freedom is the branch δ ↦ δ + π of √u, already fixed by data at 3σ, and the R11 orientation fixes
+   the prime (SK:A54). Decided by a measurement with σ(δ) ≤ 3.4°; no internal route left. Parked until data move.
+ 7 the remaining observer questions: the χ₈/χ₋₈ square of double deaths at 6912; whether a GLOBAL death in a twin cell is also a
+   relation (SK:A50). Small, engine side.
+ 8 engine depth (E7 column, N8 cells, winding integer, N(7) = 2N(1)): parked unless a result would change §1.
+
+━━ §4 · CALIBRATION (estimates H·n, editable; moved verbatim from the session's theory_whole v2 §10) ━━
+ settled (PROVED or COMPUTED): the hub is the curve of the two velocities and its scribers are their signs · SK:A54 · v* as one
+ loudness squared · the fork is one bit · the K3 period and the memory source share the Atkin–Lehner classes · the CM data are
+ L′(χ_D, −1)/π times rationals (NF.30)
+ the observer of the umbrella map is the conifold's vanishing period, and "selector" means the memory–potential cancellation that fixes
+ the memory boundary integrals: H·80
+ the closure "conifold condition fixed by level-2 data at the static point through a split prime" recurs elsewhere on the hub: H·30;
+ as a mechanism on all rooms: settled (NF.25, NF.27)
+ the mechanism is an exceptional zero in the sense of p-adic L-functions: H·45 (was 40; NF.30 gives the datum it multiplies)
+ the exceptional-zero factor is (1 ∓ σ) times the base datum in all 13 rooms: settled up to the sign (NF.34, DD.9)
+ the Atkin–Lehner sign selects the genus at two-genus elliptic points (plan D4): H·50
+ λ₋ is made of Apéry's ratio at the static point: settled (NF.33); λ₋ in the weight-3 and Dirichlet field: dead (DD.14); α + γ̄ is
+ the CM period: H·40 → DEAD 2026-12-25 (P3 sharpened; the imaginary constants are weight-3 CM values) · the datum law at fixed points, even and odd: settled (NF.37, proved) · an odd datum is a three-variable Mahler
+ measure of a hub polynomial: H·35 · the cusp-form datum carries the critical L-values through the gradient: H·35 → PROVED 2026-12-25 at ε = +1, the value at ε = −1 (P4, PR.A57.4)
+ the potential-only 2SF v-series has radius √8/3 (NF.32): H·70 → DEAD as frozen 2026-12-25 (P1, non-discriminating; SK:A56)
+ the region split repeats at 6PM wherever a K3 or Calabi–Yau period meets a pseudo-threshold: H·45
+ the conservative/dissipative split is a W₆ sheet choice for the memory region (γ-3 = descent to the quotient): H·70 as a reading; the
+ dissipative-face prediction of NF.16: H·60
+ the dissipative 5PM-2SF K3 sector is sourced by F₋ (NF.28): H·30; its conifold constant is λ₋ (base at the static point) or
+ −5(1 + 3iL′(χ₋₃, −1)/π) (base at the crossing point): H·20 for either
+ the hexagon's band-edge free energy at the crossing point is more than the shared field Q(√−3) (L11): H·15
+ "memory = the ζ(3) side" beyond 5PM: H·15 (6PM memory carries π², NF.16)
+ the wall c is the hub's bridge to the room and this is why c is "the physical wall": H·40 (c is the only bridge from the seed's own hub)
+ the edge triad Q₈ at level 42 carries a physical sector: H·15
+ the four horizons as one law (three physical points, three completing regions): H·60
+ flavour dictionary survives all registered tests: H·5 (the stack's own figure)
+ the δ fork: a measured δ nearer 232.24° (room 15) than 242.42° (room 33): H·55
+ "the seed's sums are split primes that clock the phases" as a law beyond the three cases: H·10
+
+━━ §5 · STRATEGY FOR THE NEXT SESSIONS ━━
+ 1 test before building: P2 held (2026-12-25, not independent of G6); P15 is the one test of the region reading outside its source paper and waits
+   only for the data file
+ 2 name the constants: P3 named the imaginary halves (weight-3 CM) and died for the real halves λ₋, a₃, ν₆, A₆; P21 is the one
+   further shape worth a run; if it dies, the dissipative prediction carries a new transcendental, and the line stops there
+ 3 join the faces: P4 held and is a lemma (PR.A57.4); P22 asks which free cusp values are periods, the Heegner-cycle side of the
+   same face
+ 4 make the closed core usable: P9 (preprint) and P5 (Lean) turn A55–A57 into a citable, checkable object without new blocks
+ 5 wait on data: P11, P12, P14 carry registered kills and need no computation; set watches on the literature
+ 6 not now: engine depth (§3 arithmetic fronts), more digits of flavour numbers, new numerology without a map
+
+━━ §6 · LOG ━━
+ 2026-12-25 1.0 installed from the session plan v6 (VAULT V117 part 1): its DONE and DEAD items left the plan (results in SKELETON
+ A55–A58, DD entries in VAULT V116); open items P1–P14 keep the kills frozen in v6, P1 gains its data source; the open fronts of MAP
+ and RETHINK 1.4 §6 moved to §3; the calibration of theory_whole v2 moved to §4; §5 new
+ 2026-12-25 P1 run (CHECKS radius_2512): DEAD as frozen and non-discriminating, R(v²) = 1.00 in every part of the published series;
+ result in SKELETON A56, data VAULT V118 part 4; its text as frozen:
+ P1 the radius of the potential-only 2SF series [G4 = D2 = E1 = F3; SK:A56.O2] · claim: the v-expansion of the potential-only 5PM-2SF
+    angle (or radial action) of arXiv:2512.23654 has its nearest singularity at the conifold velocity v = √8/3, |c_{n+2}/c_n| → 9/8,
+    with an algebraic half-integer exponent · H·70 · min · holds: the ratio test on the published coefficients gives √8/3 within 1 %
+    · dead: a radius off √8/3 by more than 1 % · data: the ancillary file GR_potential_radial_action.m of arXiv:2512.23654 v3
+    (61479 bytes, sha256 01c87106384ee8b83df8911d7fff50e477bb7cb2f1071bdf158e52efe31a10df; public on arxiv.org; it writes the series
+    in ym1 = σ − 1, so the series is first re-expanded in v² = 1 − 1/σ²) · reach: the region split of SK:A56 seen in a second,
+    independent calculation
+ P15 new (the series against the potential part of ancillary.m)
+ 2026-12-25 1.1 the branch record of the session (version 5 of its files; VAULT V120) folded: its open items RC21–RC24 became P17–P20
+ with their frozen kills; its register R1 (sha256 8d5fb7282984ccde…, frozen 16:20): R1 P1–P3 are the claims of P11 (H·60, 30, 25),
+ R1 P4 became P16, R1 P5 is P14 (H·55); RC20 (the re-attribution) done by SK:A59 and five dated lines; RC10, RC11, RC14–RC19 done or
+ dead in the branch (SK:A59, A60); its DD.7 verdict overturned (SK:A60: the CM datum at i is −1/2 − (10G/π²)i)
+ 2026-12-25 1.2 P2, P3, P4 run (VAULT V119; frozen texts there, part 1): P2 HOLDS, m₄ = 1, −17, 23 (CHECKS gravity_engine), a restatement
+ of G6, SK:A58; P3 DEAD as sharpened for λ₋, a₃, ν₆, A₆ (100 digits, height ≤ 10⁴), the frozen 60-digit kill non-discriminating (seven
+ chance relations that fail at 110 digits), μ₋ = 960√2·L(8.3.d.a, 3)/π⁴, b₃ = 240√3·L(12.3.c.a, 3)/π⁴, B₆ = 240√6·L(g₂₄, 3)/π⁴, DD.14
+ dead for μ₋ (CHECKS p3_odd_constants); P4 HOLDS and is proved, PR.A57.4 (CHECKS p4_cusp_datum); results in SKELETON A57, A58 (σ2.9a);
+ P21, P22 new
+━━ END ━━
