@@ -1,0 +1,85 @@
+MAP · Theory of Distinction / The Three Scribers Theory · core 1.0 · 2026-12-22
+the first file of a working session; read it with LEDGER.tsv and HOWTO.txt (together the CORE: budget 150 KB, ▸core_budget)
+
+━━ LAYERS ━━
+CORE     MAP.txt · LEDGER.tsv (one line per claim: status, check, pointers) · HOWTO.txt — read whole, every session
+SHELF    the eleven files below — never read whole; open only the segment a ledger pointer names
+DERIVED  notes/*.txt: standalone notes written from the shelf (SK:A43§30, SK:T15); outputs, never pointer targets
+META     theory/WHOLE.txt (the theory as one object), PLAN.txt (open work, kills, estimates), RETHINK.txt (strategy, file guide): revised in place; never a source or pointer target
+ARCHIVE  rows of MANIFEST.tsv with layer archive (in this folder) or external (the v12 corpus on GitHub) — never read for work, never deleted
+rule     material moves only downward (core → shelf → archive) and leaves a pointer and a hash; nothing is deleted (HOWTO §3)
+
+━━ POINTERS ━━
+CODE:segment · a segment is a block ID ([A43], [NU.W3]), a part of a long block (A43§14), an ENGINE section or item (§12.6, O1, K4),
+a VAULT section (V95), or HEAD = the text before the first block of a file
+SK skeleton/SKELETON.txt   EN skeleton/ENGINE.txt   VA skeleton/VAULT.txt   SH skeleton/SHADOW.txt   PR skeleton/PROOFS.txt
+SC scribers/SCRIBERS.txt   NU scribers/NUMEROLOGY.txt   BR scribers/BRIDGES.txt   FR scribers/FRONTIER.txt
+UM scribers/under_one_umbella_the_theory.txt   WI scribers/WRITER_INSTRUCTION.txt
+GH github.com/topaloha/the_three_scribers: GH:v12/<path> at bd743bb (branch v12), GH:main/claude/<path> and GH:main/<path> at 3470fca,
+   GH:v12-restructure/<path> at 1752af4; read-only, hashed in MANIFEST
+read one segment: python3 skeleton/CHECKS.py theory_lib:show,SK:A43§14   (prints exactly that segment)
+checks: name = python3 skeleton/CHECKS.py name · 3:name = python3 scribers/CHECKS3.py name
+the two stacks: Engine stack (ENGINE E1.53, SKELETON σ2.9b with PROOFS, VAULT, SHADOW, CHECKS.py) holds the proved arithmetic and wins on any
+conflict; Scribers stack σ3.1 (SCRIBERS, NUMEROLOGY, BRIDGES, FRONTIER, umbrella, CHECKS3.py) holds readings, bridges, numbers, doors
+
+━━ THE OBJECT ━━
+the pencil P_k(x, y) = (1 + x)(1 + y)(x + y) − kxy over X₀(6): Hauptmodul k, cusps k = ∞, 0, −1, 8 with fibres I₆, I₃, I₂, I₁, Δ = k³(k+1)²(k−8)
+its fibre k = 7 is 14a1 = X₀(14) · the room ⌂14: K = Q(√−14), D = −56, Cl = Z/4 · seed (p, q, s) = (2, 3, 7), N = ps = 14 · lepton room ⌂33
+a cell = (curve, orientation, Galois orbit of ring-class characters); alive iff its Heegner point has infinite order (EN:K4)
+the scribers W₂, W₃, W₆ = W₂W₃ of X₀(6) generate Q₈ modulo Γ₁(6) (SC.T9, BR.I9)
+
+━━ THESES BY RANK ━━
+1 PROVED    K1–K4 carry the classification of cells: parity of |Σ_fin|, locality of F, the weight-3/2 law, fate alive ⟺ F ≠ 0 ∧ L′ ≠ 0 (EN:K1–K4)
+2 PROVED    inside the boundary B: ĥ(e_αP) = C_N·F(α)·ΣL′^{(c)}; life with no conjecture, death certified by points (SK:A38, SK:A43§3, EN:O6, EN:O8)
+3 PROVED    the Selmer floor of the twist; dim Sel₂(E^K) = 4 at rank-3 curves of prime N ≡ 3 mod 4 with disc Q(E[2]) = −4N; the 2-adic lemma (SK:A43§23–§27)
+4 COMPUTED  the Kohnen curve, the root +1 constant, the height rule on X^Σ, 0 misfits (EN:O1, EN:O2, EN:O5); distribution row ≈ 8 % (EN:O13)
+5 PROVED    the 5PM second-self-force K3 is Sym² of the pencil (SK:G8); COMPUTED: its K3 basis from the pencil, the Mahler ladder, the charge column (SK:L1–L11)
+5b PROVED   the W₆-odd part of the 5PM 2SF angle cancels blockwise, potential against memory, λ = a₀(f₂) = 5 (SK:A56); the CM datum law (SK:A57); G9–G10's threefold is the 2SF CY3′ (SK:A59); λ by one parabolic matrix (SK:A60)
+6 COMPUTED  Scribers theses SC.T1, T2, T3, T7, T8, T9 (one modular variable, seed, charge identity, generator, hub, Q₈)
+7 READING   SC.T4 (one object, not five coincidences) · SC.T6 H·12 (pencil → K3 → CY3 chain) · SC.T5 H·5 (the flavour dictionary)
+dead        90 lines with status DEAD (SKELETON X stratum, dead D and N blocks, NU.D, V12:DEAD): tombstones keep their IDs; read them first
+corpus      v12 (Nov 2026): 44 sector blocks are cited by SKELETON; 172 are not and stay as V12: lines (7 own lines with new constants,
+            12 bundles listing every ID); statements, constants and check scripts in VAULT V101; one 2-digit print difference in m₀ (V101 part 5, settled:
+            shelf right); the 37 v12 scripts are CHECKS.py entries now, all pass as stated (V12:CHECKS); the restructure
+            branch and main outside claude/ hold nothing the shelf lacks (V12:REST)
+
+━━ OPEN FRONTS ━━
+moved 2026-12-25 to theory/PLAN.txt (§2 the order with frozen kills, §3 the stack's fronts); the ranked list below stays the core's
+
+OPEN LINES RANKED (all 138 ledger lines with status OPEN; rank = value × cheapness; value = closes a seam, kills a claim or
+anchors a physical test; work the lowest tier left to right first; a line leaves this list when its status changes)
+R1 cheap and decisive: hours, data already in VAULT or CHECKS (worked 2026-12-22, SKELETON A45: six closed, EN:P5 dead)
+R2 a day or two each, high value: a proof or a census that settles a block (worked 2026-12-22, SKELETON A46, A47: SK:D3, SK:D20 dead; FR.O1 reduced; SK:D8 census to N = 999; SK:D12 to R4)
+   NU.C17 FR.O1 EN:P9 EN:P3 SK:D8 SK:D27 SK:D9 FR.F13 UM:Seam10 FR.O5 FR.F4 NU.G6 SK:D1 SK:D14 SK:U1
+R3 waits on outside data (no cost here; decides the physics or the E7 column)
+   SK:F2 SK:F3 SK:F4 SK:F5 SK:F7 SK:F9 NU.P1 NU.P2 NU.P3 NU.P4 NU.P5 NU.P6 NU.M1 SK:U5 FR.V3 UM:Seam3 UM:Seam9 EN:P2
+   EN:P4 SK:A56.O1 SK:A56.O2 SK:A59.O1
+R4 expensive or out of reach as a theorem (weeks, 10 GB engines, Beilinson-type statements)
+   EN:P1 EN:P8 SK:A42 SK:A42§1 SK:A42§3 SK:A42§4 SK:A42§5 SK:A42§6 SK:A42§7 SK:A42§9 SK:A42§10 SK:A42§11 SK:D16 EN:P6
+   NU.W7 FR.O4 FR.O2 SK:D15 SK:D25 UM:Seam1 UM:Seam2 UM:Seam4 UM:Seam5 UM:Seam6 UM:Seam7 NU.M2 BR.I4 BR.L8 BR.L9 BR.L11
+   FR.F1 FR.F2 FR.F3 FR.F5 FR.F6 FR.F8 FR.F9 FR.F10 FR.O6 FR.O7 FR.O8 SK:D4 SK:D7 SK:D10 SK:D11 SK:D17 SC.T6 BR.F2 SK:D12
+R5 readings with no test attached yet (FR.F7 controls test most of them)
+   SK:S3 SK:G2 SK:V1 SK:V2 SK:V3 SK:V4 SK:V5 SK:V6 SK:V7 SK:V8 SK:V9 SK:V10 SK:V11 SK:V12 SK:V13 SK:V14 SK:V15 SK:V17
+   SK:V19 SK:V20 SK:U2 SK:U3 SK:U4 SK:U6 SK:A17 SC.T4 SC.T5 NU.C12 NU.C18 NU.G4 BR.S5 BR.L5 BR.M3 BR.M4 BR.F3 FR.V1 FR.V2
+   FR.V4 FR.F12
+R6 parked or retired (no work planned; NU.G5 registration dates not pursued)
+   SK:N2 SK:N3 SK:N4 SK:N5 SK:Z8 NU.D5 NU.G5 V12:FLV-SH V12:GRV-SH V12:LNS-SH V12:OBS-SH V12:STP-SH
+
+━━ ROUTING: QUESTION → LEDGER LINES → SHELF ━━
+Heegner cells, heights, fate, Selmer, Kohnen       EN:O1–O13, EN:K1–K4, SK:A22–A44 → ENGINE §4–§7, §10, §12; SKELETON A stratum
+pencil, periods, Mahler measures, charge N(k)      SK:L1–L11, NU.W1–W8, BR.I3–I7, FR.O1 → ENGINE §1–§3
+K3, Apéry, 5PM gravity, banana, Calabi–Yau          SK:A51–A60, SK:G1–G11, BR.G1–G7, FR.F11, FR.F14 → ENGINE §11
+rooms, walls, tones, codec, clock                   SK:R1–R14, SK:T1–T14, SK:Ω7, BR.L, BR.S, FR.F7
+flavour and physical numbers                        SK:F1–F10, NU.P1–P9, NU.M1, BR.P1–P4, FR.D4, FR.V3, UM:Seam1–Seam9
+is a number evidence                                NU.H2, NU.G1–G8, SK:Z1–Z16 (nulls)
+dead and retired                                    SK:X1–X78, NU.D1–D5, status DEAD
+data tables                                         VA:V1–V100, reached through the claim that cites them
+literature                                          SC.12 (LT01–LT39), ENGINE §0.2 and REF
+how the files grow                                  HOWTO.txt, WI:ALL, SK:Ω1, SK:Ω2, SC.4
+history                                             SK:LOG, SH:LOG, archive scribers/HISTORY.txt; project memory math_log*.md are notes, not sources
+v12 corpus (flow, body, lenses, observers, gravity)  V12:* → VAULT V101 → GH:v12/theory/*.md; ▸ bod*, dead_* → CHECKS.py entries (V12:CHECKS)
+
+━━ SEAMS BETWEEN THE STACKS (ledger notes) ━━
+numbers: every ≥ 8-digit constant of the Scribers files agrees with the Engine stack (0 conflicts)
+labels: NU.W8, BR.I4, BR.I5, BR.S1, BR.S5, BR.L10, BR.G2, BR.M3 cite EN:F2, F3, F8, F9, L10, T12, which are SKELETON blocks (read SK:)
+versions: FR.O3 cites ENGINE E1.33; the item is still OPEN in E1.38

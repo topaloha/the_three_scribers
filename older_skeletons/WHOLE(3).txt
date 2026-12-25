@@ -1,0 +1,276 @@
+WHOLE · The Three Scribers Theory · the compact whole, with its loops · 3.5 · 2026-12-25
+what this file is: the theory written as one closed object in a few screens, one line per statement, each with a status word and a
+pointer to the shelf; layer meta (theory/MAP.txt): a view, never a source and never a pointer target; the shelf wins on any
+difference; revised in place (a new version replaces sections, bumps line 1 and adds one line to §12); companions: theory/PLAN.txt
+(what is tried next, with kill conditions and estimates), theory/RETHINK.txt (how the work moves, strategy, the file guide)
+one sentence: gravity reads the pencil up to quadratic twist (Sym²), the observer reads the twist, and the room reads the units of
+the fibre's field; the three scribers move between these readings, and on the kinematic line they are the signs of the two velocities
+pointers: SK: SKELETON σ2.8z, EN: ENGINE E1.52, PR: PROOFS, VA: VAULT, BR:/NU:/FR:/SC: the Scribers files, STP./OBS./GRV./BOD. the v12
+domain files (V12: lines of the ledger), KEY = GH:main/claude/KEY.md, MAP = theory/MAP.txt; NF.n and DD.n are the entries of the
+session record of 2026-12-25 (VAULT V115, V116), folded into SKELETON A55 (NF.1–NF.4, NF.11, NF.22–NF.24; DD.1, DD.3, DD.4, DD.6),
+A56 (NF.5–NF.8, NF.10, NF.13–NF.18, NF.28, NF.29, NF.32, NF.33; DD.5, DD.8), A57 (NF.19, NF.25–NF.27, NF.30, NF.31, NF.34–NF.37;
+DD.7, DD.9–DD.14) and A58 (NF.9, NF.12, NF.20, NF.21; DD.2); ▸sN = the CHECKS entry sN_… (the session's script Sn)
+status words: PROVED · COMPUTED · CITED · READING · OPEN · DEAD; open statements carry strength words (expected, conjecture,
+undecided, question); estimates H·n live in theory/PLAN.txt §4, not here
+history: v1 and v2 of 2026-12-25 (the session's theory_whole, VAULT V117 part 2); 3.0 is v2 with pointers to the shelf, the arithmetic
+face and the dead list of RETHINK 1.4 §1–§3 merged in (§1b, §10, §11), and the calibration moved to PLAN
+
+━━ §0 · THE CLOSED CHAIN OF THE GRAVITY CORE ━━
+ 1 the conservative angle is time-reversal even (v ↦ −v is W₂) and the memory region must carry a conifold-odd part to cancel the
+   potential's divergence at γ = 3: the memory source is the unique Eisenstein eigenform with W₂ = +, W₆ = −, E* = E(+,−) ·
+   CITED parities + PROVED uniqueness (NF.29)
+ 2 E* = f₂ − 9f₂(3τ), f₂ = E₄ + 4E₄(2τ): the 3-stabilized level-2 series; the static point and its triple are one level-2 point, and
+   3 = (1 + √−2)(1 − √−2) returns it to itself; the CM datum cancels (an exceptional zero) · PROVED (NF.18, NF.27)
+ 3 hence λ = a₀(f₂) = 5 exactly; with the potential's √2π² (whose √2 is the static point's) the O20 block cancels, the other two
+   blocks follow algebraically: SK:A54 is a theorem; the memory boundary constants fixed by the γ = 3 condition are rational ·
+   PROVED (NF.10, NF.13, NF.14, NF.18), READING for the paper's constants (NF.24)
+ 4 the routing of the memory region is one sign: γ-3 makes the conservative angle single-valued at the conifold, PB leaves twice the
+   potential's odd part, to be carried by the dissipative angle (expected) · PROVED from NF.5 + CITED (NF.16)
+ 5 the mechanism of 2 is general: every composite reflective room has its rational observer constant (13 cases); the static point
+   climbs to 66, the roof 42 belongs to the conifold and the W₃ point · COMPUTED (NF.25, NF.26), PROVED as a lemma (NF.27)
+ 6 the mirror: the time-odd half of Apéry's source, F₋ = f₃ − 4f₃(2τ) = 5(F₄ − F₄|W₂), meets 2 inert in Q(√−3): no exceptional zero
+   · PROVED arithmetic (NF.28, NF.29)
+ 7 what the exceptional zero leaves elsewhere: every non-zero CM datum of the family is r·L′(χ_D, −1)/π for the base point's
+   discriminant (r = 5, 25, −5, −10, 5/6); the zero at (E*, τ₁) is the factor (1 + s₃) in front of L′(χ₋₈, −1) · COMPUTED (NF.30)
+ 8 the dissipative candidate needs a number the conservative sector never meets: based at the static point its observer constant is
+   λ₋ = 2.1332955353569331677…, outside Q + Q·ζ(3)/π³ + Q·L(χ_D, 2)/π² at small height; based at the crossing point,
+   −5(1 + 3iL′(χ₋₃, −1)/π) · COMPUTED (NF.31, DD.7), conjecture for either
+ 9 why: λ₋ = 25/6 − (5√2/2)ζ(3)/π³ + Re[(5√2/2)h(τ₁) − (5i/6)τ₁h″(τ₁)]/π³ with h = B/A, Apéry's ratio at the static point z = 1;
+   the time-even combination cancels these values (λ = 5), the time-odd one is made of them · PROVED reduction (NF.33)
+ 10 the exceptional zero is an Euler factor: the non-rational partner carries exactly ±2 × the base datum in all 13 rooms, and the
+   base datum at the Fricke point of each level is 5u_D (four cases) · PROVED + COMPUTED (NF.34), READING for the Fricke law
+ 11 the datum is one identity: √|D_e|·k(f, e) = ∂_y[y·ℰ_f](e) with ℰ_f = Σ_d ε(d)E(dτ, 2)/(3ζ(4)), the weight-0 Eisenstein series at
+   s = 2 with the form's signs; at the centre of a rotation under which f is even, ∇ℰ_f = 0 and the datum is the Kronecker (Epstein)
+   value Σ_d ε(d)E(de, 2)/(3ζ(4)): the Fricke law, the genus rule and the orbit law are its cases, their 5 and stabilizer factor the
+   normalization of u_A; under an odd involution ℰ_f(e) = 0 and the datum is y∂_yℰ_f(e), a weight-2 Eisenstein–Kronecker value, an
+   integer times L(θ, 3)/π⁴ for the CM newform θ of weight 3 of the point's field (−105L(7.3.b.a, 3)/π⁴ at the room's W₇-fixed point,
+   −320L(8.3.d.a, 3)/π⁴ at the static point, 360L(12.3.c.a, 3)/π⁴ at the crossing type) · PROVED identity and law + COMPUTED values
+   (NF.37; NF.34–NF.36 are cases; DD.12)
+
+━━ §1 · THE OBJECT IN ONE SCREEN ━━
+ the pencil P_k(x, y) = (1 + x)(1 + y)(x + y) − kxy over X₀(6) = X₁(6), Hauptmodul k(τ) = 8η(2τ)⁹η(3τ)³/(η(τ)⁹η(6τ)³);
+ Δ = k³(k + 1)²(k − 8); fibres I₆, I₃, I₂, I₁ at k = ∞, 0, −1, 8; monodromy Γ₁(6) · CORPUS (MAP, SC.2, BOD.56)
+ on the torus the pencil is the honeycomb lattice: P_k/(xy) = |1 + x + y|² − (k + 1), k = E² − μ² − 1, gapless iff −1 ≤ k ≤ 8;
+ m(P₋₁), m(P₀), m(P₈) = 2, 0, 5 × L′(χ₋₃, −1), m(P₇) = 6L′(14a1, 0) · CORPUS (KEY §5, §6e–6f; BOD.57–58; LEAN LN8); at the
+ crossing point's two parameters m(P₂) = ½L′(36a, 0), m(P₋₄) = 2L′(36a, 0) · COMPUTED (NF.35)
+ the three scribers W₂: k ↦ −8/k, W₃: k ↦ (8 − k)/(k + 1), W₆: k ↦ 8(k + 1)/(k − 8) pair the four cusps; modulo Γ₁(6) they generate
+ Q₈ (spin ½ on odd weight, V₄ on even weight); their units span B₂,∞ = (−1, −1)_Q · COMPUTED (BR.I9)
+ the fibre k = 7 is 14a1 = X₀(14); K = Q(√−14), Cl = Z/4; the room ⌂14: right-angled pentagon with one ideal vertex, area π,
+ sinh²(a, b, c) = (7, 1, 7/2), walls b = log(1 + √2), 2c = log(8 + 3√7), 2a = log(15 + 4√14) · COMPUTED (ROOM14, SK:R)
+ the seed (p, q, s) = (2, 3, 7): q = p + 1, q² = p + s, N = ps = 14 · the hub writes it: cusp cross-ratio −8 and 9 (3² − 2³ = 1),
+ harmonic point k = 1 at distance 7 from the I₁ cusp · COMPUTED (SC.11, T8)
+ the arithmetic engine: cells (curve, orientation, Galois orbit of ring-class characters) alive iff the Heegner point has infinite
+ order; the classification K1–K4 · PROVED (EN:K1–K4, MAP rank 1–3)
+
+━━ §1b · THE ARITHMETIC FACE (the engine and the observer of a fibre) ━━ (from RETHINK 1.4 §1.3, §2)
+ cells (curve, orientation, Galois orbit of ring-class characters), alive iff the Heegner point has infinite order; K1–K4: parity of
+ |Σ_fin|, locality of F, the weight-3/2 law, fate alive ⟺ F ≠ 0 ∧ L′ ≠ 0 · PROVED (EN:K1–K4)
+ inside the boundary B: ĥ(e_αP) = C_N·F(α)·ΣL′^{(c)}; life with no conjecture, death certified by points · PROVED (SK:A38, SK:A43§3,
+ EN:O6, EN:O8); the Selmer floor of the twist and the 2-adic lemma · PROVED (SK:A43§23–§27)
+ the observer of a fibre is the Fricke point P = φ(i/√N) of its optimal curve; Sym² forgets the quadratic twist, the observer tells
+ twins apart; the observer of one twin is a fixed Gauss-sum combination of points of the other (the twin law), for every primitive
+ quadratic χ with m² | N · PROVED (SK:A27), COMPUTED at m = 3, 4, 5, 7, 8, 11, 13 (SK:A49, SK:A50)
+ it dies at root −1 by a relation (a twin's layer cancels; every LOCAL death has a twin cell) or by a zero (every surviving character
+ of L(E/K ⊗ χ) vanishes to order ≥ 3) · COMPUTED (SK:A29, SK:A50)
+ on the kinematic line the observer's datum is the coefficient of the conifold vanishing period O = (π²/3)A(1 + 6τ²); the two
+ continuations of the 2SF period past γ = 3 are the two members of a W₆ pair, the physical solution their average, the difference
+ 2i√2·u·O · PROVED (SK:A51); gravity = the W₆-even part, the observer = the W₆-odd part, A|₂W₆ = −A · PROVED (SK:A49, PR.A49.2)
+ the walls of ⌂14 are the regulators of Q(√2), Q(√7), Q(√14) · PROVED (SK:R14); the codec: every wall, loop and corner of the
+ twisted trace formula is a class number times a unit · COMPUTED (SK:T15; proof OPEN)
+ CITED: Mellit (m(P₇) = 6L′(14a1, 0)); Gross–Zagier and Yuan–Zhang–Zhang for the heights; Beukers for the Apéry period
+
+━━ §2 · THE HUB IS THE CURVE OF TWO VELOCITIES ━━ (NF.1, ▸s1)
+ Q(X₀(6)) = Q(γ², v, w) with v = √(1 − 1/γ²) and w = √(1 − 9/γ²), both rational in k; X₀(6) ≅ the conic w² = 9v² − 8
+ W₂ = (−v, w) · W₆ = (v, −w) · W₃ = (−v, −w): the Atkin–Lehner group is the group of signs of the two velocities · PROVED
+ fixed points: the static point v = 0 (γ = 1, CM −8) · the conifold w = 0 (γ = 3, v = √8/3, CM −24) · the W₃ point at infinity of the
+ conic (γ = 0, the crossing-symmetric point s = u, k = 2, −4, CM −3, −12) · the cusp γ = ∞ · PROVED (NF.1, NF.23 with DD.6)
+ adjoining γ itself gives the 2SF letter curve r² = −1 + 34x² − x⁴ (48a3): the letter is the hub plus the sign of the energy; crossing
+ γ ↦ −γ is the letter curve's deck move, not a scriber · PROVED (NF.1, DD.6)
+ A(τ) = (η(2τ)η(3τ))⁷/(η(τ)η(6τ))⁵, the K3's weight-2 form: A|W₆ = −A, A|W₂ = −zA, A|W₃ = +zA; A is the average of the two W₆-odd
+ weight-2 Eisenstein eigenforms, z their normalized difference · COMPUTED (NF.1, NF.24)
+
+━━ §3 · THE SCRIBERS' TRIANGLE AND THE WALL c ━━ (NF.4, ▸s3)
+ the three cone points of X₀(6)⁺ form a right triangle with the right angle at the static point: legs X₃ = ½ log(2 + √3)
+ (static–W₃) and X₆ = ½ log(5 + 2√6) (static–conifold), hypotenuse c = ½ log(8 + 3√7) (W₃–conifold), cosh c = cosh X₃ cosh X₆;
+ sinh X₃ sinh X₆ = 1: the cone points and the cusp bound an ideal Lambert cell (area π/2) whose finite sides are the codec's level-6
+ walls X₃ and X₆; ⌂14 is two such cells (SK:R4) · COMPUTED
+ seed form: cosh²(diagonal of the level-6 cell) = (p + 1)²/p, cosh²c = 1 + s/p = q²/p: equal exactly under q = p + 1, q² = p + s ·
+ PROVED; special to the seed: over q = p + 1, p = 3 … 6 the hub's shortest W_p-line is never the room's wall · COMPUTED (S3 vii)
+ each side is half the shortest line of the complementary scriber coset; the W₂ coset forces trace √2·m with m ≡ 0 (mod 3), so its
+ shortest line has m = q = 3 and field Q(√(q² − p)) = Q(√s) · PROVED
+ of the walls of ⌂14 only c is a W₂-line of the hub and of the roof 42; the three walls b, c, a are the shortest W₂ lines of the
+ levels 2, 6, 10 (three cross bridges in all: 6 → ⌂14, 10 → ⌂14, 30 → ⌂34, all through W₂) · COMPUTED (NF.4 addendum, NF.22, DD.4)
+ the corpus also has c on the hub as a value: z(k = 1) = −7/2 = −sinh²c (BR.I8) · COMPUTED
+
+━━ §4 · SPIN, THE SEED TRIANGLE AND THE ROOF 42 ━━ (BR.I9, NF.3, ▸s2)
+ at level 42 = pqs, on forms with quadratic character, the Fricke involutions of the three edges of the seed triangle, W₆ (pq),
+ W₁₄ (ps), W₂₁ (qs), form Q₈ for both odd characters χ₋₃ and χ₋₇ and commute for the even ones; the hub triad {W₂, W₃, W₆} is
+ Q₈ only for χ₋₃; the full group ⟨W₂, W₃, W₇⟩ is Q₈ × Z/2 for each odd character · COMPUTED (exact)
+ Sym² of the spin-½ representation of Q₈ is the sum of its three non-trivial characters: even weight (gravity) sees V₄ · PROVED
+ the hub 6, the edges 14 and 21, the roof 42 and the lepton room 33 have genus-zero full Atkin–Lehner quotients (Monster classes 6A,
+ 14A, 21A, 42A, 33A; CITED from memory), the master level 462 = 14·33 has genus 3 · COMPUTED (NF.11, ▸s8)
+
+━━ §5 · THE GRAVITY FACE ━━
+ 5.1 the 5PM second-self-force K3 is Sym² of the pencil: Apéry's operator in z = x², γ = (x + 1/x)/2, z = (k − 8)/(k(k + 1)) ·
+     PROVED (SK:G8, PR.G8); its K3 words are modular data at the static point τ₁ = (2 + √−2)/6: ϖ, I[ρ] through A(τ), I[ω], I[ρ, ω],
+     I[ρ, ρ, ω] through the Eichler integral of E* · COMPUTED (SK:G8 [σ2.7q])
+ 5.2 the K3 period space is R^{2,1} (the discriminant of the binary form); the period vector is null; the W₆-even plane {τ, 1 − 6τ²}
+     is space-like, the W₆-odd line O ∝ 1 + 6τ² is time-like and is the form of the conifold observer; W₆ is the Picard–Lefschetz
+     reflection in the vanishing period O; W₂ also reverses time (static observer), W₃ is a rotation · PROVED (NF.2, ▸s1)
+ 5.3 the conservative 2SF angle has no component on O, blockwise (SK:A54); equivalent to the absence of half-integer powers of 9 − γ²
+     (analyticity at v = √8/3) · PROVED (NF.6)
+ 5.4 how the zero is made · in each block {O20}, {E10, O22}, {E13, O8, O23} the potential(+tail) odd part is non-zero and cancels the
+     memory odd part (Zenodo region tags; NF.5, ▸s4); {O20}: potential ϖ·I[g] on the static form, memory on 5(1 + 6τ²), cancel iff
+     λ = 5 (NF.10); the other blocks: three algebraic identities of the coefficients (NF.13, NF.14); λ = a₀(f₂) = 5 and μ = 95/3 by
+     level-2 cocycle algebra (NF.18); SK:A54 IS A THEOREM · PROVED; side view: ζ(3) enters twice and cancels (NF.15, COMPUTED)
+ 5.5 the memory constant c_M multiplies only 1, log x, log²x/2 (W₆-trivial), so the conifold cannot see it; the 5 of I₂ᴹ is not λ ·
+     COMPUTED (SK:A53, DD.5)
+ 5.6 the chart: the 2SF K3 is singular at the cusp and the conifold; the 2SF threefold CY3′ (called first-self-force in SK:G9,
+     G10 until SK:A59) at the cusp, the static point (maximal unipotent) and the W₃ point (an orbifold point; the level-32 weight-4
+     form, the piece H¹(32a)(−1) open); the 1SF threefold of the radiation, (θ − 1)⁴ − x⁴(θ + 1)⁴, is maximal unipotent at the cusp
+     with one conifold fibre x⁴ = 1 through the static and W₃ points, where it reads 8.4.a.a · COMPUTED (NF.7, ▸s5; SK:G9, G10, A59)
+ 5.7 the three physical special points and their completing regions: cusp — radiation reaction (CITED arXiv:2010.01641,
+     arXiv:2104.03256) · static point — tail (ε-poles → log v; CITED arXiv:2601.16256) · conifold — memory (5.4) · COMPUTED and CITED
+     (NF.7)
+ 5.8 the Sym³ tower breaks at rank 4; the CY3′ period of SK:G10 and the 1SF period are two Hadamard squares of the Legendre family; the banana chain: sunrise = pencil
+     at p² = (k + 1)m², three-loop banana = Sym² over w² = k + 1, four-loop = AESZ34 (leaves the variable) · PROVED and COMPUTED
+     (SK:G10, G11)
+ 5.9 the selector is one sign: the routing e_M = ±1 of the memory region (γ-3 against PB; CITED arXiv:2604.09545) makes the
+     conservative W₆-odd part (1 − e_M)·odd(P); at 5PN the memory region is rational, at 6PM it carries π² mirroring the tail;
+     analyticity at the conifold and π²-purity select opposite routings · PROVED from NF.5 + CITED (NF.16); the impulse adds nothing
+     independent (NF.17)
+ 5.10 the constants of the memory family: the four eigenforms E(s₂, s₃) based at the three scriber points; even pairs: CM data
+     (5/π)·{L′(χ₋₈, −1) (τ₁, E(+,+)), 5L′(χ₋₃, −1) (τ₃, E(+,+)), −L′(χ₋₃, −1) (τ₃, F₋), −2L′(χ₋₃, −1) (τ₆, E(−,−)), L′(χ₋₂₄, −1)/6
+     (τ₆, E(+,+))}, zero only for (E*, τ₁); at the conifold the W₂ sign selects the genus of D = −24 · COMPUTED (NF.19, NF.30, ▸s25);
+     odd pairs: two new real constants per base point, the observer line and the static form 6τ² − 4τ + 1 carrying the periods;
+     none in Q + Q·ζ(3)/π³ + Q·L(χ_D, 2)/π² at small height · COMPUTED (NF.31, DD.7, ▸s26)
+     the split is that of §0 item 11: even pairs are E(e, 2) (Dirichlet, the field of two-variable Mahler measures), odd T-data are
+     ∂_yE (weight-3 CM L-values at s = 3, the field of three-variable Mahler measures); the W₆-period constants λ₋, μ₋ lie outside both
+     and carry the Taylor component α + γ̄ that no Eisenstein–Kronecker value of weight 0 or 2 reads · PROVED + COMPUTED (NF.37, DD.14)
+     since σ2.9a: the imaginary constants are weight-3 CM values, μ₋ = 960√2·L(8.3.d.a, 3)/π⁴, b₃ = 240√3·L(12.3.c.a, 3)/π⁴,
+     B₆ = 240√6·L(g₂₄, 3)/π⁴ (g₂₄ = 24.3.h.b, SK:A57 σ2.9c); the real ones λ₋, a₃, ν₆, A₆ carry no Chowla–Selberg period; the cusp-form side: at an Atkin–Lehner fixed
+     point ε = +1 fixes the gradient of ℰ_f and ε = −1 its value, each r·√|D|·L(f, 3)/π³ · PROVED + COMPUTED (SK:A57 σ2.9a, PR.A57.4)
+ 5.11 an independent check of the region reading: the potential-only 2SF calculation of arXiv:2512.23654 keeps a K3-type sum, and its
+     velocity series stops near v ≈ 0.8–0.94, where the conifold branch v = √8/3 sits; a ratio test on its 22 orders sees only v = 1, so the convergence limit is not shown to be the conifold (the frozen radius kill fired, non-discriminating: the branch enters as (9 − γ²)^{15/2}; SK:A56) · CITED +
+     READING (NF.32); since σ2.9c the same series against the potential+tail part of arXiv:2601.16256: every π² coefficient equal to
+     26PN, the tail adds π²-free rationals (93536/4725 at v⁰) and −64 × the pole series times log(2v) · COMPUTED exact (SK:A56 σ2.9c)
+     since σ2.9d: the pole is the v-odd 4PM radiated energy, 8√(σ² − 1)P_n = (E·E_rad⁽⁴⁾)_odd at 1SF and 2SF, and the static log is −64·P_n·log v at
+     both orders; the tail's rational part is no rational multiple of the 4PM radiated energy · COMPUTED (SK:A56 σ2.9d)
+     since σ2.9e: nor the pole times one logarithmic kernel (log γ, log((1 + γ)/2), arccosh γ/√(γ² − 1)) · COMPUTED (SK:A56 σ2.9e)
+ 5.12 the 5PM selection: a period geometry reaches the conservative 5PM angle iff its singular set avoids the static point; the
+     two 2SF geometries partition the four special points (K3′: cusp, conifold; CY3′: cusp, static point, W₃ point); the threefolds'
+     extra involutions generate S₃ on the γ²-line, permuting cusp, static and W₃ points, the conifold at cross-ratio −8 · CITED,
+     COMPUTED, PROVED algebra (SK:A59)
+ 5.13 λ = a₀(f₂) because one parabolic matrix g = [[1, 0], [2, 1]] carries i/√2 to the static point; the thirteen observer constants
+     are exact, each a property of its base point; the CM datum of E₄ at i is −1/2 − (10G/π²)i · PROVED, COMPUTED (SK:A60)
+
+━━ §6 · THE BLACK-HOLE FACE ━━
+ 6.1 AESZ34 at φ = −1/7 (p² = −7) is a rank-two attractor whose zeta function splits off 14a1 and 14.4.a.a; its thresholds
+     1 − φ, 1 − 9φ, 1 − 25φ = 8/7, 16/7, 32/7 are the first three Ramanujan–Nagell solutions x² + 7 = 2ⁿ · CITED and COMPUTED (GRV.18)
+ 6.2 the gravity order (level-7 Eichler order of B₂,∞) carries 14a1 and 14.4.a.a as the class-exchange-odd tones; cell law
+     |D|^{k−1/2}L(f, k)L(f ⊗ χ_D, k) = (8π²)^k/((k − 1)!)²·‖f‖²·⟨v, c_D⟩²/(⟨v, v⟩u_D²) at weights 2 to 8 · COMPUTED (SK:G5–G7)
+ 6.3 the attractor modulus is one loudness squared: v* = 7L(f, 2)/(πL(f, 1)) = (50/(3√3))·L(f, 2)/L(f ⊗ χ₋₃, 2)
+     = (25/384)·L(f, 2)²/(π⁴(f, f)) for f = 14.4.a.a; the two loudnesses multiply to the D = −3 Brandt square (m = 3) · COMPUTED
+     (NF.9, ▸s6); quaternionic data alone cannot fix v* · DEAD as a strict claim (DD.2)
+
+━━ §7 · THE FLAVOUR FACE (thin, killable) ━━
+ at k = 1 (z = −7/2, the Euclidean band) and the W₆ points (γ = 3, the physical band) one function family reads eight of twelve
+ flavour contents (Koide phase 2/9, θ₁₂, θ₁₃, 14 = 4|z|, γ_CKM = arctan√(7/2), R4, a mass ratio, 2β), eleven with the corpus closures;
+ δ_PMNS needs the room 33 (11 = ps − q); nine of the twelve rows lie inside 1σ (SK:A48 K2) · COMPUTED (BR.I8, NU.P, NU.G8) · registered predictions with kill conditions: FR.V3 (hash
+ 12f58839…) · READING for the mechanism; the six assignments of functions to observables are relocated, not derived (FR.F4)
+ the four faces of SK:O1 sort the fields: the flavour face B_{7,∞} contains Q(√−14) and Q(√−15) but not Q(√−33) or Q(√−5); the rule
+ "a flavour datum is read in the flavour face" decides both forks (quark room 14, δ room 15 at 232.24°) and conflicts with ⌂33 as the
+ lepton room · COMPUTED table, READING rule (NF.12, ▸s9)
+ the conflict is one bit: the stack keeps ⌂33 because 3 + 11 = 14 = ps, and p′ + s′ ≡ 0 mod 7 is exactly what makes 7 split in Q(√−33)
+ and hides the room from the face ramified at 7; no measured row needs ⌂33; σ(δ) ≤ 3.4° decides · PROVED arithmetic, COMPUTED rows
+ (NF.20, ▸s16); the "clock" form of γ and δ is automatic for any rational tan² (NF.21 addendum)
+
+━━ §8 · THE LOOPS (identifications that close; each edge has a pointer) ━━
+ L1 hub ⇄ room, two independent routes: z(k = 1) = −sinh²c (BR.I8) · d(W₃ point, conifold) = c (NF.4); the seed relations make them
+    agree (§3); ⌂14's walls are the shortest W₂ lines of the levels 2, 6, 10 (NF.22)
+ L2 the seed loop: cusps of X₀(6) write 2, 3 (SC.11) → the W₂ coset forces m = q → Q(√(q² − p)) = Q(√s) (NF.4) → the 7-wall c → the
+    fibre k = 7 = 14a1 at conductor ps (MAP) → the room ⌂14 whose wall it is
+ L3 spin to gravity: Q₈ on odd weight (BR.I9) → Sym² = the three characters (S1) → K3 periods R^{2,1} (NF.2) → the conifold observer is
+    the time axis (OBS.18, NF.2) → the conservative angle is space-like (SK:A54, NF.6)
+ L4 the observer loop: §0 items 1–4 (NF.29 → NF.18 → NF.10 → NF.2 → NF.5 → NF.16); the potential's period A and the memory source are
+    written by the same Atkin–Lehner classes (NF.24)
+ L5 the black-hole loop: pencil → sunrise (SK:G11) → K3 = Sym² (SK:G8) → four-loop banana AESZ34 → attractor at p² = −7 with
+    Ramanujan–Nagell thresholds (GRV.18) → 14a1 ⊕ 14.4.a.a → the gravity order's cell law (SK:G6) → v* = loudness² (NF.9) → 14a1 = the
+    fibre k = 7 of the pencil
+ L6 regions ⇄ scribers: cusp ↔ radiation reaction, W₂ (static) ↔ tail and radiated energy, W₆ (conifold) ↔ memory, W₃ ↔ the CY3′
+    attractor off the physical line (NF.7); kinematically W₂ = v ↦ −v, W₆ = the K3 sheet, W₃ their product; the W₃ point is the
+    crossing point s = u (NF.23 with DD.6)
+ L7 the roof: hub (6), quark room (14), third edge (21) as i, j, k of one Q₈ on spin ½ at level 42 (NF.3); the only wall common to the
+    hub and the roof is c (NF.4 addendum); the roof is reached from the conifold and the W₃ point by 7, not from the static point (NF.26)
+ L8 three sums, three split primes: q = p + 1 makes 3 split in Q(√−2) (the 3-isogeny of the static point, λ = 5, operative, NF.18);
+    q² = p + s makes 3 split in Q(√−14); ps = p′ + s′ makes 7 split in Q(√−33) and hides the room from the flavour face (NF.20); only
+    the sums carry content (NF.21 addendum)
+ L9 time reversal splits Apéry's source: θ³(B/A) = −(3/40)E* + F₋/10; E* (time-even) is the conservative memory source, F₋ (time-odd)
+    the dissipative candidate; 3 split in Q(√−2) makes λ rational, 2 inert in Q(√−3) gives F₋ no exceptional zero (NF.28, NF.29); the
+    numbers on the two sides: λ = 5 against λ₋ = 2.13329553535693316770617… at the static point (NF.31)
+ L10 the exceptional zero and its complement: (1 − χ(𝔭₃)) = 0 at the static point gives every composite reflective room its rational
+    constant (NF.18, NF.25, NF.27); where the point is not returned to itself the datum is L′(χ_D, −1)/π times a rational, the weight-4
+    Kronecker-limit number of the point's field (NF.30)
+ L11 gravity ⇄ hexagon: the crossing point's datum is the honeycomb pencil's band-edge free energy, k(F₋, τ₃) = −m(P₈)/π, and the
+    charge doublet's κ is m(P₈)/(2π): the pencil whose Sym² is the 2SF K3 carries, at its cusp k = 8, the number that the memory family
+    carries at γ = 0 (NF.30; m(P₈) CORPUS BOD.58) · COMPUTED identity, READING beyond the shared field Q(√−3)
+ the recurring mechanism (READING): at each special point a local description fails and a complementary sector completes it exactly
+ (the potential region by tail, memory, radiation reaction; the K3 periods by the Eichler integral; a W₆ pair by the route average);
+ what survives is a residue fixed by consistency with no free number (c_M aside, which sits in the W₆-trivial sector)
+
+━━ §9 · WHAT IS OPEN, IN ORDER ━━ (theory/PLAN.txt holds the order, the kill conditions and the estimates)
+ 1 done 2026-12-25 (σ2.9c): the series of arXiv:2512.23654 against the potential(+tail) part, PLAN P15 dead as frozen, the tail
+   split computed (5.11); the static logarithm of the 5PM-1SF radiation needs the threefold terms, PLAN P20 holds (SK:A59 σ2.9c)
+ 2 the real odd constants λ₋, a₃, ν₆, A₆ as products of two periods (PLAN P21) · question; P21 and P26 dead as frozen (genus-split
+   Epstein values, CM periods, weight-3 values, logarithms of units; SK:A57 σ2.9e): the real halves are unnamed
+ 3 the free cusp values that are period multiples as torsion CM cycles (PLAN P22) · expected
+ 4 the odd data as three-variable Mahler measures (PLAN P6); the
+   room's weight-4 channels against BOD.31 (PLAN P7) · question
+ 5 the dissipative face (NF.8, NF.16, NF.28, NF.31): absent under γ-3, −2·odd(P) under PB, sourced by F₋ with λ₋ or
+   −5(1 + 3iL′(χ₋₃, −1)/π); waits for the dissipative 2SF publication; a 6PM K3 or Calabi–Yau sector decides the region pairing at a
+   new order (PLAN P11) · expected, conjecture
+ 6 the exceptional zero as a statement on Katz p-adic L-functions (PLAN P10); Lean for the exact parts (PLAN P5) · undecided
+ 7 the δ fork (data, σ(δ) ≤ 3.4°; PLAN P14); the flavour embedding rule (READING)
+ 9 the CY3′ dissipative prediction (PLAN P16), the weight-2 piece at the crossing point (P17), the derivation of δ (P18), a reason
+   for the anharmonic triangle (P19), the log(v/2) origin in the 1SF radiation (P20) · expected, question
+ 8 the stack's own fronts (PLAN §3): the rank-3 converse, the E7 column, the integer winding rule, N(7) = 2N(1) by the Lambert form
+
+━━ §10 · WHAT IS DEAD (the tombstones that changed the shape) ━━ (RETHINK 1.4 §3 and the session's DD entries)
+ the root −1 half of the observer law as stated (184 deaths below 50000; SK:A24) · the fate as a function of the gravity point z
+ (120 of 269 W₆ pairs; SK:A49) · the deaths on X₀(6) (4 of 184; SK:A49) · the four 8 ∥ N deaths as local (all GLOBAL; SK:A50)
+ · 462 as one object and gravity ownership as evidence for 210 (SK:A48) · 5 as a seed number (SK:A48) · the W₂-orbit assignment
+ rule (SK:A48) · the three walls as special rapidities (BR.G8) · the three-wall reading of c, c₃₃ (BR.G8) · the χ₋₃ sign of the
+ δ-clock prime as evidence for room 33 (SK:A50 K3) · the double copy reading of the K3 (SK:A50 K4) · the observer as the arrow of
+ time (SK:A53) · the δ fork as the observer's free odd sign, and the free CP sign as the W₆ conjugation (SK:A54 D1, D2) · an odd
+ period table at the kinematic CM points, and the fate of a W₆ member as the sign of the odd period (4 of 9; SK:A51 K4, K5)
+ · numerology without a mechanism (NU.G7, NU.G8: 0 of 1564 relations beyond chance) · the converse of 12.7.3 (SK:A43§28)
+ · of 2026-12-25: the canonical-generator triangle as half of X₀(6)⁺ (DD.1) · v* as a ratio of quaternionic CM sums (DD.2) · O as
+ the archived ψ₄ (DD.3) · c as the only hub–room bridge (DD.4) · the 5 of I₂ᴹ as λ (DD.5) · W₃ as the crossing γ ↦ −γ (DD.6) · the
+ odd-pair constants in the field of the even ones (DD.7) · λ₋ in the frozen small basis (DD.8) · the Euler factor with sign + in all
+ 13 rooms (DD.9) · L′(χ₋₈, −1), L′(χ₋₂₄, −1) in m(P_k) at the scriber points (DD.10) · the orbit law at every frozen point (DD.11)
+ · the stabilizer factor (DD.12) · a nonzero odd datum at every fixed point (DD.13) · λ₋, μ₋ in the weight-3 and Dirichlet field
+ (DD.14) · about 105 DEAD lines in all (MAP "dead"; the X stratum of SKELETON; the verdict lines of A55–A58)
+ · the radius √8/3 of the potential-only series of arXiv:2512.23654 as a ratio-test fact (PLAN P1, SK:A56; non-discriminating)
+ · α + γ̄ and the real odd constants through the Chowla–Selberg period of Q(√−2) (PLAN P3, SK:A57 σ2.9a; DD.14 dead for μ₋, which is
+ a weight-3 CM value)
+  · of the branch record (SK:A59, A60): the stack's threefold as a 1SF geometry (DD.B10) · one arithmetic at the crossing point
+ for both threefolds (DD.B9) · μ = a₀(N₀p² + 1)/p (DD.B8) · the Hecke polynomial at the non-Hecke points (DD.B11) · and, overturned, the
+ branch's DD.B7 (a non-classical CM datum: its basis lacked G/π)
+ the lessons kept: a PSLQ kill fixes its height bound well below 10^{digits/(basis size + 1)} (DD.7); a PSLQ kill needs the basis the theory itself predicts (DD.B7); a ratio kill needs the exponent of
+ the branch it looks for (P1)
+
+━━ §11 · WHAT THE OBJECT IS NOT ━━ (RETHINK 1.4 §1.5)
+ 462 and 210 are containers of room 14, not single objects · DEAD as single objects (SK:A48); 462 has no genus-zero Atkin–Lehner
+ quotient (genus 3; SK:A55) · the pencil has no electrodynamic partner at the orders where gravity shows it, so Sym² is not a
+ classical double copy of a gauge pencil · DEAD on an extract of arXiv:2305.08981 (SK:A50 K4)
+
+━━ §12 · REVISIONS ━━
+ 3.0 (2026-12-25) installed in theory/ from the session's theory_whole v2: pointers to SKELETON A55–A58, the arithmetic face (§1b),
+     the dead list (§10) and §11 from RETHINK 1.4, the calibration moved to PLAN §4, the open list (§9) keyed to PLAN
+ 3.1 (2026-12-25) the branch record folded (SKELETON A59, A60; its theory_whole verbatim in VAULT V120 part 4): the threefold
+     re-attributed in 5.6, 5.8, L6; 5.12, 5.13, §9 item 9 and the branch's dead entries in §10 added
+ 3.2 (2026-12-25) PLAN P2, P3, P4 run (SKELETON A57, A58 σ2.9a; VAULT V119): 5.10 gains the named imaginary constants and the
+     cusp-form lemma; §9 items 2–4 rewritten to P21, P22; §10 gains P3
+ 3.5 (2026-12-25) PLAN P25, P21, P26 run (SKELETON A56, A57 σ2.9e; VAULT V123): 5.11 gains the one-kernel kill; §9 item 2 marked
+     dead as frozen
+━━ END ━━
