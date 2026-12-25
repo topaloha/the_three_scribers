@@ -1,0 +1,214 @@
+PLAN AND ORDER · The Three Scribers Theory · working plan of the session 2026-12-25 (Kyiv) · version 2 (11:30; version 1 at 09:30)
+purpose: the order in which the open questions are tried, why in that order, what kills each one, and where the work stands;
+a later session resumes from this file without re-deriving anything
+how to resume: read this file → new_finds.txt (results so far) → theory_whole.txt (the compact whole) → dead.txt → run the scripts
+of scripts_that_prove.txt that the next item leans on; the source stack is the uploaded concatenation (RETHINK 1.4, ENGINE E1.51,
+SKELETON σ2.8y, ROOM14, PROOFS, CODEC, HEEGNER_CELLS, BRIDGES, NUMEROLOGY, the v12 domain files, the Dec 22–25 log, the_object)
+and the repository github.com/topaloha/the_three_scribers (main, v12; older_skeletons/ holds MAP, LEDGER, FRONTIER, SCRIBERS,
+CHECKS(60), CHECKS3(15).py, VAULT(63))
+marks: H·n = prior that the item holds, n percent, own estimate, editable; cost: min (minutes) · h (hours) · d (days) · wk (weeks)
+status: TODO · RUNNING · DONE (see new_finds.txt NF.n) · DEAD (see dead.txt DD.n) · CORPUS (already in the stack; pointer given;
+not re-derived) · PARKED (reason given)
+
+━━ 0 · WHAT READING SETTLED BEFORE ANY COMPUTATION (items of the earlier question list that the stack already holds) ━━
+R1 the old deck map f(r) = z₀²/r = −9/(14r) is the Fricke involution w₁₄ in τ = r/3, fixed point F = i/√14: CORPUS (STP.03 quotient
+   by f, STP.28 "only the time-preserving element f is itself Atkin–Lehner (Fricke)"; the V₄ {1, f, g, fg} induces the Atkin–Lehner
+   permutations {1, w₁₄, w₂, w₇} on the cusps of X₀(14); time reversal g has matrix [[−2, 1], [14, 2]], det −18, outside Γ₀(14)⁺)
+R2 a spinor lift Q₈ of the flow's V₄: CORPUS (STP.03 "Spinor lift: Q₈"); the hub's Q₈ = ⟨W₂, W₃, W₆⟩ mod Γ₁(6): CORPUS (BR.I9)
+R3 the sign law W_QW_R = χ_R(Q)χ_Q(R)·W_RW_Q on forms with quadratic character, checked at levels 6, 14, 21, 33, 42, 462 for
+   prime pairs: CORPUS (BR.I9, last ✓ line); what is not there: the composite triad {W₆, W₁₄, W₂₁} (item B1 below)
+R4 binary forms [A, B, C] as a 2+1 Minkowski lattice with observers = CM points (D < 0), cusps light-like, geodesics D > 0:
+   CORPUS (OBS.18); the W₆-odd K3 line O = (π²/3)A(1 + 6τ²): CORPUS (SK:A49 K2, ENGINE T15); what is not there: that O is the
+   time-like vector of OBS.18 at the conifold observer and that the W₆-even plane is space-like (item C0 below)
+R5 Mendeleev lines: the walls b, c, a are the elements of w₂Γ₀(14) of trace 2m, m = 2, 3, 4 (SK [σ2.?], v12 TABLE line
+   "Each wall is the axis of an element of the step's coset w₂Γ₀(14)"; periodic law m ≡ ±2, ±3 mod 7): CORPUS; the level-6
+   analogue (lines of the three scriber cosets W₂Γ₀(6), W₃Γ₀(6), W₆Γ₀(6)) is not there (item B2)
+R6 d(static point, conifold) = X₆ = ½ log(5 + 2√6): CORPUS (BR.G2 ↳, codec level-6 corners X₂ = 0, X₃, X₆)
+
+━━ 0b · RECALIBRATED ORDER (2026-12-25, after NF.1–NF.15; items RC1–RC8, written R1–R8 in the first version of this section,
+renamed to avoid a clash with §0's R1–R6; the order of §1 is history) ━━
+ principle: value × cheapness, with the gravity core first, because today's results (A54 a theorem up to two constants, the
+ regions as Apéry's ζ(2) and ζ(3) sides) made several tests cheap and decisive; each item keeps a kill condition written before
+ its run
+ RC1 DONE, HOLDS (NF.16) read arXiv:2604.09545 (5PN analysis of the γ-3 prescription) against NF.5 and NF.15
+    holds: no π² term of the 5PM-2SF conservative angle is attributed to the memory region under the γ-3 prescription
+    dead: the paper attributes a π² term at O(G⁵ν²) to the memory region under γ-3
+    result beyond the verdict: the routing of the memory region is one sign e_M; the conservative W₆-odd part is (1 − e_M)·odd(P):
+    zero under γ-3, 2·odd(P) under PB; registered prediction for the conifold's dissipative face (H·60, kill written in NF.16);
+    limit found: at 6PM the memory region carries π² (mirror of the tail), so "memory = ζ(3) side" is a 5PM statement
+ RC2 DONE, HOLDS as a consistency check only (NF.17, S13) the impulse Δp[5,2]: its K3 sector is √(γ² − 1) times the angle's,
+    term by term, so the split and the relations repeat trivially; an independent second test needs another K3 or Calabi–Yau
+    sector (6PM, or 5PM-2SF radiated quantities): PARKED until published
+ RC3 SUPERSEDED by NF.18 (λ = 5 proved directly; ν = 6ζ(3) + 4π³i stays COMPUTED, no longer needed) · the prepared route
+    (ν = ν_h + ν_W; ν_h = ζ(3) from L(F₄, 1) = −3ζ(3)/π², L(F₄, 2) = 0, L(F₄, 3) = ζ(3)) is kept for whoever wants the constant
+ RC4 DONE in another form (NF.18, S14): the test of elliptic base points decided it: E* based at τ₁ has rational periods, at τ₃, τ₆
+    not; the reason is that τ₁ and 3τ₁ are one level-2 elliptic point and the CM datum cancels in the W₃-odd combination
+    E* = f₂ − 9f₂(3τ); exact algebra on the level-2 cocycle gives λ = a₀(f₂) = 5 and μ = 95/3; SK:A54 is a theorem
+ RC4b DONE by reading (folded into NF.18): the O20 identity reads √2π²·C/6 = 16·(2πi)³·λ/1280 with C = −3√2πi/2 from ϖ·I[g];
+    the √2 of the potential constant cancels the √−2 of the static point's normalization (τ₁ − τ̄₁ = i√2/3), both sides are −π³i/2
+    at λ = 5; nothing beyond NF.10 and NF.18
+ RC4c DONE, HOLDS (NF.19, S15): among the seven (Eisenstein eigenform, even scriber point) pairs of the hub only (E*, τ₁) has a
+    vanishing CM datum; the other CM data are tied (k(E(−,−), τ₆) = 2k(F₋, τ₃), k(E(+,+), τ₃) = −5k(F₋, τ₃), k(E(+,+), τ₁) = κ₂)
+ RC5 DONE, HOLDS for the rule on data (NF.20, S16): no measured row needs room 33; the stack's structural case for 33 (K6 (i) and
+    (iii)) is the single equation p′ + s′ = 14, which forces 7 to split in Q(√−33) and so hides the room from the flavour face:
+    one congruence read in opposite directions; the fork is one bit, decided only by σ(δ) ≤ 3.4°; by-product NF.21: the seed's three
+    sum relations are three splitting primes (3 in Q(√−2), 3 in Q(√−14), 7 in Q(√−33)), the clocks of λ, γ_CKM and δ
+ RC6 DONE (NF.22, S17; prior DEAD, DD.4): three Atkin–Lehner cross bridges among the 13 reflective levels, all through W₂:
+    6 → ⌂14 (c), 10 → ⌂14 (a), 30 → ⌂34; ⌂14's walls b, c, a are the shortest W₂ lines of the levels 2, 6, 10; the splitting
+    reading is the admissibility condition seen from the room (not an independent law)
+ RC7 DONE (NF.23 with its correction, S18): no observable at γ = 0 (prior H·25 not met); the W₃ point is the crossing point s = u
+    (t = 0); W₂ = v ↦ −v, W₆ = the K3 sheet, W₃ their product; crossing itself is the letter curve's deck move (T), not a scriber;
+    the 1SF threefold's apparent singularity sits at the crossing point
+ RC8 CLOSED as corpus: the conifold sits at 1/z = (1 + √2)⁴ = e^{4b} (T12); the AESZ34 rank-two attractor at φ = −1/7 reads level 14
+    (E1.31, F6); the 1SF threefold's attractor was matched to 32a (E1.32); Beukers' ζ(2) singular point φ⁵ = e^{(5/3)X₅} has no
+    parallel to e^{4b} worth a test
+ parked: 6PM tests (N3) and the conifold's dissipative face (N4, now a registered prediction in NF.16) wait for publications;
+ the closed form of v* (N5) is low value; RC1b (confirm from ancillary.m that the memory region's leading 5PN term is the
+ rational −4864/135 up to normalization; needs the elementary words; the paper already states agreement) is low value
+
+━━ 1 · THE ORDER (cheap and decisive first; an item that others lean on before them) ━━
+stage A · exact foundations (min each; linear algebra and group theory; everything in C leans on A3–A5)
+ A2 DONE (in B1, NF.3) W₆·W₁₄ ≡ W₂₁ at level 42 and the Fano plane of (Z/2)³ = ⟨W₂, W₃, W₇⟩ · H·99 · min
+ A3 DONE (S1) Sym² of the 2-dimensional irreducible representation of Q₈ = sum of its three non-trivial characters · H·99 · min
+ A4 DONE (S1, NF.2) K3 periods: invariant form = discriminant of the binary form, signature (2, 1); W₆ acts on periods as
+    (a, b, c) ↦ (−c/6, b, −6a) · H·95 · min
+ A5 DONE (S1, NF.1: A|W₂ = −zA, A|W₃ = +zA, A|W₆ = −A; not eigenvalues for W₂, W₃) the eigenvalues λ_W of A(τ) = (η(2τ)η(3τ))⁷/(η(τ)η(6τ))⁵ under the three normalized scribers (λ₆ = −1 is corpus);
+    each scriber acts on the K3 periods as time reversal of its own axis (λ = −1) or as a half-turn about it (λ = +1) · H·90 · min
+ A6 DONE (S1) the spherical (2,2,2) and the hyperbolic (2,2,2,∞) = X₀(6)⁺ both have area π · H·99 · min (bookkeeping, not a find)
+ A7 DONE (S1) the c_M sector {1, log x, log²x/2} is graded by x ↦ 1/x (log x odd) · H·99 · min
+ kill of stage A: any identity false → DEAD, and the items of C that lean on it are re-read before they run
+stage B · the scribers' geometry (min–h; pure matrix and hyperbolic arithmetic)
+ B1 DONE, HOLDS (S2, NF.3: Q₈ for χ₋₃ and χ₋₇) the three pair-Fricke involutions W₆, W₁₄, W₂₁ of the seed triangle: on M_k(Γ₀(42), χ) for each quadratic χ mod 42,
+    squares, commutators, triple product; group type (Q₈, D₄, abelian)
+    holds: Q₈ for at least one character · dead: abelian for every character · H·60 · min
+ B2 DONE, HOLDS (S3, NF.4: right triangle X₃, X₆, hypotenuse c; DD.1 for the canonical-generator triangle) the triangle of the three scriber fixed points τ₂ = (2 + √−2)/6 (D = −8), τ₃ (D = −3/−12), τ₆ = i/√6 (D = −24) with
+    W₂W₃W₆ parabolic: side lengths, angles, area; the shortest line of each scriber coset W₂Γ₀(6), W₃Γ₀(6), W₆Γ₀(6)
+    holds: every side is ½ log of a unit of a real quadratic field and at least one side is a wall of ⌂14 · dead: a side whose
+    e^{2d} is not a quadratic unit · H·55 · min (first numbers seen while reading: d(τ₃, τ₆) = ½ log(8 + 3√7) = c, the 7-wall
+    of ⌂14, at level 6 where 7 does not divide the level; to be checked as an intrinsic orbit distance)
+stage C · the causal structure of the gravity face (the observer question)
+ C0 DONE (S1, NF.2) the period space of the K3 as R^{2,1}: W₆-even plane space-like, W₆-odd line O time-like, O = the form with roots
+    τ₆, τ̄₆ (the conifold observer of OBS.18); the memory constant's sector {1, log x, log²x/2} at the MUM cusp is the light-like
+    (unipotent) block · H·85 · min
+ C1 DONE (S1, NF.2: W₂, W₆ improper, W₃ proper) the same for W₂ and W₃ with A5's signs: which scriber reverses time on its own axis · H·80 · min
+ C2 DONE as a reformulation (NF.1: E/O = sign of v, r-degree = sign of w, product = W₃ sign; formal grading only) the parity table of the √2-carrying functions of the 2SF angle (E/O labels of arXiv:2601.16256 = x ↦ 1/x, r-degree =
+    W₆ sheet, SK:A52): is the product of the two parities the same on every function (one W₃-parity)? · H·50 · h
+ C3 DONE, HOLDS (S4, NF.5; data: Zenodo ancillary.m with region flags) (Q-I) region split from the source of arXiv:2601.16256: per block {O20}, {E10, O22}, {E13, O8, O23}
+    holds: the potential-region odd part is non-zero and equals minus the memory-region odd part, block by block
+    dead: the potential odd part vanishes alone in every block, or the cancellation needs a sum over blocks
+    UNDECIDED: the source gives no region tags · H·45 · h–d
+ C4 DONE, PROVED (NF.6) (T1) A54's blockwise vanishing ⟺ analyticity of the conservative angle at γ = 3 (no (9 − γ²)^{1/2} branch) · H·70 · h
+stage D · the four horizons and the dissipative sector
+ D1 DONE (S5, NF.7) local exponents of the Apéry K3 operator and of the 1SF threefold operator (SK:G10) at x = 0, ±1, ±i, 3 − 2√2, ∞ · H·99 · min
+ D2 DONE, HOLDS (NF.7: radiation reaction at the cusp, tail at W₂, memory at W₆) the table of conservative failures at γ → ∞ (cusp), γ = 1 (static), γ = 0 (W₃), γ = 3 (conifold) and what repairs each
+    holds as a law: each of the three special points carries a failure repaired by a non-local or non-conservative region, and no
+    generic point does · dead: one of the three has none · H·50 · h (literature: 3PM high-energy log and radiation reaction,
+    4PN tail, 5PM memory)
+ D3 UNDECIDED (NF.8: nothing published; 1SF radiation threefold is ordinary at γ = 3) (Q-II) a published dissipative 5PM quantity with half-integer powers of (9 − γ²) or the letter r · H·40 · h
+    UNDECIDED if not published
+stage E · the black-hole loop (Q-IV)
+ E1 DONE (S6: strict form DEAD, DD.2; two-loudness form HOLDS, NF.9; note: the item is PROMPTS P7, not EN:P7) read EN:P7 and its data first; then the structural test (weight-4 CM sums on the level-7 Eichler order of B₂,∞ against
+    L(14.4.a.a, 2)/L(14.4.a.a, 1)); digits only if the structure allows · H·30 · h–d · may be PARKED as ill-posed
+ E2 TODO the rank-two attractor of the 1SF threefold at γ = 0 as the W₃ point's face: reading · H·35 · min
+stage F · DONE (reading; F1 corpus, F2 DD.3, F3 a reading) · old parity (Q-VI a): the σ-even/σ-odd statements of the archived skeletons in w₁₄-parity; consistency with SK:A49 K5 ·
+    H·60 · h (reading)
+stage G · DONE, HOLDS with a conflict (NF.12, S9: decides both forks, demotes ⌂33) · flavour (Q-VII): an embedding rule of the dictionary rows into the four observers B_b (SK:O1) without free choices ·
+    H·20 · h
+stage H · PARTLY DONE (NF.11, S8: Monster levels; 462 not genus zero) · second ring (min–h each): Monster classes of Γ₀(N)⁺ for N = 6, 14, 21, 42 · Beukers' ζ(2) family on Γ₁(5) against the
+    golden wall X₅ · the −1/7 coincidence of the AESZ34 attractor · e and periods
+stage I · theory_whole.txt; every script rerun; style scan (no names, no first or second person); delivery
+
+━━ 2 · WHY THIS ORDER ━━
+ A before everything: C reads the K3 sector through A3–A5; a wrong sign there would invert the observer reading
+ B before C: B2 is a cheap test of whether the hub's own geometry already carries the room's walls (one variable for both), which
+   changes how C3's region reading is phrased
+ C3 is the one decisive physics test reachable from here (the source is public); C0–C2 make its outcome readable
+ D and E need literature and heavier arithmetic; F, G are readings with low priors; H is cheap but peripheral
+ walls not to hammer: more digits of flavour numbers; new numerology without a map (NU.G7, NU.G8 nulls); the rank-3 converse (R4)
+
+━━ 3 · DIRECTIONS AFTER THIS SESSION (strategy; H·n editable) ━━
+ state after stage E: stages A–E done (NF.1–NF.9, DD.1–DD.2); theory_whole.txt written; open in this plan: F, G, H (low cost,
+ lower value)
+ the strongest new lines, in the order a next session should push them:
+  N1 DONE (fully, after NF.18: λ = 5 proved by level-2 reduction); first written as DONE up to two classical constants: {O20} (NF.10, S7), {E10, O22} (NF.13, S10), {E13, O8, O23} (NF.14, S11); λ = 5 reduced to
+     ν = 6ζ(3) + 4π³i (the W₆ period of B/A + (B/A)|W₂) and G′(τ₁)/√2 = 6iζ(3) − π³ (NF.15, S12); open: proofs of these two
+     (a Ramanujan-type period formula for the Eisenstein series F₄ + F₄|W₂; a CM value at the discriminant −8 point) (route:
+     E* = −(20/3)(F₄ + F₄|W₂) with F₄ = θ³(B/A), so the memory source is the W₂-symmetrized third derivative of Apéry's B/A, and the
+     Eichler integral of E* is −(20/3)(2/(2πi)³)·(h + h|W₂) + quadratic, h = B/A); then predict the block structure of the next K3 or
+     Calabi–Yau sector before it is published
+  N2 DONE in session (NF.4 addendum 2): over the seeds q = p + 1, p ≤ 6, the bridge holds at (2, 3, 7) only; next form of the
+     question: which other room walls a hub sees at all (all W_Q cosets, all reflective levels), as a census
+  N3 the 6PM test of the observer reading (arXiv:2604.09545 says a γ-3 rerouting at O(G⁶ν²) moves π² out of the potential region)
+  N4 the conifold's dissipative face: the imaginary part 2i√2·u·O (SK:A51) as a prediction for a 2SF radiative observable
+  N5 v* as one loudness (NF.9): whether L(14.4.a.a, 2)²/(π⁴(f, f)) has a closed form through the AESZ34 periods at p² = −7
+ new directions after RC1–RC7 (2026-12-25, in the order a next session should push them):
+  N6 CLOSED (NF.24, S19): A = (Ê(+,−) + Ê(−,+))/2 and z = their normalized difference; the potential constant enters only as
+     √2π²·C with its √2 the static point's (τ₁ − τ̄₁ = i√2/3); the O20 identity needs nothing beyond λ = 5 (NF.18)
+  N7 DONE by a correction (NF.21 addendum, S19): the clock form is automatic for every angle with rational tan², so its kill
+     condition could never fire; the law is withdrawn as evidence (H·35 → H·10)
+  N8 DONE in its structural form (NF.25, S20): the mechanism is general, 13 cases, every composite reflective level; the literal
+     Apéry ζ(2) family (Beukers, level 5, weight 3 with a character mod 5) is not tested and is low value now
+  N10 DONE (NF.27, S22): the mechanism is a lemma (the two transported forms of e are the form of t′ with the same discriminant,
+     equal up to sign); exact at level 1 (p = 5, 13) and level 2 (p = 3, S14); literature: Katz p-adic L-functions interpolate CM
+     periods of Eisenstein series (arXiv:1609.06687 §2.6) and have trivial zeros (arXiv:2202.07286); no direct statement of NF.25
+     found; the exceptional-zero reading stays an analogy (H·40)
+  N11 the 15 of I₁ᴹ = 1/(15(8π)⁴ε): is it 3λ? read (supplementary material): I₁ᴹ is a frequency integral of three Bessel K's with
+     Γ-function prefactors, computed directly with the γ-3 prescription; the γ = 3 condition fixes it as 80/(κλ) where κ is the
+     normalization taking I₁ᴹ(8π)⁴ε to the memory K3 coefficient 16; so "15 = 3λ" is equivalent to κ = 240 (E₄'s normalization),
+     which needs the paper's boundary vector, not in the files · H·25 · h–d
+  N9 the conifold's dissipative face (NF.16 prediction), the dissipative source F₋ (NF.28 prediction) and the 6PM sector: watch
+     the literature; nothing to compute until published
+ predicted next questions (with the chance that each matters): which walls each reflective room shares with its hub, as a census (50%) · does the
+ potential–memory pairing hold at 5PM third self force (45%) · is there a physical observable at γ = 0, the W₃ point, through
+ analytic continuation of the bound problem (25%) · is the edge triad Q₈ of level 42 visible in any spin-½ amplitude (15%)
+ S1 one variable for the hub and the room: if B2 holds, the walls of ⌂14 are distances between the hub's scriber points, and the
+    room is read off X₀(6)⁺ without passing to level 14 · H·40
+ S2 the observer as a causal type: space-like = conservative gravity (W₆-even), time-like = observer (W₆-odd, zero), light-like =
+    the cusp's log tower carrying c_M; a test is any second self-force block whose W₆-odd part does not vanish · H·45
+ S3 level 42 = pqs as the common roof of hub (6), room (14) and the third edge (21): B1 decides whether the three Fricke involutions
+    are one quaternion group · H·35
+ S4 the region split (C3) is the experimental face of S2: the observer is the choice of region that makes the odd part cancel ·
+    H·40
+ S5 publishable: the hub note FR.F13 plus the causal-type reading of A54, each with a script · H·60
+
+━━ 4 · LOG OF THIS FILE ━━
+ clock times are Kyiv time; entries between 09:30 and 11:10 were first written with estimated clock times that ran ahead of the
+ clock; they are kept in their order and marked "step" instead
+ 2026-12-25 17:15 theory_whole §0 (the closed chain of the gravity core); NF.16 gains the explicit form of its prediction (on the
+ observer period O); N11 read against the supplementary material (equivalent to a normalization κ = 240); next session: N9 (watch
+ the literature), N11 (needs the boundary vector), the exceptional-zero lemma as a write-up (N10), the δ fork (data)
+ 2026-12-25 17:00 NF.29 (the parity chain: time-even + sheet-odd force E*, 3 split forces λ ∈ Q; the dissipative mirror F₋ has
+ no exceptional zero); RC8 checked against the corpus: the conifold at e^{4b} (T12) and the AESZ34 attractor at −1/7 (E1.31,
+ E1.32, F6) are already there; RC8 closed as corpus
+ 2026-12-25 16:45 NF.28 (Apéry's source split by time reversal: E* conservative, F₋ the dissipative candidate)
+ 2026-12-25 16:30 N10 done (NF.27: the lemma and the exact level-1 cases)
+ 2026-12-25 16:15 N10 literature: the analogy is supported (Katz p-adic L-functions interpolate CM periods of Eisenstein
+ series; trivial zeros of Katz p-adic L-functions), no direct statement of NF.25 found; NF.26 (the static point climbs to 66, the
+ roof 42 belongs to the conifold and the W₃ point); NF.23 corrected (DD.6: crossing is the letter curve's deck move, not W₃)
+ 2026-12-25 15:45 DD.5 (the 5 of I₂ᴹ multiplies c_M, which no K3 term carries); N6 closed; N8 done structurally (NF.25: the
+ mechanism holds at all ten composite reflective levels); new N10, N11
+ 2026-12-25 13:15 N6 partly done (NF.24); N7 settled by a correction to NF.21 (clocks are automatic); next session: N6 proper,
+ N8 (Apéry ζ(2) analogue of NF.18), RC8 leftovers
+ 2026-12-25 13:00 RC7 done (NF.23: the scribers are time reversal, crossing and the K3 sheet); next: RC8 or the new directions
+ of §3 (N6–N9)
+ 2026-12-25 12:40 RC6 done (NF.22: three bridges, ⌂14's walls from levels 2, 6, 10; DD.4); next: RC7 (the W₃ point), RC8
+ 2026-12-25 12:20 RC4c done (NF.19: only (E*, τ₁) is rational); RC5 done (NF.20: the fork is one congruence; NF.21: three
+ splitting primes clock λ, γ_CKM, δ); RC4b folded; next: RC6 (census, now with the splitting test), RC7 (the W₃ point)
+ 2026-12-25 11:50 RC4 decided by the base-point test; λ = 5 proved by level-2 reduction (NF.18, S14); SK:A54 is a theorem;
+ RC3 superseded; new RC4b, RC4c; next: RC5 (⌂33), RC6 (census)
+ 2026-12-25 11:30 RC1 done (NF.16: holds; the routing sign e_M as the selector; dissipative-face prediction; the 6PM limit of the
+ ζ(3) reading); RC2 done (NF.17: the impulse is the angle times √(γ² − 1) on the K3 sector); next: RC3 (ν by L-values), RC4 test of
+ elliptic base points
+ 2026-12-25 11:10 order recalibrated (§0b): RC1 literature test of the region reading, RC2 the impulse as a second observable,
+ RC3–RC4 the two constants, RC5 the ⌂33 conflict, RC6 census, RC7 the W₃ point, RC8 leftovers
+ step 10 · λ = 5 reduced to two classical constants with ζ(3) cancelling (NF.15)
+ step 9 · SK:A54 proved in all three blocks up to λ = 5 (NF.14)
+ step 8 · N1 second block proved (NF.13); third block reduced; the memory source written through Apéry's B/A
+ step 7 · F and G done (DD.3, NF.12)
+ step 6 · N1 first block (NF.10), H Monster levels (NF.11)
+ step 5 · E1 done (NF.9, DD.2); theory_whole.txt written before F, G, H, so that the whole exists if the session ends
+ step 4 · stage D done (NF.7, NF.8)
+ step 3 · C3 decided from the region-tagged Zenodo file (NF.5: potential odd = −memory odd in every A54 block); C4 proved (NF.6)
+ step 2 · stages A and B done, C0–C2 done (NF.1–NF.4, DD.1)
+ 2026-12-25 09:30 version 1 written after reading MAP core 1.0, SCRIBERS σ3.0, FRONTIER (F4–F14, V1–V4), STP §1 and STP.28–STP.29,
+ BRIDGES BR.I9; items A1, R1–R6 moved to CORPUS before any computation

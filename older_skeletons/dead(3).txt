@@ -1,0 +1,61 @@
+DEAD · The Three Scribers Theory · session of 2026-12-25 (Kyiv) · version 0.4
+what died in this run: each entry gives the claim as it was stated before the run, the kill condition written before the run, the
+result, the script that decided it (scripts_that_prove.txt), and what stays true; IDs DD.n are never reused
+companions: new_finds.txt · theory_whole.txt · scripts_that_prove.txt
+
+━━ ENTRIES ━━
+
+DD.1 · THE CANONICAL-GENERATOR TRIANGLE IS HALF OF X₀(6)⁺ · DEAD · ▸S3
+ claim (an expectation written into S3 before its run, not a stack claim): the representatives W₂ = [[2, −1], [6, −2]],
+ W₃ = [[3, 1], [−12, −3]], W₆ = [[0, −1], [6, 0]] (each over √det), whose product [[5, −3], [12, −7]] is parabolic, bound a
+ triangle of area π/2, so that two copies give X₀(6)⁺
+ kill: the area differs from π/2 by more than 10⁻²⁰
+ result: area 0.0578356·π; sides X₆, c and ½ log(74 + 5√219); angles 6.72°, 5.08°, 157.79° (cos² 72/73, 507/511, 6/7)
+ what stays: the minimal configuration is the right triangle of NF.4 with sides X₃, X₆, c; the room of level 6 is the ideal
+ Lambert cell of area π/2 with legs X₃, X₆
+
+DD.2 · P7 IN ITS STRICT FORM: v* AS A RATIO OF WEIGHT-4 CM SUMS TIMES Q(√7)·π^Z · DEAD · ▸S6
+ claim (letter of 2026-12-24, frozen in plan E1): L(f,2)/L(f,1) for f = 14.4.a.a is a ratio of weight-4 CM sums on the level-7
+ Eichler order of B₂,∞ times an element of Q(√7)·π^Z (height ≤ 10⁴, 40 digits, |D| ≤ 500)
+ kill: no such relation; or a structural reason that CM-sum data cannot produce the ratio
+ result: both. Structure: every quaternionic datum is a product L(f,2)·L(f ⊗ χ_D, 2) ∝ π⁴(f,f) ∝ ω⁺ω⁻, while v* ∝ ω⁺/ω⁻;
+ S6 shows v* = (25/384)·L(f,2)²/(π⁴(f,f)), one transcendental the products cannot fix. Numbers: v*·π^k (k = −3 … 3) has no
+ algebraic relation of degree 1, 2 or 4 below height 7.6·10¹¹ at 60 digits
+ what stays: the two-loudness form of PROMPTS P7 (NF.9)
+
+DD.3 · THE OBSERVER LINE O IS THE OLD ψ₄ · DEAD as an identification · plan F (reading)
+ claim (letter of 2026-12-24, prior 50 %): the W₆-odd line O of the K3 periods is the old ψ₄ of the archived skeletons
+ kill: different defining mechanisms (an identification needs the same object or a map between them)
+ result: ψ₄ is the coassociative 4-form of G₂ on Im 𝕆 and vanishes on Im ℍ by rank (archived skeleton v88: G2.30, G2.50, G2.86);
+ O is a period of Apéry's K3 that vanishes on the conservative angle by regularity and region cancellation (NF.5, NF.6); no map
+ between them is known
+ what stays: both are instances of the motif "3 → 2 + a residue that vanishes on the physical part" (READING)
+
+DD.4 · c IS THE ONLY HUB–ROOM BRIDGE AMONG THE SMALL LEVELS · DEAD · ▸S17 · plan RC6
+ claim (prior H·50, written in plan §0b before the run): among the 13 squarefree reflective levels, the 7-wall c of ⌂14 is the
+ only room wall that is half the shortest line of an Atkin–Lehner coset of another level
+ kill: a second such bridge
+ result: three bridges, all through W₂: 6 → ⌂14 (c, cosh² 9/2), 10 → ⌂14 (a, cosh² 8), 30 → ⌂34 (cosh² 18); the second kill
+ condition written with it ("each bridge comes with a sum relation of the seed type") turned out vacuous for W₂ lines (cosh² =
+ m²/2 always gives m² = 2 + 2 sinh²) and is withdrawn, not counted
+ what stays: c is the only bridge from the seed's hub (6 = pq) to the seed's room (14 = ps) (NF.4); ⌂14 is the only room with two
+ bridges, and all three of its walls are shortest W₂ lines of the levels 2, 6, 10 (NF.22)
+
+DD.5 · THE 5 IN THE PAPER'S I₂ᴹ IS THE OBSERVER CONSTANT λ · DEAD · reading + ▸S4 data · after NF.18
+ claim (prediction in the reply after NF.18, H·35): the numerator 5 of I₂ᴹ = −5c_M/(6(8π)⁴ε²) (arXiv:2601.16256, fixed there by the
+ γ = 3 condition and the ε-pole condition) is λ = 5
+ kill: the 5 multiplies a quantity that does not reach the conifold component
+ result: it does: the paper states that the γ = 3 divergences cancel "irrespective of the value of c_M"; in ancillary.m exactly
+ three memory terms carry cM (the words w4, w23 and the constant), none of them a K3 term or a W₆-odd term; so I₂ᴹ's leading pole
+ lives in the W₆-even part; the constant that the conifold condition actually fixes is I₁ᴹ = 1/(15(8π)⁴ε)
+ what stays: c_M is invisible to the conifold (a fact, not only the paper's remark); whether the 15 of I₁ᴹ carries λ (15 = 3λ)
+ needs the paper's map from I₁ᴹ to the memory coefficient −16, which is not reproduced here (H·20)
+
+DD.6 · W₃ IS THE CROSSING INVOLUTION γ ↦ −γ · DEAD as stated (a finding of this session, NF.23, corrected the same day) · ▸S18
+ claim (NF.23 as first written): on the hub, W₃ acts as γ ↦ −γ (s ↔ u crossing), W₂ as v ↦ −v with γ fixed
+ kill: the action depends on the coset representative
+ result: it does: T ∈ Γ₀(6) acts on x = (η(τ)η(6τ)/(η(2τ)η(3τ)))⁶ as x ↦ −x, so W₃T acts on x like W₂ and W₂T like W₃; γ² is the only
+ invariant, crossing is the deck move of the letter curve over X₀(6)
+ what stays: the W₃ point is γ = 0, the crossing-symmetric point; the invariant kinematic actions are those of NF.1 (W₂ = time
+ reversal, W₆ = the K3 sheet, W₃ = both)
+

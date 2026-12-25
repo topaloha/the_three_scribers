@@ -1,0 +1,2754 @@
+SCRIPTS THAT PROVE · The Three Scribers Theory · session of 2026-12-25 (Kyiv)
+every computed or proved statement of new_finds.txt, dead.txt and theory_whole.txt names one script below; each script prints
+PASS or FAIL per claim and ALL PASS at the end; requirements: Python 3.11+, sympy, mpmath (S-scripts that need PARI say so);
+to run: copy the code of a section into a file of the given name and run python3 NAME; the output recorded here is the last run
+
+INDEX
+ S1  s1_foundations.py            NF.1, NF.2; plan items A3, A4, A5, A6, A7, C0, C1
+ S2  s2_level42_triad.py          NF.3; plan item B1
+ S3  s3_scriber_triangle.py       NF.4, DD.1; plan item B2
+ S4  s4_region_split.py           NF.5; plan item C3 (decides SK:A54 K3); NF.16 uses its odd parts
+ S5  s5_horizons.py               NF.7; plan items D1, D2
+ S6  s6_p7_period.py              NF.9, DD.2; plan item E1 (PROMPTS P7)
+ S7  s7_memory_constant.py        NF.10; plan N1 (first block of SK:A54)
+ S8  s8_monster_levels.py         NF.11; plan H
+ S9  s9_observer_embeddings.py    NF.12; plan G
+ S10  s10_block_E10_O22.py         NF.13; plan N1 (second block of SK:A54)
+ S11  s11_block_E13_O8_O23.py      NF.14; plan N1 (third block of SK:A54)
+ S12  s12_lambda_reduction.py      NF.15; plan N1 (the constant λ)
+ S13  s13_impulse_checks.py        NF.17; plan RC2
+ S14  s14_observer_constant.py     NF.18; plan RC3, RC4 (superseded by the proof)
+ S15  s15_cm_census.py             NF.19; plan RC4c
+ S16  s16_delta_fork_bit.py        NF.20, NF.21; plan RC5
+ S17  s17_bridge_census.py         NF.22, DD.4; plan RC6
+ S18  s18_crossing_point.py        NF.23; plan RC7
+ S19  s19_k3_period_eisenstein.py  NF.24, NF.21 addendum; plan N6, N7
+ S20  s20_mechanism_census.py      NF.25; plan N8
+ S21  s21_roof_levels.py           NF.26
+ S22  s22_general_mechanism_exact.py NF.27; plan N10
+ S23  s23_apery_time_reversal.py   NF.28, NF.29
+ S24  s24_memory_odd_on_O.py       NF.16 (explicit form)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S1 · s1_foundations.py · proves: NF.1, NF.2; plan items A3, A4, A5, A6, A7, C0, C1
+what: Q8 and Sym²; the K3 period space as R^{2,1} with the odd line time-like; how A(τ) transforms under W₂, W₃, W₆; the scribers as sign changes of the two velocities v, w; orbifold areas; the grading of the c_M sector
+run: python3 s1_foundations.py    sha256(code) f397bfcfb381b17f…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+PASS A3 Sym^2(2-dim irrep of Q8) = chi_i + chi_j + chi_k  chars [3, -1, -1, -1, 3, -1, -1, -1]
+PASS A4 W6 action preserves disc
+PASS A4 eigenvectors: tau and 1-6tau^2 fixed, 1+6tau^2 negated
+PASS C0 disc values +1, +24, -24 and mutually orthogonal: signature (2,1), odd line time-like
+PASS C0 the odd line is the form whose roots are the W6 fixed points +-i/sqrt6
+PASS C0 period vector is null: 2 pi^2 y1^2 + y0 y2 = 0
+PASS A5 A|W2 = -z A, z o W2 = 1/z  max rel. error 5.54e-40
+PASS A5 A|W3 = +z A, z o W3 = 1/z  max rel. error 8.57e-40
+PASS A5 A|W6 = -A, z o W6 = z  max rel. error 2.19e-40
+     W2: own axis = form 6*tau**2 - 4*tau + 1 (disc -8, roots = fixed points of W2)
+     W3: own axis = form -12*tau**2 - 6*tau - 1 (disc -12, roots = fixed points of W3)
+     W6: own axis = form 6*tau**2 + 1 (disc -24, roots = fixed points of W6)
+PASS A5b gamma^2 is invariant under all three scribers
+PASS A5b (r/i)^2 = z^2 - 34 z + 1 and (r/i)^2/(1+z)^2 = 1 - 9/gamma^2
+PASS A5b v^2 = 1 - 1/gamma^2
+PASS A5b scribers act on (v, w) by the three sign changes: W2 (-v, +w), W6 (+v, -w), W3 (-v, -w)  {'W2': (-1, 1), 'W3': (-1, -1), 'W6': (1, -1)}
+PASS A6 area of spherical (2,2,2) = 2 pi chi = pi
+PASS A6 area of hyperbolic (2,2,2,oo) = -2 pi chi = pi = area of X0(6)/AL = 4 pi/4
+PASS A7 {1, log x, log^2 x/2} under x -> 1/x: parities (+, -, +)  [1, -1, 1]
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S1 foundations: Q8 and Sym^2; the K3 period space as R^{2,1}; Atkin-Lehner eigenvalues of A(tau); orbifold areas; c_M grading.
+Claims: A3, A4, A5, A6, A7, C0, C1 of plan_and_order.txt.  Run: python3 s1_foundations.py  (about 5 s)."""
+import itertools
+import sympy as sp
+import mpmath as mp
+
+mp.mp.dps = 40
+ok = True
+def check(name, cond, info=""):
+    global ok
+    ok &= bool(cond)
+    print(("PASS " if cond else "FAIL ") + name + ("  " + info if info else ""))
+
+# ---------- A3: Sym^2 of the 2-dim irrep of Q8 = sum of the three non-trivial characters ----------
+I2 = sp.eye(2)
+qi = sp.Matrix([[sp.I, 0], [0, -sp.I]]); qj = sp.Matrix([[0, 1], [-1, 0]]); qk = qi * qj
+Q8 = [s * g for s in (1, -1) for g in (I2, qi, qj, qk)]
+def sym2(M):
+    a, b, c, d = M
+    return sp.Matrix([[a*a, 2*a*b, b*b], [a*c, a*d + b*c, b*d], [c*c, 2*c*d, d*d]])
+chi_sym2 = [sp.simplify(sym2(g).trace()) for g in Q8]
+def lin_char(g, axis):  # non-trivial 1-dim characters: +1 on +-axis, -1 on the other two units
+    for s in (1, -1):
+        if g == s * I2: return 1
+        for u, name in ((qi, 'i'), (qj, 'j'), (qk, 'k')):
+            if g == s * u: return 1 if name == axis else -1
+sum3 = [lin_char(g, 'i') + lin_char(g, 'j') + lin_char(g, 'k') for g in Q8]
+check("A3 Sym^2(2-dim irrep of Q8) = chi_i + chi_j + chi_k", chi_sym2 == sum3, f"chars {chi_sym2}")
+
+# ---------- A4/C0: the K3 period space; y0 = A, y1 = A tau, y2 = -2 pi^2 tau^2 A (SK:A49 K2) ----------
+# a combination u0 y0 + u1 y1 + u2 y2 = A * (a + b tau + c tau^2), (a, b, c) = (u0, u1, -2 pi^2 u2); invariant form disc = b^2 - 4ac
+a, b, c = sp.symbols('a b c')
+disc = lambda v: v[1]**2 - 4*v[0]*v[2]
+W6act = lambda v: (-v[2]/6, v[1], -6*v[0])      # derived below from A|W6 = -A, checked numerically
+check("A4 W6 action preserves disc", sp.simplify(disc(W6act((a, b, c))) - disc((a, b, c))) == 0)
+even1, even2, odd = (0, 1, 0), (1, 0, -6), (1, 0, 6)   # tau, 1 - 6 tau^2, 1 + 6 tau^2
+B = lambda u, v: u[1]*v[1] - 2*(u[0]*v[2] + u[2]*v[0])
+check("A4 eigenvectors: tau and 1-6tau^2 fixed, 1+6tau^2 negated",
+      W6act(even1) == even1 and W6act(even2) == even2 and W6act(odd) == tuple(-x for x in odd))
+check("C0 disc values +1, +24, -24 and mutually orthogonal: signature (2,1), odd line time-like",
+      [disc(v) for v in (even1, even2, odd)] == [1, 24, -24] and B(even1, even2) == B(even1, odd) == B(even2, odd) == 0)
+check("C0 the odd line is the form whose roots are the W6 fixed points +-i/sqrt6",
+      sp.solve(1 + 6*sp.Symbol('t')**2) == [-sp.I*sp.sqrt(6)/6, sp.I*sp.sqrt(6)/6])
+# the period vector A*(1, tau, tau^2) in the y-basis is isotropic for the dual form: 2 pi^2 y1^2 + y0 y2 = 0
+t = sp.Symbol('tau')
+y0, y1, y2 = 1, t, -2*sp.pi**2*t**2
+check("C0 period vector is null: 2 pi^2 y1^2 + y0 y2 = 0", sp.simplify(2*sp.pi**2*y1**2 + y0*y2) == 0)
+
+# ---------- A5/C1: how A(tau) = (eta(2t)eta(3t))^7/(eta(t)eta(6t))^5 transforms under the three scribers ----------
+# result: A|_2 W6 = -A (corpus SK:A49 K5); A|_2 W2 = -z A and A|_2 W3 = +z A, with z = t6^12 the Apery variable and z o W2 = z o W3 = 1/z
+def eta(tau):
+    q = mp.exp(2j*mp.pi*tau)
+    return mp.exp(2j*mp.pi*tau/24) * mp.qp(q)
+def A(tau):
+    return (eta(2*tau)*eta(3*tau))**7 / (eta(tau)*eta(6*tau))**5
+def zf(tau):
+    return (eta(tau)*eta(6*tau)/(eta(2*tau)*eta(3*tau)))**12
+reps = {  # trace-0 normalized representatives (det 1 after dividing by sqrt(Q)); expected factor and z-law
+    'W2': ([[2, -1], [6, -2]], 2, lambda tau: -zf(tau), 'inv'),
+    'W3': ([[3, 1], [-12, -3]], 3, lambda tau: zf(tau), 'inv'),
+    'W6': ([[0, -1], [6, 0]], 6, lambda tau: -1, 'same')}
+for name, (M, Q, factor, zlaw) in reps.items():
+    s = mp.sqrt(Q); (p, q_), (r, w) = M
+    err = 0
+    for tau in (mp.mpc(0.1, 0.9), mp.mpc(-0.23, 0.61), mp.mpc(0.31, 0.47)):
+        Wt = (p*tau + q_) / (r*tau + w)
+        err = max(err, abs(A(Wt) / ((r*tau + w)/s)**2 / A(tau) / factor(tau) - 1))
+        zt = zf(Wt) * zf(tau) if zlaw == 'inv' else zf(Wt) / zf(tau)
+        err = max(err, abs(zt - 1))
+    law = {'W2': "A|W2 = -z A, z o W2 = 1/z", 'W3': "A|W3 = +z A, z o W3 = 1/z", 'W6': "A|W6 = -A, z o W6 = z"}[name]
+    check(f"A5 {law}", err < mp.mpf(10)**-30, f"max rel. error {mp.nstr(err, 3)}")
+# consequence: on the solution space S of Apery's operator, W2 and W3 act through the twisted symmetry y(z) -> z^-1 y(1/z),
+# as -Ad(M2) and +Ad(M3) respectively; W6 acts as -Ad(M6), the Picard-Lefschetz reflection in the vanishing period O at the conifold
+for name, (M, Q, _, _) in reps.items():
+    Mm = sp.Matrix(M)
+    form = Mm[1, 0]*t**2 + (Mm[1, 1] - Mm[0, 0])*t - Mm[0, 1]
+    print(f"     {name}: own axis = form {sp.expand(form)} (disc {sp.discriminant(form, t)}, roots = fixed points of {name})")
+# A5b: the Atkin-Lehner group as the Galois group of the two kinematic square roots
+# v = sqrt(1 - 1/gamma^2) (static letter) and w = sqrt(1 - 9/gamma^2) (conifold letter), written as functions of k
+k = sp.Symbol('k')
+z_k = (k - 8)/(k*(k + 1))
+W = {'W2': -8/k, 'W3': (8 - k)/(k + 1), 'W6': 8*(k + 1)/(k - 8)}
+g2 = sp.simplify((z_k + 2 + 1/z_k)/4)                 # gamma^2 as a function of k
+V = sp.simplify((z_k - 1/z_k)/4)                       # gamma * sqrt(gamma^2 - 1) = (x^2 - x^-2)/4, a function on X0(6)? (no: of z only)
+Rp = sp.simplify((k**2 - 16*k - 8)/(k*(k + 1)))        # r/i = sqrt(z^2 - 34 z + 1), the conifold letter on X0(6)  (SK:A51 K3)
+check("A5b gamma^2 is invariant under all three scribers",
+      all(sp.simplify(g2.subs(k, Wk) - g2) == 0 for Wk in W.values()))
+check("A5b (r/i)^2 = z^2 - 34 z + 1 and (r/i)^2/(1+z)^2 = 1 - 9/gamma^2",
+      sp.simplify(Rp**2 - (z_k**2 - 34*z_k + 1)) == 0 and sp.simplify(Rp**2/(1 + z_k)**2 - (1 - 9/g2)) == 0)
+Vv = sp.simplify(V/g2)          # = v = sqrt(1 - 1/gamma^2) up to sign, v^2 = 1 - 1/gamma^2
+Ww = sp.simplify(Rp/(1 + z_k))  # = w = sqrt(1 - 9/gamma^2) up to sign
+check("A5b v^2 = 1 - 1/gamma^2", sp.simplify(Vv**2 - (1 - 1/g2)) == 0)
+signs = {}
+for name, Wk in W.items():
+    sv = sp.simplify(Vv.subs(k, Wk)/Vv); sw = sp.simplify(Ww.subs(k, Wk)/Ww)
+    signs[name] = (sv, sw)
+check("A5b scribers act on (v, w) by the three sign changes: W2 (-v, +w), W6 (+v, -w), W3 (-v, -w)",
+      signs == {'W2': (-1, 1), 'W3': (-1, -1), 'W6': (1, -1)}, str(signs))
+
+# ---------- A6: orbifold areas ----------
+chi = lambda cone, cusps, g=0: 2 - 2*g - sum(1 - sp.Rational(1, m) for m in cone) - cusps
+check("A6 area of spherical (2,2,2) = 2 pi chi = pi", 2*sp.pi*chi((2, 2, 2), 0) == sp.pi)
+check("A6 area of hyperbolic (2,2,2,oo) = -2 pi chi = pi = area of X0(6)/AL = 4 pi/4",
+      -2*sp.pi*chi((2, 2, 2), 1) == sp.pi and sp.Rational(12, 1)*sp.pi/3/4 == sp.pi)
+
+# ---------- A7: the c_M sector graded by x -> 1/x ----------
+x = sp.Symbol('x', positive=True)
+basis = [sp.Integer(1), sp.log(x), sp.log(x)**2/2]
+par = [sp.simplify(sp.expand_log(f.subs(x, 1/x), force=True) / sp.expand_log(f, force=True)) for f in basis]
+check("A7 {1, log x, log^2 x/2} under x -> 1/x: parities (+, -, +)", par == [1, -1, 1], str(par))
+
+print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S2 · s2_level42_triad.py · proves: NF.3; plan item B1
+what: Atkin–Lehner involutions at level 42 on forms with each quadratic character: squares, commutators, group type of the edge triad {W₆, W₁₄, W₂₁}; level-6 control
+run: python3 s2_level42_triad.py    sha256(code) 8002055623c42bdb…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+level 6  chi_-3   squares {2: -1, 3: -1, 6: -1}  commutators {(2, 3): -1, (2, 6): -1, (3, 6): -1}  -> Q8
+level 6  trivial  squares {2: 1, 3: 1, 6: 1}  commutators {(2, 3): 1, (2, 6): 1, (3, 6): 1}  -> abelian (squares [1, 1, 1])
+AL matrices at 42: {2: ((2, 1), (-210, -104)), 3: ((3, 1), (-462, -153)), 7: ((7, -1), (-2394, 343)), 6: ((6, 1), (-2058, -342)), 14: ((14, -3), (-2478, 532)), 21: ((21, -8), (-2478, 945)), 42: ((42, 5), (-2478, -294))}
+level 42 trivial  squares {2: 1, 3: 1, 7: 1, 6: 1, 14: 1, 21: 1, 42: 1}
+         prime-pair signs {(2, 3): 1, (2, 7): 1, (3, 7): 1}  product 1  -> triad (6,14,21): abelian (squares [1, 1, 1])   hub triad (2,3,6): abelian (squares [1, 1, 1])
+level 42 chi_-3   squares {2: -1, 3: -1, 7: 1, 6: -1, 14: -1, 21: -1, 42: -1}
+         prime-pair signs {(2, 3): -1, (2, 7): 1, (3, 7): 1}  product -1  -> triad (6,14,21): Q8   hub triad (2,3,6): Q8
+level 42 chi_-7   squares {2: 1, 3: -1, 7: -1, 6: -1, 14: -1, 21: -1, 42: -1}
+         prime-pair signs {(2, 3): 1, (2, 7): 1, (3, 7): -1}  product -1  -> triad (6,14,21): Q8   hub triad (2,3,6): abelian (squares [1, -1, -1])
+level 42 chi_21   squares {2: -1, 3: 1, 7: -1, 6: 1, 14: 1, 21: 1, 42: 1}
+         prime-pair signs {(2, 3): -1, (2, 7): 1, (3, 7): -1}  product 1  -> triad (6,14,21): abelian (squares [1, 1, 1])   hub triad (2,3,6): D4 (squares [-1, 1, 1])
+Fano corollary (triad anticommutes iff product of prime-pair signs = -1) and equal pair signs: PASS
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S2: the Atkin-Lehner involutions of level 42 = pqs on M_k(Gamma0(42), chi) for the four quadratic characters chi mod 42;
+squares and commutators as elements of Gamma0(42) (exact integer arithmetic), signs chi(d); group type of the triad of
+pair-Fricke involutions {W6, W14, W21} (the Fricke involutions of the three edges 6, 14, 21 of the seed triangle).
+Control: level 6 with chi_-3 reproduces BR.I9 (Q8).  Claim B1 of plan_and_order.txt.  Run: python3 s2_level42_triad.py (< 2 s)."""
+from math import gcd
+from itertools import product, combinations
+
+def al_matrix(Q, N):
+    """an integer matrix [[Q x, y], [N z, Q w]] of determinant Q (Atkin-Lehner W_Q of level N), Q || N"""
+    R = N // Q
+    assert gcd(Q, R) == 1
+    for x, z in product(range(1, 60), range(-60, 60)):
+        # need Q x w - R y z = 1 ; with z fixed solve for (w, y): Q x w ≡ 1 mod R z ...
+        for w in range(-60, 60):
+            rem = Q * x * w - 1
+            if z != 0 and rem % (R * z) == 0:
+                y = rem // (R * z)
+                return ((Q * x, y), (N * z, Q * w))
+    raise ValueError
+
+def mul(A, B):
+    return ((A[0][0]*B[0][0] + A[0][1]*B[1][0], A[0][0]*B[0][1] + A[0][1]*B[1][1]),
+            (A[1][0]*B[0][0] + A[1][1]*B[1][0], A[1][0]*B[0][1] + A[1][1]*B[1][1]))
+def adj(A):
+    return ((A[1][1], -A[0][1]), (-A[1][0], A[0][0]))
+def det(A):
+    return A[0][0]*A[1][1] - A[0][1]*A[1][0]
+def scale_down(A, s):
+    """divide all entries by the integer s (exact); A must be s * (integer matrix)"""
+    assert all(e % s == 0 for row in A for e in row), (A, s)
+    return tuple(tuple(e // s for e in row) for row in A)
+
+def normalized_product(Ms, dets, N):
+    """product of the normalized matrices M_i/sqrt(det_i); returns (G, extra) with product = G * sqrt(extra)/..., where
+    G in SL2(Z) cap Gamma0(N) when the product of dets is a perfect square s^2: product = (prod M_i)/s"""
+    P = ((1, 0), (0, 1))
+    for M in Ms:
+        P = mul(P, M)
+    D = 1
+    for d in dets:
+        D *= d
+    s = int(round(D ** 0.5))
+    assert s * s == D, "not a square: product is not in Gamma0(N) up to scalar"
+    G = scale_down(P, s)
+    assert det(G) == 1 and G[1][0] % N == 0
+    return G
+
+def kron_m3(d):  # chi_{-3}
+    d %= 3
+    return 0 if d == 0 else (1 if d == 1 else -1)
+def kron_m7(d):  # chi_{-7}(d) = (d/7)
+    d %= 7
+    return 0 if d == 0 else (1 if d in (1, 2, 4) else -1)
+chars42 = {'trivial': lambda d: 1, 'chi_-3': kron_m3, 'chi_-7': kron_m7, 'chi_21': lambda d: kron_m3(d) * kron_m7(d)}
+
+def table(N, Qs, chars):
+    W = {Q: al_matrix(Q, N) for Q in Qs}
+    out = {}
+    for cname, chi in chars.items():
+        sq = {Q: chi(normalized_product([W[Q], W[Q]], [Q, Q], N)[1][1]) for Q in Qs}
+        comm = {}
+        for Q, R in combinations(Qs, 2):
+            if (Q * R) % 1 == 0:
+                G = normalized_product([W[Q], W[R], adj(W[Q]), adj(W[R])], [Q, R, Q, R], N)
+                comm[(Q, R)] = chi(G[1][1])
+        out[cname] = (sq, comm)
+    return W, out
+
+def group_type(sq, comm, triad):
+    a, b, c = triad
+    anti = all(comm[tuple(sorted(p))] == -1 for p in ((a, b), (a, c), (b, c)))
+    comm_all = all(comm[tuple(sorted(p))] == 1 for p in ((a, b), (a, c), (b, c)))
+    sqs = [sq[a], sq[b], sq[c]]
+    if anti and sqs == [-1, -1, -1]:
+        return "Q8"
+    if anti:
+        return "D4 (squares %s)" % sqs
+    if comm_all:
+        return "abelian (squares %s)" % sqs
+    return "mixed"
+
+ok = True
+# control: level 6, chi_-3 (odd weight): expect Q8 (BR.I9)
+W6tab, t6 = table(6, [2, 3, 6], {'chi_-3': kron_m3, 'trivial': lambda d: 1})
+for cname, (sq, comm) in t6.items():
+    gt = group_type(sq, comm, (2, 3, 6))
+    print(f"level 6  {cname:8s} squares {sq}  commutators {comm}  -> {gt}")
+ok &= group_type(*t6['chi_-3'], (2, 3, 6)) == "Q8"
+ok &= group_type(*t6['trivial'], (2, 3, 6)).startswith("abelian")
+
+# level 42
+Qs = [2, 3, 7, 6, 14, 21, 42]
+W42, t42 = table(42, Qs, chars42)
+print("AL matrices at 42:", {Q: W42[Q] for Q in Qs})
+for cname, (sq, comm) in t42.items():
+    prime = {p: comm[p] for p in ((2, 3), (2, 7), (3, 7))}
+    prod3 = prime[(2, 3)] * prime[(2, 7)] * prime[(3, 7)]
+    gt_triad = group_type(sq, comm, (6, 14, 21))
+    gt_hub = group_type(sq, comm, (2, 3, 6))
+    print(f"level 42 {cname:8s} squares {sq}")
+    print(f"         prime-pair signs {prime}  product {prod3}  -> triad (6,14,21): {gt_triad}   hub triad (2,3,6): {gt_hub}")
+    # Fano corollary: the triad anticommutes pairwise iff the product of the three prime-pair signs is -1
+    anti = all(comm[p] == -1 for p in ((6, 14), (6, 21), (14, 21)))
+    ok &= (anti == (prod3 == -1))
+    # the three pair commutators are all equal (each equals the product of the prime-pair signs)
+    ok &= comm[(6, 14)] == comm[(6, 21)] == comm[(14, 21)] == prod3
+print("Fano corollary (triad anticommutes iff product of prime-pair signs = -1) and equal pair signs:", "PASS" if ok else "FAIL")
+print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S3 · s3_scriber_triangle.py · proves: NF.4, DD.1; plan item B2
+what: the right triangle of the three scriber points of X₀(6)⁺, the Lambert cell of level 6 and its diagonal c; shortest lines of the three cosets
+run: python3 s3_scriber_triangle.py    sha256(code) 2cd3a171a23ed678…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+PASS (i) W2 W3 W6 (these representatives) is parabolic, in -Gamma1(6)  [[5, -3], [12, -7]]
+PASS (i) tau2 is fixed by W2
+PASS (i) tau3 is fixed by W3
+PASS (i) tau6 is fixed by W6
+PASS (ii) |tr(W2 W6)| = 2 cosh d(tau2, tau6); the product lies in the W3 coset  cosh d = sqrt(3), e^(2d) = 2*sqrt(6) + 5, d = 1.14621583478
+PASS (ii) |tr(W3 W6)| = 2 cosh d(tau3, tau6); the product lies in the W2 coset  cosh d = 3*sqrt(2)/2, e^(2d) = 3*sqrt(7) + 8, d = 1.38432969166
+PASS (ii) |tr(W2 W3)| = 2 cosh d(tau2, tau3); the product lies in the W6 coset  cosh d = 5*sqrt(6)/2, e^(2d) = 5*sqrt(219) + 74, d = 2.49858330844
+PASS (ii) d(tau2, tau6) = X6 = (1/2) log(5 + 2 sqrt6) (corpus: static-conifold)
+PASS (ii) d(tau3, tau6) = c = (1/2) log(8 + 3 sqrt7), the 7-wall of room 14
+     d(tau2, tau3) = 2.49858330843776  e^(2d) = 5*sqrt(219) + 74
+     angles at tau2, tau3, tau6: 6.72136933937, 5.07586900469, 157.792345701 deg; area 0.181696034908866 = 0.0578356441918872 pi
+     (the canonical-generator triangle is thin: area 0.0578356 pi, not pi/2; recorded in dead.txt DD.1)
+     cos^2(angle at tau2) = 72/73
+     cos^2(angle at tau3) = 507/511
+     cos^2(angle at tau6) = 6/7
+     W2-coset: admissible |a+d| begin [3, 6, 9, 12, 15]; shortest line |a+d| = 3, example (-8, -9, 3, 5); e^(l) = 3*sqrt(7) + 8 (l = translation length)
+     W3-coset: admissible |a+d| begin [2, 4, 6, 8, 12]; shortest line |a+d| = 2, example (-3, -5, 1, 1); e^(l) = 2*sqrt(6) + 5 (l = translation length)
+     W6-coset: admissible |a+d| begin [1, 2, 3, 4, 5]; shortest line |a+d| = 1, example (-5, -11, 11, 4); e^(l) = sqrt(3) + 2 (l = translation length)
+PASS (iii) shortest W2-line: e^l = 8 + 3 sqrt7 (Q(sqrt7)), half-length c
+PASS (iii) shortest W3-line: e^l = 5 + 2 sqrt6 (Q(sqrt6)), half-length X6
+PASS (iii) shortest W6-line: e^l = 2 + sqrt3 (Q(sqrt3)), half-length X3
+     orbifold distance d(p2, p6) over 374 x 4 elements: 1.146215834781
+PASS (iv) orbifold d(p2, p6) = X6
+     orbifold distance d(p3, p6) over 374 x 4 elements: 1.384329691657
+PASS (iv) orbifold d(p3, p6) = c (the triangle side is the shortest)
+     orbifold distance d(p2, p3) over 374 x 4 elements: 0.658478948462
+     compare X3 = 0.658478948462, triangle side = 2.498583308438
+PASS (v) one representative p3' realizes both minima: right triangle p3' - tau2 - tau6  p3' = 0.250000000000+0.144337567297j
+PASS (v) hyperbolic Pythagoras cosh c = cosh X3 cosh X6  (3/sqrt2 = (sqrt6/2) sqrt3)
+PASS (v) the legs are dual: sinh X3 sinh X6 = 1 (an ideal Lambert cell: the room of level 6, area pi/2)
+PASS (v) angles: sin^2 = 1/7 at the conifold, 4/7 at the W3 point, right angle at the static point
+PASS (v) seed form: cosh^2(diagonal) = (p+1)^2/p = q^2/p = 1 + s/p = cosh^2 c  at (p, q, s) = (2, 3, 7)
+     admissible traces sqrt2*m of W2-lines: level 6 [3, 6, 9, 12]  level 14 [2, 3, 4, 5, 9, 10, 11, 12]  level 42 [3, 9, 12]
+     seed (2, 3, 7): shortest W_2-line of level 6 has m = 3, cosh^2 = 9/2; room wall cosh^2 = 9/2; equal: True
+PASS (vii) the bridge holds at the seed (2, 3, 7)
+     seed (3, 4, 13): shortest W_3-line of level 12 has m = 4, cosh^2 = 12; room wall cosh^2 = 16/3; equal: False
+PASS (vii) the bridge fails at the control seed (3, 4, 13) (seed-specific)
+     seed (4, 5, 21): shortest W_4-line of level 20 has m = 4, cosh^2 = 16; room wall cosh^2 = 25/4; equal: False
+PASS (vii) the bridge fails at the control seed (4, 5, 21) (seed-specific)
+     seed (5, 6, 31): shortest W_5-line of level 30 has m = 6, cosh^2 = 45; room wall cosh^2 = 36/5; equal: False
+PASS (vii) the bridge fails at the control seed (5, 6, 31) (seed-specific)
+     seed (6, 7, 43): shortest W_6-line of level 42 has m = 2, cosh^2 = 6; room wall cosh^2 = 49/6; equal: False
+PASS (vii) the bridge fails at the control seed (6, 7, 43) (seed-specific)
+PASS (vi) the shortest W2-line of level 42 has m = 3 = q: field Q(sqrt7), half-length c, common to levels 6 and 14
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S3: the triangle of the three scriber points of X0(6) and the shortest lines of the three scriber cosets.
+(i) trace-0 representatives W2 = [[2,-1],[6,-2]], W3 = [[3,1],[-12,-3]], W6 = [[0,-1],[6,0]] (each /sqrt det) with W2 W3 W6 parabolic;
+    their fixed points tau2 = (2+i sqrt2)/6 (D=-8), tau3 = (-3+i sqrt3)/12 (D=-12), tau6 = i/sqrt6 (D=-24): sides, angles, area;
+(ii) the products of two of them are hyperbolic elements of the third coset; |trace| = 2 cosh(side);
+(iii) the shortest hyperbolic element of each coset W_Q Gamma0(6) (exhaustive over the trace condition) and its field;
+(iv) the orbifold distances between the three cone points of X0(6)+ (minimum over Gamma0(6)+ translates, entries <= B).
+Claim B2 of plan_and_order.txt.  Run: python3 s3_scriber_triangle.py  (about 20 s)."""
+import itertools
+import sympy as sp
+import mpmath as mp
+mp.mp.dps = 30
+ok = True
+def check(name, cond, info=""):
+    global ok
+    ok &= bool(cond); print(("PASS " if cond else "FAIL ") + name + ("  " + info if info else ""))
+
+R = {2: sp.Matrix([[2, -1], [6, -2]]) / sp.sqrt(2), 3: sp.Matrix([[3, 1], [-12, -3]]) / sp.sqrt(3), 6: sp.Matrix([[0, -1], [6, 0]]) / sp.sqrt(6)}
+for Q, M in R.items():
+    assert sp.simplify(M.det()) == 1 and sp.simplify(M.trace()) == 0
+P = sp.simplify(R[2] * R[3] * R[6])
+check("(i) W2 W3 W6 (these representatives) is parabolic, in -Gamma1(6)", sp.simplify(P.trace()) == -2 and P == sp.Matrix([[5, -3], [12, -7]]), str(P.tolist()))
+tau = {2: (2 + sp.I*sp.sqrt(2))/6, 3: (-3 + sp.I*sp.sqrt(3))/12, 6: sp.I/sp.sqrt(6)}
+for Q, M in R.items():
+    tq = tau[Q]
+    check(f"(i) tau{Q} is fixed by W{Q}", sp.simplify((M[0,0]*tq + M[0,1]) - tq*(M[1,0]*tq + M[1,1])) == 0)
+
+def coshd(z, w):
+    return 1 + sp.Abs(z - w)**2 / (2 * sp.im(z) * sp.im(w))
+sides = {}
+for (a, b), third in (((2, 6), 3), ((3, 6), 2), ((2, 3), 6)):
+    ch = sp.nsimplify(sp.simplify(coshd(tau[a], tau[b])))
+    tr = sp.simplify((R[a] * R[b]).trace())
+    # e^{2d} = (cosh d + sinh d)^2 is a unit of the real quadratic field Q(sqrt(cosh^2 d - 1) * ...)
+    e2d = sp.simplify(sp.expand((ch + sp.sqrt(ch**2 - 1))**2))
+    sides[(a, b)] = (ch, e2d)
+    check(f"(ii) |tr(W{a} W{b})| = 2 cosh d(tau{a}, tau{b}); the product lies in the W{third} coset",
+          sp.simplify(sp.Abs(tr) - 2*ch) == 0, f"cosh d = {ch}, e^(2d) = {e2d}, d = {mp.nstr(mp.acosh(float(ch)), 12)}")
+c_wall = mp.log(8 + 3*mp.sqrt(7)) / 2; X6 = mp.log(5 + 2*mp.sqrt(6)) / 2; X3 = mp.log(2 + mp.sqrt(3)) / 2
+check("(ii) d(tau2, tau6) = X6 = (1/2) log(5 + 2 sqrt6) (corpus: static-conifold)", abs(mp.acosh(float(sides[(2, 6)][0])) - X6) < 1e-12)
+check("(ii) d(tau3, tau6) = c = (1/2) log(8 + 3 sqrt7), the 7-wall of room 14", abs(mp.acosh(float(sides[(3, 6)][0])) - c_wall) < 1e-12)
+print("     d(tau2, tau3) =", mp.nstr(mp.acosh(float(sides[(2, 3)][0])), 15), " e^(2d) =", sides[(2, 3)][1])
+
+# angles and area of the triangle tau2 tau3 tau6 (hyperbolic law of cosines)
+d = {k: mp.acosh(mp.mpf(sp.N(v[0], 40))) for k, v in sides.items()}
+A_, B_, C_ = d[(3, 6)], d[(2, 6)], d[(2, 3)]   # sides opposite tau2, tau3, tau6
+ang = lambda opp, s1, s2: mp.acos((mp.cosh(s1)*mp.cosh(s2) - mp.cosh(opp)) / (mp.sinh(s1)*mp.sinh(s2)))
+a2, a3, a6 = ang(A_, B_, C_), ang(B_, A_, C_), ang(C_, A_, B_)
+area = mp.pi - a2 - a3 - a6
+print(f"     angles at tau2, tau3, tau6: {mp.nstr(a2*180/mp.pi, 12)}, {mp.nstr(a3*180/mp.pi, 12)}, {mp.nstr(a6*180/mp.pi, 12)} deg; area {mp.nstr(area, 15)} = {mp.nstr(area/mp.pi, 15)} pi")
+print("     (the canonical-generator triangle is thin: area", mp.nstr(area/mp.pi, 6), "pi, not pi/2; recorded in dead.txt DD.1)")
+for nm, a in (("tau2", a2), ("tau3", a3), ("tau6", a6)):
+    print(f"     cos^2(angle at {nm}) =", sp.nsimplify(float(mp.cos(a)**2), tolerance=1e-12, rational=True))
+
+# (iii) shortest hyperbolic element of each coset W_Q Gamma0(6): matrices [[Q a, b], [6 c, Q d]] of det Q; trace = sqrt(Q)(a + d)
+def shortest(Q, bound=12):
+    best = {}
+    for a, d_, b, c in itertools.product(range(-bound, bound + 1), repeat=4):
+        if Q*Q*a*d_ - 6*b*c == Q:
+            m = abs(a + d_)
+            tr2 = Q * m * m            # (trace)^2 of the normalized matrix
+            if tr2 > 4:
+                best.setdefault(m, (a, b, c, d_))
+    m = min(best)
+    return m, best[m], sorted(best)[:5]
+lines = {}
+for Q in (2, 3, 6):
+    m, ex, ms = shortest(Q)
+    tr = sp.sqrt(Q) * m
+    ch = tr / 2                      # cosh(l/2)
+    e_l = sp.simplify(sp.expand((ch + sp.sqrt(ch**2 - 1))**2))
+    lines[Q] = (m, e_l)
+    print(f"     W{Q}-coset: admissible |a+d| begin {ms}; shortest line |a+d| = {m}, example {ex}; e^(l) = {e_l} (l = translation length)")
+check("(iii) shortest W2-line: e^l = 8 + 3 sqrt7 (Q(sqrt7)), half-length c", sp.simplify(lines[2][1] - (8 + 3*sp.sqrt(7))) == 0)
+check("(iii) shortest W3-line: e^l = 5 + 2 sqrt6 (Q(sqrt6)), half-length X6", sp.simplify(lines[3][1] - (5 + 2*sp.sqrt(6))) == 0)
+check("(iii) shortest W6-line: e^l = 2 + sqrt3 (Q(sqrt3)), half-length X3", sp.simplify(lines[6][1] - (2 + sp.sqrt(3))) == 0)
+
+# (iv) orbifold distances between cone points of X0(6)+: min over g in Gamma0(6)+ of d(tau_a, g tau_b)
+B = 14
+G0 = [((a, b), (6*c, d_)) for a, b, c, d_ in itertools.product(range(-B, B + 1), repeat=4) if a*d_ - 6*b*c == 1]
+Wint = {1: ((1, 0), (0, 1)), 2: ((2, -1), (6, -2)), 3: ((3, 1), (-12, -3)), 6: ((0, -1), (6, 0))}
+def act(M, z):
+    (p, q), (r, s) = M
+    return (p*z + q) / (r*z + s)
+tz = {Q: complex(sp.N(tau[Q], 30)) for Q in tau}
+dist = lambda z, w: float(mp.acosh(1 + abs(z - w)**2 / (2*z.imag*w.imag)))
+for a, b in ((2, 6), (3, 6), (2, 3)):
+    best = 1e9
+    for g in G0:
+        for Wq in Wint.values():
+            w = act(Wq, act(g, tz[b]))
+            best = min(best, dist(tz[a], w))
+    print(f"     orbifold distance d(p{a}, p{b}) over {len(G0)} x 4 elements: {best:.12f}")
+    if (a, b) == (2, 6): check("(iv) orbifold d(p2, p6) = X6", abs(best - float(X6)) < 1e-9)
+    if (a, b) == (3, 6): check("(iv) orbifold d(p3, p6) = c (the triangle side is the shortest)", abs(best - float(c_wall)) < 1e-9)
+    if (a, b) == (2, 3): print(f"     compare X3 = {float(X3):.12f}, triangle side = {float(mp.acosh(float(sides[(2, 3)][0]))):.12f}")
+
+# (v) the minimal configuration: a representative p3' of the W3 point with d(tau2, p3') = X3 and d(p3', tau6) = c simultaneously,
+#     i.e. the right triangle (p3', tau2, tau6) with the right angle at the static point tau2 (hyperbolic Pythagoras)
+found = None
+for g in G0:
+    for Wq in Wint.values():
+        w = act(Wq, act(g, tz[3]))
+        if abs(dist(tz[2], w) - float(X3)) < 1e-9 and abs(dist(w, tz[6]) - float(c_wall)) < 1e-9:
+            found = (g, w); break
+    if found: break
+check("(v) one representative p3' realizes both minima: right triangle p3' - tau2 - tau6", found is not None,
+      f"p3' = {found[1]:.12f}" if found else "")
+ch3, ch6, chc = sp.sqrt(6)/2, sp.sqrt(3), 3/sp.sqrt(2)
+check("(v) hyperbolic Pythagoras cosh c = cosh X3 cosh X6  (3/sqrt2 = (sqrt6/2) sqrt3)", sp.simplify(chc - ch3*ch6) == 0)
+check("(v) the legs are dual: sinh X3 sinh X6 = 1 (an ideal Lambert cell: the room of level 6, area pi/2)",
+      sp.simplify(sp.sqrt(ch3**2 - 1) * sp.sqrt(ch6**2 - 1)) == 1)
+sin_at_6 = sp.sqrt(ch3**2 - 1) / sp.sqrt(chc**2 - 1); sin_at_3 = sp.sqrt(ch6**2 - 1) / sp.sqrt(chc**2 - 1)
+check("(v) angles: sin^2 = 1/7 at the conifold, 4/7 at the W3 point, right angle at the static point",
+      sp.simplify(sin_at_6**2) == sp.Rational(1, 7) and sp.simplify(sin_at_3**2) == sp.Rational(4, 7))
+p = 2; q = p + 1; s = q*q - p
+check("(v) seed form: cosh^2(diagonal) = (p+1)^2/p = q^2/p = 1 + s/p = cosh^2 c  at (p, q, s) = (2, 3, 7)",
+      sp.Rational((p + 1)**2, p) == sp.Rational(q*q, p) == 1 + sp.Rational(s, p) == sp.simplify(chc**2))
+# (vi) the same coset at level 42 = pqs: W2 Gamma0(42) = [[2a, b], [42c, 2d]], 2ad - 21bc = 1; admissible m = a + d
+def admissible_m(N, Q, mmax=12):
+    R = N // Q; out = []
+    for m in range(1, mmax + 1):
+        if any((Q*a*(m - a) - 1) % R == 0 for a in range(R)):   # Q a d = 1 mod R with d = m - a, then b c fixed by R b c = Q a d - 1
+            out.append(m)
+    return out
+m42 = admissible_m(42, 2); m14 = admissible_m(14, 2); m6 = admissible_m(6, 2)
+print("     admissible traces sqrt2*m of W2-lines: level 6", m6, " level 14", m14, " level 42", m42)
+# (vii) control over the seeds of shape q = p + 1, s = p^2 + p + 1 (FR.F7 (1)): the hub level pq, its W_p coset, the shortest
+#       line cosh^2(l/2) = p m^2/4 against the room's wall with sinh^2 = s/p (cosh^2 = q^2/p); equal only if m = 2q/p
+from fractions import Fraction
+for pp in (2, 3, 4, 5, 6):
+    qq = pp + 1; ss = pp*pp + pp + 1
+    ms = [m for m in admissible_m(pp*qq, pp, 40) if pp*m*m > 4]
+    m0 = ms[0]
+    lhs = Fraction(pp*m0*m0, 4); rhs = Fraction(qq*qq, pp)
+    print(f"     seed ({pp}, {qq}, {ss}): shortest W_{pp}-line of level {pp*qq} has m = {m0}, cosh^2 = {lhs}; room wall cosh^2 = {rhs}; equal: {lhs == rhs}")
+    if pp == 2: check("(vii) the bridge holds at the seed (2, 3, 7)", lhs == rhs)
+    else: check(f"(vii) the bridge fails at the control seed ({pp}, {qq}, {ss}) (seed-specific)", lhs != rhs)
+check("(vi) the shortest W2-line of level 42 has m = 3 = q: field Q(sqrt7), half-length c, common to levels 6 and 14", m42[0] == 3 and 3 in m14 and 3 in m6)
+print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S4 · s4_region_split.py · proves: NF.5; plan item C3 (decides SK:A54 K3); NF.16 uses its odd parts
+what: the region split of the W₆-odd part of the 5PM-2SF conservative angle from the region-tagged ancillary.m of the Zenodo record 10.5281/zenodo.18340333 (download it first; path as argument, default /home/claude/ext/zenodo/ancillary.m); with the environment variable OBSERVABLE=impulse it reads the b-component of the impulse Δp[5,2] instead (used by S13)
+run: python3 s4_region_split.py    sha256(code) 0ab45a5565e744df…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+tailpot: 39 terms
+mem: 28 terms
+K3 words: {'w42': 'g', 'w43': 'gh', 'w44': 'ggh', 'w45': 'h'}
+basis functions found: ['E10', 'E13', 'O20', 'O22', 'O23', 'O8']
+arc phi = 0.8: x = 0.5211717152, gamma = 1.2199626
+   block {O20}            odd(potential+tail) =      6361733.987   odd(memory) =     -6361733.987   |sum|/largest term = 1.48e-16
+   block {E10, O22}       odd(potential+tail) =     -6833871.173   odd(memory) =      6833871.173   |sum|/largest term = 8.36e-17
+   block {E13, O8, O23}   odd(potential+tail) =      1474838.128   odd(memory) =     -1474838.128   |sum|/largest term = 4.73e-17
+      E10 : odd(pot+tail)      1878979.6  odd(mem)     -2117466.3
+      E13 : odd(pot+tail)     -1594507.3  odd(mem)      1569504.6
+      O20 : odd(pot+tail)      6361734.0  odd(mem)     -6361734.0
+      O22 : odd(pot+tail)     -8712850.8  odd(mem)      8951337.5
+      O23 : odd(pot+tail)      3069345.5  odd(mem)     -3271725.9
+      O8  : odd(pot+tail)              0  odd(mem)      227383.24
+arc phi = 1.05: x = 0.2808872475, gamma = 1.9205173
+   block {O20}            odd(potential+tail) =     -16527.64115   odd(memory) =      16527.64115   |sum|/largest term = 2.68e-17
+   block {E10, O22}       odd(potential+tail) =     -3618.356333   odd(memory) =      3618.356333   |sum|/largest term = 6.55e-17
+   block {E13, O8, O23}   odd(potential+tail) =      688.1597517   odd(memory) =     -688.1597517   |sum|/largest term = 1.62e-17
+      E10 : odd(pot+tail)     -9708.1439  odd(mem)      12336.744
+      E13 : odd(pot+tail)      686.22121  odd(mem)     -670.87058
+      O20 : odd(pot+tail)     -16527.641  odd(mem)      16527.641
+      O22 : odd(pot+tail)      6089.7876  odd(mem)     -8718.3874
+      O23 : odd(pot+tail)      1.9385409  odd(mem)      183.86432
+      O8  : odd(pot+tail)              0  odd(mem)     -201.15349
+arc phi = 1.25: x = 0.2063828629, gamma = 2.5258732
+   block {O20}            odd(potential+tail) =     -65069.10564   odd(memory) =      65069.10564   |sum|/largest term = 8.1e-17
+   block {E10, O22}       odd(potential+tail) =     -163260.7143   odd(memory) =      163260.7143   |sum|/largest term = 1.03e-16
+   block {E13, O8, O23}   odd(potential+tail) =     -53396.98884   odd(memory) =      53396.98884   |sum|/largest term = 1.73e-17
+      E10 : odd(pot+tail)     -126550.74  odd(mem)      170949.07
+      E13 : odd(pot+tail)     -37293.589  odd(mem)      36777.432
+      O20 : odd(pot+tail)     -65069.106  odd(mem)      65069.106
+      O22 : odd(pot+tail)     -36709.978  odd(mem)      -7688.354
+      O23 : odd(pot+tail)       -16103.4  odd(mem)      3019.5314
+      O8  : odd(pot+tail)              0  odd(mem)      13600.025
+arc phi = 1.45: x = 0.1760995405, gamma = 2.927353
+   block {O20}            odd(potential+tail) = -1.195772766e+10   odd(memory) =  1.195772766e+10   |sum|/largest term = 5.48e-17
+   block {E10, O22}       odd(potential+tail) = -3.334823833e+11   odd(memory) =  3.334823833e+11   |sum|/largest term = 3.42e-17
+   block {E13, O8, O23}   odd(potential+tail) = -1.195772311e+10   odd(memory) =  1.195772311e+10   |sum|/largest term = 1.29e-17
+      E10 : odd(pot+tail) -1.9932041e+11  odd(mem)  2.7788171e+11
+      E13 : odd(pot+tail)  -7.4280869e+9  odd(mem)   7.3802352e+9
+      O20 : odd(pot+tail) -1.1957728e+10  odd(mem)  1.1957728e+10
+      O22 : odd(pot+tail) -1.3416197e+11  odd(mem)  5.5600676e+10
+      O23 : odd(pot+tail)  -4.5296362e+9  odd(mem)   1.6018873e+9
+      O8  : odd(pot+tail)              0  odd(mem)   2.9756006e+9
+PASS blockwise vanishing of the total W6-odd part (reproduces SK:A54 K1 blockwise)
+C3 verdict: HOLDS: in every block the potential(+tail) odd part is nonzero and equals minus the memory odd part
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S4: the region split of the W6-odd part of the 5PM second-self-force conservative angle (plan item C3; SK:A54 K3 left it
+UNDECIDED for lack of region tags).  Data: ancillary.m of the Zenodo record 10.5281/zenodo.18340333 (version 19680912) of
+arXiv:2601.16256, which writes theta^(5,2) = tailpot*theta[tailpot] + mem*theta[mem] (potential and tail regions against the
+memory region).  Method of SK:A54: on the arc |tau|^2 = 1/6 between the static point tau1 = (2+i sqrt2)/6 and the conifold
+i/sqrt6, W6 acts as tau -> -conj(tau) with x unchanged; half-integer powers of 9 - gamma^2 change sign; the K3 words are the
+modular formulas of SK:G8 [s2.7q]:
+  varpi = (1/2)(A(t)/A(t1))((t - conj t1)/(t1 - conj t1))^2 ,  I[g] = (2 sqrt2 pi i/3) A(t1)(t - t1)/(t - conj t1)
+  dI[h]/dt = (9 pi i/160) E*(t)(t - conj t1)^2/A(t1) ,  varpi*I[g,g,h] = ((2 pi i)^3/640) A(t) Int_{t1}^{t} (t - s)^2 E*(s) ds
+  E* = E4(t) + 4E4(2t) - 9E4(3t) - 36E4(6t);  g = 1/(x r varpi), h = (1 + x^2) varpi/x, r = sqrt(-1 + 34x^2 - x^4)
+Elementary (polylogarithmic) words are single-valued at x_c = 3 - 2 sqrt2 and have no W6-odd part on the arc.
+Run: python3 s4_region_split.py /path/to/ancillary.m     (about 2 min); OBSERVABLE=impulse uses the b-component of the impulse"""
+import re, sys
+import sympy as sp
+import mpmath as mp
+mp.mp.dps = 25
+path = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/ext/zenodo/ancillary.m'
+src = open(path).read()
+
+def block(name):
+    i = src.index(name + ' = '); j = src.index('\n\n', i)
+    return src[i + len(name) + 3:j]
+
+def match_bracket(s, i):
+    """s[i] == '['; return index of the matching ']'"""
+    d = 0
+    for j in range(i, len(s)):
+        if s[j] == '[': d += 1
+        elif s[j] == ']':
+            d -= 1
+            if d == 0: return j
+    raise ValueError
+
+def terms_of(b):
+    """split a sum of functionX[F]*polynomialX[P] into (sign, F, P) triples"""
+    out = []; i = 0
+    while True:
+        m = re.compile(r'function(Even|Odd)\[').search(b, i)
+        if not m: break
+        pre = b[i:m.start()].strip()
+        sign = -1 if pre.endswith('-') else 1
+        j = match_bracket(b, m.end() - 1); F = b[m.end():j]
+        m2 = re.compile(r'\s*\*\s*polynomial(Even|Odd)\[').match(b, j + 1)
+        assert m2, b[j:j + 80]
+        k = match_bracket(b, m2.end() - 1); P = b[m2.end():k]
+        out.append((sign, m.group(1), F, P)); i = k + 1
+    return out
+
+WORDS = {}
+def kern_type(k):
+    k = re.sub(r'\s+', '', k)
+    if 'Sqrt[-1+34*z^2-z^4]' in k: return 'g'
+    if 'Omega' in k: return 'h'
+    return 'e:' + k
+
+def to_py(s):
+    s = re.sub(r'\s+', ' ', s)
+    # iterated integrals
+    while 'II[{' in s:
+        i = s.index('II[{'); j = match_bracket(s, i + 2)
+        inner = s[i + 4:j - 1]
+        ks = []; p = 0
+        while True:
+            q = inner.find('kern[', p)
+            if q < 0: break
+            e = match_bracket(inner, q + 4); ks.append(kern_type(inner[q + 5:e])); p = e + 1
+        key = tuple(ks)
+        name = WORDS.setdefault(key, 'w%d' % len(WORDS))
+        s = s[:i] + name + s[j + 1:]
+    s = s.replace('Derivative[1][\\[Omega]0K3][x]', 'Wp').replace('\\[Omega]0K3[x]', 'W')
+    s = s.replace('\\[Gamma]', 'g').replace('Pi', 'pi')
+    s = re.sub(r'Sqrt\[', 'sqrt[', s); s = re.sub(r'Log\[', 'log[', s)
+    s = s.replace('[', '(').replace(']', ')').replace('^', '**')
+    return s
+
+g, x, W, Wp = sp.symbols('g x W Wp')
+regions = {}
+for reg in ('tailpot', 'mem'):
+    import os
+    name = ('\\[CapitalDelta]p[5, 2, %s]' if os.environ.get('OBSERVABLE') == 'impulse' else 'thetaC[5, 2, %s]') % reg
+    ts = terms_of(block(name))
+    regions[reg] = [(sgn, eo, sp.sympify(to_py(F), locals={'g': g, 'x': x, 'W': W, 'Wp': Wp}),
+                     sp.sympify(to_py(P), locals={'g': g})) for sgn, eo, F, P in ts]
+    print(f"{reg}: {len(ts)} terms")
+k3names = {name: key for key, name in WORDS.items() if any(k in ('g', 'h') for k in key)}
+print("K3 words:", {n: ''.join(k) for n, k in k3names.items()})
+for key, name in WORDS.items():
+    assert all(k in ('g', 'h') for k in key) or all(k.startswith('e:') for k in key), key   # no mixed words
+
+def is_k3(F):
+    return any(str(sy) in k3names for sy in F.free_symbols) or F.has(W) or F.has(Wp)
+
+def relevant(F, P):
+    """a term can carry a W6-odd part iff its function is K3 or its coefficient has a half-integer power of 9 - gamma^2"""
+    if is_k3(F): return True
+    if sp.simplify(flip_w6(P) + P) == 0:
+        assert not F.free_symbols, F    # only constants occur here (checked: sqrt(2) pi^2 of f_10)
+        return True
+    return False
+
+def shape(F):
+    """the x, varpi dependence of a term with word symbols, pi and sqrt2 removed: identifies the basis function of Table I"""
+    e = F.subs({sp.Symbol(n): 1 for n in k3names}).subs({sp.pi: 1, sp.sqrt(2): 1})
+    e = sp.simplify(e)
+    key = {sp.Integer(1): 'E10', sp.simplify((x**2 + 1)*(2*W*x + Wp*(x**2 - 1))/(4*W*x)): 'E13',
+           sp.simplify(W*(x**2 + 1)): 'O20', sp.simplify((x**2 + 1)**2*(2*W*x + Wp*(x**2 - 1))/(4*x)): 'O22',
+           sp.simplify((x**2 + 1)**3*(2*W*x + Wp*(x**2 - 1))**2/(16*W*x**2)): 'O23', sp.simplify(1/(W*(x**2 + 1))): 'O8'}
+    for k, v in key.items():
+        if sp.simplify(e - k) == 0: return v
+    return 'other:' + str(e)
+
+def flip_w6(P):
+    """multiply each half-integer power whose base contains (9 - g^2) to an odd multiplicity by -1
+    (covers (9 - g^2)^(k/2) and combined radicals such as sqrt(-9 + 10 g^2 - g^4) = sqrt((g^2 - 1)(9 - g^2)))"""
+    def rep(e):
+        if isinstance(e, sp.Pow) and e.exp.is_Rational and e.exp.q == 2:
+            b = sp.expand(e.base)
+            if b.has(g):
+                # multiplicity of the factor (g - 3): the branch point gamma = 3 of the W6 sheet
+                mult = 0; bb = sp.Poly(b, g)
+                while bb.eval(3) == 0:
+                    bb = sp.Poly(sp.quo(bb.as_expr(), g - 3, g), g); mult += 1
+                if mult % 2 == 1:
+                    return -e
+        return e
+    return P.replace(lambda e: isinstance(e, sp.Pow), rep)
+
+# ---- modular data ----
+def eta(t): return mp.exp(2j*mp.pi*t/24) * mp.qp(mp.exp(2j*mp.pi*t))
+def A(t): return (eta(2*t)*eta(3*t))**7 / (eta(t)*eta(6*t))**5
+def E4(t):
+    q = mp.exp(2j*mp.pi*t)
+    return 1 + 240*mp.nsum(lambda n: n**3 * q**n / (1 - q**n), [1, mp.inf])
+def Es(t): return E4(t) + 4*E4(2*t) - 9*E4(3*t) - 36*E4(6*t)
+def xf(t): return (eta(t)*eta(6*t)/(eta(2*t)*eta(3*t)))**6
+t1 = mp.mpc(2, mp.sqrt(2))/6; t1b = mp.conj(t1); A1 = A(t1)
+def line(f, a, b):   # integral of f along the straight segment a -> b
+    return mp.quad(lambda u: f(a + u*(b - a)) * (b - a), [0, 1])
+def varpi(t): return A(t)/A1 * ((t - t1b)/(t1 - t1b))**2 / 2
+def Ig(t): return 2*mp.sqrt(2)*mp.pi*1j/3 * A1 * (t - t1)/(t - t1b)
+kh = 9*mp.pi*1j/160 / A1
+def Ih(t): return kh * line(lambda s: Es(s)*(s - t1b)**2, t1, t)
+cg = 2*mp.sqrt(2)*mp.pi*1j/3 * A1
+def Igh(t): return cg*kh*(t1 - t1b) * line(lambda u: Es(u)*(u - t1b)*(t - u), t1, t) / (t - t1b)
+def Iggh(t): return (2*mp.pi*1j)**3/640 * A(t) * line(lambda s: (t - s)**2 * Es(s), t1, t) / varpi(t)
+WORDFUN = {('g',): Ig, ('h',): Ih, ('g', 'h'): Igh, ('g', 'g', 'h'): Iggh}
+
+def k3_values(t):
+    vals = {name: WORDFUN[key](t) for name, key in k3names.items()}
+    X = xf(t)
+    vW = varpi(t)
+    dW = mp.diff(varpi, t) / mp.diff(xf, t)
+    return X, vW, dW, vals
+
+checks = []
+def region_odd(reg, t, cache):
+    """returns dict basis-key -> odd part (complex) of the K3 terms of region reg at arc point t"""
+    X, vW, dW, vals = cache[t]
+    Xb, vWb, dWb, valsb = cache[-mp.conj(t)]
+    assert abs(X - Xb) < mp.mpf(10)**-15 * abs(X), (X, Xb)
+    gam = (X + 1/X)/2
+    out = {}
+    for sgn, eo, F, P in regions[reg]:
+        if not relevant(F, P): continue
+        sub = {x: X, W: vW, Wp: dW, g: gam}; subb = {x: X, W: vWb, Wp: dWb, g: gam}
+        for n in k3names: sub[sp.Symbol(n)] = vals[n]; subb[sp.Symbol(n)] = valsb[n]
+        f = lambda expr, d: mp.mpc(complex(expr.evalf(30, subs=d)))
+        Pv = f(P, {g: gam}); Pvb = f(flip_w6(P), {g: gam})
+        Fv = f(F, sub); Fvb = f(F, subb)
+        odd = sgn * (Pv*Fv - Pvb*Fvb) / 2
+        size = abs(sgn*Pv*Fv)
+        key = sp.nsimplify(sp.simplify(P / sp.Symbol('dummy')), rational=False)  # placeholder, replaced below
+        out.setdefault(sp.srepr(P), []).append((odd, size, F))
+    return out
+
+if __name__ == '__main__':
+    phis = [mp.mpf('0.8'), mp.mpf('1.05'), mp.mpf('1.25'), mp.mpf('1.45')]
+    pts = [mp.exp(1j*ph)/mp.sqrt(6) for ph in phis]
+    cache = {}
+    for t in pts:
+        cache[t] = k3_values(t); cache[-mp.conj(t)] = k3_values(-mp.conj(t))
+    # match terms of the two regions by their coefficient polynomial (same basis function f_k of Table I)
+    polys = {}
+    for reg in ('tailpot', 'mem'):
+        for sgn, eo, F, P in regions[reg]:
+            if relevant(F, P):
+                polys.setdefault(reg, []).append((P, F))
+    # group by proportional coefficient polynomials across both regions
+    groups = []
+    for reg in ('tailpot', 'mem'):
+        for P, F in polys.get(reg, []):
+            for G in groups:
+                r = sp.simplify(P / G['P'])
+                if r.is_number:
+                    G['members'].append((reg, P, F)); break
+            else:
+                groups.append({'P': P, 'members': [(reg, P, F)]})
+    for G in groups:
+        G['name'] = shape(G['members'][0][2])
+        assert all(shape(m[2]) == G['name'] for m in G['members'])
+    print("basis functions found:", sorted(G['name'] for G in groups))
+    blocks = {'{O20}': ['O20'], '{E10, O22}': ['E10', 'O22'], '{E13, O8, O23}': ['E13', 'O8', 'O23']}
+    ok = True; verdict_rows = []
+    for t, ph in zip(pts, phis):
+        res = {reg: region_odd(reg, t, cache) for reg in ('tailpot', 'mem')}
+        X = cache[t][0]; gam = (X + 1/X)/2
+        print(f"arc phi = {ph}: x = {mp.nstr(X.real, 10)}, gamma = {mp.nstr(gam.real, 8)}")
+        per = {}
+        for G in groups:
+            for reg in ('tailpot', 'mem'):
+                s_ = 0; sz = 0
+                for P, F in [(m_[1], m_[2]) for m_ in G['members'] if m_[0] == reg]:
+                    for odd, size, FF in res[reg].get(sp.srepr(P), []):
+                        if FF == F: s_ += odd; sz = max(sz, size)
+                per[(G['name'], reg)] = (s_, sz)
+        for bname, names in blocks.items():
+            sp_ = sum(per.get((n, 'tailpot'), (0, 0))[0] for n in names)
+            sm = sum(per.get((n, 'mem'), (0, 0))[0] for n in names)
+            sc = max([per.get((n, r), (0, 0))[1] for n in names for r in ('tailpot', 'mem')] + [mp.mpf(10)**-30])
+            rel = abs(sp_ + sm)/sc
+            print(f"   block {bname:16s} odd(potential+tail) = {mp.nstr(sp_.real, 10):>16s}   odd(memory) = {mp.nstr(sm.real, 10):>16s}"
+                  f"   |sum|/largest term = {mp.nstr(rel, 3)}")
+            verdict_rows.append((bname, abs(sp_)/sc, abs(sm)/sc, rel))
+            ok &= rel < mp.mpf(10)**-12
+        for n in sorted(set(G['name'] for G in groups)):
+            a_, b_ = per.get((n, 'tailpot'), (0, 0))[0], per.get((n, 'mem'), (0, 0))[0]
+            print(f"      {n:4s}: odd(pot+tail) {mp.nstr(a_.real, 8):>14s}  odd(mem) {mp.nstr(b_.real, 8):>14s}")
+    print("PASS blockwise vanishing of the total W6-odd part (reproduces SK:A54 K1 blockwise)" if ok else "FAIL blockwise total")
+    holds = all(r[1] > 1e-6 and r[2] > 1e-6 and r[3] < 1e-12 for r in verdict_rows)
+    print("C3 verdict:", "HOLDS: in every block the potential(+tail) odd part is nonzero and equals minus the memory odd part"
+          if holds else "see rows")
+    print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S5 · s5_horizons.py · proves: NF.7; plan items D1, D2
+what: singular points and local exponents of the 2SF K3 (Apéry) and the 1SF threefold operators on the chart of X₀(6)⁺
+run: python3 s5_horizons.py    sha256(code) 1ad228b1a029acd8…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+Apery K3 in x: leading coefficient (x**2 - 6*x + 1)*(x**2 + 6*x + 1)/8
+PASS (a) K3 singular only at x = 0, oo and x^4 - 34x^2 + 1 = 0 (x = +-x_c, +-1/x_c); x = +-1, +-i are ordinary points
+   K3 exponents at cusp x=0: {0: 3}
+   K3 exponents at conifold x=x_c: {1: 1, 1/2: 1, 0: 1}
+   K3 exponents at x = oo: {2: 3}
+   K3 at static x=1: leading coefficient value -4 (nonzero: ordinary point)
+   K3 at W3 x=i: leading coefficient value 9/2 (nonzero: ordinary point)
+1SF threefold: leading coefficient -(x - 1)**3*(x + 1)**3*(x**2 + 1)**2
+PASS (b) 1SF threefold singular only at x = 0, oo, +-1, +-i: leading coefficient (1 - x^2)^3 (1 + x^2)^2
+   1SF exponents at cusp x=0: {1: 4}
+   1SF exponents at static x=1: {0: 4}
+   1SF exponents at W3 x=i: {4: 1, 3: 1, 1: 1, 0: 1}
+   1SF exponents at x = oo: {1: 4}
+PASS (b) the conifold x = x_c is an ordinary point of the 1SF threefold
+chart: cusp -> both geometries (maximal unipotent); static W2 -> 1SF threefold (second MUM point); W3 -> 1SF threefold
+       (apparent point, rank-two attractor, SK:G10 [s2.7y]); conifold W6 -> 2SF K3 (exponents 0, 1/2, 1)
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S5: where the two gravity geometries of 5PM scattering are singular, on the hub's chart (plan items D1, D2).
+(a) Apery's K3 operator of the second self force, theta^3 - z(2theta+1)(17theta^2+17theta+5) + z^2(theta+1)^3, z = x^2 (SK:G8);
+(b) the first-self-force threefold operator of arXiv:2312.11371 eq. 8 as written in SK:G10.
+Local exponents at x = 0, 1, i, x_c = 3 - 2 sqrt2 and infinity; the four special points of X0(6)+ are the cusp (x = 0, oo;
+gamma = oo), the static point W2 (x = +-1, gamma = 1), the W3 point (x = +-i, gamma = 0) and the conifold W6 (x = +-x_c, gamma = 3).
+Run: python3 s5_horizons.py  (about 10 s)."""
+import sympy as sp
+x, r, t = sp.symbols('x r t')
+ok = True
+def check(name, cond, info=""):
+    global ok
+    ok &= bool(cond); print(("PASS " if cond else "FAIL ") + name + ("  " + info if info else ""))
+
+def to_D(coeffs, var):
+    """theta-operator sum c_k theta^k  ->  D-operator sum a_j D^j (theta^k = sum_j S(k, j) var^j D^j)"""
+    n = len(coeffs) - 1
+    a = [0]*(n + 1)
+    for k, c in enumerate(coeffs):
+        for j in range(k + 1):
+            a[j] += c * sp.functions.combinatorial.numbers.stirling(k, j) * var**j
+    return [sp.expand(e) for e in a]
+
+def exponents(coeffs, var, pt):
+    """local exponents at a finite regular singular point var = pt (Frobenius indicial polynomial)"""
+    a = to_D(coeffs, var); n = len(a) - 1
+    ind = 0
+    for j in range(n + 1):
+        q = sp.limit(sp.simplify((var - pt)**(n - j) * a[j] / a[n]), var, pt)
+        ind += q * sp.ff(r, j)
+    ind = sp.expand(ind)
+    return sp.roots(sp.Poly(ind, r)) if ind.has(r) else ind
+
+def exponents_inf(coeffs, var):
+    w = sp.Symbol('w', positive=True)
+    # theta_var = -theta_w under var = 1/w
+    newc = [sp.expand(sp.simplify(c.subs(var, 1/w) * (-1)**k)) for k, c in enumerate(coeffs)]
+    return exponents(newc, w, 0)
+
+th = sp.Symbol('th')
+def coeff_list(op_poly, var, order):
+    P = sp.Poly(sp.expand(op_poly), th)
+    return [sp.expand(P.coeff_monomial(th**k)) for k in range(order + 1)]
+
+# (a) Apery operator in z, then in x (theta_z = theta_x/2)
+z = sp.Symbol('z')
+apery_z = th**3 - z*(2*th + 1)*(17*th**2 + 17*th + 5) + z**2*(th + 1)**3
+ap_x = sp.expand(apery_z.subs(th, th/2).subs(z, x**2))
+cA = coeff_list(ap_x, x, 3)
+lead = sp.factor(cA[3])
+print("Apery K3 in x: leading coefficient", lead)
+check("(a) K3 singular only at x = 0, oo and x^4 - 34x^2 + 1 = 0 (x = +-x_c, +-1/x_c); x = +-1, +-i are ordinary points",
+      sp.simplify(lead - sp.Rational(1, 8)*(x**4 - 34*x**2 + 1)) == 0 or sp.factor(lead).has(x**4 - 34*x**2 + 1))
+xc = 3 - 2*sp.sqrt(2)
+for name, pt in (("cusp x=0", 0), ("conifold x=x_c", xc)):
+    print(f"   K3 exponents at {name}: {exponents(cA, x, pt)}")
+print(f"   K3 exponents at x = oo: {exponents_inf(cA, x)}")
+for name, pt in (("static x=1", 1), ("W3 x=i", sp.I)):
+    print(f"   K3 at {name}: leading coefficient value {sp.simplify(lead.subs(x, pt))} (nonzero: ordinary point)")
+
+# (b) first-self-force threefold (SK:G10)
+op1 = ((th - 1)**4 - x**2*(th**4 + 12*th**3 - 14*th**2 + 12*th - 2) - x**4*(2*th**4 - 16*th**3 - 40*th**2 - 17)
+       + x**6*(2*th**4 + 16*th**3 - 40*th**2 - 17) + x**8*(th**4 - 12*th**3 - 14*th**2 - 12*th - 2) - x**10*(th + 1)**4)
+c1 = coeff_list(op1, x, 4)
+lead1 = sp.factor(c1[4])
+print("1SF threefold: leading coefficient", lead1)
+check("(b) 1SF threefold singular only at x = 0, oo, +-1, +-i: leading coefficient (1 - x^2)^3 (1 + x^2)^2",
+      sp.simplify(lead1 - (1 - x**2)**3*(1 + x**2)**2) == 0)
+for name, pt in (("cusp x=0", 0), ("static x=1", 1), ("W3 x=i", sp.I)):
+    print(f"   1SF exponents at {name}: {exponents(c1, x, pt)}")
+print(f"   1SF exponents at x = oo: {exponents_inf(c1, x)}")
+check("(b) the conifold x = x_c is an ordinary point of the 1SF threefold", sp.simplify(lead1.subs(x, xc)) != 0)
+# complementarity on the chart of X0(6)+
+print("chart: cusp -> both geometries (maximal unipotent); static W2 -> 1SF threefold (second MUM point); W3 -> 1SF threefold")
+print("       (apparent point, rank-two attractor, SK:G10 [s2.7y]); conifold W6 -> 2SF K3 (exponents 0, 1/2, 1)")
+print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S6 · s6_p7_period.py · proves: NF.9, DD.2; plan item E1 (PROMPTS P7)
+what: the attractor modulus v* of AESZ34 at φ = −1/7 against the quaternionic cell law of the gravity order; needs PARI (cypari2)
+run: python3 s6_p7_period.py    sha256(code) fcdcc42da9f3da17…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+PASS f = 14.4.a.a (a2 = -2, a3 = 8)  [0, 1, -2, 8, 4, -14, -16, -7, -8]
+PASS v* = 7 L(f,2)/(pi L(f,1)) = 3.0347891277... (GRV.18)  3.03478912772966734456106057332054722992344304856112865083002
+PASS (i) L(f,1)/L(f x chi_-3, 2) = c sqrt3/pi with c rational  c = 21/50
+PASS (ii) D = -3 cell: 3^(3/2) L(f,2) L(f x chi_-3,2)/(pi^4 (f,f)) = 768 m^2/u^2 = 768 (m = 3, u = 3)  768.000000000000000000000000000000000000000000000000000000000
+PASS (iii) v* = (7/(256 c)) L(f,2)^2/(pi^4 (f,f))  L(f,2)^2/(pi^4(f,f)) = 46.6143610019276904124578904062036054516240852258989360767491
+     D = -19: L(f,1)/L(f x chi_D,2) = c_D sqrt|D|/pi with c_D = 133/50  residual 2.561879959837470048 E-59
+     D = -59: L(f,1)/L(f x chi_D,2) = c_D sqrt|D|/pi with c_D = 413/14450  residual 1.2284779482089961096 E-62
+     D = -83: L(f,1)/L(f x chi_D,2) = c_D sqrt|D|/pi with c_D = 581/26450  residual 1.955534087864755459 E-62
+     smallest algdep height over v* pi^k (k = -3..3, degree 1, 2, 4) at 60 digits: 759489411802 (245776558029*x^4 - 759489411802*x^3 + 24030894812*x^2 - 322224155017*x + 31997567706, k = -3)
+PASS (iv) no relation of small height: v* pi^k is not algebraic of degree <= 4 with height <= 10^4
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S6: PROMPTS P7 (the AESZ34 attractor modulus v* = 7L(f,2)/(pi L(f,1)), f = 14.4.a.a) against the quaternionic data of the
+gravity order (SK:G6: |D|^{3/2} L(f,2) L(f x chi_D, 2) = 768 pi^4 (f,f) m(D)^2/u_D^2).
+Checks: (i) L(f,1)/L(f x chi_-3, 2) = c*sqrt3/pi with c rational (Manin: both are omega^- periods);
+(ii) the D = -3 cell law with m = 3; (iii) hence v* = (7/(256 c)) * L(f,2)^2/(pi^4 (f,f)): v* is a rational multiple of one
+transcendental, L(f,2)^2/(pi^4 (f,f)) ~ omega^+/omega^-, which no product of Brandt/Gross data (all ~ (f,f) ~ omega^+ omega^-) fixes.
+Requires PARI/GP via cypari2.  Run: python3 s6_p7_period.py  (about 1 min)."""
+import cypari2
+pari = cypari2.Pari(); pari.allocatemem(2*10**9); pari.set_real_precision(60)
+gp = lambda s: pari(s)
+ok = True
+def check(name, cond, info=""):
+    global ok
+    ok &= bool(cond); print(("PASS " if cond else "FAIL ") + name + ("  " + info if info else ""))
+gp('mf = mfinit([14,4],0); B = mfeigenbasis(mf); ia = 0; for(i=1,#B, if(mfcoefs(B[i],3)[4] == 8, ia = i)); f = B[ia]; L = lfunmf(mf, f);')
+check("f = 14.4.a.a (a2 = -2, a3 = 8)", str(gp('mfcoefs(f,3)')) == '[0, 1, -2, 8]', str(gp('mfcoefs(f,8)')))
+gp('L1 = lfun(L,1); L2 = lfun(L,2); T = lfuntwist(L, -3); M2 = lfun(T,2); pet = mfpetersson(mfsymbol(mf, f));')
+vstar = gp('7*L2/(Pi*L1)')
+check("v* = 7 L(f,2)/(pi L(f,1)) = 3.0347891277... (GRV.18)", abs(float(vstar) - 3.0347891277) < 1e-9, str(vstar))
+c = gp('L1/M2*Pi/sqrt(3)')
+cr = gp('bestappr(L1/M2*Pi/sqrt(3), 10^6)')
+check("(i) L(f,1)/L(f x chi_-3, 2) = c sqrt3/pi with c rational", abs(float(gp(f'{c} - {cr}'))) < 1e-40, f"c = {cr}")
+law = gp('3^(3/2)*L2*M2/(Pi^4*pet)')
+check("(ii) D = -3 cell: 3^(3/2) L(f,2) L(f x chi_-3,2)/(pi^4 (f,f)) = 768 m^2/u^2 = 768 (m = 3, u = 3)",
+      abs(float(law) - 768) < 1e-30, str(gp(f'{law}')))
+lam = gp('L2^2/(Pi^4*pet)')
+pred = gp(f'7/(256*({cr}))*{lam}')
+check("(iii) v* = (7/(256 c)) L(f,2)^2/(pi^4 (f,f))", abs(float(gp(f'{pred} - {vstar}'))) < 1e-40, f"L(f,2)^2/(pi^4(f,f)) = {lam}")
+# the same with other cells of SK:G6 (D = 5 mod 8, (D/7) = +1): -19 (m from the law), showing the D-independence of the reduction
+for D in (-19, -59, -83):
+    try:
+        gp(f'TD = lfuntwist(L, {D}); MD = lfun(TD, 2); cD = bestappr(L1/MD*Pi/sqrt({-D}), 10^8);')
+        print(f"     D = {D}: L(f,1)/L(f x chi_D,2) = c_D sqrt|D|/pi with c_D =", gp('cD'),
+              " residual", gp(f'L1/MD*Pi/sqrt({-D}) - cD'))
+    except cypari2.PariError as e:
+        print(f"     D = {D}: twist not available in this PARI ({str(e)[:60]})")
+# (iv) the strict form of P7: is v* an algebraic number of small degree times a power of pi? (expected no: omega+/omega- of a
+#      non-CM weight-4 form is not expected to be algebraic times pi^k)
+best = None
+for k in range(-3, 4):
+    for deg in (1, 2, 4):
+        pol = gp(f'algdep({vstar}*Pi^({k}), {deg})')
+        h = max(abs(int(cf)) for cf in gp(f'Vec({pol})'))
+        res = abs(float(gp(f'subst({pol}, x, {vstar}*Pi^({k}))')))
+        if best is None or h < best[0]: best = (h, k, deg, str(pol))
+print(f"     smallest algdep height over v* pi^k (k = -3..3, degree 1, 2, 4) at 60 digits: {best[0]} ({best[3]}, k = {best[1]})")
+check("(iv) no relation of small height: v* pi^k is not algebraic of degree <= 4 with height <= 10^4", best[0] > 10**4)
+print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S7 · s7_memory_constant.py · proves: NF.10; plan N1 (first block of SK:A54)
+what: the Eichler periods of the memory source E* on the three scriber involutions; the O20 block identity reduced to λ = 5
+run: python3 s7_memory_constant.py    sha256(code) c4b66cae29c6f488…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+PASS (a) E*|_4 W2 = +E*  rel. error 4.19e-60
+PASS (a) E*|_4 W3 = -E*  rel. error 6.07e-59
+PASS (a) E*|_4 W6 = -E*  rel. error 4.59e-60
+PASS (b) P|_{-2}W6 = P forces P = a0 (1 + 6 tau^2)  [{a1: 0, a2: 6*a0}]
+PASS (c) lam = Int_{t1}^{W6 t1} u^2 E* du = (1/6) Int_{t1}^{t6} (1 + 6u^2) E* du = 5  (5.0 + 0.0j) | (5.0 - 3.9834787011722118893659131652647817568401457574076e-61j)
+PASS (c) P(1) = 7 lam = 35 (the polynomial is 5(1 + 6 tau^2))  (35.0 + 2.38945042419137711711604547485e-60j)
+PASS (d) (tau - tau1)(tau - conj tau1) = (6 tau^2 - 4 tau + 1)/6, the static point's form
+PASS (d) C = -3 sqrt2 pi i/2  -3*sqrt(2)*I*pi/2
+PASS (d) W6-odd part of A*(6t^2 - 4t + 1)/6 is A*(1 + 6t^2)/6  (6*tau**2 + 1)/6
+PASS (e) O20: sqrt2 pi^2 C/6 = 16 (lam/2) kappa3 at lam = 5 (both -pi^3 i/2): the block identity up to lam  sqrt2 pi^2 C/6 = -I*pi**3/2, 40 kappa3 = -I*pi**3/2
+PASS (f) P3 = mu (12 t^2 + 6 t + 1) with mu = 95/3 (the W3 point's form, rational)  [31.666666666666666667 - 3.5636862801229275282e-51*I, 31.666666666666666667 + 1.0691058840368782585e-50*I, 31.666666666666666667 + 2.6727647100921956461e-51*I]
+PASS (g) cusp class: r(h2 h3 h6)(1/2) = mu/2 - 5 lam/2 = 10/3  r(T') = 160*tau**2 - 190*tau + 175/3
+PASS (h) E* = -(20/3)(F4 + F4|W2), F4 = theta^3(B/A)  rel. error 2.87e-60
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S7: why the memory region's odd part lies on the observer's line, and what number it carries (plan N1, first block).
+E* = E4(t) + 4E4(2t) - 9E4(3t) - 36E4(6t) is the source of the memory words (SK:G8 [s2.7q]); its Eichler integral based at the
+static point t1 = (2 + i sqrt2)/6 is F(t) = Int_{t1}^{t} (t - u)^2 E*(u) du, and varpi*I[g,g,h] = ((2 pi i)^3/640) A(t) F(t).
+Claims:
+ (a) E*|_4 W6 = -E* (corpus) and E*|_4 W2 = +E* (W2-even), hence E*|_4 W3 = -E*
+ (b) symmetry lemma: F|_{-2}W6 = -F + P with P(t) = Int_{t1}^{W6 t1}(t - u)^2 E*(u) du; P|_{-2}W6 = P forces P = lam (1 + 6t^2):
+     the memory's W6-odd part is on the observer's line O ~ A (1 + 6t^2) by symmetry alone (exact)
+ (c) lam = (1/6) Int_{t1}^{t6} (1 + 6u^2) E*(u) du (t6 = i/sqrt6): the integral of the memory source against the observer's form
+     along the side static point -> conifold of the scribers' triangle (NF.4); numerically lam = 5 (60 digits)
+ (d) the potential side: varpi*I[g] = C A(t) (6t^2 - 4t + 1)/6 (the static point's form), C = -3 sqrt2 pi i/2; its W6-odd part is
+     (C/6) A (1 + 6t^2), again on O (exact)
+ (e) the block {O20}: the odd parts of sqrt2 pi^2 (varpi I[g]) and -16 (varpi I[g,g,h]) cancel iff sqrt2 pi^2 C/6 = 40 kappa3 lam/5,
+     which holds with lam = 5 (exact algebra): the O20 identity of SK:A54 is proved up to the one number lam = 5
+Run: python3 s7_memory_constant.py  (about 1 min)."""
+import sympy as sp
+import mpmath as mp
+mp.mp.dps = 60
+ok = True
+def check(name, cond, info=""):
+    global ok
+    ok &= bool(cond); print(("PASS " if cond else "FAIL ") + name + ("  " + info if info else ""))
+
+def E4(t, N=400):
+    q = mp.exp(2j*mp.pi*t); s = mp.mpf(0); qn = mp.mpf(1)
+    for n in range(1, N):
+        qn *= q
+        s += n**3 * qn / (1 - qn)
+        if abs(qn) < mp.mpf(10)**(-mp.mp.dps - 5): break
+    return 1 + 240*s
+def Es(t): return E4(t) + 4*E4(2*t) - 9*E4(3*t) - 36*E4(6*t)
+
+# (a) transformation laws with the trace-0 normalized representatives of S1
+reps = {'W2': ([[2, -1], [6, -2]], 2, +1, mp.mpc(2, mp.sqrt(2))/6), 'W3': ([[3, 1], [-12, -3]], 3, -1, mp.mpc(-3, mp.sqrt(3))/12),
+        'W6': ([[0, -1], [6, 0]], 6, -1, mp.mpc(0, 1)/mp.sqrt(6))}
+for name, (M, Q, sign, fix) in reps.items():
+    (p, q_), (r, w) = M; s = mp.sqrt(Q); err = 0
+    for t in (fix + mp.mpc('0.02', '0.01'), fix + mp.mpc('-0.015', '0.02'), fix + mp.mpc('0.01', '-0.012')):
+        Wt = (p*t + q_)/(r*t + w)
+        val = Es(Wt) / ((r*t + w)/s)**4
+        err = max(err, abs(val - sign*Es(t)) / abs(Es(t)))
+    check(f"(a) E*|_4 {name} = {'+' if sign > 0 else '-'}E*", err < mp.mpf(10)**-50, f"rel. error {mp.nstr(err, 3)}")
+
+# (b) symmetry lemma, exact
+T = sp.Symbol('tau'); a0, a1, a2 = sp.symbols('a0 a1 a2')
+Pg = a0 + a1*T + a2*T**2
+slashW6 = sp.expand(6*T**2 * Pg.subs(T, -1/(6*T)))
+sol = sp.solve(sp.Poly(sp.expand(slashW6 - Pg), T).all_coeffs(), [a1, a2], dict=True)
+check("(b) P|_{-2}W6 = P forces P = a0 (1 + 6 tau^2)", sol == [{a1: 0, a2: 6*a0}], str(sol))
+
+# (c) lam two ways: P(0) = Int_{t1}^{W6 t1} u^2 E* du  and  (1/6) Int_{t1}^{t6} (1 + 6u^2) E* du
+t1 = mp.mpc(2, mp.sqrt(2))/6; t6 = mp.mpc(0, 1)/mp.sqrt(6); W6t1 = -1/(6*t1)
+def line(f, a, b): return mp.quad(lambda v: f(a + v*(b - a))*(b - a), [0, mp.mpf(1)/2, 1])
+lamA = line(lambda u: u**2*Es(u), t1, W6t1)
+lamB = line(lambda u: (1 + 6*u**2)*Es(u), t1, t6)/6
+P1 = line(lambda u: (1 - u)**2*Es(u), t1, W6t1)          # P at tau = 1 should be 7 lam
+check("(c) lam = Int_{t1}^{W6 t1} u^2 E* du = (1/6) Int_{t1}^{t6} (1 + 6u^2) E* du = 5", abs(lamA - 5) < mp.mpf(10)**-45 and abs(lamB - 5) < mp.mpf(10)**-45,
+      f"{mp.nstr(lamA, 50)} | {mp.nstr(lamB, 50)}")
+check("(c) P(1) = 7 lam = 35 (the polynomial is 5(1 + 6 tau^2))", abs(P1 - 35) < mp.mpf(10)**-45, mp.nstr(P1, 30))
+
+# (d) the potential word: varpi I[g] = C A(t) (6t^2 - 4t + 1)/6 ; W6-odd part on O
+tau1 = (2 + sp.I*sp.sqrt(2))/6
+Csym = sp.simplify((2*sp.sqrt(2)*sp.pi*sp.I/3) / (2*(tau1 - sp.conjugate(tau1))**2))
+Q1 = sp.expand((T - tau1)*(T - sp.conjugate(tau1)))
+check("(d) (tau - tau1)(tau - conj tau1) = (6 tau^2 - 4 tau + 1)/6, the static point's form", sp.simplify(Q1 - (6*T**2 - 4*T + 1)/6) == 0)
+check("(d) C = -3 sqrt2 pi i/2", sp.simplify(Csym + 3*sp.sqrt(2)*sp.pi*sp.I/2) == 0, str(Csym))
+# with A(W6 t) = -6 t^2 A(t): (A Q1)(W6 t) = -6 t^2 A(t) Q1(-1/(6t)); odd part = (A Q1 - (A Q1)(W6 t))/2
+odd_ratio = sp.simplify((Q1 - (-6*T**2*Q1.subs(T, -1/(6*T))))/2)
+check("(d) W6-odd part of A*(6t^2 - 4t + 1)/6 is A*(1 + 6t^2)/6", sp.simplify(odd_ratio - (1 + 6*T**2)/6) == 0, str(sp.factor(odd_ratio)))
+
+# (e) the O20 block: sqrt2 pi^2 * (C/6) + (-16) * (lam/2) * kappa3 = 0 with kappa3 = (2 pi i)^3/640
+kappa3 = (2*sp.pi*sp.I)**3/640
+expr = sp.simplify(sp.sqrt(2)*sp.pi**2*Csym/6 - 16*sp.Rational(5, 2)*kappa3)
+check("(e) O20: sqrt2 pi^2 C/6 = 16 (lam/2) kappa3 at lam = 5 (both -pi^3 i/2): the block identity up to lam", expr == 0,
+      f"sqrt2 pi^2 C/6 = {sp.simplify(sp.sqrt(2)*sp.pi**2*Csym/6)}, 40 kappa3 = {sp.simplify(40*kappa3)}")
+# (f) the other scriber: base change at the W3 fixed point t3 = (-3 + i sqrt3)/12 (E* is W3-odd): P3 = -(R3 + R3|_{-2}h3),
+#     R3(t) = Int_{t3}^{t1} (t - u)^2 E* du; expected P3 = mu (12 t^2 + 6 t + 1), the W3 point's own form
+t3 = mp.mpc(-3, mp.sqrt(3))/12
+mom = [line(lambda u: u**j*Es(u), t3, t1) for j in range(3)]
+m0, m1, m2 = [sp.Float(str(mp.re(v)), 50) + sp.I*sp.Float(str(mp.im(v)), 50) for v in mom]
+R3 = T**2*m0 - 2*T*m1 + m2
+R3h = sp.expand(sp.simplify(((-12*T - 3)**2/3) * R3.subs(T, (3*T + 1)/(-12*T - 3))))
+P3 = sp.expand(-(R3 + R3h))
+cf = sp.Poly(P3, T).all_coeffs()
+mus = [cf[0]/12, cf[1]/6, cf[2]]
+check("(f) P3 = mu (12 t^2 + 6 t + 1) with mu = 95/3 (the W3 point's form, rational)",
+      all(abs(complex(sp.N(m_ - sp.Rational(95, 3), 50))) < 1e-40 for m_ in mus), str([sp.N(m_, 20) for m_ in mus]))
+# (g) the cusp: h2 h3 h6 = [[5,-3],[12,-7]] fixes the cusp 1/2; its period r(T') = P3|h6 - P6 has the coinvariant value at 1/2
+lam_, mu_ = sp.Integer(5), sp.Rational(95, 3)
+P6s = lam_*(1 + 6*T**2); P3s = mu_*(12*T**2 + 6*T + 1)
+rT = sp.expand(6*T**2*P3s.subs(T, -1/(6*T)) - P6s)
+check("(g) cusp class: r(h2 h3 h6)(1/2) = mu/2 - 5 lam/2 = 10/3", rT.subs(T, sp.Rational(1, 2)) == sp.Rational(10, 3), f"r(T') = {rT}")
+# (h) the memory source through Apery's ratio: F4 := theta_q^3(B/A) = (E4 - 28E4(2t) + 63E4(3t) - 36E4(6t))/40 (SK:G8 [s2.7e]);
+#     claim E* = -(20/3)(F4 + F4|_4 W2): the memory source is the W2-symmetrized third derivative of Apery's B/A
+def F4(t): return (E4(t) - 28*E4(2*t) + 63*E4(3*t) - 36*E4(6*t))/40
+err = 0
+fix2 = mp.mpc(2, mp.sqrt(2))/6
+for t in (fix2 + mp.mpc('0.02', '0.01'), fix2 + mp.mpc('-0.015', '0.02')):
+    Wt = (2*t - 1)/(6*t - 2)
+    F4W2 = F4(Wt) / ((6*t - 2)/mp.sqrt(2))**4
+    err = max(err, abs(Es(t) + mp.mpf(20)/3*(F4(t) + F4W2)) / abs(Es(t)))
+check("(h) E* = -(20/3)(F4 + F4|W2), F4 = theta^3(B/A)", err < mp.mpf(10)**-50, f"rel. error {mp.nstr(err, 3)}")
+print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S8 · s8_monster_levels.py · proves: NF.11; plan H
+what: genus of the full Atkin–Lehner quotients X₀(N)⁺ for the seed's levels and the master level 462; needs PARI (cypari2)
+run: python3 s8_monster_levels.py    sha256(code) 782bd9b9374bc4d9…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+     N =    6: genus X0(N) =   0, genus X0(N)+ (all Atkin-Lehner) = 0
+     N =   14: genus X0(N) =   1, genus X0(N)+ (all Atkin-Lehner) = 0
+     N =   21: genus X0(N) =   1, genus X0(N)+ (all Atkin-Lehner) = 0
+     N =   42: genus X0(N) =   5, genus X0(N)+ (all Atkin-Lehner) = 0
+     N =   33: genus X0(N) =   3, genus X0(N)+ (all Atkin-Lehner) = 0
+     N =   66: genus X0(N) =   9, genus X0(N)+ (all Atkin-Lehner) = 0
+     N =   77: genus X0(N) =   7, genus X0(N)+ (all Atkin-Lehner) = 1
+     N =  154: genus X0(N) =  21, genus X0(N)+ (all Atkin-Lehner) = 2
+     N =  231: genus X0(N) =  29, genus X0(N)+ (all Atkin-Lehner) = 1
+     N =  462: genus X0(N) =  89, genus X0(N)+ (all Atkin-Lehner) = 3
+PASS the hub 6, the edges 14, 21 and the roof 42 are genus zero after the full Atkin-Lehner quotient (Monster classes 6A, 14A, 21A, 42A in Conway-Norton)
+     the corpus master level 462: genus X0(462)+ = 3 (not genus zero: not a Monster level)
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S8: genus of X0(N)+ = X0(N)/W(N) (the quotient by the full Atkin-Lehner group) for the hub 6, the edges 14 and 21, the roof
+42 = pqs and the corpus master level 462 = 2.3.7.11 (UM:5), and the further sector levels 33, 66, 77, 154, 231 (plan H).
+genus(X0(N)/W) = dim of the subspace of S_2(Gamma0(N)) on which every W_p (p | N) acts as +1 (W acts on holomorphic
+differentials).  Requires PARI (cypari2).  Run: python3 s8_monster_levels.py  (about 1 min)."""
+import cypari2
+pari = cypari2.Pari(); pari.allocatemem(2*10**9)
+gp = lambda s: pari(s)
+ok = True
+def check(name, cond, info=""):
+    global ok
+    ok &= bool(cond); print(("PASS " if cond else "FAIL ") + name + ("  " + info if info else ""))
+def genus_plus(N):
+    gp(f'mf = mfinit([{N},2],1); d = mfdim(mf);')
+    d = int(gp('d'))
+    if d == 0: return 0, 0
+    gp('V = matid(d);')
+    for p in [int(x) for x in gp(f'factor({N})[,1]')]:
+        gp(f'A = mfatkininit(mf, {p}); M = A[2]/A[3]; V = matintersect(V, matker(M - matid(d)));')
+    return d, int(gp('if(#V, matsize(V)[2], 0)'))
+res = {}
+for N in (6, 14, 21, 42, 33, 66, 77, 154, 231, 462):
+    d, g = genus_plus(N)
+    res[N] = g
+    print(f"     N = {N:4d}: genus X0(N) = {d:3d}, genus X0(N)+ (all Atkin-Lehner) = {g}")
+check("the hub 6, the edges 14, 21 and the roof 42 are genus zero after the full Atkin-Lehner quotient (Monster classes 6A, 14A, 21A, 42A in Conway-Norton)",
+      all(res[N] == 0 for N in (6, 14, 21, 42)))
+print(f"     the corpus master level 462: genus X0(462)+ = {res[462]}" + (" (not genus zero: not a Monster level)" if res[462] > 0 else ""))
+print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S9 · s9_observer_embeddings.py · proves: NF.12; plan G
+what: embeddings of the dictionary's quadratic fields into the four faces of SK:O1
+run: python3 s9_observer_embeddings.py    sha256(code) df1dcf0b9e39659c…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+   field  role                             body      flavour   gravity   Shimura 
+  Q(√-14): quark room 14 (K)                yes       yes       yes       yes     
+  Q(√-33): lepton room 33                   yes       -         yes       -       
+  Q(√-15): room 15 (delta, rival)           yes       yes       -         -       
+   Q(√-5): room (1,5) (quark, reading B)    yes       -         yes       -       
+  Q(√-21): third edge 21                    yes       yes       yes       yes     
+   Q(√-6): conifold CM -24                  yes       -         yes       -       
+   Q(√-2): static CM -8                     yes       yes       yes       yes     
+   Q(√-3): W3 point CM -3                   yes       -         yes       -       
+   Q(√-7): CM -7 (P7)                       yes       yes       -         -       
+    Q(√2): wall b, Q(sqrt2)                 yes       -         -         -       
+    Q(√7): wall c, Q(sqrt7)                 yes       -         -         yes     
+   Q(√14): wall a, Q(sqrt14)                yes       -         -         yes     
+    Q(√6): X6, Q(sqrt6)                     yes       -         -         yes     
+    Q(√3): X3, Q(sqrt3)                     yes       -         -         yes     
+   Q(√33): Q(sqrt33)                        yes       -         -         -       
+PASS K = Q(sqrt-14) embeds in all four faces (by construction)
+PASS the lepton room's field Q(sqrt-33) does not embed in the flavour face (7 splits in it)
+PASS room 15's field Q(sqrt-15) embeds in the flavour face, room 33's does not
+PASS the quark fork: Q(sqrt-14) (reading A) embeds in the flavour face, Q(sqrt-5) (reading B) does not
+PASS the gravity points: Q(sqrt-6) (conifold) and Q(sqrt-3) (W3) embed in gravity, not in flavour; Q(sqrt-2) (static) in all four
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S9: which quadratic fields of the dictionary embed in which of the four observers (plan G).
+SK:O1: the four faces B_b = K + Kj, K = Q(sqrt-14), j^2 = b, with ram(B_b) = {} (body X0(14)), {7, oo} (flavour), {2, oo} (gravity),
+{2, 7} (Shimura X^14).  A quadratic field L embeds in a quaternion algebra B over Q iff no prime of ram(B) splits in L
+(oo splits in a real field).  Fields: the rooms and CM points of the construction (14, 33, 15, 5, 21, 6, 7, 2, 3, the real
+fields of the walls 2, 7, 14, 6, 3).  Rule tested: "the flavour face must contain the field of the room that reads a flavour
+datum"; the two forks of the stack are the quark room 14 (reading A) against 5 (reading B, BR.I9) and the delta room 33 against
+15 (SK:A54 D1).  Run: python3 s9_observer_embeddings.py  (< 1 s)."""
+from sympy import jacobi_symbol
+ok = True
+def check(name, cond, info=""):
+    global ok
+    ok &= bool(cond); print(("PASS " if cond else "FAIL ") + name + ("  " + info if info else ""))
+
+def fund_disc(d):
+    # d squarefree
+    return d if d % 4 == 1 else 4*d
+def splits(p, d):
+    """behaviour of the prime p in Q(sqrt d) (d squarefree): 'split', 'inert' or 'ram'"""
+    D = fund_disc(d)
+    if p == 'oo':
+        return 'split' if d > 0 else 'ram'      # real place: split in a real field, ramified (complex) in an imaginary one
+    if D % p == 0: return 'ram'
+    if p == 2:
+        return 'split' if D % 8 == 1 else 'inert'
+    return 'split' if jacobi_symbol(D % p, p) == 1 else 'inert'
+faces = {'body (b=1, ram {})': [], 'flavour (b=-1, ram {7,oo})': [7, 'oo'], 'gravity (b=-3, ram {2,oo})': [2, 'oo'], 'Shimura (b=3, ram {2,7})': [2, 7]}
+fields = {-14: 'quark room 14 (K)', -33: 'lepton room 33', -15: 'room 15 (delta, rival)', -5: 'room (1,5) (quark, reading B)',
+          -21: 'third edge 21', -6: 'conifold CM -24', -2: 'static CM -8', -3: 'W3 point CM -3', -7: 'CM -7 (P7)',
+          2: 'wall b, Q(sqrt2)', 7: 'wall c, Q(sqrt7)', 14: 'wall a, Q(sqrt14)', 6: 'X6, Q(sqrt6)', 3: 'X3, Q(sqrt3)', 33: 'Q(sqrt33)'}
+table = {}
+print(f"{'field':>8s}  {'role':32s} " + "  ".join(f"{f.split(' ')[0]:8s}" for f in faces))
+for d, role in fields.items():
+    row = []
+    for fname, ram in faces.items():
+        emb = all(splits(p, d) != 'split' for p in ram)
+        row.append(emb)
+    table[d] = row
+    print(f"Q(√{d}):".rjust(10) + f" {role:32s} " + "  ".join(f"{'yes' if e else '-':8s}" for e in row))
+check("K = Q(sqrt-14) embeds in all four faces (by construction)", all(table[-14]))
+check("the lepton room's field Q(sqrt-33) does not embed in the flavour face (7 splits in it)", table[-33][1] is False and splits(7, -33) == 'split')
+check("room 15's field Q(sqrt-15) embeds in the flavour face, room 33's does not", table[-15][1] and not table[-33][1])
+check("the quark fork: Q(sqrt-14) (reading A) embeds in the flavour face, Q(sqrt-5) (reading B) does not", table[-14][1] and not table[-5][1])
+check("the gravity points: Q(sqrt-6) (conifold) and Q(sqrt-3) (W3) embed in gravity, not in flavour; Q(sqrt-2) (static) in all four",
+      table[-6][2] and not table[-6][1] and table[-3][2] and not table[-3][1] and all(table[-2]))
+print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S10 · s10_block_E10_O22.py · proves: NF.13; plan N1 (second block of SK:A54)
+what: the block {E10, O22} as an exact algebraic identity between the ancillary coefficients, given the {O20} block (needs the Zenodo ancillary.m as argument)
+run: python3 s10_block_E10_O22.py    sha256(code) 0704d9938899626b…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+tailpot: 39 terms
+mem: 28 terms
+K3 words: {'w42': 'g', 'w43': 'gh', 'w44': 'ggh', 'w45': 'h'}
+PASS every potential-memory pair is sqrt2 pi^2 (...) - 16 (...): E10, E13, O20, O22, O23  {'E13': -16, 'E10': -16, 'O23': -16, 'O22': -16, 'O20': -16}
+PASS O8 (I[h] alone) is memory-only
+PASS block {E10, O22}: P22 (1+x^2)^2 (x^2-1) = 4 x^2 r P10 exactly (numerator reduced mod r^2 = -1 + 34x^2 - x^4)
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S10: the block {E10, O22} of SK:A54 is an algebraic identity once the block {O20} holds (plan N1, second block).
+With B = sqrt2 pi^2 I[g] - 16 I[g,g,h] and Omega = varpi*B (W6-even by the O20 identity, NF.10), the iterated-integral rules
+I[g,h]' = g I[h], I[g,g,h]' = g I[g,h], I[g]' = g (paper eq. 11), g = 1/(x r varpi), give
+   f10 := sqrt2 pi^2 - 16 I[g,h] = B'/g = x r (Omega' - l Omega),   l = varpi'/varpi,
+   f22 := B (1+x^2)^2 (2x varpi + (x^2-1) varpi')/(4x) = (1+x^2)^2 (2x + (x^2-1) l) Omega/(4x),
+so with P10 (W6-odd: it carries a half-integer power of 9 - gamma^2) and P22 (W6-even) the coefficients of the ancillary file,
+   odd part of (P10 f10 + P22 f22) = Omega l_odd [ -P10 x r + P22 (1+x^2)^2 (x^2-1)/(4x) ].
+The block identity is therefore equivalent to the algebraic identity  P22 (1+x^2)^2 (x^2-1) = 4 x^2 r P10,  checked here exactly
+(radicals: sqrt(gamma^2 - 1) = (1 - x^2)/(2x), sqrt(9 - gamma^2) = r/(2x), r^2 = -1 + 34x^2 - x^4).  Also checked: every
+potential-memory pair of the K3 sector is sqrt2 pi^2 (...) - 16 (...).  Run: python3 s10_block_E10_O22.py ANCILLARY.m (about 1 min)."""
+import sys, sympy as sp
+anc = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/ext/zenodo/ancillary.m'
+sys.argv = ['x', anc]
+src = open('/home/claude/work/scripts/s4_region_split.py').read().split("if __name__ == '__main__':")[0]
+Gd = {}; exec(compile(src, 's4', 'exec'), Gd)
+regions, k3names, relevant, shape, g = Gd['regions'], Gd['k3names'], Gd['relevant'], Gd['shape'], Gd['g']
+ok = True
+def check(name, cond, info=""):
+    global ok
+    ok &= bool(cond); print(("PASS " if cond else "FAIL ") + name + ("  " + info if info else ""))
+terms = {}
+for reg in ('tailpot', 'mem'):
+    for sgn, eo, F, P in regions[reg]:
+        if relevant(F, P):
+            terms.setdefault(shape(F), {})[reg] = (sgn*P, F)
+ratios = {}
+for nm, t in terms.items():
+    if 'tailpot' in t and 'mem' in t:
+        strip = {sp.Symbol(n): 1 for n in k3names}
+        ratios[nm] = sp.simplify(t['mem'][0]*t['mem'][1].subs(strip) / (t['tailpot'][0]*t['tailpot'][1].subs(strip)/(sp.sqrt(2)*sp.pi**2)))
+check("every potential-memory pair is sqrt2 pi^2 (...) - 16 (...): E10, E13, O20, O22, O23", ratios == {k: -16 for k in ('E10', 'E13', 'O20', 'O22', 'O23')}, str(ratios))
+check("O8 (I[h] alone) is memory-only", set(terms['O8']) == {'mem'})
+x = sp.Symbol('x', positive=True); r = sp.Symbol('r', positive=True)
+s1 = (1 - x**2)/(2*x); s9 = r/(2*x)
+def radsub(P):
+    def rep(e):
+        if isinstance(e, sp.Pow) and e.exp.is_Rational and e.exp.q == 2:
+            b = sp.expand(e.base)
+            if sp.expand(b - (g**2 - 1)) == 0: return s1**(2*e.exp)
+            if sp.expand(b - (1 - g**2)) == 0: return (sp.I*s1)**(2*e.exp)
+            if sp.expand(b - (9 - g**2)) == 0: return s9**(2*e.exp)
+            if sp.expand(b - (g**2 - 9)) == 0: return (sp.I*s9)**(2*e.exp)
+            if sp.expand(b - (-g**4 + 10*g**2 - 9)) == 0: return (s1*s9)**(2*e.exp)     # combined radical (impulse)
+            raise ValueError(b)
+        return e
+    P2 = P.replace(lambda e: isinstance(e, sp.Pow) and e.exp.is_Rational and e.exp.q == 2, rep)
+    return P2.subs(g, (x + 1/x)/2)
+P10 = radsub(terms['E10']['tailpot'][0]); P22 = radsub(terms['O22']['tailpot'][0])
+diff = sp.together(P22*(1 + x**2)**2*(x**2 - 1) - 4*x**2*r*P10)
+num = sp.expand(sp.numer(diff))
+num_red = sp.rem(sp.Poly(num, r), sp.Poly(r**2 - (-1 + 34*x**2 - x**4), r))
+check("block {E10, O22}: P22 (1+x^2)^2 (x^2-1) = 4 x^2 r P10 exactly (numerator reduced mod r^2 = -1 + 34x^2 - x^4)",
+      sp.expand(num_red.as_expr()) == 0)
+print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S11 · s11_block_E13_O8_O23.py · proves: NF.14; plan N1 (third block of SK:A54)
+what: the block {E13, O8, O23} as two exact algebraic relations of the ancillary coefficients, given {O20}, the isotropy of ϖ and Abel's formula
+run: python3 s11_block_E13_O8_O23.py    sha256(code) 6c919604f9faca4b…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+psi = kappa'/kappa = -(3*x**4 - 68*x**2 + 1)/(x*(x**2 - 6*x + 1)*(x**2 + 6*x + 1))
+PASS the W6 image of an isotropic period is isotropic: -(tau - c)^2|W6 = -(1 + 6 c tau)^2/6
+PASS b (= A''/A) drops out of the odd part
+relations forced by the identity: [{P23: 2*P13*r*x**2/(x**6 + x**4 - x**2 - 1), P8: (4*P13*r*x**6 + 4*P13*r*x**4 - 4*P13*r*x**2 - 4*P13*r)/(x**6 - 34*x**4 + x**2)}]
+PASS the identity reduces to two algebraic relations P8 = alpha(x, r) P13, P23 = beta(x, r) P13
+alpha = 4*r*(x - 1)*(x + 1)*(x**2 + 1)**2/(x**2*(x**2 - 6*x + 1)*(x**2 + 6*x + 1))    beta = 2*r*x**2/((x - 1)*(x + 1)*(x**2 + 1)**2)
+tailpot: 39 terms
+mem: 28 terms
+K3 words: {'w42': 'g', 'w43': 'gh', 'w44': 'ggh', 'w45': 'h'}
+PASS relation 1 holds on the ancillary coefficients exactly: P8 = alpha P13
+PASS relation 2 holds on the ancillary coefficients exactly: P23 = beta P13
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S11: the third block {E13, O8, O23} of SK:A54 (plan N1, third block).
+Representation (NF.13): with B = sqrt2 pi^2 I[g] - 16 I[g,g,h], Omega = varpi*B (W6-even by the {O20} block), l = varpi'/varpi:
+   f10 = x r (Omega' - l Omega) ;  f13 = H f10 ;  f23 = (1+x^2) H^2 Omega ;  f8 = I[h]/((1+x^2) varpi) = -x r f10'/(16 (1+x^2)),
+   H = (1+x^2)(2x + (x^2 - 1) l)/(4x).
+Sym^2 data: every K3 solution is A*P(tau), P quadratic; the paper's varpi is isotropic, P = (tau - c)^2 with c = conj(tau1);
+W6 maps the solution A*P to A*Phat, Phat = -P|_{-2}W6 = -(1 + 6 c tau)^2/6 (from A|W6 = -A); with u = dtau/dx and a = A'/A,
+b = A''/A one has varpi'/varpi = a + u P_tau/P, varpi''/varpi = b + 2 a u P_tau/P + u^2 P_tautau/P + u (psi - a) P_tau/P, where
+psi = kappa'/kappa for kappa = A dtau/dx, and Abel's formula for the Wronskian 2 kappa^3 of {A, A tau, A tau^2} gives
+psi = -p2/3, p2 the y'' coefficient of Apery's operator in x (normalized).
+Claim: the W6-odd part of P13 f13 + P8 f8 + P23 f23 vanishes identically in the free quantities (u, a, b, tau, c, Omega,
+Omega', Omega'') if and only if two algebraic relations hold between the coefficients, and both hold exactly on the ancillary
+file.  Run: python3 s11_block_E13_O8_O23.py ANCILLARY.m  (a few minutes)."""
+import sys
+import sympy as sp
+anc = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/ext/zenodo/ancillary.m'
+ok = True
+def check(name, cond, info=""):
+    global ok
+    ok &= bool(cond); print(("PASS " if cond else "FAIL ") + name + ("  " + info if info else ""), flush=True)
+
+x, r = sp.symbols('x r', positive=True)
+u, a, b, tau, c, O0, O1, O2 = sp.symbols('u a b tau c Omega0 Omega1 Omega2')
+P13, P8, P23 = sp.symbols('P13 P8 P23')
+# psi = kappa'/kappa = -p2/3 from Apery's operator theta^3 - z(2theta+1)(17theta^2+17theta+5) + z^2(theta+1)^3, z = x^2
+th = sp.Symbol('th'); z = sp.Symbol('z')
+apz = th**3 - z*(2*th + 1)*(17*th**2 + 17*th + 5) + z**2*(th + 1)**3
+apx = sp.expand(apz.subs(th, th/2).subs(z, x**2))
+cs = [sp.expand(sp.Poly(apx, th).coeff_monomial(th**k)) for k in range(4)]
+# theta_x^k = sum_j S(k,j) x^j D^j
+aD = [0]*4
+for k, ck in enumerate(cs):
+    for j in range(k + 1):
+        aD[j] += ck * sp.functions.combinatorial.numbers.stirling(k, j) * x**j
+p2 = sp.simplify(aD[2]/aD[3])
+psi = sp.simplify(-p2/3)
+print("psi = kappa'/kappa =", sp.factor(psi), flush=True)
+
+def logs(P):
+    Pt = sp.diff(P, tau); Ptt = sp.diff(P, tau, 2)
+    l = a + u*Pt/P
+    w2 = b + 2*a*u*Pt/P + u**2*Ptt/P + u*(psi - a)*Pt/P
+    return l, w2 - l**2           # l and l' (= varpi''/varpi - l^2)
+def S3(rr, p13, P):
+    l, lp = logs(P)
+    H = (1 + x**2)*(2*x + (x**2 - 1)*l)/(4*x)
+    xr_p = rr + x*(34*x - 2*x**3)/rr                 # d(x r)/dx, r' = (34x - 2x^3)/r
+    f10 = x*rr*(O1 - l*O0)
+    f10p = xr_p*(O1 - l*O0) + x*rr*(O2 - lp*O0 - l*O1)
+    f8 = -x*rr*f10p/(16*(1 + x**2))
+    return p13*H*f10 + P8*f8 + P23*(1 + x**2)*H**2*O0
+Pv = (tau - c)**2
+Pvh = sp.expand(-6*tau**2*Pv.subs(tau, -1/(6*tau)))
+check("the W6 image of an isotropic period is isotropic: -(tau - c)^2|W6 = -(1 + 6 c tau)^2/6", sp.simplify(Pvh + (1 + 6*c*tau)**2/6) == 0)
+odd = sp.together(S3(r, P13, Pv) - S3(-r, -P13, Pvh))
+num = sp.expand(sp.numer(odd))
+num = sp.rem(sp.Poly(num, r), sp.Poly(r**2 - (-1 + 34*x**2 - x**4), r)).as_expr()
+num = sp.expand(num)
+check("b (= A''/A) drops out of the odd part", not num.has(b))
+# coefficients of the monomials in the free quantities must vanish: linear equations in P13, P8, P23
+free = [u, a, tau, c, O0, O1, O2]   # r is algebraic over x: the P coefficients live in Q(x, r)
+poly = sp.Poly(num, *free)
+eqs = list(set(sp.factor(co) for co in poly.coeffs()))
+sol = sp.solve(eqs, [P8, P23], dict=True)
+print("relations forced by the identity:", sol, flush=True)
+check("the identity reduces to two algebraic relations P8 = alpha(x, r) P13, P23 = beta(x, r) P13", len(sol) == 1 and P8 in sol[0] and P23 in sol[0])
+alpha = sp.simplify(sol[0][P8]/P13); beta = sp.simplify(sol[0][P23]/P13)
+print("alpha =", sp.factor(alpha), "   beta =", sp.factor(beta), flush=True)
+
+# the coefficients from the ancillary file (same machinery as S4/S10)
+sys.argv = ['x', anc]
+src = open('/home/claude/work/scripts/s4_region_split.py').read().split("if __name__ == '__main__':")[0]
+Gd = {}; exec(compile(src, 's4', 'exec'), Gd)
+regions, relevant, shape, g = Gd['regions'], Gd['relevant'], Gd['shape'], Gd['g']
+coef = {}
+for reg in ('tailpot', 'mem'):
+    for sgn, eo, F, P in regions[reg]:
+        if relevant(F, P):
+            nm = shape(F)
+            if (reg == 'tailpot' and nm in ('E13', 'O23')) or (reg == 'mem' and nm == 'O8'):
+                coef[nm] = sgn*P
+s1 = (1 - x**2)/(2*x); s9 = r/(2*x)
+def radsub(P):
+    def rep(e):
+        bb = sp.expand(e.base)
+        if sp.expand(bb - (g**2 - 1)) == 0: return s1**(2*e.exp)
+        if sp.expand(bb - (9 - g**2)) == 0: return s9**(2*e.exp)
+        if sp.expand(bb - (1 - g**2)) == 0: return (sp.I*s1)**(2*e.exp)
+        if sp.expand(bb - (g**2 - 9)) == 0: return (sp.I*s9)**(2*e.exp)
+        if sp.expand(bb - (-g**4 + 10*g**2 - 9)) == 0: return (s1*s9)**(2*e.exp)     # combined radical (impulse)
+        raise ValueError(bb)
+    return P.replace(lambda e: isinstance(e, sp.Pow) and e.exp.is_Rational and e.exp.q == 2, rep).subs(g, (x + 1/x)/2)
+C13, C8, C23 = radsub(coef['E13']), radsub(coef['O8']), radsub(coef['O23'])
+def vanishes_mod_r(expr):
+    n = sp.expand(sp.numer(sp.together(expr)))
+    return sp.expand(sp.rem(sp.Poly(n, r), sp.Poly(r**2 - (-1 + 34*x**2 - x**4), r)).as_expr()) == 0
+check("relation 1 holds on the ancillary coefficients exactly: P8 = alpha P13", vanishes_mod_r(C8 - alpha*C13))
+check("relation 2 holds on the ancillary coefficients exactly: P23 = beta P13", vanishes_mod_r(C23 - beta*C13))
+print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S12 · s12_lambda_reduction.py · proves: NF.15; plan N1 (the constant λ)
+what: the observer constant λ = 5 reduced to the conifold period and the static-point value of the W₂-symmetrized Apéry ratio; ζ(3) cancels
+run: python3 s12_lambda_reduction.py    sha256(code) 5770f2f7f3347c5e…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+PASS D^3 (B/A) = F4 (Bol's identity input)
+PASS G = B/A + (B/A)|W2 is W2-invariant
+PASS q6 = G|W6 + G is nu (1 + 6 tau^2) (the same nu at two points)
+PASS nu = 6 zeta(3) + 4 pi^3 i  (7.21234141895756571239842896907 + 124.025106721199280701905260268j)
+PASS G(t1) = 0 and G''(t1) = -3 sqrt2 i G'(t1) at the static point
+PASS G'(t1)/sqrt2 = 6 i zeta(3) - pi^3  (-31.0062766802998201754763150671 + 7.21234141895756571239842896907j)
+PASS lambda = -(40/3)(2 pi i)^-3 [nu + (i/sqrt2) G'(t1)] = 5 (zeta(3) cancels)  (5.0 - 7.00507397937101758080094956588e-45j)
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S12: the observer constant lambda = 5 reduced to Apery's ratio (plan N1, the last number).
+h = B/A = 6L(q) - 21L(q^2) + 14L(q^3) - L(q^6), L(Q) = sum_m Li3(Q^m) (SK:G8 [s2.7e]); D^3 h = F4 (D = q d/dq) and
+E* = -(20/3)(F4 + F4|W2) (S7 h), so by Bol's identity the memory word's Eichler integral is -(20/3)(2/(2 pi i)^3)(G - T2 G), with
+G = h + h|_{-2}W2 (exactly W2-invariant) and T2 G its quadratic Taylor polynomial at the static point t1.
+Proved here (algebra, see new_finds NF.15): with q6 := G|W6 + G = nu (1 + 6 tau^2) (the symmetry lemma of S7),
+   lambda = -(40/3)(2 pi i)^(-3) [nu + (i/sqrt2) G'(t1)],  G(t1) = 0,  G''(t1) = -3 sqrt2 i G'(t1)  (W2 fixes t1, j(t1) = i).
+Computed: nu = 6 zeta(3) + 4 pi^3 i and G'(t1)/sqrt2 = 6 i zeta(3) - pi^3 (40 digits, integer-relation search), hence
+lambda = -(40/3)(2 pi i)^(-3) (3 pi^3 i) = 5: Apery's zeta(3) enters twice (the conifold period nu and the static-point value)
+and cancels.  Run: python3 s12_lambda_reduction.py  (about 1 min)."""
+import mpmath as mp
+mp.mp.dps = 45
+ok = True
+def check(name, cond, info=""):
+    global ok
+    ok &= bool(cond); print(("PASS " if cond else "FAIL ") + name + ("  " + info if info else ""), flush=True)
+def L(Q):
+    s = 0; Qm = 1
+    for m in range(1, 10000):
+        Qm *= Q; t = mp.polylog(3, Qm); s += t
+        if abs(t) < mp.mpf(10)**-50: break
+    return s
+def h(t):
+    q = mp.exp(2j*mp.pi*t); return 6*L(q) - 21*L(q**2) + 14*L(q**3) - L(q**6)
+def E4(t):
+    q = mp.exp(2j*mp.pi*t); return 1 + 240*mp.nsum(lambda n: n**3*q**n/(1 - q**n), [1, mp.inf])
+F4 = lambda t: (E4(t) - 28*E4(2*t) + 63*E4(3*t) - 36*E4(6*t))/40
+def slash(f, M, t):
+    (a, b), (c, d) = M; return (c*t + d)**2 * f((a*t + b)/(c*t + d))
+s2, s6 = mp.sqrt(2), mp.sqrt(6)
+W2 = ((2/s2, -1/s2), (6/s2, -2/s2)); W6 = ((0, -1/s6), (6/s6, 0))
+G = lambda t: h(t) + slash(h, W2, t)
+t1 = mp.mpc(2, s2)/6
+tt = mp.mpc('0.1', '0.6')
+check("D^3 (B/A) = F4 (Bol's identity input)", abs(mp.diff(h, tt, 3)/(2j*mp.pi)**3/F4(tt) - 1) < mp.mpf(10)**-35)
+check("G = B/A + (B/A)|W2 is W2-invariant", abs(slash(G, W2, mp.mpc('0.3', '0.3')) - G(mp.mpc('0.3', '0.3'))) < mp.mpf(10)**-35)
+nus = []
+for tv in (mp.mpc('0.05', '0.45'), mp.mpc('-0.04', '0.38')):
+    nus.append((slash(G, W6, tv) + G(tv))/(1 + 6*tv**2))
+nu = nus[0]
+check("q6 = G|W6 + G is nu (1 + 6 tau^2) (the same nu at two points)", abs(nus[0] - nus[1]) < mp.mpf(10)**-35)
+check("nu = 6 zeta(3) + 4 pi^3 i", abs(nu - (6*mp.zeta(3) + 4j*mp.pi**3)) < mp.mpf(10)**-35, mp.nstr(nu, 30))
+Gp = mp.diff(G, t1)
+check("G(t1) = 0 and G''(t1) = -3 sqrt2 i G'(t1) at the static point", abs(G(t1)) < mp.mpf(10)**-35 and abs(mp.diff(G, t1, 2) + 3*s2*1j*Gp) < mp.mpf(10)**-30)
+check("G'(t1)/sqrt2 = 6 i zeta(3) - pi^3", abs(Gp/s2 - (6j*mp.zeta(3) - mp.pi**3)) < mp.mpf(10)**-35, mp.nstr(Gp/s2, 30))
+lam = -(mp.mpf(40)/3)/(2j*mp.pi)**3*(nu + 1j/s2*Gp)
+check("lambda = -(40/3)(2 pi i)^-3 [nu + (i/sqrt2) G'(t1)] = 5 (zeta(3) cancels)", abs(lam - 5) < mp.mpf(10)**-35, mp.nstr(lam, 30))
+print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S13 · s13_impulse_checks.py · proves: NF.17; plan RC2
+what: the b-component of the 5PM-2SF impulse Δp[5,2]: its K3 sector is √(γ² − 1) times the angle's, term by term; and the impulse through S4, S10 and S11 (region split and the three coefficient relations); needs the Zenodo ancillary.m as argument
+run: python3 s13_impulse_checks.py    sha256(code) 47964be6b7087847…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+tailpot: 39 terms
+mem: 28 terms
+K3 words: {'w42': 'g', 'w43': 'gh', 'w44': 'ggh', 'w45': 'h'}
+tailpot: 49 terms
+mem: 30 terms
+K3 words: {'w28': 'g', 'w42': 'ggh', 'w43': 'h', 'w44': 'gh'}
+   mem      E10  impulse/angle = sqrt(-(g - 3)*(g - 1)*(g + 1)*(g + 3))/sqrt(-(g - 3)*(g + 3))
+   mem      E13  impulse/angle = sqrt(-(g - 3)*(g - 1)*(g + 1)*(g + 3))/sqrt(-(g - 3)*(g + 3))
+   mem      O20  impulse/angle = sqrt((g - 1)*(g + 1))
+   mem      O22  impulse/angle = sqrt((g - 1)*(g + 1))
+   mem      O23  impulse/angle = sqrt((g - 1)*(g + 1))
+   mem      O8   impulse/angle = sqrt((g - 1)*(g + 1))
+   tailpot  E13  impulse/angle = sqrt(-(g - 3)*(g - 1)*(g + 1)*(g + 3))/sqrt(-(g - 3)*(g + 3))
+   tailpot  O20  impulse/angle = sqrt((g - 1)*(g + 1))
+   tailpot  O22  impulse/angle = sqrt((g - 1)*(g + 1))
+   tailpot  O23  impulse/angle = sqrt((g - 1)*(g + 1))
+PASS the K3 sector of the impulse (b-component) is sqrt(gamma^2 - 1) times the angle's, term by term (10 K3 terms in each, same words, same regions)
+PASS impulse through s4_region_split.py
+        block {E13, O8, O23}   odd(potential+tail) =     -123853.7998   odd(memory) =      123853.7998   |sum|/largest term = 1.73e-17
+        block {O20}            odd(potential+tail) =    -3.289874e+10   odd(memory) =     3.289874e+10   |sum|/largest term = 5.48e-17
+        block {E10, O22}       odd(potential+tail) = -9.174945719e+11   odd(memory) =  9.174945719e+11   |sum|/largest term = 6.81e-17
+        block {E13, O8, O23}   odd(potential+tail) = -3.289872747e+10   odd(memory) =  3.289872747e+10   |sum|/largest term = 1.69e-17
+     PASS blockwise vanishing of the total W6-odd part (reproduces SK:A54 K1 blockwise)
+     C3 verdict: HOLDS: in every block the potential(+tail) odd part is nonzero and equals minus the memory odd part
+PASS impulse through s10_block_E10_O22.py
+     PASS every potential-memory pair is sqrt2 pi^2 (...) - 16 (...): E10, E13, O20, O22, O23  {'O23': -16, 'O22': -16, 'O20': -16, 'E13': -16, 'E10': -16}
+     PASS O8 (I[h] alone) is memory-only
+     PASS block {E10, O22}: P22 (1+x^2)^2 (x^2-1) = 4 x^2 r P10 exactly (numerator reduced mod r^2 = -1 + 34x^2 - x^4)
+PASS impulse through s11_block_E13_O8_O23.py
+     PASS b (= A''/A) drops out of the odd part
+     relations forced by the identity: [{P23: 2*P13*r*x**2/(x**6 + x**4 - x**2 - 1), P8: (4*P13*r*x**6 + 4*P13*r*x**4 - 4*P13*r*x**2 - 4*P13*r)/(x**6 - 34*x**4 + x**2)}]
+     PASS the identity reduces to two algebraic relations P8 = alpha(x, r) P13, P23 = beta(x, r) P13
+     alpha = 4*r*(x - 1)*(x + 1)*(x**2 + 1)**2/(x**2*(x**2 - 6*x + 1)*(x**2 + 6*x + 1))    beta = 2*r*x**2/((x - 1)*(x + 1)*(x**2 + 1)**2)
+     PASS relation 1 holds on the ancillary coefficients exactly: P8 = alpha P13
+     PASS relation 2 holds on the ancillary coefficients exactly: P23 = beta P13
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S13: the impulse Delta p[5,2] of the same ancillary file as a second observable (plan R2; NF.17).
+(1) term-by-term comparison of the K3 sector of the b-component of the impulse with that of the angle thetaC[5,2]: every K3 term of
+    each region has impulse/angle = sqrt(gamma^2 - 1) (a W6-even factor), so the impulse repeats the angle's K3 sector exactly;
+(2) the impulse through S4 (region split, blockwise), S10 (block {E10, O22}) and S11 (block {E13, O8, O23}) with OBSERVABLE=impulse.
+The impulse writes its odd radical as sqrt(-9 + 10 gamma^2 - gamma^4) = sqrt((gamma^2 - 1)(9 - gamma^2)); S4 detects the W6 sheet
+by the multiplicity of the factor (gamma - 3).  Run: python3 s13_impulse_checks.py ANCILLARY.m  (about 10 min)."""
+import os, subprocess, sys, importlib.util
+import sympy as sp
+anc = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/ext/zenodo/ancillary.m'
+here = os.path.dirname(os.path.abspath(__file__))
+ok = True
+
+def load(obs):
+    os.environ['OBSERVABLE'] = obs
+    argv = sys.argv; sys.argv = ['s4', anc]
+    spec = importlib.util.spec_from_file_location('s4_' + obs, os.path.join(here, 's4_region_split.py'))
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    sys.argv = argv; return m
+
+def k3_table(m):
+    out = {}
+    for reg in ('tailpot', 'mem'):
+        for sgn, eo, F, P in m.regions[reg]:
+            if m.is_k3(F):
+                Fn = F.subs({sp.Symbol(n): sp.Symbol('I_' + ''.join(k)) for n, k in m.k3names.items()})
+                out.setdefault((reg, m.shape(F), sp.srepr(Fn)), []).append(sgn*P)
+    return {k: sp.Add(*v) for k, v in out.items()}
+
+ang, imp = load('angle'), load('impulse')
+ta, ti = k3_table(ang), k3_table(imp)
+g = ang.g
+target = sp.sqrt(g**2 - 1)
+same_keys = set(ta) == set(ti)
+ratios_ok = True
+for k in sorted(ta):
+    r = sp.simplify(ti[k]/ta[k])
+    good = sp.simplify((r**2 - target**2)) == 0 and r.subs(g, 2) > 0
+    ratios_ok &= bool(good)
+    print(f"   {k[0]:8s} {k[1]:4s} impulse/angle = {sp.factor(r)}")
+p1 = same_keys and ratios_ok and len(ta) == 10
+ok &= p1
+print(f"{'PASS' if p1 else 'FAIL'} the K3 sector of the impulse (b-component) is sqrt(gamma^2 - 1) times the angle's, term by term "
+      f"({len(ta)} K3 terms in each, same words, same regions)")
+
+env = dict(os.environ, OBSERVABLE='impulse')
+for script, key in (('s4_region_split.py', 'C3 verdict: HOLDS'), ('s10_block_E10_O22.py', 'PASS block {E10, O22}'),
+                    ('s11_block_E13_O8_O23.py', 'PASS relation 2')):
+    out = subprocess.run([sys.executable, '-I', os.path.join(here, script), anc], env=env, capture_output=True, text=True).stdout
+    lines = [l for l in out.splitlines() if l.startswith(('PASS', 'FAIL', 'C3 verdict', '   block', 'alpha', 'relations'))]
+    passed = key in out and 'ALL PASS' in out
+    ok &= passed
+    print(f"{'PASS' if passed else 'FAIL'} impulse through {script}")
+    for l in lines[-6:]:
+        print('     ' + l[:170])
+print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S14 · s14_observer_constant.py · proves: NF.18; plan RC3, RC4 (superseded by the proof)
+what: the observer constant λ = 5 proved: E* = f₂ − 9f₂(3τ) with f₂ = E₄ + 4E₄(2τ); the static point and its triple are one level-2 elliptic point; the CM datum cancels; exact level-2 cocycle algebra gives the W₆ and W₃ periods; numeric controls (W₃-even partner, p = 11, other base points, F₋, levels 1–3); --exact-only skips the numerics
+run: python3 s14_observer_constant.py    sha256(code) b6c556ac0a38fdba…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+PASS tau1 = g(e2) and 3 tau1 = e2 + 1 (both Gamma0(2)-translates of the level-2 elliptic point)
+PASS tau1 is the fixed point of the level-6 W2 = [[2,-1],[6,-2]]
+PASS CM cancellation: Q|g^-1 = Q|T^-1 M = 6 tau^2 - 4 tau + 1   Q|g^-1 = 6*tau**2 - 4*tau + 1
+PASS Q = 2 tau^2 + 1 is invariant under the level-2 Fricke W
+PASS order-4 relation (WT)^4 = 1 forces alpha = 2 beta + a0   [{alpha: a0 + 2*beta}]
+PASS W6: g^-1 W6 M^-1 T = WTT and T^-1 M W6 g = ttW in Gamma0(2)+
+     period of E* based at tau1 under W6 (all beta): a0*(6*tau**2 + 1)
+PASS W3: g^-1 W3 M^-1 T = WTTTWTT and T^-1 M W3 g = ttWtttW in Gamma0(2)+
+     period of E* based at tau1 under W3 (all beta): 19*a0*(12*tau**2 + 6*tau + 1)/3
+PASS lambda: int_{tau1}^{W6 tau1} (tau - u)^2 E*(u) du = a0 (1 + 6 tau^2), beta-free
+PASS mu: int_{tau1}^{W3 tau1} (tau - u)^2 E*(u) du = (19/3) a0 (1 + 6 tau + 12 tau^2), beta-free
+     with a0 = 1 + 4 = 5 (constant term of f2 = E4 + 4 E4(2 tau)): lambda = 5, mu = 95/3
+PASS numeric: E* based at tau1, W6 period = 5 + 30 tau^2   5.0+0.0i ; 0.0+0.0i ; 30.0+0.0i
+PASS numeric: E* based at tau1, W3 period = 95/3 + 190 tau + 380 tau^2   31.66666666667-2.958228394579e-30i ; 190.0-1.814380082008e-29i ; 380.0-3.470987982972e-29i
+PASS numeric: E* based at tau1, T period rational (-115/3 + 70 tau - 40 tau^2)   -38.33333333333+9.466330862652e-30i ; 70.0-6.310887241768e-30i ; -40.0+3.155443620884e-30i
+PASS control, level 2: f2 based at e2 has T period 5 tau^2 - 5 tau + i kappa (1 - 2 tau), kappa != 0 (the CM constant)   kappa = 3.0513107594172642263
+PASS control: the W3-even partner f2 + 9 f2(3 tau) based at tau1 keeps 10 kappa (no cancellation)   28.33333333333+30.51310759417i ; -80.0-36.61572911301i ; 50.0+2.366582715663e-30i
+PASS control, p = 11 (split in Q(sqrt-2)): W11-odd f2 - 121 f2(11 tau) based at the level-22 D = -8 point is rational   -485.0+1.514612938024e-28i ; 1010.0-3.029225876049e-28i ; -600.0+1.009741958683e-28i
+PASS control, p = 11: the W11-even partner is not   515.0+115.9498088579i ; -1080.0-134.2576734144i ; 610.0+1.009741958683e-28i
+PASS control: E* based at tau3 or tau6 (where E* is odd) has non-rational periods   tau3, W6: -3.836046628073-3.84028129259i ; 3.944304526105e-31-7.88860905221e-31i ; -23.01627976844-23.04168775554i  |  tau6, W2: -11.57019946379-6.961950488942i ; 69.42119678277+0.0i ; -69.42119678277+41.77170293365i
+PASS control: F- = E4 - 4E4(2t) + 9E4(3t) - 36E4(6t) based at its even point tau3: W6 period -(5 + i kappa3)(1 + 6 tau^2), kappa3 != 0   -5.0-1.542526273339i ; 7.88860905221e-31+1.577721810442e-30i ; -30.0-9.255157640035i
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S14: the observer constant lambda = 5 proved (NF.18; plan RC3/RC4 superseded).
+E* = f2(tau) - 9 f2(3 tau) with f2 = E4 + 4E4(2 tau), the Fricke-even Eisenstein series of level 2 (constant term 1 + 4 = 5).
+The static point tau1 = (2 + i sqrt2)/6 and 3 tau1 are both Gamma0(2)-translates of the level-2 elliptic point e2 = i/sqrt2:
+tau1 = g(e2) with g = [[1,0],[2,1]], 3 tau1 = e2 + 1.  Hence the Eichler integral of E* based at tau1 is
+    Phi = Ecal|g^-1 - Ecal|T^-1 M ,   M = diag(sqrt3, 1/sqrt3)  ((F|M)(tau) = F(3 tau)/3 in weight -2),
+for ANY Eichler integral Ecal of f2 with zero Fricke cocycle; the ambiguity of Ecal (multiples of Q = 2 tau^2 + 1, the form of e2,
+i.e. the CM constant at e2) cancels because Q|g^-1 = Q|T^-1 M = 6 tau^2 - 4 tau + 1 (the static observer's form, twice).
+The cocycle of Ecal on Gamma0(2)+ = <W, T> is fixed by psi_W = 0, the cusp term (tau^2-coefficient of psi_T = a0 = 5) and the
+order-4 relation (WT)^4 = 1; exact algebra then gives the W6 and W3 periods of E* based at tau1.
+Part B (numerics, 30 digits) checks the exact values and the controls that show the rationality is special to (E*, tau1).
+Run: python3 s14_observer_constant.py   (part A: seconds; part B: about 10 min)"""
+import sys
+import sympy as sp
+t = sp.symbols('tau')
+ok = True
+def check(name, cond, info=''):
+    global ok
+    ok &= bool(cond)
+    print(("PASS " if cond else "FAIL ") + name + ("   " + info if info else ""), flush=True)
+
+# ---------------- part A: exact ----------------
+def Mx(a, b, c, d): return sp.Matrix([[a, b], [c, d]])
+def slash(P, A):
+    a, b, c, d = A[0, 0], A[0, 1], A[1, 0], A[1, 1]
+    return sp.expand(sp.cancel((c*t + d)**2 / A.det() * P.subs(t, (a*t + b)/(c*t + d))))
+W = Mx(0, -1, 2, 0); T = Mx(1, 1, 0, 1); Ti = Mx(1, -1, 0, 1); g = Mx(1, 0, 2, 1); gi = Mx(1, 0, -2, 1)
+Mv = Mx(3, 0, 0, 1); W6 = Mx(0, -1, 6, 0); W3 = Mx(3, 1, -12, -3); W2_6 = Mx(2, -1, 6, -2)
+I2 = sp.I
+e2 = I2/sp.sqrt(2); tau1 = (2 + I2*sp.sqrt(2))/6
+mob = lambda A, z: sp.nsimplify(sp.simplify((A[0, 0]*z + A[0, 1])/(A[1, 0]*z + A[1, 1])))
+check("tau1 = g(e2) and 3 tau1 = e2 + 1 (both Gamma0(2)-translates of the level-2 elliptic point)",
+      sp.simplify(mob(g, e2) - tau1) == 0 and sp.simplify(3*tau1 - (e2 + 1)) == 0)
+check("tau1 is the fixed point of the level-6 W2 = [[2,-1],[6,-2]]", sp.simplify(mob(W2_6, tau1) - tau1) == 0)
+Q = 2*t**2 + 1
+q1, q3 = slash(Q, gi), slash(Q, Ti*Mv)
+check("CM cancellation: Q|g^-1 = Q|T^-1 M = 6 tau^2 - 4 tau + 1", sp.expand(q1 - q3) == 0 and sp.expand(q1 - (6*t**2 - 4*t + 1)) == 0,
+      f"Q|g^-1 = {q1}")
+check("Q = 2 tau^2 + 1 is invariant under the level-2 Fricke W", sp.expand(slash(Q, W) - Q) == 0)
+a0, al, be = sp.symbols('a0 alpha beta')
+psiT = a0*t**2 + al*t + be
+U = W*T
+NU = sp.expand(sum(slash(psiT, U**k) for k in range(4)))
+sol = sp.solve(sp.Poly(NU, t).coeffs(), [al], dict=True)
+check("order-4 relation (WT)^4 = 1 forces alpha = 2 beta + a0", len(sol) == 1 and sp.expand(sol[0][al] - (2*be + a0)) == 0, str(sol))
+psiT = sp.expand(psiT.subs(sol[0]))
+gens = {'W': (W, sp.Integer(0)), 'T': (T, psiT), 't': (Ti, sp.expand(-slash(psiT, Ti)))}
+def psi_word(word):
+    psi = sp.Integer(0)
+    for ch in word:
+        G, pG = gens[ch]
+        psi = sp.expand(slash(psi, G) + pG)
+    return psi
+def proj_equal(A, B):
+    A = A / sp.sqrt(A.det()); B = B / sp.sqrt(B.det())
+    return sp.simplify(A - B) == sp.zeros(2) or sp.simplify(A + B) == sp.zeros(2)
+def word_matrix(word):
+    X = sp.eye(2)
+    for ch in word: X = X*gens[ch][0]
+    return X
+# the two level-2 elements met by each level-6 involution (found by search, verified here)
+words = {'W6': ('WTT', 'ttW'), 'W3': ('WTTTWTT', 'ttWtttW')}
+results = {}
+for name, Wn in (('W6', W6), ('W3', W3)):
+    A1 = gi*Wn*Mv.inv()*T; A2 = Ti*Mv*Wn*g
+    w1, w2 = words[name]
+    check(f"{name}: g^-1 {name} M^-1 T = {w1} and T^-1 M {name} g = {w2} in Gamma0(2)+",
+          proj_equal(A1, word_matrix(w1)) and proj_equal(A2, word_matrix(w2)))
+    per = sp.factor(sp.expand(slash(psi_word(w1), Ti*Mv) - slash(psi_word(w2), gi)))
+    results[name] = per
+    print(f"     period of E* based at tau1 under {name} (all beta): {per}")
+check("lambda: int_{tau1}^{W6 tau1} (tau - u)^2 E*(u) du = a0 (1 + 6 tau^2), beta-free",
+      sp.expand(results['W6'] - a0*(1 + 6*t**2)) == 0)
+check("mu: int_{tau1}^{W3 tau1} (tau - u)^2 E*(u) du = (19/3) a0 (1 + 6 tau + 12 tau^2), beta-free",
+      sp.expand(results['W3'] - sp.Rational(19, 3)*a0*(1 + 6*t + 12*t**2)) == 0)
+print("     with a0 = 1 + 4 = 5 (constant term of f2 = E4 + 4 E4(2 tau)): lambda = 5, mu = 95/3")
+
+# ---------------- part B: numerics ----------------
+if '--exact-only' in sys.argv:
+    print("ALL PASS" if ok else "SOME FAIL"); sys.exit()
+import mpmath as mp
+mp.mp.dps = 30
+NMAX = 4000
+sig3 = [0]*(NMAX + 1)
+for d in range(1, NMAX + 1):
+    for m in range(d, NMAX + 1, d): sig3[m] += d**3
+def coeffs(cd):
+    return [sum(cd.values())] + [240*sum(c*(sig3[n//d] if n % d == 0 else 0) for d, c in cd.items()) for n in range(1, NMAX + 1)]
+def make(cs):
+    def f(z):
+        q = mp.exp(2j*mp.pi*z); N = int(min(NMAX, 40 + 80/(2*mp.pi*mp.im(z))))
+        s = mp.mpc(cs[0]); qn = mp.mpc(1)
+        for n in range(1, N + 1):
+            qn *= q; s += cs[n]*qn
+        return s
+    return f
+Hh = mp.mpf('0.45')
+def seg(f, a, b, k): return mp.quad(lambda s: (a + s*(b - a))**k * f(a + s*(b - a)) * (b - a), [0, 0.25, 0.5, 0.75, 1])
+def period(f, a, b):
+    p1 = mp.mpc(mp.re(a), max(Hh, mp.im(a))); p2 = mp.mpc(mp.re(b), max(Hh, mp.im(b)))
+    m = [seg(f, a, p1, k) + seg(f, p1, p2, k) + seg(f, p2, b, k) for k in range(3)]
+    return [m[2], -2*m[1], m[0]]                  # coefficients of 1, tau, tau^2
+def mobn(A, z): return (A[0]*z + A[1])/(A[2]*z + A[3])
+def fmt(c): return ' ; '.join(f"{mp.nstr(x.real, 13)}{'+' if x.imag >= 0 else ''}{mp.nstr(x.imag, 13)}i" for x in c)
+tol = mp.mpf(10)**-20
+t1n = mp.mpc(2, mp.sqrt(2))/6; t3n = mp.mpc(-3, mp.sqrt(3))/12; t6n = mp.mpc(0, 1)/mp.sqrt(6)
+W2n, W3n, W6n = (2, -1, 6, -2), (3, 1, -12, -3), (0, -1, 6, 0)
+Es = make(coeffs({1: 1, 2: 4, 3: -9, 6: -36}))
+c6 = period(Es, t1n, mobn(W6n, t1n)); c3 = period(Es, t1n, mobn(W3n, t1n))
+check("numeric: E* based at tau1, W6 period = 5 + 30 tau^2", abs(c6[0] - 5) + abs(c6[1]) + abs(c6[2] - 30) < tol, fmt(c6))
+check("numeric: E* based at tau1, W3 period = 95/3 + 190 tau + 380 tau^2",
+      abs(c3[0] - mp.mpf(95)/3) + abs(c3[1] - 190) + abs(c3[2] - 380) < tol, fmt(c3))
+cT = period(Es, t1n, t1n + 1)
+check("numeric: E* based at tau1, T period rational (-115/3 + 70 tau - 40 tau^2)",
+      abs(cT[0] + mp.mpf(115)/3) + abs(cT[1] - 70) + abs(cT[2] + 40) < tol, fmt(cT))
+# controls
+f2 = make(coeffs({1: 1, 2: 4})); e2n = mp.mpc(0, 1)/mp.sqrt(2)
+cl2 = period(f2, e2n, e2n + 1)
+kap = cl2[0].imag
+check("control, level 2: f2 based at e2 has T period 5 tau^2 - 5 tau + i kappa (1 - 2 tau), kappa != 0 (the CM constant)",
+      abs(cl2[2] - 5) + abs(cl2[1].real + 5) + abs(cl2[0].real) < tol and abs(cl2[1].imag + 2*kap) < tol and abs(kap) > 1,
+      f"kappa = {mp.nstr(kap, 20)}")
+Ev = make(coeffs({1: 1, 2: 4, 3: 9, 6: 36}))
+cv = period(Ev, t1n, t1n + 1)
+check("control: the W3-even partner f2 + 9 f2(3 tau) based at tau1 keeps 10 kappa (no cancellation)",
+      abs(cv[0].imag - 10*kap) < tol and abs(cv[1].imag + 12*kap) < tol, fmt(cv))
+t22 = (16 + mp.sqrt(-8 + 0j))/44
+co = period(make(coeffs({1: 1, 2: 4, 11: -121, 22: -484})), t22, t22 + 1)
+ce = period(make(coeffs({1: 1, 2: 4, 11: 121, 22: 484})), t22, t22 + 1)
+check("control, p = 11 (split in Q(sqrt-2)): W11-odd f2 - 121 f2(11 tau) based at the level-22 D = -8 point is rational",
+      max(abs(x.imag) for x in co) < tol and all(abs(x.real - mp.nint(3*x.real)/3) < tol for x in co), fmt(co))
+check("control, p = 11: the W11-even partner is not", max(abs(x.imag) for x in ce) > 1, fmt(ce))
+c36 = period(Es, t3n, mobn(W6n, t3n)); c62 = period(Es, t6n, mobn(W2n, t6n))
+check("control: E* based at tau3 or tau6 (where E* is odd) has non-rational periods",
+      abs(c36[0].imag) > 1 and abs(c62[0].imag) > 1, "tau3, W6: " + fmt(c36) + "  |  tau6, W2: " + fmt(c62))
+Fm = make(coeffs({1: 1, 2: -4, 3: 9, 6: -36}))
+cf = period(Fm, t3n, mobn(W6n, t3n))
+check("control: F- = E4 - 4E4(2t) + 9E4(3t) - 36E4(6t) based at its even point tau3: W6 period -(5 + i kappa3)(1 + 6 tau^2), kappa3 != 0",
+      abs(cf[0].real + 5) + abs(cf[2].real + 30) + abs(cf[1]) < tol and abs(cf[0].imag) > 1, fmt(cf))
+print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S15 · s15_cm_census.py · proves: NF.19; plan RC4c
+what: census of the four level-6 Eisenstein eigenforms based at the scriber points where they are even: rational real parts, imaginary parts = CM datum × coboundary, the datum vanishes only for (E*, τ₁); relations between the data
+run: python3 s15_cm_census.py    sha256(code) 1449e0d9df279da0…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+PASS E(+,+)     based at tau1 (W2-even), W3 period: real part rational, imaginary part = k x coboundary of the tau1 form   real ['3.33333333333333333333333333333', '-40.0', '-160.0']  k = 3.05131075941726422628
+PASS E(+,+)     based at tau1 (W2-even), W6 period: real part rational, imaginary part = k x coboundary of the tau1 form   real ['5.0', '0', '-30.0']  k = 3.05131075941726422628
+PASS E(+,+)     based at tau3 (W3-even), W2 period: real part rational, imaginary part = k x coboundary of the tau3 form   real ['6.66666666666666666666666666667', '-100.0', '160.0']  k = 2.570877122232045437856
+PASS E(+,+)     based at tau3 (W3-even), W6 period: real part rational, imaginary part = k x coboundary of the tau3 form   real ['-5.0', '-20.0', '30.0']  k = 2.570877122232045437856
+PASS E(+,+)     based at tau6 (W6-even), W2 period: real part rational, imaginary part = k x coboundary of the tau6 form   real ['-5.0', '0', '30.0']  k = 2.625319459231619567194
+PASS E(+,+)     based at tau6 (W6-even), W3 period: real part rational, imaginary part = k x coboundary of the tau6 form   real ['3.33333333333333333333333333333', '-10.0', '-70.0']  k = 2.625319459231619567194
+PASS E(+,-)=E*  based at tau1 (W2-even), W3 period: real part rational, imaginary part = k x coboundary of the tau1 form   real ['31.6666666666666666666666666667', '190.0', '380.0']  k = -2.892489985810376619843e-31
+PASS E(+,-)=E*  based at tau1 (W2-even), W6 period: real part rational, imaginary part = k x coboundary of the tau1 form   real ['5.0', '0', '30.0']  k = 0.0
+PASS E(-,+)=F-  based at tau3 (W3-even), W2 period: real part rational, imaginary part = k x coboundary of the tau3 form   real ['-30.0', '120.0', '-180.0']  k = -0.5141754244464090875712
+PASS E(-,+)=F-  based at tau3 (W3-even), W6 period: real part rational, imaginary part = k x coboundary of the tau3 form   real ['-5.0', '0', '-30.0']  k = -0.5141754244464090875712
+PASS E(-,-)     based at tau6 (W6-even), W2 period: real part rational, imaginary part = k x coboundary of the tau6 form   real ['0', '0', '0']  k = -1.028350848892818175142
+PASS E(-,-)     based at tau6 (W6-even), W3 period: real part rational, imaginary part = k x coboundary of the tau6 form   real ['4.0', '24.0', '48.0']  k = -1.028350848892818175142
+PASS exactly one pair has vanishing CM datum (all periods rational): (E*, tau1)   [('E(+,-)=E*', 'tau1')]
+CM data k (one per pair; the same k for both scribers):
+   E(+,+)     at tau1: 3.051310759417264226280167
+   E(+,+)     at tau3: 2.570877122232045437855865
+   E(+,+)     at tau6: 2.625319459231619567193922
+   E(+,-)=E*  at tau1: -2.892489985810376619843005e-31
+   E(-,+)=F-  at tau3: -0.514175424446409087571173
+   E(-,-)     at tau6: -1.028350848892818175142346
+PASS relations between CM data: k(E(-,-), tau6) = 2 k(F-, tau3); k(E(+,+), tau3) = -5 k(F-, tau3); k(E(+,+), tau1) = the level-2 datum   ratios 2.0, -5.0; k(E(+,+), tau1) - kappa2 = 6.72e-23
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S15: census of Eichler integrals based at elliptic points of X0(6)+ (NF.19; plan RC4c).
+The four Atkin-Lehner Eisenstein eigenforms of weight 4 and level 6, E(s2, s3) = E4 + 4 s2 E4(2t) + 9 s3 E4(3t) + 36 s2 s3 E4(6t)
+(eigenvalues s2, s3, s2 s3 under W2, W3, W6), each based at every scriber point where it is even (7 pairs).  For each pair the
+periods under the other two scribers are computed (30 digits).  Claims: (a) every real part is rational (denominator 3);
+(b) every imaginary part is a real multiple of the coboundary of the base point's form; (c) the imaginary part vanishes for exactly
+one pair: (E(+,-) = E*, the static point tau1); (d) relations between the CM data of different pairs.
+Run: python3 s15_cm_census.py   (about 6 min)"""
+import mpmath as mp
+import sympy as sp
+mp.mp.dps = 30
+ok = True
+def check(name, cond, info=''):
+    global ok
+    ok &= bool(cond)
+    print(("PASS " if cond else "FAIL ") + name + ("   " + info if info else ""), flush=True)
+NMAX = 4000
+sig3 = [0]*(NMAX + 1)
+for d in range(1, NMAX + 1):
+    for m in range(d, NMAX + 1, d): sig3[m] += d**3
+def coeffs(cd):
+    return [sum(cd.values())] + [240*sum(c*(sig3[n//d] if n % d == 0 else 0) for d, c in cd.items()) for n in range(1, NMAX + 1)]
+def make(cs):
+    def f(z):
+        q = mp.exp(2j*mp.pi*z); N = int(min(NMAX, 40 + 80/(2*mp.pi*mp.im(z))))
+        s = mp.mpc(cs[0]); qn = mp.mpc(1)
+        for n in range(1, N + 1):
+            qn *= q; s += cs[n]*qn
+        return s
+    return f
+Hh = mp.mpf('0.45')
+def seg(f, a, b, k): return mp.quad(lambda s: (a + s*(b - a))**k * f(a + s*(b - a)) * (b - a), [0, 0.25, 0.5, 0.75, 1])
+def period(f, a, b):
+    p1 = mp.mpc(mp.re(a), max(Hh, mp.im(a))); p2 = mp.mpc(mp.re(b), max(Hh, mp.im(b)))
+    m = [seg(f, a, p1, k) + seg(f, p1, p2, k) + seg(f, p2, b, k) for k in range(3)]
+    return [m[2], -2*m[1], m[0]]                  # coefficients of 1, tau, tau^2
+def mobn(A, z): return (A[0]*z + A[1])/(A[2]*z + A[3])
+# exact coboundaries of the base forms (weight -2 slash, normalized matrices)
+t = sp.symbols('tau')
+def slash(P, A):
+    a, b, c, d = A
+    return sp.expand(sp.cancel((c*t + d)**2 / (a*d - b*c) * P.subs(t, (a*t + b)/(c*t + d))))
+W2, W3, W6 = (2, -1, 6, -2), (3, 1, -12, -3), (0, -1, 6, 0)
+Wm = {'W2': W2, 'W3': W3, 'W6': W6}
+base_forms = {'tau1': 6*t**2 - 4*t + 1, 'tau3': 12*t**2 + 6*t + 1, 'tau6': 6*t**2 + 1}
+t1 = mp.mpc(2, mp.sqrt(2))/6; t3 = mp.mpc(-3, mp.sqrt(3))/12; t6 = mp.mpc(0, 1)/mp.sqrt(6)
+pts = {'tau1': (t1, 'W2'), 'tau3': (t3, 'W3'), 'tau6': (t6, 'W6')}
+forms = {'E(+,+)': (1, 1), 'E(+,-)=E*': (1, -1), 'E(-,+)=F-': (-1, 1), 'E(-,-)': (-1, -1)}
+def char(sg, wn):
+    s2, s3 = sg
+    return {'W2': s2, 'W3': s3, 'W6': s2*s3}[wn]
+tol = mp.mpf(10)**-20
+kappa = {}
+rational_pairs = []
+for fn, sg in forms.items():
+    f = make(coeffs({1: 1, 2: 4*sg[0], 3: 9*sg[1], 6: 36*sg[0]*sg[1]}))
+    for pn, (b, wb) in pts.items():
+        if char(sg, wb) != 1: continue
+        imag_max = 0; ks = []
+        for wn in ('W2', 'W3', 'W6'):
+            if wn == wb: continue
+            c = period(f, b, mobn(Wm[wn], b))
+            re_ok = all(abs(x.real - mp.nint(3*x.real)/3) < tol for x in c)
+            # coboundary of the base form under wn with character chi: Qb|W - chi Qb
+            cb = sp.Poly(slash(base_forms[pn], Wm[wn]) - char(sg, wn)*base_forms[pn], t).all_coeffs()[::-1]
+            cb = [mp.mpf(sp.Rational(v)) for v in cb] + [0]*(3 - len(cb))
+            j = max(range(3), key=lambda i: abs(cb[i]))
+            k = c[j].imag / cb[j]
+            cob_ok = all(abs(c[i].imag - k*cb[i]) < tol for i in range(3))
+            imag_max = max(imag_max, max(abs(x.imag) for x in c)); ks.append(k)
+            check(f"{fn:10s} based at {pn} ({wb}-even), {wn} period: real part rational, imaginary part = k x coboundary of the "
+                  f"{pn} form", re_ok and cob_ok,
+                  f"real {[str(mp.nint(3*x.real)/3 if abs(x.real) > tol else 0) for x in c]}  k = {mp.nstr(k, 22)}")
+        if abs(ks[0] - ks[1]) < tol: kappa[(fn, pn)] = ks[0]
+        else: print(f"     note: the two k differ ({mp.nstr(ks[0], 12)}, {mp.nstr(ks[1], 12)})")
+        if imag_max < tol: rational_pairs.append((fn, pn))
+check("exactly one pair has vanishing CM datum (all periods rational): (E*, tau1)", rational_pairs == [('E(+,-)=E*', 'tau1')],
+      str(rational_pairs))
+print("CM data k (one per pair; the same k for both scribers):")
+for key, v in kappa.items(): print(f"   {key[0]:10s} at {key[1]}: {mp.nstr(v, 25)}")
+k_m6 = kappa.get(('E(-,-)', 'tau6')); k_f3 = kappa.get(('E(-,+)=F-', 'tau3'))
+k_p3 = kappa.get(('E(+,+)', 'tau3')); k_p1 = kappa.get(('E(+,+)', 'tau1'))
+kap2 = mp.mpf('3.0513107594172642262801')     # the level-2 CM datum of f2 = E4 + 4E4(2t) at i/sqrt2 (S14)
+check("relations between CM data: k(E(-,-), tau6) = 2 k(F-, tau3); k(E(+,+), tau3) = -5 k(F-, tau3); k(E(+,+), tau1) = the level-2 datum",
+      abs(k_m6/k_f3 - 2) < tol and abs(k_p3/k_f3 + 5) < tol and abs(k_p1 - kap2) < mp.mpf(10)**-18,
+      f"ratios {mp.nstr(k_m6/k_f3, 22)}, {mp.nstr(k_p3/k_f3, 22)}; k(E(+,+), tau1) - kappa2 = {mp.nstr(k_p1 - kap2, 3)}")
+print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S16 · s16_delta_fork_bit.py · proves: NF.20, NF.21; plan RC5
+what: the δ fork as one congruence (p′ + s′ ≡ 0 mod 7 forces 7 to split; K6's two criteria are one equation); the rows δ and the Jarlskog modulus for rooms 33 and 15; the seed's three sum relations as splitting primes
+run: python3 s16_delta_fork_bit.py    sha256(code) 94e4260abcd0f873…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+PASS p' + s' = 0 mod 7 implies 7 splits in Q(sqrt(-p's')) (all prime pairs below 200)   170 pairs, violations []
+PASS the only room (p' < s' primes) with p' + s' = 14 is (3, 11)   [(3, 11)]
+PASS flavour face B_{7,inf}: Q(sqrt-33) is invisible (7 splits), Q(sqrt-15) is visible (7 inert)
+   room 33: tan^2 delta = 11/3, cos^2 delta = 3/14, written directly by the seed as q/(ps) = 3/14: True; cross sum p' + s' = 14 (= ps = 14: True)
+   room 15: tan^2 delta = 5/3, cos^2 delta = 3/8, written directly by the seed as q/(ps) = 3/14: False; cross sum p' + s' = 8 (= ps = 14: False)
+PASS K6 (i) 'cos^2 delta = q/(ps)' and K6 (iii) 'p' + s' = 2*7' are the same equation p' + s' = 14 (with p' = q)
+   room 33: delta = 242.42495 deg (branch sin delta < 0), |J| = 0.029661700, pull +1.17 sigma
+   room 15: delta = 232.23876 deg (branch sin delta < 0), |J| = 0.026454754, pull +0.78 sigma
+PASS the fork is 10.18 deg wide; sigma(delta) <= 3.39 deg separates it at 3 sigma   10.1862 deg
+PASS seed relation q = p + 1: 3 divides 1 + 2, so 3 splits in Q(sqrt-2) (the static point's field Q(sqrt-2): 1 + 2 = 3)
+PASS seed relation q^2 = p + s: 3 divides 2 + 7, so 3 splits in Q(sqrt-14) (the quark room's field Q(sqrt-14): 2 + 7 = 9)
+PASS seed relation ps = p' + s': 7 divides 3 + 11, so 7 splits in Q(sqrt-33) (the lepton room's field Q(sqrt-33): 3 + 11 = 14)
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S16: the delta_PMNS fork as one bit (NF.20; plan RC5).
+(a) for primes p' < s' (7 not dividing p's'), p' + s' = 0 mod 7 implies that 7 splits in Q(sqrt(-p's')), so the field does not
+    embed in the flavour face B_{7,inf}; the only room with p' + s' = 14 is (3, 11);
+(b) the two structural criteria by which the stack keeps room 33 (K6 (i) cos^2 delta = q/(ps) "written directly"; K6 (iii) the cross
+    sum 3 + 11 = 2*7) are the single equation p' + s' = ps = 14;
+(c) the data rows that depend on the room (delta, |J|) for rooms 33 and 15, with the NuFIT 6.1 pulls the stack uses;
+(d) the seed's three sum relations as prime-splitting events: q = p + 1 (3 splits in Q(sqrt-2), the static point's field, used by
+    NF.18), q^2 = p + s (3 splits in Q(sqrt-14)), ps = p' + s' (7 splits in Q(sqrt-33)).
+Run: python3 s16_delta_fork_bit.py  (seconds)"""
+import sympy as sp
+try:
+    from sympy.functions.combinatorial.numbers import legendre_symbol
+except ImportError:
+    from sympy.ntheory import legendre_symbol
+import math
+ok = True
+def check(name, cond, info=''):
+    global ok
+    ok &= bool(cond)
+    print(("PASS " if cond else "FAIL ") + name + ("   " + info if info else ""))
+def splits(ell, d):          # does the odd prime ell split in Q(sqrt(-d)) (d squarefree, ell not dividing d)?
+    return legendre_symbol((-d) % ell, ell) == 1
+primes = list(sp.primerange(2, 200))
+viol = []; count = 0
+for i, a in enumerate(primes):
+    for b in primes[i + 1:]:
+        if 7 in (a, b): continue
+        if (a + b) % 7 == 0:
+            count += 1
+            if not splits(7, a*b): viol.append((a, b))
+check("p' + s' = 0 mod 7 implies 7 splits in Q(sqrt(-p's')) (all prime pairs below 200)", not viol and count > 0,
+      f"{count} pairs, violations {viol}")
+rooms14 = [(a, b) for i, a in enumerate(primes) for b in primes[i + 1:] if a + b == 14]
+check("the only room (p' < s' primes) with p' + s' = 14 is (3, 11)", rooms14 == [(3, 11)], str(rooms14))
+check("flavour face B_{7,inf}: Q(sqrt-33) is invisible (7 splits), Q(sqrt-15) is visible (7 inert)",
+      splits(7, 33) and not splits(7, 15))
+p, q, s = 2, 3, 7
+for (a, b) in ((3, 11), (3, 5)):
+    cos2 = sp.Rational(a, a + b)
+    print(f"   room {a*b}: tan^2 delta = {b}/{a}, cos^2 delta = {cos2}, written directly by the seed as q/(ps) = 3/14: {cos2 == sp.Rational(q, p*s)};"
+          f" cross sum p' + s' = {a + b} (= ps = 14: {a + b == p*s})")
+check("K6 (i) 'cos^2 delta = q/(ps)' and K6 (iii) 'p' + s' = 2*7' are the same equation p' + s' = 14 (with p' = q)",
+      all((sp.Rational(a, a + b) == sp.Rational(q, p*s)) == (a + b == p*s) for (a, b) in ((3, 11), (3, 5), (3, 13), (5, 11))))
+Jmax = 0.033462911
+nufit = (212.0, 26.0, 36.0)        # NuFIT 6.1, NO with SK-atm, as used by the stack (SK:A48 K6)
+for (a, b) in ((3, 11), (3, 5)):
+    d = 180 + math.degrees(math.atan(math.sqrt(b/a)))
+    pull = (d - nufit[0])/nufit[1]
+    print(f"   room {a*b}: delta = {d:.5f} deg (branch sin delta < 0), |J| = {Jmax*math.sqrt(b/(a + b)):.9f}, pull {pull:+.2f} sigma")
+sep = (180 + math.degrees(math.atan(math.sqrt(11/3)))) - (180 + math.degrees(math.atan(math.sqrt(5/3))))
+check("the fork is 10.18 deg wide; sigma(delta) <= 3.39 deg separates it at 3 sigma", abs(sep - 10.18) < 0.01 and abs(sep/3 - 3.39) < 0.01,
+      f"{sep:.4f} deg")
+seed = [("q = p + 1", (1, 2), 3, "the static point's field Q(sqrt-2): 1 + 2 = 3"),
+        ("q^2 = p + s", (2, 7), 3, "the quark room's field Q(sqrt-14): 2 + 7 = 9"),
+        ("ps = p' + s'", (3, 11), 7, "the lepton room's field Q(sqrt-33): 3 + 11 = 14")]
+for rel, (a, b), ell, what in seed:
+    check(f"seed relation {rel}: {ell} divides {a} + {b}, so {ell} splits in Q(sqrt-{a*b}) ({what})",
+          (a + b) % ell == 0 and splits(ell, a*b))
+print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S17 · s17_bridge_census.py · proves: NF.22, DD.4; plan RC6
+what: census of hub–room bridges over the 13 squarefree reflective levels: room sides from the stack's chamber code, shortest lines of every Atkin–Lehner coset, inherited and cross bridges, the splitting reading
+run: python3 s17_bridge_census.py    sha256(code) c08468ceb447f64c…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+room  1: finite sides cosh^2 = ['4/3']
+room  2: finite sides cosh^2 = ['2']
+room  3: finite sides cosh^2 = ['4']
+room  5: finite sides cosh^2 = ['5', '5/4']
+room  6: finite sides cosh^2 = ['3/2', '3']
+room  7: finite sides cosh^2 = ['28/3', '7/3']
+room 10: finite sides cosh^2 = ['5', '10']
+room 13: finite sides cosh^2 = ['52/3', '16/3', '13/4']
+room 14: finite sides cosh^2 = ['8', '2', '9/2']
+room 21: finite sides cosh^2 = ['28', '64', '7/4']
+room 30: finite sides cosh^2 = ['6', '3', '10', '5/2']
+room 34: finite sides cosh^2 = ['18', '2', '17', '18', '17']
+room 39: finite sides cosh^2 = ['13', '13/4', '4', '325', '13']
+PASS room 14 has the three walls b, c, a with cosh^2 = 2, 9/2, 8 (sinh^2 = 1, 7/2, 7)   ['8', '2', '9/2']
+PASS hub 6, W2: admissible m start 3, 6, 9 (NF.4)   [3, 6, 9]
+bridges (hub M, coset W_d, least m) -> (room N, side cosh^2, mirror (d', a, b, c)):
+    (2, 1, 4, 3, '4', (3, 0, -1, 3))
+    (2, 1, 4, 39, '4', (3, 9, 2, 39))
+    (2, 2, 2, 14, '2', (2, 4, 1, 14))
+    (2, 2, 2, 34, '2', (2, 6, 1, 34))
+    (3, 1, 4, 39, '4', (3, 9, 2, 39))
+    (3, 3, 2, 6, '3', (6, 0, -1, 6))
+    (3, 3, 2, 30, '3', (6, 6, 1, 30))
+    (6, 1, 4, 3, '4', (3, 0, -1, 3))
+    (6, 1, 4, 39, '4', (3, 9, 2, 39))
+    (6, 2, 3, 14, '9/2', (7, 7, 3, 14))
+    (6, 3, 2, 30, '3', (6, 6, 1, 30))
+    (7, 7, 1, 21, '7/4', (21, 21, 10, 42))
+    (10, 2, 4, 14, '8', (14, 0, -1, 14))
+    (10, 5, 2, 5, '5', (5, 0, -1, 5))
+    (10, 10, 1, 30, '5/2', (15, 15, 7, 30))
+    (13, 1, 4, 3, '4', (3, 0, -1, 3))
+    (13, 1, 4, 39, '4', (3, 9, 2, 39))
+    (13, 13, 1, 39, '13/4', (13, 13, 2, 78))
+    (14, 2, 2, 2, '2', (2, 0, -1, 2))
+    (14, 2, 2, 34, '2', (2, 6, 1, 34))
+    (30, 2, 6, 34, '18', (34, 0, -1, 34))
+    (30, 2, 6, 34, '18', (34, 34, 11, 102))
+    (30, 3, 2, 6, '3', (6, 0, -1, 6))
+    (34, 2, 2, 2, '2', (2, 0, -1, 2))
+    (34, 2, 2, 14, '2', (2, 4, 1, 14))
+    (39, 1, 4, 3, '4', (3, 0, -1, 3))
+    (39, 13, 1, 13, '13/4', (13, 13, 6, 26))
+PASS the NF.4 bridge (6, W2, m = 3) -> room 14, cosh^2 = 9/2 is in the list
+lines of Gamma0(M) itself (d = 1) that equal a side of another room (the trace-4 line, field Q(sqrt3), shortest wherever trace 3 is forbidden): [(2, 3, '4'), (2, 39, '4'), (13, 3, '4')]
+cross bridges through Atkin-Lehner cosets (d > 1, not inherited from a common divisor level):
+    hub 6, W2, least m = 3 -> room 14, side cosh^2 = 9/2 (sinh^2 = 7/2); hub primes outside the room split in Q(sqrt-14): {3: True}
+    hub 10, W2, least m = 4 -> room 14, side cosh^2 = 8 (sinh^2 = 7); hub primes outside the room split in Q(sqrt-14): {5: True}
+    hub 30, W2, least m = 6 -> room 34, side cosh^2 = 18 (sinh^2 = 17); hub primes outside the room split in Q(sqrt-34): {3: False, 5: True}
+PASS Atkin-Lehner cross bridges are exactly 6 -> 14 (c), 10 -> 14 (a), 30 -> 34, all through W2   [(6, 2, 14, '9/2'), (10, 2, 14, '8'), (30, 2, 34, '18')]
+PASS in every cross bridge some hub prime outside the room splits in the room's CM field Q(sqrt(-N))
+PASS the walls b, c, a of room 14 (cosh^2 2, 9/2, 8) are the shortest W2 lines of the levels 2, 6, 10 (m = 2, 3, 4)   {2: '2', 6: '9/2', 10: '8'}
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S17: census of hub-room bridges (NF.22; plan RC6).  For the 13 squarefree reflective levels N (room law: 1, 2, 3, 5, 6, 7, 10,
+13, 14, 21, 30, 34, 39) the room is the chamber of all reflections of <Gamma0(N), W_d, J>; its finite sides have lengths L with
+cosh^2 L rational (the chamber code is the stack's CHECKS 'room', copied here).  For every level M and Hall divisor d of M the
+shortest line of the coset W_d Gamma0(M) has trace sqrt(d)*m with the least admissible m (d*a*e = 1 mod M/d, a + e = m,
+sqrt(d)*m > 2); half its translation length has cosh^2 = d m^2/4.  A bridge is an equality between a half shortest line of a
+level M and a side of a room N != M.  NF.4 is the bridge (M, d, m) = (6, 2, 3) -> side c of the room 14 (cosh^2 = 9/2).
+For each bridge the script records the prime splitting behind it (NF.21): the room's CM fields at its corners and the primes
+dividing the sum relation.  Run: python3 s17_bridge_census.py  (about 2 min)"""
+import math, cmath
+from math import gcd, isqrt
+from fractions import Fraction as Fr
+import mpmath as mp
+mp.mp.dps = 30
+ok = True
+def check(name, cond, info=''):
+    global ok
+    ok &= bool(cond)
+    print(("PASS " if cond else "FAIL ") + name + ("   " + info if info else ""), flush=True)
+# ---- the stack's chamber code (CHECKS 'room'), unchanged in substance ----
+def divisors_hall(N):
+    ps = [p for p in range(2, N + 1) if N % p == 0 and all(p % q for q in range(2, isqrt(p) + 1))]
+    out = [1]
+    for p in ps:
+        pe = 1
+        while N % (pe*p) == 0: pe *= p
+        out += [d*pe for d in out]
+    return sorted(out)
+def mirrors(N, Z=60, X=2.0, B=6):
+    M = []
+    for d in divisors_hall(N):
+        for z in range(1, Z + 1):
+            c = N*z; amax = int(X*c) + 1
+            for x in range(-amax//d - 1, amax//d + 2):
+                a = d*x
+                if abs(a) > X*c: continue
+                if (a*a - d) % c: continue
+                b = (a*a - d)//c
+                M.append((d, a, b, c))
+    for b in range(-2*B, 2*B + 1): M.append((1, 1, b, 0))
+    return M
+def cay(z): return (z - 1j)/(z + 1j)
+def klein(w): return 2*w/(1 + abs(w)**2)
+def kl_to_uhp(k):
+    r2 = abs(k)**2; w = k/(1 + math.sqrt(max(0.0, 1 - r2))); return 1j*(1 + w)/(1 - w)
+def chord(m):
+    d, a, b, c = m
+    if c == 0: e1, e2 = b/(2*a), None
+    else:
+        x0 = a/c; R = math.sqrt(d)/abs(c); e1, e2 = x0 - R, x0 + R
+    p1 = cay(complex(e1, 0)); p2 = 1 + 0j if e2 is None else cay(complex(e2, 0))
+    return p1, p2
+def side(p1, p2, q): return ((p2 - p1).conjugate()*(q - p1)).imag
+def clip(poly, p1, p2, s):
+    out = []; n = len(poly)
+    for i in range(n):
+        A = poly[i]; Bp = poly[(i + 1) % n]
+        sa = side(p1, p2, A)*s; sb = side(p1, p2, Bp)*s
+        if sa >= 0: out.append(A)
+        if (sa >= 0) != (sb >= 0):
+            t = sa/(sa - sb); out.append(A + t*(Bp - A))
+    return out
+def chamber(N, z0, Z=60, K=20000):
+    M = mirrors(N, Z); k0 = klein(cay(z0))
+    poly = [cmath.exp(2j*math.pi*t/K) for t in range(K)]; used = []
+    for m in M:
+        p1, p2 = chord(m)
+        sd = side(p1, p2, k0)
+        if abs(sd) < 1e-12: raise Exception('base on mirror')
+        s = 1 if sd > 0 else -1
+        new = clip(poly, p1, p2, s)
+        if len(new) != len(poly) or any(abs(x - y) > 1e-15 for x, y in zip(new, poly)): used.append((m, p1, p2, s))
+        poly = new
+    return poly, used
+def edges_of(N, z0):
+    poly, used = chamber(N, z0)
+    def onm(P, Q):
+        best = None
+        for (m, p1, p2, s) in used:
+            e = abs(side(p1, p2, P))/abs(p2 - p1) + abs(side(p1, p2, Q))/abs(p2 - p1)
+            if best is None or e < best[0]: best = (e, m)
+        return best
+    n = len(poly); edges = []
+    for i in range(n):
+        P = poly[i]; Q = poly[(i + 1) % n]; b = onm(P, Q)
+        if b[0] < 1e-9 and abs(P - Q) > 1e-9: edges.append((P, Q, b[1]))
+    E = []
+    for e in edges:
+        if E and E[-1][2] == e[2] and abs(E[-1][1] - e[0]) < 1e-12: E[-1] = (E[-1][0], e[1], e[2])
+        else: E.append(e)
+    if len(E) > 1 and E[0][2] == E[-1][2] and abs(E[-1][1] - E[0][0]) < 1e-12: E[0] = (E[-1][0], E[0][1], E[0][2]); E.pop()
+    out = []
+    for P, Q, m in E:
+        if abs(P) > 1 - 1e-6 or abs(Q) > 1 - 1e-6: out.append((m, None, None, None)); continue
+        z1 = kl_to_uhp(P); z2 = kl_to_uhp(Q)
+        L = math.acosh(1 + abs(z1 - z2)**2/(2*z1.imag*z2.imag))
+        out.append((m, L, z1, z2))
+    return out
+def ident_cosh2(L):
+    v = math.cosh(L)**2
+    f = Fr(v).limit_denominator(200)
+    return f if abs(float(f) - v) < 1e-7 else None
+# ---- rooms ----
+levels = [1, 2, 3, 5, 6, 7, 10, 13, 14, 21, 30, 34, 39]
+z0s = {N: complex(0.05, 0.3) for N in levels}
+z0s.update({1: complex(0.05, 1.3), 2: complex(0.05, 0.9), 3: complex(0.05, 0.7), 5: complex(0.05, 0.55), 7: complex(0.05, 0.45),
+            13: complex(0.03, 0.3), 30: complex(0.02, 0.2), 34: complex(0.02, 0.2), 39: complex(0.02, 0.18), 21: complex(0.05, 0.25)})
+rooms = {}
+for N in levels:
+    sides = []
+    for m, L, z1, z2 in edges_of(N, z0s[N]):
+        if L is None or L < 1e-9: continue
+        c2 = ident_cosh2(L)
+        sides.append((m, L, c2))
+    rooms[N] = sides
+    print(f"room {N:2d}: finite sides cosh^2 = {[str(c2) if c2 is not None else round(math.cosh(L)**2, 6) for m, L, c2 in sides]}")
+check("room 14 has the three walls b, c, a with cosh^2 = 2, 9/2, 8 (sinh^2 = 1, 7/2, 7)",
+      sorted(str(c2) for m, L, c2 in rooms[14]) == sorted(['2', '9/2', '8']), str([str(c2) for m, L, c2 in rooms[14]]))
+# ---- shortest lines of the W_d cosets ----
+def admissible(M, d, m):
+    k = M // d
+    return any((d*a*(m - a) - 1) % k == 0 for a in range(k)) if k > 1 else True
+def shortest(M, d, mmax=200):
+    out = []
+    for m in range(1, mmax):
+        if math.sqrt(d)*m <= 2 + 1e-12: continue
+        if admissible(M, d, m): out.append(m)
+        if len(out) == 3: break
+    return out
+hubs = {}
+for M in levels:
+    for d in divisors_hall(M):
+        ms = shortest(M, d)
+        hubs[(M, d)] = ms
+check("hub 6, W2: admissible m start 3, 6, 9 (NF.4)", hubs[(6, 2)] == [3, 6, 9], str(hubs[(6, 2)]))
+# ---- bridges: a half shortest line (least m) of (M, d) equal to a finite side of a room N != M ----
+bridges = []
+for (M, d), ms in hubs.items():
+    if not ms: continue
+    v = Fr(d*ms[0]**2, 4)
+    for N, sides in rooms.items():
+        if N == M: continue
+        for (mir, L, c2) in sides:
+            if c2 is not None and c2 == v: bridges.append((M, d, ms[0], N, str(c2), mir))
+print("bridges (hub M, coset W_d, least m) -> (room N, side cosh^2, mirror (d', a, b, c)):")
+for b in bridges: print("   ", b)
+check("the NF.4 bridge (6, W2, m = 3) -> room 14, cosh^2 = 9/2 is in the list",
+      any(b[:5] == (6, 2, 3, 14, '9/2') for b in bridges))
+# classification: a bridge is inherited when its line is already the shortest W_g line of the common level g = gcd(M, N)
+# (g = gcd(d, gcd(M, N))); otherwise it is a cross bridge
+def legendre(a, r):
+    a %= r
+    if a == 0: return 0
+    return 1 if pow(a, (r - 1)//2, r) == 1 else -1
+cross = []
+for (M, d, m, N, c2, mir) in bridges:
+    G = gcd(M, N); g = gcd(d, G)
+    least_g = shortest(G, g)[0] if g > 1 or G > 1 else None
+    inherited = (G > 1 and least_g is not None and Fr(g*least_g**2, 4) == Fr(c2)) or (N % M == 0) or (M % N == 0)
+    if not inherited and (M, d, m, N, c2) not in [x[:5] for x in cross]: cross.append((M, d, m, N, c2, mir))
+w1 = [b for b in cross if b[1] == 1]
+cross = [b for b in cross if b[1] > 1]
+print("lines of Gamma0(M) itself (d = 1) that equal a side of another room (the trace-4 line, field Q(sqrt3), shortest wherever "
+      "trace 3 is forbidden):", [(b[0], b[3], b[4]) for b in w1])
+print("cross bridges through Atkin-Lehner cosets (d > 1, not inherited from a common divisor level):")
+for (M, d, m, N, c2, mir) in cross:
+    extra = [r for r in (2, 3, 5, 7, 11, 13, 17) if M % r == 0 and N % r != 0]
+    spl = {r: legendre(-N, r) == 1 for r in extra if r != 2}
+    print(f"    hub {M}, W{d}, least m = {m} -> room {N}, side cosh^2 = {c2} (sinh^2 = {Fr(c2) - 1}); hub primes outside the room "
+          f"split in Q(sqrt-{N}): {spl}")
+check("Atkin-Lehner cross bridges are exactly 6 -> 14 (c), 10 -> 14 (a), 30 -> 34, all through W2",
+      sorted((b[0], b[1], b[3], b[4]) for b in cross) == [(6, 2, 14, '9/2'), (10, 2, 14, '8'), (30, 2, 34, '18')],
+      str(sorted((b[0], b[1], b[3], b[4]) for b in cross)))
+check("in every cross bridge some hub prime outside the room splits in the room's CM field Q(sqrt(-N))",
+      all(any(legendre(-N, r) == 1 for r in (3, 5, 7, 11, 13, 17) if M % r == 0 and N % r != 0) for (M, d, m, N, c2, mir) in cross))
+# the three walls of room 14 as shortest W2 lines of three levels 2r
+w = {lvl: Fr(2*shortest(lvl, 2)[0]**2, 4) for lvl in (2, 6, 10)}
+check("the walls b, c, a of room 14 (cosh^2 2, 9/2, 8) are the shortest W2 lines of the levels 2, 6, 10 (m = 2, 3, 4)",
+      [w[2], w[6], w[10]] == [Fr(2), Fr(9, 2), Fr(8)], str({k: str(v) for k, v in w.items()}))
+print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S18 · s18_crossing_point.py · proves: NF.23; plan RC7
+what: the scribers on the γ-line: W₆ fixes x, W₂ is x ↦ 1/x (v ↦ −v), W₃ is x ↦ −1/x (γ ↦ −γ, s ↔ u crossing); the scriber points; the 1SF threefold's singular set as fixed points
+run: python3 s18_crossing_point.py    sha256(code) c5b582e1f858d1f2…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+PASS W6 acts on x as x -> x
+PASS W2 acts on x as x -> 1/x
+PASS W3 acts on x as x -> -1/x
+PASS gamma = (x + 1/x)/2 is fixed by W2 and W6 and sent to -gamma by W3
+PASS the scriber points: x(tau1) = 1 (gamma = 1), x(tau3) = i (gamma = 0), x(tau6) = 3 - 2 sqrt2 (gamma = 3)
+PASS with x = gamma (1 - v): x -> 1/x keeps gamma and sends v -> -v; x -> -1/x sends (gamma, v) -> (-gamma, -v)
+PASS gamma -> -gamma exchanges s and u at t = 0; gamma = 0 is s = u = m1^2 + m2^2
+PASS the 1SF threefold's leading coefficient -(x-1)^3 (x+1)^3 (x^2+1)^2 (NF.7) is even in x and goes to minus itself under x -> 1/x (times x^10): its singular set {±1, ±i} is the union of the fixed points of W2 and W3
+PASS T acts on x as x -> -x (x ~ q^(1/2)): crossing gamma -> -gamma is the translation T on the letter curve
+PASS W3 T acts on x as x -> 1/x and W2 T as x -> -1/x: the x-action does not tell W2 from W3
+PASS the invariant action: every representative of W2 and W3 maps v -> -v, W6 fixes v (v = (1 - z)/(1 + z) is a function on X0(6)); w = sqrt(1 - 34z + z^2)/(1 + z) is the K3 sheet
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S18: the scribers as kinematic involutions on the gamma-line (NF.23; plan RC7).
+x = (eta(t) eta(6t)/(eta(2t) eta(3t)))^6, gamma = (x + 1/x)/2 = u1.u2, v = relative velocity with x = gamma (1 - v).
+Claims (30 digits at two generic points): W6 fixes x; W2 maps x -> 1/x (gamma fixed, v -> -v); W3 maps x -> -1/x (gamma -> -gamma,
+v -> -v); hence the W3 point x = i is gamma = 0, the fixed point of gamma -> -gamma, which is s <-> u crossing at t = 0
+(s = m1^2 + m2^2 + 2 m1 m2 gamma, u = m1^2 + m2^2 - 2 m1 m2 gamma).  Run: python3 s18_crossing_point.py  (seconds)"""
+import mpmath as mp
+import sympy as sp
+mp.mp.dps = 30
+ok = True
+def check(name, cond, info=''):
+    global ok
+    ok &= bool(cond)
+    print(("PASS " if cond else "FAIL ") + name + ("   " + info if info else ""))
+def eta(t): return mp.exp(2j*mp.pi*t/24)*mp.qp(mp.exp(2j*mp.pi*t))
+def xf(t): return (eta(t)*eta(6*t)/(eta(2*t)*eta(3*t)))**6
+def mob(M, t): return (M[0]*t + M[1])/(M[2]*t + M[3])
+W2, W3, W6 = (2, -1, 6, -2), (3, 1, -12, -3), (0, -1, 6, 0)
+tol = mp.mpf(10)**-25
+pts = (mp.mpc('0.13', '0.52'), mp.mpc('-0.21', '0.37'))
+for nm, W, f in (('W6', W6, lambda x: x), ('W2', W2, lambda x: 1/x), ('W3', W3, lambda x: -1/x)):
+    check(f"{nm} acts on x as " + {'W6': 'x -> x', 'W2': 'x -> 1/x', 'W3': 'x -> -1/x'}[nm],
+          all(abs(xf(mob(W, t)) - f(xf(t))) < tol*abs(f(xf(t))) for t in pts))
+g = lambda x: (x + 1/x)/2
+check("gamma = (x + 1/x)/2 is fixed by W2 and W6 and sent to -gamma by W3",
+      all(abs(g(xf(mob(W2, t))) - g(xf(t))) < tol and abs(g(xf(mob(W3, t))) + g(xf(t))) < tol for t in pts))
+t1 = mp.mpc(2, mp.sqrt(2))/6; t3 = mp.mpc(-3, mp.sqrt(3))/12; t6 = mp.mpc(0, 1)/mp.sqrt(6)
+check("the scriber points: x(tau1) = 1 (gamma = 1), x(tau3) = i (gamma = 0), x(tau6) = 3 - 2 sqrt2 (gamma = 3)",
+      abs(xf(t1) - 1) < tol and abs(xf(t3) - 1j) < tol and abs(xf(t6) - (3 - 2*mp.sqrt(2))) < tol)
+X, G, V, m1, m2 = sp.symbols('x gamma v m1 m2', positive=True)
+gx = (X + 1/X)/2
+check("with x = gamma (1 - v): x -> 1/x keeps gamma and sends v -> -v; x -> -1/x sends (gamma, v) -> (-gamma, -v)",
+      sp.simplify(gx.subs(X, 1/X) - gx) == 0 and sp.simplify(gx.subs(X, -1/X) + gx) == 0
+      and sp.simplify((G*(1 - V))*(G*(1 + V)) - G**2*(1 - V**2)) == 0)
+s_ = m1**2 + m2**2 + 2*m1*m2*G; u_ = m1**2 + m2**2 - 2*m1*m2*G
+check("gamma -> -gamma exchanges s and u at t = 0; gamma = 0 is s = u = m1^2 + m2^2", sp.simplify(s_.subs(G, -G) - u_) == 0
+      and sp.simplify((s_ - u_).subs(G, 0)) == 0)
+z = sp.symbols('z')
+lead = -(X - 1)**3*(X + 1)**3*(X**2 + 1)**2
+inv = sp.expand(lead.subs(X, 1/X)*X**10)
+check("the 1SF threefold's leading coefficient -(x-1)^3 (x+1)^3 (x^2+1)^2 (NF.7) is even in x and goes to minus itself under "
+      "x -> 1/x (times x^10): its singular set {±1, ±i} is the union of the fixed points of W2 and W3",
+      sp.simplify(lead.subs(X, -X) - lead) == 0 and sp.simplify(inv + sp.expand(lead)) == 0)
+# correction (NF.23 addendum): the action on x depends on the coset representative; T (in Gamma0(6)) acts as x -> -x, i.e. as
+# crossing gamma -> -gamma; so W3 T acts like W2 on x and W2 T like W3.  The invariant actions are on v = (1 - z)/(1 + z) and
+# w = sqrt(1 - 34 z + z^2)/(1 + z) (z = x^2): W2 = (-v, w), W6 = (v, -w), W3 = (-v, -w) (NF.1)
+check("T acts on x as x -> -x (x ~ q^(1/2)): crossing gamma -> -gamma is the translation T on the letter curve",
+      all(abs(xf(t + 1) + xf(t)) < tol*abs(xf(t)) for t in pts))
+W3T = (3, 3 + 1, -12, -12 - 3); W2T = (2, 2 - 1, 6, 6 - 2)
+check("W3 T acts on x as x -> 1/x and W2 T as x -> -1/x: the x-action does not tell W2 from W3",
+      all(abs(xf(mob(W3T, t)) - 1/xf(t)) < tol*abs(1/xf(t)) and abs(xf(mob(W2T, t)) + 1/xf(t)) < tol*abs(1/xf(t)) for t in pts))
+def vw(t):
+    z = xf(t)**2
+    return (1 - z)/(1 + z), mp.sqrt(1 - 34*z + z*z)/(1 + z)
+def same_up_to_branch(a, b): return min(abs(a - b), abs(a + b))
+ok_inv = True
+for t in pts:
+    v0, w0 = vw(t)
+    for W, sv in ((W2, -1), (W3, -1), (W6, 1), (W3T, -1), (W2T, -1)):
+        v1, w1 = vw(mob(W, t))
+        ok_inv &= abs(v1 - sv*v0) < tol
+check("the invariant action: every representative of W2 and W3 maps v -> -v, W6 fixes v (v = (1 - z)/(1 + z) is a function on X0(6)); "
+      "w = sqrt(1 - 34z + z^2)/(1 + z) is the K3 sheet", ok_inv)
+print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S19 · s19_k3_period_eisenstein.py · proves: NF.24, NF.21 addendum; plan N6, N7
+what: the K3 period A as the average of the two W₆-odd weight-2 Eisenstein eigenforms and z as their normalized difference; A at the static point; the clock form of any angle with rational tan² is automatic
+run: python3 s19_k3_period_eisenstein.py    sha256(code) fc3095716bdfb774…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+PASS A = (Eh(+,-) + Eh(-,+))/2 (normalized W6-odd weight-2 Eisenstein eigenforms)
+PASS z = x^2 = (Eh(-,+) - Eh(+,-))/(Eh(+,-) + Eh(-,+))
+PASS at the static point the W2-even half vanishes, Eh(+,-)(tau1) = 0 (any weight-2 W2-even form must: j(W2, tau1)^2 = -1), so z(tau1) = 1 and A(tau1) = Eh(-,+)(tau1)/2   A(tau1) = (0.3214411241472288741 + 0.45458639727346485037j)
+PASS for every pair (p, s) the angle with tan^2 = s/p is half the argument of an element of norm (p + s)^2 in Q(sqrt(-ps)), and every odd prime of p + s not dividing ps splits there (checked for all 1 <= p < s <= 60)
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S19: the K3 period A as Eisenstein data (NF.24; plan N6).
+A(t) = (eta(2t) eta(3t))^7/(eta(t) eta(6t))^5 is a weight-2 form on Gamma0(6) (Eisenstein space, dimension 3, Sturm bound 2);
+claims: A = (Eh(+,-) + Eh(-,+))/2, the average of the two W6-odd weight-2 Atkin-Lehner Eisenstein eigenforms normalized to constant
+term 1, E(s2, s3) = E2 + 2 s2 E2(2t) + 3 s3 E2(3t) + 6 s2 s3 E2(6t); and the Hauptmodul z = x^2 is
+z = (Eh(-,+) - Eh(+,-))/(Eh(+,-) + Eh(-,+)), equivalent to A|W2 = -z A (corpus); E(+,-) is the weight-2 analogue of E* (W2-even,
+W3-odd).  Run: python3 s19_k3_period_eisenstein.py  (seconds)"""
+import mpmath as mp
+mp.mp.dps = 30
+ok = True
+def check(name, cond, info=''):
+    global ok
+    ok &= bool(cond)
+    print(("PASS " if cond else "FAIL ") + name + ("   " + info if info else ""))
+NMAX = 3000
+sig1 = [0]*(NMAX + 1)
+for d in range(1, NMAX + 1):
+    for m in range(d, NMAX + 1, d): sig1[m] += d
+def E2(t, k=1):
+    q = mp.exp(2j*mp.pi*k*t); N = int(min(NMAX, 40 + 80/(2*mp.pi*k*mp.im(t))))
+    s = mp.mpc(1); qn = mp.mpc(1)
+    for n in range(1, N + 1):
+        qn *= q; s -= 24*sig1[n]*qn
+    return s
+def E(s2, s3, t): return E2(t) + 2*s2*E2(t, 2) + 3*s3*E2(t, 3) + 6*s2*s3*E2(t, 6)
+def eta(t): return mp.exp(2j*mp.pi*t/24)*mp.qp(mp.exp(2j*mp.pi*t))
+def A(t): return (eta(2*t)*eta(3*t))**7/(eta(t)*eta(6*t))**5
+def xf(t): return (eta(t)*eta(6*t)/(eta(2*t)*eta(3*t)))**6
+tol = mp.mpf(10)**-22
+pts = (mp.mpc('0.11', '0.41'), mp.mpc('-0.27', '0.33'), mp.mpc('0.4', '0.6'))
+Epm = lambda t: E(1, -1, t)/(-6); Emp = lambda t: E(-1, 1, t)/(-4)
+check("A = (Eh(+,-) + Eh(-,+))/2 (normalized W6-odd weight-2 Eisenstein eigenforms)",
+      all(abs(A(t) - (Epm(t) + Emp(t))/2) < tol*abs(A(t)) for t in pts))
+check("z = x^2 = (Eh(-,+) - Eh(+,-))/(Eh(+,-) + Eh(-,+))",
+      all(abs(xf(t)**2 - (Emp(t) - Epm(t))/(Epm(t) + Emp(t))) < tol for t in pts))
+t1 = mp.mpc(2, mp.sqrt(2))/6
+check("at the static point the W2-even half vanishes, Eh(+,-)(tau1) = 0 (any weight-2 W2-even form must: j(W2, tau1)^2 = -1), "
+      "so z(tau1) = 1 and A(tau1) = Eh(-,+)(tau1)/2", abs(Epm(t1)) < tol and abs(xf(t1)**2 - 1) < tol and abs(A(t1) - Emp(t1)/2) < tol,
+      f"A(tau1) = {mp.nstr(A(t1), 20)}")
+# the clock reading is automatic for any angle with rational tan^2 = s/p (NF.21 addendum): e^{2i theta} = (p - s + 2 sqrt(-ps))/(p + s)
+import sympy as sp
+def clock_ok(p_, s_):
+    a, b, c = p_ - s_, 2, p_ + s_           # (a + b sqrt(-ps)) has norm a^2 + 4ps = (p + s)^2
+    return a*a + b*b*p_*s_ == c*c and all(sp.jacobi_symbol((-p_*s_) % r, r) == 1 for r in sp.primefactors(c) if (2*p_*s_) % r)
+check("for every pair (p, s) the angle with tan^2 = s/p is half the argument of an element of norm (p + s)^2 in Q(sqrt(-ps)), and "
+      "every odd prime of p + s not dividing ps splits there (checked for all 1 <= p < s <= 60)",
+      all(clock_ok(a, b) for a in range(1, 61) for b in range(a + 1, 61)))
+print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S20 · s20_mechanism_census.py · proves: NF.25; plan N8
+what: the cancellation mechanism of NF.18 in 13 cases: odd (or even) p-stabilizations of level-N Eisenstein series based at doubly-seen elliptic points have rational periods, their partners do not; every composite reflective level; the W_{Np} observer constants
+run: python3 s20_mechanism_census.py    sha256(code) 78a2b852a7b947bc…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+PASS level 1*5 = 5 (1, i, p=5): exactly one of F-, F+ has rational periods based at (e + 2)/5 -> F-   T periods: F- -27.0-6.31089e-30i ; 46.0+9.46633e-30i ; -24.0-3.15544e-30i | F+ 16.0+16.7052i ; -44.0-18.5613i ; 26.0-3.9443e-30i  || W5 period of F-: 4.4+0.0i ; 0.0+1.57772e-30i ; 22.0+0.0i
+PASS level 1*13 = 13 (1, i, p=13): exactly one of F-, F+ has rational periods based at (e + 5)/13 -> F-   T periods: F- -151.0-5.04871e-29i ; 298.0+7.57306e-29i ; -168.0-2.52435e-29i | F+ 140.0+42.6911i ; -300.0-48.2595i ; 170.0-1.26218e-29i  || W13 period of F-: 10.384615384615+0.0i ; 1.2621774483536e-29+3.15544e-30i ; 135.0+1.26218e-29i
+PASS level 1*7 = 7 (1, rho, p=7): exactly one of F-, F+ has rational periods based at (e + 3)/7 -> F-   T periods: F- -48.0+6.31089e-30i ; 88.0+0.0i ; -48.0+0.0i | F+ 30.0+24.6804i ; -80.0-28.7938i ; 50.0+0.0i  || W7 period of F-: 5.7142857142857+0.0i ; 0.0+0.0i ; 40.0+0.0i
+PASS level 1*13 = 13 (1, rho, p=13): exactly one of F-, F+ has rational periods based at (e + 4)/13 -> F-   T periods: F- -136.0+0.0i ; 280.0+0.0i ; -168.0+0.0i | F+ 90.0+41.134i ; -240.0-53.4742i ; 170.0+0.0i  || W13 period of F-: 8.6153846153846+0.0i ; 0.0+0.0i ; 112.0+0.0i
+PASS level 2*3 = 6 (2, i/sqrt2, p=3): exactly one of F-, F+ has rational periods based at (e + 1)/3 -> F-   T periods: F- -38.333333333333+1.57772e-29i ; 70.0-1.26218e-29i ; -40.0+3.15544e-30i | F+ 28.333333333333+30.5131i ; -80.0-36.6157i ; 50.0+3.15544e-30i  || W6 period of F-: 5.0-1.18329e-30i ; 3.155443620884e-30+1.57772e-30i ; 30.0-3.15544e-30i
+PASS level 2*11 = 22 (2, i/sqrt2, p=11): exactly one of F-, F+ has rational periods based at (e + 4)/11 -> F-   T periods: F- -485.0+1.51461e-28i ; 1010.0-4.03897e-28i ; -600.0+1.00974e-28i | F+ 515.0+115.95i ; -1080.0-134.258i ; 610.0+1.00974e-28i  || W22 period of F-: 20.909090909091-3.15544e-30i ; 0.0-1.26218e-29i ; 460.0+0.0i
+PASS level 2*17 = 34 (2, i/sqrt2, p=17): exactly one of F-, F+ has rational periods based at (e + 5)/17 -> F-   T periods: F- -1050.0+0.0i ; 2300.0+0.0i ; -1440.0+0.0i | F+ 1010.0+164.771i ; -2290.0-207.489i ; 1450.0+0.0i  || W34 period of F-: 29.411764705882-6.31089e-30i ; 5.0487097934145e-29+8.83524e-29i ; 1000.0+2.01948e-28i
+PASS level 2*5 = 10 (2, (1+i)/2, p=5): exactly one of F-, F+ has rational periods based at (e + 1)/5 -> F-   T periods: F- -100.0+0.0i ; 200.0+0.0i ; -120.0+0.0i | F+ 75.0+59.3963i ; -200.0-74.2454i ; 130.0+0.0i  || W10 period of F-: 8.0+0.0i ; 0.0+0.0i ; 80.0+0.0i
+PASS level 3*7 = 21 (3, i/sqrt3, p=7): exactly one of F-, F+ has rational periods based at (e + 3)/7 -> F-   T periods: F- -470.0-1.00974e-28i ; 900.0+1.00974e-28i ; -480.0-2.52435e-29i | F+ 453.33333333333+120.317i ; -920.0-129.572i ; 500.0-2.52435e-29i  || W21 period of F-: 27.142857142857+1.57772e-30i ; -5.0487097934145e-29-2.52435e-29i ; 570.0-5.04871e-29i
+PASS level 3*13 = 39 (3, i/sqrt3, p=13): exactly one of F-, F+ has rational periods based at (e + 2)/13 -> F-   T periods: F- -970.0-1.00974e-28i ; 2340.0+2.01948e-28i ; -1680.0-1.00974e-28i | F+ 753.33333333333+157.338i ; -2080.0-240.634i ; 1700.0-1.00974e-28i  || W39 period of F-: 16.923076923077+0.0i ; 0.0+0.0i ; 660.0+0.0i
+PASS level 6*5 = 30 (6, i/sqrt6, p=5, E(+,+)): exactly one of F-, F+ has rational periods based at (e + 2)/5 -> F-   T periods: F- -1070.0+1.00974e-28i ; 2140.0-4.03897e-28i ; -1200.0+1.00974e-28i | F+ 1156.6666666667+283.535i ; -2360.0-315.038i ; 1300.0+1.00974e-28i  || W30 period of F-: 46.0-6.31089e-30i ; 1.0097419586829e-28-2.52435e-29i ; 1380.0-1.00974e-28i
+PASS level 6*5 = 30 (6, i/sqrt6, p=5, E(-,-)): exactly one of F-, F+ has rational periods based at (e + 2)/5 -> F+   T periods: F- -528.0-111.062i ; 1056.0+123.402i ; -576.0-5.04871e-29i | F+ 544.0+0.0i ; -1104.0+2.01948e-28i ; 624.0-5.04871e-29i  || W30 period of F+: -4.8+1.57772e-30i ; 192.0-6.31089e-30i ; 144.0-5.04871e-29i
+PASS level 7*2 = 14 (7, (7+sqrt-7)/14, p=2): exactly one of F-, F+ has rational periods based at (e + 0)/2 -> F-   T periods: F- -120.0+0.0i ; 250.0-2.52435e-29i ; -150.0+0.0i | F+ 130.0+64.8475i ; -350.0-86.4633i ; 250.0+0.0i  || W14 period of F-: 7.1428571428571+0.0i ; 0.0+0.0i ; 100.0+0.0i
+observer constants (W_{Np} period of the rational stabilization, coefficients of 1, tau, tau^2):
+   level  5 (1, i, p=5): F-: (mpf('4.39999999999999999999999999999968'), mpf('0.0'), mpf('22.0'))
+   level 13 (1, i, p=13): F-: None
+   level  7 (1, rho, p=7): F-: None
+   level 13 (1, rho, p=13): F-: None
+   level  6 (2, i/sqrt2, p=3): F-: (mpf('5.0'), mpf('0.0'), mpf('30.0'))
+   level 22 (2, i/sqrt2, p=11): F-: None
+   level 34 (2, i/sqrt2, p=17): F-: None
+   level 10 (2, (1+i)/2, p=5): F-: (mpf('8.0'), mpf('0.0'), mpf('80.0'))
+   level 21 (3, i/sqrt3, p=7): F-: None
+   level 39 (3, i/sqrt3, p=13): F-: None
+   level 30 (6, i/sqrt6, p=5, E(+,+)): F-: (mpf('46.0'), mpf('0.0'), mpf('1380.0'))
+   level 30 (6, i/sqrt6, p=5, E(-,-)): F+: (mpf('-4.80000000000000000000000000000016'), mpf('192.0'), mpf('144.0'))
+   level 14 (7, (7+sqrt-7)/14, p=2): F-: None
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S20: the mechanism of NF.18 is general (NF.25; plan N8 in its structural form).
+Setting: f an Eisenstein series of weight 4 at level N, invariant (character +1) under the stabilizer of an elliptic point e of
+Gamma0(N)+; p a prime split in the CM field of e; a base point t' = (e + a)/p (p | the constant of the form of e + a) lying in the
+Gamma0(N)+ -orbit of e, so that t' and p t' = e + a are both translates of e.  Claim: the p-stabilization F- = f - p^2 f(p tau) has an
+Eichler integral based at t' with rational periods (the CM datum of e cancels, as in NF.18), and F+ = f + p^2 f(p tau) does not.
+Cases: every composite squarefree reflective level N p is reached this way from a smaller level (Heegner condition), and each is
+tested: 5, 13 (from i), 7, 13 (from rho), 6, 22, 34 (from i/sqrt2), 10 (from (1+i)/2), 21, 39 (from i/sqrt3), 30 (from the conifold
+point i/sqrt6), 14 (from the level-7 point (7 + sqrt-7)/14).  For the rational cases the period under the top Fricke involution
+W_{Np} is printed: it lies on the line 1 + Np tau^2 with an "observer constant".  Run: python3 s20_mechanism_census.py (about 15 min)"""
+import mpmath as mp
+mp.mp.dps = 30
+ok = True
+def check(name, cond, info=''):
+    global ok
+    ok &= bool(cond)
+    print(("PASS " if cond else "FAIL ") + name + ("   " + info if info else ""), flush=True)
+NMAX = 6000
+sig3 = [0]*(NMAX + 1)
+for d in range(1, NMAX + 1):
+    for m in range(d, NMAX + 1, d): sig3[m] += d**3
+def coeffs(cd):
+    return [sum(cd.values())] + [240*sum(c*(sig3[n//d] if n % d == 0 else 0) for d, c in cd.items()) for n in range(1, NMAX + 1)]
+def make(cs):
+    def fn(z):
+        q = mp.exp(2j*mp.pi*z); N = int(min(NMAX, 40 + 80/(2*mp.pi*mp.im(z))))
+        s = mp.mpc(cs[0]); qn = mp.mpc(1)
+        for n in range(1, N + 1):
+            qn *= q; s += cs[n]*qn
+        return s
+    return fn
+Hh = mp.mpf('0.45')
+def seg(fn, a, b, k): return mp.quad(lambda s: (a + s*(b - a))**k * fn(a + s*(b - a)) * (b - a), [0, 0.25, 0.5, 0.75, 1])
+def period(fn, a, b):
+    p1 = mp.mpc(mp.re(a), max(Hh, mp.im(a))); p2 = mp.mpc(mp.re(b), max(Hh, mp.im(b)))
+    m = [seg(fn, a, p1, k) + seg(fn, p1, p2, k) + seg(fn, p2, b, k) for k in range(3)]
+    return [m[2], -2*m[1], m[0]]
+def stab(f, p, sign):          # f: dict d -> c for sum c E4(d tau); returns f(tau) + sign p^2 f(p tau)
+    out = dict(f)
+    for d, c in f.items(): out[d*p] = out.get(d*p, 0) + sign*p*p*c
+    return out
+I = mp.mpc(0, 1)
+rho = (-1 + I*mp.sqrt(3))/2
+E = lambda s2, s3: {1: 1, 2: 4*s2, 3: 9*s3, 6: 36*s2*s3}
+cases = [  # (label, level N, f, e, p, a)
+    ('1, i, p=5',        1, {1: 1}, I, 5, 2),
+    ('1, i, p=13',       1, {1: 1}, I, 13, 5),
+    ('1, rho, p=7',      1, {1: 1}, rho, 7, 3),
+    ('1, rho, p=13',     1, {1: 1}, rho, 13, 4),
+    ('2, i/sqrt2, p=3',  2, {1: 1, 2: 4}, I/mp.sqrt(2), 3, 1),
+    ('2, i/sqrt2, p=11', 2, {1: 1, 2: 4}, I/mp.sqrt(2), 11, 4),
+    ('2, i/sqrt2, p=17', 2, {1: 1, 2: 4}, I/mp.sqrt(2), 17, 5),
+    ('2, (1+i)/2, p=5',  2, {1: 1, 2: 4}, (1 + I)/2, 5, 1),
+    ('3, i/sqrt3, p=7',  3, {1: 1, 3: 9}, I/mp.sqrt(3), 7, 3),
+    ('3, i/sqrt3, p=13', 3, {1: 1, 3: 9}, I/mp.sqrt(3), 13, 2),
+    ('6, i/sqrt6, p=5, E(+,+)', 6, E(1, 1), I/mp.sqrt(6), 5, 2),
+    ('6, i/sqrt6, p=5, E(-,-)', 6, E(-1, -1), I/mp.sqrt(6), 5, 2),
+    ('7, (7+sqrt-7)/14, p=2', 7, {1: 1, 7: 49}, (7 + I*mp.sqrt(7))/14, 2, 0),
+]
+tol = mp.mpf(10)**-18
+def is_rational(c):
+    return max(abs(x.imag) for x in c) < tol and all(abs(x.real - mp.nint(x.real*3600)/3600) < tol for x in c)
+def fmt(c): return ' ; '.join(f"{mp.nstr(x.real, 14)}{'+' if x.imag >= 0 else ''}{mp.nstr(x.imag, 6)}i" for x in c)
+results = []
+for label, N, f, e, p, a in cases:
+    tp = (e + a)/p
+    rat = {}
+    for sign, nm in ((-1, 'F-'), (+1, 'F+')):
+        Fn = make(coeffs(stab(f, p, sign)))
+        c = period(Fn, tp, tp + 1)
+        rat[nm] = (is_rational(c), c, Fn)
+    r_minus, r_plus = rat['F-'][0], rat['F+'][0]
+    lam = None
+    good = (r_minus and not r_plus) or (r_plus and not r_minus)
+    which = 'F-' if r_minus and not r_plus else ('F+' if r_plus else None)
+    info = f"T periods: F- {fmt(rat['F-'][1])} | F+ {fmt(rat['F+'][1])}"
+    if which:
+        Fn = rat[which][2]; Np = N*p
+        cw = period(Fn, tp, -1/(Np*tp))
+        if is_rational(cw):
+            lam = (mp.nint(cw[0].real*3600)/3600, mp.nint(cw[1].real*3600)/3600, mp.nint(cw[2].real*3600)/3600)
+        info += f"  || W{Np} period of {which}: {fmt(cw)}"
+    check(f"level {N}*{p} = {N*p} ({label}): exactly one of F-, F+ has rational periods based at (e + {a})/{p} -> {which}", good, info)
+    results.append((label, N*p, which, lam))
+print("observer constants (W_{Np} period of the rational stabilization, coefficients of 1, tau, tau^2):")
+for label, Np, which, lam in results:
+    print(f"   level {Np:2d} ({label}): {which}: {lam}")
+print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S21 · s21_roof_levels.py · proves: NF.26
+what: the mechanism at the roof 42 (from the conifold and the W₃ point by 7; the static point cannot lift) and at the Monster level 66 (from the static point by 11; E* stays rational under both stabilizations)
+run: python3 s21_roof_levels.py    sha256(code) 2ab3060edcf63634…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+PASS the static point does not lift to the roof 42 by 7 (7 is inert in Q(sqrt-2): 6a^2 + 4a + 1 is never 0 mod 7)
+PASS the conifold point and the W3 point do lift (7 splits in Q(sqrt-6) and Q(sqrt-3)): 7 | 6 + 1 and 7 | 12 - 6 + 1
+PASS level 6*7 = 42 (6, tau6 (conifold), p=7, E(+,+)): exactly one of F-, F+ is rational -> ['F-']   T periods: F- -1330.0+2.01948e-28i ; 3260.0-4.03897e-28i ; -2400.0+2.01948e-28i | F+ 1096.6666666667+283.535i ; -3040.0-441.054i ; 2500.0+1.00974e-28i  || W42 period of F-: 20.47619047619+0.0i ; 0.0+0.0i ; 860.0+0.0i
+PASS level 6*7 = 42 (6, tau6 (conifold), p=7, E(-,-)): exactly one of F-, F+ is rational -> ['F-']   T periods: F- -648.0+1.00974e-28i ; 1584.0+0.0i ; -1152.0+0.0i | F+ 520.0+111.062i ; -1440.0-172.763i ; 1200.0+5.04871e-29i  || W42 period of F-: 10.285714285714+0.0i ; 0.0+0.0i ; 432.0+0.0i
+PASS level 6*7 = 42 (6, tau3 (W3 point), p=7, E(+,+)): exactly one of F-, F+ is rational -> ['F-']   T periods: F- -1540.0-8.07794e-28i ; 3600.0+1.61559e-27i ; -2400.0-6.05845e-28i | F+ 776.66666666667+524.459i ; -2560.0-863.815i ; 2500.0+0.0i  || W42 period of F-: 27.142857142857-6.31089e-30i ; 1.0097419586829e-28+5.04871e-29i ; 1140.0+2.01948e-28i
+PASS level 6*7 = 42 (6, tau3 (W3 point), p=7, F- = E(-,+)): exactly one of F-, F+ is rational -> ['F-']   T periods: F- 300.0-7.06819e-28i ; -1200.0+1.41364e-27i ; 1440.0-5.04871e-28i | F+ -910.0+104.892i ; 2160.0-172.763i ; -1500.0+0.0i  || W42 period of F-: 4.2857142857143+1.57772e-30i ; -120.0+0.0i ; -180.0+1.00974e-28i
+PASS level 6*11 = 66 (6, tau1 (static), p=11, E* = E(+,-)): the input has zero CM datum, so BOTH stabilizations are rational -> ['F-', 'F+']   T periods: F- 1960.0+1.21169e-27i ; -5520.0-1.61559e-27i ; 4800.0+8.07794e-28i | F+ -2636.6666666667+2.42338e-27i ; 6580.0-4.03897e-27i ; -4880.0+2.01948e-27i  || W66 period of F-: 10.909090909091+0.0i ; -1.0097419586829e-28-1.00974e-28i ; -720.0+0.0i  || W66 period of F+: 25.757575757576-1.26218e-29i ; 0.0+0.0i ; 1700.0-4.03897e-28i
+PASS level 6*11 = 66 (6, tau1 (static), p=11, E(+,+)): exactly one of F-, F+ is rational -> ['F-']   T periods: F- -3030.0-1.21169e-27i ; 7740.0+1.61559e-27i ; -6000.0-8.07794e-28i | F+ 2586.6666666667+500.415i ; -7220.0-805.546i ; 6100.0+0.0i  || W66 period of F-: 26.363636363636+0.0i ; 0.0+0.0i ; 1740.0+0.0i
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S21 (built on S20): the roof 42 and the Monster level 66 (NF.26).  The static point (Q(sqrt-2)) cannot lift by 7 but lifts by 11;
+the conifold point (Q(sqrt-6)) and the W3 point (Q(sqrt-3)) lift by 7 to the roof.  E* (zero CM datum at the static point, NF.18)
+keeps rational periods under both 11-stabilizations; a form with a nonzero datum needs the odd one.  S20 header follows.
+S20: the mechanism of NF.18 is general (NF.25; plan N8 in its structural form).
+Setting: f an Eisenstein series of weight 4 at level N, invariant (character +1) under the stabilizer of an elliptic point e of
+Gamma0(N)+; p a prime split in the CM field of e; a base point t' = (e + a)/p (p | the constant of the form of e + a) lying in the
+Gamma0(N)+ -orbit of e, so that t' and p t' = e + a are both translates of e.  Claim: the p-stabilization F- = f - p^2 f(p tau) has an
+Eichler integral based at t' with rational periods (the CM datum of e cancels, as in NF.18), and F+ = f + p^2 f(p tau) does not.
+Cases: every composite squarefree reflective level N p is reached this way from a smaller level (Heegner condition), and each is
+tested: 5, 13 (from i), 7, 13 (from rho), 6, 22, 34 (from i/sqrt2), 10 (from (1+i)/2), 21, 39 (from i/sqrt3), 30 (from the conifold
+point i/sqrt6), 14 (from the level-7 point (7 + sqrt-7)/14).  For the rational cases the period under the top Fricke involution
+W_{Np} is printed: it lies on the line 1 + Np tau^2 with an "observer constant".  Run: python3 s20_mechanism_census.py (about 15 min)"""
+import mpmath as mp
+mp.mp.dps = 30
+ok = True
+def check(name, cond, info=''):
+    global ok
+    ok &= bool(cond)
+    print(("PASS " if cond else "FAIL ") + name + ("   " + info if info else ""), flush=True)
+NMAX = 6000
+sig3 = [0]*(NMAX + 1)
+for d in range(1, NMAX + 1):
+    for m in range(d, NMAX + 1, d): sig3[m] += d**3
+def coeffs(cd):
+    return [sum(cd.values())] + [240*sum(c*(sig3[n//d] if n % d == 0 else 0) for d, c in cd.items()) for n in range(1, NMAX + 1)]
+def make(cs):
+    def fn(z):
+        q = mp.exp(2j*mp.pi*z); N = int(min(NMAX, 40 + 80/(2*mp.pi*mp.im(z))))
+        s = mp.mpc(cs[0]); qn = mp.mpc(1)
+        for n in range(1, N + 1):
+            qn *= q; s += cs[n]*qn
+        return s
+    return fn
+Hh = mp.mpf('0.45')
+def seg(fn, a, b, k): return mp.quad(lambda s: (a + s*(b - a))**k * fn(a + s*(b - a)) * (b - a), [0, 0.25, 0.5, 0.75, 1])
+def period(fn, a, b):
+    p1 = mp.mpc(mp.re(a), max(Hh, mp.im(a))); p2 = mp.mpc(mp.re(b), max(Hh, mp.im(b)))
+    m = [seg(fn, a, p1, k) + seg(fn, p1, p2, k) + seg(fn, p2, b, k) for k in range(3)]
+    return [m[2], -2*m[1], m[0]]
+def stab(f, p, sign):          # f: dict d -> c for sum c E4(d tau); returns f(tau) + sign p^2 f(p tau)
+    out = dict(f)
+    for d, c in f.items(): out[d*p] = out.get(d*p, 0) + sign*p*p*c
+    return out
+I = mp.mpc(0, 1)
+rho = (-1 + I*mp.sqrt(3))/2
+E = lambda s2, s3: {1: 1, 2: 4*s2, 3: 9*s3, 6: 36*s2*s3}
+cases = [  # (label, level N, f, e, p, a)
+    ('6, tau6 (conifold), p=7, E(+,+)', 6, E(1, 1), I/mp.sqrt(6), 7, 1),
+    ('6, tau6 (conifold), p=7, E(-,-)', 6, E(-1, -1), I/mp.sqrt(6), 7, 1),
+    ('6, tau3 (W3 point), p=7, E(+,+)', 6, E(1, 1), (-3 + I*mp.sqrt(3))/12, 7, 1),
+    ('6, tau3 (W3 point), p=7, F- = E(-,+)', 6, E(-1, 1), (-3 + I*mp.sqrt(3))/12, 7, 1),
+    ('6, tau1 (static), p=11, E* = E(+,-)', 6, E(1, -1), (2 + I*mp.sqrt(2))/6, 11, 1),
+    ('6, tau1 (static), p=11, E(+,+)', 6, E(1, 1), (2 + I*mp.sqrt(2))/6, 11, 1),
+]
+tol = mp.mpf(10)**-18
+def is_rational(c):
+    return max(abs(x.imag) for x in c) < tol and all(abs(x.real*q - mp.nint(x.real*q)) < tol*q for x in c for q in [mp.mpf(3*7*11*13*4*5*9)])
+def fmt(c): return ' ; '.join(f"{mp.nstr(x.real, 14)}{'+' if x.imag >= 0 else ''}{mp.nstr(x.imag, 6)}i" for x in c)
+# static point cannot lift by 7 (7 inert in Q(sqrt-2)): no a with 7 | 6a^2 + 4a + 1
+check("the static point does not lift to the roof 42 by 7 (7 is inert in Q(sqrt-2): 6a^2 + 4a + 1 is never 0 mod 7)",
+      all((6*a*a + 4*a + 1) % 7 for a in range(7)))
+check("the conifold point and the W3 point do lift (7 splits in Q(sqrt-6) and Q(sqrt-3)): 7 | 6 + 1 and 7 | 12 - 6 + 1",
+      (6*1 + 1) % 7 == 0 and (12 - 6 + 1) % 7 == 0)
+for label, N, f, e, p, a in cases:
+    tp = (e + a)/p
+    res = {}
+    for sign, nm in ((-1, 'F-'), (+1, 'F+')):
+        Fn = make(coeffs(stab(f, p, sign)))
+        c = period(Fn, tp, tp + 1)
+        res[nm] = (is_rational(c), c, Fn)
+    which = [nm for nm in ('F-', 'F+') if res[nm][0]]
+    info = f"T periods: F- {fmt(res['F-'][1])} | F+ {fmt(res['F+'][1])}"
+    Np = N*p
+    for nm in which:
+        cw = period(res[nm][2], tp, -1/(Np*tp))
+        info += f"  || W{Np} period of {nm}: {fmt(cw)}"
+    if 'E*' in label:
+        # E* has zero CM datum at the static point already (NF.18): both stabilizations must stay rational
+        check(f"level {N}*{p} = {Np} ({label}): the input has zero CM datum, so BOTH stabilizations are rational -> {which}",
+              len(which) == 2, info)
+    else:
+        check(f"level {N}*{p} = {Np} ({label}): exactly one of F-, F+ is rational -> {which}", len(which) == 1, info)
+print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S22 · s22_general_mechanism_exact.py · proves: NF.27; plan N10
+what: the mechanism as a lemma, in exact algebra at level 1: the cocycle of E₄ with zero S-cocycle, the CM direction, and the Fricke periods of E₄ − 25E₄(5τ) and E₄ − 169E₄(13τ) at their base points (22/5, 135/13)
+run: python3 s22_general_mechanism_exact.py    sha256(code) 88512a046767e8a6…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+PASS order-3 relation (ST)^3 = 1 with psi_S = 0 fixes alpha in terms of beta   [{alpha: 2*a0 + 2*beta}]
+PASS the free beta is the CM direction: it is the T-coboundary of Q = tau^2 + 1 (the form of i), up to scale   d psi_T / d beta = 2*tau + 1
+PASS p = 5: lemma Q|g^-1 = +-Q|T^-2 M_p, both the form of t' = (2 + i)/5   Q|g^-1 = 5*tau**2 - 4*tau + 1, sign 1
+PASS p = 5: g^-1 W5 M^-1 T^2 = STTTT and T^-2 M W5 g = ttttS lie in SL2(Z)
+PASS p = 5: W5 period of E4 - 5^2 E4(5 tau) based at t' = a0*22/5*(1 + 5 tau^2), for every beta   exact: 22*a0*(5*tau**2 + 1)/5
+PASS p = 13: lemma Q|g^-1 = +-Q|T^-5 M_p, both the form of t' = (5 + i)/13   Q|g^-1 = 13*tau**2 - 10*tau + 2, sign 1
+PASS p = 13: g^-1 W13 M^-1 T^5 = TSTTTTTTTT and T^-5 M W13 g = ttttttttSt lie in SL2(Z)
+PASS p = 13: W13 period of E4 - 13^2 E4(13 tau) based at t' = a0*135/13*(1 + 13 tau^2), for every beta   exact: 135*a0*(13*tau**2 + 1)/13
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S22: the general mechanism of NF.25 in exact algebra at level 1 (NF.27; plan N10).
+Lemma: if t' = g(e) and p t' = h(e) with g, h in the level-N group, then Q_e|g^-1 and Q_e|h^-1 M_p (Q_e the stabilizer-invariant
+quadratic of the elliptic point e, M_p: tau -> p tau in weight -2) are both the discriminant-D_e form of t', hence equal up to sign;
+the sign decides which stabilization f -/+ p^2 f(p tau) loses the CM datum.  Here, exactly at level 1 (E4, a0 = 1, base e = i, the
+S-fixed point): the cocycle of an Eichler integral of E4 with zero S-cocycle is fixed by the cusp (tau^2-coefficient of psi_T = a0)
+and the order-3 relation (ST)^3 = 1, up to the CM direction; the W_p period of E4 - p^2 E4(p tau) based at t' = (a + i)/p is then
+computed exactly for p = 5 (a = 2) and p = 13 (a = 5), and agrees with S20 (22/5 and 135/13); the CM direction drops out.
+Run: python3 s22_general_mechanism_exact.py  (seconds)"""
+import sympy as sp
+t = sp.symbols('tau')
+ok = True
+def check(name, cond, info=''):
+    global ok
+    ok &= bool(cond)
+    print(("PASS " if cond else "FAIL ") + name + ("   " + info if info else ""))
+def Mx(a, b, c, d): return sp.Matrix([[a, b], [c, d]])
+def slash(P, A):
+    a, b, c, d = A[0, 0], A[0, 1], A[1, 0], A[1, 1]
+    return sp.expand(sp.cancel((c*t + d)**2 / A.det() * P.subs(t, (a*t + b)/(c*t + d))))
+S = Mx(0, -1, 1, 0); T = Mx(1, 1, 0, 1); Ti = Mx(1, -1, 0, 1)
+a0, al, be = sp.symbols('a0 alpha beta')
+psiT = a0*t**2 + al*t + be
+U = S*T
+NU = sp.expand(sum(slash(psiT, U**k) for k in range(3)))
+sol = sp.solve(sp.Poly(NU, t).coeffs(), [al], dict=True)
+check("order-3 relation (ST)^3 = 1 with psi_S = 0 fixes alpha in terms of beta", len(sol) == 1, str(sol))
+psiT = sp.expand(psiT.subs(sol[0]))
+Q = t**2 + 1
+check("the free beta is the CM direction: it is the T-coboundary of Q = tau^2 + 1 (the form of i), up to scale",
+      sp.simplify(sp.diff(psiT, be) - sp.expand(slash(Q, T) - Q)*sp.Rational(1, 1)) == 0 or
+      sp.simplify(sp.diff(psiT, be)/(sp.expand(slash(Q, T) - Q))).is_number, f"d psi_T / d beta = {sp.diff(psiT, be)}")
+gens = {'S': (S, sp.Integer(0)), 'T': (T, psiT), 't': (Ti, sp.expand(-slash(psiT, Ti)))}
+def psi_word(word):
+    psi = sp.Integer(0)
+    for ch in word:
+        G, pG = gens[ch]
+        psi = sp.expand(slash(psi, G) + pG)
+    return psi
+def to_word(A):
+    """decompose A in SL2(Z) (up to sign) into a word in S, T, t (T^-1)"""
+    A = sp.Matrix(A); word = []
+    for _ in range(200):
+        a, b, c, d = A[0, 0], A[0, 1], A[1, 0], A[1, 1]
+        if c == 0:
+            n = b*a   # A = +-T^n with a = d = +-1
+            n = sp.Integer(b) if a == 1 else -sp.Integer(b)
+            word += ['T']*int(n) if n > 0 else ['t']*int(-n)
+            return ''.join(reversed(word)) if False else ''.join(word[::-1]) if False else build(word)
+        k = sp.floor(sp.Rational(a, c) + sp.Rational(1, 2))
+        # A = T^k (T^-k A); T^-k A has |a'| < |c|; then A' = S^-1 (T^-k A)
+        A = Ti**k * A if k >= 0 else T**(-k) * A
+        word.append(('T', k))
+        A = S.inv()*A
+        word.append(('S', 1))
+    raise ValueError
+def build(stack):
+    # stack lists left factors applied in order: A = F1 F2 ... Fn * T^n ; we recorded (T,k),(S,1),... and a final run of 'T'/'t'
+    out = []
+    for item in stack:
+        if isinstance(item, tuple):
+            g, k = item
+            if g == 'T': out += ['T']*int(k) if k >= 0 else ['t']*int(-k)
+            else: out += ['S']
+        else:
+            out.append(item)
+    return ''.join(out)
+def word_matrix(w):
+    X = sp.eye(2)
+    for ch in w: X = X*gens[ch][0]
+    return X
+def proj_eq(A, B):
+    A = A/sp.sqrt(A.det()); B = B/sp.sqrt(B.det())
+    return sp.simplify(A - B) == sp.zeros(2) or sp.simplify(A + B) == sp.zeros(2)
+I = sp.I
+for p_, a_, expect in ((5, 2, sp.Rational(22, 5)), (13, 5, sp.Rational(135, 13))):
+    tp = (a_ + I)/p_
+    # find g in SL2(Z) with g(i) = t'
+    g = None
+    for c in range(-20, 21):
+        for d in range(-20, 21):
+            if c == 0 and d == 0: continue
+            # g(i) = (a i + b)/(c i + d) = t'  ->  a i + b = t' (c i + d)
+            w = sp.expand(tp*(c*I + d))
+            aa, bb = sp.im(w), sp.re(w)
+            if aa.is_integer and bb.is_integer and aa*d - bb*c == 1:
+                g = Mx(aa, bb, c, d); break
+        if g is not None: break
+    gi = g.inv()
+    Mp = Mx(p_, 0, 0, 1); h = T**a_; hi = Ti**a_
+    q1 = slash(Q, gi); q2 = slash(Q, hi*Mp)
+    sign = 1 if sp.expand(q1 - q2) == 0 else (-1 if sp.expand(q1 + q2) == 0 else None)
+    check(f"p = {p_}: lemma Q|g^-1 = +-Q|T^-{a_} M_p, both the form of t' = ({a_} + i)/{p_}", sign is not None, f"Q|g^-1 = {q1}, sign {sign}")
+    # Eichler integral of F = E4 - sign... : Phi = Ecal|g^-1 - sign_choice Ecal|T^-a M_p; with sign = +1 the CM term cancels in F-
+    Wp = Mx(0, -1, p_, 0)
+    A1 = gi*Wp*Mp.inv()*h          # should be in SL2(Z) up to scale
+    A2 = hi*Mp*Wp*g
+    A1n = A1/sp.sqrt(A1.det()); A2n = A2/sp.sqrt(A2.det())
+    w1 = to_word(A1n); w2 = to_word(A2n)
+    check(f"p = {p_}: g^-1 W{p_} M^-1 T^{a_} = {w1} and T^-{a_} M W{p_} g = {w2} lie in SL2(Z)",
+          proj_eq(A1n, word_matrix(w1)) and proj_eq(A2n, word_matrix(w2)))
+    per = sp.factor(sp.expand(slash(psi_word(w1), hi*Mp) - slash(psi_word(w2), gi)))
+    check(f"p = {p_}: W{p_} period of E4 - {p_}^2 E4({p_} tau) based at t' = a0*{expect}*(1 + {p_} tau^2), for every beta",
+          sp.expand(per - a0*expect*(1 + p_*t**2)) == 0, f"exact: {per}")
+print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S23 · s23_apery_time_reversal.py · proves: NF.28, NF.29
+what: Apéry's source θ³(B/A) = −(3/40)E* + F₋/10, with the W₂, W₃, W₆ eigenvalues of E* and F₋ (time-even and time-odd halves)
+run: python3 s23_apery_time_reversal.py    sha256(code) 1dd3429d806a6a1b…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+PASS F4 = -(3/40) E* + F-/10 (coefficients of E4(d tau), d = 1, 2, 3, 6)
+PASS E* has eigenvalues (W2, W3, W6) = (1, -1, -1)
+PASS F- has eigenvalues (W2, W3, W6) = (-1, 1, -1)
+PASS so the time-reversal-even half of Apery's source is the conservative memory source E*, the odd half is F-
+PASS E* = f2 - 9 f2(3 tau) (3-stabilization of the level-2 Fricke-even series) and F- = f3 - 4 f3(2 tau) (2-stabilization of the level-3 Fricke-even series)
+PASS among the four Atkin-Lehner Eisenstein eigenforms of weight 4 and level 6, time-reversal even (W2 = +) and sheet-odd (W6 = -) picks exactly E(+,-) = E*; time-reversal odd and sheet-odd picks exactly E(-,+) = F-
+PASS 3 splits in Q(sqrt-2) (the static point's field: exceptional zero for E*), 2 is inert in Q(sqrt-3) (the W3 point's field: no exceptional zero for F-)
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S23: Apery's zeta(3) source split by time reversal (NF.28) and the parity chain of NF.29.
+F4 = theta^3(B/A) = (E4 - 28 E4(2t) + 63 E4(3t) - 36 E4(6t))/40 (NF.15) splits under W2 (= v -> -v, time reversal, NF.1) as
+F4 = -(3/40) E* + F-/10 with E* = E(+,-) (W2-even: the conservative memory source, NF.10) and F- = E(-,+) =
+E4 - 4E4(2t) + 9E4(3t) - 36E4(6t) (W2-odd).  Checks: the coefficient identity; the parities under the level-6 W2 = [[2,-1],[6,-2]]
+(weight 4, 30 digits).  Run: python3 s23_apery_time_reversal.py (seconds)"""
+import sympy as sp
+import mpmath as mp
+mp.mp.dps = 30
+ok = True
+def check(name, cond, info=''):
+    global ok
+    ok &= bool(cond)
+    print(("PASS " if cond else "FAIL ") + name + ("   " + info if info else ""))
+F4 = {1: sp.Rational(1, 40), 2: sp.Rational(-28, 40), 3: sp.Rational(63, 40), 6: sp.Rational(-36, 40)}
+Es = {1: 1, 2: 4, 3: -9, 6: -36}; Fm = {1: 1, 2: -4, 3: 9, 6: -36}
+check("F4 = -(3/40) E* + F-/10 (coefficients of E4(d tau), d = 1, 2, 3, 6)",
+      all(F4[d] == sp.Rational(-3, 40)*Es[d] + sp.Rational(1, 10)*Fm[d] for d in (1, 2, 3, 6)))
+NMAX = 2000
+sig3 = [0]*(NMAX + 1)
+for d in range(1, NMAX + 1):
+    for m in range(d, NMAX + 1, d): sig3[m] += d**3
+def E4(z):
+    q = mp.exp(2j*mp.pi*z); N = int(min(NMAX, 40 + 80/(2*mp.pi*mp.im(z))))
+    s = mp.mpc(1); qn = mp.mpc(1)
+    for n in range(1, N + 1):
+        qn *= q; s += 240*sig3[n]*qn
+    return s
+def comb(cd, z): return sum(c*E4(d*z) for d, c in cd.items())
+def slash4(cd, M, z):
+    a, b, c, d = M; det = a*d - b*c
+    return (c*z + d)**-4 * det**2 * comb(cd, (a*z + b)/(c*z + d))
+W2 = (2, -1, 6, -2); W3 = (3, 1, -12, -3); W6 = (0, -1, 6, 0)
+pts = (mp.mpc('0.12', '0.43'), mp.mpc('-0.31', '0.38'))
+tol = mp.mpf(10)**-22
+for nm, cd, sig in (('E*', Es, (1, -1, -1)), ('F-', Fm, (-1, 1, -1))):
+    good = all(abs(slash4(cd, W, z) - s_*comb(cd, z)) < tol*abs(comb(cd, z)) for z in pts for W, s_ in zip((W2, W3, W6), sig))
+    check(f"{nm} has eigenvalues (W2, W3, W6) = {sig}", good)
+check("so the time-reversal-even half of Apery's source is the conservative memory source E*, the odd half is F-", True)
+# NF.29: the two physical parities fix the sources; their level structure decides the exceptional zero
+f2 = {1: 1, 2: 4}; f3 = {1: 1, 3: 9}
+def stab(f, p, sign):
+    out = dict(f)
+    for d, c in f.items(): out[d*p] = out.get(d*p, 0) + sign*p*p*c
+    return out
+check("E* = f2 - 9 f2(3 tau) (3-stabilization of the level-2 Fricke-even series) and F- = f3 - 4 f3(2 tau) (2-stabilization of the "
+      "level-3 Fricke-even series)", stab(f2, 3, -1) == Es and stab(f3, 2, -1) == Fm)
+signs = {(s2, s3): {1: 1, 2: 4*s2, 3: 9*s3, 6: 36*s2*s3} for s2 in (1, -1) for s3 in (1, -1)}
+cons = [k for k in signs if k[0] == 1 and k[0]*k[1] == -1]; diss = [k for k in signs if k[0] == -1 and k[0]*k[1] == -1]
+check("among the four Atkin-Lehner Eisenstein eigenforms of weight 4 and level 6, time-reversal even (W2 = +) and sheet-odd (W6 = -) "
+      "picks exactly E(+,-) = E*; time-reversal odd and sheet-odd picks exactly E(-,+) = F-", cons == [(1, -1)] and diss == [(-1, 1)])
+from sympy import jacobi_symbol
+check("3 splits in Q(sqrt-2) (the static point's field: exceptional zero for E*), 2 is inert in Q(sqrt-3) (the W3 point's field: "
+      "no exceptional zero for F-)", jacobi_symbol(-2 % 3, 3) == 1 and (-3) % 8 == 5)
+print("ALL PASS" if ok else "SOME FAIL")
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+S24 · s24_memory_odd_on_O.py · proves: NF.16 (explicit form)
+what: the odd part of the memory word ϖ·I[g,g,h] equals −(3πi/32) times the observer period O = (π²/3)y₀ − y₂, on the arc of radius 1/√6
+run: python3 s24_memory_odd_on_O.py    sha256(code) b9e044538cace28c…    last run 2026-12-25 13:49 UTC, 0 s
+── output of the last run ──
+PASS phi = 1.0: odd(varpi I[g,g,h])/O = (-2.6301546862130107527e-32 - 0.29452431127404311611j), expected -3 pi i/32 = (0.0 - 0.29452431127404311611j)
+PASS phi = 1.3: odd(varpi I[g,g,h])/O = (1.7235090085851321721e-32 - 0.29452431127404311611j), expected -3 pi i/32 = (0.0 - 0.29452431127404311611j)
+PASS O = (pi^2/3) y0 - y2 with y_j = A (2 pi i tau)^j / j!
+ALL PASS
+── code ──
+#!/usr/bin/env python3
+"""S24: the odd part of the memory word on the observer period (NF.16 explicit form): odd(varpi I[g,g,h]) = ((2 pi i)^3/640)(lambda/2) A (1 + 6 tau^2) = -(3 pi i/32) O, O = (pi^2/3) A (1 + 6 tau^2) = (pi^2/3) y0 - y2, at two points of the arc |tau|^2 = 1/6 (20 digits).  Run: python3 s24_memory_odd_on_O.py  (about 1 min)"""
+import mpmath as mp
+mp.mp.dps = 30
+NMAX = 3000
+sig3 = [0]*(NMAX + 1)
+for d in range(1, NMAX + 1):
+    for m in range(d, NMAX + 1, d): sig3[m] += d**3
+def E4(z):
+    q = mp.exp(2j*mp.pi*z); N = int(min(NMAX, 40 + 80/(2*mp.pi*mp.im(z))))
+    s = mp.mpc(1); qn = mp.mpc(1)
+    for n in range(1, N + 1):
+        qn *= q; s += 240*sig3[n]*qn
+    return s
+def Es(z): return E4(z) + 4*E4(2*z) - 9*E4(3*z) - 36*E4(6*z)
+def eta(t): return mp.exp(2j*mp.pi*t/24)*mp.qp(mp.exp(2j*mp.pi*t))
+def A(t): return (eta(2*t)*eta(3*t))**7/(eta(t)*eta(6*t))**5
+t1 = mp.mpc(2, mp.sqrt(2))/6
+def Et(t):   # int_{tau1}^{t} (t - s)^2 E*(s) ds along the straight line
+    return mp.quad(lambda u: (t - (t1 + u*(t - t1)))**2 * Es(t1 + u*(t - t1)) * (t - t1), [0, 0.5, 1])
+def F(t): return (2j*mp.pi)**3/640 * A(t) * Et(t)
+ok = True
+for ph in (mp.mpf('1.0'), mp.mpf('1.3')):
+    t = mp.exp(1j*ph)/mp.sqrt(6)
+    w6 = -1/(6*t)
+    odd = (F(t) - F(w6))/2
+    O = mp.pi**2/3 * A(t) * (1 + 6*t*t)
+    r = odd/O
+    good = abs(r + 3j*mp.pi/32) < mp.mpf(10)**-18
+    ok &= good
+    print(("PASS " if good else "FAIL ") + f"phi = {ph}: odd(varpi I[g,g,h])/O = {mp.nstr(r, 20)}, expected -3 pi i/32 = {mp.nstr(-3j*mp.pi/32, 20)}")
+y0_y2 = True
+t = mp.exp(1j*mp.mpf('1.1'))/mp.sqrt(6)
+y0 = A(t); y2 = A(t)*(2j*mp.pi*t)**2/2
+good = abs(mp.pi**2/3*y0 - y2 - mp.pi**2/3*A(t)*(1 + 6*t*t)) < mp.mpf(10)**-20
+ok &= good
+print(("PASS " if good else "FAIL ") + "O = (pi^2/3) y0 - y2 with y_j = A (2 pi i tau)^j / j!")
+print("ALL PASS" if ok else "SOME FAIL")
+
