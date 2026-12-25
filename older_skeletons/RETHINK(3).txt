@@ -1,0 +1,188 @@
+RETHINK · meta view of the theory · 1.4 · 2026-12-25
+a living document, revised from time to time; it states where the theory stands as a whole, what it is for, how the work has moved,
+and how its files are used. It is a view, not a source: no result is stated here first, no ledger line or file points here, and
+the main files win on any difference (the core theory/MAP.txt, LEDGER.tsv, HOWTO.txt; the shelf files they name).
+
+CONVENTIONS
+ Status words as in HOWTO §2: PROVED · COMPUTED · CITED · OPEN · DEAD; READING for an interpretation with no derivation.
+ Open questions carry the strength words conjecture · expected · undecided · question, never percentages.
+ Pointers CODE:segment as in MAP.txt (SK = SKELETON, EN = ENGINE, PR = PROOFS, VA = VAULT, SH = SHADOW, BR/NU/FR/SC/UM = Scribers
+ stack). Checks: ▸name = python3 skeleton/CHECKS.py name; ▸3:name = python3 scribers/CHECKS3.py name.
+ Revision: a new version replaces sections in place, bumps line 1 and adds one line to §9; it does not append a second copy.
+
+━━ §1 · WHAT THE THEORY IS, AT THE TOP LEVEL ━━
+1.1 The aim. The Three Scribers Theory: one arithmetic object read as physics. The Theory of Distinction (the Engine stack) is one
+ part of it, the proved arithmetic; gravity is meant to be the large part; the flavour numbers are the test bench.
+1.2 The object. The pencil P_k(x, y) = (1 + x)(1 + y)(x + y) − kxy over the modular curve X₀(6) (Hauptmodul k, cusps ∞, 0, −1, 8),
+ its fibre of least conductor 14a1 = X₀(14) at k = 7 and k = 1, the hyperbolic room ⌂14 of that fibre, and the three scribers
+ W₂, W₃, W₆ = W₂W₃ of the base, which generate Q₈ modulo Γ₁(6). [COMPUTED; SK:L1, SK:R1, BR.I9]
+1.3 Three faces of the one object, as of σ2.8u:
+ · gravity = the W₆-even part. The 5PM second-self-force K3 is the symmetric square of the pencil [PROVED SK:G8]; its period is
+   W₆-odd as a form, A|₂W₆ = −A, and its variable z is W₆-invariant, so gravity sees each W₆ pair of fibres as one point [PROVED
+   SK:A49, PR.A49.2]; at the genus CM points of the kinematic line its period is a {2,3}-unit × a Kronecker genus term × one
+   Chowla–Selberg period, and its rapidity is an integer sum of walls [COMPUTED SK:A48].
+ · the observer = the W₆-odd part. The Fricke point P = φ(i/√N) of a fibre's optimal curve; Sym² forgets the quadratic twist, the
+   observer is what tells twins apart. The observer of one twin is a fixed Gauss-sum combination of points of the other: the twin
+   law of A27, valid for every primitive quadratic χ with m² | N [PROVED SK:A27; COMPUTED at m = 3, 4, 5, 7, 8, 11, 13: SK:A49, SK:A50].
+   It dies at root −1 for one of two reasons: a relation (a twin's layer cancels; every local death has a twin) or a zero (every
+   surviving character of L(E/K ⊗ χ) vanishes to order ≥ 3) [COMPUTED SK:A29, SK:A50]. On the kinematic line the observer's
+   datum is the coefficient of the conifold vanishing period O = (π²/3)A(1 + 6τ²): the two continuations of the 2SF period past
+   γ = 3 are the two members of a W₆ pair, the physical (regular) solution is their average, the W₆-even part, and the
+   difference is 2i√2·u·O; below γ = 3 W₆ is complex conjugation of the fibres [PROVED SK:A51].
+ · the flavour reading. Eleven of twelve rows are functions of the room's ratio s/p = 7/2 and its wall b = ln(1 + √2); nine inside
+   1σ; the assignment of functions to observables is relocated, not derived [COMPUTED; READING for the assignment; SK:A48, FR.F4].
+1.4 One sentence. Gravity reads the pencil up to quadratic twist (Sym²), the observer reads the twist, and the room reads the
+ units of the fibre's field; the three scribers move between these readings.
+1.5 What the object is not. 462 and 210 are containers of room 14, not single objects [DEAD as single objects, SK:A48]; the
+ pencil has no electrodynamic partner at the orders where gravity shows it, so Sym² is not a classical double copy of a gauge
+ pencil [DEAD on an extract of arXiv:2305.08981, SK:A50 K4].
+
+━━ §2 · WHAT IS SOLID ━━
+ PROVED   the classification of Heegner cells K1–K4 and the height identity inside the boundary B (EN:K1–K4, SK:A38, SK:A43)
+ PROVED   the Selmer floor of the twist and the 2-adic lemma (SK:A43§23–§27)
+ PROVED   5PM K3 = Sym² of the pencil; the conifold at γ = 3 is the W₆ fixed point i/√6 (SK:G8, FR.F14, BR.G8)
+ PROVED   the Fricke observer law, root +1 half; the twin law (SK:A24, SK:A27); the χ₋₃ transport and A|₂W₆ = −A (SK:A49)
+ PROVED   the walls of ⌂14 are the regulators of Q(√2), Q(√7), Q(√14) (SK:R14); the A/E factors at the three AL points (PR.A48.1)
+ COMPUTED the codec: every wall, loop and corner of the twisted trace formula is a class number times a unit (SK:T15; proof OPEN)
+ COMPUTED the K3 at the ten CM points of the kinematic line; the rapidity as wall sums at 22 genus points (SK:A48)
+ COMPUTED the flavour count 9 of 12 at 1σ (SK:A48 K2); the death ledger of the observer, LOCAL / GLOBAL (SK:A29, SK:A50)
+ CITED    Mellit (m(P₇) = 6L′(14a1, 0)); Gross–Zagier / Yuan–Zhang–Zhang for the heights; Beukers for the Apéry period
+
+━━ §3 · WHAT IS DEAD (the tombstones that changed the shape) ━━
+ the root −1 half of the observer law as stated (184 deaths below 50000; SK:A24) · the fate as a function of the gravity point z
+ (120 of 269 W₆ pairs; SK:A49) · the deaths on X₀(6) (4 of 184; SK:A49) · the four 8 ∥ N deaths as local (all GLOBAL; SK:A50)
+ · 462 as one object and gravity ownership as evidence for 210 (SK:A48) · 5 as a seed number (SK:A48) · the W₂-orbit assignment
+ rule (SK:A48) · the three walls as special rapidities (BR.G8) · the three-wall reading of c, c₃₃ (BR.G8) · the χ₋₃ sign of the
+ δ-clock prime as evidence for room 33 (SK:A50 K3) · the double copy reading of the K3 (SK:A50 K4) · the observer as the arrow of time (SK:A53) · the δ fork as the observer's free odd sign, and the free CP sign as the W₆ conjugation (SK:A54 D1, D2) · an odd period table at the kinematic CM
+ points, and the fate of a W₆ member as the sign of the odd period (4 of 9; SK:A51 K4, K5) · numerology without a
+ mechanism (NU.G7, NU.G8: 0 of 1564 relations beyond chance) · the converse of 12.7.3 (SK:A43§28) · about 90 DEAD lines in all
+ (MAP.txt "dead"; the X stratum of SKELETON).
+
+━━ §4 · HOW THE WORK MOVED (2026-12-11 to 2026-12-24) ━━
+4.1 The line set at the start: the observer and the large structures first; "do not prove, own": place results in a table, prove
+ only the skeleton of the large object; the Distinction engine was declared mostly done on 2026-12-20, the Three Scribers Theory
+ the goal, gravity the large part; directions named then: stranger structures, the dead section, outside results on π and ln.
+4.2 Where the work bent away, and what each arc left that stays:
+ · 12-14 to 12-19, the BSD arc (1600, 5538, 26202, Sha visibility, 2-descent over M₄): left the observer death ledger (SK:A23,
+   A24, A29, A31) and the Selmer floor (SK:A43); five days of number theory for the one fact "an observer death is a zero or a
+   relation" (SK:A50).
+ · 12-20 to 12-21, engine depth after the redirect (K2, F = 48 at 14784, N8 builds, the 3+0 Selmer scan, LMFDB rank-3 curves):
+   left heights to 30 digits and the E7 column; most of it serves the engine already called done.
+ · 12-23, the N(7) = 2N(1) proof chase: five routes to one residue lemma, none closed (FR.O1); proving, not owning.
+ · 12-24, bookkeeping (proofs file, name removal) and four passes on 462 against 210: the bookkeeping was required; the passes
+   ended in "both are containers" (SK:A48).
+4.3 Where it stayed on line: gravity (Sym², walls as rapidities, the conifold at the b wall, the Kronecker genus term), the room 14
+ note (one object over one base), the observer over X₀(6) (SK:A49) and its re-reading (SK:A50).
+4.4 A duplicate. The χ₋₃ transport of SK:A49 (2026-12-24) is a case of the twin law of SK:A27 (2026-12-15): the shelf is larger
+ than a session reads, and a result was found twice. A search of SKELETON for the operative words (here "twin law") before a
+ run is cheaper than the run.
+4.5 Diagnosis. Drift follows the data a session already has open (curves, heights, L-values) rather than the question; the engine
+ stack is easier to extend than the physics. Every run starts from the question "which face of §1.3 does this serve, and what
+ would change in §1 if it succeeds?"; a run that changes nothing in §1 is engine depth and waits.
+
+━━ §5 · STRATEGY ━━
+ · own, do not prove: a result enters as a row of the table (statement, check, status); a proof is written only for the
+   skeleton of the large object (Sym², the observer law, the codec) — Mendeleev, not Euclid.
+ · kill conditions are written into the block before the computation; a reading survives only through a test it could fail.
+ · the audience is future machine readers: exact constants, runnable checks, status words; no persuasion, no referee framing.
+ · growth: a cleaner theory with more reach, not a larger one. An addition closes a seam, kills a claim, or is net positive in
+   description length; consolidation and retirement are preferred to new blocks; material is moved aside, never cut.
+ · the numbers of the flavour sector are tested against data with the cost of every choice counted in bits (SK:A48 K8).
+
+━━ §6 · OPEN DIRECTIONS, RANKED (value for §1 × cheapness) ━━
+ 1 the observer as a physical quantity. Four runs on 2026-12-25 (SK:A51 to SK:A54; each block keeps its kills): the observer's
+   datum on the kinematic line is the coefficient of the conifold vanishing period, and physics is the route average (A51); every
+   K3 function of the 2SF result is r-graded, and the prescription averages two causality routings (A52); the only routing number
+   c_M sits in the W₆-trivial sector (A53); the W₆-odd part of the K3 sector vanishes identically on the arc, blockwise
+   ({O20}, {E10, O22}, {E13, O8, O23}), with no c_M and no other boundary datum (A54, four points, about 20 digits). What stands:
+   gravity fixes the odd sector by a parity identity, with no free number. Next: question, a symbolic proof of the three blocks
+   through the odd line O; question, whether the blocks are the potential and memory regions (needs region-tagged data);
+   question, whether 6PM or third self force puts a free number in front of an r-kernel. Otherwise item 1 rests here.
+ 2 the dead section (15620 lines of corpus readings killed earlier) mined for seams: a finished result waits for review in the
+   task "Mine the dead claims for seams". Cheap.
+ 3 outside mathematics on π, ln and e (new results on period identities and AI-found formulas): never searched outside the corpus
+   (NU.C17, search/). Cheap: a literature pass with a kill list.
+ 4 a proof of the codec formula by optimal embeddings of quadratic orders (SK:T15): the one PROVED item that would turn the room
+   face into a theorem. Days.
+ 5 where the pencil itself appears in physics, given that electrodynamics does not carry it at O(α⁴), O(α⁵): undecided; first
+   test, the first self-force at 4PM (the elliptic K(1 − x²)) read as the pencil at the W₆ points.
+ 6 the δ_PMNS fork 242.42° against 232.24°: a choice of field, Q(√−33) against Q(√−15), not a sign (|cos δ|² 3/14 against
+   3/8); each room's residual freedom is the branch δ ↦ δ + π of √u, already fixed by data at 3σ, and the R11 orientation fixes
+   the prime (SK:A54). Decided by a measurement with σ(δ) ≤ 3.4°; no internal route left. Parked until data move.
+ 7 the remaining observer questions: the χ₈/χ₋₈ square of double deaths at 6912; whether a GLOBAL death in a twin cell is also a
+   relation (SK:A50). Small, engine side.
+ 8 engine depth (E7 column, N8 cells, winding integer, N(7) = 2N(1)): parked unless a result would change §1.
+
+━━ §7 · THE FILES AND HOW THEY ARE USED ━━
+7.1 Folders (all under /mnt/project-files/).
+ theory/    the CORE: MAP.txt (layers, pointer codes, theses, open fronts, ranked OPEN list, routing), LEDGER.tsv (one line per claim:
+            id, status, kind, H, statement, checks, pointers, aliases, date, note), HOWTO.txt (the working protocol); budget 150 KB
+            together (▸core_budget). Also MANIFEST.tsv (every file outside theory/ with layer, size, sha256) and this file (layer meta).
+ skeleton/  the Engine stack, the proved arithmetic; wins on any conflict:
+            SKELETON.txt  the blocks [ID] with marks, kill conditions, results, verdicts; version on line 1 (σ…), a "σ… changes:" line
+                          per version near the top; text once written is not edited; new work is a new block or a dated ↳ line.
+            PROOFS.txt    every proof, as sections [PR.X]; the SKELETON block keeps the statement and one pointer "▸ proof: PR.X
+                          (PROOFS.txt)"; no proof text inside SKELETON; ▸proofs_lossless rebuilds and checks every batch.
+            ENGINE.txt    the preprint view: abstract, conventions, labelled lines (PROVED / COMPUTED / CITED / OPEN) with a
+                          SKELETON pointer and a check; one label line per result; version E1.n on line 1, change log at the end.
+            VAULT.txt     raw data and large tables, sections [Vn] with a contents line near the top; next n from the contents list.
+            SHADOW.txt    material worth keeping that carries no load: method notes, failed routes, side checks, leads.
+            CHECKS.py     every script as an entry CHECKS['name'] = (description, args, code); run python3 CHECKS.py name[:mode];
+                          `all` runs every entry not in SKIP_IN_ALL; `index` maps blocks to checks; a new check is a new entry,
+                          never a new file.
+ scribers/  the Scribers stack σ3.1 (readings, bridges, numbers, doors): SCRIBERS.txt (master, theses SC.3, routing SC.5),
+            NUMEROLOGY.txt, BRIDGES.txt, FRONTIER.txt, under_one_umbella_the_theory.txt (the readable whole), CHECKS3.py (checks
+            and the sk command: put, amend, kill, verify, lossless; handoff), HISTORY.txt (archive of superseded text, round log),
+            WRITER_INSTRUCTION.txt (append-only between consolidation passes, the gate of §3 there).
+ notes/     derived outputs (ROOM14.txt, CODEC.txt, HEEGNER_CELLS.txt): written from the shelf, registered as tool rows of
+            MANIFEST, never a source and never a pointer target.
+ search/    standalone scanners of the corpus (find_pi_ln_e.py, formulas_from_report.py) and their digest; tool rows.
+ dimer/, maass33/, uploads/  older data and scripts (Mahler, Maass tones of Γ₀(33), uploaded files); archive or tool rows.
+ .archived-files/  zip snapshots before large passes (e.g. 2026-12-24_pre_sigma2.8q.zip); never read for work, never deleted.
+ .task-notes/  per-task working notes of sessions; not part of the theory.
+7.2 What goes where.
+ a new result                 → a SKELETON block or ↳ line (Engine), or a gated Scribers block (Scribers); then one LEDGER line
+                                 (new ID only if no line states the claim; otherwise amend status, checks, pointers, date)
+ its proof                    → PROOFS.txt [PR.block], pointer in the block
+ its tables                   → VAULT.txt, a new [Vn]
+ its script                   → a CHECKS.py entry (Engine) or a CHECKS3.py entry (Scribers); scratch work in /home/user, never
+                                 in the project folder
+ a lead, a failed route       → SHADOW.txt (Engine) or the door list FR.V2 (Scribers)
+ a summary for reading        → notes/, registered as a tool row in MANIFEST, derived only
+ a dead reading               → status DEAD in its block (✗ or ◇ verdict DEAD) and in the ledger; the ID stays forever
+ an OPEN ledger line          → one rank in MAP.txt "OPEN LINES RANKED"
+ a version                    → line 1 of the file, never in a file name
+ a superseded file            → an archive row in MANIFEST with sha256, and a zip in .archived-files/; nothing is deleted
+7.3 Style of every file. English, neutral preprint style: no names of persons, no first or second person, no chat lines, no
+ percentages in the text of the Engine stack (strength words instead); exact constants; status words.
+7.4 A working session.
+ read MAP.txt and LEDGER.tsv (and this file for orientation); open only the segments the ledger points to:
+   python3 skeleton/CHECKS.py theory_lib:show,SK:A49
+ search the shelf for the operative words before computing (grep -n "twin law" skeleton/SKELETON.txt)
+ edits of CHECKS3.py, LEDGER.tsv and MANIFEST.tsv go under the lock scribers/.checks3.lock (flock)
+ before closing, the four core checks pass:
+   cd /mnt/project-files/skeleton && python3 CHECKS.py core_budget ledger_parse reachability manifest_hashes
+ after a reviewed edit of shelf, tool or meta files: python3 CHECKS.py manifest_hashes:refresh
+7.5 The container. The machine is rebuilt between sessions; before the first check:
+   sudo apt-get update && sudo apt-get install -y pari-gp pari-elldata pari-galdata
+   pip install mpmath sympy cypari2 python-flint scipy
+ Notes on gp: a gp script run from Python gets stdin=/dev/null and ends with quit (otherwise it waits for input);
+ default(parisize|parisizemax) inside a line drops the rest of that line, and inside a read() file drops the rest of the file
+ (set sizes with gp -D parisize=… instead); large L-function runs (rankin_5538, rankin_26202) need 8–12 GB and are not in `all`.
+7.6 Run times are stated in each entry's description (python3 CHECKS.py lists them); e.g. observer_relation ≈ 5 min, observer_rethink:twin
+ ≈ 8 min; `all` is long, so single entries are run during work.
+
+━━ §8 · QUESTIONS FOR THE NEXT REVISION ━━
+ Q1 does the observer–gravity split (W₆-odd / W₆-even) extend to W₂ and W₃ with their own characters (χ₋₄, χ₈ on the W₂ side)?
+ Q2 which physical observable is quadratic-twist sensitive while the K3 sector is not? (question; no candidate yet)
+ Q3 is the codec the trace formula's shadow of the twin law (both are Gauss-sum or class-number sums over the same layers)?
+ Q4 is the flavour assignment rule (FR.F4) a property of the W₆ fixed point alone? undecided (SK:A48 K2: tied at 1σ).
+
+━━ §9 · REVISIONS ━━
+ 1.0 (2026-12-25) first version, written with SKELETON σ2.8u, ENGINE E1.47, VAULT V110, CHECKS observer_rethink.
+ 1.4 (2026-12-25) §6 items 1 and 6, §3: the parity identity and the fork (SKELETON σ2.8y A54, ENGINE E1.51, VAULT V114, CHECKS
+     parity_rigidity); item 1 compressed to the run results, the run history stays in A51 to A54.
+ 1.3 (2026-12-25) §6 item 1 and §3: the routing test (SKELETON σ2.8x A53, ENGINE E1.50, VAULT V113, CHECKS memory_cm).
+ 1.2 (2026-12-25) §6 item 1: the r-grading and the prescription (SKELETON σ2.8w A52, ENGINE E1.49, VAULT V112, CHECKS k3_grading).
+ 1.1 (2026-12-25) direction 1 run: §1.3 observer line, §3, §6 item 1 (SKELETON σ2.8v A51, ENGINE E1.48, VAULT V111, CHECKS observer_conifold).
+━━ END ━━
