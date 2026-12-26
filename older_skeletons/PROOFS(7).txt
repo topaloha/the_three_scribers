@@ -1,0 +1,503 @@
+PROOFS π4 · Theory of Distinction · the proofs of SKELETON.txt and ENGINE.txt · 2026-12-25
+Scope. The proof texts of SKELETON σ2.8q and σ2.8r and of ENGINE E1.44, moved out by a byte-exact cut; no text was retyped. The statement,
+ its label (⊢, ⊢✓, ✓, PROVED), its constants and its checks stay in the SKELETON block; at the cut point the block holds one pointer.
+Conventions. A section [PR.X] holds the proof of SKELETON segment X (X§n = part n of a long block, as in theory/MAP.txt; X.k = the
+ k-th proof inside one segment). The pointer code PR is registered in theory/MAP.txt; a ledger pointer reads PR:X. Marks keep their
+ SKELETON meaning: ⊢ proved here, ⊢R recalled theorem not re-derived, ✓ checked, ✓ᶜ computed. A body is the moved text exactly, so
+ it may begin or end inside a sentence where the cut fell inside a line; the rest of that sentence is in SKELETON at the pointer.
+Check. python3 skeleton/CHECKS.py proofs_lossless: every pointer has one section and every section one pointer; SKELETON with
+ each pointer replaced by its section body is the text before the move, byte for byte (sha256).
+Batches. π1 (σ2.8q): 20 spans marked in the text as proofs (proof:, [PROVED …], why-lines, numbered ⊢ steps, the PROOF part of
+ A38). π2 (σ2.8r, E1.44): 21 argument clauses that shared a line with their statement, each cut inside one line so that the
+ statement and its conclusion stay at the pointer. Left in SKELETON: lines that are statements with no argument written out
+ (A25 "root +1 (⊢, every clause)", A26 "root +1 (⊢ given λ rational …)", A43 §27 "12.7.3, FORWARD HALF"), readings and routes. Written here directly, not moved: PR.A48.1 (σ2.8s), PR.A49.1 and PR.A49.2 (σ2.8t), PR.A56.1 to PR.A56.6 and PR.A57.1 to PR.A57.3 (σ2.8z, copied verbatim from the session record of 2026-12-25, VAULT V115 NF.6, NF.10, NF.13, NF.14, NF.18, NF.33, NF.27, NF.34, NF.36, NF.37); PR.A57.4 (σ2.9a, PLAN P4, VAULT V119); PR.A56.7 (σ2.9p); PR.A57.5 (σ2.9m); PR.A57.6 (σ2.9o); PR.A57.7 (σ2.9q); PR.G8.5 (σ2.9n); PR.A59.1 and PR.A60.1 to PR.A60.3 (σ2.9b, copied verbatim from the branch record of 2026-12-25, VAULT V120 NF.B38, NF.B31, NF.B37, NF.B31 addendum).
+INDEX
+ PR.Ω6         m(E) = m(49y² − 278y + 4): the roots stay in the disk
+ PR.R3         the agreement of the two Fricke products only at b = b∗
+ PR.R12        the length |VT₂| = c₂₁
+ PR.A10        the closed form of the Steinberg toric period α
+ PR.A24        the sign ε(E/K ⊗ χ) is independent of χ
+ PR.A25.1      the order of P at root +1 from E(H)_tors and 2P = φ(0)
+ PR.A25.2      twist transport φ_{E′}(z) = −i φ_E(z + 1/4)
+ PR.A25.3      L(E/K, χ) = L(E′/K, χ) at N = m²
+ PR.A25.4      the component transport between the twins
+ PR.A25.5      L(E ⊗ χ₋₄ / K, χ) = L(E/K, χγ)
+ PR.A30        the gluing lemma, steps (1) to (5)
+ PR.A36§1      the normalizing law Σ_a J₃(a, j) = 1
+ PR.A38§2      the height identity (I), the fate rule (II) and the exception class (III), steps 1 to 12
+ PR.A42§10.1   Sha(E₂)[3] ⊇ (Z/3)² by the mod-3 Selmer comparison, steps (i) to (iii)
+ PR.A42§10.2   the transfer statement Sel_ℓ(E/Q) ≅ Sel_ℓ(F/Q)
+ PR.A43§8      the boundary C4: p | c, p ∤ N forces p = 2, n = 1, N ≡ 3 mod 4
+ PR.A43§11     every cell on exactly one curve X^Σ
+ PR.A43§12     the divisibility of n by |A|
+ PR.A43§14     the absence of N10 at level 364
+ PR.A43§23     the Selmer floor dim Sel₂(E^K) ≥ 3 − δ∞ − Σ d_q
+ PR.A43§24     Selmer rank 4 at the 78 rank-3 curves
+ PR.A43§25.1   the exponent bound exp E(H)_tors | X_H
+ PR.A43§25.2   the real exponent bound exp | X⁺
+ PR.A43§26     the last two τ cells, 1170i1 and 4032bb1
+ PR.A43§27.1   the modulus bound: 8 classes decide
+ PR.A43§27.2   the local link at N for nonsplit reduction
+ PR.A43§27.3   the exact cusps at 1170i1
+ PR.A43§29     dim Sel_rel = dim Sel_str + 1
+ PR.A43§30     the floor at ramified 2
+ PR.A48.1      the three Atkin–Lehner factors A/E = 2^{1/3}, 1 + √−2, (1 + √2)^{7/3}
+ PR.A49.1      the χ₋₃ twin transport ψ = Σ χ₋₃(a)φ(z + a/3)/(i√3) and the forcing of P + 2Q
+ PR.A49.2      the K3 attaches one motive to the W₆ pair: A|₂W₆ = −A, t₆|W₆ = t₆, Sym² forgets χ₋₃
+ PR.A56.1      the W₆-odd part vanishes iff no half-integer power of 9 − γ² (analyticity at v = √8/3)
+ PR.A56.2      the memory period on the observer's line by symmetry; {O20} cancels iff λ = 5
+ PR.A56.3      the block {E10, O22}: P₂₂(1 + x²)²(x² − 1) = 4x²r·P₁₀
+ PR.A56.4      the block {E13, O8, O23}: the two relations for P₈, P₂₃
+ PR.A56.5      λ = a₀(f₂) = 5: one level-2 point, the CM datum cancels, the cocycle on Γ₀(2)⁺
+ PR.A56.6      λ₋ through h(τ₁), h″(τ₁); ν₋ = −4ζ(3) − 4π³i
+ PR.A56.7      the potential odd parts of {E10, O22}, {E13, O8, O23} are non-zero: top τ-coefficient ∝ ((x² − 1)A)′
+ PR.A57.1      the lemma: Q_e|g⁻¹ = ±Q_e|h⁻¹M_p, the CM datum drops out of one stabilization
+ PR.A57.2      the non-rational partner carries ±2k(f, e)
+ PR.A57.3      the Lambert formula, ∂_y(yℰ_f), ∇ℰ_f = 0 at an even fixed point, the eigen-split
+ PR.A57.4      the cusp-form lemma: ℰ_f∘W = εℰ_f + P; ε = +1 fixes the gradient, ε = −1 the value
+ PR.A57.5      ℰ_f∘W_Q = ε(Q)ℰ_f for Eisenstein f; the datum changes sign under W_p when ε(p) = −1; all-plus data are positive
+ PR.A57.6      the W₆ period from b + n is an exact cubic in n through the periodic Eichler primitives G₁, G₂ at b
+ PR.A57.7      the free cusp values at a W_N point: conjugation sends the class σ to σ⁻¹, a ramified W_p sends σ to σ[𝔭] with the sign w_p
+ PR.A59.1      the anharmonic group on the γ²-line and the cross-ratio −8
+ PR.A60.1      the one-matrix reduction and the Hecke families
+ PR.A60.2      the divisor decomposition of the cocycle and the period formula
+ PR.A60.3      the W_p period from the level-N₀ cocycle (μ)
+ PR.T15.1      Theorem C, the twisted continuous term
+ PR.T15.2      Corollary D, who sees whom
+ PR.L7         the absence of a Q-model of the dimer polygon
+ PR.L9         the egg identity 3m(T) = 6L′ + 2m₀
+ PR.L9.2       the unconditional part: T and P₋₈/₇ miss the torus
+ PR.G8.2       the pulled-back Apéry solutions as quadratic forms in the periods
+ PR.G8         the map on X₀(6) by the valence formula
+ PR.G8.3       ϖ, ϖ·I[g], ϖ·I[g]² span the solutions of L
+ PR.G8.4       L(ϖ·I[g, g, h]) = −(1 + x²)/8
+ PR.G8.5       the modular formulas of ϖ, I[g], I[h], ϖ·I[g, g, h] from dz/dτ = −2πzAr_k and E* = −40i(1 + z)A²r_k
+ PR.G10.1      the lemma on unipotent λ·Sym³(g)
+ PR.G10.2      a Sym³ pullback has Yukawa ≡ 1
+ PR.EN§11.7    the Sym² statement: the pullback is (1 + 1/k)·Sym² of the pencil
+
+[PR.Ω6] proof of m(E) = m(49y² − 278y + 4): the roots stay in the disk · SKELETON Ω6
+the x-roots of E never leave the disk, so
+
+[PR.R3] proof of the agreement of the two Fricke products only at b = b∗ · SKELETON R3
+b = a∗ + c∗ holds in every one-cusp right-angled pentagon (R4), so z_a·z_c = e^{−(a∗ + c∗)} = e^{−b} always, while z_b = tanh(b/2) = e^{−b∗}; they agree iff b = b∗
+
+[PR.R12] proof of the length |VT₂| = c₂₁ · SKELETON R12
+because z ↦ z/2 sends P ↦ V and Q ↦ T₂ (V = P/2, T₂ = Q/2): side c carried by a hyperbolic isometry outside the group ([[1, 0], [0, 2]], the degeneracy step to level 42)
+
+[PR.A10] proof of the closed form of the Steinberg toric period α · SKELETON A10
+proof: c(g) = ⟨π(g)φ, φ⟩ = ε^{v₂ det g}(−1/2)^{len g} on the Iwahori double cosets (Steinberg = sign character of the Iwahori–Hecke algebra); α is a finite sum of these against roots of unity, here in Z[1/2]
+
+[PR.A24] proof of the sign ε(E/K ⊗ χ) is independent of χ · SKELETON A24
+because ∏ 𝔮_q = (√−N)
+
+[PR.A25.1] proof of the order of P at root +1 from E(H)_tors and 2P = φ(0) · SKELETON A25
+proof: E(H)_tors injects into E(F_λ) for λ | ℓ of degree 1, so ord P | G · 2P = φ(0) of order o: ord P odd forces ord P = o, ord P even forces ord P = 2o
+
+[PR.A25.2] proof of twist transport φ_{E′}(z) = −i φ_E(z + 1/4) · SKELETON A25
+proof: the twisting formula with Gauss sum 2i gives (1/2i)[φ_E(z + 1/4) − φ_E(z + 3/4)]; a₂ = 0 gives φ_E(z + 1/2) = −φ_E(z), so the two terms are one
+
+[PR.A25.3] proof of L(E/K, χ) = L(E′/K, χ) at N = m² · SKELETON A25
+K = Q(√−N) = Q(i) and E ⊗ χ₋₄ ≅ E over K, so
+
+[PR.A25.4] proof of the component transport between the twins · SKELETON A25
+σ_c(i) = γ(c)·i on the ring class field, so with σ2.5f,
+
+[PR.A25.5] proof of L(E ⊗ χ₋₄ / K, χ) = L(E/K, χγ) · SKELETON A25
+(base change of the twist is the twist by χ₋₄∘N)
+
+[PR.A30] proof of the gluing lemma, steps (1) to (5) · SKELETON A30
+⊢ (1) reduction: at v ∈ S let P_v = the characters χ_v of K_v^× trivial on Q_v^× O_v^× whose toric period on the newvector is nonzero; a τ₀ death is LOCAL iff no family (χ_v ∈ P_v) glues to a character of Cl(O); otherwise every glued χ has L′ = 0, order ≥ 3, and the death is GLOBAL
+⊢ (2) gluing: a family (χ_v), v ∈ S, extends to Cl(O) iff ∏ χ_v(x) = 1 for every S-unit x of K (a character of a subgroup of a finite abelian group extends)
+⊢ (3) the Atkin–Lehner pin: √−N goes to the Fricke matrix, which acts on the newvector at v | N by the local sign w_v; so χ_v(√−N) = w_v for every χ_v ∈ P_v, and ∏ w_v = +1 at root −1; rational S-units and −1 are automatic (χ_v is trivial on Q_v^×)
+⊢ (4) S-units: if no prime of S splits in K, x/x̄ is a unit for every S-unit x, so x is a root of unity times a rational, or times a rational and √−N; PARI bnfsunit at all 184 levels: an S-unit beyond these exists exactly when a place of S splits (CHECKS gluing)
+⊢ (5) P_v is non-empty at a non-split place: K_v^×/Q_v^× is compact and the newvector is O_v^×-fixed and nonzero, so some χ_v-component is nonzero; multiplicity one (recalled) makes that component a nonzero period
+
+[PR.A36§1] proof of the normalizing law Σ_a J₃(a, j) = 1 · SKELETON A36 §1
+proof: the 12 projections P_χ̄ are orthogonal and sum to the identity on the T-module spanned by φ_j (finite Fourier inversion on T); each J₃ is the squared length of one component of a unit vector
+
+[PR.A38§2] proof of the height identity (I), the fate rule (II) and the exception class (III), steps 1 to 12 · SKELETON A38 §2
+  1 ⊢R Yuan–Zhang–Zhang (general Gross–Zagier on Shimura curves, any test vector), explicit form Cai–Shu–Tian: ĥ(P_χ(f)) = (global constant of π, K)·L′(1, π_K ⊗ χ)·Π_v α_v(f_v, χ_v), α_v = Waldspurger's normalized local toric period, α_v = 1 at v ∤ cN∞
+    [σ2.6g] ✓ checked against the texts: Tian–Yuan–Zhang 1411.4728 Thm A.8 restates YZZ as ⟨P_χ(f₁), P_χ⁻¹(f₂)⟩/(f₁, f₂) = L′(1/2, π, χ)·L(2, 1_F)/L(1, π, ad)·β(f₁ ⊗ f₂) for any test vector, β = Π_v of Waldspurger's local toric integral with 1/L(1/2, π_v, χ_v) inside, under ω·χ = 1 on A^× and the local sign condition ε(1/2, π_v, χ_v) = χ_vη_v(−1)ε(B_v) (= Tunnell–Saito, our step 8); measure 2L(1, η) on K^×\K_A^×/A^× · our L^{(c)} with unnormalized J_p is the same product regrouped, which is what A37's exact 3/4 measured · ✗ the words "in Cai–Shu–Tian's form": CST Thm 1.1 needs (c, N) = 1, and Thm 1.5 (general c) uses a χ_v⁻¹-eigen test vector at Σ₁ = {v | N nonsplit, ord_v c < ord_v N}, not the newvector, and gives no formula when (c, N) ≠ 1; every cell of B with p | (c, N) is outside CST, so step 1 rests on YZZ (TYZ form) plus the engine's own J_p (steps 3, 6), not on CST
+  2 ✓ orthogonality: σ ∈ Gal(H_c/K) is an isometry of ĥ and acts on the χ-part by χ(σ), so ⟨P_χ, P_χ′⟩ = 0 for χ ≠ χ′ and ĥ(e_α P) = Σ_{χ∈α} ĥ(P_χ)
+  3 ✓ cancellation: P_k is one test vector of one π for every cell; the ratio of two instances of step 1 kills every global constant (Petersson norm, L(1, ad), discriminant powers, Tamagawa numbers) and leaves C_N times the finite product of α_v · C_N is fixed once per level by the case c = 1, every p | N split, where step 1 is classical Gross–Zagier ⊢R
+  4 ✓ᶜ calibration of C_N: ratio 1 to 60 digits at 4032, 36288 and now 14784 (both twins: d = −167, −215, −479) · at d = −87 and −143 (3 resp. 11 ramified in K) the ratio is exactly 1/2: the engine's B_q = 2, the ramified factor visible already at c = 1
+    [σ2.6g] ✓ against CST Thm 1.1 (c coprime to N, no p | N inert, p² | N ⇒ split, χ([𝔭]) ≠ a_p at p | (N, D)): L′(1, E, χ) = 2^{−μ(N,D)}·8π²(φ, φ)_{Γ₀(N)}/(u²√|Dc²|)·ĥ(P_χ), μ = #{p | (N, D)}, u = [O_c^×:Z^×] · the exact 1/2 at d = −87, −143 is 2^{−μ} with μ = 1, so B_q = 2 is CST's constant, and CST's condition χ([𝔭]) ≠ a_p is B_q ≠ 0 · u = 1 on every cell of A38 (c = 1 excluded at Q(i), Q(√−3)) · √|Dc²| = √|D| with D = −4N, as in C_N
+  5 ✓ the factor at p | c, p ∤ N: κ_p = p^{n−2}(p − (d_K/p))² = [O_K,p^× : O_c,p^×]²/p^n, a volume ratio (A35)
+  6 ✓ᶜ the factor at p | N: ρ_p = J_p · L(1, η_K)_p / L(1, η_K′)_p, J_p a finite toric sum in the Kirillov model, exact for every type in B (A35 to A37) · at p ∥ N ramified: B_q = 1 − a_q χ(𝔮_q) ∈ {0, 2} · this is the one step that is a computation and not a citation
+  7 ⊢R + ✓ᶜ the incomplete convention: Ichino's normalization of α_v at v | c recalled [σ2.6g: the normalization is Waldspurger's (TYZ (A.3), Prop A.5; CST's β), not Ichino's, which is the triple-product one and is not used; checked in the texts]; measured by heights at 36288 (A37: the complete L′ misses by exactly 3/4) and at 14784 (a = 16 cells, §4, no extra factor)
+  8 ✓ the sign: Tunnell–Saito ⊢R [σ2.6g: as stated in the hypotheses of CST and TYZ A.8, checked there; the originals not re-read]: the local functional, hence J_p, is nonzero only when ε_p(π_K ⊗ χ)·η_p(−1) = +1 on the matrix-algebra side; so F ≠ 0 ⇒ every ε_p = +1 ⇒ ε = −Π ε_p = −1 · ✓ᶜ on the types: ε_p = +1 exactly on the J_p supports (A36)
+  9 ✓ positivity per character: F is constant on the orbit (J_p rational and Galois-equivariant in χ), ĥ(P_χ) ≥ 0 and C_N F > 0 ⇒ every L′^{(c)}(χ) ≥ 0, so Σ_{χ∈α} L′ = 0 ⟺ every L′(χ) = 0 (no cancellation inside a cell)
+  10 ✓ Galois rigidity: e_α P is a vector of the Q[G]-module E(H_c) ⊗ Q; the χ-components over one Aut(C)-orbit vanish together; a cell is all alive or all dead
+  11 ✓ (II): ĥ(e_α P) > 0 ⟺ e_α P is not torsion; with 1 to 10 this is F ≠ 0 ∧ Σ L′ ≠ 0
+  12 ✓ (III): F ≠ 0 forces ε = −1, so ord_{s=1} L(E/K, χ, s) is odd; dead with F ≠ 0 ⟺ L′(χ) = 0 for all χ ∈ α ⟺ order ≥ 3 · the Euler factors at p | c have roots of absolute value p^{−1/2} or 1 (Ramanujan for π_E) and do not vanish at s = 1, so complete and incomplete orders agree
+
+[PR.A42§10.1] proof of Sha(E₂)[3] ⊇ (Z/3)² by the mod-3 Selmer comparison, steps (i) to (iii) · SKELETON A42 §10
+(i) a_n(E₁) ≡ a_n(E₂) mod 3 for every n ≤ the Sturm bound of the common conductor (12544 at d = −7, 652288 at d = −728) and the 3-division polynomial of E₁ has Galois group S₄, so ρ̄_{E₁,3} is surjective and E₁[3] ≅ E₂[3] (Brauer–Nesbitt, irreducible) · (ii) at v ≠ 3, 3 ∤ c_v(E₁)c_v(E₂) (c = 4, 4, 1 and 1, 4, 2 at 2, 7, 13 for d = −7), so H¹_f(Q_v, E_i[3]) = H¹_ur(Q_v, E[3]) on both sides · (iii) at v = 3 both are I₃ with the same a₃ (−1 at d = −7, +1 at d = −728), so H¹_f(Q₃, E_i[3]) is the image of H¹(Q₃, L) for the G_{Q₃}-stable line L ⊂ E[3] with character ω times an unramified character (Tate parametrization, ℓ odd); ω ≠ 1 on G_{Q₃}, so L is the same line on both sides
+
+[PR.A42§10.2] proof of the transfer statement Sel_ℓ(E/Q) ≅ Sel_ℓ(F/Q) · SKELETON A42 §10
+(the local conditions are H¹_ur away from ℓ, the flat condition (Raynaud, e = 1 < ℓ − 1) or the line L of (iii) at ℓ)
+
+[PR.A43§8] proof of the boundary C4: p | c, p ∤ N forces p = 2, n = 1, N ≡ 3 mod 4 · SKELETON A43 §8
+in the frame −4N = c²·d_K an odd p | c gives p² | 4N, so p | N; p = 2 ∤ N gives v₂(4N) = 2 = 2v₂(c) + v₂(d_K) with d_K odd, so v₂(c) = 1, d_K ≡ 1 mod 4, N ≡ 3 mod 4
+
+[PR.A43§11] proof of every cell on exactly one curve X^Σ · SKELETON A43 §11
+Π_{q|N}𝔮 = (√−N) is principal in O_c, so Πχ(𝔮) = 1; root −1 gives Π(−a_q) = 1; hence (−1)^{|Σ_fin|} = Π_q a_qχ(𝔮)·(−1)^{ω(N)} = 1
+
+[PR.A43§12] proof of the divisibility of n by |A| · SKELETON A43 §12
+A = <𝔮 : q | (N, d_K)> ⊂ Cl(d_K). On the curve that holds the cell, σ_𝔮 acts on Heegner points as w_q and w_q acts on E by χ(𝔮) (X^Σ: a_q at q ∈ Σ; X₀(N): −a_q at q ∉ Σ; both equal χ(𝔮) by the definition of Σ), so Σ_{a∈A}χ(a)aP ↦ |A|·π(P)
+
+[PR.A43§14] proof of the absence of N10 at level 364 · SKELETON A43 §14
+on X^Σ the Atkin–Lehner w_q (q ∈ Σ) acts on the f-part by a_q (A43 §12, seen on the cocycles) and maps the set of CM points of discriminant D to itself; so the unoriented sum Δ(D) has f-part a_q·(itself) and dies when a_q = −1. At 91a1 a₇ = a₁₃ = −1: the level-364 series of X^{91} (which exists, Beneish–Darmon–Gehrmann–Roset) has zero f-part.
+
+[PR.A43§23] proof of the Selmer floor dim Sel₂(E^K) ≥ 3 − δ∞ − Σ d_q · SKELETON A43 §23
+S = Sel₂(E) ∩ Sel₂(E^K) has codimension 0 at v ∤ 2N∞, 0 at 2 when E is good there and K is unramified at 2 (the norm from an unramified extension is onto), δ∞ = #π₀(E(R)) − 1 at ∞, at most dim E(Q_q)[2] at q | N; so
+
+[PR.A43§24] proof of Selmer rank 4 at the 78 rank-3 curves · SKELETON A43 §24
+(one place of codimension 1, dim S ≤ dim Sel₂(E^K) ≤ dim S + 1, parity)
+
+[PR.A43§25.1] proof of the exponent bound exp E(H)_tors | X_H · SKELETON A43 §25
+E(H)_tors ↪ E(F_p) for p split in H, so
+
+[PR.A43§25.2] proof of the real exponent bound exp | X⁺ · SKELETON A43 §25
+the observer point is real, so P ∈ E(H ∩ R), H ∩ R = field of the class polynomial, and
+
+[PR.A43§26] proof of the last two τ cells, 1170i1 and 4032bb1 · SKELETON A43 §26
+W_Q τ₀ = σ_𝔮 τ₀ at a ramified 𝔮, so σ_𝔮 P = λ_Q P + c_Q; 1170i1 (λ₂ = λ₁₃ = −1, c = O, 3-line rational): 2P₃ = O; 4032bb1 (λ₇ = +1, σ acts by (6/7) = −1 on the 3-line over Q(√6)): −P₃ = P₃
+
+[PR.A43§27.1] proof of the modulus bound: 8 classes decide · SKELETON A43 §27
+model y² + y = x³ + a₂x² + a₄x + a₆; ϖ = 2θ is Eisenstein, the Kummer image is spanned by s − 2ϖ, f′(θ) = 4p′(ϖ) mod squares; coefficients changed mod 8 move everything by squares, so
+
+[PR.A43§27.2] proof of the local link at N for nonsplit reduction · SKELETON A43 §27
+t = w²/(x − e)³ in the norm-one torus, N(w) = (x − e)³, so
+
+[PR.A43§27.3] proof of the exact cusps at 1170i1 · SKELETON A43 §27
+modular symbols of {∞, 1/585} and {∞, 1/90} lie in the closed-path lattice;
+
+[PR.A43§29] proof of dim Sel_rel = dim Sel_str + 1 · SKELETON A43 §29
+(Greenberg–Wiles: +1 at N, +1 at 2, −1 at ∞ since Δ < 0)
+
+[PR.A43§30] proof of the floor at ramified 2 · SKELETON A43 §30
+the proof of Theorem 12.6.1 goes through unchanged at 2 ramified in K (the codimension at 2 is e₂ by definition), so
+
+[PR.T15.1] proof of Theorem C, the twisted continuous term · SKELETON T15
+φ(s)φ(1−s) = 1 and A_p(s)A_p(1−s) = 1 give Φ(1−s)Φ′(s) = (φ′/φ)(s) + Σ_p A_p(1−s)A_p′(s) acting on the factor p; Tr σ = 0
+ and Tr 1 = 2 make Tr(W_dΦ(1−s)Φ′(s)) vanish unless d is one prime p, where it equals 2^{ω(N)−1}·Tr(σA_p(1−s)A_p′(s)); the h(0) term
+ vanishes since Φ(1/2) = φ(1/2)·1; the factorization of Φ is CITED (Iwaniec, Spectral methods of automorphic forms, §13)
+
+[PR.T15.2] proof of Corollary D, who sees whom · SKELETON T15
+from Theorem A: f² | 4d with d squarefree forces f ∈ {1, 2}; for m odd, λ_m(4d/f², f) = 1 + (4d/m), which vanishes at every f iff
+ (4d/m) = −1; for m = 2, λ₂ = 1 + 0 ≠ 0 at f = 1; every other factor h⁺·log ε⁺ is positive
+
+[PR.L7] proof of the absence of a Q-model of the dimer polygon · SKELETON L7
+a length-1 side forces a rational boundary point, each real component holds exactly 3 points of E′(Q), so 4 or more primitive sides exclude Q (rigorous); the (2,3) triangle conv{(0,0),(5,2),(0,1)} fails a mod-3 condition
+
+[PR.L9] proof of the egg identity 3m(T) = 6L′ + 2m₀ · SKELETON L9
+proof: Deninger/RV: m = (1/2π)D_E((x)⋄(y)) when the curve misses the torus · (x)⋄(y) = −3[t] + 6[−t], t the rational 3-torsion ⟹ m(T) = (9/2π)D_Q(ζ₃)
+m₀ = (3/π)[D_Q(pζ₆) + D_Q(ζ₃)] (the pencil at its 6-torsion s = g) · the room's P₇ = (3/π)[D₋ₚ(ζ₆) + D₋ₚ(ζ₃)], and D₋ₚ(u) = D_Q(u) + D_Q(−pu)
+distribution D(z²) = 2D(z) + 2D(−z) termwise: 3D(ζ₃) = 2D(ζ₆) + 2D(pζ₆) − 2D(pζ₃) in Q-sums ⟹ 3m(T) = m(P₇) + 2m₀
+[σ2.4c] the three lines of the proof, Dz6 = D_Q(ζ₆) etc.: (π/3)m(P₇) = Dz6 + Dz3 − Dpz6 − Dpz3 · (π/3)m(P₋₈/₇) = Dpz6 + Dz3 · (π/3)·3m(T) = (9/2)Dz3; adding the first and twice the second gives Dz6 + 3Dz3 + Dpz6 − Dpz3 = (9/2)Dz3 by the distribution line
+
+[PR.L9.2] proof of the unconditional part: T and P₋₈/₇ miss the torus · SKELETON L9
+T misses T² since |x + y + 1/(xy)| ≤ 3 below k, P₋₈/₇ misses T² since k − 2 ∈ [−3, 6] there and −8/7 lies outside [−1, 8]
+
+[PR.G8.2] proof of the pulled-back Apéry solutions as quadratic forms in the periods · SKELETON G8
+that operator annihilates the torus period Σ CT(Pⁿ)tⁿ = Σ (Σⱼ C(n, j)³)tⁿ of P = (1 + x)(1 + y)(x + y)/(xy) (Franel's recurrence @Franel 1894), so
+
+[PR.G8] proof of the map on X₀(6) by the valence formula · SKELETON G8
+(eta quotients on Γ₀(6) by Newman's conditions; a nonzero function with the poles of the left side has order at most 2 at ∞, the q-expansions vanish to order 201)
+
+[PR.G8.3] proof of ϖ, ϖ·I[g], ϖ·I[g]² span the solutions of L · SKELETON G8
+(Sym² [σ2.7g] with Abel's Wronskian 8/(x³(x⁴ − 34x² + 1)^{3/2}) ∝ (gϖ)³)
+
+[PR.G8.4] proof of L(ϖ·I[g, g, h]) = −(1 + x²)/8 · SKELETON G8
+by variation of parameters (p₃ the leading coefficient in d/dx)
+
+[PR.G8.5] proof of the modular formulas of the K3 words · SKELETON G8
+ notation: A = (η(2τ)η(3τ))⁷/(η(τ)η(6τ))⁵, k the Hauptmodul of SK:G8, z = x² = (k − 8)/(k(k + 1)), r_k = i(k² − 16k − 8)/(k(k + 1)) (r_k² = −1 + 34z − z²);
+ the kernel root r(x) = √(−1 + 34x² − x⁴), r(1) = 4√2, is −r_k on the branch through τ₁ (k(τ₁) = 2√−2, r_k(τ₁) = −4√2); g = 1/(x r ϖ), h = (1 + x²)ϖ/x
+ two identities of meromorphic modular forms on Γ₀(6): (a) q dz/dq = −zA(k² − 16k − 8)/(k(k + 1)), i.e. dz/dτ = −2πzAr_k and dx/dτ = −πxAr_k;
+ (b) E*·k²(k + 1)² = 40(k + 4)(k − 2)(k² − 16k − 8)A², i.e. E* = −40i(1 + z)A²r_k; A and E* are holomorphic, so each difference is a
+ meromorphic form of weight ≤ 4 on Γ₀(6) with poles only at the cusps, of bounded order, and the valence formula reduces (a), (b) to finitely
+ many q-coefficients; checked to q²⁰⁰ in integers, far beyond that bound
+ ϖ: by PR.G8.3 the period vector (ϖ, ϖI[g], ϖI[g]²) = A·(P₀, P₁, P₂) has P₁² = P₀P₂ with P₀, P₁, P₂ independent, so P₀ is the square of a
+ linear form: ϖ = κA(τ − c)²; ϖ(τ₁) = 1/2 excludes c = τ₁; the coefficient of v in (1 + x²)ϖ is 0 (the normalization of arXiv:2601.16256)
+ and v is a local coordinate at τ₁ (dz/dτ ≠ 0 there), so with F = (1 + z)A one has F′/F(τ₁) = 2/(c − τ₁); F has weight 2 and F|₂W₂ = −F
+ (A|₂W₂ = −zA, z∘W₂ = 1/z), W₂ fixes τ₁ and acts on its tangent space by −1, so the Shimura–Maass derivative F′ + 2F/(τ − τ̄) vanishes at τ₁:
+ F′/F(τ₁) = 2/(τ̄₁ − τ₁); hence c = τ̄₁ and ϖ = (1/2)(A(τ)/A(τ₁))((τ − τ̄₁)/(τ₁ − τ̄₁))²
+ I[g]: I[g] = P₁/P₀ = ℓ₁/ℓ₀ with ℓ₀ = τ − τ̄₁, a Möbius function vanishing at τ₁, so I[g] = c₁(τ − τ₁)/(τ − τ̄₁); from dI[g]/dx(x = 1) =
+ 1/(r(1)ϖ(1)) = 1/(2√2) and (a), c₁ = (1/(2√2))·(−πA(τ₁)r_k(τ₁))·(τ₁ − τ̄₁) = (2√2πi/3)A(τ₁)
+ I[h]: dI[h]/dτ = h·dx/dτ = −π(1 + z)Ar_k·ϖ = (9πi/160)E*(τ)(τ − τ̄₁)²/A(τ₁) by (b)
+ ϖ·I[g, g, h]: for Y = A·∫_{τ₁}^{τ}(τ − s)²G(s)ds one has L(Y) = 2p₃A(dτ/dx)³G (p₃ = x³(1 − 34x² + x⁴)/8, the leading coefficient of L in
+ d/dx; the lower terms cancel because A·{1, τ, τ²} solve L); by PR.G8.4 and (a) the choice G = −(π³/2)(1 + x²)A²r_k solves L(Y) = −(1 + x²)/8,
+ and G = ((2πi)³/640)E* by (b); ϖ·I[g, g, h] and Y both vanish to order 3 at x = 1 (three integrations of kernels regular there), and a
+ solution of L vanishing to order 3 at a regular point is 0, so ϖ·I[g, g, h] = ((2πi)³/640)A(τ)∫_{τ₁}^{τ}(τ − s)²E*(s)ds
+ inputs: the exact coefficients 1, 0 of (1 + x²)ϖ at v = 0 and the isotropy used in PR.G8.3 (cited normalization of the source); the
+ agreement with the series file to 29 digits (CHECKS k3_basis) is a consistency check, not part of the proof
+
+[PR.G10.1] proof of the lemma on unipotent λ·Sym³(g) · SKELETON G10
+its eigenvalues λa³, λa, λa⁻¹, λa⁻³ are all 1, so a² = 1,
+
+[PR.G10.2] proof of a Sym³ pullback has Yukawa ≡ 1 · SKELETON G10
+the Yukawa coupling, read in the flat coordinate, is unchanged by pullback, gauge and twist, so
+
+[PR.EN§11.7] proof of the Sym² statement: the pullback is (1 + 1/k)·Sym² of the pencil · ENGINE 11.7
+whose solution space is the periods of C_k (the torus period Σ CT(Pⁿ)tⁿ, Franel numbers); hence
+
+[PR.A48.1] proof of the three Atkin–Lehner factors A/E = 2^{1/3}, 1 + √−2, (1 + √2)^{7/3} · SKELETON A48
+notation: A = η(2τ)⁷η(3τ)⁷/(η(τ)⁵η(6τ)⁵), f = A/η(τ)⁴ = η(2τ)⁷η(3τ)⁷/(η(τ)⁹η(6τ)⁵), E = Im τ·|η(τ)|⁴, Δ = η²⁴; then A/E = f·(η/|η|)⁴/Im τ and (A/E)⁶ = f⁶·(Δ/|Δ|)/(Im τ)⁶
+step 1, f⁶ on X₀(6) (⊢R the η-quotient criteria of Newman and Ligozat): g = f⁶ = η(2τ)⁴²η(3τ)⁴²/(η(τ)⁵⁴η(6τ)³⁰) has Σ r_δ = 0, Σ δ·r_δ = −24, Σ (6/δ)·r_δ = −144 and ∏ δ^{r_δ} = 2¹²·3¹², a square, so g is a modular function on Γ₀(6); Ligozat's orders at the cusps 0, 1/2, 1/3, ∞ are −6, 3, 4, −1, and an η-quotient has no zero or pole in the upper half-plane · the Hauptmodul k = 8η(2τ)⁹η(3τ)³/(η(τ)⁹η(6τ)³) takes each value once and equals ∞, 0, −1, 8 at the same four cusps (orders −1, 1 for k at 0, 1/2; the fibre types I₆, I₃, I₂, I₁ of the pencil), so g·(k − 8)/(k³(k + 1)⁴) has no zero or pole on X₀(6) and is a constant c; at ∞, g = q⁻¹ + O(1) and k = 8 + 72q + O(q²), so c·8³·9⁴/72 = 1 and c = 6⁻⁶:
+ (6A/η⁴)⁶ = k³(k + 1)⁴/(k − 8)
+step 2, the points: the fixed points of W₃: k ↦ (8 − k)/(k + 1), W₂: k ↦ −8/k, W₆: k ↦ 8(k + 1)/(k − 8) are the roots of k² + 2k − 8, k² + 8, k² − 16k − 8; the branch at each point is read from its value (k(τ₃) = 2, k(τ_s) = 2√2·i, k(τ_c) = 8 + 6√2, the conjugate roots lying far apart)
+ τ₃ = 1/2 + i/(2√3): q = −e^{−π/√3} is real and negative, so Δ(τ₃) < 0; (Im τ₃)⁶ = 1/1728; (A/E)⁶ = 6⁻⁶·(8·81/(−6))·(−1)·1728 = 4
+ τ_c = i/√6: Δ(τ_c) > 0, (Im τ_c)⁶ = 1/216; (A/E)⁶ = k³(k + 1)⁴/(216(k − 8)) at k = 8 + 6√2, which equals (1 + √2)¹⁴ in Q(√2) (exact)
+ τ_s = 1/3 + i/(3√2), a root of 6τ² − 4τ + 1: γ = [[1, 0], [−4, 1]] sends τ_s to −τ̄_s, and the q-coefficients of Δ are real, so conj Δ(τ_s) = Δ(−τ̄_s) = (1 − 4τ_s)¹²·Δ(τ_s), |1 − 4τ_s| = 1 and (Δ/|Δ|)² = (1 − 4τ_s)⁻¹²; with Im τ_s = 1/(3√2) this gives (A/E)¹² = g(k)²·(1 − 4τ_s)⁻¹²·(3√2)¹² = (1 + √−2)¹² in Q(√−2) (exact; the value of g(k) does not depend on the sign of k)
+step 3, the roots: A/E is 2^{1/3}, (1 + √2)^{7/3}, 1 + √−2 times a root of unity of order dividing 6, 6, 12; the 230-digit values of CHECKS unity_counts:gravity (real positive 2^{1/3}, real positive (1 + √2)^{7/3}, 1 + 1.4142135…·i) fix the root to 1 (the candidates are 30° or more apart) ∎
+corollary: with the class ratio E[1, 0, 6]/E[2, 0, 3] = (1 + √2)^{−2/3} (Kronecker limit formula with the genus character χ₋₃χ₈, ⊢R), A(τ_c) = (1 + √2)^{7/3}·(1 + √2)^{−1/3}·√(E[1, 0, 6]E[2, 0, 3]) = (1 + √2)²·√(E[1, 0, 6]E[2, 0, 3]), the form of BR.G4; the same step 1 at any CM point τ gives (A/E)⁶ = k³(k + 1)⁴·(Δ/|Δ|)/(6⁶(k − 8)(Im τ)⁶), with k, k + 1, k − 8 modular units of level 6
+
+[PR.A49.1] proof of the χ₋₃ twin transport and its forcing · SKELETON A49
+notation: f = Σ aₙqⁿ the newform of E, φ(z) = Σ (aₙ/n)e^{2πinz} = 2πi∫_{i∞}^z f, χ = χ₋₃, g(χ) = Σ_{a mod 3} χ(a)e^{2πia/3} = i√3, τ₀ = i/√N
+step 1: for χ primitive of conductor 3, Σ_{a mod 3} χ(a)e^{2πina/3} = χ(n)·g(χ) for every n (both sides vanish when 3 | n); summing against (aₙ/n)e^{2πinz} gives Σ_a χ(a)φ(z + a/3) = i√3·Σ χ(n)(aₙ/n)e^{2πinz} = i√3·ψ(z), an identity of q-series on H, with ψ the Eichler integral of f ⊗ χ
+step 2: f ⊗ χ is the newform of E′ = E ⊗ χ, of level 9N when 3 ∤ N, and of level N when 9 | N and E′ has conductor N (⊢R Atkin–Li; at 9 | N both sides have vanishing coefficients at every multiple of 3, since a₃(E) = a₃(E′) = 0)
+step 3, 9 | N: a₃ = 0 gives a_{3m} = 0 for every m, so Σ_{a mod 3} φ(z + a/3) = 3·Σ_{3 | n}(aₙ/n)e^{2πinz} = 0; hence φ(z + 2/3) = −φ(z) − φ(z + 1/3) and i√3·ψ(z) = φ(z + 1/3) − φ(z + 2/3) = φ(z) + 2φ(z + 1/3)
+step 4, the lattices: E and E′ become isomorphic over Q(√−3) by an isomorphism that multiplies the invariant differential by √−3 up to sign, so the period lattice of E′ is commensurable with (√−3)⁻¹ times that of E (an isogeny and the Manin constants change it by a finite index); hence i√3·Λ_{E′} ⊗ Q = Λ_E ⊗ Q and a point of C/Λ_{E′} is torsion if and only if i√3 times it is torsion in C/Λ_E
+step 5, the observers: at 9 | N the Fricke point of E′ is τ₀, so i√3·P′ = P + 2Q in (C/Λ_E) ⊗ Q with Q = φ(τ₀ + 1/3); at 3 ∤ N the Fricke point of level 9N is i/(3√N) = τ₀/3, so i√3·P′ = φ((τ₀ + 1)/3) − φ((τ₀ + 2)/3), the two non-trivial upper translates of the T₃ correspondence at τ₀ weighted by χ
+step 6, forcing: w(E′) = +1 ⇒ 2P′ = φ_{E′}(0) is torsion (A6, PR.A25.1) ⇒ P + 2Q, resp. φ((τ₀ + 1)/3) − φ((τ₀ + 2)/3), is torsion on E by step 4
+step 7, the sign at 3 ∤ N: w(E ⊗ χ) = χ(−N)·w(E) for a quadratic χ of conductor prime to N (⊢R)
+
+[PR.A49.2] proof that the K3 attaches one motive to the W₆ pair · SKELETON A49
+step 1: with W₆τ = −1/(6τ) and η(−1/τ) = √(τ/i)·η(τ): η(W₆τ) = √(6τ/i)·η(6τ), η(6W₆τ) = η(−1/τ) = √(τ/i)·η(τ), η(2W₆τ) = η(−1/(3τ)) = √(3τ/i)·η(3τ), η(3W₆τ) = η(−1/(2τ)) = √(2τ/i)·η(2τ); so η(τ)η(6τ) and η(2τ)η(3τ) are both multiplied by √6·τ/i
+step 2: t₆ = η(τ)η(6τ)/(η(2τ)η(3τ)) is W₆-invariant, so z = t₆¹² is (ENGINE T7); A = (η(2τ)η(3τ))⁷/(η(τ)η(6τ))⁵ gains (√6·τ/i)⁷⁻⁵ = −6τ², and (A|₂W₆)(τ) = det(W₆)·(6τ)⁻²·A(W₆τ) = 6·(6τ)⁻²·(−6τ²)·A(τ) = −A(τ)
+step 3: the fibre C_{W₆k} is isogenous to C_k ⊗ χ₋₃ (ENGINE T7), so its ℓ-adic representation is ρ ⊗ χ₋₃ up to isogeny, and Sym²(ρ ⊗ χ₋₃) = Sym²ρ ⊗ χ₋₃² = Sym²ρ; the K3 of G8, the symmetric square of the pencil over z, is the same for both members
+
+[PR.A56.1] proof that the W₆-odd part of θ_cons vanishes iff θ_cons is single-valued at γ = 3 · SKELETON A56
+ claim: the W₆-odd part of θ_cons vanishes if and only if θ_cons has no half-integer power of (9 − γ²), i.e. is single-valued in
+ γ near γ = 3 (v = √8/3)
+ proof: near τ₆ = i/√6 every K3 word is holomorphic in τ (the formulas of SK:G8 [σ2.7q]); the coefficients are polynomials in γ,
+ √(γ² − 1) and powers of (9 − γ²), all meromorphic in τ there, since 9 − γ² = −(z² − 34z + 1)/(4z) has a double zero in the local
+ coordinate u = (τ − τ₆)/(τ − τ̄₆) and √(9 − γ²) = iγw is holomorphic in u (NF.1); W₆ acts as u ↦ −u; so θ = θ_even(u²) + u·θ_odd(u²)
+ with u² ∝ (γ − 3) to first order; the second term is (9 − γ²)^{1/2}·(meromorphic in γ) and vanishes iff no half-integer power is
+ left (BR.G7 identifies half-integer powers with odd powers of u)
+
+[PR.A56.2] proof of the symmetry lemma and of the {O20} identity given λ · SKELETON A56
+ (b) symmetry lemma: the Eichler integral F(τ) = ∫_{τ₁}^{τ}(τ − u)²E*(u)du based at the static point satisfies F|₋₂W₆ = −F + P₆,
+     and P₆|₋₂W₆ = P₆ forces P₆ ∈ Q̄·(1 + 6τ²): the memory's W₆-odd part lies on the observer's line by symmetry alone; likewise
+     P₃ ∈ (12τ² + 6τ + 1)·C for W₃, and the W₂ period vanishes at its own fixed point τ₁
+ (d) the potential word: ϖ·I[g] = C·A(τ)·(6τ² − 4τ + 1)/6 with C = −3√2πi/2: the static point's own form; its W₆-odd part is
+     (C/6)·A·(1 + 6τ²), on the same line
+ (e) block {O20}: the odd parts of √2π²·ϖI[g] and −16·ϖI[g, g, h] are −(π³i/2)·A(1 + 6τ²) and +(λ/10)·π³i·A(1 + 6τ²): they cancel
+     exactly when λ = 5; so the first identity of SK:A54 (and the wall constant √2π² of SK:G8 [σ2.7p]) is PROVED given λ = 5
+
+[PR.A56.3] proof of the block {E10, O22} from {O20} · SKELETON A56
+ every potential–memory pair of the K3 sector has the form √2π²·(…) − 16·(…) (E10, E13, O20, O22, O23; O8 is memory only) ·
+ COMPUTED (S10)
+ with B = √2π²I[g] − 16I[g, g, h] and Ω = ϖ·B (W₆-even by the {O20} identity, NF.10) the rules of iterated integration
+ (I[g]′ = g, I[g, h]′ = g·I[h], I[g, g, h]′ = g·I[g, h], g = 1/(x r ϖ)) give the closed forms
+   f₁₀ = √2π² − 16I[g, h] = B′/g = x·r·(Ω′ − ℓΩ),   f₂₂ = (1 + x²)²(2x + (x² − 1)ℓ)·Ω/(4x),   ℓ = ϖ′/ϖ
+ and the block's odd part is Ω·ℓ_odd·[−P₁₀·x·r + P₂₂·(1 + x²)²(x² − 1)/(4x)]; the bracket vanishes identically:
+   P₂₂·(1 + x²)²(x² − 1) = 4x²·r·P₁₀   (exact: numerator reduced modulo r² = −1 + 34x² − x⁴)
+ so the block sum is P₁₀·x·r·Ω′ + P₂₂·(1 + x²)²·Ω/2, free of ϖ and manifestly W₆-even (P₁₀ and r are both odd)
+
+[PR.A56.4] proof of the block {E13, O8, O23} from {O20} · SKELETON A56
+ block {E13, O8, O23}: in the representation of NF.13 (f₁₃ = H·f₁₀, f₂₃ = (1 + x²)H²Ω, f₈ = −x·r·f₁₀′/(16(1 + x²))), with the Sym²
+ data of the K3 (every solution is A·P(τ); W₆ maps A·P to A·P̂, P̂ = −P|₋₂W₆; u = dτ/dx, a = A′/A, b = A″/A; Abel's formula for the
+ Wronskian 2κ³ of {A, Aτ, Aτ²}, κ = A·dτ/dx, gives κ′/κ = −(3x⁴ − 68x² + 1)/(x(x⁴ − 34x² + 1))) and with the paper's ϖ isotropic
+ (P = (τ − c)², c = τ̄₁), the W₆-odd part of P₁₃f₁₃ + P₈f₈ + P₂₃f₂₃ vanishes identically in (u, a, b, τ, c, Ω, Ω′, Ω″) if and only if
+   P₈ = −4(x² − 1)(x² + 1)²/(x²·r) · P₁₃   and   P₂₃ = 2x²·r/((x² − 1)(x² + 1)²) · P₁₃,
+ and both relations hold exactly on the paper's coefficients (numerators reduced modulo r² = −1 + 34x² − x⁴); b drops out; the
+ identity holds for every isotropic period, not only for the paper's ϖ (a random non-isotropic quadratic fails, κ′ off Abel fails:
+ numeric controls in the run log)
+
+[PR.A56.5] proof of λ = a₀(f₂) = 5 by the level-2 reduction · SKELETON A56
+ claim: the W₆ period of the memory source based at the static point, ∫_{τ₁}^{W₆τ₁}(τ − u)²E*(u)du = λ·(1 + 6τ²), has λ = a₀(f₂) = 5,
+ where f₂ = E₄ + 4E₄(2τ) is the Fricke-even weight-4 Eisenstein series of level 2 (constant term 1 + 4) and E* = f₂(τ) − 9f₂(3τ);
+ the W₃ period is (19/3)·a₀·(12τ² + 6τ + 1) = (95/3)(12τ² + 6τ + 1), the μ of NF.10
+ proof, three facts:
+  (i) the static point and its triple are one level-2 point: τ₁ = g(e₂) with g = [[1, 0], [2, 1]] ∈ Γ₀(2), and 3τ₁ = e₂ + 1, where
+   e₂ = i/√2 is the elliptic point of the level-2 Fricke group (discriminant −8 on both levels); so the Eichler integral of E*
+   based at τ₁ is Φ = 𝔈|g⁻¹ − 𝔈|T⁻¹M (M: τ ↦ 3τ in weight −2), for any Eichler integral 𝔈 of f₂ whose Fricke cocycle is zero
+  (ii) the CM datum cancels: 𝔈 is fixed only up to c·Q, Q = 2τ² + 1 (the form of e₂, the only Fricke-invariant quadratic), and c
+   is a transcendental CM datum at e₂ (the level-2 control below shows it, κ = 3.0513107594…); in Φ it enters as
+   c·(Q|g⁻¹ − Q|T⁻¹M), and Q|g⁻¹ = Q|T⁻¹M = 6τ² − 4τ + 1, the static observer's form, twice; Φ does not see c
+  (iii) the cocycle of 𝔈 on Γ₀(2)⁺ = ⟨W, T⟩ is fixed by ψ_W = 0, by the cusp (the τ²-coefficient of ψ_T is the constant term a₀)
+   and by the order-4 relation (WT)⁴ = 1, which forces ψ_T = a₀τ² + (a₀ + 2β)τ + β, β free (β is again the CM direction); the
+   level-6 involutions meet only level-2 elements (g⁻¹W₆M⁻¹T = WT², T⁻¹MW₆g = T⁻²W; for W₃ two words of length 7); exact algebra
+   gives Φ|W₆ + Φ = a₀(1 + 6τ²) and Φ|W₃ + Φ = (19/3)a₀(12τ² + 6τ + 1), for every β
+
+[PR.A56.6] proof of the reduction of λ₋ to Apéry's ratio at the static point · SKELETON A56
+ setting: h = B/A = Σ c_N qᴺ, c_N = 6σ₋₃(N) − 21σ₋₃(N/2) + 14σ₋₃(N/3) − σ₋₃(N/6); D³h = F₄; F₋ = 5(F₄ − F₄|W₂) and E* = −(20/3)(F₄ + F₄|W₂);
+ by Bol, the Eichler integral of F₋ based at τ₁ is (10/(2πi)³)(G₋ − T₂G₋), G₋ = h − h|W₂, T₂ the quadratic Taylor polynomial at τ₁
+ the W₆ period of G₋: G₋ + G₋|W₆ = ν₋(1 + 6τ²) with ν₋ = −4ζ(3) − 4π³i (the mirror of ν = 6ζ(3) + 4π³i for G = h + h|W₂, NF.15)
+ the Taylor data at the W₂-fixed point (j(W₂, τ₁) = i): G₋(τ₁) = 2h(τ₁), G₋′(τ₁) = −6√2i·h(τ₁), and with NF.15's identity
+ G′(τ₁)/√2 = 6iζ(3) − π³ (which ties h′(τ₁) to h(τ₁)) G₋″(τ₁) = 2h″(τ₁) − 36ζ(3) − 6iπ³; for G all three are elementary (G(τ₁) = 0,
+ G′(τ₁) = √2(6iζ(3) − π³), G″(τ₁) = 36ζ(3) + 6iπ³): the values of Apéry's ratio at the static point cancel exactly in the time-even
+ combination and survive in the time-odd one
+ result: with τ₁²/2 + 1/12 = τ₁/3,
+   λ₋ = 25/6 − (5√2/2)·ζ(3)/π³ + (1/π³)·Re[(5√2/2)·h(τ₁) − (5i/6)·τ₁·h″(τ₁)],
+   Im[(5√2/2)·h(τ₁) − (5i/6)·τ₁·h″(τ₁)] = (5√2/12)·π³ (the reality of λ₋, a CM identity at the static point)
+
+[PR.A56.7] proof that the potential odd parts of the blocks {E10, O22} and {E13, O8, O23} are non-zero as functions · SKELETON A56
+ setting: the representation of PR.A56.3 and PR.A56.4, Ω = ϖ·B with B = √2π²I[g] − 16I[g, g, h], ℓ = ϖ′/ϖ (′ = d/dx), f₁₀ = xr(Ω′ − ℓΩ),
+ f₂₂ = (1 + x²)²(2x + (x² − 1)ℓ)Ω/(4x), f₁₃ = Hf₁₀, f₂₃ = (1 + x²)H²Ω, H = (1 + x²)(2x + (x² − 1)ℓ)/(4x), f₈ = I[h]/((1 + x²)ϖ); every K3
+ solution is A·P(τ) with P quadratic, ϖ = κ₀A(τ − τ̄₁)², and W₆ sends A·P to A·P̂, P̂ = −P|₋₂W₆, with r ↦ −r, c₁₀ ↦ −c₁₀, c₁₃ ↦ −c₁₃
+ potential part: by the region tags (SKELETON A56 σ2.9n) the potential(+tail) piece of each function puts Ω_pot = √2π²ϖI[g] in place of
+ Ω, and f₈ has none; by the formulas of the K3 words (PR.G8.5) Ω_pot = κA(τ − τ₁)(τ − τ̄₁) = κA(6τ² − 4τ + 1)/6, κ ≠ 0, which is not
+ W₆-even: its odd part is κA(1 + 6τ²)/6
+ reduction: with a = A′/A, u = dτ/dx and A″/A eliminated through Abel's formula (it drops out), the W₆-odd part of c₁₀f₁₀ + c₂₂f₂₂ and of
+ c₁₃f₁₃ + c₂₃f₂₃, with c₂₂, c₂₃ fixed by the relations of PR.A56.3, PR.A56.4, is A·n/d with n a polynomial in τ whose coefficients lie
+ in Q(√−2)(x)[r, a, u] (exact algebra, CHECKS blocks_nonvanishing); x, r, a and u are invariant under some translation τ ↦ τ + m
+ lemma: if Σ_k g_k(τ)τ^k ≡ 0 with each g_k invariant under τ ↦ τ + m, then g_k ≡ 0 for all k (replace τ by τ + jm: the polynomial in j
+ vanishes for every integer j, so its top coefficient g_K·m^K does, and so on down)
+ top coefficients: {E10, O22}: 24i(2√2 + i)·c₁₀·r·x·D (degree 5 in τ); {E13, O23}: −48i(4√2 − 7i)·c₁₃·r·(1 + x²)·D² (degree 8), where
+ D = (x² − 1)a + 2x = ((x² − 1)A)′/A; for the block in which f₈ is kept (the full block) the top coefficient carries D² too
+ non-vanishing: c₁₀ and c₁₃ are non-zero coefficients of the source, r ≢ 0, and D ≢ 0, since (x² − 1)A = const would make A, a form of
+ weight 2, invariant under the group; so no top coefficient vanishes, and by the lemma neither odd part vanishes identically; the memory
+ odd parts are their negatives (Theorem of PR.A56.3, PR.A56.4) · PROVED; control: a W₆-even Ω gives odd part 0 in both blocks
+
+[PR.A57.1] proof of the mechanism lemma and its exact form at level 1 · SKELETON A57
+ lemma: let e be an elliptic point of order 2 of a group Γ, Q_e the Γ_e-invariant quadratic (the form of e), f a weight-4 Eisenstein
+ series invariant under Γ, and t′ = g(e), p·t′ = h(e) with g, h ∈ Γ; then Q_e|g⁻¹ and Q_e|h⁻¹M_p (M_p: τ ↦ pτ in weight −2) are
+ both the form of t′ with the discriminant of e (the det-normalized weight −2 action preserves the discriminant), so they agree up
+ to sign; with the sign + the CM datum c·Q_e of any Eichler integral of f with zero W_e-cocycle drops out of
+ Φ = 𝔈|g⁻¹ − 𝔈|h⁻¹M_p, the Eichler integral of f − p²f(pτ) based at t′; with the sign − it drops out of f + p²f(pτ); so every
+ cocycle value of Φ is a combination of the cocycle of 𝔈 with the CM direction removed, i.e. of the cusp term a₀ and the group
+ relations; rationality follows wherever those are rational (all cases here; in general this is the rationality of Eisenstein
+ period classes, standard and not re-derived)
+ exact at level 1 (Γ = SL₂(Z), e = i, Q = τ² + 1, f = E₄, a₀ = 1): ψ_S = 0, ψ_T = a₀τ² + (2a₀ + 2β)τ + β from (ST)³ = 1, β the CM
+ direction (dψ_T/dβ = 2τ + 1 = the T-coboundary of Q); g = [[1, 0], [2, 1]] maps i to (2 + i)/5 (the same g as in NF.18); the level-5
+ Fricke period of E₄ − 25E₄(5τ) based at (2 + i)/5 is (22/5)·a₀·(1 + 5τ²), and the level-13 one of E₄ − 169E₄(13τ) based at
+ (5 + i)/13 is (135/13)·a₀·(1 + 13τ²), both for every β and both equal to the 30-digit values of S20
+
+[PR.A57.2] proof of the Euler factor (1 ∓ σ)·k(f, e) · SKELETON A57
+ derivation: with t′ = g(e), pt′ = h(e) and σ the sign in Q_e|h⁻¹M_p = σ·Q_e|g⁻¹, the Eichler integral of f ∓ p²f(pτ) based at t′ is
+ 𝔈_e|g⁻¹ ∓ 𝔈_e|h⁻¹M_p (𝔈_e based at e); every cocycle value of 𝔈_e is rational + k(f, e)·(Q_e|δ − Q_e), so the partner carries the
+ datum (1 ∓ σ)·k(f, e) against Q_{t′} = Q_e|g⁻¹: 0 for the rational one, 2k(f, e) for the other, up to the Atkin–Lehner eigenvalue of
+ f on the transport
+
+[PR.A57.3] proof of the datum identity √|D|·k = ∂_y(y·ℰ_f) and of the law at fixed points · SKELETON A57
+ formula (term-by-term integration of the Fourier series along e → e + 1): for f = Σ aₙqⁿ based at e, against the T-coboundary of
+ Q_e = (√|D|/(2y_e))(τ − e)(τ − ē),
+   k(f, e) = (y_e/√|D|)·(2a₀y_e − Re S₁(e)/π),  S₁(e) = Σ aₙ q_eⁿ/n;
+ it reproduces the 32-digit integrals of S28; so the CM datum is the real part of a Lambert series at the CM point (no integral)
+ identity (term by term on the Fourier series): for f = Σ_{d|N} ε(d)d²E₄(dτ) (any N, any signs) and
+   ℰ_f(τ) = Σ_{d|N} ε(d)E(dτ, 2)/(3ζ(4)),  E(τ, 2) = Σ'_{(m,n)} y²/|mτ + n|⁴,
+   y(2a₀y − Re S₁(τ)/π) = ∂_y[y·ℰ_f(τ)]  on all of H
+ (the y²-terms agree, ∂_y(y·) kills the ζ(3)/y term of E, each term (y + 1/(2πm))qᵐ goes to −2πmy·qᵐ); the left side is √|D_e|·k(f, e)
+ at τ = e, so √|D_e|·k(f, e) = ℰ_f(e) + y_e∂_yℰ_f(e)
+ law: if e is fixed by an element of finite order ≥ 2 of the normalizer of Γ₀(N) under which f is even (every elliptic element of Γ₀(N);
+ W_Q when ε(Q) = +1), ℰ_f is invariant under a rotation about e, so ∇ℰ_f(e) = 0 and
+   √|D_e|·k(f, e) = Σ_{d|N} ε(d)E(de, 2)/(3ζ(4))  (the Kronecker value of the weight-0 Eisenstein series at s = 2)
+ the 5 of NF.34–NF.36 is ζ(2)π²/(3ζ(4)) = 30/6, the normalization of u_A (not λ = a₀(f₂) = 5); the "stabilizer factor" of NF.36 is
+ w_A/2 from the denominator of u_A; the exception of DD.11 and the factors of DD.12 are the same normalization
+ structure (linear algebra): for W of order 2 fixing e, the Taylor polynomial at e of the cusp-based Eichler integral splits along
+ (X − e)², (X − e)(X − ē), (X − ē)² with W-eigenvalues −1, +1, −1; f even: the outer components α, γ are fixed by the W-period and the
+ middle one is free (E(e, 2) reads it); f odd: the middle one is fixed, α and γ are free; ∂_τℰ_f(e) reads α − γ̄; at i, Ramanujan's ζ(3)
+ formula gives α + γ = i(2/3 − 15ζ(3)/π³), α − γ = i/12 (checked to 10⁻⁴⁵); α + γ̄ is read by no datum so far
+
+[PR.A57.4] proof of the cusp-form datum lemma: ℰ_f∘W_Q = ε_Qℰ_f + a period term, and the split at a fixed point · SKELETON A57
+for f a weight-4 newform on Γ₀(N) with f|₄W_Q = ε_Q f (W_Q = [Qa, b; Nc, Qd], det Q, Q ∥ N) put G(τ) = (1/y)∫_τ^{i∞} f(z)(z − τ)(z − τ̄)dz;
+ termwise, ∫_0^{i∞} e(nw)wᵏdw = i^{k+1}k!/(2πn)^{k+1} gives G = −(i/(2π²))Σ aₙn⁻²(1 + 1/(2πny))qⁿ, so ℰ_f := (1/(2π²))Re Σ aₙn⁻²(1 + 1/(2πny))qⁿ
+ = −Im G, and ∂_y[(y + 1/(2πn))e^{−2πny}] = −2πny·e^{−2πny} gives ∂_y(yℰ_f) = −y Re S₁/π, the datum of A57 with a₀ = 0; for an Eisenstein
+ series the same Fourier term is that of Σ ε(d)E(dτ, 2)/(3ζ(4)) (PR.A57.3), so ℰ_f is the cusp-form member of the same family
+transformation: for M = W_Q, M(z) − M(τ) = Q(z − τ)/((cz + d)(cτ + d)), Im Mτ = Qy/|cτ + d|², and f|₄M = Q²(cz + d)⁻⁴f(Mz) gives
+ f(Mz)d(Mz) = ε_Q Q⁻¹(cz + d)²f(z)dz; the substitution w = Mz turns G(Mτ) into (ε_Q/y)∫_τ^{c₀}f(z)(z − τ)(z − τ̄)dz, c₀ = M⁻¹∞, so
+   ℰ_f∘M = ε_Qℰ_f + P,   P(τ) = (ε_Q/y)·Im ∫_{c₀}^{i∞} f(z)(z − τ)(z − τ̄)dz,
+ P a polynomial in x and y² over y, with the three moments ∫_{c₀}^{i∞} f(z)(z − c₀)ᵏdz (k = 0, 1, 2) as coefficients; at c₀ = 0 (Fricke)
+ f(it) is real, so only k = 0, 2 enter, i.e. i·L(f, 1)/(2π) and −2i·L(f, 3)/(2π)³
+fixed point: M fixes e and acts on the tangent space at e as −1; from ℰ∘M = εℰ + P: ℰ(e)(1 − ε) = P(e) and −∇ℰ(e) = ε∇ℰ(e) + ∇P(e);
+ ε = +1 gives P(e) = 0 and ∇ℰ(e) = −∇P(e)/2, the gradient is a period term and the value is free; ε = −1 gives ℰ(e) = P(e)/2 and
+ ∇P(e) = 0, the value is a period term and the gradient is free; M says nothing about the free half
+the period term is r·√|D|·L(f, 3)/π³, r ∈ Q: L(f, 1) = (N/(2π²))L(f, 3) by the functional equation (root number +1 for 6.4.a.a, 14.4.a.a,
+ 14.4.a.b); the coordinates of e lie in Q + Q·√D; the reduction of the moments at the other cusps c₀ to L(f, 1), L(f, 3) is COMPUTED (22
+ points, 75 digits), not derived here; L(f, 2) enters Re G, not ℰ_f
+for an Eisenstein series the same lemma has P = 0 on the even side and returns the law of PR.A57.3
+
+[PR.A57.5] proof of the Atkin–Lehner law for ℰ_f and of the sign of the datum under W_p · SKELETON A57
+ setting: N squarefree, ε multiplicative on the divisors of N with ε(p) = ±1, f = Σ_{d|N} ε(d)d²E₄(dτ), ℰ_f = Σ_{d|N} ε(d)E(dτ, 2)/(3ζ(4)) with
+ E(τ, 2) = Σ'_{(m,n)} y²/|mτ + n|⁴ (SL₂(Z)-invariant, positive on H)
+ law: for Q ∥ N, W_Q = [Qa, b; Nc, Qd] of determinant Q, and d | N, put g = (d, Q) and d′ = dQ/g²; the matrix [d, 0; 0, 1]·W_Q·[d′, 0; 0, 1]⁻¹,
+ divided by g, is integral of determinant 1 (each entry is divisible by g because Q ∥ N and N | Nc), so E(d·W_Qτ, 2) = E(d′τ, 2);
+ d ↦ d′ permutes the divisors of N, and ε(d′) = ε(d)ε(Q)ε(g)⁻² = ε(d)ε(Q), hence ℰ_f(W_Qτ) = ε(Q)·ℰ_f(τ) on all of H (the period term P of
+ PR.A57.4 is 0 for both signs of ε(Q))
+ sign: let e be fixed by M, of finite order in the normaliser of Γ₀(N), with f even under M; then W_pe is fixed by W_pMW_p⁻¹, of the
+ same order, with f even under it (f|W_p = ε(p)f), so the law of PR.A57.3 holds at both points: √|D_{W_pe}|·k(f, W_pe) = ℰ_f(W_pe) =
+ ε(p)·ℰ_f(e) = ε(p)·√|D_e|·k(f, e); a non-zero datum changes sign between e and W_pe exactly when ε(p) = −1
+ positivity: if ε ≡ +1, ℰ_f(e) = Σ_{d|N} E(de, 2)/(3ζ(4)) > 0, so every datum at an even fixed point is positive; if some ε(p) = −1 and
+ the datum at e is non-zero, one of e, W_pe carries a negative datum; no choice of level or sign forces the sign of r·ℓ_D/π beyond this
+
+[PR.A57.6] proof of the translation formula for the W₆ period · SKELETON A57
+ setting: F of weight 4 on Γ₀(6) with F|₄W₆ = εF (W₆τ = −1/(6τ)), constant term a₀, G_k(τ) = Σ_{m≥1} a_m q^m/(2πim)^k (1-periodic, G_k′ = G_{k−1},
+ G₀ = F − a₀); c(b) = ∫_b^{W₆b} F(u)u² du is the t⁰ coefficient of the period polynomial ∫_b^{W₆b} F(u)(t − u)² du
+ split: ∫_{b+n}^{W₆(b+n)} = −∫_b^{b+n} + ∫_b^{W₆b} + ∫_{W₆b}^{W₆(b+n)}
+ first piece: d/du[a₀u³/3 + G₁u² − 2G₂u + 2G₃] = F(u)u², and the G_k are 1-periodic, so ∫_b^{b+n}F(u)u² du = a₀((b + n)³ − b³)/3 +
+ G₁(b)((b + n)² − b²) − 2G₂(b)n
+ third piece: u = W₆v gives du = dv/(6v²), u² = 1/(36v²) and F(W₆v) = ε(6v)⁴F(v)/36, so the integrand is εF(v)dv/6 and the piece is
+ (ε/6)∫_b^{b+n}F(v)dv = εa₀n/6 (G₁ is periodic)
+ result: c(b + n) = c(b) − a₀((b + n)³ − b³)/3 − G₁(b)(2bn + n²) + 2G₂(b)n + εa₀n/6, a cubic in n with leading coefficient −a₀/3; the same split
+ with (t − u)² in place of u² gives the whole period polynomial; c(b) itself is [a₀u³/3 + G₁u² − 2G₂u + 2G₃] from b to W₆b
+ consequence: the linear coefficient minus the quadratic one is a₀(b − b²) + εa₀/6 + (1 − 2b)G₁(b) + 2G₂(b); at b = t₁ (Re t₁ = 1/3,
+ |t₁|² = 1/6) its real part is 5a₀/18 + εa₀/6 + Re[(1 − 2t₁)G₁(t₁) + 2G₂(t₁)], so the linear term L of the base-change cubic is a value of
+ the first two Eichler primitives at t₁, shifted by multiples of a₀ (the constant terms at ∞ and, through εa₀ = 36·(constant term at 0), at 0)
+
+[PR.A57.7] proof of the conjugation and ramified-class relations for the free cusp values at a W_N fixed point · SKELETON A57
+ setting: f a weight-4 newform on Γ₀(N) with real coefficients and Atkin–Lehner signs w_p, ℰ_f as in PR.A57.4, K = Q(√D) with every p | N ramified,
+ the W_N fixed points e_σ of discriminant D labelled by the classes σ ∈ Cl(D) of the Heegner forms [Na′, b, c] ↦ [a′, b, Nc] (b fixed mod 2N); values are
+ read modulo the period lattice Λ = Q·√|D|·L(f, 3)/π³ of PR.A57.4
+ (i) conjugation: τ ↦ −τ̄ maps a Heegner form [A, b, C] to [A, −b, C], hence e_σ to e_{σ⁻¹} (the inverse class), and q(−τ̄) = conj q(τ) with aₙ real gives
+ ℰ_f(−τ̄) = ℰ_f(τ) exactly; so ℰ_f(e_{σ⁻¹}) ≡ ℰ_f(e_σ) mod Λ (the representatives differ by a translation, under which ℰ_f is exactly invariant, or by an
+ element of Γ₀(N), which adds a term of Λ)
+ (ii) a ramified prime: W_p maps (𝒪, 𝔫, [𝔞]) to (𝒪, 𝔫, [𝔞𝔭⁻¹]) since 𝔭 = 𝔭̄, so e_σ to e_{σ[𝔭]} ([𝔭]² = 1), and ℰ_f∘W_p = w_pℰ_f + P (PR.A57.4) gives
+ ℰ_f(e_{σ[𝔭]}) ≡ w_p·ℰ_f(e_σ) mod Λ, the reduction of P at the point to Λ being the COMPUTED step of PR.A57.4
+ (iii) consequence: if σ⁻¹ = σ·[𝔞] with [𝔞] in the subgroup generated by the ramified classes and the product of the w_p over 𝔞 equal to −1, then
+ 2ℰ_f(e_σ) ∈ Λ and the value at e_σ is a period term; at 14.4.a.a, D = −56, Cl = Z/4 = ⟨g⟩, [𝔭₂] = [𝔭₇] = g², w₂ = w₇ = −1: σ = g gives g⁻¹ = g·g², so the
+ two order-4 classes carry period values, and (ii) gives ℰ(e₁) + ℰ(e_{g²}) ∈ Λ with e₁ free; this is y_{χ₄} = y_{χ̄₄} in the component language of P36
+ (the trivial and genus parts vanish by (ii), the g-part y_g = (i/4)(y_{χ̄₄} − y_{χ₄}) vanishes by (iii)); at 14.4.a.b (w₂ = w₇ = +1) (iii) forces nothing and
+ (ii) gives ℰ(e_{g²}) − ℰ(e₁) ∈ Λ
+
+[PR.A59.1] proof of the anharmonic group on the γ²-line and the cross-ratio −8 · SKELETON A59 · copied verbatim from the branch record of 2026-12-25, VAULT V120 part 1 (NF.B38; NF.n there = NF.Bn)
+ facts: the parameter of the 1SF threefold is w = x⁴ = z², the square of the 2SF K3's parameter z = x² (NF.34), so the 1SF threefold is
+ invariant under z ↦ −z, which acts on γ² = (z + 2 + 1/z)/4 as γ² ↦ 1 − γ² (static point ↔ crossing point, cusp fixed); the duality
+ z′ ↦ 2⁻²⁰/z′ of CY3′ acts as γ² ↦ γ²/(γ² − 1) (static point ↔ cusp, crossing point fixed; NF.35); neither is a scriber: both act on γ²,
+ which all three scribers fix
+ claim: the two involutions generate the anharmonic group S₃ (their product u ↦ 1/(1 − u) has order 3), which permutes {γ² = 0, 1, ∞} =
+ {crossing point, static point, cusp}; the conifold γ² = 9 is moved, with orbit {9, −8, 1/9, −1/8, 8/9, 9/8}, the anharmonic orbit of
+ the cross-ratio −8; the cross-ratio (conifold, crossing point; static point, cusp) on the γ²-line is −8, the cross-ratio of the four
+ cusps (8, −1; 0, ∞) of X₀(6) on the pencil's k-line (the stack's "cusp cross-ratio −8 and 9", SC.11); the map k ↦ k + 1 (the stack's
+ sunrise variable t = p²/m²) sends the pencil's cusps {∞, 0, −1, 8} to the special values {∞, 1, 0, 9} of γ² · PROVED (S33)
+
+[PR.A60.1] proof of the one-matrix reduction and the Hecke families · SKELETON A60 · copied verbatim from the branch record of 2026-12-25, VAULT V120 part 1 (NF.B31; NF.n there = NF.Bn)
+ reduction: W_{N₀p}·M_p⁻¹ = p·W, so the two words of the lemma of NF.27 are one element and its inverse, A₁ = g⁻¹WTᵃ and A₂ = T⁻ᵃWg = A₁⁻¹
+ (projectively); the W_{N₀p} period of the Eichler integral of F based at t′ is then c·(1 + N₀pτ²) with
+   c = P₀/p + P₂/N₀,   P = ψ(g⁻¹)|W − ψ(T⁻ᵃ)   (weight −2 action, P = P₀ + P₁τ + P₂τ²)
+ so the observer constant is the cocycle of the single matrix g that carries the elliptic point to the base point, plus an elementary
+ sum over the translation Tᵃ; S25 checks the formula against the two-word period of S22 for every admissible (p, a) with p < 400
+ (75, 70 and 74 cases at N₀ = 1, 2, 3; β drops out in each) and reproduces the census values of S20 exactly: 22/5, 135/13 (level 1),
+ 5, 230/11, 500/17 (level 2), 190/7, 220/13 (level 3); these entries of NF.25 are now exact
+ the family p = N₀a² + 1 (g = WT⁻ᵃW⁻¹, a power of the parabolic generator of the cusp 0): with α = 2a₀/N₀ the elementary sums give
+   p·c = a₀·a(8a² + 1)/3   exactly, for N₀ = 1, 2 and 3 (checked on 25 primes: a = 1, 2, 4, …; 1, 3, 6, 9, 21, 24, 27; 2, 6, 8, …)
+ at a = 1 this is c = 3a₀/(N₀ + 1): N₀ = 1 gives p = 2 (ramified in Q(i)) and c = 3/2; N₀ = 2 gives p = 3 and c = a₀; N₀ = 3 gives
+ p = 4, not a prime; so c = a₀ exactly happens once, at the hub: λ = a₀(f₂) = 5 because the static point τ₁ = (2 + √−2)/6 is reached
+ from the level-2 elliptic point i/√2 by g = [[1, 0], [2, 1]] = WT⁻¹W⁻¹, the parabolic generator of the cusp 0, whose cocycle is ψ_T
+ itself; and p = N₀ + 1 with N₀ = 2 is the seed's q = p + 1 (3 = 2 + 1)
+
+[PR.A60.2] proof of the divisor decomposition of the cocycle and the period formula · SKELETON A60 · copied verbatim from the branch record of 2026-12-25, VAULT V120 part 1 (NF.B37; NF.n there = NF.Bn)
+ method: the level-1 cocycle of E₄ (S22) is carried to level N₀ by the divisor decomposition: for f = Σ_{d|N₀} χ_d d²E₄(dτ) (χ_d the
+ product of the Atkin–Lehner signs over the primes of d) the Eichler integral is Σ_d χ_d 𝔈₁|M_d, and for A in Γ₀(N₀) or in an
+ Atkin–Lehner coset M_dA = B_d·M_{σ(d)} with B_d ∈ SL₂(Z), so ψ_f(A) = Σ_d χ_d ψ₁(B_d)|M_{σ(d)} exactly; no presentation of the level-N₀
+ group and no separation from cusp-form classes is needed (at levels 6 and 7 the weight-4 cusp forms 6.4.a.a and 7.4.a.a are invariant
+ under the whole Atkin–Lehner group); rebasing at an elliptic point e solves R|U − ε_U·R = ψ_f(U) for its stabilizer U, unique up to the
+ CM direction
+ period formula: Φ|W_{N₀p} − ε_F·Φ = ε_g·ψ_e(A₁)|T⁻ᵃM_p − s·ψ_e(A₂)|g⁻¹ with A₁ = g⁻¹WTᵃ, A₂ = T⁻ᵃWg, F = f − s·p²f(pτ), ε_F = −s·ε_W;
+ this is NF.31 when e is the fixed point of W; elsewhere ψ_e(W) ≠ 0 enters (at ρ: 1 − τ²; at (1 + i)/2: −5/2 + 8τ + 5τ²; at
+ (7 + √−7)/14: −54/7 + 38τ + 54τ²)
+
+[PR.A60.3] proof of the W_p period from the level-N₀ cocycle (μ) · SKELETON A60 · copied verbatim from the branch record of 2026-12-25, VAULT V120 part 1 (NF.B31 addendum; NF.n there = NF.Bn)
+ at level N₀p the Atkin–Lehner W_p satisfies M_pW_p = pγ_p and W_pM_p⁻¹ = pδ_p with γ_p, δ_p ∈ Γ₀(N₀), so the W_p period of the
+ Eichler integral of F based at t′ = g(e) is built from the level-N₀ cocycle alone:
+   Φ|W_p + Φ = ψ(g⁻¹) − ψ(T⁻ᵃγ_p) + [ψ(g⁻¹δ_p) − ψ(T⁻ᵃ)]|M_p
+ at the hub (W₃ = [[3, 1], [−12, −3]]) this gives (95/3)(12τ² + 6τ + 1) exactly, for every β: the μ of NF.10 and NF.18 by a third route;
+ in the family p = 2a² + 1 (trace-zero W_p = [[p, 1], [−p(p + 1), −p]]) the period lies on the fixed-point form p(p + 1)τ² + 2pτ + 1 of
+ W_p with coefficient μ = (a₀/p)·a(2a⁵ + 8a⁴ + 18a³ + 17a² + 10a + 2)/3, which is 95/3 at a = 1 and 475 = 95²/19 at a = 3; the reading
+ "19 = 2·3² + 1" of the hub's 19/3 does not survive the family (DD.8): μ = (19/3)a₀ is the value at a = 1 of a polynomial without a
+
+━━ END OF PROOFS ━━
