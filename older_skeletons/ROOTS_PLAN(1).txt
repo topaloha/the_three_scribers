@@ -1,0 +1,51 @@
+ROOTS_PLAN · plans, readings and open doors of the roots run · 1.1 · 2026-12-26
+what this file is: the readings of the root text (root as half-step, as fold, as fork; sign tapes; key and knock; the reported proofs),
+what was chosen to test and why, and the doors left open; tests and verdicts: ROOTS_TESTS.txt; runnable entries: ROOTS_SCRIPTS.py; a result
+leaves this folder for the main files only through the gate of §3
+
+━━ §1 · THE READINGS, AS TESTABLE STATEMENTS ━━
+ the text, reduced to claims a computation can meet:
+ (a) the root is a half-step and a fold: x ↦ x² identifies ±x, and the root must choose a side; "who chooses the side" is the physics
+ (b) arithmetic image: √−d as a new letter; Galois swaps the twins; in O the roots of −1 form S⁶ under G₂, and the lattice breaks this to a
+     finite count → R1
+ (c) the sign tape (−d/p): a finite key mod d, not a coin; the long initial run of "no" at 163 is forced by x² + xy + 41y² → R2
+ (d) key and knock: what rests on a finite key can be proved or killed; what rests on the order of primes is noise held by L-zeros → R3, §2 K
+ (e) π as the infinite place; Chowla–Selberg and L(1, χ) = 2πh/(w√|D|) as the balance of circle, root and class number → R4
+ (f) the reported proofs (RH, abc, BSD) and the advice to relabel conditional results → R0
+ (g) the fold inside the framework: even/odd Fricke signs, real/complex classes → R5
+ (h) readings that are not tests: the Banks press (two-sided bound, main term cancels, the remainder read as the content); the spectral
+     "organ" absent from the proof; the obstruction to a loop around 0 as the source of names ("cut, not floor")
+
+━━ §2 · OPEN DOORS (from the text and from the outputs; each with its kill) ━━
+ F1 one mechanism for the 2-and-1 counts [from R5] · DEAD as stated (ROOTS_TESTS R9: at a complex W₁₄ point the counts are 2 and 4,
+    not 4 and 5); replaced by the proved count PR.A57.13 (the ε-eigenspace of W on V₂ stays free; equations real at real q, complex at
+    complex q) and by the two Eisenstein identities of the level-1 CM count (R6, R7) · door F1′ (two holomorphic folds at one point)
+    CLOSED, empty: the stabilizer of a point of H in PGL₂(R) is a circle group with exactly one element of order 2, and Γ₀(N) has no
+    elliptic element at levels 6 and 14, so two distinct Atkin–Lehner involutions never fix the same point; a point carries at most one
+    holomorphic fold and one antiholomorphic one (the reflection), and i/√14 carries both: real data and the W₁₄ equations (1 and 2 free)
+ F2 the twin's side as a key at higher h [from R3] · claim: for a CM curve over Q of class number 1 the sign of a_p is (2/d)(|a_p|/d); for
+    CM by orders of class number h > 1 (curves over the class field) the side is chosen by a ring class character, a key of length the
+    conductor · test: a_𝔭 of a CM curve over Q(j) at h = 2, 3 against the Hecke character · kill: any split prime off the law
+ F3 the octonion ladder at s = −2 [from R1] · claim: the counts of imaginary elements of norm d run C: squares, H: L(0, χ), O: L(−2, χ)
+    (ranks 1, 3, 7; weights 1/2, 3/2, 7/2); the sedenions are no algebra with a norm, so the ladder stops at 7 · the constants 252 and
+    33 − 4χ(2) read off as Siegel's local densities (2-adic factor) · door: the 2-adic density of E7 written exactly · kill: none (a proof
+    obligation, not a claim)
+ K  the key/knock filter applied to the framework's numeric matches [from (d)] · rule: a match counts as key when an exact identity at a
+    finite modulus or level stands behind it (PROVED or COMPUTED exact); as knock when it rests on a measured constant or on a finite number
+    of digits with no identity named · first application, read off the shelf labels: the CM data, the Fricke values, the static point and
+    the count laws are key; the flavour numbers and the δ fork (SK:A58) are knock until a measurement decides · no new run needed
+ S  the Stepanov-type toy [optional in the brief] · one CM curve, derivatives at 0, divisibility by inert primes, the factor 2 missing in
+    the one-variable model (confirmed in outline by Banks §2.3) · not built: the toy needs the exact normalization of the theta lift in
+    Banks §2, read only through a summary · door: the full text of arXiv:2612.09198 §2.3
+
+━━ §3 · MIGRATION GATE AND WHAT MOVED ━━
+ gate: a result moves to the main files only if it closes a seam, kills a claim, or is net-positive in length; classical facts reproduced
+ here (Rabinowitsch, Chowla–Selberg, Gauss r₃, CM equidistribution) stay here
+ moved on 2026-12-26 (σ2.10a): the 2-and-1 count as PR.A57.13 (bounds PROVED, equality COMPUTED; R6–R9)
+ moved on 2026-12-26 (σ2.9z): R5 (the X5 count is a law at three discriminants of class number 3; it closes the seam "is X5 one
+ discriminant or a law") and R0 (no conditional statement changes label; it kills a tempting relabelling)
+ stayed: R1 (no main claim on octonion counts), R2, R3, R4 (classical or convention-level), the doors F1 to F3, K, S
+ parked in theory/PLAN.txt, not run (own tests, not from the text): P58 (h = 5 at −47), P59 (−23 at a greater height), P60 (certifying
+ the GRH-labelled class groups); P10 unchanged
+
+━━ END ━━
