@@ -1,0 +1,346 @@
+#!/usr/bin/env python3
+"""ROOTS_SCRIPTS · runnable entries for the roots tests (ROOTS_TESTS.txt R1 to R12).
+Run: python3 ROOTS_SCRIPTS.py <name>|all|index        names: octonion, quaternion, tapes, cm_traces, chowla_selberg, fold, fold_count, fold_weight
+Needs: PARI/GP 2.15+ (apt pari-gp pari-elldata pari-galdata), pip cypari2 (fold also needs gp on PATH).
+Times: octonion 5 s, quaternion 2 s, tapes 5 s, cm_traces 2 s, chowla_selberg 2 s, fold about 20 to 60 min per discriminant (1400 digits).
+New test = new entry in ENTRIES, never a new file."""
+import sys, math, subprocess
+from fractions import Fraction as F
+
+def _pari():
+    import cypari2
+    p = cypari2.Pari(); p.allocatemem(2 * 10**9)
+    return p
+
+HEEG = [1, 2, 3, 7, 11, 19, 43, 67, 163]
+
+def fund(d):
+    """fundamental discriminant of Q(sqrt(-d)), d squarefree"""
+    return -d if d % 4 == 3 else -4 * d
+
+# ---------------------------------------------------------------- R1
+def e7_counts(M):
+    """theta coefficients of E7 = {x in E8 : x1 = x2} (E8 = D8 u D8 + 1/2): count of vectors of even-form norm 2n, n <= M.
+    The pure imaginary elements of the Coxeter integral octonions, with N the octonion norm, are this E7 with N = (even form)/2."""
+    N4 = 8 * M
+    R = math.isqrt(N4) + 2
+    def dp(vals):
+        cur = {0: {0: 1}}
+        for _ in range(6):
+            nxt = {}
+            for n, dct in cur.items():
+                for v, p in vals:
+                    m = n + v
+                    if m > N4: continue
+                    e = nxt.setdefault(m, {})
+                    for par, c in dct.items():
+                        q = (par + p) % 4; e[q] = e.get(q, 0) + c
+            cur = nxt
+        return cur
+    Ci = dp([(4 * y * y, (2 * y) % 4) for y in range(-R, R + 1) if 4 * y * y <= N4])
+    Ch = dp([((2 * m + 1)**2, (2 * m + 1) % 4) for m in range(-R, R) if (2 * m + 1)**2 <= N4])
+    cnt = [0] * (M + 1)
+    for a in range(-R, R + 1):
+        A = 8 * a * a
+        for n, d in Ci.items():
+            t = A + n
+            if t % 8 == 0 and t // 8 <= M: cnt[t // 8] += d.get(0, 0) + d.get(2, 0)
+    for k in range(-R, R):
+        A = 2 * (2 * k + 1)**2
+        for n, d in Ch.items():
+            t = A + n
+            if t % 8 == 0 and t // 8 <= M:
+                for par, c in d.items():
+                    if (2 * (2 * k + 1) + par) % 4 == 0: cnt[t // 8] += c
+    return cnt
+
+def Lm2(pari, D):
+    """L(-2, chi_D) = -B_{3,chi}/3, exact"""
+    m = abs(D); s = F(0)
+    for a in range(1, m + 1):
+        c = int(pari.kronecker(D, a))
+        if c:
+            x = F(a, m); s += c * (x**3 - F(3, 2) * x**2 + F(1, 2) * x)
+    return -F(m * m) * s / 3
+
+def octonion():
+    """R1: #{x in Coxeter integral octonions : Re x = 0, x^2 = -d} against L(-2, chi_D) and h(D), squarefree d <= 200"""
+    pari = _pari(); M = 200
+    c = e7_counts(M)
+    ok = c[:5] == [1, 126, 756, 2072, 4158]
+    print('E7 theta (1, 126, 756, 2072, 4158 expected):', c[:5], 'PASS' if ok else 'FAIL')
+    print(' d   count        h   L(-2,chi_D)   count/L(-2,chi_D)')
+    from collections import defaultdict
+    ratios = defaultdict(set); hs = defaultdict(set)
+    for d in range(1, M + 1):
+        if not int(pari.issquarefree(d)): continue
+        D = fund(d); L = Lm2(pari, D); h = int(pari.qfbclassno(D))
+        r = F(c[d]) / L
+        ratios[d % 8].add(r); hs[d % 8].add(h)
+        if d in HEEG: print(f'{d:4d} {c[d]:10d} {h:4d}   {str(L):>10s}   {r}')
+    good = True
+    for k in sorted(ratios):
+        print(f' d = {k} mod 8: ratios {sorted(ratios[k])} over class numbers {sorted(hs[k])}')
+        good &= len(ratios[k]) == 1
+    law = {1: -252, 2: -252, 5: -252, 6: -252, 3: -252 * 37, 7: -252 * 29}
+    good &= all(ratios[k] == {law[k]} for k in ratios)
+    print('PASS' if good and ok else 'FAIL', ' count = -252 L(-2,chi_D) (d = 1, 2 mod 4), -252(33 - 4 chi_D(2)) L(-2,chi_D) (d = 3 mod 4); no class number enters')
+    return good and ok
+
+def quaternion():
+    """R1 control (quaternion floor): pure imaginary Hurwitz quaternions of norm d = r3(d) = 12h(-4d) | 24h(-d) | 0 (Gauss)"""
+    pari = _pari(); bad = []
+    def r3(n):
+        c = 0; m = math.isqrt(n)
+        for a in range(-m, m + 1):
+            for b in range(-m, m + 1):
+                r = n - a * a - b * b
+                if r < 0: continue
+                s = math.isqrt(r)
+                if s * s == r: c += 1 if s == 0 else 2
+        return c
+    for d in range(5, 400):
+        if not int(pari.issquarefree(d)): continue
+        h = int(pari.qfbclassno(fund(d))); hm4 = int(pari.qfbclassno(-4 * d))
+        pred = 12 * hm4 if d % 4 in (1, 2) else (24 * h if d % 8 == 3 else 0)
+        if r3(d) != pred: bad.append((d, r3(d), pred))
+    print('PASS' if not bad else 'FAIL', ' r3(d) = 12h(-4d), 24h(-d), 0 for squarefree 5 <= d < 400; failures', bad)
+    return not bad
+
+# ---------------------------------------------------------------- R2
+def tapes():
+    """R2: sign tapes (D/p) of the nine Heegner fields; Rabinowitsch scan; first split prime over sqrt|D|"""
+    pari = _pari(); ok = True
+    print(' d   first split prime   (d+1)/4   tape before it (- inert, 0 ramified)')
+    for d in HEEG:
+        D = fund(d); run = []; p1 = None
+        for p in pari.primes(200):
+            p = int(p); k = int(pari.kronecker(D, p))
+            if k == 1: p1 = p; break
+            run.append('0' if k == 0 else '-')
+        print(f'{d:4d} {p1:8d} {(d + 1) / 4:12.2f}   {"".join(run)}')
+        if d % 8 == 3 and d > 3: ok &= p1 == (d + 1) // 4
+    viol = 0; tot = 0; h1 = []
+    for q in range(2, 25001):
+        d = 4 * q - 1
+        if not int(pari.issquarefree(d)): continue
+        tot += 1; h = int(pari.qfbclassno(-d))
+        nosplit = all(int(pari.kronecker(-d, p)) != 1 for p in pari.primes(int(pari.primepi(q - 1)))) if q > 2 else True
+        viol += (h == 1) != nosplit
+        if h == 1: h1.append(d)
+    print(f'Rabinowitsch scan, d = 4q - 1 <= 10^5 squarefree: {tot} fields, {viol} violations, h = 1 at {h1}')
+    mx = (0, None)
+    for d in range(5, 20000):
+        if not int(pari.issquarefree(d)): continue
+        D = fund(d); h = int(pari.qfbclassno(D)); p = 2
+        while int(pari.kronecker(D, p)) != 1: p = int(pari.nextprime(p + 1))
+        if h > 1 and p / abs(D)**0.5 > mx[0]: mx = (p / abs(D)**0.5, (D, h, p))
+    print(f'max first split prime / sqrt|D| over h > 1, |D| < 8e4: {mx[0]:.4f} at (D, h, p) = {mx[1]}; at h = 1: 163 {41 / 163**0.5:.4f}, 67 {17 / 67**0.5:.4f}, 43 {11 / 43**0.5:.4f}')
+    ok &= viol == 0 and h1 == [7, 11, 19, 43, 67, 163]
+    print('PASS' if ok else 'FAIL'); return ok
+
+# ---------------------------------------------------------------- R3
+def cm_traces(P=100000):
+    """R3: CM curves (minimal twist) for d = 7, 11, 19, 43, 67, 163: a_p = 0 at inert p, |a_p| <= 2 sqrt p, split angles uniform
+    (not Sato-Tate), and the sign of a_p at split p fixed by the Legendre symbol (|a_p| / d)"""
+    pari = _pari(); ok = True
+    J = {7: '-3375', 11: '-32768', 19: '-884736', 43: '-960^3', 67: '-5280^3', 163: '-640320^3'}
+    for d, j in J.items():
+        E = pari(f'my(E0=ellinit(ellfromj({j})));ellinit(ellminimalmodel(ellinit(elltwist(E0,ellminimaltwist(E0)))))')
+        N = int(pari.ellglobalred(E)[0])
+        zero = bound = True; ang = []; sg = {}
+        for p in pari.primes(int(pari.primepi(P))):
+            p = int(p)
+            if N % p == 0: continue
+            a = int(pari.ellap(E, p)); k = int(pari.kronecker(-d, p))
+            bound &= abs(a) <= 2 * math.sqrt(p)
+            if k == -1: zero &= a == 0
+            if k == 1:
+                ang.append(math.acos(a / (2 * math.sqrt(p))) / math.pi)
+                key = (1 if a > 0 else -1) * int(pari.kronecker(abs(a), d))
+                sg[key] = sg.get(key, 0) + 1
+        ang.sort(); n = len(ang)
+        ku = max(max(abs((i + 1) / n - x), abs(i / n - x)) for i, x in enumerate(ang))
+        st = lambda t: t - math.sin(2 * math.pi * t) / (2 * math.pi)
+        ks = max(max(abs((i + 1) / n - st(x)), abs(i / n - st(x))) for i, x in enumerate(ang))
+        eps = list(sg)[0] if len(sg) == 1 else None
+        print(f'd = {d:3d} N = {N:6d} split {n}: zero at inert {zero}, Hasse {bound}, KS uniform {ku:.4f}, KS Sato-Tate {ks:.4f} '
+              f'(5% line {1.36 / math.sqrt(n):.4f}); sign(a_p)(|a_p|/d) = {sg}  epsilon = {eps}, (2/d) = {int(pari.kronecker(2, d))}')
+        ok &= zero and bound and ku < 1.36 / math.sqrt(n) and ks > 1.36 / math.sqrt(n) and eps is not None
+    print('PASS' if ok else 'FAIL'); return ok
+
+# ---------------------------------------------------------------- R4
+def chowla_selberg():
+    """R4: Chowla-Selberg at the nine Heegner points (300 digits); L(1,chi) = 2 pi h/(w sqrt|D|); e^{pi sqrt d} near integers"""
+    pari = _pari(); pari.set_real_precision(300); ok = True
+    print(' d    D  w  log10|CS residual|  text pi h/sqrt d over L(1,chi)  |e^{pi sqrt d} - nearest integer|')
+    for d in HEEG:
+        D = fund(d); m = abs(D); w = {3: 6, 4: 4}.get(m, 2)
+        tau = pari(f'(-({D}%2)+sqrt({D}))/2')
+        res = pari(f'abs(log(imag({tau})*abs(eta({tau},1))^4/(prod(a=1,{m}-1,gamma(a/{m})^({w}*kronecker({D},a)/2))/(4*Pi*sqrt({m})))))')
+        L1 = pari(f'lfun(lfuncreate({D}),1)')
+        dl = float(pari(f'abs({L1}-2*Pi/({w}*sqrt({m})))'))
+        lg = float(pari(f'if({res}==0,-300,log({res})/log(10))'))
+        print(f'{d:4d} {D:5d} {w}  {lg:8.1f}            {float(pari(f"Pi/sqrt({d})/{L1}")):5.2f}            {float(pari(f"abs(exp(Pi*sqrt({d}))-round(exp(Pi*sqrt({d}))))")):.3e}')
+        ok &= lg < -290 and dl < 1e-280
+    print('640320^3 + 744 - e^{pi sqrt 163} =', pari('640320^3+744-exp(Pi*sqrt(163))').sage() if False else float(pari('640320^3+744-exp(Pi*sqrt(163))')))
+    print('PASS' if ok else 'FAIL'); return ok
+
+# ---------------------------------------------------------------- R5
+FOLD_GP = r"""default(realprecision,1400);
+SzC(z)={my(q=exp(2*Pi*I*z),N=floor(1405*log(10)/(2*Pi*imag(z)))+20,s=[0.,0.,0.],a,qn=1.);for(n=1,N,qn*=q;a=240*sigma(n,3);for(k=1,3,s[k]+=a*qn/n^k));s};
+Ep(z)={my(x=real(z),y=imag(z),N=floor(1405*log(10)/(2*Pi*y))+20,s=0.);for(n=1,N,s+=n^(3/2)*sigma(n,-3)*besselk(3/2,2*Pi*n*y)*cos(2*Pi*n*x));2*zeta(4)*y^2+Pi*zeta(3)/y+8*Pi^2*sqrt(y)*s};
+rels(v)={my(n=#v,C=10^1380,B=matrix(n+1,n,i,j,if(i<=n,i==j,round(C*real(v[j])))),R=qflll(B),out=0);B=B*R;for(j=1,n,my(c=vector(n,i,B[i,j]));if(vecmax(abs(c))<10^12&&abs(c*v~)<10^-1330,out++));out};
+dim(v,F)={my(w=concat(vector(#F,i,F[i]*v)));(#w-rels(w))/#F};
+z3=zeta(3)/Pi^3;
+Lz(D)={my(gc=gcharinit(bnfinit(y^2-D,1),1),B0=gcharalgebraic(gc,[[2,0]])[1],cy=gc.cyc,L=List());forvec(v=vector(#cy-2,i,[0,cy[i]-1]),my(c=B0);for(i=1,#v,c[i]+=v[i]);my(x=lfun(lfuncreate([gc,c]),3)/Pi^4);listput(L,real(x));if(abs(imag(x))>1e-800,listput(L,imag(x))));Vec(L)};
+data(t)={my(s=SzC(t),o=List());for(k=1,3,listput(o,real(s[k])/Pi^k);if(abs(imag(s[k]))>1e-800,listput(o,imag(s[k])/Pi^k)));Vec(o)};
+fr(named,dat,F)=dim(concat(named,dat),F)-dim(named,F);
+LD=Lz(%(D)d);tA=(-1+sqrt(%(D)d))/2;tB=(-1+sqrt(%(D)d))/%(a2)d;ND=concat([1,z3,Ep(tA)/Pi^4,Ep(tB)/Pi^4],LD);
+al=polrootsreal(%(cub)s)[1];F6=[1,al,al^2,sqrt(%(d)d),sqrt(%(d)d)*al,sqrt(%(d)d)*al^2];
+a=fr(ND,data(tA),F6);b=fr(ND,data(tB),F6);j=fr(ND,concat(data(tA),data(tB)),F6);
+print("RESULT ",[a,b,j]);
+quit
+"""
+FOLD_CASES = {23: ('x^3-x-1', 2), 31: ('x^3+x+1', 2), 59: ('x^3+2*x+1', 3)}  # d: (Hilbert class polynomial field, leading coeff a of [a,1,c])
+
+def fold(which=(31, 59)):
+    """R5: free numbers of the E4 data S_1..S_3 at the real class [1,1,c] and at a complex class [a,1,c'] of Q(sqrt(-d)), h = 3,
+    beyond the named span (1, zeta(3)/pi^3, Epstein values, type-z^2 Hecke L-values), coefficients in Q(sqrt d, alpha)
+    (the CHECKS fricke_free_values:pairs computation of VAULT V134, made a function of d; d = 23 reproduces V134)"""
+    ok = True
+    for d in which:
+        cub, a = FOLD_CASES[d]
+        gp = FOLD_GP % {'D': -d, 'd': d, 'a2': 2 * a, 'cub': cub}
+        out = subprocess.run(['gp', '-q', '--default', 'parisizemax=16000000000'], input=gp, capture_output=True, text=True).stdout
+        res = [l for l in out.splitlines() if l.startswith('RESULT')]
+        print(f'D = -{d}: free numbers at the real class, the complex class, jointly =', res[0][7:] if res else 'no output')
+        ok &= bool(res)
+    return ok
+
+
+# ---------------------------------------------------------------- R6 to R9
+FOLD_COUNT_GP = r"""default(realprecision,800);
+Sz(z)={my(q=exp(2*Pi*I*z),N=floor(805*log(10)/(2*Pi*imag(z)))+20,s=[0.,0.,0.],a,qn=1.);for(n=1,N,qn*=q;a=240*sigma(n,3);for(k=1,3,s[k]+=a*qn/n^k));s};
+Ep(z)={my(s=Sz(z),y=imag(z));2*zeta(4)*y^2+Pi*zeta(3)/y+Pi^2/60*real(s[2])+Pi/(120*y)*real(s[3])};
+Pf(z)={my(s=Sz(z),y=imag(z));2*zeta(4)-Pi*zeta(3)/(2*y^3)-Pi^3/(60*y)*s[1]-Pi^2/(120*y^2)*s[2]-Pi/(240*y^3)*real(s[3])};
+rels(v)={my(n=#v,C=10^760,B=matrix(n+1,n,i,j,if(i<=n,i==j,round(C*v[j]))),R=qflll(B),out=0);B=B*R;for(j=1,n,my(c=vector(n,i,B[i,j]));if(vecmax(abs(c))<10^12&&abs(c*v~)<10^-700,out++));out};
+dimF(v,F)={my(w=concat(vector(#F,i,F[i]*v)));(#w-rels(w))/#F};
+fr(named,dat,F)=dimF(concat(named,dat),F)-dimF(named,F);
+re_im(L)={my(o=List());for(i=1,#L,listput(o,real(L[i]));if(abs(imag(L[i]))>10^-700,listput(o,imag(L[i]))));Vec(o)};
+data(z)={my(s=Sz(z));re_im(vector(3,k,s[k]/Pi^k))};
+z3=zeta(3)/Pi^3; ok=1;
+chk(name,got,want)={print(if(got==want,"PASS","FAIL")," ",name," = ",got," (expected ",want,")");if(got!=want,ok=0)};
+t=0.3+1.1*I; w=Pf(-1/t)-t^2*abs(t)^2*Pf(t); print(if(abs(w)<10^-780,"PASS","FAIL")," R6 weight of P: |P(-1/t) - t^2|t|^2 P(t)| = ",abs(w)*1.);
+tA=(-1+sqrt(-23))/2; tB=(-1+sqrt(-23))/4; F=[1,sqrt(23)];
+chk("R7 [1,1,6] free over {1,z3,Ep}",fr([1,z3,Ep(tA)/Pi^4],data(tA),F),2);
+chk("R7 [1,1,6] free over {1,z3,Ep,P}",fr(concat([1,z3,Ep(tA)/Pi^4],re_im([Pf(tA)/Pi^4])),data(tA),F),1);
+chk("R7 [2,1,3] free over {1,z3,Ep}",fr([1,z3,Ep(tB)/Pi^4],data(tB),F),5);
+chk("R7 [2,1,3] free over {1,z3,Ep,P}",fr(concat([1,z3,Ep(tB)/Pi^4],re_im([Pf(tB)/Pi^4])),data(tB),F),3);
+N=14; t0=(28+sqrt(-56))/84; W=[14,-5;42,-14]; F=[1,sqrt(14)]; te=I/sqrt(14);
+print(if(abs((W[1,1]*t0+W[1,2])/(W[2,1]*t0+W[2,2])-t0)<10^-780&&matdet(W)==14,"PASS","FAIL")," tau0 = 1/3 + i sqrt14/42 is fixed by W = [14,-5;42,-14] (det 14), level-1 class ",qfbred(Qfb(42,-28,5)));
+fdata(t,e)={my(s1=Sz(t),s2=Sz(N*t));re_im(vector(3,k,(s1[k]+e*N^(2-k)*s2[k])/Pi^k))};
+nmd(t)=concat([1,z3],concat([Ep(t)/Pi^4,Ep(N*t)/Pi^4],re_im([Pf(t)/Pi^4,Pf(N*t)/Pi^4])));
+chk("R9 real point i/sqrt14, even, free over {1,z3}",fr([1,z3],fdata(te,1),F),1);
+chk("R9 real point i/sqrt14, odd, free over {1,z3}",fr([1,z3],fdata(te,-1),F),2);
+chk("R9 complex point tau0, even, free over {1,z3}",fr([1,z3],fdata(t0,1),F),2);
+chk("R9 complex point tau0, odd, free over {1,z3}",fr([1,z3],fdata(t0,-1),F),4);
+chk("R9 level 1 at tau0, no fold, free over {1,z3}",fr([1,z3],data(t0),F),6);
+chk("R9+ real point, even, free over {1,z3,Ep,P}",fr(nmd(te),fdata(te,1),F),0);
+chk("R9+ real point, odd, free over {1,z3,Ep,P}",fr(nmd(te),fdata(te,-1),F),1);
+chk("R9+ complex point, even, free over {1,z3,Ep,P}",fr(nmd(t0),fdata(t0,1),F),1);
+chk("R9+ complex point, odd, free over {1,z3,Ep,P}",fr(nmd(t0),fdata(t0,-1),F),2);
+print(if(ok,"GP PASS","GP FAIL"));
+quit
+"""
+
+def fold_count():
+    """R6-R9: the spectrum of W_N on V_2 (exact), the identity for P, the counts at -23 with P named, the W_14 points (about 3 s)"""
+    import sympy as sp
+    s, N = sp.symbols('s N', positive=True)
+    M = sp.zeros(3, 3)
+    for j, b in enumerate([sp.Integer(1), s, s**2]):
+        img = sp.expand(N * s**2 * b.subs(s, -1 / (N * s)))
+        for i in range(3): M[i, j] = img.coeff(s, i)
+    r = [(sp.eye(3) - e * M).rank() for e in (1, -1)]
+    ok = (M * M == sp.eye(3)) and r == [2, 1]
+    print('PASS' if ok else 'FAIL', ' R8 W_N on V_2:', M.tolist(), sp.factor(M.charpoly().as_expr()), ' equations even, odd:', r)
+    out = subprocess.run(['gp', '-q', '--default', 'parisizemax=8000000000'], input=FOLD_COUNT_GP, capture_output=True, text=True).stdout
+    for line in out.splitlines():
+        if line.startswith(('PASS', 'FAIL', 'GP ')): print(line, flush=True)
+    return ok and 'GP PASS' in out
+
+
+# ---------------------------------------------------------------- R10 to R12
+FOLD_WEIGHT_GP = r"""default(realprecision,800);
+rels(v)={my(n=#v,C=10^760,B=matrix(n+1,n,i,j,if(i<=n,i==j,round(C*v[j]))),R=qflll(B),out=0);B=B*R;for(j=1,n,my(c=vector(n,i,B[i,j]));if(vecmax(abs(c))<10^12&&abs(c*v~)<10^-700,out++));out};
+dimF(v,F)={my(w=concat(vector(#F,i,F[i]*v)));(#w-rels(w))/#F};
+fr(named,dat,F)=dimF(concat(named,dat),F)-dimF(named,F);
+re_im(L)={my(o=List());for(i=1,#L,listput(o,real(L[i]));if(abs(imag(L[i]))>10^-700,listput(o,imag(L[i]))));Vec(o)};
+\\ S_j for coefficient vector a (a[n] = a_n), j = 1..J
+Sc(a,z,J)={my(q=exp(2*Pi*I*z),Nt=min(#a,floor(805*log(10)/(2*Pi*imag(z)))+20),s=vector(J),qn=1.);for(n=1,Nt,qn*=q;for(j=1,J,s[j]+=a[n]*qn/n^j));s};
+N=14; t0=(28+sqrt(-56))/84; te=I/sqrt(14); F=[1,sqrt(14)]; ok=1;
+chk(name,got,want)={print(if(got==want,"PASS","FAIL")," ",name," = ",got," (expected ",want,")");if(got!=want,ok=0)};
+MX=3600;
+{
+for(k=3,4,my(a=vector(MX,n,sigma(n,2*k-1)),J=2*k-1,nm=[1,zeta(2*k-1)/Pi^(2*k-1)],pred=if(k==3,[3,2,6,4],[3,4,6,8]));
+  for(pt=1,2,my(t=[te,t0][pt]);for(i=1,2,my(e=[1,-1][i],s1=Sc(a,t,J),s2=Sc(a,N*t,J),d=re_im(vector(J,j,(s1[j]+e*N^(k-j)*s2[j])/Pi^j)));
+    chk(Str("R10 E",2*k," ",["i/sqrt14","tau0"][pt]," eps ",e," free"),fr(nm,d,F),pred[2*(pt-1)+i]))));
+for(w2=2,3,my(k=w2,mf=mfinit([N,2*k],0),B=mfeigenbasis(mf),J=2*k-1);for(b=1,#B,my(g=B[b]);if(poldegree(mfparams(g)[4])>1,print("skip non-rational form ",b);next);my(a=mfcoefs(g,MX)[2..MX+1],wF=mfatkineigenvalues(mfinit(g,0),N)[1][1],ex=if(k==2,if(wF==1,[1,1],[2,2]),if(wF==1,[3,3],[2,2])),L=lfunmf(mf,g),nm=vector(J,j,real(lfun(L,j))/Pi^j),ge=mfeval(mf,g,te));print("   weight ",2*k," form ",b," Fricke ",wF," |g(i/sqrt14)| = ",abs(ge)*1.," (w(-1)^k = ",wF*(-1)^k,")");if((abs(ge)<10^-700)!=(wF*(-1)^k==-1),ok=0;print("FAIL Fricke sign at the fixed point"));for(pt=1,2,my(t=[te,t0][pt],s=Sc(a,t,J),d=re_im(vector(J,j,s[j]/Pi^j)));chk(Str("R11' weight ",2*k," form ",b," Fricke ",wF," ",["i/sqrt14","tau0"][pt]," free over L(g,j)/pi^j"),fr(nm,d,F),ex[pt]))));
+}
+print(if(ok,"GP PASS","GP FAIL"));
+quit
+"""
+FOLD_REFL_GP = r"""default(realprecision,800);
+rels(v)={my(n=#v,C=10^760,B=matrix(n+1,n,i,j,if(i<=n,i==j,round(C*v[j]))),R=qflll(B),out=0);B=B*R;for(j=1,n,my(c=vector(n,i,B[i,j]));if(vecmax(abs(c))<10^12&&abs(c*v~)<10^-700,out++));out};
+dimF(v,F)={my(w=concat(vector(#F,i,F[i]*v)));(#w-rels(w))/#F};
+fr(named,dat,F)=dimF(concat(named,dat),F)-dimF(named,F);
+re_im(L)={my(o=List());for(i=1,#L,listput(o,real(L[i]));if(abs(imag(L[i]))>10^-700,listput(o,imag(L[i]))));Vec(o)};
+Sz(z)={my(q=exp(2*Pi*I*z),Nt=floor(805*log(10)/(2*Pi*imag(z)))+20,s=[0.,0.,0.],a,qn=1.);for(n=1,Nt,qn*=q;a=240*sigma(n,3);for(k=1,3,s[k]+=a*qn/n^k));s};
+E4(z)={my(q=exp(2*Pi*I*z),Nt=floor(805*log(10)/(2*Pi*imag(z)))+20,s=1.,qn=1.);for(n=1,Nt,qn*=q;s+=240*sigma(n,3)*qn);s};
+fab(z,a,b)=E4(z)+a*4*E4(2*z)+b*49*E4(7*z)+a*b*196*E4(14*z);
+dat(z,a,b)={my(c=[[1,1],[2,a],[7,b],[14,a*b]],o=vector(3));for(i=1,4,my(d=c[i][1],e=c[i][2],s=Sz(d*z));for(k=1,3,o[k]+=e*d^(2-k)*s[k]));re_im(vector(3,k,o[k]/Pi^k))};
+N=14; t0=(28+sqrt(-56))/84; te=I/sqrt(14); F=[1,sqrt(14)]; z3=zeta(3)/Pi^3; ok=1;
+chk(name,got,want)={print(if(got==want,"PASS","FAIL")," ",name," = ",got," (expected ",want,")");if(got!=want,ok=0)};
+{
+my(t=0.21+0.37*I,W2=[2,1;14,8]);
+forvec(v=[[0,1],[0,1]],my(a=(-1)^v[1],b=(-1)^v[2],lhs=fab((W2[1,1]*t+W2[1,2])/(W2[2,1]*t+W2[2,2]),a,b)*2^2*(W2[2,1]*t+W2[2,2])^(-4));
+  print(if(abs(lhs-a*fab(t,a,b))<10^-700,"PASS","FAIL")," W2 sign check (a,b) = ",[a,b]);
+  for(pt=1,2,my(z=[te,t0][pt]);chk(Str("R12 ",["i/sqrt14","tau0"][pt]," (a,b) = ",[a,b]," free over {1,z3}"),fr([1,z3],dat(z,a,b),F),if(a*b==1,1,2))));
+}
+print(if(ok,"GP PASS","GP FAIL"));
+quit
+"""
+
+def fold_weight():
+    """R10-R12: the spectrum on V_{2k-2} (k = 2 to 8), E6 and E8 at the W14 points, the newforms of 14.4.a and 14.6.a, sigma o W2 (about 5 s)"""
+    import sympy as sp
+    s = sp.symbols('s'); N = sp.Integer(14); good = True
+    for k in range(2, 9):
+        n = 2 * k - 2; M = sp.zeros(n + 1, n + 1)
+        for j in range(n + 1):
+            img = sp.expand(N**(k - 1) * s**n * (-1 / (N * s))**j)
+            for i in range(n + 1): M[i, j] = img.coeff(s, i)
+        r = [(sp.eye(n + 1) - e * M).rank() for e in (1, -1)]
+        want = [2 * k - 1 - (k if (-1)**(k - 1) == 1 else k - 1), 2 * k - 1 - (k if (-1)**(k - 1) == -1 else k - 1)]
+        good &= r == want
+        print('PASS' if r == want else 'FAIL', f' R10 weight {2*k}: equations on the even and odd sign {r}')
+    for src in (FOLD_WEIGHT_GP, FOLD_REFL_GP):
+        out = subprocess.run(['gp', '-q', '--default', 'parisizemax=8000000000'], input=src, capture_output=True, text=True).stdout
+        for line in out.splitlines():
+            if line.startswith(('PASS', 'FAIL', 'GP ', '   ')): print(line, flush=True)
+        good &= 'GP PASS' in out
+    return good
+
+ENTRIES = {'octonion': octonion, 'quaternion': quaternion, 'tapes': tapes, 'cm_traces': cm_traces,
+           'chowla_selberg': chowla_selberg, 'fold': fold, 'fold_count': fold_count, 'fold_weight': fold_weight}
+
+if __name__ == '__main__':
+    arg = sys.argv[1] if len(sys.argv) > 1 else 'index'
+    if arg == 'index':
+        for k, f in ENTRIES.items(): print(f'{k:16s}', (f.__doc__ or '').split('\n')[0])
+    elif arg == 'all':
+        r = {k: f() for k, f in ENTRIES.items() if k != 'fold'}
+        print('ALL PASS' if all(r.values()) else 'SOME FAIL', '(fold not in all: about an hour; run it by name)')
+    else:
+        ENTRIES[arg]()

@@ -1,0 +1,175 @@
+ROOTS_TESTS · tests of the root readings (root as half-step, fold, sign tapes, key and knock) · 1.2 · 2026-12-26
+what this file is: the frozen kill conditions, the outputs and the verdicts of the roots tests; the source text is a set of readings
+(quoted material, not a result); runnable entries: ROOTS_SCRIPTS.py <name>; plans, readings and open doors: ROOTS_PLAN.txt
+labels: PROVED · COMPUTED · CITED · OPEN; verdicts HOLDS / DEAD as frozen; kills were stated before each run and are written here with
+the outputs; nothing here is a main-file result until it migrates (ROOTS_PLAN §3)
+
+━━ [R0] THE REPORTED PROOFS THE TEXT RESTS ON (read 2026-12-26 through web search and summarizing fetches; not re-derived) ━━
+claim in the text: RH proved in Lean by Alpöge with Claude (2026-11-20), statement and proof confirmed by the Lean community; abc by OpenAI
+(2026-12-12, checked at MIT) and by Alpöge with Claude (2026-12-14); a rank part of BSD claimed; a Banks write-up of the RH proof
+kill (frozen): any GRH- or abc-conditional statement of the framework may be read as unconditional only if a reported proof covers the
+exact L-functions it uses and its formal statement has been reviewed
+found:
+ RH · L. Alpöge, four-page note and a Lean archive of about 17.4 million lines, 2026-11-20 (Quanta, 2026-11-20, update 11-24); the formal
+   target is GRH for Dirichlet L-functions; readable rewrite grh-lean 2026-11-25; independent kernel checks (Rubinstein; Sutherland,
+   lake comparator --paranoid accepted by the default and paranoid kernels, nanoda, lean4lean, 2026-11-27); expert review of the
+   statement unit pending as of 2026-12-04 (arXiv:2612.08225, Riemann Proof Atlas) · so "the formulation is confirmed" is NOT confirmed:
+   the kernel accepts the proof, the match of the formal statement to the theorem is under review
+ RH write-up · W. D. Banks, arXiv:2612.09198 (expository): covolume of one lattice bounded above (short vectors from the prime-sum
+   remainder, Theorem A; spanning by a second moment at the equality case of Cauchy–Schwarz, Theorem B) and below (Theorem C); primes
+   enter as divisibility of CM theta derivatives by powers of inert primes of Q(√−d); a descendant of Stepanov's method; the exponent 1/2
+   is the reciprocal of the chain length m ≈ √x of theta lifts; in the one-variable toy the bound is too large by a factor 2 (divisibility
+   covers half the size), cured by multi-variable theta functions; several parts heuristic, Proposition 3.2 sketched · the text's account
+   of this write-up is CONFIRMED in outline
+ extensions · B. Liu, arXiv:2612.00545 (submitted 2026-11-29): ERH for Dedekind zeta of totally real and CM fields and related Artin and
+   Hecke L-functions; Lean companion only relative to two Brumer–Stark inputs; nothing on arbitrary number fields or on L-functions of
+   modular forms
+ abc · OpenAI preprint "The abc conjecture", 82 pp., dated 2026-12-11; Lean formalization rechecked by A. Sutherland (MIT) 2026-12-12:
+   about 1189 modules compile with standard axioms, three of four challenge statements pass, one fails two checks; no human review on the
+   public record · the parallel Alpöge route: 41 Lean files of statements with sorry (2026-12-07), proofs not released by 2026-12-13;
+   the text's "passed on December 14" is NOT confirmed by any source read here
+ BSD · OpenAI posted a claimed proof of the rank equality of BSD for elliptic curves over Q on 2026-12-19 (about 23,600 Lean files, six
+   main statements compared to reference versions, not rebuilt by the reporter; no outside check)
+ Navier–Stokes · a claim on a variant (Alpöge and Buckmaster) is reported (Quanta, 2026-11-20)
+verdict against the framework · every GRH use in SKELETON/ENGINE is a class group or unit computation of a field that is neither totally
+real nor CM nor abelian (the cubic algebras L of degree 12 and 24 over M₄ and M₈ at 5538 and 26202, A42 §11; the complex cubic fields
+F = Q(E[2]) of ENGINE Conjecture 12.12.2); the Dirichlet case and the totally real/CM case do not reach them · no abc use exists in the
+framework · the BSD uses (A43 death branch, rank-3 χ-parts) are statements over ring class fields, not the rank equality over Q ⇒ the
+text's move "mark everything conditional on GRH or abc as probably unconditional" is DEAD for this framework: nothing changes label
+
+━━ [R1] ROOTS OF −d AMONG THE INTEGRAL OCTONIONS (text: count purely imaginary x with x² = −d for the Heegner d; class-number traces?) ━━
+setting: Coxeter's integral octonions O with norm N (min 1 on the 240 units); x imaginary ⇒ x² = −N(x); the imaginary part of O is the
+E7 lattice (the orthogonal complement of the root 1 in E8, even form 2N); count r(d) = #{x ∈ O : Re x = 0, N(x) = d}
+kill (frozen): holds (class-number trace) if r(d)/L(−2, χ_D) depends on h(D) inside a residue class of d mod 8; dead if it is constant
+output (ROOTS_SCRIPTS octonion; squarefree d ≤ 200; check θ_E7 = 1 + 126q + 756q² + 2072q³ + 4158q⁴):
+ d     1    2     3     7     11     19      43       67        163
+ r(d) 126  756  2072  16704 55944 205128 1547784 4680648 43170120
+ r(d) = −252·L(−2, χ_D) for d ≡ 1, 2 mod 4 (D = −4d) and r(d) = −252·(33 − 4χ_D(2))·L(−2, χ_D) for d ≡ 3 mod 4 (D = −d), one constant per
+ class over h = 1 to 13 [COMPUTED exact]; L(−2, χ_D) = −B₃,χ/3; the law is Siegel's formula for E7 (one class in its genus), so r is a
+ Cohen–Eisenstein coefficient of weight 7/2 [CITED in shape, the constants computed here]
+control, the quaternion floor (ROOTS_SCRIPTS quaternion): imaginary Hurwitz quaternions of norm d are Z³, r₃(d) = 12h(−4d), 24h(−d), 0 for
+ d ≡ 1, 2 / 3 / 7 mod 8 (Gauss), 0 failures for squarefree 5 ≤ d < 400 [COMPUTED; CITED]
+verdict: DEAD as frozen · the octonion floor sees L(−2, χ) (B₃,χ), not the class number; the class number L(0, χ) ~ h is seen one floor
+lower, by the quaternions; the floor ladder of the root of −d: C (rank 1) sees only squares, H (rank 3) sees h(D) = L(0, χ)-data, O (rank 7)
+sees L(−2, χ); at the Heegner d nothing is special in r(d) · the text's question "where does d = 7 differ from d = 163 if G₂ makes all
+roots of −1 equal" has this answer: through the lattice, as an L-value at s = −2, smooth in d, with the class number absent
+
+━━ [R2] SIGN TAPES (D/p) OF THE NINE HEEGNER FIELDS (text: the run of "no" and where it breaks) ━━
+kill (frozen): holds if for every Heegner d ≡ 3 mod 8, d > 3, the first split prime is exactly (d + 1)/4, and if for d = 4q − 1 ≤ 10⁵
+(squarefree) "no split prime below q" ⟺ h = 1 without exception
+output (ROOTS_SCRIPTS tapes): first split prime 2, 3, 5, 11, 17, 41 at d = 7, 11, 19, 43, 67, 163 (= (d + 1)/4 for d ≡ 3 mod 8); tapes before
+ it: d = 163 twelve inert primes 2 to 37; scan over 20266 fields: 0 violations, h = 1 exactly at 7, 11, 19, 43, 67, 163 [COMPUTED]; the
+ equivalence is Rabinowitsch's theorem (1913) [CITED]
+knock statistic: max (first split prime)/√|D| over h > 1, |D| < 8·10⁴ is 2.035 (D = −232, h = 2, p = 31); at h = 1: 3.21 (163), 2.08 (67),
+ 1.68 (43) [COMPUTED] ⇒ the ratio does not separate h = 1 from h > 1 (43 lies below −232)
+verdict: HOLDS (classical) · the long initial run is forced by the shape x² + xy + qy² of the principal form (the text's argument, PROVED
+by the norm bound and CITED as Rabinowitsch); beyond the first split prime the tape is a finite key mod |D|; no break pattern specific to the
+framework was found (no framework discriminant is a Heegner discriminant except −7, −8, −3, −4)
+
+━━ [R3] CM TRACES AT 7, 11, 19, 43, 67, 163 (text: key says when the trace is zero, knock spreads the rest) ━━
+kill (frozen): holds if a_p = 0 at every inert p, |a_p| ≤ 2√p, the split angles θ_p/π are uniform (KS below the 5% line) and far from
+Sato–Tate; and (added before the run) if the sign of a_p at split p (the choice between the twins ±u in 4p = u² + dv²) is fixed by the key,
+sign(a_p) = ε_d·(|a_p| / d) with one ε_d per curve
+output (ROOTS_SCRIPTS cm_traces; minimal twists N = d², p < 10⁵, about 4780 split primes each): zero at every inert prime, Hasse at every
+ prime, KS to uniform 0.007 to 0.011, to Sato–Tate 0.158 to 0.163 (5% line 0.020); sign(a_p) = ε_d (|a_p|/d) at every split prime of all six
+ curves with ε_d = +1 at 7 and −1 at 11, 19, 43, 67, 163, i.e. ε_d = (2/d) at all six [COMPUTED]
+verdict: HOLDS · the side of the twin (+u or −u) is chosen by the quadratic character mod d of the root, a finite key; since d ≡ 3 mod 4,
+(−1/d) = −1 and the two twins always receive opposite symbols, so the key always names one of them · ε_d = (2/d) is the twist normalization
+of the minimal model chosen by PARI (a convention, read as such) · the knock is the order in which the split primes arrive, not the values
+
+━━ [R4] CHOWLA–SELBERG AT THE NINE HEEGNER POINTS (text: what is left after π and the Γ-values) ━━
+kill (frozen): dead (a residual exists) if Im τ|η(τ)|⁴ ≠ (4π√|D|)⁻¹ Π Γ(a/|D|)^{wχ(a)/2} at any of the nine principal points to 290 digits
+output (ROOTS_SCRIPTS chowla_selberg): |log of the ratio| < 10⁻²⁹⁹ at all nine; L(1, χ_D) = 2πh/(w√|D|) to 280 digits at all nine; the
+ text's form πh/√d is right for d ≡ 3 mod 4, d > 3, and off by the factors 4, 2, 3 at d = 1, 2, 3 (w and |D| = 4d); 640320³ + 744 − e^{π√163}
+ = 7.4993·10⁻¹³ (the text's "less than 10⁻¹²" holds) [COMPUTED; CITED: Chowla–Selberg 1949]
+verdict: nothing is left after π and Γ at h = 1 (the theorem); the door "residuals after π and Γ" is closed · the period side is the
+Γ-product at the conductor, the regulator side (log ε) does not occur at imaginary fields
+
+━━ [R5] THE FOLD READING AGAINST THE FRICKE SPLIT AND THE REAL/COMPLEX CLASS SPLIT ━━
+reading under test: "what is folded in half, and who chooses the side"; on the even Fricke sign the W_p cocycle at its fixed point gives two
+equations and Λ is rational (PR.A57.10, PR.A60.4); on the odd sign one equation, Λ free; at D = −23 (V134) one free number at the real class
+[1, 1, 6] and five at the complex class [2, 1, 3]; question: one fold at two levels, or two different mechanisms
+kill (frozen before the outputs of D = −31, −59): the count is a law of the fold if the real class [1, 1, c] has 1 free number and the
+complex class [a, 1, c′] has 5, jointly 6, at D = −31 and D = −59 as at −23 (holds); dead if any count differs
+output (ROOTS_SCRIPTS fold, 1400 digits, LLL height bound 10¹², the V134 code as a function of D): D = −31 ([1, 1, 8], [2, 1, 4]) [1, 5, 6];
+ D = −59 ([1, 1, 15], [3, 1, 5]) [1, 5, 6]; D = −23 (V134) [1, 5, 6] [COMPUTED]
+verdict: HOLDS as frozen · as relation counts (real data minus free numbers): 2 at a real class (3 real data), 1 at a complex class (6 real
+data); on the Fricke side the W_p cocycle at its fixed point gives 2 equations on the even sign and 1 on the odd (PR.A57.10) · the two
+counts agree in shape (2 where a fold of sign +1 fixes the point, 1 where none does); whether this is one mechanism is a question
+(ROOTS_PLAN §2 door F1); the fold reading names the complex class's extra freedom: no real structure fixes the point, so nothing chooses
+between τ and −τ̄, and the six real data meet one relation only
+migrated (σ2.9z): SKELETON A57 line [σ2.9z], ENGINE T41, VAULT V135 parts 1 to 3, LEDGER SK:A57.T9, CHECKS fold_classes (a copy of this entry);
+R0's verdict: SKELETON WALLS [σ2.9z], ENGINE Assumed [E1.70], VAULT V135 part 4
+
+━━ [R6–R9] THE 2-AND-1 COUNT: TOWARD A PROOF, AND DOOR F1 (kills frozen 2026-12-26, before any of these runs) ━━
+notation: T_k = S_k(E₄, τ)/π^k, y = Im τ; Ep(τ) = E(τ, 2) the Epstein value of V134; P(τ) = Σ′ (mτ + n)⁻²|mτ + n|⁻² (weight (2, 2))
+R6 two exact identities at every τ (derived here: the Fourier expansion of Ep with K_{3/2} in closed form, and P = (2i∂_τ Ep)/(2y), the
+   Maass raising operator on E(τ, 2)):
+     Ep = 2ζ(4)y² + πζ(3)/y + (π²/60) Re S₂ + (π/(120y)) Re S₃
+     P  = 2ζ(4) − πζ(3)/(2y³) − (π³/(60y)) S₁ − (π²/(120y²)) S₂ − (π/(240y³)) Re S₃
+   kill: holds if the P formula satisfies P(−1/τ) = τ²|τ|²P(τ) at a non-CM τ to 500 digits and matches a direct lattice sum to 5 digits;
+   dead otherwise
+R7 the real/complex count is a field effect · reading: P(τ_C) is a partial L-value of the type-z² characters; for an ambiguous class
+   (real q) it is a real-coefficient combination of the L(ψ, 3), for a complex class it needs the character values (cube roots of unity at
+   h = 3), outside the real coefficient field of V134/V135 · kill at D = −23, coefficients Q(√23): with the span {1, ζ(3)/π³, Ep, Re P,
+   Im P} of the point itself, free 1 at [1, 1, 6] and 3 at [2, 1, 3] (holds); dead if [2, 1, 3] keeps 5 · control with {1, ζ(3)/π³, Ep}:
+   2 and 5
+R8 the Fricke count as eigenspaces · claim: W_N acts on the period polynomials of degree ≤ 2 (P(s) ↦ N s² P(−1/(Ns))) with eigenvalues
+   (+1, −1, −1) for every N; at a fixed point the sign ε gives one equation per dimension of the (−ε)-eigenspace: 2 on the even sign, 1 on
+   the odd (PR.A57.10 (3) with its correction) · kill: exact symbolic check; dead if the spectrum differs
+R9 door F1 at a W₁₄ fixed point τ₀ with complex q (level-1 class [3, ±2, 5] of D = −56), f = E₄ + ε·14²E₄(14τ), span {1, ζ(3)/π³},
+   coefficients Q(√14), 6 real data · prediction E (R8 transported: equations are complex, two real per complex equation): free 2 on the even
+   sign, 4 on the odd · prediction F1 (relations = 1 + number of folds of sign +1): free 4 on the even sign, 5 on the odd · control at the
+   real Fricke point i/√14, same span: free 1 even, 2 odd · kill: the prediction that matches both signs holds, the other is dead; both dead
+   if neither matches
+
+output (ROOTS_SCRIPTS fold_count; 800 digits, the same counts at 1300; LLL height 10¹²):
+ R6 |P(−1/τ) − τ²|τ|²P(τ)| = 1.8·10⁻⁸⁰⁸ at τ = 0.3 + 1.1i; lattice sum |m|, |n| ≤ 600 agrees to 6 digits → HOLDS
+ R7 [1, 1, 6]: 2 → 1 when P is named; [2, 1, 3]: 5 → 3 → HOLDS: the five at a complex class is the count in a span with real coefficients
+ R8 M = [[0, 0, 1/N], [0, −1, 0], [N, 0, 0]], M² = 1, (λ − 1)(λ + 1)², ranks of I − εM: 2, 1 → HOLDS, and PROVED for every Atkin–Lehner
+    involution (an involution with eigenvalues μ, −μ on C² has μ², −μ², μ² over det on Sym²)
+ R9 τ₀ = 1/3 + i√14/42 is fixed by W = [[14, −5], [42, −14]], level-1 class [3, 2, 5]: free 2 (even), 4 (odd); control i/√14: 1, 2; level 1
+    at τ₀ with no fold: 6; with E(τ, 2) and P at τ₀ and 14τ₀ named: i/√14 0, 1; τ₀ 1, 2 → prediction E HOLDS, F1 DEAD
+verdict: the 2-and-1 count is proved as a bound (PR.A57.13): at a fixed point of an involution the sign ε leaves the ε-eigenspace of
+W on V₂ free; the asymmetry 2 : 1 is the asymmetry of the square of the fold (two squares of one sign, one cross term of the other); the
+level-1 real/complex split is a different mechanism (reality halves the data; the two Eisenstein identities give 1 real + 1 complex
+relation) · migrated (σ2.10a): PROOFS PR.A57.13, SKELETON A57 [σ2.10a], ENGINE T42, VAULT V136, LEDGER SK:A57.T10, CHECKS fold_count
+
+━━ [R10–R11] THE FOLD COUNT IN EVERY WEIGHT AND ON CUSP FORMS (kills frozen 2026-12-26, before the runs) ━━
+R10 weight 2k (from PR.A57.13 (1) on Sym^{2k−2}): W acts on V_{2k−2} with eigenvalue (−1)^{k−1} of multiplicity k and (−1)^k of
+   multiplicity k − 1; at a fixed point the sign ε gives 2k − 1 − mult(ε) equations · exact part: the spectrum for k = 2 to 8 (sympy) ·
+   numeric part, f = E_{2k} + ε·14^k E_{2k}(14τ), data T_j = S_j/π^j (j = 1 … 2k − 1), span {1, ζ(2k − 1)/π^{2k−1}}, Q(√14):
+     k = 3 (E₆): i/√14 free 3 (even), 2 (odd); τ₀ = 1/3 + i√14/42: free 6 (even), 4 (odd)
+     k = 4 (E₈): i/√14 free 3 (even), 4 (odd); τ₀: free 6 (even), 8 (odd)
+   kill: holds if all eight counts match; dead if any differs (a lower count = a relation beyond the cocycle, recorded)
+R11 the cusp side: for a newform g of level 14 and weight 2k with Fricke sign w (g|W₁₄ = wg), the cocycle is homogeneous; the data
+   T_j = S_j(g)/π^j span over Q(√14) a space of dimension 2k − 1 − (equations of sign w) at i/√14, and twice the data minus twice the
+   equations at τ₀ · predictions: weight 4 (14.4.a.a, 14.4.a.b): w = +1: 1 at i/√14, 2 at τ₀; w = −1: 2 at i/√14, 4 at τ₀; weight 6
+   (the newforms of 14.6.a): w = +1: 3 and 6; w = −1: 2 and 4 · kill: holds if every count matches; dead otherwise
+output R10 (ROOTS_SCRIPTS fold_weight; 800 digits): E₆ i/√14 3, 2; τ₀ 6, 4 · E₈ i/√14 3, 4; τ₀ 6, 8 → HOLDS (eight of eight), and the
+   spectrum is exact for k = 2 to 8
+output R11 as frozen: weight 4 (14.4.a, two forms, Fricke +1): dimension 3 at i/√14, 3 at τ₀; weight 6 (two forms, Fricke −1): 4 at i/√14,
+   4 at τ₀ → DEAD as frozen: the premise "the cusp cocycle is homogeneous" is false; at a W point the Eichler integral of a cusp form moves
+   by its W-period polynomial ∫₀^{i∞} g(t)(t − s)^{2k−2} dt, whose coefficients are the critical values L(g, j), j = 1 … 2k − 1; this is the
+   cusp analogue of ψ, so the critical values have to be named as ζ(2k − 1) is on the Eisenstein side
+R11′ (kill frozen 2026-12-26, after the R11 output and before this run): with {L(g, j)/π^j : j = 1 … 2k − 1} named, the counts
+   of R11 hold: weight 4 Fricke +1: 1 at i/√14, 2 at τ₀; weight 6 Fricke −1: 2 at i/√14, 4 at τ₀; and g(i/√14) = 0 exactly when
+   w·(−1)^k = −1 (the Fricke sign read at its fixed point) · dead: any other count
+output R11′ (800 digits): at i/√14 all four forms as predicted (weight 4: 1, 1; weight 6: 2, 2) and the fixed-point test of the sign holds
+   (g(i/√14) ≠ 0, w(−1)^k = +1 for all four); at τ₀ weight 4 gives 1 (predicted 2), weight 6 gives 2 (predicted 4) → HOLDS at the real
+   point, DEAD at τ₀ as frozen: one relation per two predicted free numbers is missing from the count, at both weights
+reading of the deficit (before R12): at level 14 the class of τ₀ in Cl(−56) ≅ Z/4 is a generator g, W₂ multiplies Heegner classes by
+   [𝔭₂] = g², so W₂τ₀ lies in the class g⁻¹ of the reflection −τ̄₀; hence the antiholomorphic map σ∘W₂ fixes τ₀ modulo Γ₀(14): a second
+   fold, which acts on a W₂-eigenform (the newforms) and not on E₄ + ε·14²E₄(14τ) (no W₂-eigenform); an antiholomorphic fold makes the
+   data real in a twisted sense and halves the real count: weight 4: 6/2 − 2 = 1, weight 6: 10/2 − 3 = 2, the observed counts
+R12 (kill frozen 2026-12-26, before the run) the twisted reflection on Eisenstein series · f_{a,b} = (1 + a·2²V₂)(1 + b·7²V₇)E₄
+   (V_d: τ ↦ dτ; W₂-sign a, W₇-sign b, W₁₄-sign ab), span {1, ζ(3)/π³}, Q(√14) · prediction at τ₀ (folds W₁₄ and σ∘W₂): free 1 for
+   ab = +1, 2 for ab = −1, at all four sign pairs; at i/√14 (folds W₁₄ and σ): the same, 1 and 2 · check first that f_{a,b}|W₂ = af_{a,b}
+   numerically · kill: holds if all eight counts match; dead otherwise
+output R12 (ROOTS_SCRIPTS fold_weight; 800 digits): the W₂ sign of f_{a,b} holds at all four pairs; free at i/√14: 1, 2, 2, 1 and at τ₀:
+   1, 2, 2, 1 for (a, b) = (+, +), (+, −), (−, +), (−, −) → HOLDS: σ∘W₂ is a fold; the R11′ deficit at τ₀ is this fold
+verdict R10–R12: the count is (real data after the reflections, plain or twisted by an Atkin–Lehner involution) minus (the real equations of
+the holomorphic fold), with ζ(2k − 1) on Eisenstein series and the critical values on cusp forms as the named span · migrated (σ2.10b):
+PROOFS PR.A57.13 (6)–(8), SKELETON A57 [σ2.10b], ENGINE T43, VAULT V137 part 1, LEDGER SK:A57.T11, CHECKS fold_count:weight
+
+━━ END ━━

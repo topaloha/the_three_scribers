@@ -1,0 +1,48 @@
+ROOTS_PLAN · plans, readings and open doors of the roots run · 1.2 · 2026-12-26
+what this file is: the readings of the root text (root as half-step, as fold, as fork; sign tapes; key and knock; the reported proofs),
+what was chosen to test and why, and the doors left open; tests and verdicts: ROOTS_TESTS.txt; runnable entries: ROOTS_SCRIPTS.py; a result
+leaves this folder for the main files only through the gate of §3
+
+━━ §1 · THE READINGS, AS TESTABLE STATEMENTS ━━
+ the text, reduced to claims a computation can meet:
+ (a) the root is a half-step and a fold: x ↦ x² identifies ±x, and the root must choose a side; "who chooses the side" is the physics
+ (b) arithmetic image: √−d as a new letter; Galois swaps the twins; in O the roots of −1 form S⁶ under G₂, and the lattice breaks this to a
+     finite count → R1
+ (c) the sign tape (−d/p): a finite key mod d, not a coin; the long initial run of "no" at 163 is forced by x² + xy + 41y² → R2
+ (d) key and knock: what rests on a finite key can be proved or killed; what rests on the order of primes is noise held by L-zeros → R3, §2 K
+ (e) π as the infinite place; Chowla–Selberg and L(1, χ) = 2πh/(w√|D|) as the balance of circle, root and class number → R4
+ (f) the reported proofs (RH, abc, BSD) and the advice to relabel conditional results → R0
+ (g) the fold inside the framework: even/odd Fricke signs, real/complex classes → R5
+ (h) readings that are not tests: the Banks press (two-sided bound, main term cancels, the remainder read as the content); the spectral
+     "organ" absent from the proof; the obstruction to a loop around 0 as the source of names ("cut, not floor")
+
+━━ §2 · DOORS AFTER THE FOLD THEOREM (re-evaluated at 1.2) ━━
+ what PR.A57.13 settles: reading (a) of §1 as a theorem on Eisenstein and cusp Eichler data at special points: a holomorphic fold (an
+ Atkin–Lehner involution fixing the point) has on V_{2k−2} the eigenvalues (−1)^{k−1} (k times) and (−1)^k (k − 1 times), so its sign
+ chooses which side is fixed (k − 1 or k equations); an antiholomorphic fold (the reflection τ ↦ −τ̄, alone at a real point or twisted by
+ an Atkin–Lehner involution at a complex one) halves the real data; "who chooses the side" is the sign of the holomorphic fold, and the
+ sign of a twisted reflection does not change the count (R12)
+ killed: F1 as stated (relations = 1 + folds of sign +1), the "five at a complex class" as a property of the point (a span effect), the
+ homogeneous premise on cusp forms (R11)
+ merged: the real/complex class split (σ2.9y, σ2.9z) and the even/odd Fricke split (PR.A57.10) are two kinds of fold in one count; the
+ level-1 CM count is that count with E(τ, 2) and P = R₀E(τ, 2)/2y named
+ F1′ two holomorphic folds at one point · CLOSED, empty (one half-turn per point of H; Γ₀(N) has no elliptic elements at levels 6, 14)
+ F2 the twin's side at class number > 1 · CLOSED by citation: by Deuring the Hecke character of a CM curve is a finite-order twist of
+    α ↦ α, so the side is always a finite key; R3 measured it at h = 1; no framework content
+ F3 the 2-adic constant 33 − 4χ(2) of the octonion count · a proof obligation (Siegel's local density of E7 at 2), no claim; left
+ K  key and knock · a reading, applied in PLAN §0 (λ₋ and the flavour numbers are the only knock-type items left on the shelf)
+ S  the Stepanov-type toy · blocked: the normalization of the one-variable theta lift of Banks §2.3 is read only through a summary
+ where the line stands: closed; no live test is left in this folder; the main files carry the survivors
+
+━━ §3 · MIGRATION GATE AND WHAT MOVED ━━
+ gate: a result moves to the main files only if it closes a seam, kills a claim, or is net-positive in length; classical facts reproduced
+ here (Rabinowitsch, Chowla–Selberg, Gauss r₃, CM equidistribution) stay here
+ moved on 2026-12-26 (σ2.10b): the fold count in weight 2k, on cusp forms and under twisted reflections (R10–R12) as PR.A57.13 (6)–(8)
+ moved on 2026-12-26 (σ2.10a): the 2-and-1 count as PR.A57.13 (bounds PROVED, equality COMPUTED; R6–R9)
+ moved on 2026-12-26 (σ2.9z): R5 (the X5 count is a law at three discriminants of class number 3; it closes the seam "is X5 one
+ discriminant or a law") and R0 (no conditional statement changes label; it kills a tempting relabelling)
+ stayed: R1 (no main claim on octonion counts), R2, R3, R4 (classical or convention-level), the doors F1 to F3, K, S
+ parked in theory/PLAN.txt (own tests, not from the text): P58 (h = 5 at −47), P59 (−23 at a greater height), P60 (certifying
+ the GRH-labelled class groups), P61 (λ₋ against the class span); run after the roots line closed (PLAN 3.0, VAULT V137, V138); P10 unchanged
+
+━━ END ━━

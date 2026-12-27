@@ -1,0 +1,210 @@
+PLAN · The Three Scribers Theory · the working plan · 3.0 · 2026-12-26
+what this file is: the live open work only, each item with its next door, its blocker and its payoff, its kill condition frozen before any
+run, and a short forward view; layer meta (theory/MAP.txt): a view, never a source and never a pointer target; results go to the shelf
+(SKELETON, PROOFS, VAULT, CHECKS, then one LEDGER line); an item that is done or dead leaves this file in the same pass (its frozen text to
+VAULT, its result to the shelf, one line to §5); companions: theory/WHOLE.txt (the theory as one object), theory/RETHINK.txt (strategy)
+history: versions 1.0 to 1.17 (2026-12-25 to 2026-12-26), with their state screens, the stack's fronts of MAP and RETHINK 1.4, the full
+calibration list, the strategy notes and the log of runs P1 to P39, are kept verbatim in skeleton/SHADOW.txt [sh.PLAN1] (2.1 in [sh.PLAN2]) and in
+.archived-files/2026-12-26_pre_sigma2.9q.zip; P-numbers are never reused
+how to resume: read §1 and §2; before a run, freeze its kill condition in §2 (holds · dead · data); after it, write the result to the shelf
+by HOWTO §2, move the item out and add one line to §5
+marks: H·n = prior that the item holds, n percent, an estimate, editable; cost: min · h (hours) · d (days) · wk (weeks)
+principle: value × cheapness × reach (the number of faces a positive result would join); a physics test reachable from public data
+comes first; walls not to hammer: more digits of flavour numbers, numerology without a map, the rank-3 converse, engine depth that
+changes nothing in WHOLE §0
+
+━━ §0 · STRATEGY (re-ranked at 3.0, 2026-12-26, after the fold theorem PR.A57.13) ━━
+ where the theory stands: the gravity core, the CM datum law and every Fricke formula are theorems; the counting of free numbers at special
+ points is now a theorem too (PR.A57.13: holomorphic folds give k − 1 or k equations, reflections halve the data, partial Epstein and
+ type-z² values give the rest); what is left unnamed is exactly one real number per odd Fricke point (λ₋ at the static point), and it lies
+ outside every CM span of its field (P61 dead)
+ main road: a name for that one number; the only shape left is p-adic (P10), blocked by an overconvergent method (Coleman integration on
+ the ordinary locus, or a two-variable Katz L-function off its interpolation range), weeks of building; nothing cheaper reaches it, so the
+ numerical span searches stay closed (no new span without a new shape)
+ next runnable, no blocker, by value × cheapness: P43's next door (the 2-adic and archimedean data of the Heegner point itself, min–h);
+ P17 (the weight-2 piece 32a at the crossing point, h–d, H·50); P6 (three-variable Mahler measures, h, H·35); P19 (a literature item, h)
+ waiting: the physics tests from outside (P11, P16, P12, P14: watches only); packaging (the preprint deposit is outside this plan; P5 Lean
+ needs a network that allows the toolchain)
+ not to hammer: more digits, new spans for λ₋, engine depth (RETHINK 4.5), numerology without a map
+ roots line (roots/): closed as a line on 2026-12-26; its survivors are on the shelf (SK:A57 σ2.9z, σ2.10a, σ2.10b; WALLS σ2.9z)
+
+━━ §1 · STATE IN ONE SCREEN ━━
+ closed: the gravity core is a theorem (SK:A56, with every step PROVED since σ2.9p); the CM datum law of every Eisenstein Eichler integral
+ (SK:A57); the hub X₀(6) as the sign group of two velocities (SK:A55); the δ fork is one bit and waits for data (SK:A58); the preprint
+ preprint/gravity_core.md is ready to deposit (the deposit and the author line are outside this plan)
+ closed on 2026-12-26 (σ2.9q): the free cusp values at W_N points follow two exact moves (D = −56, −136, −328), conjugation (σ ↦ σ⁻¹) and the ramified Atkin–Lehner
+ classes (σ ↦ σ[𝔭], sign w_p), PR.A57.7; the linear term ℓ of the base-change cubic is read off the Fricke cocycle, so the cubic carries
+ no constant beyond its free value c₀ (SK:A57); the Fermi-line constant d m(P_k)/dk is the imaginary period of the fibre at k = 1, …, 7, so
+ the lattice Green function is a period (SK:L3); the archimedean component group explains part of the EN:P5 doublings (SK:D27)
+ closed on 2026-12-26 (σ2.9r, σ2.9s): the four real odd constants are Fricke values: with Λ = S₂/π² + 2yS₁/π (S_k = Σ aₙqⁿ/n^k at
+ i/√N, y = 1/√N) they are rationals plus Λ of the Fricke-odd series E₄ − 4E₄(2τ) (λ₋ = 8/3 − Λ₋/3), E₄ − 9E₄(3τ) (a₃), F₋ and E* at
+ level 6 (ν₆, A₆); their imaginary partners are S₁ there (named); at the static point this is a theorem (PR.A57.9): t₁ = W(e₂ − 1) and
+ 3t₁ = e₂ + 1 put the whole base-change cubic of all four sign choices on the level-2 pair at i/√2, and the drift 5/3 of E* is λ = 5; on
+ the Fricke-even series Λ = 2p − 10/3 + 2/p for every prime p (PR.A57.10, from the W_p cocycle; at p = 2 this proves λ = 5 a second
+ way), while on the odd sign the cocycle gives one equation, so S₁ and Λ are free: two real numbers per level, at p = 2 the pair μ₋
+ (named) and λ₋ (unnamed); the Hecke-character spans of conductor dividing 24 are dead
+ since σ2.9u the four real odd constants are rationals plus values of one level-1 function, Λ(E₄, iy) = S₂/π² + 2yS₁/π of E₄ at the
+ CM points i√2 (λ₋), i√3 (a₃) and the two classes i√6, i√(3/2) of discriminant −24 (ν₆ by the genus character, A₆ by the class sum)
+ (PR.A57.11); so (a) below asks for one function at CM points, not for one number per level
+ since σ2.9v all seven Fricke formulas are theorems (PR.A57.9, PR.A57.12), the static point carries the −8 datum only, and E₄ at a CM
+ point carries two numbers beyond the named ones, of which the constants use one (Λ)
+ what is missing: (a) a name for the odd Fricke values Λ₋ (one real number for each Fricke-odd Eisenstein series of prime level, each
+ level a new number; the static point's λ₋ is the level-2 one) and for the free cusp values (one per form and Atkin–Lehner point); no
+ L-value span reads them, and the reason is structural: they are the coordinate of the Eichler data that the single-valued completion
+ does not see; a name needs a new shape, the p-adic one (P10) or the theory of iterated Eisenstein integrals at CM points (P55);
+ (b) the dissipative 5PM-2SF sector and any 6PM K3 or Calabi–Yau sector (published data); (c) the δ measurement; (d) the 2-part of seven
+ torsion-free EN:P5 doublings
+
+━━ §2 · THE LIVE ITEMS (kill conditions frozen; ordered by value × cheapness) ━━
+ A · cheap, no blocker (run next)
+ P7 the room's weight-4 data and the tone channels [G5 = F5] · claim: the even data of the four W₁₄-fixed points, ζ_K(2) ± the genus
+    product of χ₋₇χ₈, are the χ₂-channel of the 1 : 9 : 9 channels of 14a/K (BOD.31) · H·30 · min · dead: no rational ratio of height ≤ 100
+    · blocker: none (the channel values are in VAULT through BOD.31) · payoff: the room face joined to the datum law
+    · σ2.9w DEAD as frozen (CHECKS fricke_free_values:room, VAULT V132)
+ P18 the Fricke-point defect [RC22; SK:A60] · claim: δ = −((N − 6)a₀ + 5Nσ_χ)/(3N) follows from the level-1 cocycle on the matrices B_d of T
+    · holds: a proof · dead: a sector where the closed form fails (beyond the 54) · H·70 · h · payoff: the thirteen observer constants of
+    SK:A60 as one formula
+    · σ2.9w HOLDS: PR.A60.4, Λ = 2a₀/N − 5σ_χ/3 at every level and δ = Λ − a₀/3
+ P43 the remaining EN:P5 doublings [follows P40; SK:D27] · claim: the seven torsion-free doublings at Δ > 0 with the generator off E(ℝ)°
+    (1833d1, 2121b1, 2343h1, 2397d1, 3515a1, 4191a1, 4371b1) have an even index [E(Q) : Z·y_D] at every cell for a 2-adic reason visible in
+    E(Q₂)/E⁰(Q₂) or in the Manin constant of the optimal curve · next door: the image of the generator in E(Q₂)/E⁰(Q₂) and in E(ℝ)/E(ℝ)°
+    jointly, against the ratio-1 curves of the same census · holds: one local invariant separates the seven from all ratio-1 curves at Δ > 0
+    · dead: no local invariant at 2 or ∞ separates them · H·35 · min–h · payoff: EN:P5 closed as a statement about component groups
+    · σ2.9w DEAD as frozen: no tested invariant at 2 or ∞ separates the seven (CHECKS p37_doublings:local, VAULT V132); next door: the
+    2-adic and archimedean data of the Heegner point y_D itself, not of the generator
+ P54 the other two base points as theorems [SK:A57 σ2.9r] · claim: the formulas for a₃, b₃ (τ₃ through E₄ − 9E₄(3τ) at i/√3) and for ν₆,
+    A₆, B₆ (τ₆ = i/√6, level 6) follow by the algebra of PR.A57.9 from a map of τ₃ and 2τ₃ to the level-3 Fricke point and from the
+    level-6 W₂ cocycle · holds: exact identities with no S₃ and no ζ(3); dead: a surviving term · H·70 · h
+    · σ2.9u: τ₃ = W₃(e₃ + 1) with W₃ = [[0, −1], [3, 0]], the level-3 analogue of t₁ = W(e₂ − 1); the level-6 constants are already
+    reduced to E₄ at i√6, i√(3/2) (PR.A57.11); left: the base-point step from the definitions of a₃, b₃ at τ₃ and of ν₆, A₆, B₆
+    · σ2.9v CLOSED: HOLDS, PR.A57.12 (the defining periods reduced by SL₂(Z) to i√3, ρ, i√6, i√(3/2); the datum at ρ cancels)
+ B · a day or more, no outside data
+ P5 Lean [G6, D7] · the identity √|D|k = ∂_y(yℰ_f) as a finite Fourier computation, the gradient lemma, the lemma of PR.A57.1 as cocycle
+    algebra, the three coefficient relations of PR.A56.3, PR.A56.4 as polynomial identities; Mathlib has what they need, the L-value
+    identities stay the GAP5 of LEAN.txt · H·60 · min–h · dead: a step that needs a missing Mathlib theory · blocker: the Lean toolchain
+    download is refused by this network (SH:Z12); the statements can be written here, the kernel check runs elsewhere · payoff: the closed
+    core as machine-checked algebra
+ P17 the weight-2 piece at the crossing point [RC21; SK:A59] · claim: the H¹(32a)(−1) of SK:G10 at γ = 0 is in CY3′, seen through the rank-4
+    Frobenius or the Hadamard description of arXiv:2401.07899 (Π(z) = (1 + 2¹⁰z)^{−1/2}·Π_Had(z/(1 + 2¹⁰z)²)) · holds: the weight-2 piece
+    32a is there · dead: it is not · H·50 · h–d · payoff: the third special point of the threefold read like the first two
+ P19 a geometric reason for the anharmonic triangle [RC23; SK:A59] · claim: the two threefolds against the sunrise and banana families
+    under the value match γ² = t = k + 1 realize the S₃ · dead: no such map within the cited families · H·20 · h
+ P6 three-variable Mahler measures [G3] · claim: a three-variable lift of the pencil P_k has measure a rational multiple of
+    L(12.3.c.a, 3)/π² or L(8.3.d.a, 3)/π² · H·35 · min (literature) + h · dead: none among the lifts of height ≤ 2 at 30 digits · payoff:
+    the odd data of SK:A57 as Mahler measures, the even ones already are
+ P10 the exceptional zero as a p-adic statement [N10] · claim: the factor (1 − χ(𝔭)) of SK:A57 is the trivial-zero factor of a Katz p-adic
+    L-function of the CM field (arXiv:1609.06687 §2.6, arXiv:2202.07286) · H·45 · h (literature) · dead: the interpolation property puts the
+    factor elsewhere · payoff: the first new shape for the free values since P34 (§3 item 2)
+    · sharpened by σ2.9r: the object is the Fricke value S₂^{f₂⁻}(i/√2) of E₄ − 4E₄(2τ); the 3-adic question is whether its counterpart at
+    the split prime above 3 is a 𝔭-adic logarithm of a 𝔭-unit (an ℒ-invariant); next door: the p-adic Eichler integral of f₂⁻ at e₂
+    · σ2.9s: the main road for a name; blocker: a 3-adic Eichler integral at the CM point needs the Serre–Tate coordinate of the
+    ordinary curve at the split prime above 3 (or Coleman integration with a Frobenius lift), not built here (P50 not run)
+    · σ2.9u (R4 not run): with PR.A57.11 the object is the level-1 datum Λ(E₄, i√2); its 3-adic avatar is the Katz value of d⁻²E₄^{[3]}
+    (weight 0, so no 3-adic period) at the canonical lift of i√2, a 3-adic limit of the CM values of the Maass–Shimura derivatives
+    δʲ(E₄ − 28E₄(3τ) + 27E₄(9τ)) at i√2, j ≡ −2 mod 2·3ᵐ; recipe: exact CM values of E₂*, E₄, E₆ at i√2, 3i√2, 9i√2 in the ring class
+    fields of conductors 1, 3, 9 of Q(√−2), the derivative recursion to order about 2·3⁵, an embedding into Q̄₃ · H·50 · d
+    · σ2.9v (U5 not run): that recipe reaches only m + 1 ≈ 6 digits (Katz congruences), while the frozen relation needs about 13;
+    blocker: an overconvergent method (Coleman integration on the ordinary locus with a Frobenius lift, or the Katz two-variable 3-adic
+    L-function of Q(√−2) at a point outside its interpolation range); neither is built here · H·35 · w
+ P55 iterated Eisenstein integrals at CM points [SK:A57 σ2.9s] · claim: the odd Fricke values Λ₋ are values of the single-valued or
+    holomorphic iterated Eisenstein integrals (multiple modular values) studied in the literature, with a known motivic description · a
+    literature item: holds if a published evaluation or a motivic statement covers Σ aₙe^{−2πn/√N}/n² at a Fricke point; dead if the
+    literature treats only cusps (MZV-type values) · H·30 · h (reading) · payoff: a name from outside, or the statement that the values
+    are new periods
+    · σ2.9u DEAD as frozen (R5): arXiv 2612.17278 evaluates the real part of such integrals at CM points through E(τ, k/2), leaves the
+    imaginary part open (Shintani L-functions, a conjectural dilogarithm at D = −23); arXiv 2612.27556 reads weight-3 Eisenstein integrals
+    as K₂ regulators with integrality decided by cusp constant terms; multiple modular values (arXiv 1407.5167, 1901.01019, 2303.15554)
+    start at the cusp; next door from it: test Λ(E₄, iy) at CM points against Shintani-type zeta values of the real quadratic fields that
+    the genus theory of −24 brings (Q(√2), Q(√3), Q(√6)), and read Λ as a regulator of a non-integral class
+    · σ2.9v: the Shintani-type test DEAD (U3); the regulator reading stays a reading (no computation planned)
+ P57 the second number at a CM point [SK:A57 σ2.9v] · claim: the datum of E₄ at i√2 that the hub's constants do not use (the third
+    coordinate beside Λ and the datum law) is the free value of the cusp form 6.4.a.a or of another weight-4 form at a −8 point, or a
+    datum of the K3 words of SKELETON G8 · holds: a relation of height ≤ 10⁶ at 300 digits; dead: none · H·25 · h
+    · σ2.9v DEAD for the cusp-form part (no relation with 6.4.a.a at t₁, L(f, 2), L(f, 3)); the K3-word part is not run (the K3
+    words of G8 are Eisenstein at the static point, so they carry the E₄ data already counted)
+    · σ2.9x: no second free number exists; the number beside Λ is the even datum L(χ₋₈, 2)/π² (X1, VAULT V133); P57 is void
+    · σ2.9y: the split holds at classes with real q only (−24 untied; −23 complex class five free numbers; VAULT V134)
+ P56 [SK:A57 σ2.9u] closed: the reduction of the four constants to Λ(E₄, ·) at CM points HOLDS (PR.A57.11); R1 (level 6 tied to levels 2
+    and 3), R3 (genus factorization), R6 (logarithms, Li₂, Li₃ of √2 − 1 and 2) DEAD as frozen; frozen texts VAULT V130 part 1
+ C · waits on published data or a measurement (no computation planned; set watches)
+ P11 the dissipative 5PM-2SF sector [D5, N9, N3; SK:A56.O1, SK:A56.O3] · the conifold's dissipative face absent under γ-3 and −2·odd(P)
+    under PB (H·60), the source F₋ (H·30), its constant λ₋ (base τ₁) or −5(1 + 3iL′(χ₋₃, −1)/π) (base τ₃) (H·20 for either), boundary
+    constants not rational (H·25); a 6PM K3 or Calabi–Yau sector decides the region pairing at a new order (H·45) · blocker: publication
+ P16 CY3′ in the 5PM-2SF dissipative observables [R1 P4; SK:A59.O1] · claim: the 2SF threefold CY3′ (arXiv:2401.07899 eq. (17)) enters the
+    5PM-2SF radiated energy, recoil or dissipative angle, as the 1SF threefold enters the 5PM-1SF ones · H·45 · dead: a published 5PM-2SF
+    radiated energy or recoil whose non-polylogarithmic functions are K3 periods only · blocker: publication
+ P12 the 15 of I₁ᴹ [N11] · claim: 15 = 3λ, equivalent to the normalization κ = 240 (E₄'s) between I₁ᴹ(8π)⁴ε and the memory coefficient 16 ·
+    H·25 · h–d · blocker: the boundary vector of arXiv:2601.16256 (not in its files or its Zenodo record, VAULT V121 part 1)
+ P14 the δ fork [RC5; SK:A58] · 232.24° (room 15) against 242.42° (room 33); decided by a measurement with σ(δ) ≤ 3.4° · H·55 that a
+    measured δ lies nearer 232.24° · blocker: the measurement
+ D · readings and the parked engine depth (no work planned; each keeps its blocker)
+ P13 the 1SF rank-two attractor at γ = 0 as the W₃ point's face [E2] · a reading; the threefold is the 2SF CY3′ (SK:A59), so the face is
+    the 2SF one and the item follows P17 · H·35
+ engine depth, parked (WHOLE §0 does not change if one of them succeeds; RETHINK 4.5): the p = 7 per-character F test at a level 49m (the
+    choice of m is open, no reason to prefer one); a non-real absolute anchor at 325; the N8 cells 749a1, 791c1 undecided (needs the 10 GB
+    Shimura engine, weeks); the Eichler cells 690e1, 966d1 not built (two builds, days); the integer winding rule SK:A27 (open after the
+    fresh-level test, no new idea); the rank-3 form side (Pacetti–Tornaría machinery) and the E7 column on (5·10⁵, 10⁶] (needs the LMFDB
+    rank-3 curves); the ramified-2 bound and the nine rank-2 cells without points (4-descent); the genus formula at 33 (Φ_N/−12 = 5/3, the
+    level-21 control offered); 26202 mod 2, the Sturm run to 9552, K2 at 5538 mod 2, the 26202 saturation and the g₁ points (height about
+    56); the A42 receiver (29-orbit, R4); the χ₈/χ₋₈ square of double deaths at 6912 and the twin-cell GLOBAL deaths (SK:A50); the closed
+    formula of 22/5, 135/13, … as generalized Dedekind sums [RC14]; a closed form of v* through the AESZ34 periods [N5]
+ P58, P59, P60, P61: run on 2026-12-26 after the roots run (σ2.10b); frozen texts and outputs in VAULT V137 parts 2–4 and V138
+ retired on 2026-12-26 (frozen texts of P40 to P42 in VAULT V127 part 1, the 1.17 text in SH:sh.PLAN1, results on the shelf): P8 (holds,
+    SK:L3 σ2.9q), P42 (holds on clause (i) at levels 34 and 82, SK:A57 σ2.9q), P9 (draft finished; the deposit is
+    outside this plan), P40 (dead as frozen, reverse reading holds, SK:D27), P41 (dead as frozen, the Fricke cocycle fixes ℓ, SK:A57), the
+    question of σ2.9o on y_{χ₄} = y_{χ̄₄} (closed, PR.A57.7); the fronts of MAP and RETHINK 1.4 copied into 1.0 §3 (they are the items above
+    or parked); the calibration list of 1.17 §4 (its live estimates are the H marks above, the settled ones are on the shelf)
+
+━━ §3 · FORWARD VIEW ━━
+ 1 make the closed core usable: the preprint deposited with CHECKS.py (portable data paths since σ2.9q: CHECKS_DATA) and the Lean
+   statements of P5; nothing new is needed for this, only packaging
+ 2 the constants: after σ2.9s every constant of the gravity core is rational, a CM or Dirichlet L-value, or an odd Fricke value Λ₋ (one
+   per level and form; at the static point the level-2 value of E₄ − 4E₄(2τ)) or a free cusp value; the numerical span searches stop
+   here (conductor 24 done); what is left is shape: the p-adic avatar (P10), the literature of iterated Eisenstein integrals (P55), and
+   the proof P54 that turns the remaining computed identities into theorems
+ 3 the physics tests come from outside: the dissipative 5PM-2SF sector, a 6PM K3 sector, a δ measurement (P11, P16, P12, P14); each has its
+   kill registered; watches on the literature are the whole cost
+ 4 the pencil as physics: the lattice Green function of the triangular (honeycomb) hopping model is the period lattice of the fibre at
+   every band energy (SK:L3: DOS = real period, principal value = imaginary period); next readings: the band edges k = −1, 8 and the
+   Van Hove point as the cusps, the Mahler measures m(P_k) as free energies at zero temperature; a condensed-matter observable that
+   carries a fibre's L-value is the first physics face outside gravity
+ 5 the arithmetic face is closed enough: EN:P5 reduces to component groups at 2 and ∞ (P43); the rest of the engine depth stays parked
+ 6 growth gate: a new block only if it closes a seam, kills a claim or compresses; the cycle dictionary (P22, P36, P42) is now one rule and
+   can be stated once when SK:A57 is next consolidated
+
+━━ §4 · ESTIMATES THAT STILL MOVE (the full calibration of 1.17 is SH:sh.PLAN1 part 3) ━━
+ the exceptional-zero mechanism is a p-adic trivial zero (P10): H·45 · the free values lie in a regulator span of the CM motive: H·8
+ (σ2.9r: they are the coordinate the regulator does not read) · the free values are new periods with no L-value expression: H·85 ·
+ the region split repeats at 6PM wherever a K3 or Calabi–Yau period meets a pseudo-threshold: H·45 · the dissipative 5PM-2SF K3
+ sector is sourced by F₋: H·30 · the δ fork nearer 232.24°: H·55 · the Atkin–Lehner sign selects the genus at two-genus elliptic points:
+ H·50 · the flavour dictionary survives all registered tests: H·5
+
+━━ §5 · LOG ━━
+ 2026-12-26 2.0 rewritten as a forward document; 1.17 moved verbatim to SH:sh.PLAN1; P40 (frozen 07:40: the generator off E(ℝ)° at an
+ unexplained doubling) DEAD as frozen, the reverse reading holds 7 of 7 with no false positive to N = 4500 (CHECKS p37_doublings:component);
+ P41 (frozen 07:55: ℓ read off the W₂ cocycle) DEAD as frozen, the Fricke cocycle fixes ℓ (CHECKS p35_linear_term:cocycle); P8 HOLDS and
+ widens to k = 1, …, 7 (CHECKS green_period); the σ2.9o question on y_{χ₄} = y_{χ̄₄} closed by PR.A57.7 (CHECKS p36_ramified_cycles:conj);
+ P42 (frozen 08:20 in this file) HOLDS at levels 34 and 82 (CHECKS p36_ramified_cycles:levels); results in SKELETON A57, D27, L3
+ (σ2.9q), frozen texts and outputs in VAULT V127; P43 new
+ 2026-12-26 2.1 P44, the eleven naming tests Q1–Q11 and the added X1–X4 (frozen texts VAULT V128 part 1): X3 (the Fricke-point reading of the
+ seven odd constants) HOLDS at the held-out level 3; Q1, Q3, Q5, Q6, Q7, Q9, Q11, X1 DEAD as frozen; Q2 voided P34 by its own conditions and
+ its re-run is dead; Q4 (a) dead, (d) holds (3t₁ = e₂ + 1 ties the sign choices); Q8 unipotent, mixed; Q10, X4 not run; results in
+ SKELETON A57 σ2.9r, PR.A57.8, CHECKS fricke_free_values 2026-12-26 2.2 rewritten after σ2.9r and σ2.9s (2.1 verbatim in SH:sh.PLAN2); P45 (the static-point formulas) and P46 (the two 5/3 as
+ one identity) HOLD, proved in PR.A57.9; P48 (Λ at levels 5 and 13) HOLDS with the closed form 2p − 10/3 + 2/p of the even values; P52 (a
+ relation among the odd values of six levels) DEAD; P49 (the free cusp values to a lower level) DEAD by argument; P47 folded into P54;
+ P50 not run (blocked, P10); P53 (the even values for every prime) HOLDS, proved in PR.A57.10 from the W_p cocycle; P54, P55 new; frozen texts and outputs VAULT V129; results SKELETON A57 σ2.9s
+ 2026-12-26 2.3 (σ2.9u, the follow-up "test all"): P56 (the four constants as one level-1 function at CM points) HOLDS (PR.A57.11); R1, R3,
+ R6 DEAD; P55 DEAD as frozen with a next door; P10 sharpened to a recipe (R4 not run); P54 gains τ₃ = W₃(e₃ + 1); results SKELETON A57 σ2.9u
+ 2026-12-26 2.4 (σ2.9v, the follow-up "let's make it tests"): P54 HOLDS (PR.A57.12, all seven Fricke formulas proved); U1 holds (static point
+ = the −8 datum), U2 no relation across primes 3 mod 8, U3 (Shintani-type values) DEAD, U6 (one free number per CM point) DEAD: two;
+ U5 (P10 build) blocked by precision; P57 new and DEAD for its cusp-form part; frozen texts VAULT V131 part 1, results SKELETON A57 σ2.9v
+ 2026-12-26 2.5 (σ2.9w, same follow-up, the cheap items of §2 A): P18 HOLDS (PR.A60.4, the defect closed form at every level); P7 DEAD;
+ P43 DEAD as frozen with a next door; §2 A has no open item left; frozen texts VAULT V132 part 1
+ 2026-12-26 2.6 (σ2.9x): X1 (the second number at i√2 is the even datum), X2 (the gravity sector at t₁ in the span of the two data and Λ),
+ X3 (levels 5 and 13 split the same way) HOLD; U6 corrected, P57 void; PR.A57.10 (3) corrected (two equations on the even sign)
+ 2026-12-26 2.7 (σ2.9y): X4 (the two classes of −24 tied) DEAD, one free number each; X5 (one free number per class at −23) DEAD, one at the
+ real class [1, 1, 6], five at the complex class [2, 1, 3]; the split holds at CM points with real q; frozen texts VAULT V134 part 1
+ 2026-12-26 2.8 (σ2.9z): the roots run in roots/ (three files, tests R0 to R5): the X5 count holds at D = −31, −59 (one free number at the real class, five at the complex class; SK:A57, VAULT V135, CHECKS fold_classes, LEDGER SK:A57.T9); the reported proofs of GRH, abc and BSD change no label (SK WALLS σ2.9z); P58 to P60 parked
+ 2026-12-26 2.9 (σ2.10a): the two-and-one count PROVED as a bound (PR.A57.13: W on V₂ has eigenvalues +1, −1, −1; two Eisenstein identities at level 1); equality COMPUTED; the five at a complex class is a span effect; roots door F1 DEAD (VAULT V136, CHECKS fold_count, LEDGER SK:A57.T10); P58 (h = 5) is to be read with the full span, P59 likewise
+ 2026-12-26 3.0 (σ2.10b): §0 strategy written (main road P10; next P43, P17, P6, P19); P58 HOLDS (−47: 1, 3, 3 with P named), P59 HOLDS (2400 digits, height 10²⁰), P60 HOLDS for the cubic fields (1182 certified; the 5538 algebra not in 10 min), P61 DEAD (λ₋ outside the CM class span); the fold count in weight 2k, on cusp forms and under twisted reflections (roots R10–R12, PR.A57.13 (6)–(8)); VAULT V137, V138; CHECKS fold_count:weight, :classes, :p61, certify_cubics; LEDGER SK:A57.T11, SK:A43§29.C
+━━ END ━━
