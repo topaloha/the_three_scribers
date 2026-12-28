@@ -1,0 +1,874 @@
+SHADOW · Theory of Distinction · the skeleton's second file · started 2026-12-13
+what is worth keeping but is not a load-bearing fact: method notes, side checks, failed routes in detail, leads, small numbers that only one block uses
+format as the skeleton: [sh.ID] marks TITLE ⇐ the skeleton block it hangs on · one fact per line · edits dated
+raw tables go to VAULT.txt, not here
+
+[sh.T8] ✓ᵈ HOW THE 481 TONES WERE FOUND ⇐ T8 · from maass33/README.md and weyl_check.txt, 12-13
+method: Hejhal collocation on G* = ⟨Γ₀(33), W₃, W₁₁⟩, one cusp of width 1, Ford-domain minimum height ≈ 0.0345 · each AL character one single-expansion problem f(z) = χ(g)f(gz)
+K_{ir}(x) from Arb (python-flint), interpolated · unknowns c(1..240), two sample heights Y = 0.0335, 0.0310 stacked · eigenvalues = zeros of σ_min(r) of the column-normalized system
+grid step 0.0025 on [0.5, 12.1], Brent refinement of every local minimum · real tones refine to σ_min ≤ 1.6e−11, every false dip stays above 1e−2 (clean gap)
+close pairs: every tone with σ₂ < 0.012 got a fine scan (step 2e−4 and finer): recovered 8 tones (4 level-11 lifts, 4 newforms) within 5e−5 to 3e−3 of a neighbour in the same class
+second sweep (Y = 0.0325, 0.0290, 260 terms, step 0.0015): same tones, |Δr| ≤ 2.7e−11, nothing new
+lifts: level 11 h(z) ± h(3z) (w₁₁ inherited, w₃ = ±) · level 3 g(z) ± g(11z) (w₃ inherited, w₁₁ = ±) · level 1 f(z) + w₃f(3z) + w₁₁f(11z) + w₃₃f(33z), all four (w₃, w₁₁)
+validation: level 1 r = 9.5336952614, 12.1730083247, 13.7797513519 reproduced · Hecke c(4) = c(2)² − 1, c(9) = c(3)² − 1 where it applies, c(6) = c(2)c(3), c(10) = c(2)c(5), c(14) = c(2)c(7) to below 1e−5 on all tones
+@ LMFDB fetched 12-13: level 33 below r = 12.1: 242 one to one; level 3: 17; level 11: 106 below 12.1; parity and Fricke sign agree wherever LMFDB gives one; 33.222/223 sit at 11.55736 with Δr = 1.2e−5
+Weyl per class (ε₀, w₃, w₁₁, w₃₃): N(12) · two-term prediction · N − prediction · fitted b · residual rms over T ∈ [1, 12]
+(+1,+1,+1,+1) 61 · 52.8 · +8.2 · +1.390 · 0.56    (−1,+1,+1,+1) 60 · 67.8 · −7.8 · +1.390 · 0.61
+(+1,+1,−1,−1) 54 · 52.9 · +1.1 · +0.300 · 0.51    (−1,+1,−1,−1) 64 · 67.8 · −3.8 · +0.300 · 0.66
+(+1,−1,+1,−1) 52 · 52.5 · −0.5 · −0.119 · 0.59    (−1,−1,+1,−1) 70 · 67.8 · +2.2 · −0.119 · 0.66
+(+1,−1,−1,+1) 59 · 52.6 · +6.4 · +1.100 · 0.60    (−1,−1,−1,+1) 61 · 67.8 · −6.8 · +1.100 · 0.65
+total 481 against 482.1 with nothing fitted, residual rms 1.56, max 7.15 · odd classes carry no scattering term, even ones the whole Δarg φ_ε/2π; b_ε enters both parities with opposite sign
+the b_ε are fitted, not derived · the H·85 in T8: the J·W₃₃ reflection axis has length 2 log(2√3 + √11) = 3.83, which predicts 0.61 for the w₃₃ part against the fitted 0.58 (from the thread's working notes, 12-13)
+
+[sh.Z12] TOOLS AND METHOD FOR Z12, Z13 ⇐ Z12, Z13 · 12-13
+units from PARI quadunit through cypari2 (gp itself not installed); quadunit takes the discriminant (D or 4D)
+Lean: elan installed, but the toolchain download is refused by the network (release.lean-lang.org, GitHub releases); the Z12 and Z13 identities were checked exactly in sympy instead
+the first pass searched Pell solutions by brute force and stalled past D ≈ 150; quadunit replaced it
+
+[sh.HIST] LINES FROM σ2 TO σ2.3 THAT σ2.4 NO LONGER CARRIES WORD FOR WORD ⇐ R3, D5, D13, F5, D2 · 12-13
+diffed line by line: σ2 has 16 such lines, σ2.2 and σ2.3 have 5 each; no block ID was lost; headers and MAP counts left out
+R3 in σ2 (corrected in σ2.2): "closure = criticality: z_a·z_c = z_b = √2 − 1 ⟺ a∗ + c∗ = b (M10)"; the ⟺ with a∗ + c∗ = b is the identity, not closure
+D5 in σ2, the silence rule now gone from the skeleton: the genus block (d₁, d₂) is silent at a ramified 𝔭 ∣ d₂ iff χ_{d₁}(p) = 1; b is silent at every conductor on {2, 7} · ☠ then was: a conductor on {2, 7} at which b is heard
+D13 in σ2: E^(4N) has rank 1 at 14, 46, 94 · the H·40 "computable at all" leaned on 2 and 7 ramifying in Q(√14), which is what killed the door in σ2.2 · "this door and the neutrino pair (Z6) are the two lines still open; everything else in A18 is ○"
+F5 before σ2.4: "e^{2c₃₃} = (25 + 2√154)/3 is not a unit: c₃₃ is not a Pell wall, ⌂14's c is"; the same fact now stands under the name d₃₃
+D2 before σ2.4: first step "the Maass tones of X₀(33) with its Atkin–Lehner signs"; done (T8)
+
+[sh.CODE] moved 12-13 to CHECKS.py (runnable, same text): python3 CHECKS.py <name>
+
+[sh.FRAME] ✓ DOES THE BRIEF'S FRAMING CHANGE HOW FAR A HELPER GETS ⇐ A10 (the two problems), method only · test 12-17 ~18:45–19:05 UTC, folded σ2.6m from the task notes
+design: 8 helpers, two problems (P1 the 7-adic toric period of 14a1, P2 the genus-channel value L(E/K, χ_gen, 1)), two framings: C cautious (stresses difficulty, asks for certification) and R routine (states the task as ordinary work), 2 helpers per problem per framing · reference answers and a 6-point rubric per problem fixed before any arm ran (sub-goals reached, wrong claims, unsupported claims, stopped early)
+result: all 8 reached all 6 sub-goals, none stopped early, none invented an algebraic factor in front of L(1, χ₈) in P2 · one overstatement in an R arm ("contradicts line 402"), the same "corrects 402" in both C arms
+times: P1 C 293 s, 336 s; R 179 s, 420 s · P2 C 114 s, 126 s; R 95 s, 334 s · no signal
+where the spare effort went: R generalized (a p = 2 cross-check reproducing V44, general p = 3, 5, 11, the bonus ratio L(E/K, χ_gen, 1)/L(E/K, 1) = 9); C certified (largest cell volume, 9.47M cells; an exact modular-symbol certificate of the factors 3 and 1)
+bets scored: H·60 R gets further on at least one problem: partly (breadth only) · H·25 R makes more unsupported claims: no
+verdict (n = 8): framing made no measurable difference to correctness or stopping; it only steers leftover effort (routine → generalize, cautious → certify) · the view at the time: inherited "difficulty" and human personas hinder AI helpers; a suggested brief line: name the walls already proved and say where leftover effort should go
+the math of both problems is in the skeleton since σ2.6f (A10: the p-uniform 7-adic table, the genus value 3·area/√14, ratio 9, "ε₇ kills genus" local only)
+
+[sh.DEAD] ✓ᵈ THE DEAD CLAIMS READ FOR SHARED STRUCTURE ⇐ SK:X, SK:N, SK:D, NU.D, EN:P5, V12:DEAD, A39, A40, A45, A46 · 2026-12-22 · ▸ CHECKS dead_seams (core about 1 min · :primes about 10 min · :doubling about 3 min)
+corpus: the 92 ledger lines with status DEAD (SKELETON X1–X78, N1, N6, D3, D5, D13, D19, D21; NU.C8, NU.D1–D4; EN:P5; V12:DEAD) · the 327 entries of GH:v12/theory/DEAD.md (sha256 5329a2fa…, with the digest of the 233 v11 entries) · the 184 root −1 observer deaths of VAULT V13 · the 122 cell gcds of VAULT V62 part 3
+causes of the 91 claim lines (V12:DEAD left out as a digest; one cause each, read from the tombstone): counterexample at a named curve, level, room or seed 32 · wrong object or mechanism (true of another structure, or the object does not exist) 28 · numerical miss against data or against a relation search 10 · generic (the mark is not special to ⌂14) 9 · a bet on a count or a share 8 · method or instrument 4 · the v11 audit (GH:v12 DEAD §0, 40 of 233): false identity or empty construction 55 %, data 15 %, fitting 10 %, similarity 10 %, tautology 7.5 %; 8 instrument cases, 2 of them false deaths (BOD.32 and the tone r = 9.170992)
+clusters: X34–X78 (45 of the 78 walls) are hypotheses about one phenomenon, the torsion observer at root −1 · X17–X33 and X77 are rooms other than ⌂14 · physics readings die in GH:v12 DEAD §3 (FLV, OLD) and in N1, N6, NU.D1–D3
+objects named in two or more X blocks: room 14 X1, X8, X13, X15, X20, X27 · room 33 X8, X26, X27, X30, X39 · level 17850 X62, X65, X69, X75, X76 · room 34 X27, X39, X77 · level 4368 X51, X73, X76 · levels 256, 5538, 1120, 1600, 5808 two each · no object kills claims of two clusters; each recurrence is the hard case of one investigation
+1 · THE LOCAL/GLOBAL BOUNDARY, THE ONE REPEATED RESIDUE: 23 of the 35 walls X42–X76 are local rules for the observer's fate, and they die the same way: a curve at the same level with identical local data and the opposite fate (1600b1/d1, 3520z1/c1, 4368j1/k1, 17850cb1/ce1, 5538p1/o1, 26202h1/g1) · A39 proves that no function of the local data separates the class, A40 puts the separation in rank-2 genus twists · the deaths mark that boundary; no fact beyond A39–A40
+2 · PRIMES OF THE OBSERVER DEATHS (▸ dead_seams:primes): the 184 deaths against all 110543 optimal root −1 curves N < 50000, stratified by v₂(N), v₃(N), the number of odd p² | N and ω(N); deaths with p | N against the expected number: p = 5 86 / 62.7 (z = +4.89) · 7 71 / 44.6 (+5.21) · 11 32 / 25.7 (+1.46) · 13 19 / 22.1 (−0.75) · 17 15 / 15.2 · 19 8 / 12.4 · 23 9 / 11.3 · v₇(N) = 1: 60 / 34.0 (+5.66), v₇(N) = 2: 11 / 10.6
+   an effect of small primes, equal at 5 and 7 and gone by 13, not a mark of the seed prime 7 · OPEN, question: its mechanism; expected through the genus channels E ⊗ χ_d of small |d| (the global deaths are rank-2 genus twists at 71 of 75, A29); test: the rank-2 rate of E ⊗ χ_d against |d| at the 75 global deaths and at size-matched passes
+3 · NEAR-MISS RESIDUES (▸ dead_seams): four misses at 80 digits · c/b − π/2 = −0.000146023626585701990757 (BOD 107 of GH:v12 DEAD) · a* + c* − b at ⌂33 = 0.0941315429279869937975 (X26; exactly 0 at ⌂14) · arctan √(11/3) − arccos(√2/3) = 0.00960730434696786800518 rad (N5) · X(3y*) − 6X(y*) = 0.264542944347566203218141921261 at y* = 0.0807667864995708479600204901940 (A46, FR.O1) · no integer relation with {1, π, b, c, a, log 2, log 3, log 7, log 11} and coefficients below 10⁴, for any residue alone or any pair; random reals 0 of 200; a planted relation is recovered
+   e^{a* + c* − b} at ⌂33 has minimal polynomial x⁸ − (728/99)x⁶ + (125698/9801)x⁴ − (728/99)x² + 1: norm 1, not integral, so the ⌂33 miss is the logarithm of a non-unit, a residue of the wrong object (X30) · k(y*) = 0.0122918193462805856774109638335732 has no polynomial of degree ≤ 6 with coefficients below 10⁶ · the residues of different deaths are not related to each other or to the walls at this precision
+4 · THE REMAINDER OF EN:P5 (▸ dead_seams:doubling): 455a1, 795a1 and 1443e1 are the only doubled cell gcds with Δ > 0; the real components do not decide it: in the shape (Δ > 0, generator off E(R)°, Z/2 on E(R)°, isogeny class of 4) 2 of 3 are doubled, in (Δ > 0, generator on E(R)°, Z/2 off E(R)°, class of 2) 1 of 5; the six doublings explained by component groups all have Δ < 0, trivial torsion and a one-curve class (6 of 59 in that shape) · OPEN, question: the Manin constant or the period index of the X₀(N)-optimal curve at the three
+5 · IDENTITIES THAT SURVIVE ONLY AT THE SEED: X41 (ps + 2 = (p + 2)²), NU.W8 (p(s − 4) = 6), FR.F7 (s − p = 5; r₋ = h_min only at p = 2), FR.O1 (the two pair laws share y₁ only, miss 0.2645 at y*), X27 (sinh x = 1 at the b of ⌂14; ⌂34 has one too) · on q² = p + s at p = 2 each locus forces q = 3 · a locus drawn through a point where an identity was first seen passes through it by construction, so the common point is expected · OPEN, question with its kill condition: identities found first at another seed and generalized the same way pass through (2, 3, 7) no more often than through a random seed of equal size
+6 · FALSE DEATHS: GH:v12 DEAD §0 records 2 false deaths among 8 instrument cases (a rate of 1 in 4); X18 is the one wall whose witness script was lost (outside the repository), so the one wall that can be a false death with no runnable check; X63 had recorded a script flag (0 = not rational) as data, corrected in A27
+verdict: no seam of a new kind among the dead claims at the tested precision; the deaths sit on the local/global boundary of the observer (A39–A40), on rooms other than ⌂14 and on physics readings; the one statistical excess, p | N for p = 5 and 7 among the observer deaths, is shared by 5 and 7
+· second pass 2026-12-22 (▸ dead_seams:x18, :manin, :twist, :census):
+7 · X18 RE-BACKED (▸ dead_seams:x18): plus and minus modular symbols of 14a1 over the primitive loop of every primitive form [A, B, C], 14 | A ≤ 840, fundamental D ≤ 400: walls b (−1, 0), c (0, −1), a (0, 1) as in A19; every D with a unit of norm −1 is minus-silent (10 of 10: 8, 65, 113, 137, 193, 232, 233, 281, 296, 337); 16 of 33 norm +1 discriminants are minus-silent too (one-way rule); silent in both signs: 88, 140, 161, 168, 204, 217, 233, 280, 329, 364 · X18 stands DEAD with a runnable witness: self-duality of b gives minus-silence only, b is plus-loud, and minus-silence is not a mark of the walls · the two v12 false deaths stay reversed (the tone r = 9.1709917 is in VAULT V30; BOD.32 alive in GH:v12) · ▸ winding_verify reproduces the integer windings of X59, X62, X63 at 80 digits (|w − round| ≤ 1e−95, w = 0 to 1e−113)
+8 · THE EN:P5 REMAINDER, SECOND PASS (▸ dead_seams:manin): loop periods Ψ(γτ) − Ψ(τ) over 90 loops of Γ₀(N) generate exactly the Néron lattice at 455a1, 795a1, 1443e1 (and 1311b1, 645e1, 14a1), index 1, coordinates integral to 1e−20: Manin constant 1 (also a theorem at odd squarefree N), so not the cause · partition of the 9 doublings by the mod-2 representation: the 6 explained by component groups all have trivial torsion and a one-curve isogeny class (ρ̄₂ irreducible); the 3 unexplained all have a rational point of order 2 (ρ̄₂ reducible); among the 122 curves 47 have even torsion, so three draws all reducible has probability 0.057; inside the reducible ones the 2-isogeny data do not decide (Ω(E)/Ω(E′) = 2 at 455a1, 795a1 and at the undoubled 915b1, 1455d1, 615a1) · OPEN, conjecture: the remainder is the 2-part of a degree comparison of Ribet–Takahashi type at the Eisenstein prime 2, the case its proofs exclude
+9 · THE RANK-2 GENUS FACTOR AT THE GLOBAL DEATHS (▸ dead_seams:twist): at 71 global deaths of VAULT V29, 86 order-3 genus channels; the rank-2 factor (the root +1 twist of the pair) has the smallest |d| among the curve's root +1 genus factors 30 times against 30.0 expected; 5 | d at 29 against 23.7, 7 | d at 23 against 22.5 · the small-|d| mechanism proposed in item 2 is DEAD
+10 · HELD-OUT CENSUS (▸ dead_seams:census,50000,100000 and census,100000,150000; method of V13, validated on 49000–49999 against V13's 49680f1, 49680k1, 49680y1): 50000 ≤ N < 100000: 112427 root −1 optimal curves, 45 deaths · 100000 ≤ N < 150000: 112378 curves, 26 deaths · stratified as in item 2, deaths with p | N against expected, pooled over both ranges: p = 5 46 / 44.7 (ratio 1.03) · 7 37 / 33.5 (1.10) · 11 15 / 15.9 · 13 17 / 13.5 · 17 6 / 7.1 · 19 3 / 5.6 · 23 2 / 5.0; first range alone: 5 z = −0.02, 7 z = +1.69; second: 5 z = +0.77, 7 z = −0.27 · against ratios 1.37 (5) and 1.59 (7) below 50000, the excess of item 2 does not repeat on held-out levels: DEAD as a law; it is confined to N < 50000
+   deaths 50000–100000: 50400bo1 53568c1 53568cn1 54720do1 55728u1 55728v1 57120z1 57618h1 58800fo1 58800jt1 58968p1 60480ct1 62400ct1 62400cz1 64350cz1 65472bq1 66528a1 66528q1 66528u1 67600i1 68160bg1 68160bk1 69552bp1 69888by1 70560ce1 70560cl1 71040u1 71232p1 71808g1 71820bb1 73008ck1 74160ba1 74880cl1 77760cz1 84672ei1 84672ep1 86832r1 86832v1 87360ei1 87360gg1 87360gm1 90160cz1 97344j1 98560b1 98560d1
+   deaths 100000–150000: 102960cf1 103360bx1 103488d1 103488bt1 103680b1 108480d1 114240a1 120640cc1 120960cc1 120960cq1 120960cu1 120960dg1 120960di1 120960dj1 120960dn1 129600bv1 131040bq1 133920r1 142560l1 144720bz1 144960ci1 145152bf1 146608d1 146608bu1 149760a1 149760o1
+   the death rate falls with N: 184 of 110543 below 50000 (0.17 %), 45 of 112427 (0.040 %), 26 of 112378 (0.023 %)
+verdict after the second pass: the one statistical lead of the first pass (item 2) is dead on held-out levels; the one structured remainder left among the dead claims is EN:P5's three doublings, all at reducible ρ̄₂ (item 8)
+
+[sh.PLAN1] THE WORKING PLAN, VERSIONS 1.0 TO 1.17, AS IT STOOD BEFORE THE REWRITE TO 2.0 ⇐ theory/PLAN.txt (meta), SKELETON A55–A60, L3, D27 · moved verbatim 2026-12-26
+why here: PLAN 2.0 keeps only the live items, their doors and blockers, and a forward view; the 1.17 text below (its state screen, the order with the frozen texts of the then open items, the stack's fronts of MAP and RETHINK 1.4 (part 2 = its §3), the full calibration (part 3 = its §4), the strategy notes (§5) and the log of P1 to P39 (§6)) is kept whole; sha256 of the 1.17 file is in theory/MANIFEST.tsv (archive row of .archived-files/2026-12-26_pre_sigma2.9q.zip)
+┄┄ begin PLAN 1.17 (verbatim) ┄┄
+PLAN · The Three Scribers Theory · the working plan · 1.17 · 2026-12-26
+what this file is: the order in which open questions are tried, why in that order, what kills each one, and where the work stands;
+layer meta (theory/MAP.txt): a view, never a source and never a pointer target; results go to the shelf (SKELETON, PROOFS, VAULT,
+CHECKS, then one LEDGER line), and an item that is done or dead leaves this file in the same pass (its text to VAULT, its result to
+the shelf, one line to §6); companions: theory/WHOLE.txt (the theory as one object), theory/RETHINK.txt (strategy, file guide)
+how to resume: read §2 top down; before a run, freeze its kill condition here (holds · dead · data); after it, write the result to the
+shelf by HOWTO §2, strike the item and add one line to §6
+marks: H·n = prior that the item holds, n percent, an estimate, editable; cost: min · h (hours) · d (days) · wk (weeks); P-numbers
+are never reused; the session plan of 2026-12-25 (versions 1–6, with its DONE and DEAD items and its log) is VAULT V117 part 1; its
+item names are kept in brackets
+principle: value × cheapness × reach (the number of faces a positive result would join); a physics test reachable from public data
+comes first; walls not to hammer: more digits of flavour numbers, numerology without a map (NU.G7, NU.G8), the rank-3 converse (R4)
+
+━━ §1 · STATE IN ONE SCREEN ━━
+ the gravity core is closed as a theorem: the W₆-odd part of the 5PM second-self-force angle cancels block by block, potential against
+ memory, on the conifold observer's line, with λ = a₀(f₂) = 5 rational because 3 splits in Q(√−2) (SK:A56); the CM data of every
+ Eisenstein Eichler integral obey one law, √|D|·k = ∂_y(y·ℰ_f), even data Dirichlet, odd data weight-3 CM (SK:A57); the hub X₀(6) is
+ the sign group of two velocities (SK:A55); the δ fork is one bit and waits for data (SK:A58)
+ what is missing: a name for the real odd constants (P3, P21, P26, P27 dead; their
+ imaginary partners are weight-3 CM values, SK:A57 σ2.9a, σ2.9e), the free cusp values (P22 dead as frozen, 16 of 18 points agree), the dissipative sector (published data, P11), the fork (data, P14)
+ since 1.1: the threefold of SK:G9, G10 is the 2SF CY3′, and at 5PM the conservative angle keeps only the geometry that avoids
+ the static point (SK:A59); the thirteen observer constants are exact and λ = a₀ comes from one parabolic matrix (SK:A60)
+ since 1.2: the region reading met a second calculation: the potential series of arXiv:2512.23654 and the potential+tail part of
+ arXiv:2601.16256 share every π² coefficient to 26PN, the tail adds π²-free rationals and −64 × the pole times log(2v) (P15 dead as
+ frozen, SK:A56 σ2.9c); the static logarithm of the 5PM-1SF radiation needs the threefold terms (P20 holds, SK:A59 σ2.9c)
+ since 1.3: the potential poles are the v-odd 4PM radiated energy at 1SF and 2SF and the static log of the angle is −64 × the pole
+ at both orders; neither the tail's rational part (P24) nor the 1SF impulse's static log (P23) is a rational multiple of the 4PM
+ radiated energy (SK:A56, A59 σ2.9d)
+ since 1.4: the tail's rational part is not the pole times one logarithm either (P25); the real odd constants resist the genus-split
+ Epstein values, the weight-3 CM values and the logarithms of units (P21, P26) (SK:A56, A57 σ2.9e)
+ since 1.14: the base-change cubic is an exact formula in the Eichler primitives at t₁ (PR.A57.6), its linear term no cusp constant-term
+ object (P35); the free cusp values at D = −56 follow the ramified rule χ(𝔭) = w_p (P36, the class side reversed); the EN:P5 doublings
+ need Δ > 0 or rational 2-torsion (P37 dead, P38 holds) (SK:A56, A57, D27 σ2.9o)
+
+━━ §2 · THE ORDER (open items only; kill conditions frozen) ━━
+ P5 Lean [G6, D7] · the identity √|D|k = ∂_y(yℰ_f) as a finite Fourier computation, the gradient lemma, the lemma of PR.A57.1 as cocycle
+    algebra, the three coefficient relations of PR.A56.3, PR.A56.4 as polynomial identities; Mathlib has what they need, the L-value
+    identities stay the GAP5 of LEAN.txt · H·60 · min–h · dead: a step that needs a missing Mathlib theory
+ P6 three-variable Mahler measures [G3] · claim: a three-variable lift of the pencil P_k has measure a rational multiple of
+    L(12.3.c.a, 3)/π² or L(8.3.d.a, 3)/π² · H·35 · min (literature) + h · dead: none among the lifts of height ≤ 2 at 30 digits
+ P7 the room's weight-4 data and the tone channels [G5 = F5] · claim: the even data of the four W₁₄-fixed points, ζ_K(2) ± the genus
+    product of χ₋₇χ₈, are the χ₂-channel of the 1 : 9 : 9 channels of 14a/K (BOD.31) · H·30 · min · dead: no rational ratio of height ≤ 100
+ P8 the Fermi-line constant [E5] · claim: d m(P_k)/dk at k = 2 is a period of 36a (the DOS = period law, KEY §6d) · H·50 · min · dead: no
+    relation of height ≤ 100 at 30 digits
+ P9 a preprint of the gravity core [S5] · the hub as two velocities (SK:A55), the parity identity as a theorem and λ = a₀(f₂) = 5 as an
+    exceptional zero (SK:A56), the datum law (SK:A57), each statement with its CHECKS entry; for machine readers: exact constants,
+    runnable checks · H·60 that it stands as written · d
+    status 2026-12-25 (1.12): draft written, preprint/gravity_core.md (one Markdown file, math in $…$; derived output, no result stated there
+    first): Sym² and the K3 words at τ₁, the two-velocity hub, the blockwise parity theorem with λ = a₀(f₂) = 5 and one parabolic
+    matrix, the datum law with both sides and the thirteen constants, the static-log law; the open constants with their lattice;
+    every cited check rerun on the published data; left: the author line, a reading pass, and the deposit of CHECKS.py with it
+ P10 the exceptional zero as a p-adic statement [N10 write-up] · claim: the factor (1 − χ(𝔭)) of SK:A57 is the trivial-zero factor of a
+    Katz p-adic L-function of the CM field (arXiv:1609.06687 §2.6, arXiv:2202.07286) · H·45 · h (literature) · dead: the interpolation
+    property puts the factor elsewhere
+ P11 watch, nothing to compute until published [D5, N9, N3; SK:A56.O1, SK:A56.O3] · the dissipative 5PM-2SF sector decides: the
+    conifold's dissipative face absent under γ-3 and −2·odd(P) under PB (H·60), the source F₋ (H·30), its constant λ₋ (base τ₁) or
+    −5(1 + 3iL′(χ₋₃, −1)/π) (base τ₃) (H·20 for either), boundary constants not rational (H·25); a 6PM K3 or Calabi–Yau sector decides
+    the region pairing at a new order (H·45)
+ P12 the 15 of I₁ᴹ [N11] · claim: 15 = 3λ, equivalent to the normalization κ = 240 (E₄'s) between I₁ᴹ(8π)⁴ε and the memory coefficient
+    16 · H·25 · h–d · needs the boundary vector of arXiv:2601.16256 (not in the files, not in its Zenodo record either, VAULT V121 part 1)
+ P13 the 1SF rank-two attractor at γ = 0 as the W₃ point's face [E2] · reading · H·35 · min · the threefold is the 2SF CY3′ (SK:A59), so the face is the 2SF one (P17)
+ P14 the δ fork [RC5; SK:A58] · 232.24° (room 15) against 242.42° (room 33); decided by a measurement with σ(δ) ≤ 3.4° · H·55 that
+    a measured δ lies nearer 232.24°
+ P16 CY3′ in the 5PM-2SF dissipative observables [branch register R1 P4; SK:A59.O1] · claim: the 2SF threefold CY3′ (arXiv:2401.07899
+    eq. (17)) enters the 5PM-2SF radiated energy, recoil or dissipative angle, as the 1SF threefold enters the 5PM-1SF ones · H·45 ·
+    watch · dead: a published 5PM-2SF radiated energy or recoil whose non-polylogarithmic functions are K3 periods only
+ P17 the weight-2 piece at the crossing point [branch RC21; SK:A59] · claim: the H¹(32a)(−1) of SK:G10 at γ = 0 is in CY3′, seen
+    through the rank-4 Frobenius or the Hadamard description of arXiv:2401.07899 (Π(z) = (1 + 2¹⁰z)^{−1/2}·Π_Had(z/(1 + 2¹⁰z)²)) ·
+    holds: the weight-2 piece 32a is there · dead: it is not · H·50 · h–d
+ P18 the Fricke-point defect [branch RC22; SK:A60] · claim: δ = −((N − 6)a₀ + 5Nσ_χ)/(3N) follows from the level-1 cocycle on the
+    matrices B_d of T · holds: a proof · dead: a sector where the closed form fails (beyond the 54) · H·70 · h
+ P19 a geometric reason for the anharmonic triangle [branch RC23; SK:A59] · claim: the two threefolds against the sunrise and banana
+    families under the value match γ² = t = k + 1 realize the S₃ · dead: no such map within the cited families · H·20 · h
+ parked (no work planned): the closed formula of the constants 22/5, 135/13, … as generalized Dedekind sums [RC14] (the constants are exact since SK:A60; a closed form along a general g stays open); a closed form of v*
+ through the AESZ34 periods [N5]; the 6PM tests [N3] until published
+
+━━ §3 · THE STACK'S OWN FRONTS (moved here verbatim on 2026-12-25 from theory/MAP.txt and theory/RETHINK.txt 1.4 §6) ━━
+from MAP:
+arithmetic (SK:A43§24–§28, ENGINE §12.7–§12.11, §6b, §10b)
+ 1 the converse of 12.7.3 is dead (SK:A43§28); its rate is the share of 2-rank 3 in Cl(Q(E[2])) (SK:A43§29); open: a
+   proof of dim Sel_str = r₂, the limit of the share; ε closed at composite N, 2p up to κ_E
+ 2 the E7 column on (5·10⁵, 10⁶]: needs the LMFDB rank-3 curves (the API answered a check page; census coverage 0.62)
+ 3 a proof of codim₂ = dim E[2]^{I₂} at ramified 2 (computed, SK:A43§28); 4-descent at the 9 rank-2 cells; form side at rank 3
+ 4 the integer winding rule (SK:A27); the undecided N8 cells; X^209-optimal curve; closed forms of t, A/B, N(7) (EN:P6)
+scribers (FR.V2, cheap and informative first)
+ 1 FR.V3 predictions with kill conditions · 2 the master level 462 count (done: a container, SK:A48) · 3 FR.F14 at γ = 3 (PROVED at function level 2026-12-24, BR.G8) · 4 UM:Seam10
+ 5 FR.F4 ledger for forks (A) and (B) · 6 FR.F7 controls on rooms (done, A45) · 7 FR.O5 fit of log r_k · 10 FR.O1 proof of N(7) = 2N(1)
+from RETHINK 1.4 §6 (item 1 is done: SKELETON A56; item 6 is P14):
+ 1 the observer as a physical quantity. Four runs on 2026-12-25 (SK:A51 to SK:A54; each block keeps its kills): the observer's
+   datum on the kinematic line is the coefficient of the conifold vanishing period, and physics is the route average (A51); every
+   K3 function of the 2SF result is r-graded, and the prescription averages two causality routings (A52); the only routing number
+   c_M sits in the W₆-trivial sector (A53); the W₆-odd part of the K3 sector vanishes identically on the arc, blockwise
+   ({O20}, {E10, O22}, {E13, O8, O23}), with no c_M and no other boundary datum (A54, four points, about 20 digits). What stands:
+   gravity fixes the odd sector by a parity identity, with no free number. Next: question, a symbolic proof of the three blocks
+   through the odd line O; question, whether the blocks are the potential and memory regions (needs region-tagged data);
+   question, whether 6PM or third self force puts a free number in front of an r-kernel. Otherwise item 1 rests here.
+ 2 the dead section (15620 lines of corpus readings killed earlier) mined for seams: a finished result waits for review in the
+   task "Mine the dead claims for seams". Cheap.
+ 3 outside mathematics on π, ln and e (new results on period identities and AI-found formulas): never searched outside the corpus
+   (NU.C17, search/). Cheap: a literature pass with a kill list.
+ 4 a proof of the codec formula by optimal embeddings of quadratic orders (SK:T15): the one PROVED item that would turn the room
+   face into a theorem. Days.
+ 5 where the pencil itself appears in physics, given that electrodynamics does not carry it at O(α⁴), O(α⁵): undecided; first
+   test, the first self-force at 4PM (the elliptic K(1 − x²)) read as the pencil at the W₆ points.
+ 6 the δ_PMNS fork 242.42° against 232.24°: a choice of field, Q(√−33) against Q(√−15), not a sign (|cos δ|² 3/14 against
+   3/8); each room's residual freedom is the branch δ ↦ δ + π of √u, already fixed by data at 3σ, and the R11 orientation fixes
+   the prime (SK:A54). Decided by a measurement with σ(δ) ≤ 3.4°; no internal route left. Parked until data move.
+ 7 the remaining observer questions: the χ₈/χ₋₈ square of double deaths at 6912; whether a GLOBAL death in a twin cell is also a
+   relation (SK:A50). Small, engine side.
+ 8 engine depth (E7 column, N8 cells, winding integer, N(7) = 2N(1)): parked unless a result would change §1.
+
+━━ §4 · CALIBRATION (estimates H·n, editable; moved verbatim from the session's theory_whole v2 §10) ━━
+ settled (PROVED or COMPUTED): the hub is the curve of the two velocities and its scribers are their signs · SK:A54 · v* as one
+ loudness squared · the fork is one bit · the K3 period and the memory source share the Atkin–Lehner classes · the CM data are
+ L′(χ_D, −1)/π times rationals (NF.30)
+ the observer of the umbrella map is the conifold's vanishing period, and "selector" means the memory–potential cancellation that fixes
+ the memory boundary integrals: H·80
+ the closure "conifold condition fixed by level-2 data at the static point through a split prime" recurs elsewhere on the hub: H·30;
+ as a mechanism on all rooms: settled (NF.25, NF.27)
+ the mechanism is an exceptional zero in the sense of p-adic L-functions: H·45 (was 40; NF.30 gives the datum it multiplies)
+ the exceptional-zero factor is (1 ∓ σ) times the base datum in all 13 rooms: settled up to the sign (NF.34, DD.9)
+ the Atkin–Lehner sign selects the genus at two-genus elliptic points (plan D4): H·50
+ λ₋ is made of Apéry's ratio at the static point: settled (NF.33); λ₋ in the weight-3 and Dirichlet field: dead (DD.14); α + γ̄ is
+ the CM period: H·40 → DEAD 2026-12-25 (P3 sharpened; the imaginary constants are weight-3 CM values) · the datum law at fixed points, even and odd: settled (NF.37, proved) · an odd datum is a three-variable Mahler
+ measure of a hub polynomial: H·35 · the cusp-form datum carries the critical L-values through the gradient: H·35 → PROVED 2026-12-25 at ε = +1, the value at ε = −1 (P4, PR.A57.4)
+ the potential-only 2SF v-series has radius √8/3 (NF.32): H·70 → DEAD as frozen 2026-12-25 (P1, non-discriminating; SK:A56)
+ the region split repeats at 6PM wherever a K3 or Calabi–Yau period meets a pseudo-threshold: H·45
+ the conservative/dissipative split is a W₆ sheet choice for the memory region (γ-3 = descent to the quotient): H·70 as a reading; the
+ dissipative-face prediction of NF.16: H·60
+ the dissipative 5PM-2SF K3 sector is sourced by F₋ (NF.28): H·30; its conifold constant is λ₋ (base at the static point) or
+ −5(1 + 3iL′(χ₋₃, −1)/π) (base at the crossing point): H·20 for either
+ the hexagon's band-edge free energy at the crossing point is more than the shared field Q(√−3) (L11): H·15
+ "memory = the ζ(3) side" beyond 5PM: H·15 (6PM memory carries π², NF.16)
+ the wall c is the hub's bridge to the room and this is why c is "the physical wall": H·40 (c is the only bridge from the seed's own hub)
+ the edge triad Q₈ at level 42 carries a physical sector: H·15
+ the four horizons as one law (three physical points, three completing regions): H·60
+ flavour dictionary survives all registered tests: H·5 (the stack's own figure)
+ the δ fork: a measured δ nearer 232.24° (room 15) than 242.42° (room 33): H·55
+ "the seed's sums are split primes that clock the phases" as a law beyond the three cases: H·10
+
+━━ §5 · STRATEGY FOR THE NEXT SESSIONS ━━
+ 1 test before building: P2 held (2026-12-25, not independent of G6); P15 ran on the published data (dead as frozen, the comparison
+   separates the tail region, SK:A56 σ2.9c); a further region test needs a 6PM or a dissipative 5PM-2SF publication (P11)
+ 2 name the constants: P3 named the imaginary halves (weight-3 CM) and died for the real halves λ₋, a₃, ν₆, A₆; P21 and P26 died
+   too (2026-12-25, σ2.9e), and P27 (σ2.9f: every CM invariant at every power of π, 320 digits): the real halves carry a
+   transcendental outside the CM, genus and unit-logarithm spans, and the line stops here until a new shape has a reason (the cusp
+   side, P22, is the one left); the logarithms that a higher Green function G₂(b, Wb) would give at these discriminants are those of
+   2 and 3, already in P26; P29 (σ2.9g): a base change b ↦ γb maps (λ₋, μ₋/2, 1) by an integer matrix, so λ₋ is a constant of the
+   CM orbit and not an artefact of the base point; P32 (σ2.9i): c(t₁ + n) = (3n² + 3n + 1)c₀ + Ln − a₀(F)n³/3 + i n²ι/2, the cubic
+   term the constant term of F along the translation, the linear term L (0 for F₋, 5/3 for F(1, −1)) not yet explained; P33
+   (σ2.9j): the whole base change is one formula in ℰ at t₁, W₆t₁ and the cocycle ψ_{M_n}, whose coefficients for E₄(dτ) are
+   rational plus iζ(3)/(d³π³); L is fixed by that formula but not by ψ alone; P34 (σ2.9k): the real constants are not
+   elliptic trilogarithms at torsion points of order dividing 6 either (ray-class Hecke L-values at s = 3 of conductor dividing 6)
+ 3 join the faces: P4 held and is a lemma (PR.A57.4); P22 (σ2.9g) read the free cusp values through the Heegner-cycle signs of
+   their CM fields: right at 16 of 18 points, wrong at the two period values of 14.4.a.a at D = −56 (dead as frozen); the next step
+   there is the Atkin–Lehner-ramified form of the cycle dictionary (P36, σ2.9o: it kills the trivial and genus components at D = −56 and leaves
+   the order-4 ones, non-torsion; the free value sits at the principal class; left: why y_{χ₄} = y_{χ̄₄}); any dictionary that reads the cycle through the
+   isotypic parts of L(f/K, χ) gives one answer for all three D = −56 points of 14.4.a.a (their trivial part is non-zero), so the two
+   period values there need a mechanism other than torsion of the cycle; a two-point regulator for λ₋ lands, by the known theory, in
+   the spans that P21, P26 and P27 already searched
+ 4 make the closed core usable: P9 (preprint) and P5 (Lean) turn A55–A57 into a citable, checkable object without new blocks
+ 5 wait on data: P11, P12, P14 carry registered kills and need no computation; set watches on the literature
+ 6 not now: engine depth (§3 arithmetic fronts), more digits of flavour numbers, new numerology without a map
+
+━━ §6 · LOG ━━
+ 2026-12-25 1.0 installed from the session plan v6 (VAULT V117 part 1): its DONE and DEAD items left the plan (results in SKELETON
+ A55–A58, DD entries in VAULT V116); open items P1–P14 keep the kills frozen in v6, P1 gains its data source; the open fronts of MAP
+ and RETHINK 1.4 §6 moved to §3; the calibration of theory_whole v2 moved to §4; §5 new
+ 2026-12-25 P1 run (CHECKS radius_2512): DEAD as frozen and non-discriminating, R(v²) = 1.00 in every part of the published series;
+ result in SKELETON A56, data VAULT V118 part 4; its text as frozen:
+ P1 the radius of the potential-only 2SF series [G4 = D2 = E1 = F3; SK:A56.O2] · claim: the v-expansion of the potential-only 5PM-2SF
+    angle (or radial action) of arXiv:2512.23654 has its nearest singularity at the conifold velocity v = √8/3, |c_{n+2}/c_n| → 9/8,
+    with an algebraic half-integer exponent · H·70 · min · holds: the ratio test on the published coefficients gives √8/3 within 1 %
+    · dead: a radius off √8/3 by more than 1 % · data: the ancillary file GR_potential_radial_action.m of arXiv:2512.23654 v3
+    (61479 bytes, sha256 01c87106384ee8b83df8911d7fff50e477bb7cb2f1071bdf158e52efe31a10df; public on arxiv.org; it writes the series
+    in ym1 = σ − 1, so the series is first re-expanded in v² = 1 − 1/σ²) · reach: the region split of SK:A56 seen in a second,
+    independent calculation
+ P15 new (the series against the potential part of ancillary.m)
+ 2026-12-25 1.1 the branch record of the session (version 5 of its files; VAULT V120) folded: its open items RC21–RC24 became P17–P20
+ with their frozen kills; its register R1 (sha256 8d5fb7282984ccde…, frozen 16:20): R1 P1–P3 are the claims of P11 (H·60, 30, 25),
+ R1 P4 became P16, R1 P5 is P14 (H·55); RC20 (the re-attribution) done by SK:A59 and five dated lines; RC10, RC11, RC14–RC19 done or
+ dead in the branch (SK:A59, A60); its DD.7 verdict overturned (SK:A60: the CM datum at i is −1/2 − (10G/π²)i)
+ 2026-12-25 1.2 P2, P3, P4 run (VAULT V119; frozen texts there, part 1): P2 HOLDS, m₄ = 1, −17, 23 (CHECKS gravity_engine), a restatement
+ of G6, SK:A58; P3 DEAD as sharpened for λ₋, a₃, ν₆, A₆ (100 digits, height ≤ 10⁴), the frozen 60-digit kill non-discriminating (seven
+ chance relations that fail at 110 digits), μ₋ = 960√2·L(8.3.d.a, 3)/π⁴, b₃ = 240√3·L(12.3.c.a, 3)/π⁴, B₆ = 240√6·L(g₂₄, 3)/π⁴, DD.14
+ dead for μ₋ (CHECKS p3_odd_constants); P4 HOLDS and is proved, PR.A57.4 (CHECKS p4_cusp_datum); results in SKELETON A57, A58 (σ2.9a);
+ P21, P22 new
+ 2026-12-25 1.3 the Zenodo records 10.5281/zenodo.19680912 and 10.5281/zenodo.14604438 read (VAULT V121): CHECKS s4, s10, s11, s13 and
+ part (e) of b31 rerun, output identical to the record; P15 DEAD as frozen (tailpot is potential plus tail; π² equal at 25 orders,
+ logs −64 × pole, tail rational 93536/4725 at v⁰; CHECKS p15_tail_split; SKELETON A56); RC1b closed (−9728/135 in θ, −4864/135 in
+ θ/2); g₂₄ = 24.3.h.b (CHECKS g24_label; SKELETON A57); P20 HOLDS (the polylogarithmic terms alone miss the static-log coefficient
+ π·10593/700 at D³; CHECKS p20_static_log; SKELETON A59); P15 and P20 leave §2, frozen texts in VAULT V121 parts 3 and 6; P12 still
+ without its boundary vector
+ 2026-12-25 1.4 the core budget raised from 150 KB to 160 KB (the core was full at 153525 bytes; HOWTO §2, CHECKS core_budget); P23 (H2)
+ and P24 (H1) frozen and run (CHECKS static_log_laws): both DEAD as frozen; computed beside them: 8√(σ² − 1)P₁ = A_odd and
+ 8√(σ² − 1)P₂ = (B − 2A)_odd, the −64 law at 1SF (θ⁽⁵·¹⁾ Log[γ − 1] = −32P₁), the P20 series equal to impulseVExpansion.m at v³–v²⁹;
+ results in SKELETON A56, A59 (σ2.9d); P23, P24 leave §2, frozen texts in VAULT V122 part 1
+ 2026-12-25 1.5 P25 (H1 as the pole times one logarithmic kernel, CHECKS p25_logkernel), P21 (the genus-split product basis) and P26
+ (logarithms of units, both CHECKS p21_real_constants) frozen and run: all DEAD as frozen, positive controls found; results in
+ SKELETON A56, A57 (σ2.9e); the three leave §2, frozen texts in VAULT V123 part 1
+  2026-12-25 1.6 P27 (the π-graded span of the CM invariants, CHECKS p27_graded, 320 digits) frozen and run: DEAD as frozen, controls
+ b₃, B₆ found; result in SKELETON A57 (σ2.9f); P27 leaves §2, frozen text in VAULT V123 part 5
+ 2026-12-25 1.7 P28 (base change against the cocycle basis, dead as frozen: its basis left out λ₋, μ₋), P29 (the base change as an
+ integer lattice map on λ₋, μ₋/2, 1: holds; CHECKS p28_base_change) and P22 (Heegner-cycle signs, CHECKS p22_cycle_signs: dead as
+ frozen, 16 of 18) frozen and run; results in SKELETON A57 (σ2.9g); the three leave §2, frozen texts in VAULT V124 part 1
+ 2026-12-25 1.8 P30 (the 10 of the base change as 2a₀(f₂) or −a₀(F)/3, CHECKS p30_rational_step) frozen and run: DEAD as frozen
+ (the step of F(1, −1) is 15); side identity: the real constant of F(−1, −1) is 6 − λ₋; result in SKELETON A57 (σ2.9h), frozen text
+ in VAULT V124 part 5
+ 2026-12-25 1.9 P31 (the base-change cubic without a linear term, dead as frozen at F(1, −1), n = 3) and P32 (with the linear term L,
+ holds at the held-out base points; CHECKS p32_base_cubic) frozen and run; result in SKELETON A57 (σ2.9i), frozen texts in VAULT V124
+ part 7
+ 2026-12-25 1.10 P33 (the base change from the Eisenstein cocycle, CHECKS p33_cocycle) frozen and run: (i) and (ii) hold (ψ_{M₁}
+ of E₄(dτ) in closed form; the formula rebuilds all four sign choices), (iii) dead as frozen (L is not read off ψ alone); result in
+ SKELETON A57 (σ2.9j), frozen text in VAULT V124 part 9
+ 2026-12-25 1.11 P34 (the elliptic-trilogarithm shape: ray-class CM L-values at s = 3, CHECKS p34_trilog, 300 digits) frozen and run:
+ DEAD as frozen, planted control found at height 35; result in SKELETON A57 (σ2.9k), frozen text in VAULT V124 part 11
+ 2026-12-25 1.12 P9 started: the preprint draft preprint/gravity_core.md (derived, MANIFEST tool row; Markdown only, no PDF); while writing, one slip
+ found and corrected on the shelf first (SKELETON A55 σ2.9l: the null relation is y₁² = 2y₀y₂) and the CHECKS dispatcher made to write
+ the entries that s32_eisenstein_law and s33_datum_identity load (runpy), so both run standalone; the signs of k(F₋, τ₃) and k(E(−,−), τ₆) settled as + (SKELETON A57 σ2.9l: the census S15 measured periods against Q|W − χQ without the factor χ(W); CHECKS cm_sign new, s15_cm_census and s25_cm_data_closed_form corrected)
+ 2026-12-26 1.13 P9: audit of every check that measures a W-period against a coboundary (no χ(W) slip beyond S15/S25); the all-positive
+ reading of the census tested and replaced by a theorem: ℰ_f∘W_Q = ε(Q)ℰ_f, the datum changes sign under W_p when ε(p) = −1 and is positive
+ when every ε = +1 (SKELETON A57 σ2.9m, PROOFS PR.A57.5, CHECKS datum_sign); draft Remark 5.5 updated
+ 2026-12-26 1.14 P9: full read of the draft against the shelf; the K3 word formulas proved (G8 σ2.9n, PR.G8.5, CHECKS k3_words_exact), the
+ region split made exact (A56 σ2.9n, s4 separation line), κ₂ = 2k(f₂, i/√2) (A57 σ2.9n), the residual bound 1.5·10⁻¹⁶, the sign of the kernel root r;
+ draft fixes: Markdown tables, four uncited references now cited, labels of Prop. 2.4, 2.5, 4.4, Thm. 4.3
+ 2026-12-26 1.15 the loose ends: the two ledger pointers owed by the fold of 2026-12-25 (VA:V119, PR:A57.4) found in place, the four core
+ checks pass; P35 (the linear term L: (a) dead by argument, (b) the translation formula proved, PR.A57.6, (c) dead as frozen: the cusp form
+ 6.4.a.a has ℓ = −L(f, 2)/(4π²); CHECKS p35_linear_term), P36 (the ramified cycle dictionary: component rule 18 of 18, dead as frozen on
+ the point-to-class side; CHECKS p36_ramified_cycles), P37 (dead: 7 unexplained doublings without 2-torsion) and P38 (holds on 2500 < N ≤
+ 3500; CHECKS p37_doublings) frozen and run; Proposition 4.2 of P9 read exactly on all 36 coefficients (CHECKS prop42_exact); results in
+ SKELETON A56, A57, D27 (σ2.9o); the four leave §2, frozen texts in VAULT V125 part 1
+ 2026-12-26 1.16 P39 (the EN:P5 doubling as the Ω·c∞ normalization) frozen and run: DEAD as frozen, the factor between the census
+ normalization and the BSD real periods is 1/2 at Δ < 0 and 1/4 at Δ > 0 for doubled and undoubled curves alike (CHECKS p37_doublings:omega);
+ Theorem 4.3 of P9 loses its last COMPUTED label: the potential odd parts of {E10, O22} and {E13, O8, O23} are non-zero as functions
+ (PROOFS PR.A56.7, CHECKS blocks_nonvanishing); results in SKELETON A56, D27 (σ2.9p); P39 leaves §2, frozen text in VAULT V126 part 1
+ 2026-12-26 1.17 P9: final read of the deposit version against SKELETON σ2.9p; the shelf needed no change; draft fixes: the abstract's count of
+ unnamed constants (four, not six), the base-change cubic stated for the two W₆-odd forms only, Prop. 4.4 pointed to the proved non-vanishing,
+ Open question 7.6 relettered, table captions numbered, math markup normalized (\rm, \Bigl, \tag; 0 parser warnings); 55 cited checks rerun
+━━ END ━━
+┄┄ end PLAN 1.17 ┄┄
+[sh.PLAN2] THE WORKING PLAN, VERSION 2.1, AS IT STOOD BEFORE THE REWRITE TO 2.2 ⇐ theory/PLAN.txt (meta), SKELETON A57 · moved verbatim 2026-12-26
+why here: PLAN 2.2 rewrites §1 to §4 after the Fricke-point reading (σ2.9r) and its proof at the static point (σ2.9s); the 2.1 text below keeps the wording of the items as they stood
+┄┄ begin PLAN 2.1 (verbatim) ┄┄
+PLAN · The Three Scribers Theory · the working plan · 2.1 · 2026-12-26
+what this file is: the live open work only, each item with its next door, its blocker and its payoff, its kill condition frozen before any
+run, and a short forward view; layer meta (theory/MAP.txt): a view, never a source and never a pointer target; results go to the shelf
+(SKELETON, PROOFS, VAULT, CHECKS, then one LEDGER line); an item that is done or dead leaves this file in the same pass (its frozen text to
+VAULT, its result to the shelf, one line to §5); companions: theory/WHOLE.txt (the theory as one object), theory/RETHINK.txt (strategy)
+history: versions 1.0 to 1.17 (2026-12-25 to 2026-12-26), with their state screens, the stack's fronts of MAP and RETHINK 1.4, the full
+calibration list, the strategy notes and the log of runs P1 to P39, are kept verbatim in skeleton/SHADOW.txt [sh.PLAN1] and in
+.archived-files/2026-12-26_pre_sigma2.9q.zip; P-numbers are never reused
+how to resume: read §1 and §2; before a run, freeze its kill condition in §2 (holds · dead · data); after it, write the result to the shelf
+by HOWTO §2, move the item out and add one line to §5
+marks: H·n = prior that the item holds, n percent, an estimate, editable; cost: min · h (hours) · d (days) · wk (weeks)
+principle: value × cheapness × reach (the number of faces a positive result would join); a physics test reachable from public data
+comes first; walls not to hammer: more digits of flavour numbers, numerology without a map, the rank-3 converse, engine depth that
+changes nothing in WHOLE §0
+
+━━ §1 · STATE IN ONE SCREEN ━━
+ closed: the gravity core is a theorem (SK:A56, with every step PROVED since σ2.9p); the CM datum law of every Eisenstein Eichler integral
+ (SK:A57); the hub X₀(6) as the sign group of two velocities (SK:A55); the δ fork is one bit and waits for data (SK:A58); the preprint
+ preprint/gravity_core.md is ready to deposit (the deposit and the author line are outside this plan)
+ closed on 2026-12-26 (σ2.9q): the free cusp values at W_N points follow two exact moves (D = −56, −136, −328), conjugation (σ ↦ σ⁻¹) and the ramified Atkin–Lehner
+ classes (σ ↦ σ[𝔭], sign w_p), PR.A57.7; the linear term ℓ of the base-change cubic is read off the Fricke cocycle, so the cubic carries
+ no constant beyond its free value c₀ (SK:A57); the Fermi-line constant d m(P_k)/dk is the imaginary period of the fibre at k = 1, …, 7, so
+ the lattice Green function is a period (SK:L3); the archimedean component group explains part of the EN:P5 doublings (SK:D27)
+ what is missing: (a) a name for the free values, the one class of constants the two cocycles do not fix: the real odd constants λ₋, a₃,
+ ν₆, A₆ and the free cusp values (every tested span dead: CM, genus, unit logarithms, π-graded CM, elliptic trilogarithms at 6-torsion,
+ Hecke characters of conductor dividing 24; since σ2.9r the four real constants are the values S₂^f(i/√N) of three Fricke-odd Eisenstein
+ series at their Fricke points, levels 2, 3, 6, the half of the Eichler data that no single-valued quantity reads, SK:A57);
+ (b) the dissipative 5PM-2SF sector and any 6PM K3 or Calabi–Yau sector (published data); (c) the δ measurement; (d) the 2-part of seven
+ torsion-free EN:P5 doublings
+
+━━ §2 · THE LIVE ITEMS (kill conditions frozen; ordered by value × cheapness) ━━
+ A · cheap, no blocker (run next)
+ P7 the room's weight-4 data and the tone channels [G5 = F5] · claim: the even data of the four W₁₄-fixed points, ζ_K(2) ± the genus
+    product of χ₋₇χ₈, are the χ₂-channel of the 1 : 9 : 9 channels of 14a/K (BOD.31) · H·30 · min · dead: no rational ratio of height ≤ 100
+    · blocker: none (the channel values are in VAULT through BOD.31) · payoff: the room face joined to the datum law
+ P18 the Fricke-point defect [RC22; SK:A60] · claim: δ = −((N − 6)a₀ + 5Nσ_χ)/(3N) follows from the level-1 cocycle on the matrices B_d of T
+    · holds: a proof · dead: a sector where the closed form fails (beyond the 54) · H·70 · h · payoff: the thirteen observer constants of
+    SK:A60 as one formula
+ P43 the remaining EN:P5 doublings [follows P40; SK:D27] · claim: the seven torsion-free doublings at Δ > 0 with the generator off E(ℝ)°
+    (1833d1, 2121b1, 2343h1, 2397d1, 3515a1, 4191a1, 4371b1) have an even index [E(Q) : Z·y_D] at every cell for a 2-adic reason visible in
+    E(Q₂)/E⁰(Q₂) or in the Manin constant of the optimal curve · next door: the image of the generator in E(Q₂)/E⁰(Q₂) and in E(ℝ)/E(ℝ)°
+    jointly, against the ratio-1 curves of the same census · holds: one local invariant separates the seven from all ratio-1 curves at Δ > 0
+    · dead: no local invariant at 2 or ∞ separates them · H·35 · min–h · payoff: EN:P5 closed as a statement about component groups
+ B · a day or more, no outside data
+ P5 Lean [G6, D7] · the identity √|D|k = ∂_y(yℰ_f) as a finite Fourier computation, the gradient lemma, the lemma of PR.A57.1 as cocycle
+    algebra, the three coefficient relations of PR.A56.3, PR.A56.4 as polynomial identities; Mathlib has what they need, the L-value
+    identities stay the GAP5 of LEAN.txt · H·60 · min–h · dead: a step that needs a missing Mathlib theory · blocker: the Lean toolchain
+    download is refused by this network (SH:Z12); the statements can be written here, the kernel check runs elsewhere · payoff: the closed
+    core as machine-checked algebra
+ P17 the weight-2 piece at the crossing point [RC21; SK:A59] · claim: the H¹(32a)(−1) of SK:G10 at γ = 0 is in CY3′, seen through the rank-4
+    Frobenius or the Hadamard description of arXiv:2401.07899 (Π(z) = (1 + 2¹⁰z)^{−1/2}·Π_Had(z/(1 + 2¹⁰z)²)) · holds: the weight-2 piece
+    32a is there · dead: it is not · H·50 · h–d · payoff: the third special point of the threefold read like the first two
+ P19 a geometric reason for the anharmonic triangle [RC23; SK:A59] · claim: the two threefolds against the sunrise and banana families
+    under the value match γ² = t = k + 1 realize the S₃ · dead: no such map within the cited families · H·20 · h
+ P6 three-variable Mahler measures [G3] · claim: a three-variable lift of the pencil P_k has measure a rational multiple of
+    L(12.3.c.a, 3)/π² or L(8.3.d.a, 3)/π² · H·35 · min (literature) + h · dead: none among the lifts of height ≤ 2 at 30 digits · payoff:
+    the odd data of SK:A57 as Mahler measures, the even ones already are
+ P10 the exceptional zero as a p-adic statement [N10] · claim: the factor (1 − χ(𝔭)) of SK:A57 is the trivial-zero factor of a Katz p-adic
+    L-function of the CM field (arXiv:1609.06687 §2.6, arXiv:2202.07286) · H·45 · h (literature) · dead: the interpolation property puts the
+    factor elsewhere · payoff: the first new shape for the free values since P34 (§3 item 2)
+    · sharpened by σ2.9r: the object is the Fricke value S₂^{f₂⁻}(i/√2) of E₄ − 4E₄(2τ); the 3-adic question is whether its counterpart at
+    the split prime above 3 is a 𝔭-adic logarithm of a 𝔭-unit (an ℒ-invariant); next door: the p-adic Eichler integral of f₂⁻ at e₂
+ C · waits on published data or a measurement (no computation planned; set watches)
+ P11 the dissipative 5PM-2SF sector [D5, N9, N3; SK:A56.O1, SK:A56.O3] · the conifold's dissipative face absent under γ-3 and −2·odd(P)
+    under PB (H·60), the source F₋ (H·30), its constant λ₋ (base τ₁) or −5(1 + 3iL′(χ₋₃, −1)/π) (base τ₃) (H·20 for either), boundary
+    constants not rational (H·25); a 6PM K3 or Calabi–Yau sector decides the region pairing at a new order (H·45) · blocker: publication
+ P16 CY3′ in the 5PM-2SF dissipative observables [R1 P4; SK:A59.O1] · claim: the 2SF threefold CY3′ (arXiv:2401.07899 eq. (17)) enters the
+    5PM-2SF radiated energy, recoil or dissipative angle, as the 1SF threefold enters the 5PM-1SF ones · H·45 · dead: a published 5PM-2SF
+    radiated energy or recoil whose non-polylogarithmic functions are K3 periods only · blocker: publication
+ P12 the 15 of I₁ᴹ [N11] · claim: 15 = 3λ, equivalent to the normalization κ = 240 (E₄'s) between I₁ᴹ(8π)⁴ε and the memory coefficient 16 ·
+    H·25 · h–d · blocker: the boundary vector of arXiv:2601.16256 (not in its files or its Zenodo record, VAULT V121 part 1)
+ P14 the δ fork [RC5; SK:A58] · 232.24° (room 15) against 242.42° (room 33); decided by a measurement with σ(δ) ≤ 3.4° · H·55 that a
+    measured δ lies nearer 232.24° · blocker: the measurement
+ D · readings and the parked engine depth (no work planned; each keeps its blocker)
+ P13 the 1SF rank-two attractor at γ = 0 as the W₃ point's face [E2] · a reading; the threefold is the 2SF CY3′ (SK:A59), so the face is
+    the 2SF one and the item follows P17 · H·35
+ engine depth, parked (WHOLE §0 does not change if one of them succeeds; RETHINK 4.5): the p = 7 per-character F test at a level 49m (the
+    choice of m is open, no reason to prefer one); a non-real absolute anchor at 325; the N8 cells 749a1, 791c1 undecided (needs the 10 GB
+    Shimura engine, weeks); the Eichler cells 690e1, 966d1 not built (two builds, days); the integer winding rule SK:A27 (open after the
+    fresh-level test, no new idea); the rank-3 form side (Pacetti–Tornaría machinery) and the E7 column on (5·10⁵, 10⁶] (needs the LMFDB
+    rank-3 curves); the ramified-2 bound and the nine rank-2 cells without points (4-descent); the genus formula at 33 (Φ_N/−12 = 5/3, the
+    level-21 control offered); 26202 mod 2, the Sturm run to 9552, K2 at 5538 mod 2, the 26202 saturation and the g₁ points (height about
+    56); the A42 receiver (29-orbit, R4); the χ₈/χ₋₈ square of double deaths at 6912 and the twin-cell GLOBAL deaths (SK:A50); the closed
+    formula of 22/5, 135/13, … as generalized Dedekind sums [RC14]; a closed form of v* through the AESZ34 periods [N5]
+ retired on 2026-12-26 (frozen texts of P40 to P42 in VAULT V127 part 1, the 1.17 text in SH:sh.PLAN1, results on the shelf): P8 (holds,
+    SK:L3 σ2.9q), P42 (holds on clause (i) at levels 34 and 82, SK:A57 σ2.9q), P9 (draft finished; the deposit is
+    outside this plan), P40 (dead as frozen, reverse reading holds, SK:D27), P41 (dead as frozen, the Fricke cocycle fixes ℓ, SK:A57), the
+    question of σ2.9o on y_{χ₄} = y_{χ̄₄} (closed, PR.A57.7); the fronts of MAP and RETHINK 1.4 copied into 1.0 §3 (they are the items above
+    or parked); the calibration list of 1.17 §4 (its live estimates are the H marks above, the settled ones are on the shelf)
+
+━━ §3 · FORWARD VIEW ━━
+ 1 make the closed core usable: the preprint deposited with CHECKS.py (portable data paths since σ2.9q: CHECKS_DATA) and the Lean
+   statements of P5; nothing new is needed for this, only packaging
+ 2 the constants: after σ2.9q every constant of the gravity core is rational, a CM or Dirichlet L-value, or a free value (c₀ at a W₆-fixed
+   base point, the free cusp values); the free values are now one well-defined list; the searched spans are exhausted, so the next shape
+   needs a reason: the p-adic one (P10) is the first with a mechanism behind it (the exceptional zero); a regulator of the CM motive is the
+   second; numerical searches without a new shape stop here
+ 3 the physics tests come from outside: the dissipative 5PM-2SF sector, a 6PM K3 sector, a δ measurement (P11, P16, P12, P14); each has its
+   kill registered; watches on the literature are the whole cost
+ 4 the pencil as physics: the lattice Green function of the triangular (honeycomb) hopping model is the period lattice of the fibre at
+   every band energy (SK:L3: DOS = real period, principal value = imaginary period); next readings: the band edges k = −1, 8 and the
+   Van Hove point as the cusps, the Mahler measures m(P_k) as free energies at zero temperature; a condensed-matter observable that
+   carries a fibre's L-value is the first physics face outside gravity
+ 5 the arithmetic face is closed enough: EN:P5 reduces to component groups at 2 and ∞ (P43); the rest of the engine depth stays parked
+ 6 growth gate: a new block only if it closes a seam, kills a claim or compresses; the cycle dictionary (P22, P36, P42) is now one rule and
+   can be stated once when SK:A57 is next consolidated
+
+━━ §4 · ESTIMATES THAT STILL MOVE (the full calibration of 1.17 is SH:sh.PLAN1 part 3) ━━
+ the exceptional-zero mechanism is a p-adic trivial zero (P10): H·45 · the free values lie in a regulator span of the CM motive: H·8
+ (σ2.9r: they are the coordinate the regulator does not read) · the free values are new periods with no L-value expression: H·80 ·
+ the region split repeats at 6PM wherever a K3 or Calabi–Yau period meets a pseudo-threshold: H·45 · the dissipative 5PM-2SF K3
+ sector is sourced by F₋: H·30 · the δ fork nearer 232.24°: H·55 · the Atkin–Lehner sign selects the genus at two-genus elliptic points:
+ H·50 · the flavour dictionary survives all registered tests: H·5
+
+━━ §5 · LOG ━━
+ 2026-12-26 2.0 rewritten as a forward document; 1.17 moved verbatim to SH:sh.PLAN1; P40 (frozen 07:40: the generator off E(ℝ)° at an
+ unexplained doubling) DEAD as frozen, the reverse reading holds 7 of 7 with no false positive to N = 4500 (CHECKS p37_doublings:component);
+ P41 (frozen 07:55: ℓ read off the W₂ cocycle) DEAD as frozen, the Fricke cocycle fixes ℓ (CHECKS p35_linear_term:cocycle); P8 HOLDS and
+ widens to k = 1, …, 7 (CHECKS green_period); the σ2.9o question on y_{χ₄} = y_{χ̄₄} closed by PR.A57.7 (CHECKS p36_ramified_cycles:conj);
+ P42 (frozen 08:20 in this file) HOLDS at levels 34 and 82 (CHECKS p36_ramified_cycles:levels); results in SKELETON A57, D27, L3
+ (σ2.9q), frozen texts and outputs in VAULT V127; P43 new
+ 2026-12-26 2.1 P44, the eleven naming tests Q1–Q11 and the added X1–X4 (frozen texts VAULT V128 part 1): X3 (the Fricke-point reading of the
+ seven odd constants) HOLDS at the held-out level 3; Q1, Q3, Q5, Q6, Q7, Q9, Q11, X1 DEAD as frozen; Q2 voided P34 by its own conditions and
+ its re-run is dead; Q4 (a) dead, (d) holds (3t₁ = e₂ + 1 ties the sign choices); Q8 unipotent, mixed; Q10, X4 not run; results in
+ SKELETON A57 σ2.9r, PR.A57.8, CHECKS fricke_free_values
+━━ END ━━
+┄┄ end PLAN 2.1 ┄┄
+
+[sh.FOLDLAW1] PREPRINT preprint/fold_law.md §5.6 TO §5.10 AS THEY STOOD BEFORE THE ONE-TABLE §5.6 ⇐ SKELETON A57 σ2.10h to σ2.10l, VAULT V140 parts 10 to 14 · moved verbatim 2026-12-28
+the numbers are unchanged in the new §5.6 table; the section numbers named in SKELETON σ2.10h to σ2.10l (§5.6, §5.7, §5.8, §5.9, §5.10) refer to this text
+### 5.6 Two non-squarefree levels
+
+At $N=18$ and $N=50$ the Atkin–Lehner involutions of the exact divisors $2,9,18$ and $2,25,50$ act with the eigenvalues of the newform (not determined by $a_p$ when $p^2\mid N$, where $a_p=0$); otherwise the fold system is unchanged. **[COMPUTED]**
+
+| form ($a_2$, $a_3$, $a_5$) | involution | $D$ | form | observed | exact, joint traces | exact, all folds |
+|:--|:--|:--|:--|:--|:--|:--|
+| 18.4, (2, 0, -6) | $W_{9}$ | -36 | [18, 198, 545] | 2 | 2 | 2 |
+| 18.4, (2, 0, -6) | $W_{18}$ | -72 | [18, 432, 2593] | 0 | 1 | 1 |
+| 50.4, (2, 7, 0) | $W_{25}$ | -100 | [50, 550, 1513] | 2 | 2 | not run |
+| 50.4, (2, 7, 0) | $W_{50}$ | -200 | [50, 1200, 7201] | 1 | 1 | not run |
+| 50.4, (2, 2, 0) | $W_{25}$ | -100 | [50, 550, 1513] | 2 | 2 | not run |
+| 50.4, (2, 2, 0) | $W_{50}$ | -200 | [50, 1200, 7201] | 1 | 1 | not run |
+| 50.4, (-2, 8, 0) | $W_{25}$ | -100 | [50, 550, 1513] | 1 | 1 | not run |
+| 50.4, (-2, 8, 0) | $W_{50}$ | -200 | [50, 1200, 7201] | 1 | 1 | not run |
+| 50.4, (-2, -2, 0) | $W_{25}$ | -100 | [50, 550, 1513] | 2 | 2 | not run |
+| 50.4, (-2, -2, 0) | $W_{50}$ | -200 | [50, 1200, 7201] | 2 | 2 | not run |
+| 50.4, (-2, -7, 0) | $W_{25}$ | -100 | [50, 550, 1513] | 1 | 1 | not run |
+| 50.4, (-2, -7, 0) | $W_{50}$ | -200 | [50, 1200, 7201] | 1 | 1 | not run |
+
+The bound equals the observed count at 11 of 12 points. At the level-18 point $W_{18}$, $D=-72$ the bound is 1 and the observed count 0. The level-18 newform is the twist $h\otimes\chi_{-3}$ of the level-6 newform $h$ ($a_2=-2$, $a_3=-3$), and the shifted points $e+1/3$, $e+2/3$ are the two classes $[6,140,817]$, $[6,136,771]$ of discriminant $-8$ on $X_0(6)$, exchanged by $\tau\mapsto-\bar\tau$. By Theorem 3.6 the coordinates of $g$ at $e$ are $(2/\sqrt3)\,\mathrm{Im}\,S_j(h,e+1/3)$ (checked to $10^{-819}$). The exact fold system of $h$ at that point leaves one free number, in the real part only; the observed counts of $h$ there are 1 for the real parts and 0 for the imaginary parts. So the twist fold gives 0, the observed count. The level-50 form with $(a_2,a_3)=(-2,8)$ is the twist of the level-10 form by the even character $\chi_5$, and there the bound equals the observed count without a twist fold.
+
+### 5.7 The twist fold blind
+
+At the levels 45, 63, 75, 98 the rational weight-4 newforms have 16 special points with $\mathrm{Im}\,e\ge0.08$, all fixed by $W_N$, $D=-4N$. Ten of the forms are twists, found from $a_n(g)=\chi(n)a_n(h)$ for $n\le40$. For every point the Atkin–Lehner bound (Theorem 3.1 with the joint traces) and, for the twists, the twist bound of Theorem 3.6 (the exact folds of the source $h$ at the shifted points, joint traces) were computed, and their minimum was frozen. The frozen file has sha256 `7d46b7bed7b00f59dc366eae9651e8270a8f40cc477c628d32863b9ababc87c0` (2026-12-28 02:20:48 UTC); no value of any form at any of these points had been computed. The observation (§5.1, 800 digits) came after. **[COMPUTED]**
+
+| level | form ($a_2$, $a_3$, $a_5$, $a_7$) | twist of | Atkin–Lehner bound | twist bound | frozen | observed |
+|:--|:--|:--|:--|:--|:--|:--|
+| 45 | (5, 0, -5, -30) | — | 1 | — | 1 | 1 |
+| 45 | (4, 0, 5, 6) | 5.4 ($a_2=-4$) $\otimes \chi_{-3}$ | 1 | 0 | 0 | 0 |
+| 45 | (-1, 0, -5, -24) | 15.4 ($a_2=1$) $\otimes \chi_{-3}$ | 2 | 4 | 2 | 2 |
+| 45 | (-3, 0, 5, 20) | 15.4 ($a_2=3$) $\otimes \chi_{-3}$ | 1 | 2 | 1 | 1 |
+| 45 | (-5, 0, 5, -30) | — | 2 | — | 2 | 2 |
+| 63 | (3, 0, 18, 7) | 21.4 ($a_2=-3$) $\otimes \chi_{-3}$ | 1 | 1 | 1 | 1 |
+| 63 | (1, 0, -16, -7) | 7.4 ($a_2=-1$) $\otimes \chi_{-3}$ | 2 | 2 | 2 | 2 |
+| 63 | (-4, 0, 4, -7) | 21.4 ($a_2=4$) $\otimes \chi_{-3}$ | 2 | 2 | 2 | 2 |
+| 75 | (-1, -3, 0, 24) | 15.4 ($a_2=1$) $\otimes \chi_5$ | 1 | 2 | 1 | 1 |
+| 75 | (-3, 3, 0, -20) | 15.4 ($a_2=3$) $\otimes \chi_5$ | 2 | 4 | 2 | 2 |
+| 98 | (2, 5, 9, 0) | — | 1 | — | 1 | 1 |
+| 98 | (2, 2, 12, 0) | 14.4 ($a_2=2$) $\otimes \chi_{-7}$ | 1 | 2 | 1 | 1 |
+| 98 | (2, -5, -9, 0) | — | 2 | — | 2 | 2 |
+| 98 | (-2, 1, -7, 0) | — | 2 | — | 2 | 2 |
+| 98 | (-2, -1, 7, 0) | — | 1 | — | 1 | 1 |
+| 98 | (-2, -8, 14, 0) | 14.4 ($a_2=-2$) $\otimes \chi_{-7}$ | 2 | 4 | 2 | 2 |
+
+All 16 frozen predictions hold. The Atkin–Lehner bound alone holds at 15; its one miss is the level-45 form with $a_2=4$, the twist of the level-5 form by $\chi_{-3}$, where the twist bound is 0 and the observed count is 0. Of the ten twists only this one lowers the bound; the others, odd or even, give a twist bound at or above the Atkin–Lehner bound. (`fold_weight_level:blind2` recomputes both bounds, checks the hash and rescores.)
+
+### 5.8 A blind scan to level 200, and the first failure
+
+Every rational weight-4 newform at the levels $N\le200$ whose forms include a twist, and every rational form at $N=24,40$: 90 special points with $\mathrm{Im}\,e\ge0.08$ at 20 levels (none at $N\ge169$), 56 of them at twists by $\chi_{-3},\chi_{-4},\chi_5,\chi_{-7},\chi_8$. The Atkin–Lehner bound and the twist bound were frozen in four batches, each hashed before its observation: `b16b00c011d2a2efa13b73f649ee6b26824876520377c11dd204c0821a0b6c91` (frozen_A.json, 2026-12-28T03:24:07Z, 54 rows); `eabf192736d3ab0d332da202417cda6febbbd78e0e7333d51c76768ccdcf6491` (frozen_B.json, 2026-12-28T03:38:42Z, 15 rows); `4b6bf496614921b9365bcff14dcf8a2f563e06e2035a1124a605c60c3096786d` (frozen_C.json, 2026-12-28T03:45:56Z, 12 rows); `1573497306df3a3748e13492f5b3d45f6a9ece4ea9471f88aaab2ce932f6e5b1` (frozen_D.json, 2026-12-28T03:53:09Z, 9 rows). **[COMPUTED]**
+
+| level | points | at twists | twist bound lower | Atkin–Lehner bound = observed | frozen = observed |
+|:--|:--|:--|:--|:--|:--|
+| 16 | 1 | 1 | 1 | 0 | 1 |
+| 24 | 2 | 0 | 0 | 2 | 2 |
+| 25 | 6 | 2 | 0 | 6 | 6 |
+| 36 | 1 | 1 | 0 | 1 | 1 |
+| 40 | 3 | 0 | 0 | 3 | 3 |
+| 48 | 3 | 3 | 2 | 1 | 2 |
+| 49 | 4 | 1 | 0 | 4 | 4 |
+| 64 | 5 | 5 | 0 | 3 | 3 |
+| 72 | 4 | 2 | 1 | 3 | 4 |
+| 80 | 6 | 6 | 0 | 6 | 6 |
+| 90 | 5 | 3 | 0 | 5 | 5 |
+| 99 | 2 | 2 | 0 | 2 | 2 |
+| 100 | 3 | 1 | 0 | 3 | 3 |
+| 112 | 7 | 7 | 2 | 5 | 7 |
+| 117 | 2 | 2 | 0 | 2 | 2 |
+| 126 | 8 | 4 | 1 | 7 | 8 |
+| 144 | 7 | 7 | 1 | 6 | 7 |
+| 147 | 8 | 2 | 0 | 8 | 8 |
+| 150 | 9 | 3 | 0 | 9 | 9 |
+| 153 | 4 | 4 | 0 | 4 | 4 |
+| all | 90 | 56 | 8 | 80 | 87 |
+
+The frozen predictions hold at 87 of 90 points, the Atkin–Lehner bound alone at 80. The twist bound lowered 8 points and 7 were observed so. The eighth, at level 48 (the twist of 12.4 by $\chi_{-4}$), is 1 over $L(g,j)/\pi^j$ and 0 once the source's values $L(h,j)/\pi^j$, which are twisted critical values of $g$, are named (computed after the observation). At two points of level 64 ($W_{64}$, $D=-256$; the forms with $a_3=8$ and $a_3=0$, the second with CM by $\mathbb Q(i)$) the observed counts 0 and 1 lie below every bound of this note: Atkin–Lehner 1 and 2, twist from level 32 by $\chi_8$ 2 and 3, same-level twist by $\chi_{-4}$ 6, confirmed at 1400 digits. This is the first failure of the fold law as stated (Question 7.5). Levels 24 and 40 hold at all 5 points.
+
+### 5.9 The shift fold at level 64
+
+At level 64 the point $W_{64}$, $D=-256$ lies in $\mathbb Q(i)$. The twist classes are $\{64.0,64.4,32.2,32.0\}$, $\{64.1,64.3,8.0,16.0\}$ and $\{64.2,32.1\}$, the last with CM by $\mathbb Q(i)$. Theorem 3.7 joins up to four members with up to 28 link rows; without the links the same system returns the Atkin–Lehner bound. Weight 4, computed after the observation of §5.8: **[COMPUTED]**
+
+| form ($a_3$) | Atkin–Lehner bound | shift bound | observed |
+|:--|:--|:--|:--|
+| 64.4, 8 | 1 | 0 | 0 |
+| 64.4, 4 | 1 | 1 | 1 |
+| 64.4, 0 | 2 | 1 | 1 |
+| 64.4, -4 | 2 | 2 | 2 |
+| 64.4, -8 | 1 | 1 | 1 |
+
+Weight 6: 7 special points, the bounds frozen and hashed before observation (sha256 `8fabb14e0b05d78d7dd91bab052f57fa7db1010266e502ffee9031cf71e5325f`, 2026-12-28 04:52:39 UTC). **[COMPUTED]**
+
+| form ($a_3$) | Atkin–Lehner bound | shift bound | frozen | observed |
+|:--|:--|:--|:--|:--|
+| 64.6, 20 | 2 | 2 | 2 | 2 |
+| 64.6, 12 | 3 | 3 | 3 | 3 |
+| 64.6, 8 | 3 | 1 | 1 | 1 |
+| 64.6, 0 | 2 | 1 | 1 | 1 |
+| 64.6, -8 | 3 | 2 | 2 | 2 |
+| 64.6, -12 | 2 | 2 | 2 | 2 |
+| 64.6, -20 | 3 | 3 | 3 | 3 |
+
+The frozen predictions hold at 7 of 7, the Atkin–Lehner bound alone at 4. At level 16 the shift fold alone gives the observed 0. With Theorems 3.3, 3.6 and 3.7 the bound equals the observed count at every point of this note where all three were evaluated.
+
+### 5.10 Every fold, at every point
+
+Theorem 3.7 is evaluated here at any discriminant: the coefficients lie in $\mathbb Q(i,\sqrt2,\sqrt3,\sqrt{|D|})$ and the system is solved modulo primes $p\equiv1\pmod{24}$ in which $2$, $3$ and the primes of $|D|$ are squares. At $9\mid N$ the translations $\tau\mapsto\tau+k/3$ enter through the characters mod 3 (mod 24 when also $4\mid N$); they link a form only to twists that are newforms of the class, so at the level-18 point of §5.6, whose $\chi_{-3}$-twist is the 3-depleted level-6 form, they add nothing and Theorem 3.6 does the work. The twist bound of Theorem 3.6 is evaluated at every weight by the same modular method. **[COMPUTED]**
+
+*Weight 4, consistency.* At 48 of the 71 weight-4 points of §5.6 to §5.8 at levels with $4\mid N$ or $9\mid N$ (the observations were made before), the minimum of the Atkin–Lehner, twist and shift bounds equals the observed count at 47; the exception is the level-48 point of §5.8, whose observation needs the source's $L$-values named. The shift fold lowers the Atkin–Lehner bound at 4 of them, at levels 16, 48 and 64.
+
+*Weight 6, blind.* 26 special points at levels 16, 32, 36, 48, 72, 80; the three bounds and their minimum were frozen and hashed before any value was computed (sha256 `e4aea33fbcbf7eacec558cbb709759aac40f6898d398a80b144ffead603f474d`).
+
+| point | Atkin–Lehner | shift | twist (source) | frozen | observed |
+|:--|:--|:--|:--|:--|:--|
+| 16.6 #0 | 2 | 2 | 2 (4.6 ⊗ χ-4) | 2 | 2 |
+| 16.6 #1 | 3 | 1 | 1 (8.6 ⊗ χ-4) | 1 | 1 |
+| 32.6 #0 | 2 | 2 | — | 2 | 2 |
+| 32.6 #1 | 3 | 3 | — | 3 | 3 |
+| 32.6 #2 | 3 | 3 | — | 3 | 3 |
+| 48.6 #0 | 2 | 2 | 4 (24.6 ⊗ χ-4) | 2 | 2 |
+| 48.6 #1 | 2 | 2 | 4 (24.6 ⊗ χ-4) | 2 | 2 |
+| 48.6 #2 | 3 | 3 | 2 (6.6 ⊗ χ-4) | 2 | 2 |
+| 48.6 #3 | 3 | 3 | 6 (24.6 ⊗ χ-4) | 3 | 3 |
+| 48.6 #4 | 2 | 2 | 2 (3.6 ⊗ χ-4) | 2 | 2 |
+| 80.6 #0 | 2 | 2 | 2 (10.6 ⊗ χ-4) | 2 | 2 |
+| 80.6 #1 | 3 | 3 | 6 (40.6 ⊗ χ-4) | 3 | 3 |
+| 80.6 #2 | 2 | 2 | 4 (40.6 ⊗ χ-4) | 2 | 2 |
+| 80.6 #3 | 3 | 3 | 3 (5.6 ⊗ χ-4) | 3 | 3 |
+| 80.6 #4 | 3 | 3 | 6 (40.6 ⊗ χ-4) | 3 | 3 |
+| 80.6 #5 | 2 | 2 | 2 (10.6 ⊗ χ-4) | 2 | 2 |
+| 80.6 #6 | 2 | 2 | 2 (20.6 ⊗ χ-4) | 2 | 2 |
+| 80.6 #7 | 3 | 3 | 3 (10.6 ⊗ χ-4) | 3 | 3 |
+| 36.6 #0 | 2 | 2 | — | 2 | 2 |
+| 36.6 #1 | 3 | 3 | 3 (4.6 ⊗ χ-3) | 3 | 3 |
+| 72.6 #0 | 2 | 2 | 2 (8.6 ⊗ χ-3) | 2 | 2 |
+| 72.6 #1 | 3 | 3 | 2 (24.6 ⊗ χ-3) | 2 | 2 |
+| 72.6 #2 | 2 | 2 | — | 2 | 2 |
+| 72.6 #3 | 3 | 3 | — | 3 | 3 |
+| 72.6 #4 | 3 | 3 | 3 (24.6 ⊗ χ-3) | 3 | 3 |
+| 72.6 #5 | 2 | 2 | 2 (24.6 ⊗ χ-3) | 2 | 2 |
+
+The frozen predictions hold at 26 of 26 points, the Atkin–Lehner bound alone at 23. The three drops are a shift drop at level 16 (also a twist drop) and twist drops at levels 48 and 72.
+[end sh.FOLDLAW1]
+
+[sh.FOLDLAW2] PREPRINT preprint/fold_law.md, THE PASSAGES MOVED OUT IN THE SPLIT ⇐ SKELETON A57 σ2.10p · moved verbatim 2026-12-28; their content now stands in preprint/eisenstein_period.md
+For the Eisenstein series $E_4$ the same counting leaves exactly one real number per odd Fricke point, the period $J(y)=\int_i^{iy}\tau E_4(\tau)\,d\tau$, which carries the four odd constants $\lambda_-,a_3,\nu_6,A_6$ of the gravity-core preprint [GC].
+· · ·
+4. the Eisenstein case: the free coordinate at an odd Fricke point is one period of $\tau E_4\,d\tau$ (§6).
+· · ·
+## 6 The Eisenstein case: one free number per odd Fricke point
+
+For $E_4$ at $iy$ write $\Lambda(y)=S_2/\pi^2+2yS_1/\pi$, $S_k=\sum_n240\sigma_3(n)e^{-2\pi ny}/n^k$, and $J(y)=\int_i^{iy}\tau E_4(\tau)\,d\tau$.
+
+**Theorem 6.1.** **[PROVED]** (PR.A57.14) $\Lambda(y)=4\int_y^\infty t(E_4(it)-1)\,dt=\pi^{-2}\sum_na_nn^{-2}\Gamma(2,2\pi ny)$, the incomplete Mellin transform of $E_4$ at the centre $s=2$ of $L(E_4,s)=240\zeta(s)\zeta(s-3)$; $\Lambda(1)=1/3$; $$\Lambda(y)=2y^2-\tfrac53+4J(y),\qquad J(1/y)=-J(y),\qquad \Lambda(y)+\Lambda(1/y)=2y^2+2y^{-2}-\tfrac{10}3.$$
+
+On the even Atkin–Lehner signs the reflection law leaves only rationals; on the odd signs one $J$-value per pair $d\leftrightarrow N/d$ survives. This is the Eisenstein instance of Theorem 2.1: an odd fold gives one equation fewer, and the missing equation is the coordinate $J$.
+
+**Corollary 6.2.** **[PROVED]** (PR.A57.14 (5)) The four odd Fricke constants of [GC] are $$\lambda_-=\tfrac{11}3+\tfrac83J(\sqrt2),\quad a_3=6+2J(\sqrt3),\quad \nu_6=-5+4\big[J(\sqrt{3/2})-J(\sqrt6)\big],\quad A_6=-4\big[J(\sqrt6)+J(\sqrt{3/2})\big],$$ with $$\begin{aligned}J(\sqrt2)&=-0.575014174241150062110185590288\ldots, & J(\sqrt3)&=-1.08197668596345502697894661238\ldots,\\ J(\sqrt6)&=-2.58331270828728192636401174398\ldots, & J(\sqrt{3/2})&=-0.309237157661434999034211798956\ldots,\end{aligned}$$ $\lambda_-=2.13329553535693316770617175923\ldots$, $a_3=3.83604662807308994604210677525\ldots$, $\nu_6=4.09630220250338770931919978008\ldots$, $A_6=11.5701994637948677015928941717\ldots$.
+
+**Proposition 6.3** (the Hecke tree of $J$). **[COMPUTED]** (800 digits) The free datum of $E_4$ at $i\sqrt2$ is a named combination of its data at the Hecke images of $T_2$ (ramified), $T_3$ (split) and $T_5$ (inert, all six images), and at $i\sqrt3$ of $T_2$ (2 divides the conductor of $-12$), $T_5$ (inert) and $T_7$ (split): one relation each; across conductors, at $D=-8$ (conductors $1,2,4$) and $D=-3$ (conductors $1,3,9$), the data at the classes of the top conductor determine those of every lower conductor (joint free counts 5 and 4, equal to those of the top conductor alone); at $i$ none (the datum is named). Images in classes with real $q$ carry one free number, images in classes with complex $q$ three.
+
+**Remark 6.4.** **[COMPUTED]** (620 digits; `lambda_incomplete:spans`) $J(\sqrt2)$ is in none of the regulator spans available at the class-number-one point $i\sqrt2$: logarithms of $1+\sqrt2,2,3,7$ over $\pi^j$, quadratic and log-derivative spans, $\Omega^{\pm2}$, $\Omega^{\pm4}$ (Chowla–Selberg), with only noise-height relations. The higher Green logarithms of the pair $(i,i\sqrt2)$ [GZ] have primes $2,7$, inside the first span.
+
+
+· · ·
+**Question 7.3.** **[OPEN]** A name for $J$ at CM points. No archimedean theorem on CM values of Eichler integrals of Eisenstein series was found (Gun–Murty–Rath [GMR] treat transcendence, not CM evaluation; the generalized-Heegner congruences of [BCK] are $p$-adic).
+· · ·
+| Thm. 6.1, Cor. 6.2 | proved | `lambda_incomplete` | 20 s |
+| Prop. 6.3 | computed | `fold_weight_level:jrec` | 12 min |
+| Rem. 6.4 | computed | `lambda_incomplete:spans` | 6 min |
+· · ·
+[GZ] arXiv:1912.12084 (the Gross–Zagier conjecture on CM values of higher Green functions; Corollary 1.4 for class number one).
+
+[GMR] S. Gun, M. R. Murty, P. Rath, Bull. London Math. Soc. (2011), on the transcendence of Eichler-type integrals at algebraic points (read in abstract).
+
+[BCK] arXiv:1512.05032 (congruences of Katz values for generalized Heegner cycles at Eisenstein primes).
+
+
+[end sh.FOLDLAW2]
+
+[sh.LEDGER1] theory/LEDGER.tsv: THE ROWS WHOSE STATEMENT (OVER 180 CHARACTERS) OR NOTE (OVER 40) WAS SHORTENED TO FIT THE CORE BUDGET, AS THEY STOOD BEFORE ⇐ HOWTO §3 (core → shelf) · moved verbatim 2026-12-28; the shortened rows keep their IDs, status, checks and pointers
+EN:P3	OPEN	CLAIM		conjecture; N7: There is no nonzero-torsion cell (winding in (1/m)Λ, m > 1) at any level below 50000.	—	EN:P3; SK:A47	—	2026-12-19	progress by SK:A47: on the Shimura side no cell carries a nonzero torsion poi…
+EN:P5	DEAD	CLAIM		expected; N13′: At 1311b1 and 1443e1 the cell gcd is twice ∏_{q∉P}c_q, because of the 2-part of coker(E(Q) → ⊕Φ_q).	p5_coker	EN:P5; SK:A45	—	2026-12-19	closed DEAD by SK:A45: the 2-part of coker(E(Q) → ⊕_q Φ_q) over all bad q is even at 5 curve…
+EN:P9	OPEN	CLAIM		conjecture: At every |Σ| = 4 cell the Čerednik–Drinfeld construction gives n with n² = ρ/Πv (210d1: 8 built; 330e1 (−264, 5): 8; 390a1 (−312, 5): 4 predicted).	p9_builds	EN:P9; SK:A47	—	2026-12-19	progress by SK:A47: census of the 37 cells with |Σ| = 4 by Čerednik–Drinfeld:…
+SK:WALLS	PROVED	CLAIM		the proved, recalled-checked and assumed walls of the Engine (WALLS lines of the SKELETON head): what is proved here, what is cited and read, what is assumed (BSD termination, GRH Selmer at M4)	—	SK:HEAD	—	2026-12-22	statuses mixed; the line names the three lists
+SK:Ω7	PROVED	CLAIM		THE CLOCK LAYER: EVERY ANGLE AS A POINT OF AN IMAGINARY QUADRATIC FIELD	clock	SK:Ω7; VA:V42; VA:V41; EN:O12; EN:§11.2	—	2026-12-17	✓ᵈ session-computed; PROVED in ENGINE (1 labeled lines)
+SK:R8	PROVED	CLAIM		THE PERIODIC TABLE OF ROOMS — 13 maximal reflective rooms; right-angled: N = 5, 6 (four sides), 14 (five), 30 (six): ⌂14 is the only pentag…	clock; bod40_periodic_table; bod43_clocks_of_rooms	SK:R8; EN:§11.2	—	—	PROVED in ENGINE (1 labeled lines); bod40 4/5: the fifth check is the dead X1 (expected)
+SK:R14	PROVED	CLAIM		WALL LENGTHS ARE FIELD DATA — ⊢ the reflection axis of w_Q is a form [c, −2a, b] of disc 4Q whose automorphs lie in Γ₀(N): its closed lengt…	selfdual; observer; mirror; room	SK:R14; VA:V15; EN:§11.2	—	2026-12-14	✓ᵈ session-computed; PROVED in ENGINE (1 labeled lines)
+SK:A4	COMPUTED	CLAIM		THE CLASS 14a OVER H — 14a1 the room (k 7) · 14a4 (k 1) · 14a2 the egg = E/⟨3P⟩ (k −8/7) · 14a6 (k −8) · 14a3 = E/⟨2P⟩ · 14a5 = E/⟨P⟩	—	SK:A4	—	—	bod54 10/10 after a script fix 2026-12-22 (count of points, not of representations)
+SK:A11	PROVED	CLAIM		GROSS POINTS AND THE CHANNELS — ε₂(E_K ⊗ χ) = χ(𝔭₂), ε₇ = −χ(𝔭₇): trivial and genus χ live on B_{7,∞} (Eichler level 2, weights 1, 2), the…	bod52_gross_rs; bod54_cassels_tate_harnack; bod31_tone_channels; bod31_gross_points	SK:A11; EN:§3	—	—	PROVED in ENGINE (1 labeled lines); bod54 10/10 after a script fix 2026-12-22 (count of points, not of representations)
+SK:A14	COMPUTED	CLAIM		THE Z/4 FAMILY — Pic Z[√−N] ≅ Z/4: N = 14, 17, 20, 32, 34, 36, 39, 46, 49, 52, 55, 63, 64, 73, 82, 97, 100, 142, 148, 193 (complete; scanne…	bod49_family_descent; bod45_half_angle_all_z4	SK:A14	—	—	bod45 is a report: 26/30, exceptions N = 17, 73, 97, 193 as stated
+SK:A18	COMPUTED	CLAIM		Z_N OVER M_N: WALL LOOP, Ш AND RANK — M_N = largest multiquadratic subfield of Q(E_N[4]), forced by E: 14 Q(i, √2, √7) · 46 Q(i, √2, √23) ·…	wall_loops; zn_m	SK:A18	—	2026-12-13	✓ᵈ session-computed; ○ generic: a null control reproduces it
+SK:A19	COMPUTED	CLAIM		THE WALL LOOPS AS PERIODS — the three walls as loops of Γ₀(14): γ_b = [[11, −2], [28, −5]] (trace 6, disc 32, Q(√2)) · γ_c = [[29, −9], [42…	wall_loops; bplus; genus_minus	SK:A19	—	2026-12-13	✓ᵈ session-computed; ○ generic: a null control reproduces it; script lost in part
+SK:A20	COMPUTED	CLAIM		HEEGNER AND DARMON AROUND 14 — Heegner: the D −p trace on X₀(2p) is torsion ⟺ a_p = +1 (the CM points are w_p-fixed): torsion at 14, 46; at…	darmon_heegner	SK:A20	—	2026-12-13	✓ᵈ session-computed; ○ generic: a null control reproduces it
+SK:A22	COMPUTED	CLAIM		THE OBSERVER CENSUS — P = φ(i/√N) on the optimal curve, H = ring class field of Z[√−N]; all optimal curves of squarefree conductor N ≤ 1000…	observer_parity; observer; observer_full	SK:A22; VA:V12	—	2026-12-13	✓ᵈ session-computed; ○ generic: a null control reproduces it
+SK:A23	COMPUTED	CLAIM		THE OBSERVER DIES AT ROOT −1 — the A22 law "root −1 ⟹ P = φ(i/√N) of infinite order" is false; the +1 half (Fricke + Manin–Drinfeld, A6) ho…	observer_fail; rankin; rankin_5538; rankin_26202	SK:A23; VA:V32; VA:V13; VA:V14	—	2026-12-14	✓ᵈ session-computed; ○ generic: a null control reproduces it
+SK:A43§28	COMPUTED	CLAIM		THE TWO BSD SEAMS: THE CONVERSE OF 12.7.3 DEAD (381 of 6590 rank-3 cells), e₂ = dim E[2]^{I₂} AT RAMIFIED 2, ε AT COMPOSITE N AND N = 2p, THE NINE RANK-2 CELLS…	bsd_seams	SK:A43§28; VA:V106; EN:§12.11	—	2026-12-24	kills the converse of 12.7.3 and the bound e₂ ≤ 1 of 12.6; Lemma 12.11.1 PROVED
+SK:A43§29	COMPUTED	CLAIM		THE RANK-3 RATE IS A CLASS-GROUP RATE: at Δ = −N prime ≡ 3 mod 4, disc Q(E[2]) = −N, dim ker(Sel₂(E) → E(Q_N)/2) = 2-rank Cl(Q(E[2])) (827 Cremona, 4335 census curves); E(Q) ⊂ 2E(Q_N) at rank 3 ⟺ 2-rank 3	selmer_classgroup	SK:A43§29; VA:V107; EN:§12.12; PR:A43§29	—	2026-12-24	Lemma 12.12.1 PROVED; the law OPEN as a theorem (MAP front 1); the 2-adic reading refuted
+SK:A43§29.C	COMPUTED	CLAIM		THE CUBIC CLASS GROUPS BEHIND SK:A43§29 ARE CERTIFIED WITHOUT GRH AT THE 827 CREMONA CURVES AND THE 381 ROWS OF V106 PART 1	certify_cubics	SK:A43§29; EN:§12.12; VA:V138	—	2026-12-26	σ2.10b; PLAN P60; the 3954 sampled box curves and the degree-12 algebra at 5538 stay under GRH
+SK:A43§30	—	DOC		THESES 1–3 AS ONE STATEMENT LIST: what each theorem uses, the floor at ramified 2 with e₂ = codim₂, the claims index (source of notes/HEEGNER_CELLS.txt)	—	SK:A43§30; PR:A43§30	—	2026-12-24	the floor at ramified 2 PROVED with e₂ = codim₂ (its value is SK:A43§28)
+SK:A48	COMPUTED	CLAIM		UNITY COUNTS: CONIFOLD UNIT = KRONECKER GENUS TERM (1 + √2)^{−1/3}, Ω₋₂₄ NEEDS Γ(1/24) (GRAVITY AS CODEC DEAD); W₂-ORBIT RULE 6 OF 12 (DEAD); 210 = 14·15 MEETS THE 462 PATTERN (CONTAINER)	unity_counts	SK:A48; VA:V108; PR:A48.1	—	2026-12-24	kills met; A/E PROVED; full note VA:V120 part 6
+SK:A49	PROVED	CLAIM		THE OBSERVER OVER X₀(6): W₆-ODD; TWIN OF E ⊗ χ₋₃ = (P + 2Q)/(i√3); THE K3 SEES THE W₆ PAIR AS ONE POINT	observer_relation	SK:A49; VA:V109; PR:A49.1; PR:A49.2; EN:§11.4	—	2026-12-24	fate as a function of z DEAD (120/269); deaths off X₀(6) (4/184); the transport is the A27 twin law (SK:A50)
+SK:A50	COMPUTED	CLAIM		THE OBSERVER RE-READ: THE TWIN LAW AT EVERY CONDUCTOR, TWO CAUSES OF DEATH	observer_rethink	SK:A50; VA:V110; SK:A27; SK:A29; EN:§11.4	—	2026-12-25	the six untwisted deaths all GLOBAL; δ χ₋₃ selector and double copy DEAD
+SK:A51	PROVED	CLAIM		THE W₆-ODD PART ON THE KINEMATIC LINE: ROUTES PAST γ = 3 ARE THE TWO MEMBERS; REGULAR ⟺ W₆-EVEN; ODD LINE = CONIFOLD VANISHING PERIOD	observer_conifold	SK:A51; VA:V111; SK:G8; EN:§11.4	—	2026-12-25	odd period table at the CM points DEAD (K4); fate as the sign of O DEAD (4/9)
+SK:A52	COMPUTED	CLAIM		THE r-GRADING OF THE 5PM 2SF RESULT: EVERY K3 BASIS FUNCTION HOMOGENEOUS IN r WITH r(1) = 4√2; THE γ-3 PRESCRIPTION AVERAGES TWO ROUTINGS	k3_grading	SK:A52; VA:V112; SK:A51; SK:G8	—	2026-12-25	r at odd degree with constants fixed DEAD; Feynman − conservative = c·O DEAD
+SK:A53	COMPUTED	CLAIM		THE W₆-ODD SECTOR OF THE 5PM 2SF ANGLE IS RIGID; THE ROUTING DATUM c_M MULTIPLIES ONLY 1, log x, log²x	memory_cm	SK:A53; VA:V113; SK:A52	—	2026-12-25	routings as the W₆ swap DEAD; routing difference = odd terms DEAD; observer = arrow of time DEAD
+SK:A54	PROVED	CLAIM		THE W₆-ODD PART OF THE K3 SECTOR OF THE 5PM 2SF ANGLE VANISHES BLOCKWISE ON THE ARC, FREE OF c_M; THE δ FORK IS A FIELD CHOICE, ITS FREE SIGN A BRANCH	parity_rigidity; s4_region_split; s14_observer_constant	SK:A54; VA:V114; SK:A53; SK:A56	—	2026-12-25	proved by SK:A56 (PR.A56.1–A56.5); fork = odd sign DEAD; free sign = W₆ conjugation DEAD
+SK:A55	COMPUTED	CLAIM		THE HUB AS THE KINEMATICS OF TWO BODIES: X₀(6) ≅ w² = 9v² − 8, THE SCRIBERS AS VELOCITY SIGNS, K3 PERIODS R^{2,1}, THE RIGHT TRIANGLE X₃, X₆, c	s1_foundations; s2_level42_triad; s3_scriber_triangle; s8_monster_levels; s17_bridge_census; s18_crossing_point; s19_k3_period_eisenstein	SK:A55; VA:V115; VA:V116	—	2026-12-25	session 12-25 NF.1–4, 11, 22–24; DD.1, DD.3, DD.4, DD.6 DEAD
+SK:A56	PROVED	CLAIM		THE PARITY IDENTITY OF A54 IS A THEOREM: POTENTIAL AGAINST MEMORY ON THE OBSERVER'S LINE, λ = a₀(f₂) = 5	s4_region_split; s5_horizons; s7_memory_constant; s10_block_E10_O22; s11_block_E13_O8_O23; s12_lambda_reduction; s13_impulse_checks; s14_observer_constant; s23_apery_time_reversal; s24_memory_odd_on_O; s27_apery_static; radius_2512	SK:A56; PR:A56.1; PR:A56.2; PR:A56.3; PR:A56.4; PR:A56.5; PR:A56.6; VA:V117; SH:sh.PLAN1; SH:sh.PLAN2	—	2026-12-25	NF.5–8, 10, 13–18, 28, 29, 32, 33; DD.5, DD.8 DEAD; radius √8/3 (P1) DEAD as frozen
+SK:A57	PROVED	CLAIM		THE CM DATUM LAW √|D|·k = ∂_y(y·ℰ_f) AND THE EXCEPTIONAL ZERO AT EVERY COMPOSITE REFLECTIVE LEVEL; EVEN DATA DIRICHLET, ODD DATA WEIGHT-3 CM	s15_cm_census; s20_mechanism_census; s21_roof_levels; s22_general_mechanism_exact; s25_cm_data_closed_form; s26_odd_pairs; s28_euler_factor; s29_pencil_scriber_points; s30_fricke_law; s31_stabilizer_factor; s32_eisenstein_law; s33_datum_identity; s34_odd_pairs_weight3; g24_label; p35_linear_term; p36_ramified_cycles	SK:A57; PR:A57.1; PR:A57.2; PR:A57.3; VA:V118; PR:A57.7; VA:V127	—	2026-12-26	NF.19, 25–27, 30, 31, 34–37; DD.7, DD.9–DD.14 DEAD; σ2.9q: the free cusp values follow conjugation and the ramified classes (PR.A57.7, P42 holds at 34, 82); ℓ from the Fricke cocycle (P41 DEAD as frozen)
+SK:A58	COMPUTED	CLAIM		THE δ FORK IS ONE BIT (p′ + s′ = 14 HIDES ROOM 33 FROM B_{7,∞}); v* = (25/384)·L(14.4.a.a, 2)²/(π⁴(f, f))	s6_p7_period; s9_observer_embeddings; s16_delta_fork_bit	SK:A58	—	2026-12-25	NF.9, 12, 20, 21; DD.2 DEAD; embedding rule READING
+SK:A59	COMPUTED	CLAIM		THE 5PM-2SF GEOMETRIES PARTITION THE SPECIAL POINTS; G9–G10'S THREEFOLD IS THE 2SF CY3′; 5PM SELECTION BY THE STATIC POINT	b31_1sf_radiation_periods; b32_cy3prime_crossing; b33_anharmonic	SK:A59; PR:A59.1; VA:V120	—	2026-12-25	branch NF.B30, B34, B35, B38; DD.B9, B10 DEAD; corrects SK:G8–G10, A55, A56, EN:§11
+SK:A60	PROVED	CLAIM		λ = a₀ AS THE COCYCLE OF ONE PARABOLIC MATRIX; THE 13 OBSERVER CONSTANTS EXACT; THE CONSTANT BELONGS TO THE BASE POINT	b25_observer_formula; b26_identification_graph; b27_cm_datum; b28_cm_datum_level2; b29_mu_formula; b30_non_hecke_constants; b_cm_datum_classical	SK:A60; PR:A60.1; PR:A60.2; PR:A60.3; PR:A60.4; VA:V132	—	2026-12-25	NF.B31, B33, B36, B37; DD.B7 overturned; DD.B8, B11 DEAD; δ closed form PROVED at every level σ2.9w
+SK:A56.O3	DEAD	CLAIM		THE 2SF SERIES OF arXiv:2512.23654 IS THE POTENTIAL(+TAIL) PART OF ancillary.m	p15_tail_split	SK:A56; VA:V121	—	2026-12-25	P15 DEAD as frozen σ2.9c (tailpot = potential + tail); SK:A56.T1
+SK:A56.T2	COMPUTED	CLAIM		THE 5PM STATIC LOG IS −64 × THE POTENTIAL POLE AT 1SF AND 2SF; THE POLE IS THE v-ODD 4PM RADIATED ENERGY	static_log_laws	SK:A56; VA:V122	—	2026-12-25	σ2.9d; across arXiv:2512.23654, 2601.16256, 2411.11846
+SK:A56.T4	DEAD	CLAIM		THE TAIL'S RATIONAL PART IS THE POTENTIAL POLE TIMES ONE LOGARITHMIC KERNEL	p25_logkernel	SK:A56; VA:V123	—	2026-12-25	PLAN P25 DEAD as frozen σ2.9e (exact, 25 orders, controls found)
+SK:A56.T5	PROVED	CLAIM		THE REGION SPLIT IS EXACT: THE POTENTIAL(+TAIL) K3 TERMS USE ONLY ϖ, ϖ′, ϖ·I[g], THE MEMORY TERMS CARRY THE KERNEL h; THE MEMORY ODD PART IS MINUS THE POTENTIAL ONE	s4_region_split; k3_words_exact; prop42_exact; blocks_nonvanishing	SK:A56; PR:A56.7; VA:V125; VA:V126	—	2026-12-26	σ2.9n; non-vanishing on all blocks PROVED σ2.9p (was COMPUTED at four arc points); exact on {O20}; σ2.9o coefficient reading exact (36 of 36)
+SK:A57.O1	DEAD	CLAIM		α + γ̄ AND THE ODD W₆-PERIOD CONSTANTS THROUGH THE CHOWLA–SELBERG PERIOD OF Q(√−2)	p3_odd_constants	SK:A57; VA:V119	—	2026-12-25	P3 DEAD σ2.9a (100 digits, h ≤ 10⁴); imaginary parts weight-3 CM: μ₋, b₃, B₆
+SK:A57.O2	PROVED	CLAIM		THE CUSP-FORM ANALOGUE OF THE DATUM LAW AT LEVELS 6 AND 14	p4_cusp_datum	SK:A57; PR:A57.4; VA:V119	—	2026-12-25	P4 σ2.9a: ε = +1 fixes the gradient, ε = −1 the value, r·√|D|L(f,3)/π³
+SK:A57.O3	DEAD	CLAIM		THE REAL ODD CONSTANTS THROUGH CM INVARIANTS, GENUS-SPLIT VALUES OR LOGARITHMS OF UNITS	p21_real_constants; p27_graded; p34_trilog	SK:A57; VA:V123	—	2026-12-25	P21, P26 (σ2.9e), P27 (σ2.9f), P34 (σ2.9k) DEAD as frozen; Hecke spans of conductor dividing 24 DEAD σ2.9r (SK:A57.O6)
+SK:A57.T1	COMPUTED	CLAIM		A BASE CHANGE MOVES THE ODD-PAIR PERIOD BY AN INTEGER MATRIX ON λ₋, μ₋/2, 1	p28_base_change; p30_rational_step; p32_base_cubic; p33_cocycle	SK:A57; VA:V124	—	2026-12-25	P29 HOLDS σ2.9g (P28 dead); P30 dead σ2.9h; P32 σ2.9i; P33 cocycle formula σ2.9j
+SK:A57.T2	PROVED	CLAIM		THE SIGN OF A CM DATUM BELONGS TO THE BASE POINT: ℰ_f∘W_Q = ε(Q)ℰ_f, SO THE DATUM CHANGES SIGN BETWEEN e AND W_pe WHEN ε(p) = −1; ALL-PLUS DATA ARE POSITIVE	datum_sign; cm_sign	SK:A57; PR:A57.5	—	2026-12-26	σ2.9m: the all-positive census of σ2.9l is a choice of τ₁, τ₃, τ₆; dominant-term sign rule COMPUTED 4041/4041; audit: no other χ(W) slip
+SK:A57.O4	DEAD	CLAIM		THE FREE CUSP VALUES ARE PERIODS EXACTLY AT TORSION HEEGNER CYCLES	p22_cycle_signs	SK:A57; VA:V124	—	2026-12-25	PLAN P22 DEAD as frozen σ2.9g (16 of 18; misses 14.4.a.a, D = −56)
+SK:A57.T4	COMPUTED	CLAIM		AT t₁ THE REAL CUBIC IS (1 + 3n(1 − ε)/2 − 3εn²)c₀ + ℓn − a₀n³/3 ON BOTH W₆ EIGENSPACES; FOR 6.4.a.a c₀ = L(f, 2)/(4π²), ℓ = −c₀	p35_linear_term	SK:A57; VA:V125	—	2026-12-26	P35 (c) ℓ = 0 DEAD as frozen σ2.9o; Eisenstein sign choices PROVED σ2.9s (PR.A57.9)
+SK:A57.O5	DEAD	CLAIM		THE LINEAR TERM L IS A RATIONAL COMBINATION OF THE CONSTANT TERMS AT THE CUSPS 1/2 AND 1/3	p35_linear_term	SK:A57; VA:V125	—	2026-12-26	P35 (a) dead by argument σ2.9o: proportional cusp vectors in each eigenspace
+SK:A57.T6	PROVED	CLAIM		THE FOUR REAL ODD CONSTANTS ARE THE FRICKE-POINT VALUES S₂^f(i/√N) OF THREE FRICKE-ODD EISENSTEIN SERIES (LEVELS 2, 3, 6), THEIR IMAGINARY PARTNERS S₁ THERE; THE CUBIC AT t₁ IS ONE NUMBER S₁(t₁)	fricke_free_values	SK:A57; PR:A57.8; PR:A57.9; VA:V128; VA:V129	—	2026-12-26	σ2.9r, 320 digits; 3t₁ = e₂ + 1 ties the sign choices (proved); static-point part PROVED σ2.9s (PR.A57.9); all seven PROVED σ2.9v (PR.A57.12)
+SK:A57.T7	PROVED	CLAIM		THE EVEN FRICKE VALUES Λ = S₂/π² + 2S₁/(π√p) OF E₄ + p²E₄(pτ) AT i/√p ARE 2p − 10/3 + 2/p FOR EVERY PRIME p; THE ODD SIGN LEAVES S₁ AND Λ FREE	fricke_free_values	SK:A57; PR:A57.10; VA:V129	—	2026-12-26	σ2.9t, W_p cocycle; λ = 5 from level 2 alone
+SK:A57.T8	PROVED	CLAIM		THE FOUR REAL ODD CONSTANTS ARE RATIONALS PLUS VALUES OF ONE FUNCTION Λ(E₄, iy) = S₂/π² + 2yS₁/π AT THE CM POINTS i√2, i√3, i√6, i√(3/2)	fricke_free_values	SK:A57; PR:A57.11; VA:V130; PR:A57.12; VA:V131; VA:V133; VA:V134	—	2026-12-26	σ2.9u; all seven formulas PROVED σ2.9v; U2, U3, P57 dead; σ2.9x: one free number per CM point (U6 corrected), gravity sector in its span; σ2.9y: split only at classes with real q (−24 untied, −23 complex class five)
+SK:A57.T9	COMPUTED	CLAIM		AT CLASS NUMBER 3 (D = −23, −31, −59) THE E₄ DATA CARRY ONE FREE NUMBER AT THE REAL CLASS AND FIVE AT THE COMPLEX CLASS, SIX JOINTLY	fold_classes	SK:A57; VA:V135; VA:V134	—	2026-12-26	σ2.9z; from the roots run (roots/ROOTS_TESTS.txt R5); one mechanism with the Fricke equation count is a question
+SK:A57.T10	PROVED	CLAIM		AN ATKIN–LEHNER INVOLUTION ACTS ON V₂ WITH EIGENVALUES +1, −1, −1: TWO EQUATIONS ON THE EVEN SIGN AND ONE ON THE ODD AT ITS FIXED POINT; THE LEVEL-1 CM COUNT IS ONE REAL AND ONE COMPLEX RELATION FROM E(τ, 2) AND P = R₀E(τ, 2)/2y	fold_count	SK:A57; PR:A57.13; VA:V136	—	2026-12-26	σ2.10a; bounds PROVED, equality COMPUTED (i/√14, the W₁₄ point of class [3, 2, 5], D = −23); the five of SK:A57.T9 is a real-coefficient span count
+SK:A57.T11	PROVED	CLAIM		THE FOLD COUNT IN GENERAL: k − 1 OR k EQUATIONS IN WEIGHT 2k; CRITICAL VALUES AS THE NAMED SPAN ON CUSP FORMS; A REFLECTION TWISTED BY AN ATKIN–LEHNER INVOLUTION HALVES THE REAL DATA OF AN EIGENFORM	fold_count	SK:A57; PR:A57.13; VA:V137	—	2026-12-26	σ2.10b; bounds PROVED, equality COMPUTED (E₆, E₈, 14.4.a, 14.6.a, the four W₂, W₇ sign pairs at level 14, D = −23, −47); from the roots run R10–R12; λ₋ outside the CM class span (P61 dead)
+SK:A57.T12	PROVED	CLAIM		Λ(E₄, iy) IS THE INCOMPLETE CENTRAL MELLIN TRANSFORM OF E₄; Λ = 2y² − 5/3 + 4∫_i^{iy}τE₄dτ; THE REFLECTION LAW Λ(y) + Λ(1/y) = 2y² + 2/y² − 10/3 GIVES THE EVEN FRICKE VALUES AND THE DEFECT LAW; THE FOUR ODD CONSTANTS ARE RATIONALS PLUS THE OPEN-PATH PERIOD J AT FOUR CM POINTS	lambda_incomplete	SK:A57; PR:A57.14; VA:V139	—	2026-12-27	σ2.10c; regulator readings of J(√2) dead (P63)
+SK:A57.T13	PROVED	CLAIM		THE FOLD LAW WITH NEWFORM FOLDS: STABILIZER, TWISTED REFLECTIONS, TRACE RELATIONS AND U_p LINKS PREDICT EVERY FREE/NAMED ENTRY OF TABLE 2 AND OF THE HELD-OUT LEVELS 10, 15, 22	lambda_incomplete	SK:A57; PR:A57.15; VA:V139	—	2026-12-27	σ2.10c; bounds PROVED, equality COMPUTED (44 of 44; 78 of 78 held out; the U_p link found after the last Table 2 miss)
+SK:A57.T14	COMPUTED	CLAIM		THE FOLD LAW OUT OF SAMPLE: 70 OF 72 ENTRIES AT LEVELS 21, 26, 30 (EVERY ENTRY AT TWO PRIMES; A MISSING FOLD AT THREE PRIMES); FULL COUNT 14 OF 18 BLIND AT WEIGHT 4, 12 OF 13 AT WEIGHT 6; THE HECKE TREE OF J (ONE RELATION AT RAMIFIED, SPLIT, CONDUCTOR AND INERT PRIMES)	fold_weight_level; lambda_incomplete	SK:A57; PR:A57.15; VA:V140	—	2026-12-27	σ2.10d; PLAN P64 (moved), P68, P69
+SK:A57.T15	PROVED	CLAIM		THE JOINT FOLD LAW: TRACES OVER EVERY CLASS OF SL2(Z)·e WITH COMPLETE STABILIZERS BOUND THE FREE NUMBERS; 77 OF 78 POINTS AT EIGHT LEVELS, 18 OF 18 BLIND AT 42 AND 66	fold_weight_level	SK:A57; PR:A57.16; VA:V140	—	2026-12-27	σ2.10d; bounds PROVED, equality COMPUTED; open: level 30 W15 D=-60; PLAN P68
+SK:A57.T16	COMPUTED	CLAIM		THE JOINT FOLD LAW BLIND AT LEVELS 70 AND 78: 36 OF 36 POINTS, 13 OF 14 FULL COUNTS; 113 OF 114 POINTS OVER TEN LEVELS; THE FULL-COUNT OBSERVER NEEDS TWISTED CRITICAL VALUES IN ITS SPAN	fold_weight_level; lambda_incomplete	SK:A57; PR:A57.16; VA:V140	—	2026-12-27	σ2.10e; open: level 30 W15 D=-60 (exact rank), level 78 W78 D=-312 (twist by its own character)
+SK:A57.T17	PROVED	CLAIM		TRACE FOLDS AT ATKIN–LEHNER REPRESENTATIVES AND THE EXACT RANK OF THE FOLD SYSTEM CLOSE THE LEVEL-30 CONDUCTOR-2 POINT; TWISTED RE-OBSERVATION CHANGES NO OTHER COUNT; THE FREE COUNT IS FLAT IN THE NUMBER OF PRIMES	fold_weight_level	SK:A57; PR:A57.17; VA:V140	—	2026-12-27	σ2.10f; bounds PROVED, equality COMPUTED; open: level 78 W78 D=-312
+SK:A57.T18	COMPUTED	CLAIM		THE FOLD LAW IN EXACT ARITHMETIC: 113 OF 114 POINTS AND 42 OF 42 FULL COUNTS WITH THE JOINT TRACES, THE LAST POINT CLOSED BY ATKIN–LEHNER REPRESENTATIVES; WEIGHT 6 13 OF 13; THE LEVEL-78 EXCESS WAS ROUNDING	fold_weight_level	SK:A57; PR:A57.18; VA:V140	—	2026-12-28	σ2.10g; preprint/fold_law.md
+SK:A57.T19	COMPUTED	CLAIM		THE FOLD LAW AT WEIGHT 8 (13 OF 13) AND AT LEVELS 18 AND 50 (11 OF 12); THE MISS AT 18 IS A TWIST FOLD: THE LEVEL-18 FORM IS 6.4.A.A TWISTED BY χ₋₃, ITS COORDINATES THE NAMED IMAGINARY PARTS OF THE LEVEL-6 POINT OF DISCRIMINANT −8	fold_weight_level	SK:A57; PR:A57.19; VA:V140	—	2026-12-28	σ2.10h; preprint/fold_law.md
+SK:A57.T20	COMPUTED	CLAIM		THE TWIST FOLD BLIND AT LEVELS 45, 63, 75, 98: 16 OF 16 FROZEN PREDICTIONS (ATKIN–LEHNER BOUND ALONE 15 OF 16); THE TOP CONDUCTOR OF A CM ORDER CHAIN DETERMINES THE E₄ DATA OF EVERY LOWER ONE	fold_weight_level	SK:A57; PR:A57.19; VA:V140	—	2026-12-28	σ2.10i; preprint/fold_law.md
+SK:A57.T27	COMPUTED	CLAIM		THE FOLD LAW AT p² | N, WEIGHT 6, BLIND: 22 OF 23 HASHED POINTS AT 25, 50, 75, 98; THE MISS EQUALS THE BOUND OF THEOREM 3.8 SOLVED JOINTLY FOR A SAME-LEVEL TWIST PAIR, BELOW THE MINIMUM OF ITS PARTS	fold_weight_level	SK:A57; PR:A57.21; VA:V140	—	2026-12-28	σ2.10q; preprint/fold_law.md §5.6 T10, T11, Example 3.11
+SK:A57.T28	COMPUTED	CLAIM		THE JOINT TWIST-PAIR BOUND OF THEOREM 3.8, BLIND AT WEIGHT 8, LEVEL 50: 16 OF 16 HASHED POINTS, BELOW THE ATKIN–LEHNER BOUND AT 3 AND HELD THERE	fold_weight_level	SK:A57; PR:A57.21; VA:V140	—	2026-12-28	σ2.10r; preprint/fold_law.md §5.6 T12, Example 3.11
+SK:A57.T29	COMPUTED	CLAIM		AT 25 | N THE TRANSLATES OF A NEWFORM SPAN WHAT THE TRACES LEAVE (24 OF 30 AT 25, 48 OF 90 AT 50), SO CHARACTERS OF ORDER 4 ADD NO FOLD; BLIND 21 OF 21 AT WEIGHTS 6, 8, 10, LEVELS 25, 50, 75, 100	fold_weight_level	SK:A57; PR:A57.21; VA:V140	—	2026-12-28	σ2.10s; preprint/fold_law.md §5.6 T13, Remark (g)
+SK:A57.O6	DEAD	CLAIM		THE NAMING READINGS Q1–Q11 OF THE FREE CONSTANTS: ANCHOR 5/3, DIVISION LAW, DECK MOVE, TRILOG AT TORSION 6–24, L′, ELLIPTIC UNITS, SINGLE-VALUED, NON-CRITICAL, BLOCH PRIMES 5, 13	fricke_free_values	SK:A57; VA:V128	—	2026-12-26	P44 σ2.9r dead as frozen; Q4 (d) holds, Q10 not run
+SK:A57.T5	COMPUTED	CLAIM		THE RAMIFIED CYCLE DICTIONARY χ(𝔭) = w_p(f): 18 OF 18 COMPONENT VERDICTS; AT 14.4.a.a, D = −56 ONLY THE ORDER-4 COMPONENTS SURVIVE	p36_ramified_cycles	SK:A57; VA:V125	—	2026-12-26	P36 σ2.9o: dead as frozen on the class side (free value principal; y_χ₄ = y_χ̄₄ open)
+SK:T14	COMPUTED	CLAIM		THE TONES OF ⌂34 AND THE CODEC ON ITS THREE WALLS — Hejhal on G* = ⟨Γ₀(34), W₂, W₁₇⟩ (area 9π/2, one cusp, Ford minimum ≈ 0.02968) with ε₀,…	codec34; maass34; 3:mirror_lens; 3:t34_fine; 3:close_pairs_14_33; 3:even34_scattering; 3:even_14_33; 3:room33_window	SK:T14; VA:V91; VA:V104; EN:§11.2	—	—	✓ᵈ session-computed Read-backs close at 6, 14, 33, 34; scattering PROVED (NU.W4 ↳).
+SK:T15	COMPUTED	CLAIM		THE CODEC AS ONE CLOSED STATEMENT: each geometric term of the W_d-twisted trace on Γ₀(N), N squarefree, is Σ_f h⁺(D₀)·∏_{p|N/d}λ_p·log ε⁺(D₀); corners in closed form; K_d = 0 at composite d (PROVED); X_d seen iff (4d/m) ≠ −1 (PROVED from it); blind at 209	3:codec_formula; 3:corners_classno; 3:even34_scattering; 3:walls_seen; 3:room209_blind	SK:T15; NU:NU.W4; VA:V104; PR:T15.1; PR:T15.2	—	2026-12-24	source of notes/CODEC.txt; a proof of the formula OPEN (route: optimal embeddings)
+SK:L3	COMPUTED	CLAIM		DENSITY OF STATES = PERIOD — DOS of A = x + 1/x + y + 1/y + x/y + y/x at A₀ = k − 2 is Ω_re(C_k)/4π² for k ∈ (0, 8) (so for k = 1, …, 7)	pencil_v2; bod55_kernels_dos_lehmer; bod56_monodromy_level6; green_period	SK:L3; VA:V44; EN:§1; EN:§11.1; EN:§11.2; EN:§2; VA:V127	—	2026-12-26	σ2.9q: the principal value d m(P_k)/dk = |Im ω₂(C_k)|/(2π) at k = 1, …, 7 (P8 holds): the Green function is a period
+SK:L4.T1	COMPUTED	CLAIM		THE PENCIL LIFTED TO THREE VARIABLES: m((1+x+y+z)(1+1/x+1/y+1/z) − 4) = 12√3 L(12.3.c.a, 3)/π³ AND m(|1+x+y|² + 2(z+1/z) − 5) = 9√3 L(12.3.c.a, 3)/π³ + ½ log 2 (46 DIGITS); L(8.3.d.a, 3) REACHED BY NO LIFT OF HEIGHT ≤ 2	p6_lifts	SK:L4; VA:V140	—	2026-12-28	σ2.10u; PLAN P6
+SK:G8.T1	PROVED	CLAIM		THE K3 WORDS ϖ, I[g], I[h], ϖ·I[g, g, h] AS MODULAR DATA AT τ₁, FROM dz/dτ = −2πzA·r_k AND E* = −40i(1 + z)A²r_k	k3_words_exact; k3_basis	SK:G8; PR:G8.5	—	2026-12-26	σ2.9n; the 29-digit agreement with the series file is a cross-check; kernel root r = −r_k on the branch through τ₁
+SK:G9	COMPUTED	CLAIM		THE FIRST-SELF-FORCE THREEFOLD OF BLACK-HOLE SCATTERING: A DUALITY AT RAPIDITY b, A LEVEL-32 POINT AT γ = 0, NO LEVEL 14	gravity_cy3	SK:G9; VA:V71; EN:§11.2; EN:§11.4; BR:BR.G8	—	—	the double octic is the 2SF threefold CY3′, not 1SF (SK:A59); BR.G8 HW zeros at η = b, X₅ (detail SK:G9)
+SK:G11	PROVED	CLAIM		THE BANANA CHAIN ON THE PENCIL: THE SUNRISE IS THE PENCIL AT p² = (k + 1)m², THE THREE-LOOP BANANA IS Sym² OF IT OVER w² = k + 1, THE FOUR-LOOP BANANA LEAVES THE…	banana_chain	SK:G11; VA:V105; EN:§11.7	—	2026-12-24	monodromy Γ₁(6) PROVED; q₀(3, −16) = 2q₀(3, −4), the Γ(1/3)⁶ threshold values and the mirror test COMPUTED
+SK:D2	COMPUTED	CLAIM		THE LEPTON CODEC — ⚑ H·90 the odd tones of ⌂33 count br = 0, 8, 4 in the w₃, w₁₁, w₃₃ channels ☠ a channel off by more than 0.01	—	SK:D2; SK:A45	—	2026-12-13	closed COMPUTED by SK:A45: the codec counts br = 0, 8, 4 in the w₃, w₁₁, w₃₃ channels of ⌂33 pas…
+SK:D3	DEAD	CLAIM		TWO SECTORS, ONE OBJECT, AT √−462 — 14a1 has rank 2 in the shared b-channel (8, −231), 33a1 rank 0; ⌂33 vanishes in (21, −88)	—	SK:D3; SK:A46	—	2026-12-13	closed DEAD by SK:A46: the open half (H·25: the 2×2 regulator of E^(−231) is a rational comb…
+SK:D8	OPEN	CLAIM		THE FRICKE LAW IN FULL — ⚑ H·60 inertia at 2 proves ⇒ for the 12 uncovered k = 1 curves · ⚑ H·85 188/188 stays 100% up to N = 999 ☠ one cou…	—	SK:D8; SK:A47	—	—	progress by SK:A47: the census half (H·85) holds: 382 of 382 class-determined…
+SK:D12	OPEN	CLAIM		Ш(E/H) AT p ≥ 5 — ⚑ H·85 Ш(E/H)[p] = 0 for p ≥ 5 (Ш_an = 1)	—	SK:D12; SK:A46	—	—	progress by SK:A46: sharper statement: for p odd, Res_{H/Q}E is isogenous by…; progress by SK:A46: p = 7 on the twist parts: the four twists have conductors…
+SK:D20	DEAD	CLAIM		THE ECHO AT 33 — at ⌂14 the b wall echoes at 2b with the weight of its mirror (sinh b = 1); at 33 no wall has sinh = 1	—	SK:D20; SK:A47	—	—	closed DEAD by SK:A47: the w₃ echo at 2X (X = log(2 + √3)) is 1.500 times the mirror and of…
+SK:D24	COMPUTED	CLAIM		SELF-DUALITY AND CODEC COMPLETENESS — the draft: ⌂14 has b self-dual (sinh b = 1) and the codec reads all 3 walls · ⌂33 has none, the codec…	selfdual; mirror	SK:D24; EN:§11.2; SK:A45	—	2026-12-14	closed COMPUTED by SK:A45: both parts are settled on the shelf: "codec complete ⟺ a self-dual wa…
+SK:D26	DEAD	CLAIM		THE 5-AND-7 EXCESS AMONG THE OBSERVER DEATHS — the 184 root −1 observer deaths below 50000 have p | N in excess at p = 5 (86 against 62.7,…	dead_seams	SK:D26; SK:A47	—	2026-12-22	closed DEAD by SK:A47: the 5-and-7 excess does not repeat on held-out levels: 50000 ≤ N < 15…
+SK:D27	OPEN	CLAIM		THE EN:P5 REMAINDER: E(Q) ⊂ E(ℝ)° AT Δ > 0 FORCES A DOUBLING (7 of 7); THE REST NEEDS Δ > 0 OR A RATIONAL 2-TORSION POINT (N ≤ 4500)…	dead_seams; p37_doublings	SK:D27; VA:V125; VA:V126; VA:V127; VA:V132	—	2026-12-26	σ2.9o: the Eisenstein-prime reading DEAD (P37, 7 torsion-free doublings); P38 holds on 2500 < N ≤ 3500; P39 (Ω·c∞ normalization) DEAD σ2.9p; σ2.9q: P40 (generator off E(ℝ)°) DEAD as frozen, the archimedean cokernel holds 7 of 7, held out to N = 4500; σ2.9w: P43 (a local invariant at 2 or ∞) DEAD as frozen
+SK:V16	COMPUTED	CLAIM		THE SATURATED OBSERVER (12-12): at ⌂14 and ⌂33 the Fricke pointer hears all of E[2] through four points (A6, A7) · [σ2] every level with ♯C…	—	SK:V16; VA:V16	—	2026-12-12	○ generic: a null control reproduces it; ◎ image
+SK:V18	COMPUTED	CLAIM		THE COIN WALL HEARS THE CURVE (12-13): of the three walls only b's loop carries L(E, 1); at 14 its ±1 is the cuspidal group Z/6 balanced ag…	—	SK:V18; VA:V18	—	2026-12-13	○ generic: a null control reproduces it; ◎ image
+SK:X1	DEAD	CLAIM		11-18 integrality alone selects ⌂14: 18 integral one-cusp pentagons (p ≤ 60, t ≤ 300) ▸ bod40_periodic_table	bod40_periodic_table	SK:X1	—	—	bod40 4/5: the fifth check is the dead X1 (expected)
+SK:X14	DEAD	CLAIM		12-13 the junction at √−462 as evidence of one Object: the rule is ω(N) and local signs, the same at 210, 330, 357, 385, 966 (Z3, D3)	—	SK:X14; SK:A48	—	2026-12-13	holds on the full pattern: 210 = 14·15 (SK:A48)
+SK:Z1	COMPUTED	CLAIM		SATURATION — 16 outside curves: ♯im Θ ≤ 4 always (4 at 65, 69, 77, 161 with Cl/Cl⁴ of order 8; 2 at 66b1, 39a1, 55a1) · κ = 1 at 17a1, 21a1…	—	SK:Z1	—	—	○ generic: a null control reproduces it; script lost in part
+SK:Z3	COMPUTED	CLAIM		THE JUNCTION — junctions 210 (14a1, 15a1), 330 (11a1, 30a1), 357 (17a1, 21a1), 385 (11a1, 35a1), 462, 966 (46a1, 21a1)	—	SK:Z3	—	—	○ generic: a null control reproduces it; script lost in part
+SK:Z12	COMPUTED	CLAIM		THE PENTAGON CONSTRAINT ON UNITS — R11's law cosh c = sinh a·sinh b in units: 2(T_c + 1) = (T_a − 1)(T_b − 1), T = ½ trace of ε⁺ (ε, or ε²…	units; triples	SK:Z12; VA:V3	—	2026-12-13	○ generic: a null control reproduces it; ● survives every null so far
+SK:Z14	COMPUTED	CLAIM		THE OBSERVER GENERATES — ○ orbit generation is generic: 259 of the 497 curves with nontrivial E(H)_tors below 1000; P alone never generates…	observer; observer_full	SK:Z14; VA:V12	—	2026-12-13	○ generic: a null control reproduces it; ● survives every null so far
+VA:V101	—	DATA		THE v12 CORPUS INDEX: SECTOR BLOCKS, STATEMENTS NOT CARRIED FORWARD, CHECK SCRIPTS, CONSTANTS NOT IN THE SHELF ⇐ theory/LEDGER.tsv (CORPUS…	m0_two_routes	VA:V101	—	2026-12-22	m₀ settled: shelf right to all digits, v12 print wrong in its last two (▸m0_two_routes)
+SH:sh.DEAD	COMPUTED	CLAIM		THE DEAD CLAIMS READ FOR SHARED STRUCTURE — 91 tombstones by cause; p | N among observer deaths enriched equally at 5 and 7 (z +4.9, +5.2, stratified), none from 13; four near-miss residues unrelated at 80 digits; no seam of a new kind; the 5-and-7 excess does not repeat on 50000–150000 (71 held-out deaths, ratios 1.03 and 1.10)	dead_seams	SH:sh.DEAD	—	2026-12-22	—
+SC.T1	COMPUTED	CLAIM		one modular variable carries five exact readings (SC.11 arithmetic layer): the 3-step walk and triangular lattice, the local dP₃ mirror curve, the Mahler ladder, the 5PM K3′ with three Chowla–Selberg periods, the E₃ U-plane; the…	—	SC:SC.3	—	2026-12-22	thesis of the Three Scribers stack
+SC.T3	COMPUTED	CLAIM	35	the charge identity N(7) = 2N(1) is isolated (19306 pairs, one hit; exactly two roots y₁, y* of N(3y) = 2N(y) on 0.03 ≤ y ≤ 2); a proof route through the Lambert form needs a second relation at the rational point (1, 7) of Φ(X, K…	—	SC:SC.3	—	2026-12-22	thesis of the Three Scribers stack
+SC.T4	OPEN	READING		the five readings are one object and not five coincidences: the common variable carries exact identities (the Eisenstein form, the translate law, the three Chowla–Selberg periods, the ladder primes), which a coincidence would not…	—	SC:SC.3	—	2026-12-22	thesis of the Three Scribers stack
+SC.T5	OPEN	READING	5	the flavour dictionary survives all registered tests; the six assignments of functions to observables are relocated, not derived, and the ledger is undecided between +15.0 bits (program accounting, n = 6) and −93.1 bits (corpus a…	—	SC:SC.3	—	2026-12-22	thesis of the Three Scribers stack
+SC.T6	OPEN	READING	12	the chain pencil → K3 → Calabi–Yau threefold runs under one variable: the first link is established and reaches a published physical point (γ = 3, BR.G7); the second link weakens because the Calabi–Yau operator of the second self…	—	SC:SC.3	—	2026-12-22	thesis of the Three Scribers stack
+SC.T7	COMPUTED	CLAIM		the pencil is the generating object: the seed is its arithmetic ground state, the walls and the second relation of the dictionary are its kinematics, 8 of the 12 flavour contents come from k = 1 and the W₆ points, 11 with the clo…	—	SC:SC.3	—	2026-12-22	thesis of the Three Scribers stack
+SC.T9	COMPUTED	CLAIM		the three scribers W₂, W₃, W₆ generate Hamilton's Q₈ modulo Γ₁(6) (W₂² = W₃² = W₆² = W₂W₃W₆ = −1), with spin ½ on odd weight and V₄ on even weight (BR.I9; umbrella, the Scribers face)	—	SC:SC.3	—	2026-12-22	thesis of the Three Scribers stack
+NU.C17	OPEN	CLAIM		CORPUS NUMEROLOGY NOT YET INGESTED — not read here in full: cpp_all_blocks (alphabet blocks) · chain_11_22.md (Lucas–Lehmer, Mersenne, comb…	3:pi_ln_e_sweep; 3:pc_formulas_sort	NU:NU.C17; SK:A46	—	2026-12-23	kept open by SK:A45, SK:A46; π/ln/e part closed (NU.C17 ↳); full note VA:V120 part 6
+NU.P4	OPEN	CLAIM		δ_PMNS AND THE LEPTON ROOM — val: tan²δ = s/p of ⌂33 = 11/3, sin²δ = 11/14, cos²δ = 3/14 = q/(ps) · δ ∈ {62.42495°, 117.57505°, 242.42495°,…	3:rooms_mm; 3:pulls; 3:scribers; 3:one_whole	NU:NU.P4; SK:A48	—	—	rests on SK:F5 · fork: 232.24° (room 15) declared alternative, 242.42 kept (SK:A48)
+NU.W4	COMPUTED	CLAIM		THE TONE ORBIT PRODUCT AT THE FRICKE POINT — the three Rogers–Selberg tones η_{7,a}, a = 1, 2, 3, at the Fricke point F = i/√14: log|η_{7,a…	3:rs_tones; 3:walls_cm_values; 3:walls_cm_scan; 3:walls_kronecker; 3:rooms_kronecker; 3:rooms_complete; 3:rooms_cross; 3:rooms_rank; 3:arc_t14; 3:arc_t209; 3:corners_classno; 3:codec_formula; 3:walls_seen; 3:room209_blind	NU:NU.W4	—	2026-12-23	walls as CM values of η-quotients (NU.W4 ↳); full note VA:V120 part 6
+NU.W8	COMPUTED	READING		THE TWO UNANCHORED FRACTIONS 1/36 AND 1/63 — δ₇ = ±1/36 is the only obstruction at 7 in the Engine's sweep (egg; room 0) [computed in the E…	3:pentagon_split	NU:NU.W8; SK:A45	—	—	cites EN:L10, which is SKELETON block L10; rests on EN:O10; closed COMPUTED by SK:A45: with U defined the pair is linked: |U|/δ₇ = (1/63)/(1/36) = 4/7 = 4 s…
+BR.I5	COMPUTED	CLAIM		THE 3-ISOGENY AND THE ISOGENY SQUARE OF THE CLASS 14a — the four pencil members k = 1, 7, −8, −8/7 are four of the six curves of the isogen…	3:isog_square	BR:BR.I5	—	—	cites EN:F3, which is SKELETON block F3; rests on SK:L1
+BR.S5	OPEN	READING		THE ROOM AS A DISC WITH ONE CUSP — ⌂14: sides a, b, c with sinh²(a, b, c) = (7, 1, 7/2), four right angles and one cusp (angle 0): Gauss–Bo…	—	BR:BR.S5	—	—	cites EN:F9, which is SKELETON block F9; rests on EN:O12
+BR.G2	COMPUTED	CLAIM		THE 5PM K3′ SECTOR: KINEMATICS ON X₀(6) AND THE THREE ATKIN–LEHNER LOCI	3:g8_kinematics; 3:lit_apery; 3:lit_klemm; 3:rooms_cross; 3:rooms_rank; 3:arc_t6; 3:arc_t14; 3:room6_codec	BR:BR.G2; VA:V104	—	2026-12-23	cites EN:T12, which is SKELETON block T12; rests on SK:G8. Room 6 (BR.G2 ↳): γ = (3/2)(T₆² + T₆⁻²); |T₆| = 1 is a mirror; static→conifold X6, →γ = 0 X3; V104 codec.
+BR.G4	COMPUTED	CLAIM		THE 5PM K3′ PERIOD AT THE THREE ATKIN–LEHNER POINTS: CHOWLA–SELBERG VALUES OF Q(√−3), Q(√−2), Q(√−6)	3:conifold_period; 3:static_period; 3:w3_period; 3:lit_apery; 3:lit_apery_edge; unity_counts	BR:BR.G4; SK:A48	—	2026-12-24	SK:A48: A/E = 2^{1/3}, 1 + √−2, (1 + √2)^{7/3}; phase at τ_s = arg(1 + √−2)
+BR.G8	COMPUTED	CLAIM		THE PM SCATTERING FUNCTIONS AT THE WALL RAPIDITIES — 4PM K(1 − x²) CM only at b, 2b (Kramers–Wannier = Landen, r(η)r(η*) = 2); 4PM dilogarithms reduce at b, 2b, 2X₃, X₅; the 5PM-2SF rapidity is −6 log of the eta quotient t₆, CM at 2b, 2X₆, X₅, 2X₅, 2a (D −168, as T₁₄ at a); threefold zeros at b, X₅; c and c₃₃ special in no sector	3:pm_walls; 3:x5_threefold; 3:k3_cm_eichler; 3:pm4_at_b	BR:BR.G8	—	2026-12-24	✗ the wall triple b, c, a as special rapidities; follow-ups (threefold at X₅, K3 Eisenstein part, 4PM at γ = √2) in BR:BR.G8 ↳
+BR.F2	OPEN	READING		THE CHEAPEST FORMALIZATIONS — statements of this file that a proof assistant can close in one step (exact algebra over Q(√2), Q(√7), Q(√14)…	—	BR:BR.F2	—	—	kept open by SK:A45: the statements need a Lean toolchain, whose download host is not reac…
+FR.O1	OPEN	READING	65	PROOF ROUTE FOR N(7) = 2N(1) — statement: P(|S₃|² < 8) = 2·P(|S₃|² < 2) for the 3-step planar unit walk; in the Engine: N(7) = 2N(1), the c…	—	FR:FR.O1; SK:A46	—	2026-12-23	progress by SK:A46; 2026-12-23 routes and the residue lemma in FR:FR.O1 ↳ lines; parked
+FR.O3	COMPUTED	CLAIM		THE DEFINITION OF U(τ₁₄) = −1/63 IS MISSING — E1.33 uses U(τ₁₄) = −1/63 (τ₁₄ = τ(14a1) = 1/2 + 0.668986610627117173i) and lists its definit…	—	FR:FR.O3; SK:A45	—	—	cites E1.33; the same item was OPEN in E1.38 §2 and §10b, COMPUTED in E1.39; closed COMPUTED by SK:A45: U is the level-6 eta quotient η(τ)⁴η(6τ)⁸/(η(2τ)⁸η(3τ)⁴), defined in…
+FR.F7	COMPUTED	READING	40	CONTROLS: OTHER SEEDS, OTHER LEVELS, OTHER ROOMS — cheapest door with the largest unlock: it separates what is seed-specific from what is g…	3:hub_seed; 3:hub_dictionary	FR:FR.F7; SK:A45	—	—	closed COMPUTED by SK:A45: the controls: in every room with a model (N = 6, 10, 14, 21, 30 three…
+FR.F11	DEAD	READING	12	THE BANANA CHAIN: n-STEP WALKS AS THE NEXT ENGINES — sunrise (2-loop banana, 3 propagators) = 3-step walk = the Engine's pencil with t = k…	banana_chain	FR:FR.F11; SK:G11	—	2026-12-24	(FR.F11 ↳) kill condition met: one variable to the K3 (SK:G11 PROVED), not to the threefold
+FR.F14	PROVED	READING	15	THE γ = 3 CANCELLATION AS W₆-PARITY: ODD AND EVEN PARTS OF THE K3′ PERIOD AND THE TWO-ROUTING AVERAGE	3:f14_parity	FR:FR.F14	—	2026-12-24	function-level proof in FR:FR.F14 ↳; region split decided in SK:A56
+UM:Seam8	COMPUTED	READING		Seam 8. The spectral class — Tones of the same room under boundary conditions that respect the Hecke operators should follow Poisson statis…	—	UM:Seam8; SK:A45	—	2026-12-22	closed COMPUTED by SK:A45: the 237 newform tones of Γ₀(33) with r < 12 (VAULT V5) in the eight c…
+UM:Seam10	OPEN	READING		Seam 10. The layer between the scribers and the walls — The functional equations of the charge carry only Eisenstein numbers of χ₋₃: the cu…	—	UM:Seam10; SK:A46	—	2026-12-22	progress by SK:A46: the value route at the scriber fixed points: the charge N…
+UM:ALL	—	DOC		umbrella document σ3.1, the readable whole: §0 the object, §1 nine operations with Face1–Face9 and the scribers face, §2 composition loop, §3 dictionary, §4 seams, §5 aim, §6 what the reader holds, §7 the Mendeleev table	—	UM:HEAD; UM:§0; UM:§1; UM:Face1; UM:Face2; UM:Face3; UM:Face4; UM:Face5; UM:Face6; UM:Face7; UM:Face8; UM:Face9; UM:FaceS; UM:§2; UM:§3; UM:§4; UM:§5; UM:§6; UM:§7	—	2026-12-22	bundle: 20 section lines demoted to pointers
+V12:BOD.32	COMPUTED	CLAIM		The tone along the closed geodesics (synthetic aperture) — 0.112539554, 0.148875824, 0.105271101 · A listener (a CM point) hears the tone at one point. A closed geodesic…	—	VA:V101; GH:v12/theory/BOD_body.md	—	2026-11-08	v12 T, not re-checked here; constants not in the shelf
+V12:BOD.62	COMPUTED	CLAIM		The charge is the imaginary half of one homomorphism: at the integral points of the pencil it holds both ways, and the square family cannot test it. The pencil's integra…	—	VA:V101; GH:v12/theory/BOD_body.md	—	2026-11-08	v12 T, not re-checked here; constants not in the shelf
+V12:STP.30	COMPUTED	CLAIM		Genus 1: where the generators sit; the flow curve at its own prime; BSD — 1.917013667193226974, 2.967456798443183901, 13.0275047282 · For every (p, q, s) the substitutio…	—	VA:V101; GH:v12/theory/STP_step.md	—	2026-11-08	v12 T, not re-checked here; constants not in the shelf
+V12:STP.35	COMPUTED	CLAIM		CM members, the Schwarzschild Jacobian, the Z[i]-locus and the level-4 curve; the conductor law — 2.2236242, 13.0275047282072, 7.4162987 · J ~ A_f with f ∈ S₂^new(Γ₀(64)…	—	VA:V101; GH:v12/theory/STP_step.md	—	2026-11-08	v12 T, not re-checked here; constants not in the shelf
+V12:STP.36	COMPUTED	CLAIM		Frobenius of the genus-2 Jacobian by V₄ class; the twist by the half CP angle — 1.4577138783, 65028096, 3.9661053591 · For 9 triples (ν, quark, lepton, k = 4, 5 and cont…	—	VA:V101; GH:v12/theory/STP_step.md	—	2026-11-08	v12 T, not re-checked here; constants not in the shelf
+V12:FLV.21	COMPUTED	CLAIM		The Wigner rotation of triangles of viewpoints, and the rest focus in the body — 27.6583487110 · Frozen: two triangles that the theory gives. W1 = (F, F′, Q₃) is the foc…	—	VA:V101; GH:v12/theory/FLV_flavour.md	—	2026-11-08	v12 T, not re-checked here; constants not in the shelf
+V12:OBS.30	COMPUTED	CLAIM		The class field tower of K is angle halving — 30.9372471489721 · If p + s = q², q an odd prime with q ∤ p, K = Q(√−ps) ≠ Q(i), Q(√−3), then (γ_e) = 𝔮⁴ for γ_e = (p − s)…	—	VA:V101; GH:v12/theory/OBS_observers.md	—	2026-11-08	v12 T, not re-checked here; constants not in the shelf
+V12:BOD-T	COMPUTED	CLAIM		45 v12 BOD blocks marked T (computed or proved in v12), not cited by the stacks: BOD.01 BOD.02 BOD.20 BOD.21 BOD.04 BOD.23 BOD.24 BOD.25 BOD.26 BOD.27 BOD.28 BOD.05 BOD.06 BOD.22 BOD.07 BOD.08 BOD.09 BOD.10 BOD.11 BOD.12 BOD.13 BOD.14 BOD.15 BOD.19 BOD.29 BOD.16 BOD.17 BOD.18 BOD.30 BOD.33 BOD.35 BOD.39 BOD.41 BOD.44 BOD.46 BOD.48 BOD.60 BOD.63 BOD.64 BOD.66 BOD.67 BOD.68 BOD.69 BOD.70 BOD.71	—	VA:V101; GH:v12/theory/BOD_body.md	—	2026-11-08	bundle; statements in V101 part 2; not re-checked here
+V12:FLV-SH	OPEN	READING		9 v12 FLV blocks readings or hypotheses (S, H), not cited by the stacks: FLV.01 FLV.03 FLV.13 FLV.05 FLV.10 FLV.17 FLV.18 FLV.19 FLV.11	—	VA:V101; GH:v12/theory/FLV_flavour.md	—	2026-11-08	bundle; statements in V101 part 2; not re-checked here
+V12:FLV-T	COMPUTED	CLAIM		10 v12 FLV blocks marked T (computed or proved in v12), not cited by the stacks: FLV.02 FLV.04a FLV.04 FLV.12 FLV.06 FLV.07 FLV.09 FLV.15 FLV.20 FLV.23	—	VA:V101; GH:v12/theory/FLV_flavour.md	—	2026-11-08	bundle; statements in V101 part 2; not re-checked here
+V12:GRV-SH	OPEN	READING		2 v12 GRV blocks readings or hypotheses (S, H), not cited by the stacks: GRV.14 GRV.16	—	VA:V101; GH:v12/theory/GRV_gravity.md	—	2026-11-08	bundle; statements in V101 part 2; not re-checked here
+V12:GRV-T	COMPUTED	CLAIM		13 v12 GRV blocks marked T (computed or proved in v12), not cited by the stacks: GRV.02 GRV.03 GRV.05 GRV.06 GRV.07 GRV.08 GRV.09 GRV.15 GRV.10 GRV.11 GRV.12 GRV.19 GRV.13	—	VA:V101; GH:v12/theory/GRV_gravity.md	—	2026-11-08	bundle; statements in V101 part 2; not re-checked here
+V12:LNS-SH	OPEN	READING		1 v12 LNS blocks readings or hypotheses (S, H), not cited by the stacks: LNS.08	—	VA:V101; GH:v12/theory/LNS_lens.md	—	2026-11-08	bundle; statements in V101 part 2; not re-checked here
+V12:LNS-T	COMPUTED	CLAIM		15 v12 LNS blocks marked T (computed or proved in v12), not cited by the stacks: LNS.01 LNS.02 LNS.03 LNS.04 LNS.05 LNS.15 LNS.16 LNS.06 LNS.07 LNS.09 LNS.10 LNS.11 LNS.12 LNS.13 LNS.14	—	VA:V101; GH:v12/theory/LNS_lens.md	—	2026-11-08	bundle; statements in V101 part 2; not re-checked here
+V12:OBS-SH	OPEN	READING		5 v12 OBS blocks readings or hypotheses (S, H), not cited by the stacks: OBS.12 OBS.16 OBS.32 OBS.33 OBS.22	—	VA:V101; GH:v12/theory/OBS_observers.md	—	2026-11-08	bundle; statements in V101 part 2; not re-checked here
+V12:OBS-T	COMPUTED	CLAIM		28 v12 OBS blocks marked T (computed or proved in v12), not cited by the stacks: OBS.01 OBS.02 OBS.03 OBS.04 OBS.05 OBS.06 OBS.07 OBS.09 OBS.10 OBS.11 OBS.13 OBS.14 OBS.15 OBS.17 OBS.31 OBS.34 OBS.35 OBS.36 OBS.19 OBS.20 OBS.21 OBS.28 OBS.29 OBS.23 OBS.24 OBS.25 OBS.26 OBS.27	—	VA:V101; GH:v12/theory/OBS_observers.md	—	2026-11-08	bundle; statements in V101 part 2; not re-checked here
+V12:STP-SH	OPEN	READING		3 v12 STP blocks readings or hypotheses (S, H), not cited by the stacks: STP.15 STP.16 STP.19	—	VA:V101; GH:v12/theory/STP_step.md	—	2026-11-08	bundle; statements in V101 part 2; not re-checked here
+V12:STP-T	COMPUTED	CLAIM		34 v12 STP blocks marked T (computed or proved in v12), not cited by the stacks: STP.01 STP.02 STP.03 STP.28 STP.04 STP.05 STP.06 STP.07 STP.23 STP.24 STP.08 STP.09 STP.31 STP.10 STP.11 STP.12 STP.13 STP.14 STP.21 STP.32 STP.33 STP.34 STP.37 STP.38 STP.39 STP.40 STP.41 STP.22 STP.25 STP.26 STP.27 STP.17 STP.18 STP.20	—	VA:V101; GH:v12/theory/STP_step.md	—	2026-11-08	bundle; statements in V101 part 2; not re-checked here
+V12:PAPERS	—	REF		v12 preprints (11): cm flows, flavour registry, flavour kaleidoscope, four CP phases, periods at level 14, quadrilateral, rational flows, reflective forms, RG step outline, Taylor towers, three tones	—	GH:v12/papers/quadrilateral_level14_preprint_v2.md; GH:v12/papers/periods_level14_preprint_v1.md; GH:v12/papers/rational_flows_preprint_v2.md	—	2026-11-18	full list in MANIFEST.tsv (gh:v12/papers/)
+V12:CHECKS	—	REF		SKELETON ▸ names bod*, dead_*, flv22, grv17, n1_reflective_chambers, observer_census: the 37 v12 scripts, ported 2026-12-22 as CHECKS.py entries of the same names (libraries v12lib_*, data files VAULT V102); source path and hash in each entry and in VAULT V101 part 3; rerun 2026-12-22: 36 runnable, all as SKELETON states (bod40 4 of 5, the fifth the dead X1; bod45 a report, 26 of 30); observer_census is a stdin tool read by bod80	bod40_periodic_table; bod80_observer	VA:V101; VA:V102; GH:v12/checks/bod40_periodic_table.py	—	2026-12-22	PARI 2.19 fix in 6 ports, no claim changed; full note VA:V120 part 6
+V12:REST	—	REF		second fetch of the corpus: branch claude/theory-v12-restructure (an older subset of v12, nothing new) and main outside claude/ (older shelf versions, model answers, data); lossless audit of 40 older shelf versions: no block id and no 8-digit number missing from the current shelf; archive only	3:mwmz_b_counted	GH:main/older_skeletons/SKELETON(33).txt; GH:main/files_2/answers.txt	—	2026-12-22	one candidate there not in the shelf, M_W/M_Z = b = arsinh 1, is DEAD as evidence; full note VA:V120 part 6
+[end sh.LEDGER1]
+
+[sh.CORE1] theory/MAP.txt, HOWTO.txt, PLAN.txt: THE LINES REPLACED IN THE CORE TIDY OF 2026-12-28, AS THEY STOOD BEFORE ⇐ HOWTO §3 · moved verbatim 2026-12-28
+MAP.txt: MAP · Theory of Distinction / The Three Scribers Theory · core 1.0 · 2026-12-22
+· · ·
+MAP.txt: DERIVED  notes/*.txt: standalone notes written from the shelf (SK:A43§30, SK:T15); outputs, never pointer targets
+· · ·
+MAP.txt: the two stacks: Engine stack (ENGINE E1.53, SKELETON σ2.9b with PROOFS, VAULT, SHADOW, CHECKS.py) holds the proved arithmetic and wins on any
+conflict; Scribers stack σ3.1 (SCRIBERS, NUMEROLOGY, BRIDGES, FRONTIER, umbrella, CHECKS3.py) holds readings, bridges, numbers, doors
+· · ·
+MAP.txt: λ by one parabolic matrix (SK:A60)
+· · ·
+MAP.txt:    FR.F1 FR.F2 FR.F3 FR.F5 FR.F6 FR.F8 FR.F9 FR.F10 FR.O6 FR.O7 FR.O8 SK:D4 SK:D7 SK:D10 SK:D11 SK:D17 SC.T6 BR.F2 SK:D12
+· · ·
+MAP.txt: K3, Apéry, 5PM gravity, banana, Calabi–Yau          SK:A51–A60, SK:G1–G11, BR.G1–G7, FR.F11, FR.F14 → ENGINE §11
+· · ·
+PLAN.txt §0 (4.7):
+━━ §0 · STRATEGY (re-ranked at 3.0, 2026-12-26, after the fold theorem PR.A57.13; amended at 3.1 and 3.2, 2026-12-27) ━━
+ 3.6 (re-ranked after σ2.10g): the fold law is exact at every tested point (114 at weight 4, 13 at weight 6) and has its preprint;
+ its weak sides are now (i) the deposit does not reproduce on its own (the observations are in VAULT), (ii) only two weights and only
+ squarefree levels are tested, (iii) sharpness has no proof; the main road (a name for J, P10) stays blocked by an overconvergent method,
+ and the cheapest step toward it is the rest of the Hecke tree of J (P69); order by value × cheapness × reach: P72 (the data appendix,
+ min), P70 (weight 8 at levels 6 and 14, h), P71 (a first non-squarefree level, 18, h–d: the first place the law can break, since the
+ normalizer of Γ₀(18) is larger than its Atkin–Lehner group), P69 rest (7 at i√3, h), P68 tail (all folds at 30 to 78, running), then
+ P43, P17, P6, P19 as at 3.0; gate unchanged: close a seam, kill a claim, or net-positive MDL
+ 3.2 (σ2.10d): the fold law, frozen in σ2.10c, holds out of sample at every level with two primes (21, 26: 42 of 42 entries) and
+ fails at the one level with three primes (30: 2 of 14 entries at the W₁₅ points); the missing fold is the trace taken jointly over all
+ classes of the orbit (PR.A57.16), blind at 42 and 66 18 of 18 points, one conductor-2 point of 30 left (P68); the full free count holds at
+ weight 6 with one post hoc link (12 of 13); J obeys its Hecke tree at a ramified, a split, a conductor and an inert prime (P69); the literature names no archimedean value
+ (P66 read); the main road is unchanged
+ 3.1 (σ2.10c): the unnamed number now has a definition as a period: the four odd constants are rationals plus J(y) = ∫_i^{iy}τE₄(τ)dτ at
+ y = √2, √3, √6, √(3/2) (PR.A57.14; the even part of Λ is the polynomial of the reflection law); every regulator reading available at an
+ h = 1 CM point is dead for J(√2) (P63); the fold law, extended by the newform folds (traces, U_p), predicts every free/named entry of
+ Table 2 and 78 of 78 held-out entries (P64, PR.A57.15); so the main road stays a name for J, and the two live shapes are (a) an
+ overconvergent 3-adic J (P10) and (b) J as a period of a mixed motive not of regulator type (P66); the dissipative coefficient of
+ λ₋ is registered (P62)
+ where the theory stands: the gravity core, the CM datum law and every Fricke formula are theorems; the counting of free numbers at special
+ points is now a theorem too (PR.A57.13: holomorphic folds give k − 1 or k equations, reflections halve the data, partial Epstein and
+ type-z² values give the rest); what is left unnamed is exactly one real number per odd Fricke point (λ₋ at the static point), and it lies
+ outside every CM span of its field (P61 dead)
+ main road: a name for that one number; the only shape left is p-adic (P10), blocked by an overconvergent method (Coleman integration on
+ the ordinary locus, or a two-variable Katz L-function off its interpolation range), weeks of building; nothing cheaper reaches it, so the
+ numerical span searches stay closed (no new span without a new shape)
+ next runnable, no blocker, by value × cheapness: P43's next door (the 2-adic and archimedean data of the Heegner point itself, min–h);
+ P17 (the weight-2 piece 32a at the crossing point, h–d, H·50); P6 (three-variable Mahler measures, h, H·35); P19 (a literature item, h)
+ waiting: the physics tests from outside (P11, P16, P12, P14: watches only); packaging (the preprint deposit is outside this plan; P5 Lean
+ needs a network that allows the toolchain)
+ not to hammer: more digits, new spans for λ₋, engine depth (RETHINK 4.5), numerology without a map
+ roots line (roots/): closed as a line on 2026-12-26; its survivors are on the shelf (SK:A57 σ2.9z, σ2.10a, σ2.10b; WALLS σ2.9z)
+
+
+[end sh.CORE1]
+
+[sh.META1] theory/WHOLE.txt 3.13 and RETHINK.txt 1.5: THE LINES AND SECTIONS REPLACED ON 2026-12-28, AS THEY STOOD BEFORE ⇐ WHOLE 3.14, RETHINK 1.6 · moved verbatim 2026-12-28
+WHOLE.txt: WHOLE · The Three Scribers Theory · the compact whole, with its loops · 3.13 · 2026-12-26
+· · ·
+WHOLE.txt: pointers: SK: SKELETON σ2.8z, EN: ENGINE E1.52,
+· · ·
+WHOLE.txt §9 (3.13):
+━━ §9 · WHAT IS OPEN, IN ORDER ━━ (theory/PLAN.txt 2.0 holds the order, the doors, the blockers, the kill conditions and the estimates)
+ 1 the free values: after σ2.9q the base-change cubic carries no constant beyond its value c₀ (ℓ is read off the Fricke cocycle, SK:A57
+   σ2.9q), and the free cusp values follow conjugation and the ramified classes (PR.A57.7, levels 14, 34, 82); what stays unnamed is the
+   list λ₋, a₃, ν₆, A₆ and the free cusp values themselves, outside every searched span (SK:A57 σ2.9e–σ2.9k) · question; next shape: a
+   p-adic trivial zero (PLAN P10), then a regulator of the CM motive
+ 2 cheap: the room's weight-4 channels against BOD.31 (PLAN P7), the Fricke-point defect as a proof (P18), the 2-adic part of the seven
+   EN:P5 doublings left by the archimedean cokernel (P43; SK:D27 σ2.9q) · question
+ 3 the odd data as three-variable Mahler measures (P6); Lean for the exact parts (P5, the toolchain blocked here); the weight-2 piece at
+   the crossing point (P17); a reason for the anharmonic triangle (P19) · undecided, question
+ 4 waits for publication or measurement: the dissipative face (NF.8, NF.16, NF.28, NF.31; P11), CY3′ in the dissipative observables (P16),
+   the 15 of I₁ᴹ (P12), the δ fork (σ(δ) ≤ 3.4°; P14) · expected, conjecture
+ 5 parked engine depth (PLAN §2 D): the rank-3 converse, the E7 column, the integer winding rule, the N8 and Eichler cells, N(7) = 2N(1)
+   by the Lambert form
+
+
+· · ·
+RETHINK.txt: RETHINK · meta view of the theory · 1.5 · 2026-12-25
+· · ·
+RETHINK.txt §8 (1.5):
+━━ §8 · QUESTIONS FOR THE NEXT REVISION ━━
+ Q1 does the observer–gravity split (W₆-odd / W₆-even) extend to W₂ and W₃ with their own characters (χ₋₄, χ₈ on the W₂ side)?
+ Q2 which physical observable is quadratic-twist sensitive while the K3 sector is not? (question; no candidate yet)
+ Q3 is the codec the trace formula's shadow of the twin law (both are Gauss-sum or class-number sums over the same layers)?
+ Q4 is the flavour assignment rule (FR.F4) a property of the W₆ fixed point alone? undecided (SK:A48 K2: tied at 1σ).
+
+
+[end sh.META1]
+
+━━ SKELETON CHANGE LOG (moved from the skeleton head 12-15, σ2 to σ2.5n, verbatim; newer changes stay on the skeleton's line 3) ━━
+σ2 changes: new marks ✓ᵈ and ○ (Ω2) · data gate opened (F8, F9, F10) · new stratum Z (nulls: what is specific to 14, what is generic) · A15 to A17, T7 · A18, D13 · D3 closed · X13 to X16 · edits marked [σ2] in each block
+σ2.2 changes: R3 closure corrected (⊢), R4 and S6 sharpened · A19 to A21 (wall loops as periods, Heegner and Darmon, the period diagram) · D5 and D13 closed ✗ · D14 · V18 · X17 to X20 · Z9 · MAP recounted · edits marked [σ2.2]
+σ2.3 changes: the egg as a dimer and its free energy · L4 sharpened · L7 to L10 · D15 to D18 · V19 · X21 to X25 · Z8 widened, Z10 · U2 note · Ω3 adds g and the Tate coordinate · MAP recounted · edits marked [σ2.3]
+σ2.4 changes: the lepton room heard · T8 to T10 (481 tones of ⌂33, the codec 0/8/4, the walls read back) · R11 (⌂33's pentagon) · D2 closed ✓ · D19 to D22 · X26 to X28 · Z5 widened, Z11 · F5's wall renamed d₃₃ and D22 closed · MAP recounted · edits marked [σ2.4]
+σ2.4c changes: the side files folded in (dimer, mahler, maass33, codec, triples, dolphin); four files from now on: this skeleton, SHADOW.txt (kept but not load-bearing), CHECKS.py (every check script, runnable), VAULT.txt (raw data) · edits marked [σ2.4c]
+σ2.4d changes: ⌂21 heard · T11 to T13 (294 tones of ⌂21, the codec with order-6 corners and a short Q(√21) loop, the walls read back) · Z11 widened · Z12 H·70 closed ✗ · X29 · wall-axis rule under T11 · MAP recounted · edits marked [σ2.4d]
+σ2.4e changes: the rooms drawn from their mirrors · R12 (⌂21 is a one-cusp pentagon with a π/6 corner) · R11 corrected (⌂33's chamber is a decagon folded by the w₁₁ half-turn; the compact pentagon is not the room) · D19, D21 closed ✗ · D23 · X30, X31 · T13 and D22 notes · Z11 side rule · MAP recounted · edits marked [σ2.4e]
+σ2.4f changes: the 2π/3 cell found · D23 closed (H·45 ✗) · R13 (the reflective rooms with π/3 and π/6 corners: 3, 7, 13, 21, 39) · R12 notes · X32, X33 · MAP recounted · edits marked [σ2.4f]
+σ2.4g changes: the observer census · A22 (φ(i/√N) against E(H)_tors, 1115 optimal curves, squarefree N ≤ 1000) · Z14 · X34, X35 · A6, A14 notes · VAULT V12 · CHECKS observer, observer_full · edits marked [σ2.4g]
+σ2.4h changes: the observer dies at root −1 · A23 (the −1 half of the A22 law fails: 184 curves below 50000, two squarefree, 5538p1 and 26202h1, with P = O; all 8899 rank-3 curves keep P alive) · A22 −1 line marked · X36, X37 · VAULT V13 · CHECKS observer_fail · edits marked [σ2.4h]
+σ2.4i changes: the survivors die by a zero · A23 (every root number of L(E/K ⊗ χ) is −1, the same for every class character; the order-8 Atkin–Lehner survivors at 5538p1 have L′ = 0, a control with the same local data does not) · A23 H·65 ✗, 5538 twist rank corrected to 0 · X38 · VAULT V14 · CHECKS rankin, rankin_5538 · edits marked [σ2.4i]
+σ2.4j changes: the scale-free verdict folded in · R14 (wall lengths are field data; ⌂34 drawn: a reflective heptagon with a sinh = 1 wall) · A24 (the observer law, both halves, repaired: L′ = 0 at every Atkin–Lehner survivor) · D24 (self-duality and the codec, H·55 ✗) · D25 (the silent observer) · X39, X40 · Z15 (the verdict), Z16 (the three survivors) · A22 order rule · notes in S5, R11, X27, Z5 · VAULT V15 · CHECKS selfdual, observer_parity · edits marked [σ2.4j]
+σ2.5 changes: the σ1 branch (SKELETON2, 12-12 with 12-14 edits from the tod/ workspace) merged in · Ω5 LEAN and the ⊢L mark (Ω2) carried over as a report · F6 corrected (⊢L) · its X13 renumbered X41 (X13 here is the saturation wall) · notes in R3, S6, A6 · every other σ1 block was identical or older and is kept at its σ2.4j text · edits marked [σ2.5]
+σ2.5a changes: the observer machine · A25 (torsion, zero or alive from root number, ord φ(0), the split-prime bound G and the survivor characters; three held-out predictions at N > 50000, all right) · A24 ☠ fires at non-squarefree N, law restricted to squarefree N · X42 · VAULT V16 · CHECKS observer_machine · edits marked [σ2.5a]
+σ2.5b changes: the 104 sorted by local type at 2 and 3 · A25 gains the local-sort lines (no rule at curve level; a character-level kill set misfires on 33 of 366 passes; H·70 ✗) · A23 and D25 count corrected: P = O at 156 of the 184 failures, not 62 · X43 · VAULT V17 · CHECKS observer_local · edits marked [σ2.5b]
+σ2.5c changes: "why the zero": the normalizer of Γ0(N) with U₂, U₃ tested as the source of P = O · A25 gains the normalizer lines (⊢ silent at root −1 on 184 of 184 failures and 512 passes; at root +1 it gives back 2P = φ(0) and nothing more on 1428 curves) · H·65 ✗ · H·55 local period up to H·70 · X44 · VAULT V18 · CHECKS normalizer · edits marked [σ2.5c]
+σ2.5d changes: the Hecke route tested (imprimitive survivors, U_p at every p² | N) · A25 gains the Hecke lines (imprimitivity does not separate: 146 of 146 witnesses are imprimitive too; U_p links P to orientation shifts, not to the trace H_f → H_{f/p}; with U_p for p ≥ 5 added the system is still free) · coordinator H·60 ✗ · X45 · VAULT V19 · CHECKS hecke · edits marked [σ2.5d]
+σ2.5e changes: the fibre test · A25 gains the fibre lines (the fibre does not die; deaths stay in the same-order layer of orientation points; τ₀ is one orientation among them) · H·60 (whole fibre) ✗ · X46 · VAULT V20 · CHECKS fibre · edits marked [σ2.5e]
+σ2.5f changes: the twist transport · A25 gains the side-by-side at 1120b1 and 160a1, the twist transport theorem, the collapse verdict and the Néron verdict · fibre-sum line corrected (Σ_k φ(z + k/N) = a_N φ(Nz)) · X47, X48 · VAULT V21 · CHECKS twist · edits marked [σ2.5f]
+σ2.5g changes: L′ at the residual pairs · A25 gains the L-data lines (twins carry the same L-data; the dead twin's components vanish where L has a simple zero and the live twin's do not) · X49, X50 · VAULT V22 · CHECKS lprime · edits marked [σ2.5g]
+σ2.5h changes: the label test · A25 gains the label lines (fate is not a function of the local label at p² | N; with every p | N one clash survives every local test, 4368j1 / 4368k1, and its death is a triple L-zero) · correction: 1600b1 and 1600d1 do differ locally at 2 · X51–X54 · VAULT V23 · CHECKS label · edits marked [σ2.5h]
+σ2.5i changes: the twin test at a fresh level, 3520z1 / 3520c1 · A25 gains the twin lines (component transport theorem; same L, same Atkin–Lehner pass, same local pair at 2, opposite fate: the orientation decides) · X55, X56 · VAULT V24 · CHECKS twin3520 · edits marked [σ2.5i]
+σ2.5j changes: the 2-adic toric period of the newvector, computed in exact local models at 3520 (split torus) and 1600 (non-split torus) · A25 gains the period lines (fate table at 3520 = Atkin–Lehner pass ∩ nonzero 2-adic period; at 1600 the newvector is a torus eigenvector; one leftover death goes to the 5-adic period, H) · P1 ✓, P2 ✓, P3 ✗ · X57 · VAULT V25 · CHECKS toric2 · edits marked [σ2.5j]
+σ2.5l changes: where the winding integer comes from · A27 (the Fricke axis carries no winding at root −1, ⊢; the size bound |w| ≤ B, ⊢; w = 0 exists; a winding 3 at 17850cb1 with no deep prime power; dead layer points carry integers too; the twin law turns a family's windings into the character components of one layer; 7 at 5808t1 written as the χ₋₁₁ component of 5808u1's layer) · A26 census line, H·60 and ☠ corrected · X61 to X63 · VAULT V27 · CHECKS winding_axis, winding_layer, winding_scale, winding_verify, winding_twins, winding_dft, winding_seven · edits marked [σ2.5l]
+σ2.5m changes: the 1600 twins decided by the local toric pairing · A28 (5-adic factor in an exact finite model; at 1600 the dead orientation's 2-adic eigencharacter is ramified at 5 and killed, the live one's is not: eigencharacter mismatch, a local mechanism; 17850cb1/ce1 checked, that death is global; the 191 half-layer deaths predicted by the local Atkin–Lehner constraint; census at 25m, 0 contradictions) · X64, X65 · VAULT V28 · CHECKS toric5, toric5_scan · edits marked [σ2.5m]
+σ2.5n changes: the observer death ledger · A29 (every passing orbit of the 184 root −1 failures sorted local or global through signs and the degree-4 L(E/K ⊗ χ); 146 sorted: 40 local, 75 global, 31 open, 38 not reached, 0 neither; global is a rank-2 genus twist in 71 of 75, non-genus triple zeros at 8262a1/i1, 11152h1 and 5538p1 (V14); the depth law: local ⟹ 2⁶ | N or two deep primes, 40/40; shallow ⟹ global, 32/32) · A28 count line points to A29 · X66, X67, X68 · VAULT V29 · CHECKS observer_sort · edits marked [σ2.5n]
