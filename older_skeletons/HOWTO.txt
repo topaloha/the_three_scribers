@@ -1,0 +1,52 @@
+HOWTO · the working protocol of the core · core 1.1 · 2026-12-28
+four rules: read little, write once, demote never delete, ingest by manifest
+
+§0 START HERE (a fresh session; versions of 2026-12-28)
+versions: SKELETON σ2.10w (line 1) · ENGINE E1.90 · PROOFS last PR.F11 · VAULT last V142 · SHADOW last [sh.CORE1] · PLAN 5.6 ·
+LEDGER core 1.1 · CHECKS.py 314 entries · drafts preprint/gravity_core.md, fold_law.md, eisenstein_period.md, registrations.md (deposit and author line
+are outside the theory)
+read order: MAP, then the LEDGER lines of the question, then only the shelf segments their pointers name; open work is PLAN §2; proofs
+live only in PROOFS.txt, tables in VAULT, runnable checks in CHECKS.py, demoted text in SHADOW
+setup: apt-get update; apt-get install -y pari-gp pari-elldata pari-galdata pandoc; pip install mpmath sympy cypari2 python-flint scipy
+numpy; call checks by absolute path, python3 /mnt/project-files/skeleton/CHECKS.py name (a relative path fails once the shell's working
+directory is reset)
+open doors: the round-5 queue (PLAN §2 R, resume at the first ○ line); sharpness of the fold law (SK:A57.O7); a name for J
+(P10, blocked by an overconvergent 3-adic method); Lean (P5, blocked by the network); the C items of PLAN (published data)
+
+§1 A WORKING SESSION
+read MAP.txt, then LEDGER.tsv; nothing else is read whole. Find the claim lines of the question (MAP routing), then open only the
+segments their pointers name (python3 skeleton/CHECKS.py theory_lib:show,CODE:segment). A status is the ledger's; the text is the shelf's.
+before closing: python3 skeleton/CHECKS.py core_budget ledger_parse reachability manifest_hashes — all four must pass.
+
+§2 ADDING WORK
+a new result goes to the shelf first, by the rules of its stack: Engine stack = a SKELETON block or part, a VAULT section, a CHECKS.py
+entry, an ENGINE label line (SKELETON text already written is not changed; a proof goes to PROOFS.txt as [PR.block],
+its block keeps the statement and one pointer); Scribers stack = append-only between passes (WI:ALL).
+then one ledger line: a new ID only if no line states the claim; otherwise amend the existing line (status, checks, pointers, date)
+and add the new location as one more pointer. A claim is written once; a second place is a pointer, never a copy.
+gate for the core: a line may enter only if it closes a seam, kills a claim, or compresses; the core budget (160 KB since 2026-12-25, 150 KB before; ▸core_budget) is
+hard: when it is full, something already in the core is shortened or demoted in the same pass, never left to grow.
+status words only: PROVED · COMPUTED · CITED · OPEN · DEAD; estimates H·n go in the H column, never in the status.
+a dead claim keeps its ID with status DEAD and its tombstone on the shelf; IDs are never reused.
+every OPEN line sits once in the ranked list of MAP.txt (R1 cheapest and most decisive first; ▸ledger_parse): a new OPEN line
+takes a rank, a line that changes status leaves the list.
+
+§3 DEMOTION (core → shelf → archive), NEVER DELETION
+core → shelf: the ledger line is shortened to its statement and pointer; the detail already lives on the shelf.
+shelf → archive: only a whole file, and only after (a) every claim in it has a ledger line whose pointer reaches a shelf copy or an
+archive row, (b) its row in MANIFEST.tsv is written with layer archive and sha256, (c) ▸reachability and ▸manifest_hashes pass.
+a consolidation of a shelf file keeps the old version as an archive row (sha256) and passes a lossless check (every ID and every
+number of ≥ 6 significant digits of the old text present in the new text or in its HISTORY), as CHECKS3.py sk lossless does.
+no file, block, number or ID is ever removed from the project folder by a working session.
+
+§4 INGESTING THE CORPUS (about 4 GB, outside this folder)
+1 manifest first: one MANIFEST.tsv row per file (path, size, sha256, type, one-line description), written by
+  python3 skeleton/CHECKS.py manifest_hashes:write,<dir> before any reading; exact duplicates (same sha256) are marked, not read.
+2 harvest: per file, extract claims (statement, numbers, source path) into a staging list; a claim whose ID or statement or exact
+  constant already has a ledger line becomes one more pointer or alias of that line; a new claim enters the shelf of the matching
+  stack first, then the ledger, under §2 and the core budget.
+3 everything else stays archive-only with its manifest row; the manifest, not the text, keeps it reachable.
+4 per batch, the four checks of §1 pass; the report states the counts: files, duplicates, claims merged, claims new, archive-only.
+
+§5 STYLE OF EVERY FILE IN THIS FOLDER
+English, neutral document style (no first or second person, no names, no chat lines); exact constants; the status words above.
