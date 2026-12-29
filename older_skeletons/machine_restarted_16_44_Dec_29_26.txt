@@ -1,0 +1,11 @@
+The Abel–Jacobi test came back negative: g₁ and J(√2) aren't images of each other in any span that could be built. The files also hold no correspondence between the two points.
+
+Why no correspondence: γ² = 2 isn't a CM point on X₀(6). Its four j-values form one Galois orbit with no real member, so no Hecke correspondence can carry it to i√2.
+The broad test anyway: the prediction was hashed first. g₁ was compared with J against periods, L-value products, J², J·log 2 and logarithms at 800 digits, with no relation. All eight planted controls and g₀ were found.
+New at the same point: the first-self-force threefold also sits over γ² = 2, with the CM modulus τ = 2i, but its motive differs from CY3′'s and matches no rational form of 2-power level. It's probably a Hilbert form over Q(√2).
+
+Files: SKELETON σ2.11b, VAULT V147 and PLAN 5.24, attached, and the core checks pass.
+
+I've kept the run going without stopping. It's now looking for an explicit algebraic curve inside the γ² = 2 fibre, the one route left that could name g₁, and matching the 1SF motive against LMFDB's Hilbert form tables over Q(√2). The 820-digit L′ run, lost when the machine restarted, is running again on four threads.
+
+H 55%: g₁ is a new period that only a cycle over Q(√2) can name. Prediction: the 1SF motive at γ² = 2 matches a Hilbert form of small level (50%), and that form names neither g₁ nor J (70%).
