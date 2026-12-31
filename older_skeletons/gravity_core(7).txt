@@ -1,0 +1,1319 @@
+The second-self-force K3 sector of 5PM black-hole scattering over X₀(6): two velocities, a blockwise parity theorem and a rational observer constant
+
+[Author]
+
+Draft, 26 December 2026
+
+Abstract. The conservative scattering angle of two black holes at fifth
+post-Minkowskian and second self-force order (5PM-2SF), computed in
+arXiv:2601.16256, contains iterated integrals over the period of a K3
+surface whose Picard–Fuchs operator is Apéry’s ζ(3) operator, and a
+spurious singularity at γ = 3 that cancels between the potential and
+memory regions. This note places that sector on the modular curve X₀(6)
+and records the following, each statement with a status label and a
+runnable check. (i) Pulled back along z = (k−8)/(k(k+1)), the K3
+operator is the symmetric square of the Picard–Fuchs operator of the
+elliptic pencil (1+x)(1+y)(x+y) = kxy; every K3 word of the angle is
+modular data at the CM point $\tau_1=(2+\sqrt{-2})/6$ of the static
+limit, and the memory word is an Eichler integral of the Eisenstein
+series E^(*) = E₄ + 4E₄(2τ) − 9E₄(3τ) − 36E₄(6τ). (ii) The function
+field of X₀(6) is ℚ(γ²,v,w) with the two velocities
+$v=\sqrt{1-1/\gamma^2}$, $w=\sqrt{1-9/\gamma^2}$; X₀(6) is the conic
+w² = 9v² − 8, and W₂, W₆, W₃ change the sign of v, of w, and of both.
+(iii) The W₆-odd part of the angle, which is its branch at γ = 3,
+vanishes identically and blockwise, the potential region against the
+memory region; the first block cancels because the W₆ period of the
+memory source based at τ₁ is λ(1+6τ²) with λ = a₀(E₄+4E₄(2τ)) = 5,
+rational because 3 splits in $\mathbb{Q}(\sqrt{-2})$ and τ₁ is one
+parabolic step from the elliptic point $i/\sqrt2$. (iv) The CM datum
+k(f,e) of a weight-4 Eisenstein Eichler integral at a CM point satisfies
+$\sqrt{|D|}\,k(f,e)=\partial_y\bigl(y\,\mathcal{E}_f\bigr)(e)$ with
+ℰ_(f) the matching non-holomorphic Eisenstein series at s = 2: a
+Kronecker value L(χ_(D),2) at points fixed by an even symmetry, a
+weight-3 CM value L(θ,3) at odd ones; in thirteen cases, at levels 5 to
+39, a p-stabilization has rational periods by the same exceptional-zero
+mechanism; the cusp-form analogue carries L(f,3). (v) At first and
+second self-force order the static logarithm of the conservative angle
+is  − 64 times the potential-region pole, which is the velocity-odd part
+of the 4PM radiated energy. Four real constants of the time-odd sector
+remain unnamed; they are listed with their exact lattice structure and
+the bases already excluded.
+
+1 Introduction
+
+The 5PM-2SF conservative angle of [1] is
+$$\theta^{(5,2)}_\mathrm{cons}(\gamma)=\sum_{k=1}^{36}c_k(\gamma)\,f_k(\gamma), \tag{1}$$
+with c_(k) polynomials in γ and $\sqrt{\gamma^2-1}$ (and powers of
+9 − γ²), and f_(k) linear combinations of iterated integrals
+ℐ[φ₁,…,φ_(n);x] = ∫₁^(x)φ₁ ℐ[φ₂,…;x′] dx′, based at the static point
+x = 1, in the variable $x=\gamma-\sqrt{\gamma^2-1}$. Two of the kernels
+involve the K3 period ϖ = ϖ_(K3)(x) and the square root
+$r(x)=\sqrt{-1+34x^2-x^4}$:
+$$\rho=\frac{1}{x\,r\,\varpi},\qquad \omega=\frac{(1+x^2)\varpi}{x}, \tag{2}$$
+and ϖ is normalized by
+$(1+x^2)\varpi=1+\tfrac{15}{32}v^2+\tfrac{351}{1024}v^4+O(v^6)$ [1]. The
+K3 sector has a singular point at $x_c=3-2\sqrt2$ (γ = 3, $v=\sqrt8/3$)
+inside the physical region; the potential and memory regions are
+separately singular there and the singularity cancels in the sum under
+the “γ-3” prescription of [1].
+
+This note reads that sector as arithmetic on X₀(6). Its content is five
+statements:
+
+1.  the K3 operator is Sym² of the honeycomb pencil, and the K3 words
+    are modular data at the static point (§2);
+
+2.  the hub X₀(6) is the curve of the two velocities, with the
+    Atkin–Lehner group as their signs (§3);
+
+3.  the W₆-odd part of θ_(cons)^((5,2)) vanishes blockwise, region
+    against region, by one rational constant λ = 5 (§4);
+
+4.  the CM datum of an Eisenstein (or cuspidal) Eichler integral is a
+    derivative of a non-holomorphic Eisenstein series, and the rational
+    constant λ of item 3 is an exceptional zero of that datum (§5);
+
+5.  the static logarithm of the angle is fixed by the 4PM radiated
+    energy (§6).
+
+§7 lists what is open, with the constants that remain unnamed.
+Appendix A maps every computed claim to its check and lists the data
+files with their hashes.
+
+The audience assumed here is a reader who reruns the checks. Constants
+are given exactly or to the digits that were computed; every computed
+claim names the entry of the companion script CHECKS.py that reproduces
+it.
+
+Relation to the literature.
+
+The K3 operator, its relation to Apéry’s operator, the 36 basis
+functions, the coefficient tables, the region tags and the γ-3
+prescription are those of [1, 6] [CITED]; Beukers’ modular
+parametrization of Apéry’s A and the Sym² shape of the operator are
+classical [16, 17]. Not found in the sources read: the map (3) onto the
+pencil, the reading of the K3 words as modular data at τ₁, the
+two-velocity description of the Atkin–Lehner group, the blockwise
+structure of the cancellation and its reduction to λ = a₀(f₂), and the
+datum law of §5. The individual identities are elementary once stated;
+their use here is to make the cancellation of [1] a statement about one
+rational constant.
+
+1.1 Conventions
+
+Status labels.
+
+Exactly one per result. [PROVED]: a proof is given here or in the cited
+source, possibly computer-assisted by exact algebra. [COMPUTED]:
+verified numerically or by exact computation on finite data, to the
+stated precision, without a general proof. [CITED]: taken from the cited
+source and not re-derived. [OPEN]: a question, conjecture or
+expectation; no percentages are used.
+
+Checks.
+
+name refers to the entry CHECKS[’name’] of CHECKS.py; it runs as
+python3 CHECKS.py name (with arguments as name:arg1,arg2). Each entry
+prints PASS/FAIL lines or the values with their expected values.
+Software: PARI/GP 2.15, cypari2, mpmath, sympy.
+
+Modular notation.
+
+τ ∈ ℍ, q = e^(2πiτ), y = Im τ, E₄ = 1 + 240∑σ₃(n)q^(n). On Γ₀(6):
+W₂, W₃, W₆ the Atkin–Lehner involutions, W₆τ =  − 1/(6τ). Weight-4
+Eisenstein eigenforms of level 6:
+E(s₂,s₃) = E₄ + 4s₂E₄(2τ) + 9s₃E₄(3τ) + 36s₂s₃E₄(6τ),   s₂, s₃ ∈ { ± 1},
+with E^(*) = E(+,−), F⁻ = E(−,+); f₂ = E₄ + 4E₄(2τ) (constant term
+a₀(f₂) = 5), f₃ = E₄ + 9E₄(3τ). Weight  − 2 action on polynomials:
+(P|M)(τ) = (cτ+d)²P(Mτ) for
+$M=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$,
+normalized by det M where needed. The three special points of X₀(6) used
+throughout:
+$$\tau_1=\tfrac{2+\sqrt{-2}}{6}\ (\text{static},\ D=-8),\quad \tau_6=\tfrac{i}{\sqrt6}\ (\text{conifold},\ D=-24),\quad \tau_3\ (\text{crossing},\ D=-3,-12).$$
+ℓ_(D) = L′(χ_(D),−1) = |D|^(3/2)L(χ_(D),2)/(4π).
+
+2 The K3 sector as the symmetric square of the pencil
+
+2.1 The pencil and the map
+
+Let P_(k)(x,y) = (1+x)(1+y)(x+y) − kxy. Its fibers C_(k) form a family
+over X₀(6) = X₁(6) with Hauptmodul k(τ) = 8η(2τ)⁹η(3τ)³/(η(τ)⁹η(6τ)³),
+singular fibers I₆, I₃, I₂, I₁ at k = ∞, 0,  − 1, 8 [18]. The
+involutions act as
+$$W_2:k\mapsto -8/k,\qquad W_3:k\mapsto\frac{8-k}{k+1},\qquad W_6:k\mapsto\frac{8(k+1)}{k-8}.$$
+
+The K3 operator of [1] is, in θ = x d/dx,
+ℒ_(K3) = (1−34x²+x⁴)θ³ − 6x²(17−x²)θ² − 12(9−x²)x²θ − 8(5−x²)x²,
+and γ = (x+x⁻¹)/2.
+
+Proposition 2.1. [PROVED] In z = x², ℒ_(K3) = 8 L_(Ap) with Apéry’s
+operator
+L_(Ap) = θ_(z)³ − z(2θ_(z)+1)(17θ_(z)²+17θ_(z)+5) + z²(θ_(z)+1)³, whose
+holomorphic solution is $A(z)=\sum_n\sum_j\binom nj^2\binom{n+j}j^2z^n$
+[15, 17].
+
+The identity of operators is a two-line computation (verified in
+apery_sym2; the relation to Apéry’s operator is stated in [1, 6]).
+
+Theorem 2.2 (Sym²). [PROVED] (i) On X₀(6),
+$$\begin{gathered}
+z\,k^2+(z-1)k+8=0,\qquad z=\frac{k-8}{k(k+1)}=\left(\frac{\eta(\tau)\eta(6\tau)}{\eta(2\tau)\eta(3\tau)}\right)^{12},\\
+k+1=\frac{9\,\eta(2\tau)^4\eta(3\tau)^8}{\eta(\tau)^8\eta(6\tau)^4}.
+\end{gathered} \tag{3}$$
+(ii) Pulled back along z = t(1−8t)/(1+t), t = 1/k, and gauged by
+y = (1+t)W, Apéry’s operator equals the symmetric square of the
+Picard–Fuchs operator θ_(t)² − t(7θ_(t)²+7θ_(t)+2) − 8t²(θ_(t)+1)² of
+the pencil (the Franel operator). Hence every solution of L_(Ap) along
+the pencil is (1+1/k) times a quadratic form in the periods of C_(k); at
+the point of maximal unipotent monodromy A(t(1−8t)/(1+t)) = (1+t)F(t)²
+with $F(t)=\sum_n\sum_j\binom nj^3t^n$ [19]. (iii) The pullback is
+singular only at k = ∞,  − 1, 8; the conifold points $z=(\sqrt2\mp1)^4$
+(γ = 3) are smooth fibers $k=8\pm6\sqrt2$, the fixed points of W₆, and
+branch points of k ↦ z.
+
+Proof. (i) Both sides are eta quotients on Γ₀(6) (Newman’s conditions);
+a non-zero function with the poles of the left side has order at most 2
+at ∞, and the q-expansions agree to order 201 (valence formula). (ii)
+Exact identity of differential operators with rational coefficients; the
+Franel operator annihilates the torus period ∑_(n)CT(P^(n))t^(n) of
+P = (1+x)(1+y)(x+y)/(xy), $\mathrm{CT}(P^n)=\sum_j\binom nj^3$. (iii)
+From the factorization of the pulled-back discriminant. Check:
+sym2_proof. ∎
+
+Corollary 2.3. [PROVED] On the pencil,
+$$\gamma^2=\frac{(k-2)^2(k+4)^2}{4k(k+1)(k-8)},\quad \gamma^2-1=\frac{(k^2+8)^2}{4k(k+1)(k-8)},\quad \gamma^2-9=\frac{(k^2-16k-8)^2}{4k(k+1)(k-8)},$$
+and r_(k) := i(k²−16k−8)/(k(k+1)) satisfies r_(k)² =  − 1 + 34x² − x⁴;
+the kernel root r(x) of (2), normalized by $r(1)=4\sqrt2$, is  − r_(k)
+on the branch through τ₁ ($k(\tau_1)=2\sqrt{-2}$,
+$r_k(\tau_1)=-4\sqrt2$); the letter curve r² =  − 1 + 34x² − x⁴ is the
+elliptic curve 48a3, the twist by  − 1 of Y² = k(k+1)(k−8) (24a2), and
+x = Y/(k(k+1)). The physical region γ > 1 is k ∈ (−1,0) ∪ (8,∞); the
+static point γ = 1 is k² =  − 8 (CM by $\mathbb{Z}[\sqrt{-2}]$). Checks:
+apery_gravity, conifold_2b, k3_words_exact (the branch of r).
+
+With A(τ) := (η(2τ)η(3τ))⁷/(η(τ)η(6τ))⁵ one has A(z(τ)) = A(τ) (Beukers’
+parametrization [16], checked to q²⁰⁰ in sym2_proof), and the Frobenius
+basis of L_(Ap) is
+$$y_j=A(\tau)\,\frac{(2\pi i\tau)^j}{j!},\qquad j=0,1,2,\qquad y_1^2=2y_0y_2 . \tag{4}$$
+On the branch through k = 8,
+$A(z(k))=\frac{k(k+1)}6\bigl(\Omega_\mathrm{re}(C_k)/2\pi\bigr)^2$
+[COMPUTED] (114 digits at k = 7, 9, 10; apery_gravity).
+
+2.2 The K3 words as modular data at the static point
+
+Proposition 2.4. [PROVED] (given the normalization of ϖ in [1]) The
+static point x = 1 is $\tau_1=(2+\sqrt{-2})/6$ (CM  − 8, j = 8000), and,
+with τ̄₁ the conjugate,
+$$\begin{aligned}
+\varpi&=\tfrac12\,\frac{A(\tau)}{A(\tau_1)}\left(\frac{\tau-\bar\tau_1}{\tau_1-\bar\tau_1}\right)^2, &
+\mathcal{I}[\rho]&=\frac{2\sqrt2\pi i}{3}A(\tau_1)\,\frac{\tau-\tau_1}{\tau-\bar\tau_1},\qquad\text{(5)}\\
+\frac{d\mathcal{I}[\omega]}{d\tau}&=\frac{9\pi i}{160}\,\frac{E^*(\tau)(\tau-\bar\tau_1)^2}{A(\tau_1)}, &
+\varpi\cdot\mathcal{I}[\rho,\rho,\omega]&=\frac{(2\pi i)^3}{640}\,A(\tau)\int_{\tau_1}^{\tau}(\tau-s)^2E^*(s)\,ds,\qquad\text{(6)}
+\end{aligned}$$
+with
+$A(\tau_1)=(1+\sqrt{-2})\,\Gamma(\tfrac18)^2\Gamma(\tfrac38)^2/(32\pi^3)$
+(Chowla–Selberg [20]). These agree with the series file of [1] to 29
+digits at 1 − x = 0.05, 0.1 [COMPUTED], and ϖ, ϖℐ[ρ], ϖℐ[ρ]² span the
+solutions of ℒ_(K3), while L_(Ap)(ϖ ℐ[ρ,ρ,ω]) =  − (1+x²)/8 for
+L_(Ap) = ℒ_(K3)/8 written in x [PROVED] (variation of parameters; Abel’s
+Wronskian 8/(x³(x⁴−34x²+1)^(3/2)) ∝ (ρϖ)³). Checks: k3_words_exact,
+k3_basis:file,PATH with PATH the file iiexpansions.txt of [2].
+
+Proof. Two identities of meromorphic modular forms on Γ₀(6), with r_(k)
+as in Corollary 2.3:
+$$\frac{dz}{d\tau}=-2\pi zA\,r_k,\qquad E^*=-40i\,(1+z)A^2r_k ;$$
+cleared of denominators they read q dz/dq ⋅ k(k+1) =  − zA(k²−16k−8) and
+E^(*)k²(k+1)² = 40(k+4)(k−2)(k²−16k−8)A², and they hold as integer
+q-series to q²⁰⁰, far beyond the valence bound. (ϖ) Since
+(ϖℐ[ρ])² = ϖ ⋅ ϖℐ[ρ]², the polynomial of ϖ = A P₀ is a square,
+ϖ = κA(τ−c)²; $\varpi(\tau_1)=\frac12$ excludes c = τ₁, and the
+vanishing v-coefficient of (1+x²)ϖ gives F′/F(τ₁) = 2/(c−τ₁) for
+F = (1+z)A. F has weight 2 and F|₂W₂ =  − F (A|₂W₂ =  − zA,
+z ∘ W₂ = 1/z), and W₂ fixes τ₁ with derivative  − 1 there, so the
+Shimura–Maass derivative of F vanishes at τ₁: F′/F(τ₁) = 2/(τ̄₁−τ₁),
+hence c = τ̄₁. (ℐ[ρ]) ℐ[ρ] = ϖℐ[ρ]/ϖ is a Möbius function of τ with
+denominator τ − τ̄₁ vanishing at τ₁; its constant follows from
+$d\mathcal I[\rho]/dx|_{x=1}=1/(r(1)\varpi(1))=1/(2\sqrt2)$ and
+dx/dτ =  − πxA r_(k), $r_k(\tau_1)=-4\sqrt2$. (ℐ[ω])
+dℐ[ω]/dτ = ω dx/dτ =  − π(1+z)A r_(k) ϖ, and the second identity.
+(ϖℐ[ρ,ρ,ω]) For Y = A∫_(τ₁)^(τ)(τ−s)²G(s) ds one has
+L_(Ap)Y = 2p₃A (dτ/dx)³G with p₃ = x³(1−34x²+x⁴)/8 the leading
+coefficient in d/dx (Bol);
+$G=-\frac{\pi^3}2(1+x^2)A^2r_k=\frac{(2\pi i)^3}{640}E^*$ solves
+L_(Ap)Y =  − (1+x²)/8, and both Y and ϖℐ[ρ,ρ,ω] vanish to order 3 at the
+regular point x = 1, so they are equal. The inputs from [1] are the
+exact coefficients 1, 0 of (1+x²)ϖ at v = 0 and the isotropy behind the
+span statement; the 29-digit agreement is a cross-check. ∎
+
+The weight-4 source is the Eisenstein series of level 6 with W₂ =  + 1,
+W₆ =  − 1, and it is tied to Apéry’s second solution B: with h = B/A,
+$$\theta_q^3 h=\tfrac1{40}\bigl(E_4-28E_4(2\tau)+63E_4(3\tau)-36E_4(6\tau)\bigr)=-\tfrac3{40}E^*+\tfrac1{10}F_-, \tag{7}$$
+so E^(*) is the time-even half and F⁻ the time-odd half of Apéry’s
+source [COMPUTED], s23_apery_time_reversal. Apéry’s B itself does not
+enter the observable: ζ(3) is absent from the 36 basis functions [CITED]
+[1].
+
+Proposition 2.5 (the wall rule). [PROVED] (given Theorem 4.7)
+A|₂W₆ =  − A, E^(*)|₄W₆ =  − E^(*), and
+∫_(τ₁)^(W₆τ₁)(τ−s)²E^(*)(s) ds = 30τ² + 5 = 5 (1+6τ²)
+(exact by Theorem 4.7; 30 digits by quadrature). Consequently
+(1+x²)ϖ(α + βℐ[ρ] + γ′ℐ[ρ]² + δℐ[ρ,ρ,ω]) is regular at γ = 3 if and only
+if
+$48\sqrt2\pi^3\alpha/G^2-3\sqrt2\pi\beta+\sqrt2G^2\gamma'/(8\pi)=3\pi^3\delta/8$,
+$G=\Gamma(\tfrac18)\Gamma(\tfrac38)$; for α = γ′ = 0, δ =  − 16 this
+gives $\beta=\sqrt2\pi^2$, the constant of the basis function
+$f^{(O)}_{20}=\sqrt2\pi^2(1+x^2)\mathcal{I}[\rho]\varpi-16(1+x^2)\mathcal{I}[\rho,\rho,\omega]\varpi$
+of [1]. Checks: k3_basis, sqrt2pi2.
+
+3 The hub as the curve of two velocities
+
+Proposition 3.1. [PROVED] Put $v=\sqrt{1-1/\gamma^2}$ and
+$w=\sqrt{1-9/\gamma^2}$. Both are rational on X₀(6):
+$$v=\frac{z-1}{z+1},\qquad w=\frac{r_k/i}{1+z},\qquad \gamma^2=\frac{z+2+z^{-1}}4,$$
+(these fix the signs of v, w as functions on the curve) so
+ℚ(X₀(6)) = ℚ(γ²,v,w) and X₀(6) is birational to the conic w² = 9v² − 8.
+The Atkin–Lehner involutions act as
+W₂ : (v,w) ↦ (−v,w),   W₆ : (v,w) ↦ (v,−w),   W₃ : (v,w) ↦ (−v,−w),
+and fix: the static point v = 0 (γ = 1, $k=\pm2\sqrt{-2}$, D =  − 8);
+the conifold w = 0 (γ = 3, $v=\sqrt8/3$, $k=8\pm6\sqrt2$, D =  − 24);
+the crossing-symmetric point γ = 0 at infinity of the conic
+(k = 2,  − 4, D =  − 3,  − 12). Adjoining γ itself gives the letter
+curve, x = γ(1+v), r_(k) = 2iγ²(1+v)w. Moreover A|₂W₂ =  − zA,
+A|₂W₃ =  + zA, A|₂W₆ =  − A. Checks: s1_foundations; the symbolic
+identities are elementary.
+
+Thus W₂ is time reversal v ↦  − v, W₆ is the sheet of
+$\sqrt{9-\gamma^2}$, and W₃ is both. Crossing γ ↦  − γ is the deck move
+of the letter curve and not an Atkin–Lehner involution.
+
+Proposition 3.2 (Lorentzian period space). [PROVED] On solutions
+A(τ)P(τ), P = a + bτ + cτ², the discriminant b² − 4ac is an invariant
+quadratic form of signature (2,1); the period vector is null by (4). The
+W₆-even plane spanned by τ and 1 − 6τ² (discriminants 1, 24) is
+space-like; the W₆-odd line
+$$O=\tfrac{\pi^2}3y_0-y_2=\tfrac{\pi^2}3A(\tau)(1+6\tau^2) \tag{8}$$
+(discriminant  − 24) is time-like, vanishes at τ₆, and W₆ acts on the
+solution space as the Picard–Lefschetz reflection in O. Check:
+s1_foundations, observer_conifold:algebra.
+
+Proposition 3.3 (the two routes). [PROVED]
+$y_0(W_6\tau)=\frac3{\pi^2}y_2(\tau)$, y₁(W₆τ) = y₁(τ),
+$y_2(W_6\tau)=\frac{\pi^2}3y_0(\tau)$. The solutions regular at γ = 3
+are exactly the W₆-even ones; the discontinuities of (y₀,y₁,y₂) across
+the conifold are in the ratio 1 : 0 :  − π²/3. The normalized period of
+[1], continued from x = 1 past γ = 3 above or below the cut, is
+$$\varpi_\pm=u\left[\tfrac{\pi^2}3(1\pm i\sqrt2)y_0-\sqrt2\pi y_1+(1\mp i\sqrt2)y_2\right],\qquad u=\frac{12\pi}{(\Gamma(\frac18)\Gamma(\frac38))^2},$$
+so ϖ₊(W₆τ) = ϖ⁻(τ), the route average
+$u[\tfrac{\pi^2}3y_0+y_2-\sqrt2\pi y_1]$ is W₆-even, and
+$\varpi_+-\varpi_-=2i\sqrt2\,u\,O$ (40 digits). Checks:
+observer_conifold:routes, conifold_2b.
+
+Remark 3.4 (the grading by r). [COMPUTED] Give each kernel ρ degree  − 1
+in r and the constant $r(1)=4\sqrt2$ degree  + 1. Every K3 basis
+function of (1) is homogeneous, and every coefficient of a word with an
+odd number of ρ lies in $\sqrt2\mathbb{Q}$, with an even number in ℚ (in
+the series file: ℐ[ρ] 541 of 541 coefficients in $\sqrt2\mathbb{Q}$,
+ℐ[ρ,ω] 540 of 540; ℐ[ρ,ρ,ω] 0 of 539 and ℐ[ω] 0 of 541, i.e. all
+rational); the degree is 1 on f₁₀^((E)), f₁₃^((E)) and 0 on f₂₀^((O)),
+f₂₂^((O)), f₂₃^((O)). Check: k3_grading:file,PATH.
+
+Remark 3.5 (which geometry reaches the conservative angle). [COMPUTED],
+[CITED] The 2SF K3 is singular at the cusp and the conifold only. The
+2SF Calabi–Yau threefold of [6] (whose singular Baikov representation is
+that of [7]) satisfies 1 − 2¹⁰z′ = γ² for its parameter z′; it is
+maximal unipotent at the static point, has an orbifold point at the
+crossing point and is ordinary at the conifold. The two 2SF geometries
+thus meet only at the cusp. In the published 5PM results [8, 1, 3, 4, 6]
+the period geometries that occur in the conservative angle are exactly
+those whose singular set avoids the static point (the 2SF K3; the 1SF
+threefold and the 1SF K3, both singular there, occur only in dissipative
+observables); this is an observation on four calculations, not a
+statement at 4PM, and no mechanism is claimed. Checks: s5_horizons,
+b33_anharmonic. On the complete 5PM impulse of [24] (conservative and
+dissipative together, retarded propagators) the rule needs one more
+point: at 2SF the angle contains the 2SF K3 only, while the radiated
+momentum contains three elliptic families (the Legendre family, and a
+pair whose monodromy group is a conjugate of Γ₀(12), with cusps at
+σ =  ± 5/4) and a pair of K3 surfaces, one of which is ordinary at the
+static point and singular at σ =  − 1; the families that reach the angle
+are exactly those for which both σ = 1 and σ =  − 1 are ordinary points
+(six 2SF families and the 1SF threefold checked). No fourth-order
+function occurs at 2SF. Check: pm5_full.
+
+4 The W₆-odd sector: a blockwise parity theorem
+
+4.1 Where an odd part can sit
+
+Lemma 4.1 (analyticity). [PROVED] The W₆-odd part of θ_(cons)^((5,2))
+vanishes if and only if θ_(cons)^((5,2)) contains no half-integer power
+of 9 − γ², i.e. is single-valued near $v=\sqrt8/3$.
+
+Proof. Near τ₆ every K3 word is holomorphic in τ by (5)–(6). The
+coefficients are polynomials in γ, $\sqrt{\gamma^2-1}$ and powers of
+9 − γ²; since 9 − γ² =  − (z²−34z+1)/(4z) has a double zero in the local
+coordinate u = (τ−τ₆)/(τ−τ̄₆) and $\sqrt{9-\gamma^2}=i\gamma w$ is
+holomorphic in u, all are meromorphic in τ near τ₆. W₆ acts as u ↦  − u,
+so θ = θ_(e)(u²) + u θ_(o)(u²), with u² ∝ γ − 3 to first order; the
+second term is (9−γ²)^(1/2) times a function meromorphic in γ. ∎
+
+Proposition 4.2. [PROVED] (computer-assisted: an exact reading of all 36
+coefficients and of Table I of [1]) The 30 basis functions without K3
+kernels have kernels singular only at 0,  ± 1,  ± i and the roots of
+x² ± x + 1, hence are analytic at x_(c). Among the 36 coefficients only
+c₁₀^((E)) and c₁₃^((E)) carry half-integer powers ((9−γ²)^(15/2),
+(9−γ²)^(13/2)); the remaining poles at γ² = 9 are integer powers. The
+memory boundary constant c_(M) occurs only in
+c₁^((E)), c₃^((E)), c₁^((O)), which multiply 1, ℐ[1/x,1/x], ℐ[1/x]. So
+the W₆-odd part lives in the six K3 terms E10, E13, O8, O20, O22, O23
+and does not involve c_(M). Checks: memory_cm:file,PATH (the source
+2SF-conservative.tex of [1]), prop42_exact:file,PATH (every coefficient
+header, including the four written without an alignment mark),
+parity_rigidity.
+
+4.2 The theorem
+
+Theorem 4.3 (blockwise parity). [PROVED] The W₆-odd part of
+θ_(cons)^((5,2)) vanishes identically, and it does so separately in the
+three blocks
+{O20},   {E10, O22},   {E13, O8, O23},
+with no dependence on the memory boundary constant c_(M). In each block
+the W₆-odd part of the memory contribution is minus that of the
+potential(+tail) contribution, and it is non-zero on all three blocks.
+
+The vanishing is proved by Proposition 4.2 (where an odd part can sit),
+Proposition 4.5 (the second and third blocks reduce to the first),
+Lemma 4.6 and Theorem 4.7 (the value λ = 5 closes the first block), on
+the modular formulas of Proposition 2.4; the region attribution is
+Proposition 4.4. Non-vanishing of the odd parts: on {O20} by Lemma 4.6;
+on the other two blocks, put
+$\Omega_\mathrm{pot}=\sqrt2\pi^2\varpi\mathcal I[\rho]=\kappa A(6\tau^2-4\tau+1)$
+(Proposition 2.4) into the representation of Proposition 4.5 (f₈ is
+memory only). Cleared of denominators, the W₆-odd part of the potential
+contribution is a polynomial in τ whose coefficients are rational in x,
+r, A′/A and dτ/dx, all invariant under a translation τ ↦ τ + m; such a
+polynomial vanishes identically only if every coefficient does. Its top
+coefficient is $24i(2\sqrt2+i)\,c^{(E)}_{10}\,r\,x\,D$ on {E10, O22}
+(degree 5) and $-48i(4\sqrt2-7i)\,c^{(E)}_{13}\,r\,(1+x^2)\,D^2$ on
+{E13, O8, O23} (degree 8), with D = ((x²−1)A)′/A, which is non-zero
+because (x²−1)A has weight 2 and so is not constant
+(blocks_nonvanishing, exact symbolic algebra; a W₆-even Ω gives 0, the
+control). The memory odd parts are the negatives. The conclusion of
+Theorem 4.3 without the region attribution was first observed
+numerically on the arc |τ|² = 1/6 between τ₁ and τ₆, where W₆τ =  − τ̄
+with x fixed: the relative odd part of the K3 sum is 4 ⋅ 10⁻²⁰,
+4 ⋅ 10⁻²⁰, 2 ⋅ 10⁻³¹, 3 ⋅ 10⁻¹⁹ at arc angles φ = 0.8, 1.05, 1.25, 1.45
+(γ = 1.21996, 1.92052, 2.52587, 2.92735), against terms of size up to
+8 ⋅ 10¹⁰; the functions are not related by complex conjugation, so the
+identity is not a reality statement [COMPUTED] (parity_rigidity, core
+mode one point, :arc all four).
+
+Proposition 4.4 (region split). [PROVED] (exact reading of the region
+tags), [COMPUTED] (values) In the file ancillary.m of [2],
+θ^((5,2)) = tailpot ⋅ θ[tailpot] + mem ⋅ θ[mem], every K3 term of
+θ[tailpot] involves only ϖ, ϖ′ and ϖℐ[ρ], and every K3 term of θ[mem]
+carries a word with the kernel ω. So the potential side carries the
+π²-constants on ϖ, ϖℐ[ρ], ϖℐ[ρ]² (on f₁₀^((E)) the potential part is the
+constant $\sqrt2\pi^2$, on f₈^((O)) it is 0), its W₆-odd part is
+explicit by Proposition 2.4, and by Theorem 4.3 the memory side, which
+carries the Eichler integrals of E^(*), has the opposite odd part in
+each block. On {O20} that odd part is
+$c^{(O)}_{20}(1+x^2)\cdot\bigl(-\tfrac{\pi^3i}2\bigr)A(1+6\tau^2)\neq0$
+(Lemma 4.6), and on the other two blocks it is non-zero by the
+top-coefficient argument in the proof of Theorem 4.3. Numerically, at
+φ = 0.8, 1.05, 1.25, 1.45 (at φ = 1.05:  − 16527.6,  − 3618.36, 688.160
+for the three blocks) the memory part cancels it to a relative residual
+ ≤ 1.5 ⋅ 10⁻¹⁶; within a block single functions do not cancel (at
+φ = 1.05: E10  − 9708 against  + 12337; O22  + 6090 against  − 8718).
+Check: s4_region_split.
+
+Proposition 4.5 (the second and third blocks). [PROVED] (exact algebra
+on the published coefficients) Every potential–memory pair of the K3
+sector has the form $\sqrt2\pi^2(\cdots)-16(\cdots)$ (O8 is memory
+only). With the coefficients c_(k) of (1), and numerators reduced modulo
+r² =  − 1 + 34x² − x⁴,
+$$\begin{aligned}
+c^{(O)}_{22}\,(1+x^2)^2(x^2-1)&=4x^2r\,c^{(E)}_{10},\\
+c^{(O)}_{8}\,x^2r&=-4(x^2-1)(x^2+1)^2\,c^{(E)}_{13},\\
+c^{(O)}_{23}\,(x^2-1)(x^2+1)^2&=2x^2r\,c^{(E)}_{13}.
+\end{aligned}$$
+Given that
+$\Omega=\varpi\,(\sqrt2\pi^2\mathcal{I}[\rho]-16\mathcal{I}[\rho,\rho,\omega])$
+is W₆-even (the block {O20}), these relations make the blocks {E10, O22}
+and {E13, O8, O23} W₆-even; the identity of the third block holds for
+every isotropic period A (τ−c)², not only for ϖ (a non-isotropic
+quadratic fails).
+
+Proof. Write c_(k) for c_(k)^((E)) or c_(k)^((O)). With ℓ = ϖ′/ϖ and the
+iterated-integral rules one has f₁₀ = x r (Ω′−ℓΩ) and
+f₂₂ = (1+x²)²(2x+(x²−1)ℓ)Ω/(4x); the odd part of c₁₀f₁₀ + c₂₂f₂₂ is
+Ω ℓ_(odd)[ − c₁₀xr + c₂₂(1+x²)²(x²−1)/(4x)], which vanishes by the first
+relation, and the block sum c₁₀xr Ω′ + c₂₂(1+x²)²Ω/2 is manifestly even
+(c₁₀ and r are both odd). For the third block, write f₁₃ = Hf₁₀,
+f₂₃ = (1+x²)H²Ω, f₈ =  − xr f₁₀′/(16(1+x²)), use that every solution is
+A ⋅ P(τ) with W₆ mapping AP to AP̂, P̂ =  − P|⁻²W₆, and Abel’s formula
+κ′/κ =  − (3x⁴−68x²+1)/(x(x⁴−34x²+1)) for κ = A dτ/dx. The odd part of
+c₁₃f₁₃ + c₈f₈ + c₂₃f₂₃ then vanishes identically in the independent
+quantities if and only if the second and third relations hold. Checks:
+s10_block_E10_O22, s11_block_E13_O8_O23 (both need ancillary.m). ∎
+
+4.3 The first block and λ = 5
+
+Lemma 4.6 (symmetry). [PROVED] Let Φ(τ) = ∫_(τ₁)^(τ)(τ−u)²E^(*)(u) du.
+Then Φ|⁻²W₆ =  − Φ + P₆ with P₆|⁻²W₆ = P₆, which forces
+P₆ ∈ ℂ ⋅ (1+6τ²): the W₆-odd part of the memory word lies on the line O
+of (8) by symmetry alone. Likewise the W₃ period lies on 12τ² + 6τ + 1,
+and the W₂ period vanishes at the W₂-fixed base point. The potential
+word is ϖℐ[ρ] = C A(τ)(6τ²−4τ+1)/6 with $C=-3\sqrt2\pi i/2$, the form of
+the static point. If P₆ = λ(1+6τ²), the W₆-odd parts of
+$\sqrt2\pi^2\varpi\mathcal{I}[\rho]$ and  − 16ϖℐ[ρ,ρ,ω] are
+$-\tfrac{\pi^3i}2A(1+6\tau^2)$ and
+$+\tfrac{\lambda}{10}\pi^3iA(1+6\tau^2)$, so {O20} cancels if and only
+if λ = 5. Checks: s7_memory_constant, s24_memory_odd_on_O.
+
+Theorem 4.7 (the observer constant). [PROVED]
+∫_(τ₁)^(W₆τ₁)(τ−u)²E^(*)(u) du = λ (1+6τ²),   λ = a₀(f₂) = 5,
+and the W₃ period is
+$\frac{19}3a_0(f_2)(12\tau^2+6\tau+1)=\frac{95}3(12\tau^2+6\tau+1)$.
+
+Proof. Three facts. (i) E^(*) = f₂(τ) − 9f₂(3τ), and the static point
+and its triple are one level-2 point: τ₁ = g(e₂) with
+$g=\left(\begin{smallmatrix}1&0\\2&1\end{smallmatrix}\right)\in\Gamma_0(2)$
+and 3τ₁ = e₂ + 1, where $e_2=i/\sqrt2$ is the elliptic point of the
+level-2 Fricke group (discriminant  − 8 at both levels). So the Eichler
+integral of E^(*) based at τ₁ is Φ = 𝔈|g⁻¹−𝔈|T⁻¹M (M : τ ↦ 3τ in weight
+ − 2) for any Eichler integral 𝔈 of f₂ with zero Fricke cocycle. (ii) 𝔈
+is fixed only up to c ⋅ Q, Q = 2τ² + 1 the form of e₂, with c free; its
+transcendental part is the CM datum
+$k(f_2,e_2)=\tfrac52\ell_{-8}/\pi=1.5256553797\ldots$ of Corollary 5.2.
+In Φ it enters as c (Q|g⁻¹−Q|T⁻¹M), and Q|g⁻¹=Q|T⁻¹M = 6τ² − 4τ + 1: the
+datum cancels. This is where $3=(1+\sqrt{-2})(1-\sqrt{-2})$ enters: the
+prime 3 splits in $\mathbb{Q}(\sqrt{-2})$ and returns the CM point to
+itself. (iii) The cocycle of 𝔈 on Γ₀(2)⁺ = ⟨W, T⟩ is fixed by ψ_(W) = 0,
+by the cusp (the τ²-coefficient of ψ_(T) is a₀) and by (WT)⁴ = 1, which
+gives ψ_(T) = a₀τ² + (a₀+2β)τ + β with β free (again the CM direction).
+The level-6 involutions meet only level-2 elements (g⁻¹W₆M⁻¹T = WT²,
+T⁻¹MW₆g = T⁻²W), and exact algebra gives Φ|W₆ + Φ = a₀(1+6τ²) and
+$\Phi|W_3+\Phi=\frac{19}3a_0(12\tau^2+6\tau+1)$ for every β. Check:
+s14_observer_constant. ∎
+
+Proposition 4.8 (one parabolic matrix). [PROVED] Let N₀ ∈ {1, 2, 3},
+$W=\left(\begin{smallmatrix}0&-1\\N_0&0\end{smallmatrix}\right)$,
+$e=i/\sqrt{N_0}$, f the W-even weight-4 Eisenstein series of level N₀
+with constant term a₀, p ∣ N₀a² + 1, base point t′ = (e+a)/p = g(e),
+F = f − p²f(pτ), and ψ the cocycle of f based at e. Then the W_(N₀p)
+period of the Eichler integral of F based at t′ is c (1+N₀pτ²) with
+$$c=\frac{P_0}{p}+\frac{P_2}{N_0},\qquad P=\psi(g^{-1})|W-\psi(T^{-a})=P_0+P_1\tau+P_2\tau^2 .$$
+In the family p = N₀a² + 1, g = WT^(−a)W⁻¹, this gives
+p c = a₀ a(8a²+1)/3. At a = 1, c = 3a₀/(N₀+1), so c = a₀ happens exactly
+once, at N₀ = 2, p = 3: λ = a₀(f₂) because τ₁ is reached from $i/\sqrt2$
+by
+$g=\left(\begin{smallmatrix}1&0\\2&1\end{smallmatrix}\right)=WT^{-1}W^{-1}$,
+the parabolic generator of the cusp 0, whose cocycle is ψ_(T) itself.
+The formula was checked against the two-word period for every admissible
+(p,a) with p < 400 (75, 70, 74 cases at N₀ = 1, 2, 3). Check:
+b25_observer_formula.
+
+Remark 4.9 (ζ(3) cancels twice). [COMPUTED] With h = B/A and
+G = h + h|⁻²W₂:
+$\lambda=-\frac{40}3(2\pi i)^{-3}\bigl[\nu+\tfrac{i}{\sqrt2}G'(\tau_1)\bigr]$
+with ν = 6ζ(3) + 4π³i and $G'(\tau_1)/\sqrt2=6i\zeta(3)-\pi^3$ (45
+digits): Apéry’s ζ(3) enters twice and cancels. Check:
+s12_lambda_reduction.
+
+Remark 4.10 (why E^(*)). [PROVED] given [CITED] parities. The
+conservative angle is even under v ↦  − v (W₂) and the memory must carry
+a W₆-odd part to cancel the potential’s branch at γ = 3; among the four
+eigenforms E(s₂,s₃) these two signs select E(+,−) = E^(*). The mirror
+choice (time-odd, sheet-odd) is F⁻ = E(−,+) = f₃ − 4f₃(2τ), where the
+relevant prime 2 is inert in $\mathbb{Q}(\sqrt{-3})$: no cancellation of
+the CM datum, and its constant is not rational (§7).
+
+Remark 4.11 (the routing sign). [CITED], [COMPUTED] With e_(M) =  + 1
+for the γ-3 prescription and e_(M) =  − 1 for the alternative routing
+analyzed in [9], which gives the memory-like region with the opposite
+sign (at G⁵ν², 5PN, the memory part is $\mp\frac{4864}{135}$ in the
+half-angle), the conservative W₆-odd part is (1−e_(M)) ⋅ odd(P), P the
+potential(+tail) part: zero under γ-3, twice the potential odd part
+under the alternative routing, which then has to be carried by the
+dissipative sector (§7). On {O20},
+$\mathrm{odd}(\varpi\mathcal{I}[\rho,\rho,\omega])=-\frac{3\pi i}{32}\,O$
+at λ = 5 (20 digits; s24_memory_odd_on_O). The memory constant c_(M) of
+[1] is not λ: it multiplies only W₆-even elementary functions
+(Proposition 4.2).
+
+Proposition 4.12 (reality forces evenness in the complete observables).
+[PROVED] given (R) and (C) below; premises [COMPUTED] on the ancillary
+files of [24]. Let σ₀ ∈ (1,∞), s = (σ−σ₀)^(1/2), ℓ = log (σ−σ₀), and
+F = ∑_(j ≤ J)ℓ^(j) (A_(j)+s B_(j)) near σ₀ with A_(j), B_(j) meromorphic
+at σ₀. If F is holomorphic on one side of the real axis near σ₀ and its
+boundary values are real on both sides of σ₀, then F = A₀: it is
+meromorphic at σ₀ and invariant under the local monodromy s ↦  − s,
+ℓ ↦ ℓ + 2πi.
+
+Proof. On σ > σ₀ the branches are real, and the asymptotic independence
+of t^(a)(logt)^(j) ($a\in\frac12\mathbb Z$ bounded below, t → 0⁺)
+applied to Im F = 0 gives real coefficients for every A_(j), B_(j). On
+σ = σ₀ − t the branches are $s=\pm i\sqrt t$, ℓ = log t ± iπ; the same
+independence applied to Im F = 0 gives a triangular system in the powers
+of log t whose diagonal is B_(j) on the $\sqrt t$ part and jπA_(j) on
+the integral part, so B_(j) = 0 for all j and A_(j) = 0 for j ≥ 1. ∎
+
+In the function space of [24], every special function, kernel and
+coefficient has this form at σ = 3 ($x_c=3-2\sqrt2$: exponents
+$\{0,\frac12\}$ for the K3′ and K3− periods and the root
+$\sqrt{-1+6x-x^2}$, poles of order at most 10) and at σ = 5/4
+($x=\frac12$: exponents {0, 0} for the curve family E−, poles of order
+at most 8), and the class is closed under products and iterated
+integration. With (R) a classical observable at real σ > 1 is real, and
+(C) it is the boundary value of one function from one side (causal
+propagators; [24] gives each observable as one expression on 0 < x < 1),
+every coefficient function of every 5PM observable is holomorphic at
+γ = 3 and at γ = 5/4. At γ = 3 the local monodromy is W₆ on the K3′
+periods (Proposition 3.3), the Fricke involution W₂ of Γ₀(2)⁺ on the K3−
+periods (γ = 3 is its fixed point $i/\sqrt2$) and r ↦  − r on the
+letter, so every 5PM observable is W₆-even, and the vanishing found
+numerically in [24, footnote 4] is forced. The argument does not reach a
+conservative/dissipative split: a part of a split that is real on both
+sides of γ = 3 need not be a one-sided boundary value (for F = A + sB,
+$\frac12(F(\sigma+i0)+F(\sigma-i0))$ is A + sB on σ > 3 and A on σ < 3),
+which is why Theorem 4.3 for the γ-3 conservative angle needs the
+blockwise identities, and why under the alternative routing of Remark
+4.11 each part can carry  ± 2 odd(P) while their sum carries nothing.
+Numerically (pm5_full:p112xc), one loop of x around x_(c) leaves the 2SF
+impulse coefficients P₂⁽³⁾, P₁⁽³⁾ of [24] unchanged to 10⁻⁴⁶ while the
+K3− period changes from 1.37 to 2.93; their values at γ = 3 are
+P₂⁽³⁾ =  − 47698.43409929380381304514212918… and
+P₁⁽³⁾ = 30470.24416008491786863844887717…. Checks: pm5_full:reality,
+pm5_full:p112, pm5_full:p112xc.
+
+5 The CM datum of an Eichler integral
+
+5.1 The law
+
+Let f be a weight-4 Eisenstein series for a group Γ and e a CM point of
+discriminant D with form
+$Q_e=\frac{\sqrt{|D|}}{2y_e}(\tau-e)(\tau-\bar e)$. Based at e, every
+cocycle value of the Eichler integral of f is a rational polynomial plus
+a multiple k(f,e) of the coboundary of Q_(e); k(f,e) is the CM datum.
+
+Theorem 5.1 (datum law). [PROVED] (i) With
+S₁(τ) = ∑_(n ≥ 1)a_(n)q^(n)/n,
+$$k(f,e)=\frac{y_e}{\sqrt{|D|}}\left(2a_0y_e-\frac{\mathop{\mathrm{Re}}S_1(e)}{\pi}\right).$$
+(ii) For f = ∑_(d ∣ N)ε(d) d²E₄(dτ) (any N, any signs) put
+$$\mathcal{E}_f(\tau)=\sum_{d\mid N}\varepsilon(d)\frac{E(d\tau,2)}{3\zeta(4)},\qquad E(\tau,2)=\sum_{(m,n)\ne(0,0)}\frac{y^2}{|m\tau+n|^4}.$$
+Then y(2a₀y − Re S₁(τ)/π) = ∂_(y)[y ℰ_(f)(τ)] on all of ℍ, hence
+$$\sqrt{|D|}\,k(f,e)=\partial_y\bigl[y\,\mathcal{E}_f\bigr](e)=\mathcal{E}_f(e)+y_e\,\partial_y\mathcal{E}_f(e).$$
+(iii) If e is fixed by an element of finite order of the normalizer of
+Γ₀(N) under which f is even, then ∇ℰ_(f)(e) = 0 and
+$\sqrt{|D|}\,k(f,e)=\sum_d\varepsilon(d)E(de,2)/(3\zeta(4))$, a
+Kronecker (Epstein) value, i.e. a combination of L(χ_(D),2) and genus
+products. If f is odd under an involution fixing e, then ℰ_(f)(e) = 0
+and the datum is y_(e)∂_(y)ℰ_(f)(e), a weight-2 Eisenstein–Kronecker
+value.
+
+Proof. (i) Term-by-term integration of the Fourier series along
+e → e + 1. (ii) Compare Fourier terms: the y² terms agree, ∂_(y)(y ⋅)
+kills the ζ(3)/y term of E(τ,2), and each non-constant term
+(y+1/(2πm))q^(m) goes to  − 2πmy q^(m). (iii) ℰ_(f) is invariant under a
+rotation about e, so its gradient vanishes there; under an odd
+involution its value does. Checks: s33_datum_identity (identity at 8
+generic points to 10⁻⁴⁵, ∇ℰ = 0 to 10⁻³⁶), s32_eisenstein_law (25
+earlier points and 34 fresh W-even cases at levels 6, 10, 14, 15, to
+10⁻²⁵). ∎
+
+Corollary 5.2 (values). [COMPUTED] At even points, in terms of ℓ_(D):
+k(E₄,i) = 5ℓ⁻⁴/π, k(E₄,ρ) = 10ℓ⁻³/π,
+$k(f_2,i/\sqrt2)=\tfrac52\ell_{-8}/\pi$,
+$k(f_2,\frac{1+i}2)=10\ell_{-4}/\pi$, $k(f_3,i/\sqrt3)=15\ell_{-3}/\pi$,
+$k(E(+,+),\tau_6)=\tfrac56\ell_{-24}/\pi$, k(E(−,−),τ₆) = 10ℓ⁻³/π (the
+sign is settled in Remark 5.5),
+$k(f_7,\frac{7+\sqrt{-7}}{14})=\tfrac{20}7\ell_{-7}/\pi$ (32 digits),
+with ℓ⁻⁸ = 1.917195093120954061798823754,
+ℓ⁻²⁴ = 9.897221191738061668136011997, ℓ⁻³ = m(1+x+y) [21]. At odd
+involutions: 𝔠⁻⁷ =  − 105 L(7.3.b.a,3)/π⁴ (level 14, W₇),
+𝔠⁻⁸ =  − 320 L(8.3.d.a,3)/π⁴ (level 6, W₂ at τ₁),
+𝔠⁻³ = 360 L(12.3.c.a,3)/π⁴ (level 6, W₃), with (LMFDB labels [22])
+$$\begin{aligned}
+L(7.3.b.a,3)&=0.68756365610253064250389958421564257888,\\
+L(8.3.d.a,3)&=0.74170599488715172901335675819499308412,\\
+L(12.3.c.a,3)&=0.89989255413137329636842487455574529474.
+\end{aligned}$$
+In Lambert form, with L(q) =  − ∑d²log (1−q^(d)):
+k(E₄,i) = 1 − 120L(e^(−2π))/π = 10G/π² (G Catalan’s constant),
+i.e. L(e^(−2π)) = (π−10G/π)/120; and
+$\kappa_2:=2k(f_2,i/\sqrt2)=5/\sqrt2-(120/\pi)(L(q)+2L(q^2))|_{q=e^{-\sqrt2\pi}}=(20\sqrt2/\pi^2)L(\chi_{-8},2)=3.0513107594172642263\ldots$
+(70 digits), which is also k(E(+,+),τ₁), the partner datum 2k(f₂,e₂) of
+E^(*) at τ₁ (Lemma 5.4). Checks: s25_cm_data_closed_form,
+s28_euler_factor, s33_datum_identity, b_cm_datum_classical.
+
+Remark 5.3 (even against odd). [PROVED] (linear algebra) For an
+involution W fixing e, the Taylor polynomial at e of the cusp-based
+Eichler integral splits along (X−e)², (X−e)(X−ē), (X−ē)² with
+W-eigenvalues  − 1,  + 1,  − 1. f even fixes the outer components α, γ
+and leaves the middle free (read by E(e,2)); f odd fixes the middle and
+leaves α, γ free. So even data are Dirichlet values L(χ_(D),2) (the
+field of two-variable Mahler measures) and odd data are weight-3 CM
+values L(θ,3). At i, α + γ = i(2/3−15ζ(3)/π³), α − γ = i/12 (10⁻⁴⁵). At
+i the nome is real, so α and γ are imaginary and α + γ̄ = α − γ is named:
+nothing is free at i. The component that no Eisenstein–Kronecker value
+of weight 0 or 2 reads appears at the other points iy of the imaginary
+axis; at $i\sqrt2$, $i\sqrt3$, $i\sqrt6$, $i\sqrt{3/2}$ it carries the
+open constants of §7 (Open question 7.3).
+
+5.2 The exceptional zero: thirteen rational constants
+
+Lemma 5.4 (mechanism). [PROVED] Let e be an elliptic point of order 2 of
+Γ with form Q_(e), f a weight-4 Eisenstein series invariant under Γ, and
+t′ = g(e), pt′ = h(e) with g, h ∈ Γ. Then Q_(e)|g⁻¹ and Q_(e)|h⁻¹M_(p)
+are both the form of t′ with the discriminant of e, so they agree up to
+a sign σ. The Eichler integral of f ∓ p²f(pτ) based at t′ is
+𝔈_(e)|g⁻¹∓𝔈_(e)|h⁻¹M_(p), and it carries the datum (1∓σ) k(f,e): exactly
+one of f ∓ p²f(pτ) has periods free of the datum, the other carries
+ ± 2k(f,e). The free one has rational periods wherever the cusp term and
+the group relations are rational (all cases below).
+
+Proof. The det-normalized weight  − 2 action preserves the discriminant,
+and a CM point has one form of given discriminant up to sign; the rest
+is the cocycle relation. Exact form at level 1 (e = i, Q = τ² + 1,
+ψ_(S) = 0, ψ_(T) = a₀τ² + (2a₀+2β)τ + β from (ST)³ = 1): the level-5
+Fricke period of E₄ − 25E₄(5τ) based at (2+i)/5 is
+$\frac{22}5(1+5\tau^2)$ and the level-13 one of E₄ − 169E₄(13τ) based at
+(5+i)/13 is $\frac{135}{13}(1+13\tau^2)$, for every β. Checks:
+s22_general_mechanism_exact, s28_euler_factor. ∎
+
+  -----------------------------------------------------------------------------------------------------
+  elliptic point e     level   rational W period                  partner datum              status
+  -------------------- ------- ---------------------------------- -------------------------- ----------
+  i                    5       $\frac{22}5(1+5\tau^2)$             ± 2k(E₄,i)                [PROVED]
+
+  i                    13      $\frac{135}{13}(1+13\tau^2)$        ± 2k(E₄,i)                [PROVED]
+
+  ρ                    7       $\frac{40}7(1+7\tau^2)$             ± 2k(E₄,ρ)                [PROVED]
+
+  ρ                    13      $\frac{112}{13}(1+13\tau^2)$        ± 2k(E₄,ρ)                [PROVED]
+
+  $i/\sqrt2$           6       5(1+6τ²) (this is λ)               $\pm2k(f_2,i/\sqrt2)$      [PROVED]
+
+  $i/\sqrt2$           22      $\frac{230}{11}(1+22\tau^2)$       $\pm2k(f_2,i/\sqrt2)$      [PROVED]
+
+  $i/\sqrt2$           34      $\frac{500}{17}(1+34\tau^2)$       $\pm2k(f_2,i/\sqrt2)$      [PROVED]
+
+  (1+i)/2              10      8(1+10τ²)                          $\pm2k(f_2,\frac{1+i}2)$   [PROVED]
+
+  $i/\sqrt3$           21      $\frac{190}7(1+21\tau^2)$          $\pm2k(f_3,i/\sqrt3)$      [PROVED]
+
+  $i/\sqrt3$           39      $\frac{220}{13}(1+39\tau^2)$       $\pm2k(f_3,i/\sqrt3)$      [PROVED]
+
+  $i/\sqrt6$           30      46(1+30τ²), E(+,+)                  ± 2k(E(+,+),τ₆)           [PROVED]
+
+  $i/\sqrt6$           6       $-\frac{24}5+192\tau+144\tau^2$,    − 2k(E(−,−),τ₆)           [PROVED]
+                               E(−,−), F₊                                                    
+
+  $(7+\sqrt{-7})/14$   14      $\frac{50}7(1+14\tau^2)$            ± 2k(f₇,e)                [PROVED]
+  -----------------------------------------------------------------------------------------------------
+
+Table 1. The thirteen rational observer constants. The value belongs to
+the base point, not to the level: the two Heegner lifts a,  − a of one
+elliptic point carry different constants (level 5: $\frac{22}5$ and
+$\frac{27}5$; level 6: 5 and 10 = 2a₀). Exactness by the one-matrix
+formula and the divisor decomposition
+ψ_(f)(A) = ∑_(d)χ_(d) ψ₁(B_(d))|M_(σ(d)) of the level-1 cocycle of E₄;
+the partner datum |ratio| = 2 in all 13 cases (32 digits), with sign −
+only for E(−,−) from the conifold point. Checks: s20_mechanism_census,
+s28_euler_factor, b25_observer_formula, b30_non_hecke_constants.
+
+Remark 5.5 (the census and its signs). [COMPUTED], [PROVED] (the sign).
+The non-zero CM data of the level-6 family at the three scriber points
+are r ℓ_(D)/π with r ∈ {5, 25, 5, 10, 5/6}; the zero at (E^(*),τ₁) is
+the factor (1+s₃) in front of ℓ⁻⁸: the datum of E(+,s₃) at the static
+point is $\frac5{2\pi}(1+s_3)\ell_{-8}$. Of the seven pairs (eigenform,
+scriber point where it is even) only (E^(*),τ₁) has datum zero. At level
+42 the conifold and crossing points lift by 7, the static point does not
+(7 is inert in $\mathbb{Q}(\sqrt{-2})$); at 66 = 6 ⋅ 11 it does (11
+splits). Checks: s15_cm_census, s21_roof_levels,
+s25_cm_data_closed_form. The signs are those of the datum law (Theorem
+5.1), positive at the chosen base points: k(F⁻,τ₃) = 5ℓ⁻³/π and
+k(E(−,−),τ₆) = 10ℓ⁻³/π. For a period measured between two points one
+needs the identity ∫_(b)^(Wb)(τ−u)²f(u) du =  − χ(W)(𝔈|W − χ(W) 𝔈), with
+𝔈 = ∫_(b)^(τ) and f|₄W = χ(W)f. So a shift 𝔈 ↦ 𝔈 + kQ_(b) moves the W
+period by  − χ(W) k (Q_(b)|W−χ(W)Q_(b)). Reading k against
+Q_(b)|W − χ(W)Q_(b) without the factor χ(W) flips its sign exactly at
+the pairs where both other scribers act by  − 1, namely (F⁻,τ₃) and
+(E(−,−),τ₆). Checks: cm_sign (the identity at five (form, involution)
+pairs to 10⁻²⁴; the three data by the Lambert formula of Theorem 5.1 to
+10⁻²⁵).
+
+The sign belongs to the base point, not to the form. [PROVED] For N
+squarefree and f = ∑_(d ∣ N)ε(d)d²E₄(dτ), the function
+ℰ_(f) = ∑_(d ∣ N)ε(d)E(dτ,2)/(3ζ(4)) satisfies
+ℰ_(f) ∘ W_(Q) = ε(Q) ℰ_(f) for every Q ∥ N: d ⋅ W_(Q)τ is
+SL₂(ℤ)-equivalent to d′τ with d′ = dQ/(d,Q)², and ε(d′) = ε(d)ε(Q). If e
+is an even fixed point, so is W_(p)e, and Theorem 5.1(iii) gives
+$\sqrt{|D_{W_pe}|}\,k(f,W_pe)=\varepsilon(p)\sqrt{|D_e|}\,k(f,e)$. A
+non-zero datum therefore changes sign between e and W_(p)e exactly when
+ε(p) =  − 1: $\sqrt{|D|}\,k(F_-,\cdot)=\pm1.78115591828894622447$ at τ₃
+and at $(3+\sqrt{-3})/6$, and
+$\sqrt{|D|}\,k(E(-,-),\cdot)=\pm5.03786971269066407920$ at $i/\sqrt6$
+and at $(12+i\sqrt6)/30$. When every ε(p) =  + 1, ℰ_(f) is a sum of
+positive Epstein values and every datum at an even fixed point is
+positive. [COMPUTED] At 4041 non-zero data (squarefree N < 79, all sign
+patterns, fixed points of W_(Q) with ε(Q) =  + 1 and elliptic points)
+the sign equals the sign of ∑ε(d) over the d for which the reduced point
+of d e has the largest imaginary part, with no exception and no tie;
+this rule is not proved. Check: datum_sign.
+
+5.3 The cusp-form side
+
+Proposition 5.6 (cusp-form datum). [PROVED] (lemma), [COMPUTED]
+(values). Let f be a weight-4 newform on Γ₀(N) with f|₄W_(Q) = ε_(Q)f,
+and
+$$\mathcal{E}_f(\tau)=\frac1{2\pi^2}\mathop{\mathrm{Re}}\sum_{n\ge1}\frac{a_n}{n^2}\left(1+\frac1{2\pi ny}\right)q^n .$$
+Then ∂_(y)(yℰ_(f)) =  − yRe S₁/π (the datum of Theorem 5.1 with a₀ = 0),
+and
+$$\mathcal{E}_f\circ W_Q=\varepsilon_Q\mathcal{E}_f+\frac{\varepsilon_Q}{y}\mathop{\mathrm{Im}}\int_{W_Q^{-1}\infty}^{i\infty}f(z)(z-\tau)(z-\bar\tau)\,dz .$$
+At a fixed point e of W_(Q), ε_(Q) =  + 1 determines the gradient of
+ℰ_(f) (the value is free) and ε_(Q) =  − 1 determines the value (the
+gradient is free); in both cases the determined quantity is
+$r\sqrt{|D|}\,L(f,3)/\pi^3$ with r ∈ ℚ, using
+$L(f,1)=\frac N{2\pi^2}L(f,3)$; L(f,2) does not enter. Verified at 18
+points with ε =  + 1 (6.4.a.a at W₂, W₃, W₆; 14.4.a.a at W₁₄; 14.4.a.b
+at W₇, W₁₄) and 4 points with ε =  − 1 (14.4.a.a at W₇), 75 digits; the
+free half has no relation of height  ≤ 1000 at 40 digits except at five
+ε =  + 1 points where it is again a period multiple (6.4.a.a at its
+three W₃ points, D =  − 3,  − 12; 14.4.a.a at two of its three W₁₄
+points, D =  − 56). Check: p4_cusp_datum.
+
+Proof. Put
+$G(\tau)=\frac1y\int_\tau^{i\infty}f(z)(z-\tau)(z-\bar\tau)\,dz$;
+termwise $G=-\frac i{2\pi^2}\sum a_nn^{-2}(1+\frac1{2\pi ny})q^n$, so
+ℰ_(f) =  − Im G, and
+$\partial_y[(y+\frac1{2\pi n})e^{-2\pi ny}]=-2\pi ny\,e^{-2\pi ny}$. For
+M = W_(Q), f(Mz) d(Mz) = ε_(Q)Q⁻¹(cz+d)²f(z) dz, and the substitution
+w = Mz gives the transformation law with the period term over the cusp
+c₀ = M⁻¹∞. At the fixed point, M acts on the tangent space as  − 1: from
+ℰ ∘ M = εℰ + P one gets ℰ(e)(1−ε) = P(e) and  − ∇ℰ(e) = ε∇ℰ(e) + ∇P(e).
+At c₀ = 0 only the moments k = 0, 2 enter, i.e. L(f,1) and L(f,3); the
+reduction of the moments at the other cusps to these is [COMPUTED] (22
+points, 75 digits). ∎
+
+  -------------------------------------------------------------------------------------------------------------------
+  form       W_(Q) (ε)            D value                                    gradient
+                                    $/(\sqrt{\lvert D\rvert}L(f,3)/\pi^3)$   $/(\sqrt{\lvert D\rvert}L(f,3)/\pi^3)$
+  ---------- -------------- ------- ---------------------------------------- ----------------------------------------
+  6.4.a.a    W₂ (+)             − 8 free                                     1/4,  − 11/12
+
+  6.4.a.a    W₃ (+)             − 3  − 1/3, 8/3                              3/4,  − 93/28
+
+  6.4.a.a    W₃ (+)            − 12 1/12                                      − 3/16
+
+  6.4.a.a    W₆ (+)            − 24 free                                      − 1/8, 7/8,  − 7/8
+
+  14.4.a.a   W₇ (−)             − 7  − 1/4,  − 1/8,  − 11/8                  free
+
+  14.4.a.a   W₇ (−)            − 28 5/8                                      free
+
+  14.4.a.a   W₁₄ (+)           − 56 free,  − 3/16, 1/16                       − 1/8, 1/4,  − 1/40
+
+  14.4.a.b   W₇ (+)             − 7 free                                     3/4,  − 3/8, 23/16
+
+  14.4.a.b   W₇ (+)            − 28 free                                      − 17/32
+
+  14.4.a.b   W₁₄ (+)           − 56 free                                      − 1/8, 1/24,  − 1/8
+  -------------------------------------------------------------------------------------------------------------------
+
+Table 2. The cusp-form datum at Atkin–Lehner fixed points (several fixed
+points per discriminant, listed in the order of p4_cusp_datum). “Free”
+entries have no rational relation of height  ≤ 1000 with
+$\sqrt{|D|}L(f,3)/\pi^3$ at 40 digits.
+
+6 The static logarithm and the 4PM radiated energy
+
+Let P₁, P₂ be the pole series of the potential-region angle of [3] at
+first and second self-force order (with
+Ĩ_(rad)[5,n] = G⁵πq²(q²/μ²)^(−4ϵ)(div_(n)/ϵ²+fin_(n)/ϵ) the published
+radial action, P₁ = div₁/(σ²−1), P₂ = (div₂−2div₁)/(σ²−1), σ = γ). Let
+A, B be the coefficients of m₁⁴m₂² ( = m₁²m₂⁴) and m₁³m₂³ in
+E ⋅ E_(rad)⁽⁴⁾ of [4, 5], so that E E_(rad)⁽⁴⁾ = M⁶ν²[A+ν(B−2A)]/b⁴, and
+write $f_\mathrm{odd}(x)=\tfrac12(f(x)-f(1/x))$ for the v-odd part.
+
+Proposition 6.1 (the static logarithm). [COMPUTED] (exact rational
+coefficients, or 26–29 digits by a discrete Cauchy formula in D = 1 − x)
+
+1.  $8\sqrt{\sigma^2-1}\,P_1=A_\mathrm{odd}$ and
+    $8\sqrt{\sigma^2-1}\,P_2=(B-2A)_\mathrm{odd}$ at every order
+    D⁻¹, …, D²⁹: the potential poles are the v-odd 4PM radiated energy
+    at both self-force orders (the relation is stated in [3]; here it is
+    checked on the published files).
+
+2.  In the potential+tail part of θ^((5,2)) of [2] the coefficients of
+    log v and of log 2 are both  − 64P₂ at every order v⁻⁶, …, v⁴²: the
+    static logarithm enters as  − 64P₂log (2v).
+
+3.  At 1SF the coefficient of log (γ−1) in θ^((5,1)) of [5] is  − 32P₁
+    at every order D⁻¹², …, D³⁰.
+
+So at both orders the conservative 5PM angle carries the static
+logarithm
+$$-\frac8{\sqrt{\sigma^2-1}}\,\frac{b^4E}{M^6\nu^2}\,E_\mathrm{rad}^{(4)}\Big|_\mathrm{odd}\log v$$
+at leading order in log v, as expected from the cancellation of the ϵ
+pole between the potential and tail regions (the link between potential
+and tail terms at 4PM is [11, 12]; the radiation-reaction contribution
+to the angle at 3PM is [13, 14]); the statement is that this holds order
+by order on the published data. Checks: static_log_laws, p15_tail_split.
+
+Proposition 6.2 (the two calculations agree on π²). [COMPUTED] (exact)
+The potential-region 2SF series of [3] and the potential+tail part of
+[2] agree in the rational coefficients at v⁻⁶, v⁻⁴, v⁻² and in the π²
+coefficient at every order to v⁴², so the tail region carries no π²
+through 26PN and the π² side of the pairs
+$\sqrt2\pi^2(\cdots)-16(\cdots)$ lies in the potential region proper; at
+v⁰ the tail adds the rational $\frac{93536}{4725}$. The remaining
+rational tail part is not a rational function of x times A, B or B − 2A
+(Padé [m/n], m + n ≤ 14), nor such a multiple of one logarithmic kernel
+(log γ, $\log\frac{1+\gamma}2$,
+$\mathrm{arccosh}\,\gamma/\sqrt{\gamma^2-1}$; total size  ≤ 19). Checks:
+p15_tail_split, static_log_laws, p25_logkernel.
+
+7 What is open
+
+7.1 The time-odd constants
+
+Based at the three scriber points, the weight-4 eigenforms that are odd
+there have periods generated, up to rational shifts, by two real
+constants per point [COMPUTED] (structure exact to 10⁻²⁴,
+s26_odd_pairs):
+
+-   τ₁: F⁻ has W₆ period λ⁻(1+6τ²) and W₃ constant 5(1−λ⁻) with
+    imaginary parts 0, μ⁻, 3μ⁻; E(−,−) has W₆ period
+    (6−λ⁻)(1−6τ²) + 2iμ⁻τ.
+
+-   τ₃: E^(*) has W₆ period  − (a₃+ib₃)(1+6τ²); E(−,−) has W₂ period
+    (5(4−a₃)−6ib₃)(6τ²−4τ+1).
+
+-   τ₆: F⁻ has W₂ period ν₆(6τ²−4τ+1); E^(*) has W₂ period
+     − A₆(6τ²−6τ+1) − iB₆(1−6τ²).
+
+To 60 digits (320 computed; p27_graded):
+$$\begin{aligned}
+\lambda_-&=2.13329553535693316770617175923261164879326158695098\ldots\\
+a_3&=3.83604662807308994604210677524798366805807025830924\ldots\\
+\nu_6&=4.09630220250338770931919978009559920168678835515754\ldots\\
+A_6&=11.5701994637948677015928941717443100714454017974488\ldots
+\end{aligned}$$
+The imaginary partners are named [COMPUTED] (to 10⁻⁹⁵; p3_odd_constants,
+g24_label):
+$$\mu_-=\frac{960\sqrt2\,L(8.3.d.a,3)}{\pi^4},\qquad b_3=\frac{240\sqrt3\,L(12.3.c.a,3)}{\pi^4},\qquad B_6=\frac{240\sqrt6\,L(24.3.h.b,3)}{\pi^4},$$
+with L(24.3.h.b,3) = 1.1535689404796045525209370464144460576; so
+$\mu_-=-3\sqrt2\,\mathfrak c_{-8}$ and
+$b_3=\frac23\sqrt3\,\mathfrak c_{-3}$, the odd data of Corollary 5.2.
+The first is a Mahler measure of the simple cubic lattice:
+$\mu_-=\frac{60}{\pi}\,m\bigl(x+x^{-1}+y+y^{-1}+z+z^{-1}-2\bigr)$, since
+$m\bigl(x+x^{-1}+y+y^{-1}+z+z^{-1}-2\bigr)=16\sqrt2\,L(8.3.d.a,3)/\pi^3$
+[COMPUTED] (70 digits; r5_facts).
+
+Proposition 7.1 (a reduction of λ⁻). [PROVED] (reduction), [COMPUTED]
+(value) With h = B/A,
+$$\lambda_-=\frac{25}6-\frac{5\sqrt2}2\frac{\zeta(3)}{\pi^3}+\frac1{\pi^3}\mathop{\mathrm{Re}}\left[\frac{5\sqrt2}2\,h(\tau_1)-\frac{5i}6\,\tau_1h''(\tau_1)\right],$$
+and the imaginary part of the bracket is $\frac{5\sqrt2}{12}\pi^3$.
+Apéry’s ratio at the static point cancels in the time-even combination
+(λ = 5) and survives in the time-odd one. Check: s27_apery_static.
+
+Proposition 7.2 (lattice structure). [COMPUTED] (50–60 digits) The W₆
+period polynomial of F⁻ from b to W₆b is c(b) (1+6t²) at b = t₁ + n
+(t₁ = τ₁) and at t₁/(6t₁+1), with
+$$c(t_1+n)=(3n^2+3n+1)\lambda_-+10n^3+\tfrac i2n^2\mu_-\qquad(n=-2,\dots,3),$$
+and $c(t_1/(6t_1+1))=\overline{c(t_1+1)}$: a change of base point acts
+on (λ⁻,μ⁻/2,1) by an integer matrix, so λ⁻ is an invariant of the CM
+orbit, not of a choice of base point. For the two W₆-odd sign choices
+F(s₂,s₃), s₂s₃ =  − 1, the law is
+$c(t_1+n)=(3n^2+3n+1)c_0+Ln-a_0(F)n^3/3+\tfrac i2n^2\iota$ with
+a₀(F) = (1+4s₂)(1+9s₃) (F⁻: c₀ = λ⁻, L = 0, ι = μ⁻; F(1,−1): c₀ = 5,
+$L=\frac53$, ι = 0); the real constant of E(−,−) at t₁ is 6 − λ⁻.
+[PROVED] The law is exact: for any weight-4 form F on Γ₀(6) with
+F|W₆ = εF, constant term a₀ and periodic primitives
+G_(k) = ∑_(m)a_(m)q^(m)/(2πim)^(k) of F − a₀, the t⁰ coefficient obeys
+$$c(b+n)=c(b)-\tfrac{a_0}3\bigl((b+n)^3-b^3\bigr)-G_1(b)(2bn+n^2)+2G_2(b)\,n+\tfrac{\varepsilon a_0}6\,n,$$
+so L is a value of the first two Eichler primitives at t₁,
+$L=\tfrac5{18}a_0+\tfrac16\varepsilon a_0+\mathrm{Re}\bigl[(1-2t_1)G_1(t_1)+2G_2(t_1)\bigr]$
+at ε =  − 1 (proof: split the path at b and W₆b; the piece at W₆b
+becomes $\frac\varepsilon6\int_b^{b+n}F$ under u = W₆v, the piece at b
+is integrated with the periodic G_(k)). [COMPUTED] (45 digits) On the
+W₆-even forms the real part reads (1−3n²)c₀ + ℓn − a₀n³/3
+($\ell=\frac{35}3$ for E(+,+), 4 for E(−,−)), and the cusp form 6.4.a.a
+obeys the same quadratic law with c₀ = L(f,2)/(4π²) and ℓ =  − c₀. So L
+is not a combination of constant terms at cusps: within one eigenspace
+the constant terms at 1/2 and 1/3 are proportional (ratio $-\frac43$,
+$-\frac{12}{25}$) while L is 0 and $\frac53$. By the translation formula
+the n² coefficient of the law is  − (a₀t₁+G₁(t₁)), so with
+S₁ = ∑_(n ≥ 1)a_(n)q^(n)/n one has c₀ = ε(a₀/9 + Im S₁(t₁)/(6π)) and
+$\iota=-a_0\sqrt2/3+\mathop{\mathrm{Re}}S_1(t_1)/\pi$ on all four sign
+choices: the free value and the datum are the two coordinates of one
+number S₁(t₁). [PROVED] Since 3t₁ = e₂ + 1, every form f(3τ) has
+Im S₁ = 0 at t₁; hence c₀(F⁻) + c₀(E(−,−)) = 6, and the four sign
+choices carry one free real number at t₁, that of the level-2 form
+E₄ − 4E₄(2τ); the relation $c(t_1/(6t_1+1))=\overline{c(t_1+1)}$ follows
+from translation, W₆ and the reality of the coefficients. [PROVED]
+(exact algebra) More precisely, t₁ = W(e₂−1) for the level-2 Fricke
+matrix $W=\left(\begin{smallmatrix}0&-1\\2&0\end{smallmatrix}\right)$,
+so the Fricke cocycle of f₂^(±) = E₄ ± 4E₄(2τ) and periodicity put every
+Eichler datum of the four sign choices at t₁ on the real numbers S₁, S₂
+of f₂^(±) at e₂; with $\Lambda_\pm=S_2/\pi^2+\sqrt2\,S_1/\pi$ there:
+$c_0(F_-)=\frac83-\frac{\Lambda_-}3$, L(F⁻) = 0,
+$\iota(F_-)=6\sqrt2+\frac{2S_1}\pi$;
+$c_0(E^*)=\frac{40}9+\frac{\Lambda_+}3$, $L(E^*)=\frac{10}3-\Lambda_+$;
+$c_0(E(+,+))=\frac{50}9-\frac{\Lambda_+}3$,
+$\ell(E(+,+))=\frac{40}3-\Lambda_+$;
+$c_0(E(-,-))=\frac{10}3+\frac{\Lambda_-}3$, ℓ(E(−,−)) = 4; the law (real
+n² coefficient  = 3c₀, resp.  − 3c₀) holds exactly on all four, and S₃,
+ζ(3) do not occur. Since $\Lambda_+=\frac53$ (Open question 7.3), the
+values c₀ = 5, $L=\frac53$, $\ell=\frac{35}3$ above follow, and the
+drift $\frac53$ of E^(*) and the Fricke value of f₂ are one identity.
+Checks: p28_base_change, p32_base_cubic, p30_rational_step, p33_cocycle,
+p35_linear_term, fricke_free_values.
+
+Open question 7.3 (names for λ⁻, a₃, ν₆, A₆). [OPEN] The four real
+constants are not in any of the following spans (each search returned
+planted or known controls such as b₃, B₆, μ⁻ at the stated height): (a)
+$\{1,\sqrt2\zeta(3)/\pi^3,L(8.3.d.a,3)/\pi^4,L(\chi_{-8},2)/\pi^2,\Omega_{-8}^4/\pi^j\ (j\le4)\}\cdot\{1,\sqrt2\}$,
+height  ≤ 10⁴ at 100 digits,
+$\Omega_{-8}^4=(\Gamma(\frac18)\Gamma(\frac38))^4/\pi^6$, and the
+analogous $\mathbb{Q}(\sqrt{-3})$, $\mathbb{Q}(\sqrt{-6})$ fields
+(p3_odd_constants); (b) the genus-split span
+$\{1,\zeta(3)/\pi^3,L(\chi_d,2)/\pi^2\ (d=-3,-4,-8,-24)\}\cdot\{1,\sqrt2,\sqrt3,\sqrt6\}$
+with Chowla–Selberg periods and L(θ_(K),3)/π⁴; logarithms of 2, 3 and of
+the units $1+\sqrt2$, $2+\sqrt3$, $5+2\sqrt6$ over π^(j), j ≤ 3, height
+ ≤ 10⁴ (p21_real_constants); (c)
+$\{1,\zeta(3),L(\chi_d,2),L(\theta_K,3),\Omega_K^4\}\cdot\pi^{-j}\ (j\le4)\cdot\{1,\sqrt{|D_K|}\}$,
+height  ≤ 10³ at 320 digits by lattice reduction, a span containing
+every CM invariant of the Maass derivatives of the weight-0 Eisenstein
+lift (p27_graded); (d) (c) with the L(g,3)π^(−j) of the eleven weight-3
+CM newforms with rational coefficients of level |D_(K)|m, m ∣ 36
+(elliptic trilogarithms at torsion points of order dividing 6), 300
+digits (p34_trilog). (e) every Hecke character of
+$\mathbb{Q}(\sqrt{-2})$, $\mathbb{Q}(\sqrt{-3})$,
+$\mathbb{Q}(\sqrt{-6})$ of conductor dividing 24 and infinity type
+z^(k), 0 ≤ k ≤ 4, at s = 1, …, 5, with the derivatives at the centre and
+at s = 0 (logarithms of elliptic units), over π^(−j), j ≤ 6
+(fricke_free_values:spans), and products of logarithms with periods
+(fricke_free_values:small). The constants therefore carry a
+transcendental outside the CM, genus and unit-logarithm spans searched.
+Where they live [COMPUTED] (320 digits; fricke_free_values): with
+S_(k)^(f)(e) = ∑_(n ≥ 1)a_(n)(f)e^(2πine)/n^(k), real at the Fricke
+point $e_N=i/\sqrt N$,
+$$\lambda_-=\tfrac83-\tfrac{S_2}{3\pi^2}-\tfrac{\sqrt2\,S_1}{3\pi},\quad \mu_-=6\sqrt2+\tfrac{2S_1}{\pi}\quad(f=E_4-4E_4(2\tau),\ e_2),$$
+$$a_3=\tfrac{14}3-\tfrac{S_2}{4\pi^2}-\tfrac{\sqrt3\,S_1}{6\pi},\quad b_3=\tfrac{16\sqrt3}9+\tfrac{S_1}{3\pi}\quad(f=E_4-9E_4(3\tau),\ e_3),$$
+$$\nu_6=\tfrac{S_2}{2\pi^2}+\tfrac{\sqrt6\,S_1}{6\pi}\ (f=F_-,\ e_6),\qquad A_6=\tfrac{20}3+\tfrac{S_2}{2\pi^2}+\tfrac{\sqrt6\,S_1}{6\pi},\quad B_6=\tfrac{20\sqrt6}9+\tfrac{S_1}{6\pi}\ (f=E^*,\ e_6).$$
+Each f is odd under the Fricke involution of its level. The imaginary
+partners are S₁ alone, the odd datum; the four real constants are the
+values S₂^(f)(e_(N)), the component of the Eichler data that the
+single-valued function ℰ_(f) (which vanishes at e_(N) for odd f) does
+not read. For the Fricke-even form E₄ + 4E₄(2τ) the same value is fixed
+by its cocycle, and that is λ = 5: with
+$\Lambda(f)=S_2^f/\pi^2+\sqrt2\,S_1^f/\pi$ at $i/\sqrt2$,
+$\Lambda(E_4+4E_4(2\tau))=\tfrac53$ and Λ(E₄−4E₄(2τ)) = 8 − 3λ⁻.
+[PROVED] (given the classical period function of E₄) For every prime p
+the W_(p) cocycle of f = E₄ ± p²E₄(pτ) is ψ₁(s) ± ψ₁(ps)/p, where
+$s^2\mathcal E_1(-1/z;-1/s)-\mathcal E_1(z;s)=\psi_1(s)=-\frac1{3s}-\frac{30i\zeta(3)}{\pi^3}+\frac{5s}3+\frac{30i\zeta(3)}{\pi^3}s^2-\frac{s^3}3$
+for E₄; at the fixed point $i/\sqrt p$ it gives two real equations on
+the even sign, which fix S₃ and
+$\Lambda_p=S_2/\pi^2+2S_1/(\pi\sqrt p)=2p-\frac{10}3+\frac2p$ (at p = 2
+the value $\frac53$, so λ = 5 follows from the level-2 cocycle alone),
+and one equation on the odd sign (S₃ through S₂ and ζ(3)), so that S₁
+and Λ_(p) are free: each Fricke-odd Eisenstein series of prime level
+carries two real numbers, at p = 2 the pair μ⁻ (named) and λ⁻. [PROVED]
+(the reduction) By the level-1 cocycle the data of E₄ at iy and at i/y
+determine each other, so every value above is read on E₄ alone: with
+Λ(E₄,iy) = S₂/π² + 2yS₁/π for E₄ at iy, the odd value at level p is
+$2p-\frac{10}3+\frac2p-2\Lambda(E_4,i\sqrt p)$, and
+$$\lambda_-=\tfrac{19}9+\tfrac23\Lambda(E_4,i\sqrt2),\quad a_3=\tfrac{23}6+\tfrac12\Lambda(E_4,i\sqrt3),\quad \nu_6=4-\Lambda(E_4,i\sqrt6)+\Lambda(E_4,i\sqrt{3/2}),\quad A_6=\tfrac{35}3-\Lambda(E_4,i\sqrt6)-\Lambda(E_4,i\sqrt{3/2}):$$
+the four real constants are rationals plus values of one function at CM
+points of discriminants  − 8,  − 12 and at the two classes of  − 24,
+through the genus character for ν₆ and the class sum for A₆
+(fricke_free_values:cm). [PROVED] The Fricke formulas above hold
+exactly: those at e₂ by Proposition 7.2, those for a₃, b₃, ν₆, A₆, B₆
+from their defining periods (from τ₃ to W₆τ₃ and from τ₆ to W₂τ₆), since
+each point dτ₃, dW₆τ₃, dτ₆, dW₂τ₆ (d ∣ 6) reduces under SL₂(ℤ) to
+$i\sqrt3$, ρ, $i\sqrt6$ or $i\sqrt{3/2}$ and the datum of E₄ at ρ
+cancels (fricke_free_values:cm2). At the static point itself
+$\mathrm{Im}\,S_1(E_4,t_1)/\pi=2-2\Lambda(E_4,i\sqrt2)$. [COMPUTED]
+(300–345 digits; fricke_free_values:levels, :cocycle, :cm) The values at
+ − 24 are not tied to those at  − 8 and  − 12 (also not through
+products), and $\Lambda(E_4,i\sqrt2)$ is not in the
+$\mathbb Q(\sqrt2)$-span of logarithms, Li₂ and Li₃ of $\sqrt2-1$ and 2
+(height  ≤ 10⁶). The values $\Lambda(E_4,i\sqrt p)$,
+p = 3, 11, 19, 43, 59, 67, 83, carry no common relation; the  − 24 pair,
+λ⁻ and a₃ are not in the span of L(χ_(D),3)/π³, L′(χ_(D),2)/π²,
+L′(χ_(D),−1), log ε_(D) L(χ_(D),2)/π² (D = 8, 12, 24); and the data of
+E₄ at $i\sqrt2$ are the even datum L(χ⁻⁸,2)/π², the odd datum
+L(8.3.d.a,3)/π⁴ and one free number $\Lambda(E_4,i\sqrt2)$, the same
+split holding at $i\sqrt5$, $i\sqrt{13}$, at each of the two classes of
+ − 24 (one free number each, not tied) and at the class [1,1,6] of
+ − 23, whereas the class [2,1,3] of  − 23, whose q is not real, carries
+five free numbers (six jointly with [1,1,6], also over
+$\mathbb Q(\sqrt{23},\alpha)$, α³ = α + 1; fricke_free_values:pairs);
+every real Eichler datum of the four sign choices at t₁ lies in the
+$\mathbb Q(\sqrt2)$-span of 1, ζ(3)/π³, the two data and
+$\Lambda(E_4,i\sqrt2)$ (fricke_free_values:cm2, :count). The closed form
+holds at p = 2, …, 13; at p = 5, 13 the odd datum S₁/π lies in the span
+of the weight-3 CM values of the unramified characters of type z² of
+$\mathbb{Q}(\sqrt{-p})$ (class number 2), as at p = 2, 3; the odd values
+Λ_(p), p = 2, …, 13, carry no common relation of height  ≤ 10¹¹. [OPEN]
+Whether the odd values Λ_(p) (equivalently S₂^(f)(e_(N))) have an
+expression in L-values is undecided; expected: none, since they are the
+coordinate of the Eichler data that the real regulator does not read.
+[PROVED] (reduction), [COMPUTED] (independence) The four constants
+exhaust the sector: every coefficient of the Eichler polynomials of the
+four sign choices, based at τ₁, τ₃, τ₆ and at their images under
+W₂, W₃, W₆, T and the parabolic generators of Γ₀(6), lies in the span of
+1, ζ(3)/π³, the named data and the four values $\Lambda(E_4,i\sqrt2)$,
+$\Lambda(E_4,i\sqrt3)$, $\Lambda(E_4,i\sqrt6)$,
+$\Lambda(E_4,i\sqrt{3/2})$; one occurs at τ₁, one at τ₃ and two at τ₆,
+and the only other reduced point is ρ, whose remaining datum is
+(11−135L(χ⁻³,2)/π²)/12. With the joint independence of the four values
+[23] the time-odd sector carries exactly four free real numbers, one for
+each ideal class reached (gravity_free_count).
+
+7.2 Other open points
+
+Open question 7.4 (the dissipative sector). [CITED], [COMPUTED], [OPEN]
+The complete 5PM impulse of [24] decides most of this question. Every
+observable of [24] is smooth at γ = 3: the coefficients of
+(σ−3)^(1/2 + 9ϵ) vanish to at least 30 digits [24, footnote 4], as
+Proposition 4.12 requires. Hence the O coefficient of the complete angle
+is 0, and in any split of the complete angle into a conservative and a
+dissipative part the two O coefficients are opposite. With the γ-3
+conservative angle, whose O coefficient is 0 (Theorem 4.3), the
+dissipative O coefficient is 0; the source F⁻ with coefficient (λ⁻−5)/10
+is excluded for this split, and λ⁻ is a constant of the conservative
+sector only. The 2SF threefold of Remark 3.5 does not enter: no 2SF
+coefficient of the impulse of [24] contains a fourth-order function. The
+2SF dissipative angle contains no geometry beyond the 2SF K3. Open: the
+alternative routing of [9] (no split of this kind is published), and
+whether the boundary constants of the dissipative sector are rational.
+One of the two new K3 surfaces of the radiated momentum is the symmetric
+square of the (2,4,∞) triangle family of Γ₀(2)⁺ in z = ((σ−1)/2)², with
+the conifold at its point of order 2 ($i/\sqrt2$, discriminant  − 8);
+there ₂F₁(3/8,3/8;5/4;1) equals Γ(1/8)Γ(3/8)Γ(1/4)²/π² times a root of
+16384t⁴ + 256t² − 1. Check: pm5_full.
+
+Open question 7.5 (the exceptional zero as a p-adic statement). [OPEN]
+Whether the factor (1∓σ) of Lemma 5.4 is the trivial-zero factor of a
+Katz p-adic L-function of the CM field is undecided.
+
+Open question 7.6. [OPEN] (a) Whether 6PM or third self-force order puts
+a prescription-dependent number in front of an r-kernel or a K3
+function. (b) A closed form of the observer constant c along a general
+matrix g (Dedekind–Rademacher type). (c) The free cusp values at
+14.4.a.a, D =  − 56: at a W_(Q) fixed point a prime p ∣ Q ramified in K
+acts on the CM cycle as the class of 𝔭, so only components with
+χ(𝔭) = w_(p)(f) survive; at D =  − 56 (w₂ = w₇ =  − 1) this removes the
+trivial and genus components and leaves the order-4 ones (root number
+ − 1, L′(2) = 4.0197218557979425…; p36_ramified_cycles), and the two
+period values sit at the two points of the order-4 class: why the
+order-4 part of the cycle vanishes there (y_(χ₄) = y_(χ̄₄)) is open.
+
+Appendix A. Reproduction
+
+A.1 Data
+
+  ---------------------------------------------------------------------------------
+  file                           source                        sha256 (first 16 hex
+                                                               digits)
+  ------------------------------ ----------------------------- --------------------
+  ancillary.m                    Zenodo                        5abc742c3722fd78
+                                 10.5281/zenodo.19680912 [2]   
+
+  thetaPN.txt                    same record                   bded573ac3fec544
+
+  iiexpansions.txt               same record                   91a69192e7a59594
+
+  observables.m                  Zenodo                        99eee2b39ba9c615
+                                 10.5281/zenodo.14604438 [5]   
+
+  impulseVExpansion.m            same record                   545ec97b334b67da
+
+  GR_potential_radial_action.m   arXiv:2512.23654v3, ancillary 01c87106384ee8b8
+                                 [3]                           
+
+  2SF-conservative.tex           arXiv:2601.16256 source [1]   34bb728d9e6712d7
+  ---------------------------------------------------------------------------------
+
+Data paths: the checks read the files of the table above under one data
+root, the environment variable CHECKS_DATA (default /home/user), in the
+subfolders ext/zenodo/ (record 19680912), ext/zenodo14604438/,
+ext/arxiv2512/, ext/fexp/, iidata/ and sm/x/; for example
+CHECKS_DATA=$PWD/data python3 CHECKS.py prop42_exact reads
+data/sm/x/2SF-conservative.tex. Each check also takes an explicit path
+as an argument; the sha256 column of the table identifies every file.
+The machine needs PARI/GP with elldata and galdata, and Python with
+mpmath, sympy, cypari2. Two entries print one FAIL line each by design:
+s28_euler_factor (a test on the sign of the E(−,−) partner, which
+failed; the magnitude 2 holds in all 13 cases) and s32_eisenstein_law (a
+test of k ≠ 0 at all W-odd points, which fails at two doubly fixed
+points (3+i)/10 of level 10). Older entries (sym2_proof, apery_gravity,
+conifold_2b, sqrt2pi2, k3_basis) print values beside their expected
+values instead of PASS lines. Every entry listed below was rerun on 26
+December 2026 on the data files of the table above before this draft was
+compiled.
+
+A.2 Claims and checks
+
+  ----------------------------------------------------------------------------------
+  claim                   status     check                                 time
+  ----------------------- ---------- ------------------------------------- ---------
+  Prop. 2.1, Thm. 2.2,    proved     sym2_proof, apery_gravity, apery_sym2 2 s, 1 s,
+  Cor. 2.3                                                                 1 min
+
+  Prop. 2.4, 2.5          proved     k3_words_exact, k3_basis:file,PATH,   5 s, 1
+                                     sqrt2pi2, s14_observer_constant       min, 2 s
+
+  Prop. 3.1, 3.2          proved     s1_foundations,                       1 s
+                                     observer_conifold:algebra             
+
+  Prop. 3.3               proved     observer_conifold:routes, conifold_2b 10 s
+
+  Rem. 3.4                computed   k3_grading:file,PATH                  20 s
+
+  Rem. 3.5                computed   s5_horizons, b33_anharmonic           2 s
+
+  Prop. 4.2               proved     memory_cm:file,PATH,                  1 s, 5
+                                     prop42_exact:file,PATH,               min
+                                     parity_rigidity                       
+
+  Prop. 4.4               both       s4_region_split                       5 min
+
+  Thm. 4.3                proved     blocks_nonvanishing, parity_rigidity, 2 min
+                                     s4_region_split                       
+
+  Prop. 4.5               proved     s10_block_E10_O22,                    
+                                     s11_block_E13_O8_O23                  
+
+  Lem. 4.6                proved     s7_memory_constant,                   50 s
+                                     s24_memory_odd_on_O                   
+
+  Thm. 4.7                proved     s14_observer_constant                 40 s
+
+  Prop. 4.8               proved     b25_observer_formula                  
+
+  Prop. 4.12              proved     pm5_full:reality, pm5_full:p112,      3, 2, 9
+                                     pm5_full:p112xc                       min
+
+  Rem. 4.9, 4.10          computed   s12_lambda_reduction,                 1 s
+                                     s23_apery_time_reversal               
+
+  Thm. 5.1, Cor. 5.2      both       s33_datum_identity,                   seconds
+                                     s32_eisenstein_law,                   
+                                     s25_cm_data_closed_form,              
+                                     b_cm_datum_classical, cm_sign         
+
+  Lem. 5.4, Table 1       proved     s22_general_mechanism_exact,          2 min
+                                     s20_mechanism_census,                 
+                                     s28_euler_factor,                     
+                                     b30_non_hecke_constants               
+
+  Rem. 5.5                both       s15_cm_census, s21_roof_levels,       3 s
+                                     cm_sign, datum_sign                   
+
+  Prop. 5.6, Table 2      both       p4_cusp_datum                         5 s
+
+  Prop. 6.1, 6.2          computed   static_log_laws, p15_tail_split       3 min
+
+  §7 constants            computed   s26_odd_pairs, s27_apery_static,      20 s
+                                     p3_odd_constants, p27_graded,         
+                                     fricke_free_values                    
+
+  Prop. 7.2               computed   p28_base_change, p32_base_cubic,      6 min
+                                     p33_cocycle, p35_linear_term          
+  ----------------------------------------------------------------------------------
+
+References
+
+[1] M. Driesse, G. U. Jakobsen, G. Mogull, C. Nega, J. Plefka, B. Sauer,
+J. Usovitsch, Conservative black hole scattering at fifth
+post-Minkowskian and second self-force order, arXiv:2601.16256.
+
+[2] M. Driesse, G. U. Jakobsen, G. Mogull, C. Nega, J. Plefka, B. Sauer,
+J. Usovitsch, ancillary data of arXiv:2601.16256, Zenodo,
+10.5281/zenodo.19680912 (concept record 10.5281/zenodo.18340333), files
+ancillary.m, thetaPN.txt, iiexpansions.txt.
+
+[3] Z. Bern, E. Herrmann, R. Roiban, M. S. Ruf, A. V. Smirnov, S. Smith,
+M. Zeng, Scattering amplitudes and conservative binary dynamics at O(G⁵)
+without self-force truncation, arXiv:2512.23654 (v3, ancillary file
+GR_potential_radial_action.m).
+
+[4] M. Driesse, G. U. Jakobsen, A. Klemm, G. Mogull, C. Nega, J. Plefka,
+B. Sauer, J. Usovitsch, Emergence of Calabi–Yau manifolds in
+high-precision black hole scattering, Nature (2025),
+10.1038/s41586-025-08984-2, arXiv:2411.11846.
+
+[5] M. Driesse, G. Uhre Jakobsen, A. Klemm, G. Mogull, C. Nega,
+J. Plefka, B. Sauer, J. Usovitsch, High-precision black hole scattering
+with Calabi–Yau manifolds, Zenodo, 10.5281/zenodo.14604438, files
+observables.m, impulseVExpansion.m, functionExpansions.txt.
+
+[6] A. Klemm, C. Nega, B. Sauer, J. Plefka, Calabi–Yau periods for black
+hole scattering in classical general relativity, arXiv:2401.07899.
+
+[7] H. Frellesvig, R. Morales, M. Wilhelm, Calabi–Yau meets gravity: a
+Calabi–Yau three-fold at fifth post-Minkowskian order,
+Phys. Rev. Lett. 132 (2024) 201602, arXiv:2312.11371.
+
+[8] M. Driesse, G. U. Jakobsen, G. Mogull, J. Plefka, B. Sauer,
+J. Usovitsch, Conservative black hole scattering at fifth
+post-Minkowskian and first self-force order, arXiv:2403.07781.
+
+[9] R. A. Porto, M. M. Riva, Black hole dynamics at fifth post-Newtonian
+order, arXiv:2604.09545.
+
+[10] B. Sauer, High precision black hole scattering, thesis,
+10.18452/39114, arXiv:2610.31238.
+
+[11] C. Dlapa, G. Kälin, Z. Liu, R. A. Porto, Dynamics of binary systems
+to fourth post-Minkowskian order from the effective field theory
+approach, Phys. Lett. B (2022), arXiv:2106.08276.
+
+[12] Z. Bern, J. Parra-Martinez, R. Roiban, M. S. Ruf, C.-H. Shen,
+M. P. Solon, M. Zeng, Scattering amplitudes, the tail effect, and
+conservative binary dynamics at O(G⁴), Phys. Rev. Lett. 128 (2022)
+161103, arXiv:2112.10750.
+
+[13] T. Damour, Radiative contribution to classical gravitational
+scattering at the third order in G, Phys. Rev. D 102 (2020) 124008,
+arXiv:2010.01641.
+
+[14] P. Di Vecchia, C. Heissenberg, R. Russo, G. Veneziano, The eikonal
+approach to gravitational scattering and radiation at O(G³), JHEP 07
+(2021) 169, arXiv:2104.03256.
+
+[15] R. Apéry, Irrationalité de ζ(2) et ζ(3), Astérisque 61 (1979)
+11–13.
+
+[16] F. Beukers, Irrationality proofs using modular forms, Astérisque
+147–148 (1987) 271–283.
+
+[17] F. Beukers, C. A. M. Peters, A family of K3 surfaces and ζ(3),
+J. reine angew. Math. 351 (1984) 42–54.
+
+[18] A. Beauville, Les familles stables de courbes elliptiques sur ℙ¹
+admettant quatre fibres singulières, C. R. Acad. Sci. Paris Sér. I 294
+(1982) 657–660.
+
+[19] J. Franel, L’Intermédiaire des Mathématiciens 1 (1894) 45–47.
+
+[20] S. Chowla, A. Selberg, On Epstein’s zeta-function, J. reine
+angew. Math. 227 (1967) 86–110.
+
+[21] C. J. Smyth, On measures of polynomials in several variables,
+Bull. Austral. Math. Soc. 23 (1981) 49–63.
+
+[22] The LMFDB Collaboration, The L-functions and modular forms
+database, https://www.lmfdb.org.
+
+[23] One free number per odd Fricke point: the period of τE₄ dτ at CM
+points, companion note (eisenstein_period.md), Corollary 2.11.
+
+[24] Z. Bern, R. Roiban, M. S. Ruf, M. Sergola, S. Smith, M. Wilhelm, M.
+Zeng, Binary black hole dynamics at fifth order in Newton’s constant,
+arXiv:2612.21281, with ancillary files 5PM_impulse.m, 5PM_angle.m,
+5PM_radiated_energy.m, 5PM_table.m.
