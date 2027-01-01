@@ -1,0 +1,23 @@
+the row's apex: rho-bar = 0.18127, eta-bar = 0.33913 (alpha, beta, gamma = 95.6255, 22.5, 61.8745 deg); C_eps = 3.6331e+04, S0(x_t) = 2.3006
+
+(1) UTfit Summer 2025 inputs; eps_K theory error 4.6% (the non-parametric error of the u-t prediction); xi = 1.216(16)
+all constraints                              SM: chi2 3.26 (4 dof) at rho 0.1599 eta 0.3481 A 0.8329 | row: chi2 9.55, A 0.8370 | dchi2 6.28, p 0.0432, 2.02 sigma
+   pulls of the row (value - data)/sigma: Vcb +1.70  Vub -0.13  Rtd -1.47  epsK -1.30  s2b +0.47  gam -1.53  alp +0.08  lam +0.44
+tree only (Vub, gamma, sin2beta, alpha, Vcb) SM: chi2 0.52 (2 dof) at rho 0.1580 eta 0.3452 A 0.8151 | row: chi2 2.80, A 0.8148 | dchi2 2.28, p 0.32, 1.00 sigma
+   pulls of the row (value - data)/sigma: Vcb +0.09  Vub -0.47  s2b +0.47  gam -1.53  alp +0.08  lam +0.01
+loop only (xi-ratio, eps_K, Vcb)             SM: chi2 0.00 (0 dof) at rho 0.1914 eta 0.4076 A 0.8134 | row: chi2 6.95, A 0.8369 | dchi2 6.95, p 0.0309, 2.16 sigma
+   pulls of the row (value - data)/sigma: Vcb +1.69  Rtd -1.47  epsK -1.32  lam +0.44
+
+(2) variants
+eps_K theory error 9% (c-t, eta_cc error)    SM: chi2 1.95 (4 dof) at rho 0.1608 eta 0.3460 A 0.8240 | row: chi2 7.22, A 0.8243 | dchi2 5.27, p 0.0717, 1.80 sigma
+   pulls of the row (value - data)/sigma: Vcb +0.83  Vub -0.31  Rtd -1.49  epsK -1.23  s2b +0.47  gam -1.53  alp +0.08  lam +0.38
+xi = 1.206(17) (Nf = 2+1)                    SM: chi2 3.91 (4 dof) at rho 0.1636 eta 0.3470 A 0.8340 | row: chi2 8.01, A 0.8377 | dchi2 4.10, p 0.129, 1.52 sigma
+   pulls of the row (value - data)/sigma: Vcb +1.71  Vub -0.14  Rtd -0.83  epsK -1.31  s2b +0.47  gam -1.53  alp +0.08  lam +0.31
+sin2beta 0.708(11), LHCb gamma 63.2(2.25)    SM: chi2 3.32 (4 dof) at rho 0.1664 eta 0.3485 A 0.8329 | row: chi2 7.33, A 0.8370 | dchi2 4.01, p 0.134, 1.50 sigma
+   pulls of the row (value - data)/sigma: Vcb +1.70  Vub -0.13  Rtd -1.47  epsK -1.30  s2b -0.08  gam -0.59  alp +0.08  lam +0.44
+sin2beta 0.708(11), HFLAV gamma 66.4(2.9), alpha 84.1(4.2) SM: chi2 5.74 (4 dof) at rho 0.1551 eta 0.3545 A 0.8303 | row: chi2 16.95, A 0.8370 | dchi2 11.20, p 0.00369, 2.90 sigma
+   pulls of the row (value - data)/sigma: Vcb +1.70  Vub -0.13  Rtd -1.47  epsK -1.30  s2b -0.08  gam -1.56  alp +2.74  lam +0.44
+without eps_K                                SM: chi2 0.61 (3 dof) at rho 0.1616 eta 0.3439 A 0.8152 | row: chi2 5.13, A 0.8134 | dchi2 4.53, p 0.104, 1.63 sigma
+   pulls of the row (value - data)/sigma: Vcb +0.09  Vub -0.46  Rtd -1.50  s2b +0.47  gam -1.53  alp +0.08  lam +0.32
+without the xi-ratio                         SM: chi2 2.71 (3 dof) at rho 0.1516 eta 0.3509 A 0.8303 | row: chi2 7.29, A 0.8385 | dchi2 4.59, p 0.101, 1.64 sigma
+   pulls of the row (value - data)/sigma: Vcb +1.72  Vub -0.14  epsK -1.32  s2b +0.47  gam -1.53  alp +0.08  lam +0.15

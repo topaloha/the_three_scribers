@@ -1,0 +1,70 @@
+(A) W2 : k -> -8/k.  metal u = k+1 (1<u<9)  <->  gapped sheet mu^2 = (8-k)/k, i.e. (u-1)(mu^2+1) = 8
+PASS A1  <1/(mu2+|f|^2)> = (k/2) PV G(k+1)  and  J_gap(mu2) = (k/2) pi DOS(k+1), 13 points, max dev 4.0e-42
+PASS A2  lower window -1<k<0 (two pockets): G(1-8/k) = (k/4) PV G(1+k), max dev 3.5e-46
+    room u=8: PV G = 0.210958482820471973647574946046   pi DOS = 0.157670183131704694823828504732
+    egg mu2=1/7: <1/(mu2+|f|^2)> = 0.738354689871651907766512311161 = (7/2) PV G(8)   J_gap = 0.551845640960966431883399766562 = (7/2) pi DOS(8)
+(B) W3 : k -> (8-k)/(k+1), i.e. u -> 9/u on the metal (E -> 3/E), mu^2 -> 9/mu^2 on the gapped sheet
+PASS B1  pi DOS(9/u) = (u/r3) PV G(u),  PV G(9/u) = (r3 u/9) pi DOS(u), 9 points, max dev 8.8e-46
+PASS B2  fixed point E = r3 (k = 2, j = 0): pi DOS/PV G = r3, arg G(3+i0) = -60 deg
+PASS B3  gapped side, the same swap: J_gap(9/mu2) = (mu2/r3) G_gap(mu2),  G_gap(9/mu2) = (r3 mu2/9) J_gap(mu2), max dev 1.8e-46
+(C) W6 = W2 W3 : k -> 8(k+1)/(k-8); lower window u -> 9(u-1)/(u-9), fixed at u_c = 9 - 6 r2 (the conifold, gamma = 3)
+PASS C1  PV G(u6) = -(r3 (9-u)/18) pi DOS(u) on -1<k<0, max dev 1.8e-46
+PASS C2  at u_c: pi DOS/PV G = -sqrt(3/2) (tan^2 of the phase = 3/2)
+(D) symbolic
+PASS D1  <|f|^(2n)> = sum_j C(n,j)^2 C(2j,j) obeys (n+1)^2 a(n+1) = (10n^2+10n+3) a(n) - 9n^2 a(n-1); G(u) = sum a_n u^(-n-1) = t A(t), t = 1/u
+PASS D2  the ODE is covariant: W2 t->(1-t)/(1-9t) gauge 1/(1-9t); W3 t->1/(9t) gauge 1/t; W6 t->(1-9t)/(9(1-t)) gauge 1/(1-t)
+PASS D3  egg: the gapped sheet's singular levels m2, m2+1, m2+9 are geometric iff m2 = 1/7; its W2 partner is k = 8/(1+m2) = 7 (the room); the W2 factor k/2 = 4/(1+m2) = 7/2
+PASS D4  fixed energies: E_W3^2 = 3, E_W6^2 = 9-6r2; E_W6/E_W3 = r2-1 = tan(pi/8) = e^(-b); (E_W3/E_W6)^4 = (1+r2)^4 = 17+12r2
+(E) the register as functions of one graphene number r = k_room/2 = 7/2
+PASS E1  tan^2 g = r, cos^2 g = 1/(1+r) = 2/9, sin th12 = (r-1)/(r+1) = 5/9, sin^2 th13 = sin^2 th12/(4r) = 25/1134, cos 2th23 = 1/15 (sum rule)
+PASS E2  the sum rule meets cos 2th23 = sech 2a = 1/(1+4r) only at r = 7/2
+(F) D4 as stated: bond matrices and pseudospin angles
+    |U|^2 rows: [['0.67612', '0.30184', '0.022046'], ['0.14004', '0.40358', '0.45638'], ['0.18384', '0.29458', '0.52158']]
+PASS F1  no row or column of |U|^2 is (1/3,1/3,1/3): a C3-circulant bond matrix (eigenvector (1,1,1)/r3) cannot produce the register
+    egg pseudospin angle (1/2) arccos(mu/E) at the saddle and the top: 34.647594, 41.409622 deg ; th12 = 33.748989, th23 = 43.088723 deg
+PASS F2  pseudospin angles at the egg's singular levels are (1/2)gd(a), (1/2)gd(2c) and miss th12, th23 by more than 0.9 deg
+(G) JUNO 207.2 days (arXiv 2609.37895): sin^2 th12 = 0.3036(64), dm21 = 7.388(78)e-5, dm31(NO) = 2.509(+27/-25)e-3
+    25/81: pull -0.788 sigma ;  dm31/dm21 = 33.9605 +- 0.502 against (1+r2)^4 = 33.970563: pull -0.02 sigma
+(H) Joyce's simple-cubic parametrization (Proc. R. Soc. A 445 (1994) 463; arXiv:1004.1435 sec. 4) read with xi^2 = 1/E^2 and the sc energy = gamma
+PASS H1  gamma^2 from Joyce = ENGINE T5 gamma^2(k) identically
+PASS H2  critical points of k -> gamma^2 are the Atkin-Lehner fixed points: 2, -4 (gamma = 0), +-2r2 i (gamma = 1), 8 +- 6r2 (gamma = 3)
+(H3) Joyce's product numerically: P_sc(3/gamma) = (1 - 9 xi^4) P_hc(xi)^2, P_sc(w) = sum C(2n,n) a_n (w/6)^(2n), P_hc(xi) = <1/(1 - xi^2 |f|^2)> = sum a_n xi^(2n)
+PASS H3  P_sc = (1 - 9xi^4) P_hc^2 at xi^2 = 0.004, 0.01, 0.02, -0.005, -0.015, max dev 7.0e-46 (the simple-cubic Green function at energy gamma is the square of the honeycomb one at E^2 = k + 1)
+(H4) the square closes: (1 + z)A(z) [Apery, the K3 period; = P_sc(3/gamma) by arXiv:2610.36128 (3.6)] = (1 - 9xi^4)P_hc(xi)^2 [Joyce] = (1 + z)(1 + t)F(t)^2 [Franel, Thm 2.2 of gravity_core], t = 1/k, xi^2 = 1/(k+1), z = (k-8)/(k(k+1))
+    k = 30.0  gamma = 3.32777640425  (1+z)A = 1.23470333597473519951384611794
+    k = 50.0  gamma = 3.96013750716  (1+z)A = 1.1311536524050973444145036715
+    k = 100.0  gamma = 5.28658012345  (1+z)A = 1.06258012200408459212402312931
+PASS H4  (1+z)A(z) = P_sc(3/gamma) = (1 - 9xi^4)P_hc^2 = (1+z)(1+t)F^2 at k = 30, 50, 100, max dev 1.4e-45
+(I) dos_coarea: 4 pi^2 DOS_u(k + 1) = omega_1(C_k), the DOS by the 1-D reduction of G against PARI's real period, k = 1..7
+    k = 1  conductor 14  4 pi^2 DOS = 5.944025868200649702508715  omega_1 = 5.944025868200649702508715
+    k = 2  conductor 36  4 pi^2 DOS = 4.206546315976362783525057  omega_1 = 4.206546315976362783525057
+    k = 3  conductor 30  4 pi^2 DOS = 3.351948259241496449448228  omega_1 = 3.351948259241496449448228
+    k = 4  conductor 20  4 pi^2 DOS = 2.82437514195911379948379  omega_1 = 2.82437514195911379948379
+    k = 5  conductor 90  4 pi^2 DOS = 2.459935371173940990350036  omega_1 = 2.459935371173940990350036
+    k = 6  conductor 84  4 pi^2 DOS = 2.190317109165600532274314  omega_1 = 2.190317109165600532274314
+    k = 7  conductor 14  4 pi^2 DOS = 1.981341956066883234169572  omega_1 = 1.981341956066883234169572
+PASS I1  4 pi^2 DOS_u(k+1) = omega_1(C_k) at k = 1..7 (C_7 = 14a1), max dev 1.8e-46
+(J) the CKM triangle of F7 (beta = pi/8, cos^2 gamma = 2/9) against data; pulls (data - value)/sigma on the side of the value
+    alpha = 95.6255057, beta = 22.5, gamma = 61.8744943 deg; R_u = 0.384535, R_t = 0.886185; (rho, eta) = (0.18127, 0.33913)
+    sin 2beta 0.708(11) [world average, arXiv:2310.17515] +0.08 sigma
+    gamma LHCb 63.2 +2.3 -2.2 [arXiv:2611.26449]         +0.60 sigma
+    gamma HFLAV 66.4 +2.8 -3.0                           +1.51 sigma
+    gamma UTfit direct 65.7(2.5)                         +1.53 sigma
+    gamma UTfit indirect 65.7(1.3) [Summer 2025]         +2.94 sigma
+    alpha HFLAV 84.1 +4.5 -3.8                           -2.56 sigma
+    alpha UTfit input 95.0(8.0)                          -0.08 sigma
+    alpha UTfit indirect 91.7(1.4)                       -2.80 sigma
+    rho-bar UTfit 0.159(9)                               -2.47 sigma
+    eta-bar UTfit 0.353(8)                               +1.73 sigma
+    data relation F9 = F7's beta: cot^4 beta from sin 2beta = 33.729 +- 2.97 against Dm31/Dm21 = 33.9605 +- 0.502 (JUNO): +0.08 sigma
+    data relation F2 = F7's gamma: 2 gamma_LHCb - 90 = 36.4 +- 4.5 deg against theta12 = 33.436 +- 0.4 (JUNO): -0.66 sigma
+PASS J1  closure: alpha + beta + gamma = 180 deg and R_u^2 + R_t^2 - 2 R_u R_t cos(alpha) = 1
+(K) the two rooms on the hub: for a room (p, s) with s = 4p - 1 the point k = 2s/p (so k/2 = s/p = tan^2 of the room's CP phase)
+    gapped W2 partner mu^2 = (8 - k)/k = 1/(4*P_ - 1)    z = x^2 = -P_/((4*P_ - 1)*(9*P_ - 2))    gamma^2 = -(3*P_ - 1)**2*(6*P_ - 1)**2/(P_*(4*P_ - 1)*(9*P_ - 2))
+    x and gamma lie in Q(sqrt(-ps)) iff 9p - 2 is a square; for p | 6 that is p = 2, 3, where 9p - 2 = (p + 2)^2: [2, 3]
+    room 27: k = 7, mu^2 = 1/7, x^2 = -1/56, x = sqrt(14)*I/28, gamma = 55*sqrt(14)*I/56
+    room 311: k = 22/3, mu^2 = 1/11, x^2 = -3/275, x = sqrt(33)*I/55, gamma = 136*sqrt(33)*I/165
+    room 33 pair: <1/(1/11 + |f|^2)> = 0.8270694800817342575796395 = (11/3) PV G(25/3),  J_gap(1/11) = 0.5606866566902013327108383 = (11/3) pi DOS(25/3)
+    the fibre at k = 22/3 has conductor 660 (not the class 33a: a_13 = 2 against -2)
+PASS K1  room law: mu^2 = 1/s, x^2 = -p/(s(9p - 2)), gamma^2 = -((s + 2p)(s - p))^2/(p s (9p - 2)) at s = 4p - 1; the W2 pair at k = 22/3 to 3.5e-46
+ALL PASS
