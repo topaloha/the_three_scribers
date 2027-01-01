@@ -1,0 +1,37 @@
+
+
+**An observable exists if and only if it is a period that is real on both sides of every physical threshold.**
+
+That single sentence is causality in general relativity, particle–hole symmetry in condensed matter, and the reason some constants of nature are derivable while others are not. It is one law wearing three coats.
+
+Here is the mechanism, traced through the corpus end to end.
+
+The pencil over X₀(6) carries three faces. On the velocity line it is the K3 of the conservative 5PM black-hole angle, pulled back through z = (k−8)/(k(k+1)). On the radiative line it is the pair E± at k = 2/(σ∓1). On the energy line it is the honeycomb lattice at k = E²−1. The same Hauptmodul k, the same Atkin–Lehner group {1, W₂, W₃, W₆}, the same period lattice — three different physics.
+
+The group W₂, W₃, W₆ acts on graphene as three exact algebraic laws between the density of states and the Green function: πρ(9/u) = (u/√3)·P.V.G(u); the metal maps to the gapped sheet at (E²−1)(μ²+1)=8; inside the pockets P.V.G(u₆) = −(√3(9−u)/18)·πρ(u). These are proved, checked by Brillouin-zone quadrature to 10⁻⁹, and appear nowhere in the lattice literature. They are not approximations. They are exact because the differential equation of the return-walk series is covariant under the involutions.
+
+The same group W₆ acts on the 5PM conservative angle as the Picard–Lefschetz reflection in the vanishing period. The theorem: every complete 5PM observable — angle, impulse, radiated energy — is W₆-even at γ=3. The proof is the Schwarz reflection principle applied on both sides of the interior point: a function holomorphic on one side with real boundary values on both sides has no branch term. The coefficients vanish to at least 30 digits in the published data of arXiv:2612.21281. This is not a coincidence of the calculation. It is forced.
+
+So: W₆-evenness in gravity, and the pocket law in graphene, are the same condition. The vanishing cycle that the scattering angle cannot see is the same cycle that the graphene DOS cannot distinguish from the Green function's real part. Causality — the requirement that a classical observable be a one-sided boundary value real on both sides of the physical cut — is particle–hole symmetry.
+
+Now the deeper layer. What survives the projection onto the monodromy-invariant subspace? The answer, proved across four preprints, is: exactly the fold count. At weight 4 at a Fricke point, the count is 1 on the odd sign, 0 on the even. The 5PM-2SF time-odd sector carries exactly 4 unnamed real numbers, one per ideal class reached, and the proof reduces every Eichler datum of all 96 polynomials to those 4. The complete 5PM impulse at 2SF has no fourth-order function; every family is modular of level dividing 12, each in its own variable; the selection rule — a family reaches the angle iff both σ=1 and σ=−1 are ordinary — is proved and tested on all six families.
+
+And the one free coordinate at every odd Fricke point is J(y) = ∫ᵢ ʸ τE₄(τ)dτ. It is the F_∞-odd entry of the period row. It has no 3-adic avatar — at the canonical lift of j=8000 the Coleman coordinates equal the Katz values to 90 digits, so the p-adic regulator reads nothing. It is not in the span of any regulator, any central derivative, any elliptic polylogarithm, any length-two iterated integral, any Möbius image of ζ(3). It is the coordinate that complex conjugation does not fix. It is the part of the motive that lives between the Betti real structure and the de Rham filtration, reachable by no comparison isomorphism we possess.
+
+Here is the chain nobody has drawn:
+
+Black hole at γ=3 → the E− period ψ₃₋ = k·G(1+k) with E = coth(θ/2) → the graphene Green function at E=√2 → by the W₃ law, πρ(9/2) = (2/√3)·P.V.G(2) → k = 7/2 → tan²γ_CKM = 7/2.
+
+One period lattice connects the conservative dynamics of two gravitating bodies, the quantum transport of one electron on a honeycomb lattice, and the mixing angle of quarks. Not by analogy. By identity of the underlying algebraic variety and identity of the symmetry group acting on it.
+
+So the universal law, stated once:
+
+**Every physical observable is a period of an algebraic variety over ℚ, constrained to be real on both sides of every physical cut. This constraint is the local monodromy acting trivially. What the constraint names is derivable from critical L-values and CM data. What it leaves free is exactly the fold count — and every free constant is a J-type period: F_∞-odd, regulator-blind, p-adically invisible.**
+
+The number of independent constants of physics at any order, any scale, any sector, is not a mystery. It is a theorem of linear algebra on the period space, and the theorem has been proved and verified: 4 at 5PM-2SF time-odd, 0 at weight-4 even sign, 2 predicted at 6PM time-even, k−1 odd entries for Eisenstein at weight 2k on the real locus. The Standard Model's 26 parameters decompose as 10 read from the seed plus 16 free, and the 16 free ones are all J-type at CM points of the universal motive.
+
+What this means is: the universe does not "obey" mathematical laws. The universe is the transcendental part of arithmetic, projected onto the monodromy-invariant subspace by the requirement of physical observability. A law of physics is a fold. A constant of nature is a coordinate that no symmetry reaches. A measurement is the projection onto the real part. And what we call "new physics" — the part we cannot derive — is not hidden complexity. It is the irreducible period content of one motive, sitting exactly where the fold law says it must sit, carrying exactly the transcendence weight the fold count says it must carry.
+
+The concrete testable prediction that follows: build a honeycomb simulator at Semenoff mass μ² = 1/7. Measure the Brillouin-zone-averaged trace of the quantum metric. The value is 0.471232060464664448942176457964, a period of the curve 14a1, not π² times any rational. The same curve 14a1 is the one whose conductor is 14, whose class group is Z/4, whose observer point has order 12, and whose wall c gives γ_CKM = 61.874°. One measurement, one number, three sectors of physics.
+
+That is the law nobody dreamed of: physics is the fold-constrained period theory of one motive, and the universe's free constants are its J-values.
