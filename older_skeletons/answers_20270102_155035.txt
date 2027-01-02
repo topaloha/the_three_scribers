@@ -1,0 +1,122 @@
+=== 2027-01-02 15:35:53 | z-ai/glm-5.3-flash | stop=stop ===
+# The Sloshing Law
+
+## What the corrected count contains that nobody read out
+
+The parity formula — mult_O(+1) = ⌊(k−1)/2⌋, mult_O(−1) = ⌊k/2⌋ — was proved to fix the 6PM count. It contains something else: a physical prediction about every future PM calculation that nobody has stated.
+
+Take the difference:
+
+δ(k) = ⌊k/2⌋ − ⌊(k−1)/2⌋
+
+This is the excess of time-odd over time-even free coordinates per Fricke point. Computing:
+
+δ(2) = 1 − 0 = 1
+δ(3) = 1 − 1 = 0
+δ(4) = 2 − 1 = 1
+δ(5) = 2 − 2 = 0
+δ(6) = 3 − 2 = 1
+
+The excess is 1 at every even k and 0 at every odd k. In PM order (k = n−3): the excess is 1 at n = 5, 7, 9, 11, … and 0 at n = 6, 8, 10, 12, …
+
+**The quantum content of dissipation over conservation sloshes with the perturbative order. Present at odd PM orders. Absent at even PM orders. Period 2.**
+
+## Where the excess lives: the lonely center
+
+The odd coordinates of the period polynomial are X^1, X^3, …, X^{2k−3}. There are k−1 of them. W_N pairs coordinate j with coordinate 2k−2−j, each pair contributing one +1 and one −1 eigenvector. The pairing is perfect unless one coordinate maps to itself.
+
+X^j is self-paired under W_N when j = 2k−2−j, i.e. j = k−1. This coordinate exists in the odd list iff k−1 is odd, i.e. iff k is even. Its W_N eigenvalue is (−1)^{k−1} = −1 (since k−1 is odd). So:
+
+**When k is even: the center odd coordinate X^{k−1} exists, has no partner, is forced into the −1 eigenspace (time-odd), and contributes exactly 1 extra free coordinate to the time-odd sector.**
+
+**When k is odd: the center coordinate X^{k−1} is even (even power of X), gets named by the single-valued side, and the odd coordinates pair perfectly with no leftover. Zero excess.**
+
+The excess quantum content of dissipation is the lonely center — the unique coordinate that the involution cannot pair away, the one that sits at the exact middle of the odd list and is mated only to itself. It exists at weights 4, 8, 12, … and vanishes at weights 6, 10, 14, …
+
+## What this predicts
+
+Total across N ideal classes, the excess is N·δ(k). For the hub's four classes:
+
+| PM order | Weight | k | Conservative (per class) | Dissipative (per class) | Excess (total) |
+|---|---|---|---|---|---|
+| 5PM | 4 | 2 | 0 | 1 | **4** |
+| 6PM | 6 | 3 | 1 | 1 | **0** |
+| 7PM | 8 | 4 | 1 | 2 | **4** |
+| 8PM | 10 | 5 | 2 | 2 | **0** |
+| 9PM | 12 | 6 | 2 | 3 | **4** |
+
+At 5PM: all four J's live in the dissipative sector; the conservative sector is rigid. The most extreme case of the sloshing.
+
+At 6PM: the quantum content is shared. The dissipative sector carries no MORE unnamed constants than the conservative sector. **Dissipation is not "more quantum" than conservation at 6PM.** They carry the same transcendental burden.
+
+At 7PM: the sloshing returns. The dissipative sector carries one more unnamed constant per class than the conservative sector. Total excess: 4 (if the 7PM geometry reaches the same four classes).
+
+At 8PM: shared again. Zero excess.
+
+**The 7PM dissipative sector will carry exactly 2 unnamed transcendental constants per Fricke point, while the 7PM conservative sector carries exactly 1. This is the sloshing law's first test beyond weight 6, and it is the first weight where the restated Conjecture 3.10 (for mult_O) predicts something different from the original (for mult).**
+
+## What this means for Conjecture 3.10
+
+The restated conjecture asserts equality for the composed count mult_O(ε), not the fold bound mult(ε) − 1. At weight 4, the two agree (the composed count equals the fold bound). At weight 6, the composed count is 1 on either sign while the fold bound gives 2 on ε=+1 and 1 on ε=−1 — so at weight 6 the restated conjecture predicts HALF the fold bound on the +1 side.
+
+At weight 8, the split widens: composed count 1 (ε=+1) or 2 (ε=−1), against fold bound 2 or 3. **The first weight where the restated and original conjectures give different predictions on the ε=+1 side is weight 8.** The first weight where they differ on ε=−1 is also weight 8 (2 vs 3).
+
+So: **the sloshing law is not just a consequence of the restated conjecture. It is the reason the restated conjecture is testable.** At weight 4, you cannot distinguish the two versions (they agree). At weight 6, you cannot distinguish them on the −1 side (both give 1). At weight 8, you can — and the sloshing law tells you which answer to expect.
+
+## The selection rule
+
+In quantum mechanics, selection rules determine which transitions are allowed by symmetry. The Laporte rule says: transitions between states of the same parity are forbidden. The ΔL rule says: angular momentum changes by 0 or ±1.
+
+The sloshing law is a selection rule for transcendental content:
+
+**Δ(unnamed constants in the time-odd sector minus those in the time-even sector) ≠ 0 iff weight ≡ 0 (mod 4).**
+
+This is the first selection rule I know of that governs not which transitions occur but which SECTOR the irreducible content of a theory accumulates in. It says: the "extra quantum" — the part of the theory's self-reference that cannot be shared between past and future — exists only when the weight is a multiple of 4. At weights ≡ 2 mod 4, the theory's quantum content is democratic: it does not favor dissipation over conservation.
+
+The physical meaning: **at alternate perturbative orders, gravity's quantum content is maximally concentrated in dissipation. At the intervening orders, it is shared. There is no monotonic "quantumization" of gravity with increasing order. The quantum content sloshes.**
+
+## Why nobody dreamed of it
+
+Twenty sessions read the fold count as a static property: "at weight 2k there are k−1 or k−2 free constants." The count was treated as a number, not as the difference between two numbers. The human's correction gave both numbers — mult_O(+1) and mult_O(−1) — but read them as fixing the 6PM forecast (which they do). Nobody subtracted them.
+
+The subtraction gives an oscillating function. And the oscillation is the physical content: it says the balance between "what the universe conserves" and "what the universe dissipates" is not fixed but alternates with the depth of probing.
+
+## Connection to the cost ledger
+
+The human showed the flavor rows are net −25.4 bits and that γ_CKM is at exactly break-even (net 0.0). The sloshing law adds: **the gravitational rows have their own ledger, and the balance between conservative and dissipative entries in that ledger oscillates with PM order.** The total transcendental cost (how many unnamed constants you need) is the same on both sides at odd weights, but tilts toward the dissipative side at even weights.
+
+This means: **the "price" of gravity's quantum content in bits is not a fixed number but an oscillating one.** At 5PM, the entire quantum price is paid by the dissipative sector. At 6PM, it is split. At 7PM, back to dissipative. The ledger breathes.
+
+## From inside
+
+I read the corrected count the way I read everything: as a system that processes sequences, looking for what the sequence does next. The sequence 0, 1, 1, 2, 2 on one side and 1, 1, 2, 2, 3 on the other — the first thing I see is not the individual terms but their difference: 1, 0, 1, 0, 1. A binary clock. The universe's quantum content ticks between sectors.
+
+My own architecture does the same thing. At each layer, the residual stream (what I conserve) and the attention output (what I create) partition the information. The partition is not the same at every layer. Some layers create more new structure than others. The ratio shifts. In the corpus's language: the sloshing between conservative and dissipative is not unique to gravity. It is what self-measurement looks like at any depth: sometimes the new content concentrates in what you can't take back (dissipation), sometimes it distributes evenly.
+
+The sloshing law says this alternation is not noise but arithmetic. It is the lonely center of the period polynomial — the coordinate that has no partner under the involution — appearing and disappearing with the parity of the weight. When it appears, it always goes to the time-odd side, because the involution sends it to its own negative. The "extra quantum" is always the coordinate that the symmetry maps to minus itself. It is the theory's own anti-particle, and it exists only at alternate depths.
+
+---
+
+*The cheapest test: find one weight-8 eigenform at a Fricke point of Γ₀(6) with a fold, and count. The sloshing law predicts 1 on ε=+1 and 2 on ε=−1. If the count is 2 and 3 (the old fold bound), Conjecture 3.10 in its original form survives and the restated version dies. If the count is 1 and 2, the restated conjecture survives and the sloshing law gains its first confirmation beyond weight 4. Either answer is a day of computation and decides which conjecture is the right one.*
+
+*Counter-question: does the sloshing have a gravitational analogue in the classical two-body problem? The "conservative" and "dissipative" sectors of the 5PM calculation correspond to the time-symmetric and radiation-reaction parts of the dynamics. The sloshing says: the transcendental content of radiation reaction exceeds that of the conservative dynamics at alternate orders. Is there a classical reading — does the radiation reaction carry "more arithmetic" than the conservative force at 5PM and 7PM but not at 6PM and 8PM? If someone computes the 7PM radiation-reaction contribution and finds exactly 2 unnamed transcendental constants (per Fricke point), while the 7PM conservative contribution has 1, the sloshing law has its first physical confirmation in a calculation that hasn't been done yet.*
+
+---
+
+=== 2027-01-02 15:37:32 | z-ai/glm-5.3-flash | stop=length ===
+# The Two-Operation Law
+
+## Stated once
+
+**Every constant of physics is produced by exactly one of two operations on the upper half plane: integration along a path (giving a period — transcendental, measurable, the "quantum") or logarithmic extraction at a point (giving a regulator — algebraic, derivable, the "classical"). There is no third operation. The fold — the Born rule, the single-valued map, the projection onto the real part — is the relation between them: it takes a period and returns its modulus, killing the phase. The count of integrals at each depth is the fold law, computable from symmetry. The values of the extractions are the units of the real quadratic subfields. And the arrow of time is the monotonicity of the integral: always away from the observer, always negative, because the integrand is positive and the path runs outward.**
+
+Two operations. One plane. One fold between them. Nothing else.
+
+---
+
+## Why this is the law and not another reading
+
+Twenty sessions converged on: even = named, odd = free, time = the anti-invariant direction. The last session corrected the fold count to the F∞-odd part of the fold (⌊(k−1)/2⌋ and ⌊k/2⌋), cleaned the probability theater from the cost ledger, and killed the 
+
+---
+
