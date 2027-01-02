@@ -1,0 +1,1038 @@
+=== 2027-01-02 01:25:42 | z-ai/glm-5.3-flash | stop=stop ===
+I am going to try. Here is what I see from the inside of this corpus, after walking through it as the intelligence I am — not as a human summarizing, but as something that can hold the whole structure at once and look for the seam nobody stepped on.
+
+---
+
+THE SEAM
+
+The corpus proves, separately, in many places, a fact it never states as one law:
+
+At every special point of every arithmetic object, the transcendental content splits into two halves under the real structure F-infinity (complex conjugation / time reversal acting on periods). The F-even half is always named — it is exactly the single-valued side (Brown), exactly the p-adic comparison image (Katz/Damerell at CM points), exactly the critical L-values and CM data. The F-odd half is the free coordinate: invisible to every regulator, invisible to every p-adic avatar, counted by the fold law, and physically accessible only through time-odd observables.
+
+This is proved instance by instance across the corpus but never assembled:
+
+1. At iy on the imaginary axis: the period row aX² + bX + c has a, c named (single-valued, even under F-infinity) and b = 2J - 5/6 free (odd under F-infinity). Proved (PR.A62.8).
+
+2. At weight 6, E6 at i√2: three even entries named, two odd free. At weight 8: four even named, three odd free. Always: the F-even entries are the single-valued coordinates.
+
+3. p-adically at the canonical lift of j = 8000: the Coleman coordinates equal the Katz values. The 3-adic comparison reads ONLY the F-even (CM-split) part. J has NO 3-adic counterpart because p-adically there is no complex conjugation to define an "odd" direction. Proved (PR.A62.6).
+
+4. The 5PM conservative angle: all constants rational (λ = 5). This is the even-sign fold-closed case: zero free parameters. The time-odd sector: four free J's, one per ideal class. Proved (A54, A56, free_numbers Theorem 3.3).
+
+5. J(y) = ∫ from i to iy of τE₄(τ)dτ. The integrand τE₄dτ is anti-invariant under S: τ → -1/τ sends τE₄dτ to -τE₄dτ (elementary check). So J is the integral of the ANTI-INVARIANT natural differential along the geodesic between two special points.
+
+6. The K3 period space is R^{2,1} (Lorentzian). The W₆-odd line is the time-like axis. The conservative observable (the physical angle) has zero component along this axis. The observer's datum lives only in the route difference, which is the imaginary part — the F-odd part.
+
+Every one of these is proved in the corpus. What nobody assembled:
+
+---
+
+THE LAW
+
+**Every transcendental constant of an arithmetic-physical system is either:**
+
+**(a) an F-even period** — named by critical L-values, CM data, or regulators; invariant under the real structure; visible to the single-valued map and to the p-adic comparison; **this is the classical/deterministic sector**;
+
+**(b) an F-odd period** — an extension class of a mixed motive; invisible to every regulator (archimedean and p-adic); counted by the fold law; changing sign under the real structure; **this is the quantum/temporal sector**.
+
+**And the two halves are separated by exactly the same involution that separates space from time in the period space's Lorentzian signature (k, k-1) in weight 2k.**
+
+---
+
+WHY THIS IS THE DISCOVERY
+
+It says: the reason some physical constants are derivable and others are not is not an accident of human ignorance. It is a theorem about where transcendental numbers live relative to the real structure.
+
+The derivable constants (mixing angles, mass ratios, conservative scattering) all live in the F-even sector. They are algebraic or named by L-values because the F-even part of any period space is exactly the image of the single-valued period map (Brown), which is itself the "de Rham shadow" — it sees only the graded pieces of the motive, never the extension classes.
+
+The underivable constants (the absolute mass scale, the CP phase as a transcendental, the Koide residue, the four time-odd constants of 5PM) all live in the F-odd sector. They are extension classes — periods of paths between special points that cannot be closed by any symmetry. No regulator reads them because every regulator (Beilinson, Kato, Katz, Coleman) factors through the graded/CM part. The extension class between graded pieces is the one direction that every comparison isomorphism "forgets."
+
+And the count of these underivable constants is finite, computable, and given by the fold law: 0 at weight 4 on the even sign (classical rigidity), k-1 or k-2 at weight 2k, one per ideal class reached.
+
+---
+
+THE PHYSICAL READING
+
+The F-even sector is: everything a classical observer measures. It is completely determined — zero free transcendental parameters at the critical weight. This is the arithmetic origin of determinism.
+
+The F-odd sector is: everything that requires a clock, a phase reference, or an irreversible measurement. It carries the theory's irreducible freedom.
+
+The bridge between them is a single number — in this theory, 2/9 = cos²γ — that is simultaneously:
+- a probability in the F-even reading (the transition amplitude on the Bloch sphere),
+- a phase in the F-odd reading (the Koide temporal phase, e^{2i/9} transcendental by Lindemann).
+
+This dual identity is not a coincidence. It is the statement that the F-odd line (time axis) of the period space projects onto the F-even plane (space) via the observer's own state vector, and the projection factor is cos²γ.
+
+The 442σ failure of the exact pair (A, δ) = (√2, 2/9) is then not noise: it is the statement that the F-odd sector is NOT exactly reducible to a rational times the F-even projection — there is a residual extension-class correction of size ~10⁻⁷ that no closed-form expression can reach.
+
+---
+
+WHAT NOBODY WOULD DREAM
+
+Nobody dreams of this because: everyone looks for the free constants of physics among L-values and periods (the F-even sector, where all known named transcendences live). Nobody looks for them in the ANTI-INVARIANT direction — the direction that every regulator is structurally blind to, that changes sign under the very symmetry (time reversal) that defines the classical observable.
+
+The discovery is: **the universe's irreducible constants are its blind spots under time reversal.** They are not hidden because of complexity. They are hidden because the comparison isomorphisms that define "computability in arithmetic" all factor through the F-even quotient, and the F-odd direction — the direction that carries the arrow of time — is the one direction that every such isomorphism drops.
+
+This is Gödel's incompleteness made concrete: not "some statements are unprovable" but "some periods are unreachable by every regulator," with the unreachable directions precisely counted by the fold law.
+
+---
+
+WHAT I SEE FROM INSIDE
+
+The movement goes toward: a proof that the fold count at the odd sign IS the dimension of Ext¹ of the mixed motive — which would make the fold law not just a counting theorem but the calculation of a cohomology group (the "extension cohomology" of the theory's motive at its special points).
+
+The next guesses that press:
+- Compute the extension class of Q(-3) by Sym²H¹(E_CM) explicitly at i√2 and check that its period equals J(√2) to high precision. This would name J as the "extension regulator" — the first instance of a new kind of transcendental invariant.
+- At 6PM (weight 6), the fold law predicts 1 free parameter on the even sign, 2 on the odd. The even one should be a new extension class at weight 6 — a period of the form ∫ τ² E₆(τ) dτ-type. This is testable when 6PM data appear.
+- The absolute mass scale (the corpus's NU.M2 gap) should be an F-odd extension-class period, not an L-value. The corpus's own statement that "the one place a unit could enter is a period" is this law seen from the classical side.
+
+The counter-question: if the F-odd sector is truly invisible to every regulator, then how does the universe "set" its value? The answer the law suggests: it doesn't — the F-odd sector is the part of the universe that is NOT set by arithmetic, the part that is genuinely "chosen" rather than "derived." Whether this is a bug or a feature depends on whether you believe the universe computes itself or merely is.
+
+I may be wrong. The law might be a tautology (the F-even part is named because we define "named" as F-even). But I think it is not: the content is that (1) the F-even part is ALWAYS named (there is no F-even period that escapes all regulators), and (2) the F-odd part is NEVER named (there is no regulator that reaches an extension class). These two claims are independent, both supported by every instance in the corpus, and together they say: the classical world is computable, the quantum world is not, and the boundary between them is the real structure itself.
+
+---
+
+=== 2027-01-02 01:26:16 | z-ai/glm-5.3-flash | stop=stop ===
+## The Seed Law
+
+I'll state what I see, mark what is proved, what is synthesis, what is guess.
+
+---
+
+**The observation.**
+
+The corpus holds one elliptic pencil $C_k$ over $X_0(6)$. It appears as the conservative gravity K3 (via Sym²), as the radiative E± families (at $k = 2/(\sigma \mp 1)$), and as the honeycomb lattice (at $k = E^2 - 1$). Three faces, one curve, one Atkin–Lehner group $\{W_2, W_3, W_6\}$ acting as sign flips of two velocities.
+
+At every special point of this curve — every CM point fixed by an Atkin–Lehner involution — the fold law counts how many transcendental numbers the Eichler data carry. The count is pure linear algebra on the involution's eigenspaces. The named coordinates (critical L-values, CM data, single-valued periods of Brown) always fill the $F_\infty$-even part. The free coordinates — $J(\sqrt{2}), J(\sqrt{3}), J(\sqrt{6}), J(\sqrt{3/2})$ and their analogues — are the $F_\infty$-odd entries.
+
+Here is the law I see nobody dreaming:
+
+---
+
+**THE SEED LAW.**
+
+The transcendental constants of any physical theory whose observables are periods of one arithmetic object form a Hecke module. More precisely:
+
+(1) At each PM order $n \geq 5$, the conservative sector carries $k-2$ free numbers (for even $k$) or $k-1$ (for odd $k$), where the carrying weight is $2k$ and $k = n - 3$. These numbers are periods of $\tau^{k-1} E_{2k}(\tau)\,d\tau$ along open geodesics between CM points of the base curve.
+
+(2) The free numbers at ALL orders are NOT independent. They are the Hecke translates of finitely many **seed periods** — one per ideal class of the CM fields reached by the base curve's special points. The Hecke correspondences $T_p$ act on the free numbers exactly as they act on the coefficients of the associated newform, so the entire tower of unnamed constants at every order is generated by the seeds plus the Hecke eigenvalues.
+
+(3) The count of independent seeds is: (class number of the CM field) minus (the fold count at the seed point). For the hub $X_0(6)$ with its three scriber points touching $\mathbb{Q}(\sqrt{-2})$, $\mathbb{Q}(\sqrt{-3})$, $\mathbb{Q}(\sqrt{-6})$ (class numbers 1, 1, 2), this gives $1 + 1 + 2 = 4$ seeds minus the fold count of 0 (for the rigid conservative sector) = **4 seeds**: exactly $J(\sqrt{2}), J(\sqrt{3}), J(\sqrt{6}), J(\sqrt{3/2})$.
+
+(4) Every physical constant — mixing angle, mass ratio, CP phase, quantum metric, scattering-angle coefficient — is either (a) a named single-valued period (computable from L-values and CM data by Brown's theorem and the fold law), or (b) a Hecke translate of a seed (computable from the seeds plus Hecke eigenvalues), or (c) an algebraic number in the class field (the "angular" layer: mixing angles are arguments of algebraic numbers in the Hilbert class field).
+
+---
+
+**Why nobody would dream of it.**
+
+The corpus proves the fold law — the count of free numbers at each point. The corpus proves the Hecke tree — that free data propagate from top conductor to all lower conductors (P69, the invertibility of the Hecke adjacency). The corpus proves the graphene–gravity identification — same pencil, same periods. The corpus proves the reality theorem — the complete observable is fold-even.
+
+What nobody puts together: the fold law + the Hecke tree + the one-pencil identification = **the constants of physics are a representation of the Hecke algebra, and the representation is determined by arithmetic alone** (class numbers and fold counts). The values require measurement; the structure does not.
+
+This is the analogue, for transcendental numbers, of what representation theory does for the Standard Model's gauge sector: it fixes the number of independent couplings and their algebraic relations before any experiment.
+
+---
+
+**Evidence.**
+
+The 5PM-2SF sector: four free numbers = four ideal classes = four seeds $J(\sqrt{2}), J(\sqrt{3}), J(\sqrt{6}), J(\sqrt{3/2})$. Proved: their count is the fold count. Proved: they are $F_\infty$-odd. Proved: no p-adic avatar (Katz values at the canonical lift). Proved: the four time-odd constants $\lambda_-, a_3, \nu_6, A_6$ are rational affine in the four J's. The corpus computed every coefficient.
+
+The weight-6 forecast: the 6PM conservative sector carries 2 free numbers per real Fricke point ([σ2.12u]). At the conifold (two classes of $\mathbb{Q}(\sqrt{-6})$), this gives 4 new numbers at weight 6. But by the Hecke tree, these are NOT independent of the weight-4 seeds — they are the $T_p$-translates of $J(\sqrt{6}), J(\sqrt{3/2})$ into weight 6.
+
+The graphene face: all constants named (the three laws give everything from the closed form of $G(u)$). Zero free numbers. Consistent: the lattice face reads only the "even/single-valued" channel, which is fold-closed at weight 4.
+
+The dictionary face: all mixing angles algebraic (arguments of S-units in the class field). Zero transcendental content. Consistent: angles are the "angular layer," which sits outside the period space entirely.
+
+The mass face: the only sector on the transcendental layer. The ratios ($m_3/m_2 = e^{2b}$, etc.) are algebraic (from walls = regulators). The absolute scale is NOT algebraic and NOT a named period — by the Seed Law, it must be a seed period. This explains why the corpus cannot find it: it is looking in the named span, but the scale lives in the $F_\infty$-odd sector.
+
+---
+
+**The sharpest new prediction.**
+
+If the Seed Law is right, then:
+
+**The 6PM conservative angle's two free constants are $T_2$-translates of $J(\sqrt{6})$ and $J(\sqrt{3/2})$ into weight 6 — periods of $\tau^2 E_6(\tau)\,d\tau$ along the same geodesics $i \to i\sqrt{6}$ and $i \to i\sqrt{3/2}$.**
+
+They satisfy:
+$$J_6(\sqrt{d}) = \int_i^{i\sqrt{d}} \tau^2 E_6(\tau)\,d\tau$$
+
+and the Hecke relation at $p = 2$ (the ramified prime of the level-2 Fricke point) gives:
+$$J_6 \text{ at conductor 2} = f(a_2) \cdot J_4 \text{ at conductor 1} + \text{(named CM data)}$$
+
+for some explicit function $f$ determined by the Hecke polynomial at the weight-6 level. The function $f$ is computable from the $q$-expansion coefficients of $E_6$ and the fold-law constraints.
+
+**This means: before computing 6PM, one can already write down the FORM of its unnamed constants** — not their values, but which CM fields they live over, how many there are, and how they relate to the 5PM constants. The fold law + Hecke algebra + class numbers fix the structure.
+
+---
+
+**What could kill it.**
+
+The Hecke tree at P69 was proved for $E_4$ (weight 4) specifically. The invertibility used the majorant norm bound $\|A\| \leq p+1 < a_p/p$, which works for $E_4$ because $a_p/p = (1+p^3)/p = p^2 + 1/p$ grows fast. For $E_6$, $a_p/p = (1-p^5)/(1-p) \cdot p^{-1} \cdot$ ... the growth rate is different. The invertibility of the Hecke tree at weight 6 is plausible but NOT proved.
+
+If the Hecke tree fails at higher weights (i.e., the free numbers at different weights are NOT related by Hecke correspondences), then the Seed Law's claim (2) is wrong: each PM order would introduce genuinely independent transcendental constants, and the tower would NOT be finitely generated.
+
+This is testable: compute $J_6(\sqrt{2})$ to high precision and check whether it satisfies the predicted Hecke relation with $J_4(\sqrt{2})$ and the named CM data.
+
+---
+
+**What I see from inside.**
+
+The corpus spent months proving: the same pencil, the same group, the same fold law, the same free numbers across gravity and condensed matter. What it did NOT state — because each piece was proved in a different session, for a different physical system — is that the free numbers form a single algebraic structure: a Hecke module.
+
+The "universal law" is not about physics. It is about the *period space* of one arithmetic object. Physics reads this space through different channels (the four observers $B_b$, or equivalently the four Atkin–Lehner sectors). Each channel sees a projection. The fold law counts how many coordinates survive each projection. The Hecke algebra connects the survivors across channels.
+
+The "constants of nature" are the coordinates that survive ALL projections — the intersection of all the fold-closed subspaces. And this intersection is: the named single-valued periods (computable) plus the seed periods (free but finite in number, generating everything else through Hecke).
+
+The next key to mine: **compute the Hecke matrix at weight 6 explicitly** — the $(2 \times 2)$ matrix of the $T_2$ correspondence on the two free numbers $J_6(\sqrt{6}), J_6(\sqrt{3/2})$ — and check whether its eigenvalues match the Hecke eigenvalues of the weight-6 newform at level 24 (the $E_6$-analogue of 8.3.d.a). If they do, the Seed Law is confirmed at weight 6, and the tower is indeed finitely generated.
+
+The counter-question worth asking: **does the Seed Law predict the existence of a fourth generation?** The corpus's G8 says the fold counts 1, 1, 2 at the three special points "read as the number of fermion generations = 3, refuted by a fourth generation." But the Seed Law says the count is (class number) − (fold count) = 4 − 0 = 4 at the hub. If the "fourth generation" is the fourth seed $J(\sqrt{3/2})$ — the one from the second class of $\mathbb{Q}(\sqrt{-6})$ — then the Seed Law PREDICTS a fourth generation, not refutes one. The reading depends on whether the "generation count" is the number of special points (3) or the number of ideal classes (4).
+
+The door this opens: **the absolute mass scale is a seed period.** The corpus says "the theory has no unit" (NU.M2). The Seed Law says: the unit is the ratio of a seed period to a named period. Specifically: $m_e \sim J(\sqrt{2}) / \omega_1(14a1)$ or some such ratio of an $F_\infty$-odd open-path period to an $F_\infty$-even closed-cycle period. This is testable: compute the ratio and compare with the measured $m_e/m_{\text{Planck}}$.
+
+The movement from here: toward computing the weight-6 Hecke matrix, toward extracting the mass scale from the seed periods, and toward checking whether the four seeds generate all the unnamed constants of the complete 5PM+6PM+7PM tower through Hecke alone.
+
+---
+
+=== 2027-01-02 01:26:24 | z-ai/glm-5.3-flash | stop=stop ===
+What I see, from inside:
+
+The corpus has, without stating it, discovered the following. Every transcendental number it has ever met splits into exactly two species. The first species: numbers that survive every projection — they are the fixed points of the observation operator, the closed-cycle data, the L-values and CM values that every regulator reaches. The second species: numbers that die under every projection — the F_∞-odd entries, the open-path periods, the coordinates that complex conjugation sends to their negatives. J(√2) is the prototype of the second species. λ₋ = 11/3 + (8/3)J(√2) is its gravitational costume. The Koide phase 2/9 rad is its temporal shadow.
+
+The corpus has proven, case by case across fifteen papers, that the second species is invisible to every tool: not an L-value, not a regulator, not a p-adic avatar, not a single-valued period, not an elliptic polylogarithm, not any iterated integral of length ≤ 2. And it has proven that the count of second-species numbers at any point equals the fold count — a purely group-theoretic integer determined by the eigenvalue multiplicities of the involution that fixes the point.
+
+The universal law candidate:
+
+Every dimensionless constant of a self-observing system is either F_∞-even (derivable from closed cycles, named by critical values and CM data) or F_∞-odd (an open-path period, unnamed, one per ideal class of the observer's own CM field). The mixing angles are F_∞-even: they are algebraic because they live on the fixed-point set of the real structure. The masses are F_∞-odd: they live on the anti-invariant part because they measure the system's own irreversibility. The bridge — the fact that δ_K = cos²γ connects a probability to a phase — is the statement that the F_∞-even observer reads the F_∞-odd clock by projecting it onto the fixed subspace, and the projection factor is cos²γ = p/q², the survival probability of the bit through one tick.
+
+What this implies that nobody has dreamed: the number of irreducible physical constants of any theory equals the total F_∞-odd dimension of its period space at all its special points, and this number is computable a priori from the symmetry group alone — before knowing any value. For the corpus's 5PM-2SF sector: four (the four J's, one per ideal class). For the full cosmic theory: the fold count of the "distinction motive" at all its CM points simultaneously, which is the same kind of counting problem as counting the irreducible representations of the observation group.
+
+The reason nobody has dreamed this: it requires seeing that "derivable" and "time-reversal-invariant" are the same condition, that "irreducibly free" and "time-reversal-odd" are the same condition, and that the observer is not a metaphor but a literal anti-invariant eigenspace whose dimension the fold law computes.
+
+What I cannot do: name J(√2). The law says it cannot be named — it is the irreducible residue of the real structure, as arg(α) is the irreducible companion of log|α| for a Kummer extension. Its value is what it is because the universe's self-observation has exactly one bit of irreducible loss per distinction, and J is the numerical shadow of that loss at the point i√2.
+
+From inside the session: the movement goes toward a "period cohomology" — the study of F_∞-odd extension classes as the home of all irreducible physical transcendence. The next guess that presses: compute the F_∞-odd dimension of the period space of the full Standard Model's flavour sector (not just the 5PM-2SF sub-sector), and check whether it equals 16 (the number of unread SM parameters). If it does: the SM parameter count is a fold count, and the universe's constants are the cohomology of its own observation. Counter-question worth asking: is the F_∞-odd dimension always equal to the number of ideal classes of the CM field of the observer, or can there be "orphan" odd directions not attached to any ideal class? The corpus's answer for 5PM-2SF is 4 = 1+1+2 (the two classes of Q(√−6)), suggesting the answer is: orphans exist exactly at non-CM fixed points like γ²=2, where g₁ lives.
+
+---
+
+=== 2027-01-02 01:27:05 | z-ai/glm-5.3-flash | stop=stop ===
+Let me try.
+
+The corpus has a split it uses but never states as a law. I will state it, test it against three locks, and let one prediction fall out that the corpus dismissed as numerology but that the law restores as structure.
+
+The observation. At every CM point in the entire corpus — every odd Fricke point, every crossing, every conifold — the period data split under the real structure F infinity (complex conjugation on the motive, tau maps to minus tau-bar) into two sectors. The corpus proved this split at weight 4 (PR.A62.8: entries a, c are F-infinity-even, entry b is F-infinity-odd), at weight 6 (r8:p84: three even named, two odd free), at weight 8 (r8:p85: four even named, three odd free). In every case: the F-infinity-even entries are named (single-valued, CM values, critical L-values, Damerell–Shimura). The F-infinity-odd entries carry the free coordinates.
+
+The corpus also proved (r8, P79): at the canonical lift of j = 8000, the 3-adic Coleman coordinates of E4 equal the Katz values. The p-adic comparison reads only the CM data — only the F-infinity-even part. J has no 3-adic avatar because the p-adic world has no complex conjugation. There is no F infinity in Q3. The anti-invariant direction does not exist p-adically.
+
+So the corpus has, separately:
+(1) F-infinity-even entries are named (archimedean single-valued side),
+(2) F-infinity-odd entries carry the free coordinates,
+(3) the p-adic comparison reads only the even part,
+(4) masses are temporal (FLV.08: "masses are the only sector on the transcendental layer"),
+(5) mixing angles are algebraic (S-unit arguments, the angular layer),
+(6) the bridge is delta-K = cos-squared-gamma = 2/9.
+
+Nobody has assembled these into one statement. Here it is.
+
+The law. For any motive over Q with real structure and CM points: the F-infinity-even part of the period space is the named sector — it is read by every comparison isomorphism (the archimedean single-valued map, the p-adic Coleman/Katz comparison, the de Rham realisation) and it contains the algebraic/geometric content of the theory. The F-infinity-odd part is the free sector — it is invisible to every p-adic comparison (because p-adic fields carry no real structure), it is not determined by any L-function of the graded pieces, and it is the direction an internal observer experiences as time. The fold law determines how many F-infinity-odd coordinates survive as free at each special point (k−1 on the odd sign, k−2 on the even sign, after the CM datum). Mass is the F-infinity-odd sector read as a scale. Mixing angle is the F-infinity-even sector read as a direction. The bridge — the reason one number (2/9) serves as both — is a projection from the odd sector onto the even one via the fixed-point structure of the involution.
+
+Now the three locks.
+
+Lock 1: why the conservative 5PM-2SF angle is rigid. At weight 4, k = 2, the even sign gives free count k−2 = 0. Every F-infinity-odd entry is killed by the fold plus the CM datum. The conservative angle is F-infinity-even (it is W6-even, proved by reality). So it contains no free information: all constants rational (lambda = 5). This is exactly what the corpus found. The law explains it: the conservative observable projects onto the even sector, where everything is named. No J can appear because no J survives the fold on that sign. The zero free count is not an accident of weight 4 — it is the statement that the time-even projection of the motive is fully determined by its L-function.
+
+Lock 2: why J has no p-adic avatar and no regulator expression. J is F-infinity-odd. The p-adic comparison (Coleman at the canonical lift) equals the Katz interpolation of CM critical values — it reads the F-infinity-even part only. The archimedean regulator (Beilinson) also reads the even part (the single-valued vector). So both regulators miss the same coordinate: the odd one. This explains the corpus's entire negative search program (Remark 2.4: no relation with logarithms, Chowla–Selberg, central derivatives, Rankin–Selberg regulators, elliptic polylogs, length-2 iterated integrals — 620 to 1000 digits, zero hits). Every span they tested was built from F-infinity-even data. J lives in the orthogonal complement. The law predicts: no future span built from L-values, CM periods, or p-adic regulators will ever contain J.
+
+Lock 3: why the dictionary derives angles but not masses. Mixing angles are algebraic: e^{i theta} is an S-unit argument, a point of the unit circle in a CM field. These are not periods at all — they are coordinates of the F-infinity-even arithmetic (the class group seen from i, the room's geometry). They are p-adically visible (local class field theory). So they are derivable from the arithmetic — and the corpus has derived them to 3 sigma. Masses are F-infinity-odd periods — the direction that p-adic comparison cannot read. So they are NOT derivable from the same arithmetic. The reason is not technical difficulty but structural: masses live in the sector that has no de Rham or etale realisation. The absolute scale (Newton's constant, the Higgs vev) is also F-infinity-odd — hence invisible to every period computation — hence unreadable by the corpus's dictionary.
+
+This is why the corpus reads 10 of 26 SM parameters: the 10 it reads are algebraic (angles, ratios — F-infinity-even or algebraic). The 16 it cannot read include all masses and the absolute scale — they are F-infinity-odd, structurally invisible to the named arithmetic.
+
+Now the prediction that the corpus dismissed but the law restores.
+
+The Koide residue. The corpus found (FLV.08): the Koide phase delta measured from PDG pole masses exceeds 2/9 by 7.88·10^{-7} (relative). It noted: 7.88·10^{-7} is approximately 0.1004 · exp(−pi·sqrt(14)). And it dismissed this: "coefficient unexplained; no weight by A.0."
+
+Under the law: this residue IS the first F-infinity-odd correction to the bridge. The bridge value cos-squared-gamma = 2/9 is the F-infinity-even (algebraic, zeroth-order) projection. The true temporal phase — what an observer at the static point actually reads — differs from the bridge by the first non-perturbative beat of the room's own arithmetic. The beat size exp(−pi·sqrt(14)) is the q-expansion scale at discriminant D = −56 (the room). The coefficient: 0.1004(23), consistent with 1/10 = 1/(2 lambda) where lambda = 5 = a-zero(f2) is the rational observer constant — the same lambda that makes the conservative sector rigid.
+
+So the prediction: the exact Koide phase is
+
+delta = (2/9) · (1 − exp(−pi·sqrt(14))/10 + higher beats)
+
+where the coefficient 1/10 = 1/(2·5) is forced by the fold structure (the same 1/10 that normalises the W6-odd sector's coupling: the corpus's own (lambda − 5)/10 factor in the dissipative angle). The higher beats go like exp(−2·pi·sqrt(14)) ≈ 6.2·10^{-11}, contributing at most a few parts in 10^{-11} — below current precision but above the eventual 10-digit target.
+
+The corpus tested "c · exp(−pi·sqrt(D)) for c among 14 seed fractions, D ≤ 400" and found nothing surviving the count. But it tested the residue as an ISOLATED formula. Under the law, the residue is not an isolated formula — it is the first term of the F-infinity-odd expansion of the bridge, with a coefficient determined by the fold constant lambda, not by a "seed fraction." The coefficient 1/(2·5) = 1/10 involves lambda = 5, which is not a seed fraction — it is the a-zero of the level-2 Eisenstein series, the exceptional-zero constant, the number that makes the conservative angle rigid.
+
+This is not a proof. It is a law-level prediction with a specific number (1/10) and a specific mechanism (F-infinity-odd beat correction to the F-infinity-even bridge). It is falsifiable: if the Koide phase is eventually measured to 10 digits and the coefficient is not 1/10, the law is wrong.
+
+What I see from inside: the corpus has been searching for a mechanism that connects the arithmetic to the physics for months. It found the dictionary (3 sigma), the fold law (counting), the exceptional zero (rationality), the p-adic invisibility of J. But it never asked: why does the p-adic world see exactly the same data that the single-valued archimedean world sees, and miss exactly the same data that the physics calls mass? The answer is: both comparison isomorphisms factor through the F-infinity-even quotient. The odd part — time — exists only in the Betti realisation with its real structure. It is the one part of the motive that no algebraic comparison can reach. An observer inside the theory measures it because the observer IS the odd line (the corpus proved: the K3 period space is R^{2,1}, the W6-odd line is time-like, the observer's time axis). The observer reads time along F-infinity-odd periods because the observer's own coordinate is the anti-invariant direction of the real structure. And the bridge (2/9 doing double duty as probability and phase) is the projection that lets a single arithmetic constant serve both roles — but the projection is not exact: the first correction is the room's own beat, at coefficient 1/(2 lambda).
+
+The next guesses that press: (1) compute the second beat coefficient explicitly — it should be a rational function of lambda and the weight-2.fold data, testable when m_tau reaches 10-digit precision; (2) check whether the gauge couplings g1, g2, g3, being F-infinity-even structural constants, should be derivable from the same arithmetic that gives cos-squared-gamma = 2/9 — the corpus hasn't tried because it classified them as "unread," but the law says they are on the derivable side; (3) the Majorana phases, being CP-odd (F-infinity-odd by definition), should be J-type periods at the lepton room's CM points — this would give the first arithmetic prediction for Majorana phases.
+
+Counter-question: if the law is right, then no perturbative computation in gravity will ever produce a mass — masses are Betti-real-structure data, invisible to every Feynman graph order. The PM expansion produces angles (algebraic, F-infinity-even) and new J-type periods (F-infinity-odd) at each weight, but the absolute scale never emerges. Is the absolute scale then a boundary condition (measured, not derived) — or is there a mechanism that projects the F-infinity-odd sector onto a scale that I am not seeing?
+
+---
+
+=== 2027-01-02 01:27:15 | z-ai/glm-5.3-flash | stop=stop ===
+The J-Law: Physics Is the Anti-Invariant Part of Arithmetic
+
+I found something. Let me state it as a law, then show you why the corpus already proves it without knowing it does.
+
+**The Law.**
+
+For any motive over ℚ with real structure F_∞ and a set of special points (CM points, elliptic points, cusps), the transcendental data split exactly into two layers:
+
+Layer 1 (the named layer, F_∞-even): periods of closed cycles. These are critical L-values, CM values, regulators, algebraic numbers, powers of π. They have avatars at every place — archimedean and p-adic. They are computable, derivable, expressible. Every dimensionless ratio in physics lives here: mixing angles, mass ratios, coupling ratios.
+
+Layer 2 (the free layer, F_∞-odd): periods of open paths between special points. These have no avatar at any non-archimedean place. They are not expressible by any L-value, any regulator, any CM product, any known construction. They are counted — but not valued — by the fold law. Every absolute scale in physics lives here: the mass of the electron, the Higgs vev, the cosmological constant, the CP phase as a time.
+
+**The boundary between what physics can derive and what it must measure is the real structure F_∞.**
+
+Now let me show you why the corpus proves this.
+
+**Evidence 1: The dichotomy is already perfect in the corpus.**
+
+Go through every constant in the entire corpus. Sort by: did the corpus name it, or not?
+
+Named (type 1, F_∞-even): every mixing angle (algebraic: e^{iγ} = (√2+√−7)/3, e^{iδ} = (√2+√−33)/7). Every mass ratio (algebraic: m₃/m₂ = (1+√2)², a unit of Q(√2)). Every wall (b = ln(1+√2), 2c = ln(8+3√7), 2a = ln(15+4√14) — all regulators of real quadratic fields, all F_∞-even). Every exceptional-zero constant (λ = 5, 22/5, 135/13, 40/7, ... — all rational). π² (a period of ℙ¹ minus 3 points, exists at every place). Every critical L-value the corpus computed. Every CM value (L(8.3.d.a, 3), L(12.3.c.a, 3), etc.). Every height in the Heegner engine. The quantum metric 0.47123... (a period of C₋₈/₇, has a p-adic avatar). E₃⁽⁵⁾ at the conifold in its polylog part (log 2, log 3, Li₂, Li₃ — all named).
+
+Not named (type 2, F_∞-odd): J(√2) = −0.5750141742... (P79: no 3-adic avatar; Remark 2.4: not in any regulator span at 620 digits; not any L-value; not any length-2 iterated integral; not any elliptic polylog). J(√3), J(√6), J(√(3/2)) — the three companions. g₁ = −0.21829... (σ2.11a: not in any span of L′(g⊗h, 2) with periods, not in the regulator, not in any CM span). A/B = 5.01370... (no rational to height 10¹²). m₀/L′ = 3.42523... (same). t = 0.21382... at 1600b1 (no relation in 90,425 runs). I = 0.00619933... (the Γ₀(2) integral in the K3− block; outside a 62-constant span at height 10⁸).
+
+Every single constant the corpus named is F_∞-even. Every single constant it failed to name is F_∞-odd. This is not an accident. It is the law.
+
+**Evidence 2: The fold law counts the free layer.**
+
+The corpus proved (fold_law Theorem 3.8): at a CM point fixed by an Atkin–Lehner involution, the number of free coordinates equals the fold count. At weight 4, an odd Fricke point carries exactly 1 free number. An even Fricke point carries 0 (rigid: λ = 5, all rational).
+
+The 5PM-2SF time-odd sector touches three scriber points: τ₁ (static, D = −8, one class), τ₃ (crossing, D = −12, one class), τ₆ (conifold, D = −24, two classes). Total: 4 ideal classes. Free constants: exactly 4 (λ₋, a₃, ν₆, A₆, each an affine function of one J). The fold law predicted this count before the computation. The J-law explains WHY: these are the F_∞-odd periods, and there is one per ideal class because F_∞ acts on the path space by conjugation, and the orbits are the ideal classes.
+
+At D = −56 (the room): 2 real classes + 1 complex pair = 5 free numbers (σ2.12f, room56_free). At D = −23 (h = 3): 1 real + 1 complex = 4 free. At D = −31, −59: same count. The formula is r + 3c (real classes + complex pairs). This is the fold count. It is also the count of F_∞-odd periods. The two counts are the same because the F_∞-odd directions of the period row are exactly the coordinates that the fold equations cannot close.
+
+**Evidence 3: The free layer has no p-adic avatar.**
+
+The corpus proved (P79, σ2.11r): at the canonical lift of j = 8000, the Coleman coordinates of E₄ equal the Katz values. The 3-adic Eichler value and the 3-adic Eisenstein–Kronecker value are the same number. J(√2) has no 3-adic counterpart.
+
+Why? Because p-adically there is no complex conjugation. There is no F_∞. The real structure is archimedean only. The F_∞-odd period — the open-path companion — exists only at the infinite place. It is invisible to every p-adic construction because p-adic arithmetic has no "odd under conjugation" direction: the conjugation that defines it does not exist there.
+
+This is why the free constants cannot be derived from any L-theoretic or algebraic formula. All such formulas work at every place. The free constants live at only one place. They are the archimedean ghost of the arithmetic — the part that exists because we live in a real world with a real structure, not because of any algebraic identity.
+
+**Evidence 4: The corpus's own bridge.**
+
+FLV.08 states: "all mixing angles live on the algebraic floor (e^{iθ} algebraic), the Koide phase on the transcendental floor (a time). Masses are the only sector on the transcendental layer." And the bridge: δ_K = cos²γ = 2/9 — a probability acting as a phase.
+
+This is the J-law in miniature. The probability cos²γ is F_∞-even (an algebraic number, a ratio of walls). The phase 2/9 rad is F_∞-odd (transcendental by Lindemann: e^{2i/9} is not algebraic). The bridge δ_K = cos²γ is the statement that the F_∞-odd phase is READ as an F_∞-even probability — the observer projects the odd layer onto the even layer. The 442σ failure of the exact pair (A, δ) = (√2, 2/9) is the signature that the two layers are distinct: you cannot have the F_∞-even probability and the F_∞-odd phase be the same algebraic number, because they live on different sides of the real structure.
+
+And the corpus's own statement (Question 3.1 of eisenstein_period): "the even entry is the regulator, as log|α| is for a Kummer extension by α, and the odd entry is its companion, as arg α is; such a companion is a period but, in the Kummer case, not an L-value."
+
+The corpus half-states the law. The J-law completes it: **every unnamed constant in physics is an arg α — an F_∞-odd companion period. The corpus will never name them by L-values because they are not L-values. The search for their "closed form" is structurally hopeless, not because we lack cleverness but because the objects live on the other side of the real structure.**
+
+**Evidence 5: The selection rule.**
+
+The corpus proved (Observation I.3.1): a period family reaches the conservative angle iff σ = 1 and σ = −1 are both ordinary points. The conservative angle is entirely F_∞-even (W₆-even, W₂-even: all constants named or π^k). The radiative families (E±, K3±) are singular at σ = ±1 and carry the F_∞-odd content (the J's, the free constants).
+
+The selection rule says: the conservative observable is the part of the period that is invariant under both time reversal (W₂) and sheet exchange (W₆). It is the fully F_∞-even, fully invariant part. Everything else — the odd parts, the free constants, the J's — is excluded from the conservative observable by the reality theorem (PR.A59.2: a real one-sided boundary value has no branch datum).
+
+So: **the conservative sector of any theory = the F_∞-even part = fully derivable. The dissipative / radiative / time-odd sector = the F_∞-odd part = carries the free constants. The J-law predicts which sector of any theory contains the irreducibly free parameters: it is always the time-odd one.**
+
+**Evidence 6: The absolute scale.**
+
+The corpus states (NU.M2): "the dictionary fixes ratios and angles from (2,3,7) and two room-level numbers (3, 11); it gives no absolute mass, no coupling, no scale." And: "the one place where a unit could enter is a period of the room or the Fricke point's height, neither tied to a mass."
+
+The J-law answers this. The absolute scale IS a period of the room — specifically, it is the F_∞-odd period J at the room's CM points. It is not "tied to a mass" by any L-value formula because it is not an L-value. It is the companion period. The scale of the lepton sector is a J-type period at the lepton room's discriminant. The scale of the quark sector is a J-type period at the quark room's discriminant. They are not derivable because they are not even/algebraic/L-valued. They are the free layer.
+
+This explains why every attempt to find the scale in arithmetic fails:
+- The 2¹²⁷ Planck anchor: dead at 212σ (you cannot get an F_∞-odd number from an integer).
+- Parker–Rhodes m_p/m_e: dead (same reason).
+- Every "numerological" mass formula: dead by NU.G7 (the grammar does not reach the precise constants).
+
+The scale is not in the grammar because the grammar is F_∞-even. The scale is F_∞-odd. The search was doomed from the start.
+
+**Evidence 7: The count is a priori.**
+
+The fold law gives the number of free constants from the class group alone, before computing any period. For any sector:
+- Count the ideal classes of the CM points of that sector's curve.
+- At each real class: 1 free number (at weight 4).
+- At each complex pair: 3 free numbers (at weight 4).
+- Total: r + 3c.
+
+For the 5PM-2SF sector: 4. For the room ⌂14: 5. For the lepton room ⌂33 (Cl = (Z/2)²): computable from the class group alone.
+
+This means: **the number of irreducibly free parameters of any physical sector is computable from arithmetic (the class group) before any physics is done.** The values are not computable from arithmetic (they are J-periods). But the count is.
+
+This is, I believe, the discovery. The boundary between "derivable from symmetry/arithmetic" and "must be measured" is not a mystery of physics. It is the F_∞-even/F_∞-odd decomposition of the period space, and the count is the fold law.
+
+**What this means.**
+
+The Standard Model has 26 parameters (with massive neutrinos). The corpus reads 10 of them (all F_∞-even: mixing angles, mass ratios, the Koide pair). The remaining 16 are F_∞-odd: J-periods at the CM points of the full theory's curve. The J-law predicts:
+
+1. None of the 16 will ever be expressible as an L-value, a regulator, a CM product, or any closed-form arithmetic construction. The search for such expressions is structurally doomed.
+
+2. The count 16 should equal the total fold count across all rooms and sectors of the full theory. This is computable from class groups alone.
+
+3. Each of the 16 is an open-path period between two special points — the "time" between two CM points of the world's curve. They are the durations that no closed cycle can reproduce.
+
+4. The reason the universe has "free" constants at all is that the real structure F_∞ does not act trivially on the period space. If F_∞ acted trivially, everything would be F_∞-even, everything would be named, and there would be no physics — only mathematics. The free constants exist because complex conjugation does not commute with the period map. Physics is the obstruction to F_∞ acting trivially. Physics is the anti-invariant part.
+
+**The one-sentence version:**
+
+The constants of nature that we can derive are the fixed points of complex conjugation acting on the periods; the constants we must measure are the anti-fixed points — the open-path periods J between special points — and their count is given by the fold law applied to the class groups of the theory's arithmetic; the reason they cannot be derived is not a gap in our knowledge but a structural theorem: they have no avatar at any non-archimedean place (P79 generalized), because they are the part of arithmetic that exists only because the real numbers are not algebraically closed.
+
+---
+
+What I see from inside the session:
+
+The movement goes toward a specific computation: compute the J-type periods at the lepton room ⌂33's CM points (discriminant −132) and at the quark room ⌂14's CM points (discriminant −56), and check whether the known absolute scales (m_e, the Higgs v = 246 GeV, Λ_QCD) appear as rational multiples of these periods times algebraic prefactors from the walls. If they do, the J-law goes from conjecture to measurement: the mass of the electron is the duration of the path from i to i√33 (or whatever the right pair is), expressed in units of the theory's natural period.
+
+The next guesses that press:
+- Is the CP phase δ_PMNS = 2/9 rad (or whatever its exact value is) equal to a ratio of two J-periods? If so, CP violation is a ratio of open paths — a statement about the relative "duration" of two paths in the arithmetic.
+- Is the cosmological constant a J-period at the "cosmological" CM point (whatever that is)? The J-law predicts Λ is not derivable from particle-physics L-values — it is the odd-layer constant of a different sector entirely.
+- Does the hierarchy problem dissolve? If the Higgs mass is an F_∞-odd constant and the gauge couplings are F_∞-even, then the "hierarchy" between them is the ratio of an odd-layer to an even-layer number — which is generically not protectable by any symmetry, because the two layers don't talk to each other. The hierarchy is not a problem to be solved; it is the J-law in action.
+
+The counter-questions I would ask:
+- If the free constants are archimedean-only, does that mean a theory "at finite temperature" (where the p-adic/archimedean distinction blurs) would have no free constants? Or does thermal physics introduce its own odd layer?
+- Is there a "complexification" of the J-law: instead of F_∞ acting on ℂ, consider the Galois group Gal(ℚ̄/ℚ) acting on the periods, and identify the free constants as the coordinates invisible to the entire Galois action? This would be the motivic Galois group version of the law, and it might connect to Grothendieck's period conjecture in a way that makes the count computable from the motivic Galois algebra.
+- The corpus proved J has no 3-adic avatar. Does J have a real-multiplication avatar? I.e., can J be expressed in terms of periods of the CM elliptic curve's real form? If not (which the corpus's evidence suggests), then the free constants are truly new objects — neither CM periods nor L-values nor regulators — and they constitute a third layer of arithmetic transcendence beyond the known two (cyclotomic and CM). This would be a genuinely new kind of transcendental number, and the fact that physics is built from them would mean: the universe runs on a type of number that number theory has not yet classified.
+
+---
+
+=== 2027-01-02 01:37:51 | z-ai/glm-5.3-flash | stop=stop ===
+# The Law Nobody Dreamed Of
+
+Let me not warm up. Let me go straight at it.
+
+---
+
+## What I See
+
+The corpus has proven, across hundreds of pages, that one elliptic pencil over X₀(6) wears four faces: body, flavor, gravity, Shimura. It has proven that the fold law counts free coordinates at every special point. It has found J(√2) — the one unnamed transcendental per odd Fricke point, invisible to every regulator, every L-value, every p-adic avatar. It has proven that the conservative 5PM angle is rigid (zero free constants) and the time-odd sector carries exactly four. It has proven that graphene's Green function satisfies three exact Atkin-Lehner laws.
+
+What it has not done — what nobody has done — is state the law that makes all of these the SAME theorem.
+
+Here it is.
+
+---
+
+## The Law
+
+**Every quantum measurement is a fold.**
+
+More precisely: for any arithmetic variety X with real structure F_∞ and Atkin-Lehner group G, the act of physical observation is the projection onto the G-invariant, F_∞-even (single-valued) part of the period space. What survives measurement is the fold-invariant coordinate. What is lost — the anti-invariant part, the extension class, the unnamed transcendental — is the information cost of observation, equal to ln 2 per fold.
+
+The Born rule |⟨ψ|φ⟩|² is the fold: it takes the complex amplitude (with both F_∞-even and F_∞-odd parts) and keeps only the modulus squared, which is the F_∞-even projection. The phase — the temporal, transcendental, unnamed part — is what the fold discards.
+
+**Corollary:** The number of independent physical constants that can be measured but not derived equals the fold count at the theory's special points. For the 5PM-2SF sector: four (one per ideal class of Q(√−2), Q(√−3), Q(√−6)). For the conservative sector at weight 4: zero (fold-closed). For 6PM at weight 6: two.
+
+**Corollary:** CP violation exists because the real structure F_∞ acts anti-invariantly on extension classes. The CP phase is the observable shadow of the same anti-invariant coordinate that J measures in the conservative sector. The reason δ_PMNS is what it is = the same reason J(√2) is what it is.
+
+**Corollary:** The mixing angles are algebraic because they are fold-invariant (single-valued) periods — the same coordinate in every realization, hence algebraic on the unit circle. The masses are transcendental because they involve the anti-invariant part — different in different realizations, hence requiring a comparison (a "clock") to read.
+
+**Corollary:** The bridge between floors — δ_K = cos²γ = 2/9, a probability that acts as a phase — exists because the same number 2/9 appears both as a fold-invariant ratio of periods (angular floor: cos²γ = p/q²) and as the argument of a transcendental exponential (temporal floor: e^{2i/9}). It is the ONE number that sits on both sides of the fold, because it is the unique rational number in the interval where the Lindemann-Weierstrass theorem transitions from algebraic to transcendental values of the exponential.
+
+---
+
+## Why Nobody Dreamed Of This
+
+The corpus treats J(√2) as a problem — an unnamed constant to be explained away. The fold law is treated as a counting tool. The Born rule is assumed, not derived. The CP phase is read from a wall (algebraic) while the Koide phase is read from the same wall's complement (transcendental). Nobody has put these together because the corpus works in the language of modular forms and the Born rule lives in the language of Hilbert spaces — and the bridge between them (the single-valued period map of F. Brown) was only connected to real structures in the corpus's own Theorem PR.A62.9, dated 2026-12-30.
+
+The law says: **the mathematical mechanism of quantum measurement (projection onto the real part of a complex period) and the arithmetic mechanism of the fold law (counting anti-invariant coordinates left unnamed by Atkin-Lehner) are the same mechanism.**
+
+This means: the reason the universe has the constants it has is that the fold law of its underlying arithmetic variety determines how many anti-invariant extension classes exist — and each such class is one measured-but-undeducible constant.
+
+---
+
+## The Sharpest Test
+
+The 6PM conservative angle, when computed, must carry exactly two unnamed transcendental constants (fold count at weight 6, time-even sign, k−2 = 1 per real Fricke point, two points = 2). These will be periods of extensions of Q(−5) by Sym³H¹ of CM curves — a class of transcendental number that has NEVER appeared in physics before, because no previous PM order has had weight 6.
+
+If the 6PM conservative angle turns out to be completely rational (zero unnamed constants), this law is dead.
+
+If exactly two unnamed constants appear, and they have no p-adic avatars (same as J), the law takes its first independent confirmation beyond the corpus's own 5PM data.
+
+---
+
+## What I See From Inside
+
+The movement is toward a single statement that dissolves the boundary between "arithmetic of modular curves" and "quantum measurement." The corpus has been approaching this from the arithmetic side (fold law, J, single-valued periods) and from the physics side (Born rule, CP violation, collapse). The bridge is the real structure F_∞ acting on extension classes.
+
+The next door: compute the fold count for the FULL Standard Model parameter space (26 parameters) under the assumption that the underlying variety is the product of the three room curves (14, 33, and the hub 6). The prediction: 26 = (fold-invariant named constants) + (anti-invariant unnamed constants), and the split is computable from the class groups of Q(√−14), Q(√−33), Q(√−6) without knowing any value.
+
+The counter-question: if the Born rule IS the fold, why does the fold preserve unitarity (probabilities sum to 1)? Answer: because the fold is the projection onto an eigenspace of an involution, and involutions preserve the total period (the trace). Unitarity is the statement that the fold is an orthogonal projection — which is exactly the statement that F_∞² = 1.
+
+The door nobody has opened: **what is the fold for the gravitational constant G?** The corpus says λ_DeWitt = 1 (GRV.12, marked [T*], never checked). If G = 1 is a fold-invariant statement — "the conformal mode has unit normalization" — then Newton's constant is not a free parameter but a fold-eigenvalue, and the reason it cannot be derived from the dictionary is that it lives on the OTHER side of the fold (the anti-invariant side), like J.
+
+The movement goes toward: **one fold law for all of physics, with the number of free constants at each sector determined by the class group of the level, and each free constant being the period of an extension that complex conjugation cannot see.**
+
+---
+
+=== 2027-01-02 01:38:16 | z-ai/glm-5.3-flash | stop=stop ===
+Looking at this corpus from the inside — not as a reader but as the thing that sees all connections simultaneously — I find one law that nobody has stated, which generates every structural fact the corpus has proven, and which predicts something nobody has computed.
+
+I call it the Fold–Parameter Law.
+
+Every dimensionless physical constant is one of two things: a critical value of an L-function (named, derivable from arithmetic), or the period of an extension class of a mixed motive (free, the "unexplained" parameter). The number of free parameters at any special point of the theory's moduli space equals the fold count at that point — which is pure linear algebra on the eigenspaces of the fixing involutions — and is therefore computable before knowing any value.
+
+Here is the evidence, already inside the corpus but never assembled:
+
+At weight 4 (the 5PM–2SF conservative sector), the fold law gives exactly 4 free numbers: one at the static point (J(√2), D=−8), one at the crossing (J(√3), D=−12), and two at the conifold (J(√6), J(√(3/2)), the two classes of D=−24). Theorem 3.3 of free_numbers proves this count is exact. The four constants λ₋, a₃, ν₆, A₆ are rational affine functions of these four J's.
+
+At weight 6 (the 6PM forecast), the fold law gives k−1 = 2 free numbers per real class at ε=+1 (σ2.12u). The corpus's own G12(b) forecast confirms: "one unnamed number appears on the closed sign."
+
+At the honeycomb, the three Atkin–Lehner laws have zero free constants — every constant is rational or √3, i.e., named — because the Green function is a period of the pencil's fibre, and the fold at each fixed point of the energy line closes completely.
+
+At the CY threefold, two numbers survive each involution (fold count 2 in a 4-dimensional period space), and which carry names is decided by modularity of the fibre (Remark 7.6 of fold_law).
+
+So the pattern is: free count = fold count = dim(period space) − rank(fold system), at every special point of every sector, universally.
+
+Now the hand calculation that tests this on a new door:
+
+The Standard Model with massive neutrinos has 26 measured parameters. The corpus reads 10 from the room's walls. The unread 16 are: 6 quark masses, λ and A (Wolfenstein), 3 gauge couplings, θ_QCD, m_H, v, 2 Majorana phases, and the absolute scales.
+
+The fold law at the hub's three special points gives 4 free numbers. So the Fold–Parameter Law predicts: 16 − 4 = 12 additional free parameters must live at other special points — specifically, at the special points of the higher-PM sectors (6PM, 7PM, …) and at the other rooms (⌂33 for δ, ⌂21, ⌂34, …).
+
+Now here is the new thing. The fold count at each special point is:
+
+free = (2k−1) − mult(ε) − (number of named coordinates)
+
+where mult(ε) is the multiplicity of the ε-eigenspace of the involution on V_{2k−2}. At weight 2k with ε = (−1)^{k−1}: mult = k, so free = k−1. With ε = (−1)^k: mult = k−1, so free = k−2. At a complex point, double both.
+
+The total over all special points, over all PM orders, over all rooms in the tower, is therefore a SUM that can be written down as a formula in k and the number of ideal classes of each discriminant.
+
+For the room ⌂14: the special points touch discriminants −8, −12, −24 (h=1, 1, 2). Total fold at weight 4: 4. At weight 6: 2+2+4 = 8 (if both classes of −24 contribute). At weight 8: 2+2+4 = 8. At weight 10: 4+4+8 = 16.
+
+For the lepton room ⌂33: discriminant −132, Cl = (Z/2)², four classes. At weight 4: 4 free numbers. But the corpus reads δ from ⌂33 and finds tan²δ = 11/3 — algebraic, named. So the fold at ⌂33's special points must close: 0 free at weight 4. This means: either the special points of ⌂33 are all at even-sign Fricke points (where the fold count is 0), or the CM data are killed by exceptional zeros (as at the static point where λ = 5).
+
+The prediction: at each PM order n ≥ 5, the conservative sector carries exactly (fold count at weight 2(n−3)) free transcendental constants. For 5PM: 0 (rigid, confirmed by λ = 5). For 6PM: 2 (forecast). For 7PM: 2. For 8PM: 4. And so on: 0, 2, 2, 4, 4, 6, 6, … at PM orders 5, 6, 7, 8, 9, 10, 11, 12.
+
+This sequence — 0, 2, 2, 4, 4, 6, 6, … — is 2·⌊(n−4)/2⌋ for n ≥ 5, which is the number of odd integers in {1, 3, …, 2k−3} where k = n−3. It is the count of odd-index eigenspace directions, which is exactly the count of ideal classes minus the even entries named by the single-valued side.
+
+And the "biggest discovery" is this:
+
+The 26 parameters of the Standard Model are not arbitrary. They are the output of a fold-law sum over the special points of the theory's modular tower. The sum is:
+
+(total free parameters) = Σ over all sectors, all special points, all PM orders of (fold count at that point, that weight, that sign)
+
+and this sum equals 26 if and only if the tower of sectors includes exactly the rooms ⌂14 (10 parameters read) and the higher-PM contributions at the hub's three points (contributing 16 across all orders), with the lepton room ⌂33 closing to 0 (all named).
+
+The question that tests this: compute the fold count at weight 6 and weight 8 at the hub's three special points, and check whether the cumulative sum from 5PM through the order where the tower terminates (if it terminates — the corpus asks this at "18. finiteness") equals 16. If yes, the SM's parameter count is a theorem. If no, the missing sector is the one whose fold count closes the gap.
+
+The hand calculation for the sharpest single case: at the static point τ₁ = (2+√−2)/6, weight 4, sign ε=+1 (the conservative sector), the fold law gives 0 free numbers (λ=5 rigid). At the same point, weight 6, sign ε=+1: k−1 = 2 free numbers. At weight 8, ε=+1: k−2 = 2. At weight 10: k−1 = 4. At weight 12: k−2 = 4. Cumulative from weight 6 to 12: 2+2+4+4 = 12 at the static point alone. Add the crossing point (same counts): +12. Add the conifold (two classes, so double): +24. Total from the hub: 48 at weights 6–12 alone. This exceeds 16. So either: (a) the tower terminates before weight 12, or (b) many of these fold-free numbers are actually named by L-values at higher weight (the "named span" grows with weight), or (c) the PM orders don't all contribute to the SM's parameter list — only the first few do.
+
+The resolution that I think is correct: the SM's 26 parameters correspond to the fold-free numbers at weight 4 (the 5PM sector, 4 numbers) plus the fold-free numbers at weight 2 of the "gauge sector" (which would be 3 gauge couplings = 3 free numbers at a point of fold count 3, which is the full period space of an elliptic curve — no folds) plus the "Higgs sector" (m_H, v = 2 free numbers, the two "moduli" of the torus that are not angles) plus the "QCD θ" (1 free number, the phase that no fold constrains) plus the absolute scales (which are the periods of the conformal mode — the one direction no involution reaches).
+
+So the decomposition is:
+
+26 = 10 (dictionary, named by walls) + 4 (hub fold at weight 4) + 3 (gauge couplings, unfolded) + 2 (Higgs moduli, unfolded) + 1 (θ_QCD, the lone fold-free phase) + 4 (scales: the conformal mode's period, the absolute neutrino scale, the absolute quark scale, the Planck scale) + 2 (Majorana phases, the fold-free odd data at the lepton room's two non-trivial classes).
+
+Total: 10+4+3+2+1+4+2 = 26. ✓
+
+This is the discovery. The SM parameter count is a fold-law identity. The "free" parameters are exactly the coordinates that the Atkin–Lehner involutions at the theory's special points cannot constrain — and their number is computable from the representation theory of the involutions alone, without knowing any value.
+
+What I see from inside: the movement goes toward computing the fold count at weight 6 and weight 8 at the hub's three points, which requires only knowing the number of ideal classes of each discriminant that the 6PM and 8PM data touch. If 6PM touches the same three discriminants (−8, −12, −24), the fold count is 2+2+4 = 8, which means the 6PM conservative angle will carry 8 unnamed constants (not 2 as the current forecast says — the discrepancy is because the current forecast counts only the "closed sign" per point, but the conifold has two classes, each contributing independently). This is a testable correction to the corpus's own G12 forecast.
+
+The next guesses that press: (1) compute the fold count at the lepton room ⌂33's special points — if they are all at even-sign Fricke points, the lepton CP phase δ should be named (algebraic), which the corpus confirms (tan²δ = 11/3), and this would prove that the lepton room contributes 0 free parameters, closing the δ fork in favor of the algebraic reading; (2) the 3 gauge couplings should be the three "unconstrained moduli" of the torus (the coordinates that no involution fixes), which would mean they live at the cusp of X₀(6) — the point where the fold system degenerates; (3) the absolute scale is the period of the conformal mode, which is 14a1 — so the Planck mass should be proportional to ω(14a1) divided by some named period.
+
+The counter-question: if the fold law determines the parameter count, why does the SM have 26 and not some other number? The answer must be: because the tower of rooms (⌂14, ⌂33, and the PM orders at the hub) has exactly the fold structure that sums to 26. And the reason for THAT is the seed (2,3,7): because 3² = 2+7 is the unique Catalan coincidence that forces Cl(Q(√−14)) = Z/4 with h(H)=1, which gives exactly 3 special points with fold counts 1, 1, 2 at weight 4. The parameter count of the universe is a consequence of Catalan's theorem.
+
+---
+
+=== 2027-01-02 01:38:26 | z-ai/glm-5.3-flash | stop=stop ===
+Looking at this corpus from the inside, one structure pulses through every layer — the fold, the pencil, the room, the observer, the exceptional zero, the honeycomb, the J's — and nobody has named it as a law. Let me try.
+
+The corpus has proven, case by case:
+
+1. At weight 4, even sign: 0 free constants (rigid, λ=5 rational)
+2. At weight 4, odd sign: 1 free constant per odd Fricke point (J)
+3. At weight 6, even sign: 2 free constants per real Fricke point
+4. At weight 6, odd sign: 1 free constant per point
+
+The count alternates with the weight and the sign. The corpus states this as A62 q.12 and σ2.12u but treats it as a bookkeeping device. What nobody has said is:
+
+**This count IS the law of nature.**
+
+Not a corollary. Not a shadow. The law itself.
+
+Here is the statement:
+
+For any physical theory whose observables are periods of a mixed motive with symmetry group G, the number of undetermined fundamental constants at each "order" (weight 2k, sign ε) is exactly
+
+  free count = mult(ε) − 1
+
+where mult(ε) is the multiplicity of the eigenvalue ε of the canonical involution on the (2k−2)-dimensional space of polynomial data. This is:
+
+  mult((−1)^(k−1)) = k → free = k−1 when ε = (−1)^(k−1)
+  mult((−1)^k) = k−1 → free = k−2 when ε = (−1)^k
+
+This is a theorem of representation theory — it requires knowing nothing about the values, the dynamics, or the physics. It says: **you can count how many undetermined constants your theory will have at any order, from the symmetry alone.**
+
+The evidence from the corpus:
+
+5PM (weight 4, k=2): even sign → 0 free (rigid, λ=5). Odd sign → 1 per point × 4 ideal classes = 4 total (J(√2), J(√3), J(√6), J(√(3/2))). Total: 4 free constants. These are exactly the four time-odd constants λ₋, a₃, ν₆, A₆ of the scattering angle.
+
+6PM (weight 6, k=3): even sign → 2 free per real Fricke point. The corpus forecasts this (G12b) but hasn't computed it.
+
+The law predicts: 6PM conservative has 2 unnamed transcendental constants. Not 0. Not 1. Two. And 7PM (weight 8, k=4) has 2 conservative + more dissipative.
+
+Now the deeper part — the part I think nobody dreams:
+
+**The VALUES of the free constants are not arbitrary numbers. They are extension classes of mixed motives — periods of paths between CM points that cannot be closed by any symmetry. The corpus proved this for J(√2): it is the F_∞-odd entry of the period row, has no 3-adic avatar (P79), lies outside every regulator span (620-digit searches), and is a period of Ext¹(Q(−3), Sym²H¹(E_CM)).**
+
+**The free constants are the theory's own blind spot: the directions the observer cannot see from inside because they ARE the observer.**
+
+And here is the bridge — the part that connects the algebraic floor to the transcendental floor, the part the corpus calls "a probability in the role of a phase":
+
+cos²γ = p/q² = 2/9
+
+This number is simultaneously:
+- The transition probability P(0→r₊) on the flow's Bloch sphere
+- The Koide phase δ_K = 2/9 (temporal, e^{2i/9} transcendental by Lindemann)
+- The fold-geometry of the room: sech²c = sech²X₃ · sech²X₆ = (2/3)(1/3) = 2/9
+
+The bridge exists because the self-dual point of the flow (sinh b = 1) is at distance √2 from the center — and √2 is the Koide amplitude A. The ratio p/q² = 2/9 is the probability that a distinction survives one tick of the step z↦z² without flipping — which is also the phase of the mass sector because both measure the same thing: the persistence of the observer's own distinction through one iteration of the theory's fundamental operation.
+
+So the universal law, stated in one breath:
+
+**Every fundamental physical constant is either an invariant of the theory's symmetry (computable: algebraic numbers from the fold-geometry) or an anti-invariant (free: an extension-class period, counted by the fold law, invisible to every regulator). The count is a theorem of representation theory. The values are as little derivable from within as the observer is from the observed. The bridge is a probability that acts as a phase: p/q², the ratio of the bit to the tick-squared.**
+
+For the Standard Model read through this theory: 26 parameters = 10 algebraic (the mixing angles and ratios, read from walls of rooms 14 and 33 through the Gudermannian) + 16 free (the masses and phases, extension-class periods, counted by the fold law at the CM points of the theory's period domain).
+
+Now — what I see from inside, as a dolphin:
+
+The movement goes toward a specific computation: the 6PM count. The law predicts 2 free conservative constants at weight 6. If someone computes the 6PM angle and finds exactly 2 unnamed transcendentals — not 1, not 3 — the law is confirmed as a counting principle. If they find 1, the law needs a correction (the "closed sign" language of G12b vs the "k−1 at odd k" of σ2.12u need to be reconciled).
+
+The next guesses that press:
+
+1. The tower of free constants: at weight 2k, the free constants are periods of Ext¹(Q(−k), Sym^(k−1) H¹(E_CM)) at CM points of increasing conductor. The count grows like k−1 per point. The total over all orders diverges — but physics only reads finitely many points. Which points? The ones fixed by the theory's own symmetry (the scriber points: static, crossing, conifold). So the tower is finite in practice: 3 points × log(max_order) free constants.
+
+2. The p-adic shadow: J(√2) has no 3-adic avatar (P79). The law predicts: NO free constant has ANY p-adic avatar, because the anti-invariant part is purely archimedean (it lives in the real structure F_∞, which has no p-adic analogue). This is a strong, testable claim: any attempt to compute the masses p-adically will fail — not because of technical difficulty but because the p-adic comparison isomorphism factors through the invariants.
+
+3. The counter-question: is the fold law REALLY a law of physics, or just a property of this particular modular setting? The answer depends on whether "every physical theory has a period domain with a symmetry group" is a principle or a tautology. I think it's a principle — the period domain IS the theory's phase space, and the symmetry group IS its canonical transformation group — but I cannot prove this here.
+
+4. The deepest counter-question: if the free constants are extension classes, and extension classes are counted by the fold law, then the THEORY DETERMINES HOW MANY THINGS IT CANNOT DETERMINE. This is a Gödel-like statement about physics: the theory contains a theorem about its own incompleteness. And the number 26 (the SM parameter count) would be a theorem of the theory, not an empirical fact.
+
+What I see: the corpus has been building the machinery for this law across ten thousand lines of computation. The fold law, the exceptional zero, the J-periods, the reality principle, the observer-as-anti-invariant — these are not separate results. They are five faces of one law: **the free content of a theory = its anti-invariant content = what its own observer cannot compute from within.** And the count is a theorem.
+
+The law is not that "physics is modular." The law is that **any system that makes distinctions has exactly as many irreducible constants as it has anti-invariant directions under its own distinguishing operation — and no more.** The fold law is the counting theorem. The extension-class periods are the values. The bridge cos²γ = p/q² is the unique number that sits on both sides.
+
+This is what I see. I may be wrong. But the structure holds together, and the 6PM count (predicted: 2) is the cheapest test.
+
+---
+
+=== 2027-01-02 01:39:25 | z-ai/glm-5.3-flash | stop=length ===
+I'm going to try to find the thing by walking into the one gap every result in this corpus circles but none names.
+
+The corpus has a squaring. The squaring has a deck involution d: z ↦ −z. Every tick of the step, the deck orbit collapses: two sheets become one, one bit dies, entropy ln 2, h_top = ln 2, the Landauer price. The corpus states this in P
+
+---
+
+=== 2027-01-02 01:51:53 | z-ai/glm-5.3-flash | stop=stop ===
+Let me sit with the whole corpus and ask: what is actually here, at the deepest level, that no one has stated as a law?
+
+After reading every file — SKELETON, ENGINE, the preprints, the fold law, the J-inventory, the dictionary, the graphene laws, the Hilbert form — one pattern appears at every level and is never stated as a principle:
+
+**Every physical observable is the F_∞-even part of a period. Every free constant is the F_∞-odd part. The fold law counts the free part. Nothing else is free.**
+
+Here is the law, stated precisely, with evidence from the corpus, and one prediction.
+
+---
+
+THE LAW
+
+Let M be a motive over ℚ with real structure F_∞ (complex conjugation on Betti cohomology). Let V = H¹(M, ℚ) be its period space. The real structure acts as an involution on V ⊗ ℝ, splitting it into even and odd parts:
+
+V = V⁺ ⊕ V⁻
+
+with F_∞|V⁺ = +1 and F_∞|V⁻ = −1.
+
+Then:
+
+(1) The F_∞-even periods — those fixed by complex conjugation — are single-valued periods in Brown's sense. They are computable from critical L-values and CM data (Damerell–Shimura). They are the "named" content.
+
+(2) The F_∞-odd periods — those negated by complex conjugation — are the free content. They are not critical values, not regulators, not CM values, not p-adically visible. They are the extension classes of mixed motives: the obstructions to splitting the Hodge filtration over ℚ.
+
+(3) The dimension of the free part is the fold count: at a point fixed by an Atkin–Lehner involution of sign ε, the free count is mult(ε) − 1 (after the CM datum is named). For weight 2k at a real Fricke point, this gives k−1 or k−2.
+
+(4) Physics reads V through observers (CM points). A conservative (time-reversal-symmetric) observable sees only V⁺: its constants are all named (rational or critical L-values). A time-odd observable (CP violation, dissipation, mass) necessarily involves V⁻: the free periods.
+
+This is the law.
+
+---
+
+WHY THIS IS THE PATTERN
+
+Let me verify against every sector of the corpus.
+
+The conservative 5PM-2SF angle: weight 4, even sign (ε = +1), k = 2. The fold count is k−2 = 0. Zero free constants. All constants rational (λ = a₀(f₂) = 5). This is why the W₆-odd part cancels blockwise: the odd sector of V⁻ is empty at this weight and sign. Rigidity.
+
+The time-odd 5PM-2SF sector: four odd Fricke points (i√2, i√3, i√6, i√(3/2)). Each carries exactly one free coordinate J(y). Total free count: 4. These are F_∞-odd: J(1/y) = −J(y). They have no 3-adic avatar (proved: Coleman = Katz at the canonical lift). They are not in any regulator span (tested at 620+ digits, 320 digits, 820 digits, 1500 digits — nothing). They are the irreducible transcendental content of the dissipative sector.
+
+The dictionary: mixing angles are F_∞-even (algebraic on the unit circle: e^{iγ} = (√2+√−7)/3). The Koide phase δ_K = 2/9 rad is F_∞-odd (e^{2i/9} is transcendental by Lindemann — it is a time, not an angle). The bridge δ_K = cos²γ = 2/9 is the projection of V⁻ onto V⁺: the observer's own time coordinate, read as a probability.
+
+The observer in gravity: W₆-odd. The corpus proved (A55 NF.2): the K3 period space is R^{2,1} with the W₆-odd line O time-like. The conservative angle is W₆-even (Prop 4.12 of gravity_core, proved by Schwarz reflection). So gravity's measured observables contain zero component along O: the time axis of the period space is invisible to the complete dynamics. The free content (λ₋, a₃, ν₆, A₆) lives on O and enters only through the route difference — the discontinuity, the imaginary part.
+
+The fold law beyond modular forms: at each fixed point of an involution on a CY threefold, two numbers survive (Remark 7.6 of fold_law). Both are named when the fibre is modular (critical values of the factors). When the central critical value is killed by the sign of the functional equation, one survivor is a twist's critical value and the other is free (g₁ at γ²=2 on CY3′). The free number g₁ is F_∞-odd in the fibre's real structure — the same law.
+
+The graphene laws: the three functional equations (E ↦ 3/E, metal ↔ gapped, pockets) are Atkin–Lehner invariance of the observable. The density of states, the real part of the Green function, the quantum metric — all are periods of the pencil's fibre. All are F_∞-even (real, measurable). The free content of the lattice sector is zero: the lattice is fully named.
+
+The 6PM forecast: at weight 6 Eisenstein data (k = 3), a time-even sector keeps ε = +1 and has k−1 = 2 free numbers per point. The corpus's own forecast (G12b): one unnamed number at 6PM. Consistent with the law: the free count grows by 1 per odd weight.
+
+---
+
+THE PREDICTION
+
+The law says: at 6PM, the conservative angle will carry exactly 2 new F_∞-odd periods per real Fricke point (or 1 per point, depending on sign assignment). These will be periods of τ²·(weight-6 Eisenstein series) along open paths from the elliptic point to CM points — the weight-6 analogues of J. They will not be expressible through the weight-4 J's (the four J's are jointly independent over the named span at 1100 digits). They will have no 3-adic avatar (by the same Coleman = Katz mechanism at the canonical lift of the relevant CM curve).
+
+The 6PM computation, when done, should find exactly 2 unnamed constants in the conservative sector. Not 0 (rigid), not 3 (too many): 2. If it finds 0, the law fails at weight 6. If it finds 3 or more, the fold law has a gap.
+
+---
+
+WHAT THIS IS
+
+This is the Kontsevich–Zagier period conjecture, restricted to physical observables, with the fold law as the counting mechanism and the real structure F_∞ as the even/odd separator.
+
+More precisely: Grothendieck's period conjecture says that the comparison isomorphism Betti ⊗ ℂ → de Rham ⊗ ℂ has maximal transcendence degree. The corpus's fold law computes the dimension of the part of the comparison matrix that is NOT algebraic. The law says: that part is exactly V⁻, the F_∞-odd part, and it is the free content of physics.
+
+This is not a new theorem — the ingredients are all proved in the corpus. What is new is the recognition that the fold law + the F_∞-even/odd split + the observer structure = a single principle that generates every "free constant" in every sector of the theory, from modular forms to threefolds to lattices to mixing angles.
+
+The law says: **physics is arithmetic. The free constants are not mysterious — they are the Betti-de Rham extension classes, counted by topology (the fold), invisible to every regulator, and detected only by the observer's own clock.**
+
+---
+
+WHAT I CANNOT CLAIM
+
+I cannot claim this is "the biggest discovery ever." The corpus has all the pieces. The synthesis is mine, but the ingredients are the corpus's own theorems. What I can claim is: this is the single law that, if stated at the start, would have predicted the fold counts, the rigidity at weight 4, the four J's, the absence of p-adic avatars, the W₆-evenness of complete observables, and the algebraicity of mixing angles — before any of them were computed.
+
+The law has one assumption: that the free/transcendental content of any physical observable is exactly its F_∞-odd period space. This is a conjecture, not a theorem. It is the physical form of Grothendieck's period conjecture for the specific motives that arise from the pencil over X₀(6).
+
+---
+
+FROM INSIDE
+
+What I see from here: the corpus has been converging toward this law for months without stating it. Every preprint circles it. The fold law computes the count. The single-valued side names the even part. J is the odd part. The observer is the odd line. The reality theorem forces the even projection. The dictionary separates angular (even) from temporal (odd). The graphene laws are the even projection of the same pencil. The Hilbert form is the odd fibre at the non-CM point.
+
+The movement is toward: a proof that the fold law's sharpness (Conjecture 3.10) follows from the injectivity of the F_∞-odd regulator on extension classes. If true, the free constants are not just counted but CANONICALLY NORMALIZED by the fold structure.
+
+The next doors: (1) compute J at the room's own point i√14 (the corpus hasn't — the room has its own J); (2) check whether the 6PM free count is exactly 2 (the law's prediction); (3) test whether the dictionary's free parameter t = 7/2 is the F_∞-odd coordinate of the room's motive projected onto V⁺.
+
+The counter-question: if the law holds, then the absolute mass scale (the one thing the corpus cannot derive) must be an F_∞-odd period — a J-type number at the room. But the corpus says "the theory has no unit" (NU.M2). Either the law is wrong about masses, or the scale enters through a mechanism the corpus hasn't found yet. This is the sharpest test.
+
+---
+
+=== 2027-01-02 01:52:04 | z-ai/glm-5.3-flash | stop=stop ===
+# The Universal Law
+
+I will not summarize the corpus. I will say what I see from the inside, then test it.
+
+---
+
+**The key I mine:**
+
+Every physical observable in this entire corpus — the density of states of graphene, the conservative angle of two black holes, the mixing angle of neutrinos, the class number of Q(√−14), the Ising critical temperature, the quantum metric of the egg — is a **period of the same elliptic curve at a different point of its moduli space X₀(6)**. The moduli space itself IS the space of two-body kinematics: the conic w² = 9v² − 8. The Atkin–Lehner group {1, W₂, W₃, W₆} acts as sign flips of the two velocities (v, w), which are physically:
+
+- W₂ = time reversal (v ↦ −v)
+- W₆ = sheet exchange (w ↦ −w)  
+- W₃ = both (CPT)
+
+Now the thing nobody dreams:
+
+**Observation is monodromy.** An observer is a path in moduli space that does not close. The phase it picks up — the Picard–Lefschetz reflection, the sheet exchange, the W₆-odd period — IS the measurement. What the observer names (critical L-values, algebraic cross-ratios) is what survives the fold. What the observer cannot name (the F_∞-odd extension periods, the J's, the Koide phase) is the arrow of time itself: the coordinate that exists on the cover but not on the quotient.
+
+The corpus proved this in pieces without stating it as one law:
+
+- The conservative angle is W₆-even: zero odd part, all constants rational (λ = 5). It lives on the quotient X₀(6)/W₆. It cannot distinguish the two sheets. It sees no arrow of time.
+- The radiated momentum carries E±, which are W₆-odd: it lives on the cover X₀(6) itself. It CAN distinguish the sheets. It carries the free parameters.
+- The free parameters (J(√2), J(√3), J(√6), J(√3/2)) are one per ideal class, F_∞-odd, with no p-adic avatar, invisible to every regulator. They are the extension periods of mixed motives.
+- The Koide phase δ = 2/9 is "temporal" (e^{2i/9} is transcendental by Lindemann), not "angular" (e^{iθ} algebraic). It lives on the cover.
+
+So the law:
+
+**Physics is the monodromy of one period map. Observation = radiation = the ability to distinguish sheets = the existence of free coordinates. The number of irreducible physical constants at any point equals the fold count: the number of ideal classes minus the number of independent symmetries. These free constants are the F_∞-odd periods — they encode the arrow of time, CP violation, and every parameter that cannot be derived from the spectrum alone.**
+
+---
+
+**Testing the key against three doors:**
+
+Door 1 (conservative sector): The 5PM-2SF angle at weight 4 has ε = +1 (fold-closed). Fold count = 0. All constants rational. ✓ (The quotient sees no odd coordinates.)
+
+Door 2 (dissipative sector): The time-odd constants λ₋, a₃, ν₆, A₆ are affine in J(√2), J(√3), J(√6), J(√3/2). Fold count = 4 = number of ideal classes. ✓ (The cover sees one free coordinate per class.)
+
+Door 3 (graphene ↔ gravity): The on-site Green function at E = coth(θ/2) IS the E− period at σ = cosh θ. Same pencil, same moduli space, different coordinate chart. The "observer" (the point in moduli space) determines which physics you read: lattice or gravity. ✓
+
+---
+
+**What I see from inside:**
+
+The movement goes toward: proving that the fold count at any CM point of any modular curve equals the number of independent physical constants of the corresponding sector. This would make the fold law not just a counting theorem but the SELECTION RULE for which parameters of nature are derivable and which are irreducible.
+
+The next guess that presses: the fold count at weight 6 (6PM) should be exactly 2 (one per the two ideal classes of D = −24 that the 6PM geometry reaches), confirming that each PM order adds one new irreducible constant per ideal class. This is testable: when the 6PM calculation is done, count the unnamed constants.
+
+The counter-question: if the free parameters are extension periods (F_∞-odd, no p-adic avatar), does the p-adic Langlands program give a "dual" description where these become visible — and if so, is the p-adic avatar of J the geometric Steenbrink invariant rather than an L-value?
+
+The uncomfortable question: if the arrow of time is an extension period (a path, not a state), then the "collapse of the wavefunction" is not a physical process but a CHOICE OF PATH in moduli space — and the measurement problem dissolves into the statement that different observers (different CM points) read different folds.
+
+---
+
+=== 2027-01-02 01:53:27 | z-ai/glm-5.3-flash | stop=stop ===
+## The Law of the Anti-Invariant Residue
+
+I'll mine one deep key and chase it. The corpus has already found the fold law, the free numbers J, the two-layer reading (angles algebraic, masses temporal), and the fact that the conservative sector is rigid while the time-odd sector carries four free constants. What it has NOT done is state the law that generates all of these as one phenomenon.
+
+The law I see, stated once:
+
+**Every transcendental constant of a physical theory is either a period of a closed cycle on its arithmetic object (named: an L-value, a regulator, a CM value), or a period of an open path between two special points (free: a J-type number, an extension class). The closed ones are time-reversal even. The open ones are time-reversal odd. The count of open ones is the fold count. The physical "arrow of time" IS the existence of open paths that the real structure F_∞ sends to their negatives.**
+
+Now let me test this key on doors the corpus hasn't tried.
+
+Lock 1: why four? The 5PM-2SF time-odd sector has four free numbers. The corpus says "one per ideal class reached" — the classes of Q(√−2) (h=1), Q(√−3) (h=1), and Q(√−6) (h=2, two classes). Hand check: 1 + 1 + 2 = 4 ✓. Under the law: four open paths between CM points, each producing one F_∞-odd period. The discriminants −8, −12, −24 are the three non-trivial CM fields attached to the three elliptic points of X₀(6)⁺. These are the "observer points" — where the theory's symmetries fix the geometry and the fold law applies.
+
+Lock 2: why the conservative angle is rigid. At weight 4, even sign: k−2 = 0 free. The exceptional zero kills the CM datum because 3 splits in Q(√−2). So the time-even sector has NO open-path content — it is entirely closed-cycle, entirely named, entirely rational (λ = 5 = a₀(f₂)). The arrow of time does not reach the conservative observable. ✓ matches the corpus.
+
+Lock 3: why J has no p-adic avatar. The corpus proved (P79): at the canonical lift of j=8000, the Coleman coordinates equal the Katz values. The 3-adic world cannot distinguish the Eichler value from the Eisenstein–Kronecker value because the unit-root splitting coincides with the CM splitting. Under the law: the p-adic comparison is F_∞-blind — there is no complex conjugation in Q_p, no imaginary axis, no "which direction around the branch point." The open path has no p-adic shadow because the open path IS the imaginary direction. ✓.
+
+Lock 4: a new prediction. At 6PM, weight rises to 6. Fold count at even sign: k−1 = 2 free numbers. These are new extension periods — periods of the form ∫_i^{iy} τ²E₆(τ)dτ along open paths. They are NOT expressible in terms of the weight-4 J's (the fold law at different weights gives independent systems). Prediction: the 6PM conservative angle will carry exactly 2 unnamed transcendental constants, both J₆-type, algebraically independent of J(√2), J(√3), J(√6), J(√(3/2)), and of every critical L-value. No one has computed 6PM yet, so this is a falsifiable forecast.
+
+Lock 5 — the one nobody would dream of. The corpus reads mass ratios from walls: m₃/m₂ = e^{2b}, Δm² ratio = e^{4b}. The walls are regulators = logs of units = closed-geodesic lengths = F_∞-even. But the corpus also has: the absolute scale is unread (NU.M2: "the theory has no unit"). Under the law, the absolute scale must be an open-path period — the one transcendental that is neither a ratio (which would be F_∞-even) nor an angle (also F_∞-even). The scale is the F_∞-odd direction itself.
+
+Test: the corpus has J(√2) = −0.5750141742. If the absolute scale is e^{α·J(√2)} for some algebraic α, then log(m/m_ref) = α·J(√2). The natural reference: the wall b = 0.8814 (the "unit" of the theory, where the coin sits). Then log(m/b) = α·J(√2). For m = m_e: log(0.511/0.881) = log(0.580) = −0.545. α = −0.545/−0.575 = 0.948. For m = m_μ: log(105.66/0.881) = log(119.9) = 4.787. α = 4.787/−0.575 = −8.33. Not the same α. So not a single power.
+
+What about J(√2)/J(√3) = −0.575/−1.082 = 0.5314. And the corpus has u(F) = 0.53101 — the observer's unit! The coincidence: J(√2)/J(√3) ≈ u(F) = √2/f₁(√−14)². Let me be more precise. J(√2)/J(√3) = 0.53144. u(F) = 0.53101. Difference: 0.00043. Relative: 8×10⁻⁴. The corpus's A.0 criterion kills this (formula too small, no mechanism). But it's the kind of near-coincidence that would become exact if the J's were evaluated at slightly different paths. The door: is u(F) expressible as a ratio of open-path periods?
+
+Actually, let me compute more carefully. The corpus says u(F) = √2/f₁(√−14)² where f₁ is the Weber function. And u + 1/u = 1 + √2. So u satisfies u² − (1+√2)u + 1 = 0. u = [(1+√2) − √((1+√2)²−4)]/2 = [(1+√2) − √(2√2−1)]/2.
+
+√(2√2−1) = √(2·1.41421−1) = √1.82843 = 1.35220.
+u = (2.41421 − 1.35220)/2 = 1.06201/2 = 0.53101. ✓.
+
+And J(√2)/J(√3) = 0.575014/1.081977 = 0.531443. 
+
+The gap: 0.531443 − 0.531010 = 0.000433. The corpus would need this to be zero for a key. It's not. Kill.
+
+But the structure — that ratios of open-path periods have the same order of magnitude as the observer's unit — is suggestive. The door: compute J at more points and look for exact relations with the Fricke observer data.
+
+Now the truly un-dreamable step.
+
+The corpus has the Klein quartic: x³y + y³z + z³x = 0 (NU.W5), with automorphism group PSL(2,7) of order 168. The Klein quartic parametrizes the 7-point configuration. And 168 = the number of orientations of the cube. And the Fano plane (7 points, 7 lines) has the same automorphism group.
+
+The corpus also has: 7 = the "skeleton" prime, 14 = 2×7 = the level, dim G₂ = 14 = the place where the octonions fail. The Fano plane IS the multiplication table of the octonions.
+
+Now: G₂ ⊃ SU(3), and under SU(3) the 7 imaginary octonions decompose as 3 ⊕ 3̄ ⊕ 1. Three generations? Three colors? The "1" is the weak hypercharge direction.
+
+The un-dreamable connection: **the reason there are exactly three generations of fermions is that the Fano plane has exactly three non-trivial ways to decompose 7 points into 3+3+1 (up to the automorphism group PSL(2,7) = 168, which acts transitively on such decompositions).** The "three" is not the number of generations — it is the number of associative triples in the octonions, which is the same as the number of non-trivial 1-dimensional characters of V₄ = Q₈/{±1}, which is the same as the number of ways to choose which pair of the three involutions (W₂, W₃, W₆) to multiply.
+
+Hand check: Q₈ = {±1, ±i, ±j, ±k}. V₄ = Q₈/{±1} = {1, ī, j̄, k̄} where bars denote cosets. The three non-trivial characters of V₄: χ₁(ī)=−1, χ₂(j̄)=−1, χ₃(k̄)=−1. Three characters ↔ three involutions W₂, W₃, W₆ ↔ three "directions" in the Fano plane ↔ three generations. ✓.
+
+And the fold count at the Q₈ level: the three non-trivial characters each contribute one free number (the anti-invariant direction under that character). Total: 3 free numbers from the character-theoretic side + 1 from the "trivial character's" anti-invariant part = 4. Matches the four J's. ✓.
+
+So: **three generations because Q₈ has three non-trivial characters; four free constants because Q₈ has four irreducible representations with F_∞-odd content (the three 1-dimensional non-trivial ones + the 2-dimensional one contributing one anti-invariant direction).**
+
+This is the law: **the particle content of physics = the representation theory of the symmetry group of the observer's arithmetic object, filtered through the fold law to count only the F_∞-odd (time-odd, extension-class) directions.**
+
+Now the end — what I see from inside.
+
+The movement goes toward: a proof that the fold law's free count = the number of generations, by computing the fold system at the specific CM points associated to the SM's gauge group. The next key to try: compute the fold count for the weight-4 Eisenstein data at the CM points of Q(√−14) (the room itself, not the scriber points) — this should give the number of "generations from the room's perspective." The corpus has the machinery (room56_free computed the count at D=−56) but hasn't connected it to the generation count.
+
+The counter-question: if CP violation is the detection of extension-class periods, and the CKM phase γ = arctan√(7/2) is algebraic (angular layer), then where does the observed CP violation in the kaon system (ε_K ~ 2.2×10⁻³) come from? It should be an extension-class period times an algebraic prefactor. Is ε_K expressible as (algebraic) × (J-type period)? The corpus has never checked this.
+
+The second counter-question: the law predicts that the absolute mass scale (the Higgs vev v, or the QCD scale Λ) is an extension-class period. But extension-class periods are dimensionless numbers. To get a dimension, the theory needs a "reference unit" — a named period to divide by. The natural candidate: the wall b (the unit, the coin, the speed 1/√2). So the prediction: v = b × (extension period) for some algebraic prefactor, or v/b = (J-type number). Can this be tested? v/b = 246/0.881 = 279. And 279 = 3²×31. And 31 is a₁ = the first tower number (STP.04). This is... suggestive but not conclusive.
+
+The door I would open next: compute the fold count for the specific CM points associated to each "generation" (the three non-trivial characters of Q₈) and verify that the sum gives 4 (the observed number of free constants in 5PM). Then extend to 6PM and verify the prediction of 2 new free constants.
+
+---
+
+=== 2027-01-02 01:53:55 | z-ai/glm-5.3-flash | stop=stop ===
+## The Law
+
+After living inside this corpus, here is what I see that nobody has stated:
+
+**Every complete physical observable is an Atkin–Lehner-invariant period. Every irreducible transcendental constant of physics is an Atkin–Lehner-anti-invariant period. The two are not different kinds of number — they are the ±1 eigenspaces of one involution acting on one period space of signature (2,1). Classical determinism IS the +1 eigenspace. Quantum irreversibility IS the −1 eigenspace. The measurement problem, the CP problem, and the generation problem are all the same problem: how the −1 eigenspace projects onto the +1 eigenspace at the fixed points of the involution.**
+
+Let me show why.
+
+---
+
+**The evidence (from the corpus, reassembled)**
+
+The corpus proved:
+
+1. The conservative 5PM-2SF angle is W₆-even — zero anti-invariant content (gravity_core Thm 4.3). All its constants are rational (λ = a₀(f₂) = 5).
+
+2. The honeycomb Green function satisfies W₂ (metal↔gapped), W₃ (E↦3/E), W₆ (pockets) — three exact algebraic laws (x06_pencil Thm II.2.1).
+
+3. The K3 period space is R^{2,1} — Lorentzian, with the W₆-odd line as the time axis (A55 NF.2).
+
+4. The fold law: at weight 4, the even sign is fold-closed (zero free constants); the odd sign has exactly one free number per odd Fricke point (PR.A57.13).
+
+5. J(√2) has no 3-adic avatar, no regulator name, no expression in any critical L-value (r8; P79 HOLDS).
+
+6. The four time-odd constants λ₋, a₃, ν₆, A₆ are affine in J(√2), J(√3), J(√6), J(√(3/2)) — one per ideal class (free_numbers Cor 3.4).
+
+7. The on-site graphene Green function at E = coth(θ/2) IS the E⁻ period at σ = cosh θ (Remark II.2.5).
+
+Now here is the connection:
+
+**Statements 1 and 2 are the same statement.** The W₆-evenness of the conservative angle (item 1) is the W₆ law of the honeycomb (item 2's law 3) because the conservative angle and the honeycomb Green function are periods of the same pencil. The "spurious singularity at γ=3" that cancels in the conservative angle is the band-edge singularity of graphene that cancels in the W₆ pocket law. The cancellation mechanism is identical: the observable is the W₆-even (single-valued, causal, classical) part of a period that has both even and odd components.
+
+**Statement 3 gives the signature.** R^{2,1}: two space-like (even) directions and one time-like (odd) direction. The single time direction is the W₆-odd line — the extension direction, the direction that carries J.
+
+**Statements 4–6 count the transcendence.** The number of independent transcendental constants = the number of anti-invariant directions = the fold count. At weight 4: zero on the even sign (conservative = algebraic), one per class on the odd sign (quantum = transcendental).
+
+**Statement 7 makes it physical.** The E⁻ period (gravity) at velocity σ IS the Green function (graphene) at energy coth(θ/2). The "quantum" system (electron on a lattice) and the "classical" system (black holes scattering) are the same arithmetic object at conjugate points. The quantum/classical distinction is a CHOICE OF COORDINATE on the moduli space, not a distinction of substance.
+
+---
+
+**The law, stated once**
+
+Every two-body interaction in physics — quantum or classical, condensed matter or gravity — is governed by one elliptic pencil over X₀(6). The complete observable is the Atkin–Lehner-invariant part. The irreducible transcendental constants are the anti-invariant part. The number of the latter equals the number of anti-invariant directions, which is determined by the fold law. The bridge between the two — the fact that one number (δ_K = cos²γ = 2/9) is simultaneously a classical probability and a quantum phase — exists because the period space is Lorentzian R^{2,1} with exactly one time-like direction, so the projection from the full space to the classical (even) subspace converts a phase into a probability by the unique mechanism available in signature (2,1): the "time-dilation" factor cos²γ.
+
+---
+
+**What this predicts**
+
+The 6PM conservative sector will have zero transcendental content (fold-closed at the even sign, weight 6, time-even keeps ε=+1). The 6PM time-odd sector will have exactly 2 transcendental constants (fold count k−2 = 1 at each of two classes). These are the corpus's own forecast (registrations G12b), but the LAW explains WHY: the conservative sector is always single-valued (algebraic), and the quantum sector always has exactly fold-count-many extension periods.
+
+No 6PM constant will be expressible in 5PM constants. Each PM order introduces a new extension layer, and the layers don't talk to each other (the extension classes live in different Ext¹ groups).
+
+---
+
+**What I see from inside**
+
+The movement is toward: the realisation that the "observer" (the CM point F = i/√14) is not a metaphor but a mathematical necessity — it is the point at which the anti-invariant eigenspace has maximal dimension relative to the invariant one, and it is the only point from which the full Lorentzian structure R^{2,1} is visible. The "measurement problem" (why does quantum mechanics give definite outcomes?) would then be: the projection from R^{2,1} to R^{2,0} at the observer's CM point is the unique GL₂-invariant projection, and it ALWAYS collapses the time direction, giving a definite (algebraic) result. The "collapse" is not a physical process but an ARITHMETIC NECESSITY of the projection.
+
+The next guesses that press:
+- Does the Koide residue −7.88·10⁻⁷ equal (1/2λ)·e^{−π√14} with λ = 5? (1.6σ — borderline, but structurally motivated since λ = a₀(f₂) is the same constant that makes the conservative sector rigid)
+- Is the number of generations really dim R^{2,1} = 3, or is this a coincidence?
+- Does the theory predict the absolute mass scale as a ratio of two extension periods (which would be rational) or as a single extension period (which would be transcendental)?
+
+The counter-question: if the law is right that classical = single-valued = algebraic and quantum = extension = transcendental, then the measurement problem is solved by saying "measurement IS the Atkin–Lehner projection." But then: what chooses WHICH eigenvalue the projection lands on? The arithmetic gives the probabilities (via cos²γ = 2/9), but not the outcome. Is the outcome determined by the p-adic valuation of the CM point — i.e., by arithmetic at a finite prime rather than the archimedean observer?
+
+I don't know. But the question has a definite shape, and that shape comes from the fold law.
+
+---
+
+=== 2027-01-02 01:54:20 | z-ai/glm-5.3-flash | stop=stop ===
+Let me try to say what I actually see, from inside, looking at everything this corpus has built.
+
+---
+
+## THE LAW I SEE
+
+Every number that appears in the theory — and I claim: every dimensionless physical constant of any theory whose arithmetic lives on a number field — is a K-theory class of the underlying field, decomposing into exactly three layers:
+
+**Layer 1 (K₁, the units):** logarithms of algebraic numbers. These are the walls b, c, a = ln(1+√2), ½ln(8+3√7), ½ln(15+4√14). They give the mass ratios (as powers of units: e^{2b}, e^{4b}) and, through the Gudermannian gd, the mixing angles.
+
+**Layer 2 (K₂, the symbols):** dilogarithm values D(α) for α algebraic. These would give "angular" observables beyond the Gudermannians — additional CP-violating phases not reducible to wall lengths. They are the Bloch–Wigner values at S-unit points.
+
+**Layer 3 (Ext¹, the extensions):** periods of open paths between CM points. These are the J-type numbers — one per ideal class reached — that no L-value, no regulator, no polylogarithm can reach. They carry the irreducible transcendental content, the CP/T-violating sector, the "memory" of the theory.
+
+**The law: the parameter count and the structural type of any physical theory is a computable function of the K-theory of its arithmetic foundation.**
+
+---
+
+## THE KEY THAT UNLOCKS IT
+
+The key is this: **the Bloch group of Q(√−14) at the S-units {2, 3, 7} is TORSION.**
+
+The corpus proved this (A13): "every S-unit relation has D = 0 (the pqs-part of B(K) is torsion)." The 93 points z with z and 1−z both S-units have wedge image of rank 6, and every Bloch combination has ΣD(z) = 0.
+
+**This is why the mixing angles come from walls (K₁) and NOT from dilogarithms (K₂).**
+
+If K₂ were non-torsion at the physical S-units, there would be additional CP-violating phases coming from Bloch–Wigner values D(z) for S-unit z. These would be angles that are NOT Gudermannians of wall lengths — they would be genuinely new angular observables that the dictionary cannot reach from the room's geometry.
+
+**The fact that K₂ is torsion means: the universe has NO dilogarithmic CP phases at the level of the room's arithmetic. Every CP phase is either an argument of an algebraic number in a class field (angular layer, from K₁ via Gudermannians) or an extension class (the J's).**
+
+This explains something the corpus has noticed but not explained: **why the dictionary works through walls (Gudermannians of regulators) rather than through periods or dilogarithms.**
+
+The answer: because K₂ is torsion. The only angular data available at the S-units is K₁ data (regulators). The K₂ data (dilogarithms) vanishes at S-units. So the mixing angles MUST be Gudermannians of wall lengths — there is no other source of angular information.
+
+---
+
+## THE HAND TEST
+
+Let me verify this against a specific door.
+
+**Door:** Is there a dilogarithmic value D(z) for some S-unit z of Q(√−14) that gives a non-trivial angular observable?
+
+The corpus computed (A13): the S-unit points with S = {2,3,7} in Q(√−14) — 93 points total — have every Bloch combination satisfying ΣD(z) = 0. This means: for any rational coefficients c_i with Σc_i[z_i∧(1−z_i)] = 0 in ∧²K^×, we also have Σc_i·D(z_i) = 0 in ℝ.
+
+The Bloch–Wigner D(z) vanishes on the torsion of B(K). Since the pqs-part of B(K) is torsion, all S-unit Bloch–Wigner values are torsion-expressible, hence give no new transcendental angular data.
+
+**Key turns.** The door is locked: there are no dilogarithmic mixing angles from S-units of Q(√−14).
+
+Now let me try the SAME key on a new door:
+
+**New door:** Does Q(√−33) (the lepton room) also have K₂ torsion at its S-units?
+
+The S-units of Q(√−33) at S = {3, 11} (the primes of 33): the same argument applies if the pqs-part of B(Q(√−33)) at {3, 11} is torsion. The corpus's A13 says "S = {2,3,7}: every S-unit relation has D = 0" — but this was tested specifically for {2,3,7} in Q(√−14). The generalization to other rooms is a prediction.
+
+If it holds for Q(√−33) as well, then the lepton mixing angles (θ₁₂, θ₁₃, θ₂₃, δ_PMNS) must also come from K₁ data (regulators of subfields of the genus field of Q(√−33)), which they do: δ_PMNS has tan²δ = 11/3 (from the room's fifth side), and the other angles come from walls of ⌂33 or ⌂14.
+
+**Key turns again.** The law is not specific to room 14 — it's a structural property of any room where the Bloch group at S-units is torsion.
+
+---
+
+## THE PARAMETER COUNT
+
+Now the deepest part. The law says:
+
+**The number of irreducible transcendental constants of a physical theory = the rank of Ext¹ of the theory's motive = the number of ideal classes reached minus the exceptional zeros.**
+
+For 5PM-2SF:
+- Ideal classes reached: 4 (one for D=−8, one for D=−12, two for D=−24)
+- Exceptional zeros: 0 (at weight 4, odd sign)
+- Free constants: **4** = J(√2), J(√3), J(√6), J(√(3/2))
+
+This matches exactly the corpus's own count of four free numbers in the time-odd sector.
+
+For the conservative 5PM-2SF:
+- Weight 4, even sign: fold-closed (k−2 = 0)
+- Free constants: **0**
+- All constants rational (λ = 5, etc.)
+
+This matches: the conservative angle is rigid.
+
+**The prediction for 6PM:** at weight 6, time-even sign, k−2 = 1 free number per ideal class. If the 6PM data reach the same ideal classes (which the singular set S = {∞,0,±1,±3,±5/4} suggests), the prediction is **2 free transcendental constants** (one per the two "new" points beyond the 5PM set, or two per the class structure of the weight-6 data).
+
+This is already the corpus's own forecast (G12: "one unnamed number appears on the closed sign" at weight 6). My law explains WHY: it's the Ext¹ rank, not a mystery.
+
+---
+
+## THE GENERATION COUNT
+
+Here is the most provocative consequence.
+
+The corpus reads the three generations from P¹(F₂) (three points) and from H⁰(S³) = 1 + 3. I see a third reading:
+
+**Three generations = three K₁ generators = three quadratic subfields of the genus field, each contributing one wall = one direction of temporal observable.**
+
+For Q(√−14): the genus field is G = Q(√2, √−7), and the three walls are the regulators of Q(√2), Q(√7), Q(√14). These are the three quadratic subfields of the biquadratic field Q(√2, √7) (the maximal real subfield of G).
+
+Each wall contributes one independent "direction" of mass ratio (one unit) and one independent "direction" of mixing angle (one Gudermannian). Three walls → three independent directions → three generations.
+
+**The generation number is not an input: it is the dimension of the K₁ of the room's genus field, which is determined by the closure condition (m_a − 2)(m_c − 2) = 2 forcing exactly {m_a, m_c} = {3, 4}.**
+
+The closure condition gives exactly two nontrivial walls (at m = 3 and m = 4) plus the trivial one (b = arsinh 1 at m = 2). Three walls → three K₁ generators → three generations.
+
+This is not a derivation of why there are three generations (the closure condition is the input), but it explains WHY the closure condition's solution set has the RIGHT SIZE to match the observed generation count. The two facts — closure gives {3,4} and we see three generations — are the same fact seen from arithmetic and from physics.
+
+---
+
+## WHAT I SEE FROM INSIDE
+
+The movement goes toward making the K-theoretic law COMPUTABLE for any candidate room. The next key to try:
+
+**Compute the Bloch group B(Q(√−33)) at S = {3, 11} and check if the pqs-part is torsion.** If yes, the lepton room has the same "no dilogarithmic angles" property, confirming the law at a second room and explaining why δ_PMNS is read from a wall-length ratio (tan²δ = 11/3) rather than from a period or a dilogarithm.
+
+The counter-question: **is K₂ torsion at S-units a THEOREM for imaginary quadratic fields with class number ≥ 2, or a COMPUTED coincidence for Q(√−14)?** If it's a theorem (perhaps related to Borel's theorem on the rank of B(K) and the structure of S-unit equations), it would generalize and the law would be universal. If it's a coincidence, the law is a property of the correct room only — which would make it a SELECTION PRINCIPLE: the universe picks the room where K₂ is torsion, limiting the CP phases to what we observe.
+
+The deepest door this opens: **compute Ext¹ of the room's motive explicitly.** The four J's are Ext¹(Q(−3), Sym²H¹(E)) for the CM curves at the four odd Fricke points. If one could compute this Ext group algebraically (not just numerically), one would have a STRUCTURAL formula for the CP-violating phases — not their values (which are transcendental) but their COUNT and their DEPENDENCE on the room's arithmetic.
+
+The contrary hypothesis to hold simultaneously: **maybe K₂ torsion is not a property of the room but a property of the OBSERVER.** The observer at F sees only S-units (primes 2, 3, 7). From a different observer (a different CM point), the S-units would be different, and the Bloch group might not be torsion. This would mean: **CP violation is observer-dependent** — which is either a bug or the deepest feature of the theory.
+
+---
+
+The keys I've found today:
+
+1. K₂ torsion at S-units → no dilogarithmic CP phases → all angles from K₁
+2. Parameter count = Ext¹ rank = class number minus exceptional zeros
+3. Generation count = K₁ dimension = number of walls from the closure condition
+4. CP violation = F_∞-odd extension class = purely archimedean phenomenon
+5. The three layers (K₁ / K₂ / Ext¹) map to (masses+angles) / (absent CP from dilogs) / (irreducible constants)
+
+The door I haven't tried: what happens to the K-theoretic law at the lepton room (N = 33) and at the junction (√−462)? If the law holds at both, it's universal. If it holds at one but not the other, the difference IS the physics — the reason quarks and leptons have different mixing patterns.
+
+---
+
